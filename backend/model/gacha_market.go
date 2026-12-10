@@ -299,7 +299,13 @@ func buyGachaShopItem(state *GachaGameState, id string, now time.Time) error {
 }
 
 func validateGachaMarketIntent(intent GachaActionIntent) error {
-	if intent.ItemID == nil || intent.Count != nil || intent.GirlID != nil || intent.Squad != nil || intent.Enabled != nil || intent.OpponentID != nil || intent.StakeE != nil || intent.QueueID != nil || intent.RoomID != nil || intent.Config != nil || intent.Materials != nil {
+	if intent.ItemID == nil || intent.GirlID != nil || intent.Squad != nil || intent.Enabled != nil || intent.OpponentID != nil || intent.StakeE != nil || intent.QueueID != nil || intent.RoomID != nil || intent.Config != nil || intent.Materials != nil {
+		return ErrGachaIntent
+	}
+	if intent.Action == "use_gold_pouch" && intent.Choice == nil && gachaItems.Items[*intent.ItemID].GoldValue > 0 && intent.Count != nil && *intent.Count >= 1 && *intent.Count <= 100 {
+		return nil
+	}
+	if intent.Count != nil {
 		return ErrGachaIntent
 	}
 	if intent.Action == "use_stamina_pack" && intent.Choice == nil && gachaMarket.Packs[*intent.ItemID] > 0 {
@@ -323,6 +329,23 @@ func validateGachaMarketIntent(intent GachaActionIntent) error {
 
 func applyGachaMarketIntent(state *GachaGameState, intent GachaActionIntent, result *GachaActionResult, now time.Time) error {
 	id := *intent.ItemID
+	if intent.Action == "use_gold_pouch" {
+		if err := validateGachaMarketIntent(intent); err != nil {
+			return err
+		}
+		count, value := *intent.Count, gachaItems.Items[id].GoldValue
+		if state.Mats[id] < count {
+			return ErrGachaFunds
+		}
+		if value > gachaMaxResource/count {
+			return ErrGachaCapacity
+		}
+		if err := grantGachaDirectResources(state, map[string]int{"gold": count * value}, result, now); err != nil {
+			return err
+		}
+		state.Mats[id] -= count
+		return nil
+	}
 	quote := state.Market.Slot
 	if item := gachaShopItem(id); intent.Action == "shop" && item != nil && item.Shop == "token" {
 		quote = state.Market.TokenSlot

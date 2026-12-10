@@ -77,10 +77,11 @@ class DatabaseHarnessTests(unittest.TestCase):
                     'TestGachaMobileUIMaintenanceMailDateRewardsAndDurableReceipt',
                     'TestGachaMobileUIMaintenanceMailRetriesFullInboxAndRepairsReceipt',
                     'TestChoiceChestEveryQualityMatchesReward', 'TestChoiceChestInvalidChoicesAndFields', 'TestChoiceChestFailureDoesNotConsumeInventory',
-                    'TestChoiceChestSSRUsesWholeCardUnlockCost', 'TestChoiceChestAllCultivationMaterialsAndAtomicBatch',
-                    'TestGachaSignedGiftRequiresHostTrust', 'TestGachaSignedGiftValidatesAccountSignatureAndEnvelope',
-                    'TestGachaSignedGiftIdentityAndCapacityAreAtomic',
-                    'TestGachaChoiceSupplyCalendarAndDurableMarkers', 'TestGachaChoiceSupplyCapacityDoesNotConsumeEligibility'}
+                    'TestChoiceChestCardPoolsUseWholeCardUnlockCost', 'TestChoiceChestAllCultivationMaterialsAndAtomicBatch',
+                    'TestGachaRedeemCodeLengthAndCatalogLookup',
+                    'TestGachaChoiceSupplyCalendarAndDurableMarkers', 'TestGachaChoiceSupplyCapacityDoesNotConsumeEligibility',
+                    'TestGachaOneTimeGiftRewardsAndDurableConsumption', 'TestGachaOneTimeGiftCapacityFailureKeepsRewardsAndEligibility',
+                    'TestGachaOneTimeGiftPlayerEligibility'}
         self.assertEqual({name for name in names if selected.fullmatch(name)}, expected)
         for name in ('TestGachaHighSeasCombatMatrix', 'TestGachaHighSeasAllRouteCombatCoverage',
                      'TestGachaBattleDeterministicAndReadOnly', 'TestReviewUpgradeLegacy'):

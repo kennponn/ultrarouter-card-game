@@ -1,15 +1,11 @@
 package model
 
 import (
-	"bytes"
-	"context"
 	_ "embed"
 	"encoding/binary"
 	"errors"
 	"fmt"
 	"math"
-	"os/exec"
-	"time"
 
 	"github.com/QuantumNous/new-api/common"
 )
@@ -85,7 +81,7 @@ var gachaMigration = func() struct {
 	}
 	return data
 }()
-var gachaMigrationScripts = func() []string {
+var gachaMigrationScripts = func() []byte {
 	var data struct {
 		Version string   `json:"version"`
 		Scripts []string `json:"scripts"`
@@ -93,7 +89,7 @@ var gachaMigrationScripts = func() []string {
 	if common.Unmarshal(gachaMigrationRuntimeJSON, &data) != nil || data.Version != "migration-1" || len(data.Scripts) < 20 {
 		panic("invalid migration runtime")
 	}
-	return data.Scripts
+	return encodeGachaWorkerScripts(data.Scripts)
 }()
 
 func configureMigration(book *GachaVoyageCatalog) {
@@ -155,14 +151,18 @@ func migrationTraining(level int) *GachaCardTraining {
 	return t
 }
 
-func migrationEnemy(id string, slot, level int, role string) (GachaBattleUnit, int) {
+func migrationEnemy(id string, slot, level int, role string, starGrowth ...bool) (GachaBattleUnit, int) {
 	m := gachaMigration.Monsters[id]
 	star := min(12, 8+(level-60)*4/90)
+	enabled := len(starGrowth) > 0 && starGrowth[0]
+	// Monsters have no card rarity. Use the neutral SR quality (q=1),
+	// retaining the existing level-to-star and equipment progression.
+	f := gachaStarGrowth("SR", star, 1, enabled)
 	base := GachaStats{HP: m.Stats.HP, Atk: m.Stats.Atk, SpAtk: m.Stats.SpAtk, Def: m.Stats.Def, SpDef: m.Stats.SpDef, Spd: m.Stats.Speed}
-	hp, atk, def, spd := gachaBaseGrowth(base, float64(level-1), float64(star-1))
+	hp, atk, def, spd := gachaBaseGrowth(base, float64(level-1), f.Effective)
 	special := base
 	special.Atk, special.Def = base.SpAtk, base.SpDef
-	_, sa, sd, _ := gachaBaseGrowth(special, float64(level-1), float64(star-1))
+	_, sa, sd, _ := gachaBaseGrowth(special, float64(level-1), f.Effective)
 	// Level-matched enhancement, reachable gear stars and set bonuses call the
 	// same helpers as cards. There are no obsolete per-level percent bonuses.
 	gearLevel := min(level, len(gachaEquipment.LevelCosts))
@@ -180,29 +180,37 @@ func migrationEnemy(id string, slot, level int, role string) (GachaBattleUnit, i
 	gearFlat := gachaEquipmentFlatForStat("atk", own)
 	var gearBonus GachaStats
 	addGachaEquipmentBonusesForStat(&gearBonus, "atk", own, true, true)
-	hp = (hp + float64(gearFlat.HP)) * (1 + float64(gearBonus.HP)/100)
-	atk = (atk + float64(gearFlat.Atk)) * (1 + float64(gearBonus.Atk)/100)
-	sa = (sa + float64(gearFlat.Atk)) * (1 + float64(gearBonus.Atk)/100)
-	def = (def + float64(gearFlat.Def)) * (1 + float64(gearBonus.Def)/100)
-	sd = (sd + float64(gearFlat.Def)) * (1 + float64(gearBonus.Def)/100)
-	spd = (spd + float64(gearFlat.Spd)) * (1 + float64(gearBonus.Spd)/100)
+	percentBonus := gachaGemBonus{"hp": float64(gearBonus.HP), "atk": float64(gearBonus.Atk), "def": float64(gearBonus.Def), "spd": float64(gearBonus.Spd)}
+	for _, gear := range gachaEquipment.Slots {
+		stat := gear.Stat
+		if stat == "signature" {
+			stat = "atk"
+		}
+		percentBonus[stat] += float64(gear.PerStar*gearStar) * (f.A - 1)
+	}
+	hp = (hp + float64(gearFlat.HP)*f.A) * (1 + percentBonus["hp"]/100)
+	atk = (atk + float64(gearFlat.Atk)*f.A) * (1 + percentBonus["atk"]/100)
+	sa = (sa + float64(gearFlat.Atk)*f.A) * (1 + percentBonus["atk"]/100)
+	def = (def + float64(gearFlat.Def)*f.A) * (1 + percentBonus["def"]/100)
+	sd = (sd + float64(gearFlat.Def)*f.A) * (1 + percentBonus["def"]/100)
+	spd = (spd + float64(gearFlat.Spd)*f.A) * (1 + percentBonus["spd"]/100)
 	trained := migrationTraining(level)
 	percent, flat := gachaTrainingBonusesFor(trained, true, true)
-	factor := 1 + float64(percent)/100
-	hp, atk, sa, def, sd = hp*factor+float64(flat.HP), atk*factor+float64(flat.Atk), sa*factor+float64(flat.Atk), def*factor+float64(flat.Def), sd*factor+float64(flat.Def)
+	factor := 1 + float64(percent)*f.A/100
+	hp, atk, sa, def, sd = hp*factor+float64(flat.HP)*f.A, atk*factor+float64(flat.Atk)*f.A, sa*factor+float64(flat.Atk)*f.A, def*factor+float64(flat.Def)*f.A, sd*factor+float64(flat.Def)*f.A
 	atk *= 1 + .04*float64(star-1)
 	sa *= 1 + .04*float64(star-1)
 	late := max(0, trained.Stage-11)
-	extra := float64(gachaReformBreakSteps(trained)*3) / 100
+	extra := float64(gachaReformBreakSteps(trained)*3) * f.B / 100
 	for _, v := range []*float64{&hp, &atk, &sa, &def, &sd} {
-		*v *= 1 + float64(late)/100
+		*v *= (1 + float64(late)/100) * f.Radiance
 	}
-	spd = (spd + float64(flat.Spd)) * (1 + extra + float64(late)/500)
+	spd = (spd + float64(flat.Spd)*f.A) * (1 + extra + float64(late)/500) * f.Speed
 	atkType := "melee"
 	if base.SpAtk > base.Atk {
 		atkType = "magic"
 	}
-	u := GachaBattleUnit{GachaBattleSnapshot: GachaBattleSnapshot{UID: fmt.Sprintf("e%d", slot), Alive: true}, Slot: slot, Side: "enemy", GirlID: id, MonsterID: id, BossRole: role, Name: m.Name, Img: m.Portrait, AtkType: atkType, Boss: role != "", Level: level, MaxHP: int(math.Round(hp)), Atk: int(math.Round(atk)), SpAtk: int(math.Round(sa)), Def: int(math.Round(def)), SpDef: int(math.Round(sd)), Spd: int(math.Round(spd)), Res: int(math.Round(float64(flat.Res) * (1 + extra + float64(late)/500)))}
+	u := GachaBattleUnit{GachaBattleSnapshot: GachaBattleSnapshot{UID: fmt.Sprintf("e%d", slot), Alive: true}, Slot: slot, Side: "enemy", GirlID: id, MonsterID: id, BossRole: role, Name: m.Name, Img: m.Portrait, AtkType: atkType, Boss: role != "", Level: level, MaxHP: int(math.Round(hp)), Atk: int(math.Round(atk)), SpAtk: int(math.Round(sa)), Def: int(math.Round(def)), SpDef: int(math.Round(sd)), Spd: int(math.Round(spd)), Res: int(math.Round(float64(flat.Res) * f.A * (1 + extra + float64(late)/500)))}
 	u.HP = u.MaxHP
 	return u, star
 }
@@ -225,11 +233,12 @@ func simulateMigration(state *GachaGameState, stage GachaStage, seed [4]byte) (*
 		if err != nil {
 			return nil, err
 		}
-		equipment[fmt.Sprint(u.Slot)] = row
 		nativeRow, err := u.runtimeRow()
 		if err != nil {
 			return nil, err
 		}
+		row["starGrowth"] = nativeRow["starGrowth"]
+		equipment[fmt.Sprint(u.Slot)] = row
 		native = append(native, nativeRow)
 	}
 	environment := "daylight"
@@ -246,30 +255,17 @@ func simulateMigration(state *GachaGameState, stage GachaStage, seed [4]byte) (*
 		} else if id == stage.SubBoss {
 			role = "deputy"
 		}
-		u, star := migrationEnemy(id, slot, stage.EnemyLv, role)
-		enemies = append(enemies, map[string]any{"unit": u, "star": star, "normalTraining": float64(stage.EnemyLv*gachaTraining.SkillPool.NormalBPS) / 10000, "rageTraining": float64(stage.EnemyLv*gachaTraining.SkillPool.RageBPS) / 10000})
+		u, star := migrationEnemy(id, slot, stage.EnemyLv, role, state.starGrowthEnabled())
+		f := gachaStarGrowth("SR", star, 1, state.starGrowthEnabled())
+		enemies = append(enemies, map[string]any{"unit": u, "star": star, "normalTraining": float64(stage.EnemyLv*gachaTraining.SkillPool.NormalBPS) * f.A / 10000, "rageTraining": float64(stage.EnemyLv*gachaTraining.SkillPool.RageBPS) * f.A / 10000})
 	}
 	request := map[string]any{"team": state.Squad, "nativeUnits": native, "enemies": enemies, "equipment": map[string]any{"ally": equipment}, "environment": environment, "starRound": stage.StarRound, "seed": binary.LittleEndian.Uint32(seed[:])}
-	raw, err := common.Marshal(map[string]any{"scripts": gachaMigrationScripts, "request": request})
+	data, err := runGachaBattleWorker(migrationNodeBootstrap, gachaMigrationScripts, request)
 	if err != nil {
 		return nil, err
 	}
-	ctx, cancel := context.WithTimeout(context.Background(), 25*time.Second)
-	defer cancel()
-	select {
-	case towerWorkerSlots <- struct{}{}:
-		defer func() { <-towerWorkerSlots }()
-	case <-ctx.Done():
-		return nil, errors.New("campaign runtime busy")
-	}
-	command := exec.CommandContext(ctx, "node", "--v8-pool-size=1", "--max-old-space-size=256", "-e", migrationNodeBootstrap)
-	command.Stdin = bytes.NewReader(raw)
-	data, err := command.Output()
-	if err != nil {
-		return nil, errors.New("campaign runtime unavailable; requires server Node.js 24+ and embedded runtime")
-	}
 	var report GachaBattleReport
-	if len(data) > 32*1024*1024 || common.Unmarshal(data, &report) != nil || report.Version != 2 || report.Rounds < 1 || report.Rounds > 30 || len(report.Allies) != len(units) || len(report.Waves) != 1 || len(report.Waves[0]) != 6 || len(report.Events) == 0 || report.Win && report.TimedOut {
+	if common.Unmarshal(data, &report) != nil || report.Version != 2 || report.Rounds < 1 || report.Rounds > 30 || len(report.Allies) != len(units) || len(report.Waves) != 1 || len(report.Waves[0]) != 6 || len(report.Events) == 0 || report.Win && report.TimedOut {
 		return nil, errors.New("invalid campaign combat report")
 	}
 	// Reward passives retain their existing server-side settlement semantics.

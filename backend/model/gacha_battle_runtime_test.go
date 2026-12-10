@@ -38,8 +38,17 @@ func TestGachaWorkbenchRuntimeRejectsUnavailableWorker(t *testing.T) {
 	t.Setenv("PATH", t.TempDir())
 	state := &GachaGameState{Squad: []string{"xs271"}, Girls: map[string]*GachaOwnedGirl{"xs271": {Level: 10, Star: 5, Gems: newGachaGemSlots()}}}
 	report, err := simulateGachaCombat(state, GachaStage{EnemyLv: 10, EnemyCount: 1, Waves: 1, StarRound: 10}, rand.New(rand.NewPCG(19, 91)))
-	require.Error(t, err)
+	require.ErrorIs(t, err, ErrGachaBattleUnavailable)
 	require.Nil(t, report)
+}
+
+func TestGachaWorkbenchWorkerSaturation(t *testing.T) {
+	for range cap(towerWorkerSlots) {
+		towerWorkerSlots <- struct{}{}
+		defer func() { <-towerWorkerSlots }()
+	}
+	_, err := runGachaBattleWorker(battleNodeBootstrap, gachaMigrationScripts, nil)
+	require.ErrorIs(t, err, ErrGachaBattleBusy)
 }
 
 func TestGachaEmptyEquipmentStillSupportsCultivationRage(t *testing.T) {

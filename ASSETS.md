@@ -85,3 +85,17 @@ identify the original supplied files; current delivery hashes are under
 `pr16_runtime_webp_20261209` in `assets/PROVENANCE.json`.
 The preexisting supply-chart WebP is a distinct transparency variant and remains
 unchanged; the PNG reference has its own `-reference.webp` delivery path.
+
+## Unused artwork cleanup (2026-12-10)
+
+After checking 1,044 images against frontend code, CSS, server catalogs, content
+definitions and maintenance scripts, 29 unused images (15,023,657 bytes) were
+removed. Dynamic item sprites, quality borders, bag tabs, lottery rewards,
+chest states and skill effects were checked separately and retained, together
+with source atlases used by slicing scripts. Every removed file was backed up
+locally and verified with SHA-256 before deletion.
+
+The exact paths, final hashes, sizes and removal reasons are recorded under
+`unused_image_cleanup_20261210` in `assets/PROVENANCE.json`. Earlier generation,
+permission and compression records remain as historical provenance; their
+presence does not imply that retired images are still shipped.

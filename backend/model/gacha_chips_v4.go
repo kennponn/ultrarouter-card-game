@@ -288,6 +288,22 @@ func chipEffectScale(item gachaArtifactKey) float64 {
 	}
 	return min(20, q.ProgramPower*(1+.05*float64(item.Level/25))*milestone*bias*origin)
 }
+func chipFixedBase(q GachaChipQuality, level, rank int, scale float64) float64 {
+	l := float64(level - 1)
+	k := 1 + .1*float64(rank/5)
+	reference := math.Floor(12*q.Base + 1.2*q.Growth*l + .005*q.Acceleration*l*l)
+	return math.Floor((reference*scale + 9*math.Floor(math.Floor(12*q.Base)*scale)) * k)
+}
+
+func chipFixedStat(grade, level, rank int, stat string, scale float64) float64 {
+	maximum := map[string]float64{"atk": 1, "hp": 4, "def": .65}[stat]
+	floor := 0.0
+	for i := 0; i < grade; i++ {
+		floor = max(floor, chipFixedBase(gachaChips.Qualities[i], level, rank, maximum)) + 1
+	}
+	return max(floor, chipFixedBase(gachaChips.Qualities[grade], level, rank, scale))
+}
+
 func chipItemBonus(item gachaArtifactKey) (gachaGemBonus, gachaGemBonus) {
 	flat, bonus := gachaGemBonus{}, gachaGemBonus{}
 	if item.ChipV4 == nil {
@@ -296,21 +312,14 @@ func chipItemBonus(item gachaArtifactKey) (gachaGemBonus, gachaGemBonus) {
 	c := item.ChipV4
 	q := gachaChips.Qualities[chipQualityIndex(item.Quality)]
 	l := float64(item.Level - 1)
-	rankScale := 1 + .1*float64(item.Rank/5)
-	reference := math.Floor(12*q.Base+1.2*q.Growth*l+.005*q.Acceleration*l*l) * rankScale
 	bases := []map[string]float64{{"atk": 1}, {"hp": 4}, {"def": .65}, {"atk": .6, "hp": 2.4}, {"hp": 2.4, "def": .4}, {"atk": .5, "hp": 2, "def": .33}}
 	for k, v := range bases[c.Slot-1] {
-		// Multiply only the rounded initial stat; level growth stays unchanged.
-		initialBonus := 0.0
-		if !gachaChips.Families[item.Family].BasicOnly {
-			initialBonus = 9 * math.Floor(math.Floor(12*q.Base)*v)
-		}
-		flat[k] = math.Floor(reference*v + initialBonus*rankScale)
+		flat[k] = chipFixedStat(chipQualityIndex(item.Quality), item.Level, item.Rank, k, v)
 	}
 	if gachaChips.Families[item.Family].BasicOnly {
 		base := gachaCultivation.Artifacts.ChipSets[item.Family].Base
 		if base.Stat == "spd" {
-			flat[base.Stat] += float64(base.Value)
+			flat[base.Stat] += float64(base.Value + chipQualityIndex(item.Quality))
 		} else {
 			bonus[base.Stat] += float64(base.Value)
 		}
@@ -362,8 +371,12 @@ type GachaChipLedger struct {
 	Resonance string        `json:"resonance"`
 }
 
-func chipEquippedBonus(own *GachaOwnedGirl) GachaChipLedger {
+func chipEquippedBonus(own *GachaOwnedGirl, growth ...float64) GachaChipLedger {
 	ledger := GachaChipLedger{Flat: gachaGemBonus{}, Bonus: gachaGemBonus{}, Sets: []string{}, Pairs: []string{}}
+	factor := 1.0
+	if len(growth) > 0 {
+		factor = growth[0]
+	}
 	flat, b := ledger.Flat, ledger.Bonus
 	families := map[string][]gachaArtifactKey{}
 	legacyCounts := map[string]int{}
@@ -382,8 +395,8 @@ func chipEquippedBonus(own *GachaOwnedGirl) GachaChipLedger {
 			continue
 		}
 		f, v := chipItemBonus(item)
-		flat.add(f, 1)
-		b.add(v, 1)
+		flat.add(f, factor)
+		b.add(gachaStarBonus(v, factor), 1)
 		families[item.Family] = append(families[item.Family], item)
 		if gachaChips.Families[item.Family].BasicOnly {
 			prior = nil
@@ -435,10 +448,10 @@ func chipEquippedBonus(own *GachaOwnedGirl) GachaChipLedger {
 		if bestQuality >= 6 {
 			points *= 1 + .25*power
 		}
-		b[f.Theme] += points * gachaChips.Conversion[f.Theme]
+		b[f.Theme] += points * gachaChips.Conversion[f.Theme] * factor
 		for i, v := range f.Milestones {
 			if bestRank >= (i+1)*15 {
-				b.add(v, 1)
+				b.add(gachaStarBonus(v, factor), 1)
 			}
 		}
 		for i, v := range f.Quality {
@@ -449,15 +462,15 @@ func chipEquippedBonus(own *GachaOwnedGirl) GachaChipLedger {
 					if slices.Contains([]string{"burn_duration", "cast_reset50", "first_cast_crit", "rescue_one"}, k) {
 						scale = 1
 					}
-					b[k] += value * scale
+					b[k] += gachaStarBonus(gachaGemBonus{k: value * scale}, factor)[k]
 				}
 			}
 		}
 		if bestQuality >= 4 {
-			b["rage"] += 4 * power
+			b["rage"] += 4 * power * factor
 		}
 		if bestQuality >= 10 {
-			b["first_cast"] += 30 * power
+			b["first_cast"] += 30 * power * factor
 		}
 		completion := 1.0
 		if len(items)%2 == 0 {

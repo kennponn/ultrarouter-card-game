@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>星霜少女</title>
+<style>html[data-starting-image-cache] body { display: none }</style>
+<script src="frontend/js/core/image-cache.js?v=d5cfbe942369"></script>
 <link rel="stylesheet" href="frontend/css/base/tokens.css?v=dcb97c8e84b6">
 <link rel="stylesheet" href="frontend/css/base/style.css?v=077e328dfc21">
 <link rel="stylesheet" href="frontend/css/base/components.css?v=ebb2ef2edd26">
@@ -17,13 +19,13 @@
 <link rel="stylesheet" href="frontend/css/features/fleet.css?v=5985231e4a4e">
 <link rel="stylesheet" href="frontend/css/features/arena-ladder.css?v=558f363f67d5">
 <link rel="stylesheet" href="frontend/css/features/harbor-mail.css?v=eda9942479d9">
-<link rel="stylesheet" href="frontend/css/features/battle.css?v=dc8090bcac96">
-<link rel="stylesheet" href="frontend/css/features/battle-motion.css?v=ecf137ee0c8c">
-<link rel="stylesheet" href="frontend/css/features/battle-menu.css?v=015282c9dffc">
+<link rel="stylesheet" href="frontend/css/features/battle-motion.css?v=f7480903ee2c">
+<link rel="stylesheet" href="frontend/css/features/battle-menu.css?v=e731c1f75f5a">
+<link rel="stylesheet" href="frontend/css/features/battle.css?v=a63bf92c618d">
 <link rel="stylesheet" href="frontend/css/features/world.css?v=475523022c46">
 <link rel="stylesheet" href="frontend/css/features/codex.css?v=4757debc3b69">
 <link rel="stylesheet" href="frontend/css/features/reward-chests.css?v=f0f148c3b69f">
-<link rel="stylesheet" href="frontend/css/layout/navigation.css?v=40e881a856cf">
+<link rel="stylesheet" href="frontend/css/layout/navigation.css?v=948c9af9c75b">
 <link rel="stylesheet" href="frontend/css/features/adventure.css?v=ce6a66816e95">
 <link rel="stylesheet" href="frontend/css/features/card-exchange.css?v=0dfc00cfd467">
 <link rel="stylesheet" href="frontend/css/features/guild-reference.css?v=8574de20c1b6">
@@ -32,9 +34,8 @@
 <link rel="stylesheet" href="frontend/css/features/adventure-reference.css?v=b10e5e23515f">
 <link rel="stylesheet" href="frontend/css/features/resource-menu.css?v=49b6949af564">
 <link rel="stylesheet" href="frontend/css/features/tower-scene.css?v=323b8662dc81">
-<link rel="stylesheet" href="frontend/css/features/optimization.css?v=8f5dcb9bd359">
-<link rel="stylesheet" href="frontend/css/features/bounty-reference.css?v=ae22a984b0aa">
-<link rel="stylesheet" href="frontend/css/features/competition-shell.css?v=4b220be4b839">
+<link rel="stylesheet" href="frontend/css/features/optimization.css?v=f33ffc459716">
+<link rel="stylesheet" href="frontend/css/features/competition-shell.css?v=1e7a958876db">
 <link rel="stylesheet" href="frontend/css/layout/graphic-ui.css?v=d161f26024b6">
 <link rel="stylesheet" href="frontend/css/features/artifacts-ui.css?v=6b4a628d7bdd">
 <link rel="stylesheet" href="frontend/css/features/migration.css?v=c27d46a31173">
@@ -45,7 +46,7 @@
   <link rel="stylesheet" href="frontend/css/features/cultivation-reference.css?v=a5c697720b14">
 <link rel="stylesheet" href="frontend/css/features/adventure-journey-replica.css?v=fc4059aeec43">
 <link rel="stylesheet" href="frontend/css/features/summon-reference.css?v=de602ae19977">
-<link rel="stylesheet" href="frontend/css/features/daylight.css?v=de8ebaed1736">
+<link rel="stylesheet" href="frontend/css/features/daylight.css?v=65717afcfb5f">
 <link rel="stylesheet" href="frontend/css/features/choice-chests.css?v=84f3366f76a6">
 <link rel="stylesheet" href="frontend/css/layout/sunlit-art.css?v=6b500de81777">
 <link rel="stylesheet" href="frontend/css/features/final-polish.css?v=c8a33a62dc0a">
@@ -56,12 +57,14 @@
   <link rel="stylesheet" href="frontend/css/features/tower-replica.css?v=5485b6780aad">
   <link rel="stylesheet" href="frontend/css/features/three-module-integration.css?v=d542541ab6b6">
   <link rel="stylesheet" href="frontend/css/layout/responsive.css?v=c947dcf59d8f">
+  <link rel="stylesheet" href="frontend/css/features/bounty-reference.css?v=2c4317cd1bda">
+  <link rel="stylesheet" href="frontend/css/features/market-reference.css?v=b3d06a1d73f1">
 </head>
 <body>
 
 <!-- 登录校验层：确认站点账号与数据库档案后自动进入 -->
 <div id="title-screen">
-  <img class="ts-bg" src="assets/gen/title-kv.webp" alt="">
+  <img loading="lazy" class="ts-bg" src="assets/gen/title-kv.webp" alt="">
   <div class="ts-veil"></div>
   <div class="ts-text">
     <div class="ts-title">星霜<b>少女</b></div>
@@ -86,7 +89,7 @@
       </span>
     </button>
     <div class="res res-stamina-pill" title="体力">
-      <img class="res-ic-img" src="assets/ui/stage2/hud-stamina-plus.webp" alt="" aria-hidden="true">
+      <img loading="lazy" class="res-ic-img" src="assets/ui/stage2/hud-stamina-plus.webp" alt="" aria-hidden="true">
       <span class="res-label">体力</span>
       <span class="res-val" id="res-stamina">0/0</span>
       <button type="button" class="res-plus-btn" id="btn-stamina-plus" onclick="openStaminaSupplyModal(this)" aria-haspopup="dialog" aria-label="快捷补充体力" title="快捷补充体力">+</button>
@@ -111,7 +114,7 @@
       <span class="res-label">站点余额</span>
       <span class="res-val" id="res-site">同步中</span>
     </button>
-    <button type="button" class="reward-history-button" onclick="showRewardHistory()" aria-label="查看最近收获" title="最近收获"><img src="assets/gen/ui-gift.webp" alt=""></button>
+    <button type="button" class="reward-history-button" onclick="showRewardHistory()" aria-label="查看最近收获" title="最近收获"><img loading="lazy" src="assets/gen/ui-gift.webp" alt=""></button>
     <div class="topbar-stashed" hidden aria-hidden="true">
       <div><span id="res-multi">x1</span></div>
       <div><span id="res-budget">—</span></div>
@@ -121,27 +124,27 @@
   <!-- 二级子页面专属返回顶栏（进入非 5 主 Tab 子玩法时自动启用） -->
   <nav id="subpage-bar" class="subpage-bar" hidden aria-label="子模块返回栏">
     <button type="button" class="subpage-back-btn" id="subpage-back-btn" onclick="navigateBackFromSubpage()">
-      <img src="assets/ui/stage2/hud-back-crest.webp" alt="" aria-hidden="true">
+      <img loading="lazy" src="assets/ui/stage2/hud-back-crest.webp" alt="" aria-hidden="true">
       <span id="subpage-back-label">‹ 返回</span>
     </button>
-    <img class="subpage-crest tower-only" src="assets/ui/tower-v2/node-boss.webp" alt="" aria-hidden="true">
+    <img loading="lazy" class="subpage-crest tower-only" src="assets/ui/tower-v2/node-boss.webp" alt="" aria-hidden="true">
     <div class="subpage-heading">
       <small id="subpage-kicker">星霜航域</small>
       <strong id="subpage-title">子模块</strong>
     </div>
     <div class="subpage-spacer"></div>
     <div class="subpage-currency" id="subpage-currency" hidden>
-      <img class="subpage-coin-icon tower-only" src="assets/ui/tower-v2/icon-trial-coin.webp" alt="" aria-hidden="true">
+      <img loading="lazy" class="subpage-coin-icon tower-only" src="assets/ui/tower-v2/icon-trial-coin.webp" alt="" aria-hidden="true">
       <span class="subpage-currency-label" id="subpage-currency-label">专属货币</span>
       <b class="subpage-currency-val" id="subpage-currency-val">0</b>
       <span class="subpage-currency-go tower-only" aria-hidden="true">商店 ›</span>
     </div>
     <button type="button" class="subpage-rule-btn" id="subpage-rule-btn" onclick="openCurrentPageRules(this)" aria-haspopup="dialog">
-      <img src="assets/ui/stage2/hud-rule-book.webp" alt="" aria-hidden="true">
+      <img loading="lazy" src="assets/ui/stage2/hud-rule-book.webp" alt="" aria-hidden="true">
       <span>规则</span>
     </button>
     <button type="button" class="subpage-launcher-btn" onclick="toggleGameDirectory(this)" aria-controls="game-directory" aria-label="快跳导览" title="打开全局快跳面板">
-      <img src="assets/ui/stage2/hud-launcher.webp" alt="" aria-hidden="true">
+      <img loading="lazy" src="assets/ui/stage2/hud-launcher.webp" alt="" aria-hidden="true">
     </button>
   </nav>
 
@@ -153,24 +156,24 @@
     <section class="page active" id="page-home">
   <nav id="home-tools" class="home-tools" aria-label="主页快捷工具栏">
     <button type="button" data-nav="page-shop" aria-label="商店" aria-describedby="home-tool-shop">
-      <img class="tool-ic" src="assets/ui/stage3/tool-shop.webp" alt="" aria-hidden="true">
+      <img loading="lazy" class="tool-ic" src="assets/ui/stage3/tool-shop.webp" alt="" aria-hidden="true">
       <span id="home-tool-shop" class="icon-label" role="tooltip">商店</span>
     </button>
     <button type="button" data-nav="page-fleet" aria-label="公会" aria-describedby="home-tool-guild">
-      <img class="tool-ic" src="assets/ui/stage3/tool-guild.webp" alt="" aria-hidden="true">
+      <img loading="lazy" class="tool-ic" src="assets/ui/stage3/tool-guild.webp" alt="" aria-hidden="true">
       <span id="home-tool-guild" class="icon-label" role="tooltip">公会</span>
     </button>
     <button type="button" data-home-ranking aria-label="排行榜" aria-describedby="home-tool-ranking" aria-haspopup="dialog" onclick="openHomeRanking(this)">
-      <img class="tool-ic" src="assets/ui/stage3/tool-ranking.webp" alt="" aria-hidden="true">
+      <img loading="lazy" class="tool-ic" src="assets/ui/stage3/tool-ranking.webp" alt="" aria-hidden="true">
       <span id="home-tool-ranking" class="icon-label" role="tooltip">排行榜</span>
     </button>
     <button type="button" data-home-mail aria-label="邮箱" aria-describedby="home-tool-mail" onclick="openHomeMail('inbox')">
-      <img class="tool-ic" src="assets/ui/stage3/tool-mail.webp" alt="" aria-hidden="true">
+      <img loading="lazy" class="tool-ic" src="assets/ui/stage3/tool-mail.webp" alt="" aria-hidden="true">
       <small id="home-mail-badge" class="tool-badge" data-harbor-mail-badge hidden></small>
       <span id="home-tool-mail" class="icon-label" role="tooltip">邮箱</span>
     </button>
     <button type="button" data-home-friends aria-label="好友" aria-describedby="home-tool-friends" aria-haspopup="dialog" onclick="openHomeFriends(this)">
-      <img class="tool-ic" src="assets/ui/stage3/tool-friends.webp" alt="" aria-hidden="true">
+      <img loading="lazy" class="tool-ic" src="assets/ui/stage3/tool-friends.webp" alt="" aria-hidden="true">
       <span id="home-tool-friends" class="icon-label" role="tooltip">好友</span>
     </button>
   </nav>
@@ -193,15 +196,15 @@
             </div>
             <div class="captain-mast-actions">
               <button type="button" class="stage-pill-btn" data-nav="page-codex" aria-label="打开人物图鉴" title="人物图鉴 · 技能与故事">
-                <img src="assets/gen/ui-codex.webp" alt="" aria-hidden="true">
+                <img loading="lazy" src="assets/gen/ui-codex.webp" alt="" aria-hidden="true">
                 <span>图鉴</span>
               </button>
               <button type="button" class="stage-pill-btn" onclick="openHarborMail('redeem')" aria-label="兑换码" title="礼包兑换码">
-                <img src="assets/ui/stage3/mast-redeem.webp" alt="" aria-hidden="true">
+                <img loading="lazy" src="assets/ui/stage3/mast-redeem.webp" alt="" aria-hidden="true">
                 <span>兑换码</span>
               </button>
               <button type="button" class="stage-pill-btn stage-switch-btn" onclick="openHomeMascotPicker(this)" aria-haspopup="dialog" aria-label="切换看板少女" title="切换看板少女">
-                <img src="assets/ui/stage3/mascot-switch.webp" alt="" aria-hidden="true">
+                <img loading="lazy" src="assets/ui/stage3/mascot-switch.webp" alt="" aria-hidden="true">
                 <span>换看板</span>
               </button>
             </div>
@@ -209,7 +212,7 @@
           <div class="mascot-showcase" id="home-mascot-showcase" data-rarity="SSR">
             <button type="button" class="mascot-nav-arrow is-prev" onclick="cycleHomeMascot(-1)" aria-label="上一位看板伙伴" title="上一位">‹</button>
             <button type="button" class="mascot-standee-btn" id="home-mascot-standee-btn" onclick="cycleHomeMascotLine()" aria-label="点击互动切换台词">
-              <img class="mascot-standee-img" id="home-mascot-img" src="content/cards/c04/assets/portrait-cut.webp" alt="">
+              <img loading="lazy" class="mascot-standee-img" id="home-mascot-img" src="content/cards/c04/assets/portrait-cut.webp" alt="">
             </button>
             <button type="button" class="mascot-nav-arrow is-next" onclick="cycleHomeMascot(1)" aria-label="下一位看板伙伴" title="下一位">›</button>
             <div class="mascot-speech" id="home-mascot-speech" role="status" aria-live="polite">星霜夜航已就绪，船长，今晚驶向哪片星海？</div>
@@ -233,15 +236,15 @@
         <div class="harbor-home home-command-deck">
           <div class="harbor-today home-todo-strip" aria-label="今日待领与快捷提醒">
             <button class="todo-capsule" type="button" data-nav="page-captain" aria-label="每日任务与体力" aria-describedby="captain-summary">
-              <img src="assets/ui/stage2/nav-supply.webp" alt="" aria-hidden="true">
+              <img loading="lazy" src="assets/ui/stage2/nav-supply.webp" alt="" aria-hidden="true">
               <span class="todo-copy"><b>日常航务</b><small id="captain-summary">今日航务待同步</small></span>
             </button>
             <button class="todo-capsule" type="button" data-home-chests onclick="openVoyageChests(this)" aria-label="副本星级宝箱" aria-describedby="home-chest-progress">
-              <img src="assets/ui/stage3/todo-chests.webp" alt="" aria-hidden="true">
+              <img loading="lazy" src="assets/ui/stage3/todo-chests.webp" alt="" aria-hidden="true">
               <span class="todo-copy"><b>星级宝箱</b><small id="home-chest-progress">章节星级奖励</small></span>
             </button>
             <button class="todo-capsule" type="button" data-nav="page-festival" aria-label="港口活动" aria-describedby="home-festival-today">
-              <img src="assets/ui/stage3/todo-festival.webp" alt="" aria-hidden="true">
+              <img loading="lazy" src="assets/ui/stage3/todo-festival.webp" alt="" aria-hidden="true">
               <span class="todo-copy"><b>庆典集章</b><small id="home-festival-today">本周日历 · 集章奖励</small></span>
             </button>
           </div>
@@ -257,11 +260,11 @@
               <div id="home-multi-slot" class="portal-multi-slot"></div>
               <div class="portal-quick-links">
                 <button type="button" class="portal-mini-btn" onclick="openVoyage('resources')">
-                  <img src="assets/ui/stage3/quick-resource.webp" alt="" aria-hidden="true">
+                  <img loading="lazy" src="assets/ui/stage3/quick-resource.webp" alt="" aria-hidden="true">
                   <span>资源副本</span>
                 </button>
                 <button type="button" class="portal-mini-btn" id="home-growth-quick" data-nav="page-growth">
-                  <img src="assets/ui/stage3/quick-growth.webp" alt="" aria-hidden="true">
+                  <img loading="lazy" src="assets/ui/stage3/quick-growth.webp" alt="" aria-hidden="true">
                   <span>成长契约</span>
                 </button>
               </div>
@@ -289,7 +292,7 @@
                   <h3>召唤少女</h3>
                   <p id="home-summon-pity">SSR 90 抽硬保底 · 十连必出 SR</p>
                 </div>
-                <img class="portal-summon-avatar" id="home-summon-thumb" src="content/cards/c04/assets/portrait.webp" alt="">
+                <img loading="lazy" class="portal-summon-avatar" id="home-summon-thumb" src="content/cards/c04/assets/portrait.webp" alt="">
               </div>
               <div class="portal-summon-btns">
                 <button type="button" class="portal-hall-cta" data-nav="page-gacha" data-home-pool="heroes"><span class="ui-art" data-art="astrolabe" aria-hidden="true"></span><span>前往召唤 ›</span></button>
@@ -307,9 +310,10 @@
 
     </section>
 
-    <section class="page social-page" id="page-shop">
-      <div class="social-heading"><div><p class="social-kicker">星霜补给站</p><h2>补给商店</h2><p>个人库存 · 每天北京时间 09:00、14:00、21:00 补货</p></div><button class="gbtn gbtn-sm" data-nav="page-bag"><span>查看背包</span></button></div>
-      <div id="shop-body" aria-live="polite"></div>
+    <section class="page" id="page-shop" aria-label="星霜补给站">
+      <div class="sky-backdrop" aria-hidden="true"><span class="sky-orb sky-orb-a"></span><span class="sky-orb sky-orb-b"></span><span class="sky-orb sky-orb-c"></span></div>
+      <div id="shop-body"></div>
+      <div id="market-item-tip" role="tooltip" hidden></div>
     </section>
 
     <section class="page social-page" id="page-arena">
@@ -341,10 +345,10 @@
       <div id="artifact-draw" hidden></div>
       <div id="gacha-banner">
         <div class="gb-stage-veil" aria-hidden="true"></div>
-        <img class="gb-standee" id="gacha-banner-art" src="content/cards/c04/assets/portrait-cut.webp" alt="卡池立绘">
+        <img loading="lazy" class="gb-standee" id="gacha-banner-art" src="content/cards/c04/assets/portrait-cut.webp" alt="卡池立绘">
         <div class="gb-top-actions">
           <button type="button" class="ui-rule-trigger" onclick="openGachaRatesModal(this)" aria-haspopup="dialog">
-            <img src="assets/ui/stage2/hud-rule-book.webp" alt="" aria-hidden="true">
+            <img loading="lazy" src="assets/ui/stage2/hud-rule-book.webp" alt="" aria-hidden="true">
             <span>概率与奖池</span>
           </button>
         </div>
@@ -374,7 +378,7 @@
           <h2>出战编队与伙伴培养</h2>
         </div>
         <div class="squad-heading-actions">
-          <button type="button" class="gbtn gbtn-sm gbtn-primary" onclick="openWorkshop(SAVE.squad[0] || Object.keys(SAVE.girls).find(k => SAVE.girls[k]?.star) || 'c01')"><img class="btn-inline-ic" src="assets/gen/ui-loadout.webp" alt=""><span>进入培养舱</span></button>
+          <button type="button" class="gbtn gbtn-sm gbtn-primary" onclick="openWorkshop(SAVE.squad[0] || Object.keys(SAVE.girls).find(k => SAVE.girls[k]?.star) || 'c01')"><img loading="lazy" class="btn-inline-ic" src="assets/gen/ui-loadout.webp" alt=""><span>进入培养舱</span></button>
           <button type="button" class="gbtn gbtn-sm" onclick="openCodex()"><span class="ui-art" data-art="codex" aria-hidden="true"></span><span>伙伴图鉴</span></button>
         </div>
       </div>
@@ -440,7 +444,10 @@
 
     <section class="page" id="page-adventure" aria-label="冒险之路"><div id="adventure-body"></div></section>
     <section class="page social-page harbor-page" id="page-tower" aria-label="试炼之塔"><div id="tower-body"></div></section>
-    <section class="page social-page harbor-page" id="page-bounty" aria-label="赏金竞技场"><div id="bounty-body"></div></section>
+    <section class="page" id="page-bounty" aria-label="赏金竞技场">
+      <div class="arena-backdrop" aria-hidden="true"><div class="arena-backdrop-art"></div><div class="arena-backdrop-aura"></div><div class="arena-backdrop-stars"></div><div class="arena-backdrop-vignette"></div></div>
+      <div id="bounty-body"></div>
+    </section>
     <section class="page social-page harbor-page" id="page-guildwar" aria-label="公会战"><div id="guildwar-body"></div></section>
     <section class="page social-page harbor-page" id="page-captain" aria-label="船长日志">
       <div class="harbor-heading"><div><p>星霜港航务署</p><h2>船长日志</h2></div><button type="button" class="harbor-link" data-nav="page-festival">活动日历 ›</button></div>
@@ -492,25 +499,106 @@
       <div id="battle-transport" hidden aria-hidden="true" aria-label="战报播放控制">
         <div class="battle-transport-group"><button type="button" id="battle-pause" onclick="toggleBattlePause()">暂停</button><button type="button" id="battle-step" onclick="stepBattle()">单步</button></div>
         <span class="battle-round">回合 <b id="battle-round">0</b></span>
-        <div class="battle-transport-group" aria-label="播放速度"><button type="button" data-battle-speed="1" onclick="setBattleSpeed(1)" aria-pressed="true">1×</button><button type="button" data-battle-speed="2" onclick="setBattleSpeed(2)" aria-pressed="false">2×</button><button type="button" data-battle-speed="4" onclick="setBattleSpeed(4)" aria-pressed="false">4×</button><button type="button" id="battle-skip" onclick="skipBattlePlayback()">跳过演出</button></div>
+        <div class="battle-transport-group" aria-label="播放速度"><button type="button" data-battle-speed="1" onclick="setBattleSpeed(1)" aria-pressed="true">1×</button><button type="button" data-battle-speed="2" onclick="setBattleSpeed(2)" aria-pressed="false">2×</button><button type="button" data-battle-speed="4" onclick="setBattleSpeed(4)" aria-pressed="false">4×</button></div>
+      </div>
+      <div class="battle-report-tools" aria-label="战报工具">
+        <span id="battle-report-status" role="status"></span>
+        <button type="button" id="battle-log-toggle" aria-controls="battle-log" aria-expanded="false" onclick="toggleBattleLog()">战报</button>
+        <button type="button" id="battle-skip" onclick="skipBattlePlayback()">跳过演出</button>
+        <button type="button" id="battle-result-open" hidden onclick="openBattleResult()">查看结算</button>
       </div>
       <div id="battle-scene">
-        <div class="scene-bg" id="scene-bg"></div>
-        <div class="scene-shade"></div>
-        <div class="side allies" id="side-ally" aria-label="我方：前排一至三，后排四至六"></div>
-        <div class="side enemies" id="side-enemy" aria-label="敌方阵容"></div>
-        <div id="fx-layer"></div>
-        <div id="scene-flash" class="hidden"></div>
-        <div id="wave-title" class="hidden"></div>
-        <div id="skill-banner" class="hidden"></div>
-        <div class="battle-scene-controls" aria-label="战斗控制">
-          <button type="button" id="battle-speed-cycle" onclick="cycleBattleSpeed()" aria-label="战斗速度 1 倍，点击切换为 2 倍" title="切换战斗速度">1×</button>
-          <button type="button" id="battle-menu-open" onclick="openBattleMenu()" aria-label="暂停战斗" aria-haspopup="dialog" aria-controls="battle-menu" title="暂停战斗"><span class="ui-art" data-art="pause" aria-hidden="true"></span></button>
+        <div id="battle-stage">
+          <div class="scene-bg" id="scene-bg"></div>
+          <div class="scene-shade"></div>
+          <div class="scene-mist" aria-hidden="true"></div>
+          <div class="side allies" id="side-ally" role="group" aria-label="我方阵容"></div>
+          <div class="side enemies" id="side-enemy" role="group" aria-label="敌方阵容"></div>
+          <div id="fx-layer"></div>
+          <canvas id="vfx-canvas" aria-hidden="true"></canvas>
         </div>
-        <div id="battle-turn-track"><span hidden>行动顺序</span><div id="battle-turn-order" aria-label="行动顺序"></div><small id="battle-turn-progress" hidden></small><button type="button" id="battle-log-toggle" hidden aria-controls="battle-log" aria-expanded="false" onclick="toggleBattleLog()">战报</button></div>
+
+        <canvas id="vfx-screen-canvas" aria-hidden="true"></canvas>
+        <div class="replay-float-bar" id="bounty-replay-bar" hidden aria-label="赏金战报操作">
+          <span class="rfb-badge">赏金战报</span><strong id="bounty-replay-title"></strong>
+          <div class="rfb-actions"><button type="button" onclick="skipBattlePlayback()">跳过演出</button><button type="button" class="rfb-exit" onclick="leaveActivityReplay()">返回竞技场</button></div>
+        </div>
+        <div id="scene-flash" class="hidden" aria-hidden="true"></div>
+        <div id="wave-title" class="hidden"></div>
+        <div id="skill-banner" class="hidden" aria-hidden="true"></div>
+
+        <div class="battle-stage-hud" aria-label="战况信息">
+          <div class="hud-stage-plate">
+            <span class="hud-seal" aria-hidden="true">战</span>
+            <div class="hud-stage-meta">
+              <strong class="hud-stage-name"></strong>
+              <div class="hud-stage-sub">
+                <span>波次 <b id="battle-hud-wave">1/1</b></span>
+                <span class="hud-wave-pips" id="hud-wave-pips" aria-hidden="true"></span>
+                <span>第 <b id="battle-hud-round">0</b> 回合</span>
+              </div>
+            </div>
+          </div>
+          <div class="hud-elem-wheel" title="属性克制：焰克木、木克水、水克焰；星暗互克">
+            <i style="--ec: #ff6454">焰</i><em>▸</em><i style="--ec: #5cd882">木</i><em>▸</em><i style="--ec: #52b6ff">水</i>
+          </div>
+        </div>
+
+        <div id="boss-hud" hidden aria-label="首领状态">
+          <div class="boss-medallion">
+            <img loading="lazy" class="boss-avatar" alt="" />
+            <span class="boss-elem" style="--ec: #43d6cc">时</span>
+          </div>
+          <div class="boss-bars-wrap">
+            <div class="boss-header">
+              <strong class="boss-name"></strong>
+              <span class="boss-title">终末首领 · BOSS</span>
+              <span class="boss-hp-num">0 / 0</span>
+              <span class="boss-layers">×3</span>
+            </div>
+            <div class="boss-hp-track">
+              <div class="boss-hp-trail" style="width: 100%"></div>
+              <div class="boss-hp-fill" style="width: 100%"></div>
+              <div class="boss-hp-shield" style="width: 0%"></div>
+              <div class="boss-hp-ticks" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+            </div>
+            <div class="boss-rage-row">
+              <span class="boss-rage-label">绝技蓄力</span>
+              <div class="boss-rage-track"><div class="boss-rage-fill" style="width: 0%"></div></div>
+            </div>
+            <div class="boss-states"></div>
+          </div>
+        </div>
+
+        <div class="battle-scene-controls" role="group" aria-label="战场控制">
+          <div class="auto-badge" title="战斗演出状态">
+            <span class="auto-ring" aria-hidden="true"></span>
+            <b class="auto-badge-text">自动</b>
+          </div>
+          <button type="button" id="battle-sound-toggle" onclick="toggleBattleSound()" aria-pressed="true" aria-label="关闭战斗音效" title="音效已开启，点击静音">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path class="snd-wave" d="M15.5 8.5a5 5 0 0 1 0 7M18.2 6a8.5 8.5 0 0 1 0 12" />
+              <path class="snd-body" d="M4 9.5h4l4.5-4v13L8 14.5H4z" />
+            </svg>
+          </button>
+          <button type="button" id="battle-speed-cycle" onclick="cycleBattleSpeed()" title="切换战斗速度">1×</button>
+          <button type="button" id="battle-menu-open" onclick="openBattleMenu()" title="战斗菜单" aria-label="战斗菜单" aria-haspopup="dialog" aria-controls="battle-menu"><span aria-hidden="true">Ⅱ</span></button>
+        </div>
+
+        <div id="battle-turn-track">
+          <div class="turn-rail-head" aria-hidden="true">速攻</div>
+          <div class="turn-rail-spine" aria-hidden="true"></div>
+          <div id="battle-turn-order" aria-label="行动顺序"></div>
+          <small id="battle-turn-progress" hidden></small>
+          <div class="turn-rail-foot" aria-hidden="true">出手</div>
+        </div>
+
+        <div id="combo-counter" class="hidden" aria-live="off"></div>
+        <div id="actor-dock" aria-label="当前行动角色"></div>
+        <div id="skill-deck" aria-label="技能面板"></div>
         <div id="battle-menu" hidden role="dialog" aria-modal="true" aria-labelledby="battle-menu-title" aria-describedby="battle-menu-status" tabindex="-1">
           <div class="battle-menu-card">
-            <span class="battle-menu-mark" aria-hidden="true">Ⅱ</span>
+            <span class="battle-menu-mark" aria-hidden="true">休</span>
             <h2 id="battle-menu-title">战斗暂停</h2>
             <p id="battle-menu-status" role="status" aria-live="polite">休息一下，准备好再继续。</p>
             <div class="battle-menu-actions">
@@ -520,7 +608,7 @@
           </div>
         </div>
       </div>
-      <div id="battle-log" hidden aria-hidden="true" role="log" aria-label="战斗记录" aria-live="off"><span class="bl-tag">战报</span><div class="bl-lines" tabindex="0" aria-label="战报历史，可滚动查看"></div></div>
+      <div id="battle-log" hidden aria-hidden="true" role="log" aria-label="战斗记录" aria-live="off"><header><strong>战斗记录</strong><button type="button" onclick="toggleBattleLog()">关闭</button></header><div class="bl-lines" tabindex="0" aria-label="战报历史，可滚动查看"></div></div>
     </section>
 
     <section id="page-cases" class="page"><div class="harbor-heading"><div><p>星霜港调查局</p><h2>异闻调查</h2></div><button type="button" class="harbor-link" data-nav="page-festival">返回活动</button></div><div id="cases-body"></div></section>
@@ -529,7 +617,7 @@
   <aside id="game-directory" class="game-directory" hidden aria-labelledby="directory-title">
     <header>
       <div class="directory-brand">
-        <img src="assets/ui/stage2/hud-launcher.webp" alt="" aria-hidden="true">
+        <img loading="lazy" src="assets/ui/stage2/hud-launcher.webp" alt="" aria-hidden="true">
         <div>
           <small>QUICK LAUNCHER</small>
           <h2 id="directory-title">星霜快跳导览</h2>
@@ -539,8 +627,8 @@
     </header>
     <div class="quick-launcher-grid" role="group" aria-label="九宫格快捷直达">
       <button type="button" class="ql-tile" onclick="quickLaunchPage('page-shop')"><span class="ui-art" data-art="shop" aria-hidden="true"></span><b>补给商店</b><small>定时补货</small></button>
-      <button type="button" class="ql-tile" onclick="quickLaunchPage('page-fleet')"><span class="ui-art" data-art="guild" aria-hidden="true"></span><b>公会驻地</b><small>捐献 · 首领</small></button>
-      <button type="button" class="ql-tile" data-nav="page-codex"><span class="ui-art" data-art="codex" aria-hidden="true"></span><b>人物图鉴</b><small>名册 · 合成</small></button>
+      <button type="button" class="ql-tile" data-nav="page-bounty"><img loading="lazy" class="ui-art" src="assets/ui/module-replica/bounty/crest-bounty-arena.png" alt=""><b>赏金竞技场</b><small>每日淘汰赛</small></button>
+      <button type="button" class="ql-tile" onclick="openVoyage('resources')"><img loading="lazy" src="assets/ui/stage3/quick-resource.webp" alt=""><b>资源副本</b><small>日常 · 试炼</small></button>
       <button type="button" class="ql-tile" data-nav="page-tower"><span class="ui-art" data-art="tower" aria-hidden="true"></span><b>试炼之塔</b><small>500 层登临</small></button>
       <button type="button" class="ql-tile" data-nav="page-arena"><span class="ui-art" data-art="arena" aria-hidden="true"></span><b>演武竞技</b><small>天梯 · 匹配</small></button>
       <button type="button" class="ql-tile" data-nav="page-adventure"><span class="ui-art" data-art="adventure" aria-hidden="true"></span><b>冒险之路</b><small>探索 · 商店</small></button>
@@ -554,7 +642,6 @@
         <div class="game-tree-chips">
           <button type="button" data-nav="page-arena" data-arena-mode="queue">匹配对战</button>
           <button type="button" data-nav="page-modes">远征与每周协作</button>
-          <button type="button" data-nav="page-bounty">赏金竞技场（三队）</button>
           <button type="button" data-nav="page-guildwar">公会战与资源岛</button>
         </div>
       </details>
@@ -573,27 +660,27 @@
   <!-- 底部导航（5 主 Tab + 快跳导览） -->
   <nav id="navbar" aria-label="主导航">
     <button id="directory-toggle" type="button" class="directory-toggle" aria-label="导览" aria-controls="game-directory" aria-expanded="false" onclick="toggleGameDirectory(this)">
-      <img class="nav-ic" src="assets/ui/stage2/hud-launcher.webp" alt="" aria-hidden="true">
+      <img loading="lazy" class="nav-ic" src="assets/ui/stage2/hud-launcher.webp" alt="" aria-hidden="true">
       <span class="nav-caption">导览</span>
     </button>
     <button class="nav-btn active" data-nav="page-home" aria-label="港湾" aria-current="page">
-      <img class="nav-ic" src="assets/ui/stage2/nav-harbor.webp" alt="" aria-hidden="true">
+      <img loading="lazy" class="nav-ic" src="assets/ui/stage2/nav-harbor.webp" alt="" aria-hidden="true">
       <span class="nav-caption">港湾</span>
     </button>
     <button class="nav-btn" data-nav="page-squad" aria-label="伙伴">
-      <img class="nav-ic" src="assets/ui/stage2/nav-partners.webp" alt="" aria-hidden="true">
+      <img loading="lazy" class="nav-ic" src="assets/ui/stage2/nav-partners.webp" alt="" aria-hidden="true">
       <span class="nav-caption">伙伴</span>
     </button>
     <button class="nav-btn" data-nav="page-gacha" aria-label="召唤">
-      <img class="nav-ic" src="assets/ui/stage2/nav-summon.webp" alt="" aria-hidden="true">
+      <img loading="lazy" class="nav-ic" src="assets/ui/stage2/nav-summon.webp" alt="" aria-hidden="true">
       <span class="nav-caption">召唤</span>
     </button>
     <button class="nav-btn" data-nav="page-stage" aria-label="出航">
-      <img class="nav-ic" src="assets/ui/stage2/nav-voyage.webp" alt="" aria-hidden="true">
+      <img loading="lazy" class="nav-ic" src="assets/ui/stage2/nav-voyage.webp" alt="" aria-hidden="true">
       <span class="nav-caption">出航</span>
     </button>
     <button class="nav-btn" data-nav="page-captain" aria-label="补给">
-      <img class="nav-ic" src="assets/ui/stage2/nav-supply.webp" alt="" aria-hidden="true">
+      <img loading="lazy" class="nav-ic" src="assets/ui/stage2/nav-supply.webp" alt="" aria-hidden="true">
       <span class="nav-caption">补给</span>
       <small class="nav-dot" id="nav-supply-badge" hidden aria-hidden="true"></small>
     </button>
@@ -617,32 +704,33 @@
 
 </div>
 
-<script src="frontend/js/core/config.js?v=caeab34a6c71"></script>
-<script src="frontend/js/core/store.js?v=2ea6eb2bf2a3"></script>
+<script src="frontend/js/core/config.js?v=ace06dba32b9"></script>
+<script src="frontend/js/core/store.js?v=9748fec9caa5"></script>
 <script src="frontend/js/data/data.js?v=fa5cec63c971"></script>
 <script src="frontend/js/data/migration.js?v=c62d6a3659a0"></script>
 <script src="frontend/js/data/monster-sequences.js?v=6e7beeb1b534"></script>
 <script src="frontend/js/features/voyage/migration-ui.js?v=cf4e379ccdc2"></script>
-<script src="frontend/js/shared/ui.js?v=90fa48da7a3b"></script>
-<script src="frontend/js/shared/ui-sequences.js?v=66e3caa4e59e"></script>
+<script src="frontend/js/shared/ui.js?v=95ee975193bd"></script>
+<script src="frontend/js/shared/ui-sequences.js?v=156fefa56fb5"></script>
 <script src="frontend/js/shared/sunlit-art.js?v=a317b22ecf79"></script>
-<script src="frontend/js/shared/item-icon-data.js?v=0a081b79df6d"></script>
-<script src="frontend/js/shared/item-icons.js?v=5fe37e222a4b"></script>
+<script src="frontend/js/shared/item-icon-data.js?v=476370b853f6"></script>
+<script src="frontend/js/shared/item-icons.js?v=d712c87ca9f6"></script>
 <script src="frontend/js/shared/reward-chests.js?v=f814801dd6cb"></script>
-<script src="frontend/js/shared/choice-chests.js?v=a9ad44dc2fcb"></script>
+<script src="frontend/js/shared/choice-chests.js?v=d4ddf2edb3ee"></script>
 <script src="frontend/js/features/collection/codex-data.js?v=3dbf0b62f8fb"></script>
 <script src="frontend/js/features/collection/codex-effects.js?v=75371f3ea3bf"></script>
 <script src="frontend/js/features/collection/codex.js?v=aac2b9063a64"></script>
-<script src="frontend/js/features/economy/market.js?v=ad983a14db79"></script>
-<script src="frontend/js/features/arena/ladder.js?v=445afe26c474"></script>
+<script src="frontend/js/features/economy/market-view.js?v=91b5f16894db"></script>
+<script src="frontend/js/features/economy/market.js?v=88c2bdad1a80"></script>
+<script src="frontend/js/features/arena/ladder.js?v=820fdec071cd"></script>
 <script src="frontend/js/features/progression/progression.js?v=74427a0dca66"></script>
 <script src="frontend/js/features/progression/awakening-preview.js?v=4d36024b2311"></script>
 <script src="frontend/js/features/progression/dual-wings.js?v=a16617e3a430"></script>
 <script src="frontend/js/features/progression/friends.js?v=c4c89246424f"></script>
 <script src="frontend/js/features/progression/gems.js?v=6132f920aefa"></script>
-<script src="frontend/js/features/progression/chips-v4.js?v=e6396de95483"></script>
+<script src="frontend/js/features/progression/chips-v4.js?v=0dd07825ae68"></script>
 <script src="frontend/js/features/progression/curios.js?v=37a5fcb7c057"></script>
-<script src="frontend/js/features/progression/atelier.js?v=ca17ad679d9f"></script>
+<script src="frontend/js/features/progression/atelier.js?v=b35c9acea693"></script>
 <script src="frontend/js/features/progression/training.js?v=d22092ba21b7"></script>
 <script src="frontend/js/features/progression/experience.js?v=fa9c6f38bb80"></script>
 <script src="frontend/js/features/progression/vigil.js?v=8c5cfbc26647"></script>
@@ -651,31 +739,33 @@
 <script src="frontend/js/features/activities/dispatch.js?v=6f85596bd2e5"></script>
 <script src="frontend/js/features/progression/carry.js?v=1bbf905ecf90"></script>
 <script src="frontend/js/features/activities/world.js?v=0fd8dfa317ed"></script>
-<script src="frontend/js/features/progression/workshop.js?v=d57276888ec1"></script>
+<script src="frontend/js/features/progression/workshop.js?v=3207df4dd7fd"></script>
 <script src="frontend/js/features/activities/harbor-duty.js?v=3ee2f3436ba4"></script>
 <script src="frontend/js/features/battle/monster-motion.js?v=96d00c1fb0ab"></script>
-<script src="frontend/js/features/battle/battle-motion.js?v=191ec3d9f84c"></script>
-<script src="frontend/js/features/battle/battle.js?v=2c07ca09418b"></script>
+<script src="frontend/js/features/battle/battle-sfx.js?v=569671c351d3"></script>
+<script src="frontend/js/features/battle/battle-vfx.js?v=492a2efab3e2"></script>
+<script src="frontend/js/features/battle/battle-motion.js?v=9b6795260112"></script>
+<script src="frontend/js/features/battle/battle.js?v=d64920d88b1f"></script>
 <script src="frontend/js/features/activities/festival.js?v=42334318b4a9"></script>
-<script src="frontend/js/features/harbor/captain.js?v=cfd5e1a5b501"></script>
+<script src="frontend/js/features/harbor/captain.js?v=0f923a90daeb"></script>
 <script src="frontend/js/features/voyage/voyage-map.js?v=3774258df87e"></script>
-<script src="frontend/js/features/voyage/voyage.js?v=ff7f784d742c"></script>
-<script src="frontend/js/features/rankings/rankings.js?v=db7d1756f286"></script>
-<script src="frontend/js/features/harbor/fleet.js?v=8d0c1b9e0204"></script>
-<script src="frontend/js/features/harbor/mail.js?v=0b77e802e87e"></script>
+<script src="frontend/js/features/voyage/voyage.js?v=0733c0c3a451"></script>
+<script src="frontend/js/features/rankings/rankings.js?v=76b600c17d6e"></script>
+<script src="frontend/js/features/harbor/fleet.js?v=9e340c1c465b"></script>
+<script src="frontend/js/features/harbor/mail.js?v=00fbaf1bdf31"></script>
 <script src="frontend/js/features/collection/card-exchange.js?v=f21e2d0bf122"></script>
 <script src="frontend/js/features/activities/adventure.js?v=113ece9b7e52"></script>
 <script src="frontend/js/features/activities/tower-scene.js?v=4db93316a91f"></script>
-<script src="frontend/js/features/activities/tower.js?v=c9dd8489eb2e"></script>
-<script src="frontend/js/features/activities/bounty.js?v=2778ac4fce4f"></script>
+<script src="frontend/js/features/activities/tower.js?v=fd0bb7c962ca"></script>
+<script src="frontend/js/features/activities/bounty.js?v=90b6ccfcbca4"></script>
 <script src="frontend/js/features/activities/guildwar.js?v=b2a23eb53a85"></script>
-<script src="frontend/js/features/progression/reform.js?v=2db1e16b88bc"></script>
+<script src="frontend/js/features/progression/reform.js?v=daf402f8e88e"></script>
 <script src="frontend/js/features/progression/gold-draw.js?v=09ccba0569d2"></script>
-<script src="frontend/js/shared/formation-drag.js?v=b7d86d4acef8"></script>
+<script src="frontend/js/shared/formation-drag.js?v=50a9134153ff"></script>
 <script src="frontend/js/features/progression/workshop-overlays.js?v=dc531901068c"></script>
-<script src="frontend/js/features/collection/bag-reference.js?v=ca8ea0982ed7"></script>
+<script src="frontend/js/features/collection/bag-reference.js?v=e99e921ce517"></script>
 <script src="frontend/js/features/progression/summon-reference.js?v=cc604e936a80"></script>
-<script src="frontend/js/core/main.js?v=cf5734af1ab5"></script>
+<script src="frontend/js/core/main.js?v=7c5c56fded04"></script>
 <div id="ws-submodal-mask" class="ws-submodal-mask hidden" role="dialog" aria-modal="true" aria-labelledby="ws-submodal-title"><div id="ws-submodal" class="ws-submodal-card" tabindex="-1"></div></div>
 </body>
 </html>

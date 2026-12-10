@@ -17,6 +17,7 @@ const SITE = {
     tower:     "/api/user/gacha/tower",
     activityReplay: "/api/user/gacha/competition/replay",
     action:    "/api/user/gacha/action",       // POST 操作意图，服务端计算并写入数据库
+    actionReceipt: "/api/user/gacha/action/receipt",
     start:     "/api/user/gacha/run/start",    // POST {stage, request_id} -> 服务器战报
     finish:    "/api/user/gacha/run/finish",   // POST {run_id, abandon?}，不上传星级或奖励
     warehouse: "/api/user/gacha/warehouse",    // GET  倍率卡仓库
@@ -35,6 +36,7 @@ const SITE = {
   // 站点额度口径：1E = 500,000 quota
   quotaPerE: 500000,
   requestTimeoutMs: 8000,
+  actionTimeoutMs: 35000,
   loginUrl: "/sign-in",
   warehouseUrl: "/warehouse",
 };

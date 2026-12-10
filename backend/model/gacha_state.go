@@ -82,6 +82,7 @@ type GachaGameState struct {
 	ModeSquads             map[string][]string         `json:"mode_squads,omitempty"`
 	ReformEdition          int                         `json:"reform_edition,omitempty"`
 	previousReform         bool
+	previousStarGrowth     bool
 	CardInvestmentEdition  int               `json:"card_investment_edition,omitempty"`
 	SummonChests           int               `json:"summon_chests,omitempty"`
 	Mailbox                *GachaMailbox     `json:"mailbox,omitempty"`

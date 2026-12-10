@@ -29,6 +29,7 @@ func RegisterGachaRoutes(selfRoute *gin.RouterGroup) {
 	selfRoute.GET("/gacha/bounty/replay", middleware.DisableCache(), controller.GetGachaBountyReplay)
 	selfRoute.GET("/gacha/competition/replay", middleware.DisableCache(), controller.GetGachaActivityReplay)
 	selfRoute.POST("/gacha/action", middleware.UserBurstRateLimit("gacha-action", 60, 60), controller.ApplyGachaAction)
+	selfRoute.POST("/gacha/action/receipt", middleware.DisableCache(), middleware.UserBurstRateLimit("gacha-receipt", 60, 60), controller.GetGachaActionReceipt)
 	selfRoute.POST("/gacha/run/start", middleware.UserBurstRateLimit("gacha-run-start", 30, 60), controller.StartGachaRun)
 	selfRoute.POST("/gacha/run/finish", controller.FinishGachaRun)
 	selfRoute.GET("/gacha/warehouse", middleware.DisableCache(), controller.GetGachaWarehouse)

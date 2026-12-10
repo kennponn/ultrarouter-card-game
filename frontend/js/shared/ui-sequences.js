@@ -268,7 +268,7 @@ function playRewardReceipt(action, receipt, context = {}) {
     "summon_chest", "world_chest", "world_rank", "mail_claim", "mail_claim_all",
     "festival_claim", "daily_permits", "daily_contract_claim", "weekly_claim",
     "seven_claim", "mainline_claim", "tower_chest", "battle_loot",
-    "tower_sweep", "use_stamina_pack", "guildwar_claim", "guild_task_claim",
+    "tower_sweep", "use_stamina_pack", "use_gold_pouch", "guildwar_claim", "guild_task_claim",
     "guild_raid_claim", "guild_weekly_claim", "dispatch_claim", "bounty_claim",
     "guild_activity_claim", "guild_claim", "guild_mission_claim", "guild_supply_claim",
     "contract_letter_claim", "contract_triple_claim", "dispatch_contract_claim",
@@ -286,8 +286,11 @@ function playRewardReceipt(action, receipt, context = {}) {
   if (!items.length && !drops.length) return;
   const entry = {title, items, drops: drops.length ? drops : items.length ? [] : ['奖励已到账，请在对应玩法查看领取记录。']};
   if (rewardReceiptBatch?.epoch === Store.sessionEpoch && rewardReceiptBatch.owner === Store.authUserId) rewardReceiptBatch.entries.push(entry);
-  // Gold has its own reel reveal and receipt dialog, styled with the same glow.
-  else recordRewardReceipt(entry,action !== 'gold_draw' && (!context.page || context.page === document.body.dataset.page));
+  else {
+    // These views already present the confirmed result, including the shopkeeper's pack receipt.
+    const displayed = action === 'gold_draw' || action === 'battle_loot' || (action === 'use_stamina_pack' && context.page === 'page-shop');
+    recordRewardReceipt(entry, !displayed && (!context.page || context.page === document.body.dataset.page));
+  }
 }
 
 document.addEventListener('keydown', event => {

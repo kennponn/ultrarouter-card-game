@@ -4,18 +4,14 @@ package model
 // Player stats and equipped identities are built here from the locked server
 // snapshot. No client script, seed, stat block or battle result is accepted.
 import (
-	"bytes"
-	"context"
 	cryptorand "crypto/rand"
 	_ "embed"
 	"encoding/binary"
 	"errors"
 	"fmt"
 	"math"
-	"os/exec"
 	"slices"
 	"strings"
-	"time"
 
 	"github.com/QuantumNous/new-api/common"
 )
@@ -67,6 +63,8 @@ var gachaTowerDesign = func() GachaTowerDesign {
 	}
 	return GachaTowerDesign{Version: raw.Version, Difficulty: raw.Difficulty, Blessings: raw.Blessings, Routes: raw.Routes, Floors: raw.Floors, Scripts: raw.Scripts}
 }()
+
+var gachaTowerWorkerScripts = encodeGachaWorkerScripts(gachaTowerDesign.Scripts)
 
 func towerRouteChoice(t *GachaTowerState, item string) error {
 	parts := strings.Split(item, ":")
@@ -172,11 +170,12 @@ func simulateTowerRuntime(t *GachaTowerState) (*GachaBattleReport, error) {
 		if err != nil {
 			return nil, err
 		}
-		rows[fmt.Sprint(u.Slot)] = row
 		nativeRow, err := u.runtimeRow()
 		if err != nil {
 			return nil, err
 		}
+		row["starGrowth"] = nativeRow["starGrowth"]
+		rows[fmt.Sprint(u.Slot)] = row
 		native = append(native, nativeRow)
 	}
 	var seed [4]byte
@@ -184,26 +183,15 @@ func simulateTowerRuntime(t *GachaTowerState) (*GachaBattleReport, error) {
 		return nil, err
 	}
 	request := map[string]any{"team": t.Locked.Squad, "floor": t.Cleared + 1, "blessing": t.Blessing, "path": t.Path, "seed": binary.LittleEndian.Uint32(seed[:]), "equipment": map[string]any{"ally": rows}, "nativeUnits": native}
-	raw, err := common.Marshal(map[string]any{"scripts": gachaTowerDesign.Scripts, "request": request})
+	if t.Locked.StarGrowth {
+		request["starGrowthRules"] = gachaCultivation.StarGrowth
+	}
+	data, err := runGachaBattleWorker(towerNodeBootstrap, gachaTowerWorkerScripts, request)
 	if err != nil {
 		return nil, err
 	}
-	ctx, cancel := context.WithTimeout(context.Background(), 25*time.Second)
-	defer cancel()
-	select {
-	case towerWorkerSlots <- struct{}{}:
-		defer func() { <-towerWorkerSlots }()
-	case <-ctx.Done():
-		return nil, errors.New("tower runtime busy")
-	}
-	command := exec.CommandContext(ctx, "node", "--max-old-space-size=256", "-e", towerNodeBootstrap)
-	command.Stdin = bytes.NewReader(raw)
-	data, err := command.Output()
-	if err != nil {
-		return nil, errors.New("tower runtime unavailable; check server Node.js 24+ and the embedded runtime")
-	}
 	var report GachaBattleReport
-	if len(data) > 32*1024*1024 || common.Unmarshal(data, &report) != nil || report.Version != 2 || report.Rounds < 1 || report.Rounds > 30 || len(report.Allies) != 6 || len(report.Waves) != 1 || len(report.Waves[0]) != 6 || len(report.Events) == 0 || report.Win && report.TimedOut {
+	if common.Unmarshal(data, &report) != nil || report.Version != 2 || report.Rounds < 1 || report.Rounds > 30 || len(report.Allies) != 6 || len(report.Waves) != 1 || len(report.Waves[0]) != 6 || len(report.Events) == 0 || report.Win && report.TimedOut {
 		return nil, errors.New("invalid tower combat report")
 	}
 	return &report, nil

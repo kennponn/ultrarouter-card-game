@@ -18,7 +18,7 @@ function setup(context) {
   const girls = ["c01","c02","c03"].map(id => ({id,img:`assets/${id}.webp`}));
   Object.assign(browser.window,{SAVE:state,Store:store,BAT:null,GIRLS:girls,GROWTH:{maxLevel:150},toast:text => notices.push(text),nav:page => pages.push(page),requireGame:() => store.ready(),openHarborMail:tab => pages.push(`mail:${tab}`),openFleetRanking:board => pages.push(`rank:${board}`),openVoyage:(port,stage) => { pages.push(`voyage:${port}`); destinations.push(["voyage",port,stage]); },openVoyageChests:() => pages.push("chests"),voyageLedger:() => ({stars:17,maximum:156})});
   const ui = read("frontend/js/shared/ui.js");
-  browser.window.eval(ui.slice(ui.indexOf("function esc("),ui.indexOf("/* ---------- 页面路由"))+ui.slice(ui.indexOf("function showModal("),ui.indexOf("function showPendingAction("))+read("frontend/js/shared/reward-chests.js")+read("frontend/js/features/harbor/captain.js")+`\nfunction renderTopbar(){renderCaptainSummary()}\nwindow.journalTest={renderCaptain,openCaptainProfile,syncCaptainProfile,renderCaptainSummary,captainJournalClick,captainPoints,captainChestReady,captainJournal,captainNavigateTask};renderCaptain();renderCaptainSummary();`);
+  browser.window.eval(ui.slice(ui.indexOf("function esc("),ui.indexOf("/* ---------- 页面路由"))+ui.slice(ui.indexOf("const GAME_RESOURCE_LIMIT"),ui.indexOf("function renderTopbar("))+ui.slice(ui.indexOf("function showModal("),ui.indexOf("function showPendingAction("))+read("frontend/js/shared/reward-chests.js")+read("frontend/js/features/harbor/captain.js")+`\nfunction renderTopbar(){renderCaptainSummary()}\nwindow.journalTest={renderCaptain,openCaptainProfile,syncCaptainProfile,renderCaptainSummary,captainJournalClick,captainPoints,captainChestReady,captainJournal,captainNavigateTask};renderCaptain();renderCaptainSummary();`);
   const api = browser.window.journalTest, document = browser.window.document;
   return {state,store,api,log,calls,notices,pages,destinations,document,window:browser.window,clock:time => { now=Date.parse(time); api.renderCaptain(); api.renderCaptainSummary(); },click:selector => api.captainJournalClick({target:document.querySelector(selector)})};
 }
@@ -152,7 +152,7 @@ test("completed duties unlock dated chests before task claims and never grant as
   await click('[data-captain-visit="equipment"]'); assert.equal(pages.at(-1),"voyage:story");
   for (const task of rules.tasks) log.progress[task.id] = task.target;
   api.renderCaptain(); api.renderCaptainSummary();
-  assert.match(document.querySelector("#captain-chests").textContent,/175\/175/);
+  assert.match(document.querySelector("#captain-chests").textContent,/185\/185/);
   assert.match(document.querySelector("#captain-summary").textContent,/6 个宝箱可领/);
   assert.match(document.querySelector('[data-captain-chest="100"]').parentElement.textContent,/限定券/);
   await click('[data-captain-chest="100"]');

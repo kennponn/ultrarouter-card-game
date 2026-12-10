@@ -425,6 +425,7 @@ func applyGachaTrainingActionWithRandom(state *GachaGameState, intent GachaActio
 	if !gachaCardOwned(own) || !validGachaCardTraining(own) {
 		return ErrGachaCultivationLocked
 	}
+	starFactors := state.starFactors(*intent.GirlID, own)
 	trained := GachaCardTraining{}
 	if own.Training != nil {
 		trained = *own.Training
@@ -445,6 +446,8 @@ func applyGachaTrainingActionWithRandom(state *GachaGameState, intent GachaActio
 		cost := gachaTraining.BreakCost
 		gold = cost.GoldBase + cost.GoldStep*completed
 		ink = cost.InkBase + cost.InkStep*completed + completed*(completed+1)/2
+		gold = gachaStarBreakCost(gold, starFactors)
+		ink = gachaStarBreakCost(ink, starFactors)
 		seals = (completed + 1) / cost.SealInterval
 		var requiredLevel int
 		if trained.Plus < grade.MaxPlus {
@@ -479,7 +482,7 @@ func applyGachaTrainingActionWithRandom(state *GachaGameState, intent GachaActio
 		materialID = material.ID
 		rawGain := stage.Gain * material.GainMultiplier
 		maxLoss := rawGain * material.MaxLossPercent / 100
-		minGain := rawGain - maxLoss
+		minGain := gachaStarEffortGain(rawGain-maxLoss, starFactors)
 		perSession := (gachaTraining.EffortGoldBase + gachaTraining.EffortGoldStep*trained.Stage) * material.GoldMultiplier
 		limit := min((remaining+minGain-1)/minGain, state.Mats[materialID]/stage.Ink, state.Gold/perSession)
 		if limit < 1 {
@@ -502,7 +505,7 @@ func applyGachaTrainingActionWithRandom(state *GachaGameState, intent GachaActio
 				return ErrGachaRunState
 			}
 			loss := roll + 1
-			gain := rawGain - loss
+			gain := gachaStarEffortGain(rawGain-loss, starFactors)
 			converted += gain
 			lost += loss
 			// Redistribute overflow so a full bar never absorbs another session.
@@ -635,7 +638,7 @@ func gachaTrainingBonusesFor(trained *GachaCardTraining, advanced, reform bool) 
 	return steps*rules.BreakPercent + extra, flat
 }
 
-func applyGachaSkillTraining(unit *gachaCombatUnit, trained *GachaCardTraining, advanced bool) {
+func applyGachaSkillTraining(unit *gachaCombatUnit, trained *GachaCardTraining, advanced bool, growth ...gachaStarFactors) {
 	if trained == nil {
 		return
 	}
@@ -647,6 +650,10 @@ func applyGachaSkillTraining(unit *gachaCombatUnit, trained *GachaCardTraining, 
 		normal, rage, passive = min(normal, unit.Level), min(rage, unit.Level), min(passive, unit.Level)
 		normalBonus, rageBonus = float64(normal*rules.NormalBPS)/10000, float64(rage*rules.RageBPS)/10000
 		refund, extra = rage/rules.CastRefundEvery, passive/rules.NormalRageEvery
+	}
+	if len(growth) > 0 {
+		normalBonus *= growth[0].A
+		rageBonus *= growth[0].A
 	}
 	unit.girl.Skills.Normal.Mult *= 1 + normalBonus
 	boost := 1 + rageBonus

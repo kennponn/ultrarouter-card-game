@@ -12,7 +12,7 @@ import (
 )
 
 const GachaArenaDailyLimit = 5
-const gachaPowerVersion = 10
+const gachaPowerVersion = 11
 
 var (
 	ErrGachaShopLimit    = errors.New("personal shop stock is unavailable")

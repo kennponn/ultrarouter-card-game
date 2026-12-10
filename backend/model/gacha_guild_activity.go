@@ -178,7 +178,7 @@ func recordGuildPersonalActivity(state *GachaGameState, kind string, now time.Ti
 }
 
 func recordGuildTrainingAction(state *GachaGameState, action string, now time.Time) error {
-	if slices.Contains([]string{"card_feed", "use_manual", "card_breakthrough", "effort_train", "effort_train_max", "effort_promote", "gear_upgrade", "gear_auto", "gear_star", "weapon_upgrade", "carry_enhance"}, action) {
+	if slices.Contains([]string{"card_feed", "use_manual", "card_breakthrough", "effort_train", "effort_train_max", "effort_promote", "gear_upgrade", "gear_auto", "gear_auto_all", "gear_star", "weapon_upgrade", "carry_enhance"}, action) {
 		return recordGuildPersonalActivity(state, "training", now)
 	}
 	return nil

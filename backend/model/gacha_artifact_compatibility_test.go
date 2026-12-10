@@ -1,7 +1,6 @@
 package model
 
 import (
-	"math"
 	"slices"
 	"testing"
 
@@ -128,76 +127,79 @@ func TestLegacyBasicSpeedAndMixedChipSetThresholds(t *testing.T) {
 	chip, err = newGachaChip("tempo", "red", 1)
 	require.NoError(t, err)
 	flat, bonus := chipItemBonus(chip)
-	require.Equal(t, 1.0, flat["spd"])
+	require.Equal(t, 7.0, flat["spd"])
 	require.Zero(t, bonus["spd"])
 }
 
-func TestExpansionInitialGemStatsAreTenfoldWithoutChangingOriginalFamilies(t *testing.T) {
-	originals := []string{"ruby", "jade", "sapphire", "wind", "amethyst"}
-	for family, f := range gachaGems.Families {
-		require.Equal(t, slices.Contains(originals, family), f.BasicOnly)
-		for grade, q := range gachaGems.Qualities {
-			if f.Core && grade < 3 {
-				continue
-			}
-			item := gemTestItem(t, family, q.ID)
-			flat, _ := gemItemBonus(item)
-			multiplier := 10.0
-			if f.BasicOnly {
-				multiplier = 1
-			}
-			for stat, scale := range f.Flat {
-				require.Equal(t, multiplier*math.Floor(scale*10*q.Base+1e-9), flat[stat], "%s/%s/%s", family, q.ID, stat)
-			}
-		}
-	}
-	for old, fresh := range map[string]string{"ruby": "cinder", "jade": "verdant", "sapphire": "tideglass", "wind": "stormglass", "amethyst": "nightprism"} {
-		oldItem, newItem := gemTestItem(t, old, "blue"), gemTestItem(t, fresh, "blue")
-		oldInitial, _ := gemItemBonus(oldItem)
-		newInitial, _ := gemItemBonus(newItem)
-		oldItem.Level, newItem.Level = 150, 150
-		oldGrown, _ := gemItemBonus(oldItem)
-		newGrown, _ := gemItemBonus(newItem)
-		for stat, value := range oldInitial {
-			require.Equal(t, oldGrown[stat]-value, newGrown[stat]-newInitial[stat], "level growth must stay unchanged")
-		}
-	}
-	item := gemTestItem(t, "cinder", "red")
-	item.Gem.Legacy = 80
-	flat, _ := gemItemBonus(item)
-	require.Equal(t, 880.0, flat["atk"], "860 initial attack plus unchanged 20 legacy credit")
-}
-
-func TestExpansionInitialChipStatsAreTenfoldInEverySlot(t *testing.T) {
-	originals := []string{"edge", "aegis", "tempo"}
-	for family, f := range gachaChips.Families {
-		require.Equal(t, slices.Contains(originals, family), f.BasicOnly)
-		for grade, q := range gachaChips.Qualities {
-			if f.Core && grade < 3 {
-				continue
-			}
-			for slot := 1; slot <= 6; slot++ {
-				item, err := newGachaChip(family, q.ID, slot)
-				require.NoError(t, err)
-				old, err := newGachaChip("edge", q.ID, slot)
-				require.NoError(t, err)
-				flat, _ := chipItemBonus(item)
-				original, _ := chipItemBonus(old)
-				multiplier := 10.0
-				if f.BasicOnly {
-					multiplier = 1
+func TestFixedStatQualityFloorsAcrossFamiliesAndSlots(t *testing.T) {
+	for _, point := range [][2]int{{1, 1}, {2, 1}, {20, 10}, {75, 35}, {150, 60}} {
+		for _, chip := range []bool{false, true} {
+			qualities := make([]string, 0)
+			if chip {
+				for _, q := range gachaChips.Qualities {
+					qualities = append(qualities, q.ID)
 				}
-				for stat, value := range original {
-					require.Equal(t, value*multiplier, flat[stat], "%s/%s/%d/%s", family, q.ID, slot, stat)
+			} else {
+				for _, q := range gachaGems.Qualities {
+					qualities = append(qualities, q.ID)
 				}
 			}
+			previous := gachaGemBonus{}
+			for grade, quality := range qualities {
+				minimum, maximum := gachaGemBonus{}, gachaGemBonus{}
+				keep := func(flat gachaGemBonus) {
+					for stat, value := range flat {
+						if _, ok := minimum[stat]; !ok || value < minimum[stat] {
+							minimum[stat] = value
+						}
+						maximum[stat] = max(maximum[stat], value)
+					}
+				}
+				if chip {
+					for family, f := range gachaChips.Families {
+						if f.Core && grade < 3 {
+							continue
+						}
+						for slot := 1; slot <= 6; slot++ {
+							item, err := newGachaChip(family, quality, slot)
+							require.NoError(t, err)
+							item.Level, item.Rank = point[0], point[1]
+							flat, _ := chipItemBonus(item)
+							keep(flat)
+						}
+					}
+				} else {
+					for family, f := range gachaGems.Families {
+						if f.Core && grade < 3 {
+							continue
+						}
+						item := gemTestItem(t, family, quality)
+						item.Level, item.Rank = point[0], point[1]
+						flat, _ := gemItemBonus(item)
+						keep(flat)
+					}
+				}
+				for stat, value := range minimum {
+					if prior, ok := previous[stat]; ok {
+						require.Greater(t, value, prior, "chip=%v quality=%s level=%d rank=%d stat=%s", chip, quality, point[0], point[1], stat)
+					}
+				}
+				previous = maximum
+			}
 		}
 	}
-	old, err := newGachaChip("edge", "red", 1)
+	low, err := newGachaChip("regen", "white", 1)
 	require.NoError(t, err)
-	old.Level, old.Rank = 150, 30
-	flat, _ := chipItemBonus(old)
-	require.Equal(t, 8822.0, flat["atk"])
+	high, err := newGachaChip("aegis", "orange", 1)
+	require.NoError(t, err)
+	a, _ := chipItemBonus(low)
+	b, _ := chipItemBonus(high)
+	require.Equal(t, 120.0, a["atk"])
+	require.Equal(t, 720.0, b["atk"])
+	gem := gemTestItem(t, "cinder", "red")
+	gem.Gem.Legacy = 80
+	flat, _ := gemItemBonus(gem)
+	require.Equal(t, 880.0, flat["atk"])
 }
 
 func TestArtifactDrawFamiliesRespectThePurpleBoundary(t *testing.T) {

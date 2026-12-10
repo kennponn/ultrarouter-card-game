@@ -7,12 +7,13 @@ const read = file => fs.readFileSync(path.join(__dirname,"..",file),"utf8");
 const market = JSON.parse(read("backend/model/catalogs/gacha_market.json"));
 
 function player(t) {
- const dom=new JSDOM('<body data-page="page-shop"><div id="shop-body"></div><div id="modal-box"></div></body>',{runScripts:"dangerously"});
+ const dom=new JSDOM('<body data-page="page-shop"><div id="shop-body"></div><div id="modal-box"></div></body>',{url:"https://game.test/gacha/",runScripts:"dangerously"});
  t.after(()=>dom.window.close());const w=dom.window,calls=[];
  const state={token:300,stamina:45,staminaMax:120,daily:{shopBought:{}},mats:{arena_coin:35,stamina_pack_30:1},market:{slot:1000,next:2000,token_slot:500,token_next:5000,bought:{}}};
  w.eval(read("frontend/js/shared/ui.js"));
  Object.assign(w,{SAVE:state,Store:{profile:{market,items:JSON.parse(read("backend/model/catalogs/gacha_items.json"))},sessionEpoch:3,ready:()=>true,serverNow:()=>1500,mutate:async(action,fields)=>{calls.push([action,JSON.parse(JSON.stringify(fields))]);return null;}},requireGame:()=>true,esc:String,nav:()=>{},showModal:html=>{w.document.getElementById("modal-box").innerHTML=html;},closeModal:()=>{w.document.getElementById("modal-box").innerHTML="";},renderTopbar:()=>{},toast:()=>{},fleetLoad:async()=>{},renderBag:()=>{},SITE_ACCOUNT:{quota:5000000},quotaToE:value=>value/500000});
- w.eval(read("frontend/js/features/economy/market.js"));return {w,calls,state,body:w.document.getElementById("shop-body"),modal:w.document.getElementById("modal-box")};
+ w.GIRLS=[];
+ w.eval(["shared/item-icon-data", "features/economy/market-view", "features/economy/market"].map(file=>read(`frontend/js/${file}.js`)).join("\n;\n"));return {w,calls,state,body:w.document.getElementById("shop-body"),modal:w.document.getElementById("modal-box")};
 }
 
 test("token purchases share the daily allowance and quote the game day with main prices",async t=>{
@@ -85,6 +86,37 @@ test("shop resources, pack sizes and ladder tickets share their server definitio
  assert.deepEqual(market.restock_shops,['arena','dungeon','expedition','guild','card']);
  assert.deepEqual(market.offers.filter(offer=>offer.shop==='token').map(({id,price,amount})=>[id,price,amount]),[['gold',30,150],['stamina_supply',20,30],['mat_r',15,20],['mat_sr',25,10],['mat_ssr',40,5],['multi',80,1]]);
  assert.deepEqual(Object.values(market.packs).sort((a,b)=>a-b),[30,60,120]);assert.deepEqual(market.ladder_rewards.map(tier=>tier.limited_ticket),[5,4,3,2,1,1]);
+});
+
+test('card search and ownership filters distinguish a shard-only account from a recruited girl', t => {
+ const {w,state,body}=player(t);
+ const girls=['c05','c11'].map(id=>JSON.parse(read(`content/cards/${id}/card.json`)));
+ w.GIRLS=girls;
+ w.Store.profile.market={...market,offers:girls.map(g=>({id:'card_offer_'+g.id,shop:'card',resource:g.id,amount:1,price:60,currency:'card_stone_sr',limit:1}))};
+ state.girls={c05:{star:0,shards:20},c11:{star:3,shards:5}};
+ state.mats.card_stone_sr=60;
+ w.openGameMarket('card');w.paintShop();
+ body.querySelector('[data-card-filter="unowned"]').click();
+ assert.deepEqual([...body.querySelectorAll('[data-shop-offer]')].map(el=>el.dataset.shopOffer),['card_offer_c05']);
+ assert.equal(body.querySelector('.card-art-img').getAttribute('src'),girls[0].img);
+ body.querySelector('[data-card-filter="owned"]').click();
+ assert.equal(body.querySelector('[data-shop-offer]').dataset.shopOffer,'card_offer_c11');
+ const search=body.querySelector('input[type=search]'); search.value='无人匹配'; search.dispatchEvent(new w.Event('input',{bubbles:true}));
+ assert.equal(body.querySelectorAll('[data-shop-offer]').length,0);
+ body.querySelector('[data-market-action="reset-search"]').click();
+ assert.equal(body.querySelectorAll('[data-shop-offer]').length,2);
+});
+
+test('reference quality frames resolve under the mounted game and keyboard focus opens the tile preview', t => {
+ const {w,body}=player(t);
+ const tip=w.document.createElement('div');tip.id='market-item-tip';tip.hidden=true;w.document.body.append(tip);
+ w.paintShop();
+ const tile=body.querySelector('[data-shop-offer="gold"]');
+ assert.match(tile.querySelector('.supply-stage .item-icon').style.getPropertyValue('--frame'), /https:\/\/game\.test\/gacha\/assets\/ui\/items\/frame-gold\.webp/);
+ tile.focus();assert.equal(tip.hidden,false);assert.match(tip.textContent,/金币 ×150/);
+ tile.dispatchEvent(new w.KeyboardEvent('keydown',{key:'Enter',bubbles:true}));
+ assert.match(w.document.querySelector('.market-dialog').textContent,/立即兑换/);
+ assert.equal(tip.hidden,true);
 });
 
 test("late purchases, shelf refreshes, packs and balance exchange cannot disturb a later view or dialog",async t=>{

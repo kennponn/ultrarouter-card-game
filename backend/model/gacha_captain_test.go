@@ -214,7 +214,7 @@ func TestGachaCaptainChestThresholdsIndependentClaimsAndStaleDay(t *testing.T) {
 	for _, task := range gachaCaptainRules.Tasks {
 		advanceGachaCaptainTaskBy(state, task.ID, task.Target)
 	}
-	require.Equal(t, 175, gachaCaptainPoints(log))
+	require.Equal(t, 185, gachaCaptainPoints(log))
 	gold := state.Gold
 	last := captainTestIntent(gachaDay(now), "captain_chest", "100")
 	invalid := last

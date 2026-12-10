@@ -1,0 +1,2469 @@
+/* 星霜补给站。保留参考商店的组件、断点与昼光色板，限定在商店及其弹窗内。 */
+body[data-page="page-shop"] #app { width: 100%; max-width: none; }
+body[data-page="page-shop"] :is(#topbar, #subpage-bar, #navbar, #game-directory-toggle) { display: none !important; }
+body[data-page="page-shop"] #app #pages { padding: 0; overflow: hidden auto; background: #eef7ff; }
+#page-shop, #modal-box:has(.market-dialog), body[data-page="page-shop"] .ui-toast {
+  color-scheme: light;
+  --sky-top: #eef7ff;
+  --sky-mid: #f6fbff;
+  --sky-warm: #fff8f0;
+  --surface-glass: rgba(255, 255, 255, 0.88);
+  --surface-strong: rgba(255, 255, 255, 0.96);
+
+  --ink-1: #1b3149;
+  --ink-2: #4f6780;
+  --ink-3: #768ea6;
+
+  --accent-sky: #1e9bff;
+  --accent-sky-deep: #1577d6;
+  --accent-mint: #12b89a;
+  --accent-amber: #ff9824;
+  --accent-coral: #ff6e48;
+  --accent-violet: #8b5cf6;
+
+  --line-soft: rgba(54, 128, 198, 0.16);
+  --line-mid: rgba(54, 128, 198, 0.28);
+
+  --shadow-hud:
+    0 8px 24px rgba(34, 102, 174, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.96);
+  --shadow-card:
+    0 6px 18px rgba(34, 102, 174, 0.08), 0 2px 5px rgba(34, 102, 174, 0.04),
+    inset 0 1px 0 rgba(255, 255, 255, 0.96);
+  --shadow-card-hover:
+    0 14px 28px rgba(30, 136, 229, 0.17), 0 4px 10px rgba(30, 136, 229, 0.08);
+  --shadow-modal:
+    0 24px 60px rgba(24, 62, 110, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.96);
+
+  --font-sans:
+    "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei", "Segoe UI",
+    system-ui, -apple-system, sans-serif;
+  --radius-xl: 22px;
+  --radius-lg: 16px;
+  --radius-md: 13px;
+}
+#page-shop {
+  position: relative; isolation: isolate; width: 100%; max-width: none; min-height: 100%; height: auto; padding: 0; margin: 0;
+  background:
+    radial-gradient(
+      960px 520px at 8% -6%,
+      rgba(125, 211, 252, 0.44),
+      transparent 62%
+    ),
+    radial-gradient(
+      760px 460px at 94% 2%,
+      rgba(253, 210, 147, 0.38),
+      transparent 60%
+    ),
+    radial-gradient(
+      880px 540px at 50% 100%,
+      rgba(196, 181, 253, 0.24),
+      transparent 66%
+    ),
+    linear-gradient(180deg, #eaf6ff 0%, #f5faff 48%, #fffaf4 100%);
+  -webkit-font-smoothing: antialiased;
+}
+#page-shop #shop-body, #modal-box .market-dialog { color: var(--ink-1); font: 14px/1.5 var(--font-sans); text-align: left; letter-spacing: normal; }
+:is(#page-shop #shop-body, #modal-box .market-dialog) :where(*, *::before, *::after) { all: revert; box-sizing: border-box; }
+#page-shop .sky-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+  background-image: radial-gradient(
+    rgba(30, 155, 255, 0.08) 1px,
+    transparent 1px
+  );
+  background-size: 28px 28px;
+}
+
+#page-shop .sky-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(44px);
+  opacity: 0.55;
+}
+
+#page-shop .sky-orb-a {
+  width: 340px;
+  height: 340px;
+  top: -80px;
+  left: -60px;
+  background: #bae6fd;
+}
+#page-shop .sky-orb-b {
+  width: 300px;
+  height: 300px;
+  top: 40px;
+  right: -70px;
+  background: #fde68a;
+}
+#page-shop .sky-orb-c {
+  width: 360px;
+  height: 360px;
+  bottom: -120px;
+  left: 38%;
+  background: #ddd6fe;
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) button,
+:is(#page-shop #shop-body, #modal-box .market-dialog) input {
+  font: inherit;
+  touch-action: manipulation;
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) button {
+  cursor: pointer;
+  color: inherit;
+  border: 0;
+  background: transparent;
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) button:disabled {
+  cursor: not-allowed;
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) button:focus-visible,
+:is(#page-shop #shop-body, #modal-box .market-dialog) input:focus-visible,
+:is(#page-shop #shop-body, #modal-box .market-dialog) [tabindex]:focus-visible {
+  outline: 2.5px solid var(--accent-sky);
+  outline-offset: 2px;
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) [hidden] {
+  display: none !important;
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) img {
+  max-width: 100%;
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .ui-icon {
+  display: inline-block;
+  flex: none;
+  object-fit: contain;
+  user-select: none;
+  pointer-events: none;
+}
+
+#page-shop #shop-body {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 12px 20px max(32px, env(safe-area-inset-bottom));
+}
+
+/* ==================== 1. TOP ANIME HUD ==================== */
+:is(#page-shop #shop-body, #modal-box .market-dialog) .game-hud {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  padding: 9px 14px;
+  margin-bottom: 10px;
+  border-radius: var(--radius-xl);
+  border: 1.5px solid rgba(255, 255, 255, 0.96);
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.93),
+    rgba(242, 249, 255, 0.88)
+  );
+  backdrop-filter: blur(14px);
+  box-shadow: var(--shadow-hud);
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .hud-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .brand-emblem {
+  width: 38px;
+  height: 38px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: linear-gradient(140deg, #38bdf8 0%, #2563eb 58%, #7c3aed 100%);
+  box-shadow:
+    0 5px 14px rgba(37, 99, 235, 0.28),
+    inset 0 1px 2px rgba(255, 255, 255, 0.78);
+  color: #fff;
+  font-size: 19px;
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .brand-star {
+  display: inline-block;
+  filter: drop-shadow(0 2px 4px rgba(255, 255, 255, 0.55));
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .brand-copy {
+  display: grid; min-width: 0;
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .brand-kicker {
+  margin: 0;
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+  color: var(--accent-sky-deep);
+  text-transform: uppercase;
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .brand-title {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.15;
+  font-weight: 900;
+  letter-spacing: 0.4px;
+  background: linear-gradient(100deg, #163a63 0%, #1d75d8 60%, #7c3aed 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .hud-right {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  max-width: 100%;
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .hud-wallet {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  max-width: 100%;
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .hud-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 4px 10px 4px 6px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(56, 152, 236, 0.2);
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow:
+    0 3px 9px rgba(30, 102, 174, 0.07),
+    inset 0 1px 0 #fff;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink-1);
+  transition:
+    transform 0.15s ease,
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) button.hud-pill:hover {
+  transform: translateY(-1px);
+  border-color: var(--accent-sky);
+  box-shadow: 0 5px 12px rgba(30, 155, 255, 0.16);
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .hud-pill-icon {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #eff8ff;
+  border: 1.5px solid rgba(255, 255, 255, 0.95);
+  box-shadow: 0 2px 5px rgba(24, 80, 140, 0.15);
+  flex: none;
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .hud-pill-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1.08;
+  gap: 1px;
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .hud-pill-label {
+  font-size: 9.5px;
+  font-weight: 700;
+  color: var(--ink-3);
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .hud-pill-val {
+  font-size: 13.5px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-1);
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .hud-pill.is-overflow .hud-pill-val {
+  color: #0d9488;
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .hud-plus {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  font-weight: 900;
+  line-height: 1;
+  color: #fff;
+  background: linear-gradient(135deg, #22c55e, #0ea5e9);
+  box-shadow: 0 2px 5px rgba(14, 165, 233, 0.34);
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .hud-pill-token .hud-plus {
+  background: linear-gradient(135deg, #f59e0b, #fb7185);
+  box-shadow: 0 2px 5px rgba(245, 158, 11, 0.34);
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .hud-bag-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 38px;
+  padding: 4px 12px 4px 7px;
+  border-radius: 13px;
+  border: 1.5px solid rgba(30, 155, 255, 0.34);
+  background: linear-gradient(135deg, #ffffff 0%, #e7f4ff 100%);
+  box-shadow:
+    0 5px 14px rgba(30, 136, 229, 0.14),
+    inset 0 1px 0 #fff;
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease,
+    border-color 0.15s ease;
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .hud-bag-btn:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent-sky);
+  box-shadow: 0 9px 18px rgba(30, 155, 255, 0.22);
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .hud-bag-btn .ui-icon {
+  width: 30px;
+  height: 30px;
+  filter: drop-shadow(0 3px 6px rgba(30, 100, 180, 0.2));
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .hud-bag-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1.1;
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .hud-bag-text strong {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--ink-1);
+}
+:is(#page-shop #shop-body, #modal-box .market-dialog) .hud-bag-text small {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--accent-sky-deep);
+}
+
+/* ==================== 2. SHOP CATEGORY TABS ==================== */
+:is(#page-shop #shop-body, #modal-box .market-dialog) .shop-tabs {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .shop-tab-btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  min-height: 54px;
+  padding: 8px 12px;
+  border-radius: var(--radius-lg);
+  border: 1.5px solid rgba(255, 255, 255, 0.94);
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(10px);
+  box-shadow:
+    0 5px 14px rgba(36, 98, 168, 0.07),
+    inset 0 1px 0 rgba(255, 255, 255, 0.96);
+  text-align: left;
+  transition:
+    transform 0.16s ease,
+    box-shadow 0.16s ease,
+    border-color 0.16s ease,
+    background 0.16s ease;
+  overflow: hidden;
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .shop-tab-btn::after {
+  content: "";
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 0;
+  height: 3.5px;
+  border-radius: 99px 99px 0 0;
+  background: transparent;
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+  transform: scaleX(0.4);
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .shop-tab-btn:hover {
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.97);
+  border-color: rgba(30, 155, 255, 0.42);
+  box-shadow: 0 9px 20px rgba(30, 144, 255, 0.14);
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .shop-tab-btn[aria-pressed="true"] {
+  background: linear-gradient(
+    135deg,
+    #ffffff 0%,
+    var(--tab-tint, #e8f5ff) 100%
+  );
+  border-color: var(--tab-accent, var(--accent-sky));
+  box-shadow:
+    0 10px 22px rgba(30, 136, 229, 0.18),
+    inset 0 1px 0 #fff;
+  transform: translateY(-1px);
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .shop-tab-btn[aria-pressed="true"]::after {
+  background: linear-gradient(
+    90deg,
+    var(--tab-accent, var(--accent-sky)),
+    var(--tab-accent-2, #60a5fa)
+  );
+  transform: scaleX(1);
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .shop-tab-icon {
+  width: 36px;
+  height: 36px;
+  flex: none;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 7px rgba(30, 90, 160, 0.18));
+  transition: transform 0.2s ease;
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .shop-tab-btn:hover .shop-tab-icon,
+:is(#page-shop #shop-body, #modal-box .market-dialog) .shop-tab-btn[aria-pressed="true"] .shop-tab-icon {
+  transform: scale(1.08) rotate(-3deg);
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .shop-tab-meta {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .shop-tab-name {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--ink-1);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .shop-tab-sub {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--ink-3);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .shop-tab-btn[aria-pressed="true"] .shop-tab-sub {
+  color: var(--tab-accent, var(--accent-sky-deep));
+}
+
+/* ==================== 3. HERO BANNER WITH FLOATING SHOPKEEPER ==================== */
+:is(#page-shop #shop-body, #modal-box .market-dialog) .shop-hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px 18px;
+  padding: 10px 18px 10px 14px;
+  margin-bottom: 10px;
+  border-radius: var(--radius-xl);
+  border: 1.5px solid rgba(255, 255, 255, 0.96);
+  background:
+    linear-gradient(
+      104deg,
+      rgba(255, 255, 255, 0.88) 0%,
+      rgba(246, 251, 255, 0.78) 54%,
+      rgba(255, 250, 240, 0.85) 100%
+    ),
+    url("../../../assets/ui/module-replica/shop/hero-bg.webp") center/cover no-repeat;
+  box-shadow: var(--shadow-hud);
+  overflow: hidden;
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .shop-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      340px 160px at 10% 30%,
+      rgba(125, 211, 252, 0.28),
+      transparent 72%
+    ),
+    radial-gradient(
+      320px 160px at 90% 80%,
+      rgba(251, 191, 36, 0.22),
+      transparent 72%
+    );
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .hero-keeper {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: flex-end;
+  cursor: pointer;
+  user-select: none;
+  margin: -6px 0 -10px;
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .keeper-stage {
+  position: relative;
+  width: 118px;
+  height: 118px;
+  flex: none;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: radial-gradient(
+    circle at 50% 60%,
+    rgba(255, 255, 255, 0.85) 0%,
+    rgba(186, 230, 253, 0.35) 54%,
+    transparent 74%
+  );
+  border-radius: 50%;
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .keeper-img {
+  width: 118px;
+  height: 118px;
+  object-fit: contain;
+  object-position: center bottom;
+  filter: drop-shadow(0 8px 14px rgba(26, 86, 158, 0.2));
+  animation: marketKeeperFloat 4.2s ease-in-out infinite;
+  transition: transform 0.2s ease;
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .hero-keeper:hover .keeper-img {
+  transform: scale(1.06);
+}
+
+@keyframes marketKeeperFloat {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .keeper-tag {
+  position: absolute;
+  left: 50%;
+  bottom: 4px;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: linear-gradient(
+    135deg,
+    rgba(28, 72, 128, 0.84),
+    rgba(59, 130, 246, 0.86)
+  );
+  color: #fff;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+  box-shadow: 0 3px 8px rgba(20, 62, 120, 0.26);
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .hero-main {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .hero-title-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .hero-shop-badge {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+  filter: drop-shadow(0 3px 6px rgba(30, 98, 175, 0.18));
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .hero-title-row h2 {
+  margin: 0;
+  font-size: 21px;
+  font-weight: 900;
+  line-height: 1.15;
+  color: var(--ink-1);
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .hero-rule-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(30, 155, 255, 0.12);
+  border: 1px solid rgba(30, 155, 255, 0.22);
+  color: var(--accent-sky-deep);
+  font-size: 11px;
+  font-weight: 800;
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .keeper-speech {
+  margin: 0;
+  padding: 5px 11px;
+  border-radius: 10px 14px 14px 5px;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(56, 152, 236, 0.18);
+  color: var(--ink-2);
+  font-size: 12.5px;
+  line-height: 1.45;
+  box-shadow: 0 2px 8px rgba(34, 98, 168, 0.05);
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .keeper-speech strong {
+  color: var(--accent-sky-deep);
+  margin-right: 3px;
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .hero-status-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px 10px;
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .hero-currency-box {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .currency-highlight {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 12px 4px 7px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #fffef9, #fff3d6);
+  border: 1.5px solid rgba(245, 166, 35, 0.42);
+  box-shadow: 0 3px 10px rgba(245, 166, 35, 0.14);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #7c4a03;
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .currency-highlight .item-icon {
+  --icon-size: 26px;
+  border-radius: 8px;
+  box-shadow: none;
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .currency-highlight .item-icon::after {
+  border-width: 3px;
+  border-image-width: 3px;
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .currency-highlight b {
+  font-size: 17px;
+  font-weight: 900;
+  color: #b45309;
+  font-variant-numeric: tabular-nums;
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .wallet-stones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .stone-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.95);
+  border: 1.5px solid var(--stone-color, var(--line-mid));
+  box-shadow: 0 2px 8px rgba(36, 82, 140, 0.07);
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--ink-2);
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .stone-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--stone-color, #3b82f6);
+  box-shadow: 0 0 7px var(--stone-color, #3b82f6);
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .stone-chip b {
+  font-size: 14px;
+  font-weight: 900;
+  color: var(--ink-1);
+  font-variant-numeric: tabular-nums;
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .countdown-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.93);
+  border: 1px solid rgba(30, 155, 255, 0.24);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--ink-2);
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .countdown-pill b {
+  color: var(--accent-sky-deep);
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .daily-meter {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.93);
+  border: 1px solid rgba(18, 184, 154, 0.28);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--ink-2);
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .daily-meter b {
+  color: #0d9488;
+  font-weight: 900;
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .meter-track {
+  width: 56px;
+  height: 6px;
+  border-radius: 99px;
+  background: rgba(18, 184, 154, 0.16);
+  overflow: hidden;
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .meter-fill {
+  display: block;
+  height: 100%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #14b8a6, #38bdf8);
+  transition: width 0.25s ease;
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .hero-actions {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .action-chip-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 6px 14px;
+  border-radius: 13px;
+  border: 1.5px solid rgba(30, 155, 255, 0.32);
+  background: linear-gradient(135deg, #ffffff 0%, #e9f5ff 100%);
+  box-shadow:
+    0 5px 14px rgba(30, 136, 229, 0.14),
+    inset 0 1px 0 #fff;
+  color: var(--ink-1);
+  font-size: 12.5px;
+  font-weight: 800;
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease,
+    border-color 0.15s ease;
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .action-chip-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  border-color: var(--accent-sky);
+  box-shadow: 0 8px 18px rgba(30, 155, 255, 0.22);
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .action-chip-btn:disabled {
+  opacity: 0.56;
+  background: #edf3f8;
+  border-color: rgba(120, 145, 170, 0.22);
+  box-shadow: none;
+  color: var(--ink-3);
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .action-chip-btn .ui-icon {
+  width: 22px;
+  height: 22px;
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .hero-next-time {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--ink-3);
+  text-align: center;
+}
+
+/* ==================== 4. COMPACT UTILITY STRIP ==================== */
+:is(#page-shop #shop-body, #modal-box .market-dialog) .utility-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .utility-row.has-exchange {
+  grid-template-columns: minmax(0, 1.32fr) minmax(0, 1fr);
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .token-exchange,
+:is(#page-shop #shop-body, #modal-box .market-dialog) .stamina-bar {
+  border-radius: var(--radius-lg);
+  border: 1.5px solid rgba(255, 255, 255, 0.95);
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(12px);
+  box-shadow: var(--shadow-card);
+  padding: 10px 14px;
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .token-exchange {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 253, 245, 0.95),
+    rgba(244, 250, 255, 0.93)
+  );
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .panel-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .panel-title-wrap .ui-icon {
+  width: 26px;
+  height: 26px;
+  filter: drop-shadow(0 3px 5px rgba(217, 119, 6, 0.22));
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .panel-title-wrap .item-icon {
+  --icon-size: 26px;
+  border-radius: 8px;
+  box-shadow: none;
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .panel-title-wrap .item-icon::after {
+  border-width: 3px;
+  border-image-width: 3px;
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .panel-title-wrap h3 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 900;
+  color: var(--ink-1);
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .panel-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: #fff4dd;
+  border: 1px solid rgba(245, 166, 35, 0.35);
+  color: #b45309;
+  font-size: 11.5px;
+  font-weight: 800;
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .exchange-quick-row {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .quick-amt-btn {
+  min-height: 26px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(30, 155, 255, 0.28);
+  background: #f0f8ff;
+  color: var(--accent-sky-deep);
+  font-size: 11.5px;
+  font-weight: 800;
+  transition:
+    background 0.14s ease,
+    transform 0.14s ease;
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .quick-amt-btn:hover:not(:disabled) {
+  background: #dcf0ff;
+  transform: translateY(-1px);
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .quick-amt-btn:disabled {
+  opacity: 0.45;
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .token-exchange-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .exchange-input-wrap {
+  flex: 1 1 92px;
+  min-width: 82px;
+  position: relative;
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .token-exchange-controls input {
+  width: 100%;
+  min-height: 38px;
+  padding: 6px 10px;
+  border-radius: 11px;
+  border: 1.5px solid rgba(54, 128, 198, 0.3);
+  background: #ffffff;
+  color: var(--ink-1);
+  font-size: 15px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  box-shadow: inset 0 2px 4px rgba(30, 90, 150, 0.06);
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .token-exchange-controls input:focus {
+  border-color: var(--accent-sky);
+  box-shadow: 0 0 0 3px rgba(30, 155, 255, 0.16);
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .token-exchange-controls .gbtn,
+:is(#page-shop #shop-body, #modal-box .market-dialog) .token-exchange-controls .action-chip-btn {
+  min-height: 38px;
+  padding: 5px 13px;
+  font-size: 12.5px;
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .exchange-cost-line {
+  margin: 0;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--ink-2);
+}
+
+/* Stamina Quick Pack Strip */
+:is(#page-shop #shop-body, #modal-box .market-dialog) .stamina-bar {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+  background: linear-gradient(
+    135deg,
+    rgba(242, 253, 250, 0.95),
+    rgba(244, 250, 255, 0.93)
+  );
+}
+
+/* Single-row slim stamina bar when not beside exchange */
+:is(#page-shop #shop-body, #modal-box .market-dialog) .utility-row:not(.has-exchange) .stamina-bar {
+  flex-direction: row;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  padding: 8px 14px;
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .utility-row:not(.has-exchange) .stamina-bar .panel-head {
+  gap: 12px;
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .utility-row:not(.has-exchange) .stamina-bar .packs-list {
+  flex: 1 1 360px;
+  justify-content: flex-end;
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .stamina-stat {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 800;
+  color: #0f766e;
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .stamina-stat.is-overflow {
+  color: #0284c7;
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .stamina-meter {
+  width: 68px;
+  height: 7px;
+  border-radius: 99px;
+  background: rgba(16, 185, 129, 0.18);
+  overflow: hidden;
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .stamina-meter-fill {
+  display: block;
+  height: 100%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #10b981, #22d3ee);
+  transition: width 0.25s ease;
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .packs-list {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .pack-btn {
+  flex: 1 1 112px;
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 5px 9px;
+  border-radius: 12px;
+  border: 1.5px solid rgba(18, 184, 154, 0.3);
+  background: #ffffff;
+  box-shadow: 0 3px 10px rgba(18, 184, 154, 0.1);
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--ink-1);
+  transition:
+    transform 0.15s ease,
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .pack-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  border-color: var(--accent-mint);
+  box-shadow: 0 7px 15px rgba(18, 184, 154, 0.2);
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .pack-btn:disabled {
+  opacity: 0.48;
+  background: #f1f6f9;
+  border-color: rgba(120, 145, 170, 0.2);
+  box-shadow: none;
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .pack-btn .item-icon {
+  --icon-size: 24px;
+  border-radius: 7px;
+  box-shadow: none;
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .pack-btn .item-icon::after {
+  border-width: 3px;
+  border-image-width: 3px;
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .pack-qty {
+  padding: 1px 6px;
+  border-radius: 99px;
+  background: #e6faf5;
+  color: #0f766e;
+  font-size: 11px;
+  font-weight: 900;
+}
+
+/* ==================== 5. CARD SHOP FILTER TOOLBAR ==================== */
+:is(#page-shop #shop-body, #modal-box .market-dialog) .card-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  padding: 9px 14px;
+  margin-bottom: 10px;
+  border-radius: var(--radius-lg);
+  border: 1.5px solid rgba(255, 255, 255, 0.94);
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(10px);
+  box-shadow: var(--shadow-card);
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .search-box {
+  position: relative;
+  flex: 1 1 200px;
+  max-width: 320px;
+  display: flex;
+  align-items: center;
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .search-icon {
+  position: absolute;
+  left: 11px;
+  font-size: 14px;
+  color: var(--ink-3);
+  pointer-events: none;
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .search-box input {
+  width: 100%;
+  min-height: 36px;
+  padding: 6px 32px 6px 32px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(139, 92, 246, 0.28);
+  background: #faf8ff;
+  color: var(--ink-1);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .search-box input:focus {
+  background: #ffffff;
+  border-color: var(--accent-violet);
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.14);
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .search-clear {
+  position: absolute;
+  right: 7px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgba(139, 92, 246, 0.14);
+  color: #6d28d9;
+  font-size: 14px;
+  font-weight: 900;
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .filter-pills {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .filter-pill {
+  min-height: 32px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(139, 92, 246, 0.2);
+  background: #ffffff;
+  color: var(--ink-2);
+  font-size: 12px;
+  font-weight: 800;
+  transition: all 0.15s ease;
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .filter-pill:hover {
+  border-color: var(--accent-violet);
+  color: #6d28d9;
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .filter-pill[aria-pressed="true"] {
+  background: linear-gradient(135deg, #8b5cf6, #6366f1);
+  border-color: transparent;
+  color: #ffffff;
+  box-shadow: 0 5px 12px rgba(139, 92, 246, 0.26);
+}
+
+/* ==================== 6. GAME BUTTONS (BRIGHT ANIME GLOSS) ==================== */
+:is(#page-shop #shop-body, #modal-box .market-dialog) .gbtn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 42px;
+  padding: 7px 14px;
+  border-radius: 13px;
+  border: 1.5px solid rgba(30, 155, 255, 0.28);
+  background: linear-gradient(180deg, #ffffff 0%, #eaf5ff 100%);
+  color: var(--ink-1);
+  font-weight: 800;
+  font-size: 13px;
+  box-shadow:
+    0 4px 0 rgba(30, 125, 210, 0.16),
+    0 7px 14px rgba(30, 125, 210, 0.1),
+    inset 0 1px 0 #fff;
+  transition:
+    transform 0.14s ease,
+    box-shadow 0.14s ease,
+    filter 0.14s ease;
+  overflow: hidden;
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .gbtn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  filter: brightness(1.03);
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .gbtn:active:not(:disabled) {
+  transform: translateY(1px);
+  box-shadow:
+    0 1px 0 rgba(30, 125, 210, 0.16),
+    0 3px 7px rgba(30, 125, 210, 0.1);
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .gbtn-primary {
+  border-color: rgba(255, 198, 92, 0.92);
+  background: linear-gradient(180deg, #ffb940 0%, #ff8b2b 58%, #f96e38 100%);
+  color: #ffffff;
+  text-shadow: 0 1px 2px rgba(145, 52, 8, 0.35);
+  box-shadow:
+    0 4px 0 #d45a1c,
+    0 9px 16px rgba(249, 110, 56, 0.26),
+    inset 0 1.5px 0 rgba(255, 248, 220, 0.72);
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .gbtn-primary::before,
+:is(#page-shop #shop-body, #modal-box .market-dialog) .gbtn-violet::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -65%;
+  width: 45%;
+  height: 100%;
+  background: linear-gradient(
+    105deg,
+    transparent,
+    rgba(255, 255, 255, 0.42),
+    transparent
+  );
+  transform: skewX(-18deg);
+  transition: left 0.45s ease;
+  pointer-events: none;
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .gbtn-primary:hover:not(:disabled)::before,
+:is(#page-shop #shop-body, #modal-box .market-dialog) .gbtn-violet:hover:not(:disabled)::before {
+  left: 135%;
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .gbtn-primary:hover:not(:disabled) {
+  box-shadow:
+    0 5px 0 #d45a1c,
+    0 12px 22px rgba(249, 110, 56, 0.34),
+    inset 0 1.5px 0 rgba(255, 248, 220, 0.85);
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .gbtn-primary:active:not(:disabled) {
+  box-shadow:
+    0 1px 0 #d45a1c,
+    0 4px 9px rgba(249, 110, 56, 0.24);
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .gbtn-violet {
+  border-color: rgba(216, 180, 254, 0.95);
+  background: linear-gradient(180deg, #a78bfa 0%, #8b5cf6 58%, #7c3aed 100%);
+  color: #ffffff;
+  text-shadow: 0 1px 2px rgba(76, 29, 149, 0.35);
+  box-shadow:
+    0 4px 0 #5b21b6,
+    0 9px 16px rgba(124, 58, 237, 0.24),
+    inset 0 1.5px 0 rgba(245, 243, 255, 0.65);
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .gbtn-violet:hover:not(:disabled) {
+  box-shadow:
+    0 5px 0 #5b21b6,
+    0 12px 22px rgba(124, 58, 237, 0.32),
+    inset 0 1.5px 0 rgba(245, 243, 255, 0.8);
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .gbtn:disabled {
+  border-color: rgba(148, 163, 184, 0.3);
+  background: linear-gradient(180deg, #f1f5f9 0%, #e2e8f0 100%);
+  color: #7a8fa6;
+  text-shadow: none;
+  box-shadow: 0 2px 0 rgba(148, 163, 184, 0.26);
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .gbtn .sub {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .gbtn-primary .item-token span,
+:is(#page-shop #shop-body, #modal-box .market-dialog) .gbtn-violet .item-token span {
+  color: #ffffff;
+}
+:is(#page-shop #shop-body, #modal-box .market-dialog) .gbtn:disabled .item-token span {
+  color: #7a8fa6;
+}
+
+/* ==================== 7. SHOP CATALOG GRID & CARDS ==================== */
+:is(#page-shop #shop-body, #modal-box .market-dialog) .shop-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin: 0 2px 10px;
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .section-head-left {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .section-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13.5px;
+  font-weight: 900;
+  color: var(--ink-1);
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .section-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #38bdf8, #8b5cf6);
+  box-shadow: 0 0 8px rgba(56, 189, 248, 0.65);
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .social-note {
+  margin: 0;
+  font-size: 12px;
+  color: var(--ink-2);
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .fast-buy-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(56, 152, 236, 0.28);
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--ink-2);
+  font-size: 12px;
+  font-weight: 800;
+  box-shadow: 0 3px 10px rgba(34, 98, 168, 0.08);
+  transition: all 0.16s ease;
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .fast-buy-toggle:hover {
+  border-color: var(--accent-amber);
+  color: #b45309;
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .fast-buy-toggle[aria-pressed="true"] {
+  background: linear-gradient(135deg, #ffb940, #ff7a3d);
+  border-color: transparent;
+  color: #ffffff;
+  box-shadow: 0 6px 14px rgba(255, 138, 43, 0.3);
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .shop-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(194px, 1fr));
+  gap: 12px;
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .shop-grid.is-card-grid {
+  grid-template-columns: repeat(auto-fill, minmax(176px, 1fr));
+  gap: 12px;
+}
+
+/* Base item card */
+:is(#page-shop #shop-body, #modal-box .market-dialog) .shop-item {
+  position: relative;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  border-radius: 18px;
+  border: 1.5px solid rgba(255, 255, 255, 0.96);
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.96) 0%,
+    rgba(246, 251, 255, 0.94) 100%
+  );
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  cursor: pointer;
+  transition:
+    transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .shop-item:hover {
+  transform: translateY(-4px);
+  border-color: var(--q-color, var(--accent-sky));
+  box-shadow: var(--shadow-card-hover);
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .shop-item.is-soldout {
+  opacity: 0.78;
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .shop-item.is-soldout::after {
+  content: "已售罄";
+  position: absolute;
+  top: 40px;
+  right: -24px;
+  z-index: 4;
+  width: 106px;
+  padding: 3px 0;
+  text-align: center;
+  transform: rotate(32deg);
+  background: linear-gradient(90deg, #94a3b8, #64748b);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  box-shadow: 0 3px 8px rgba(51, 65, 85, 0.25);
+  pointer-events: none;
+}
+
+/* Supply item layout */
+:is(#page-shop #shop-body, #modal-box .market-dialog) .shop-item.is-supply {
+  padding: 11px 11px 11px;
+  gap: 9px;
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .supply-glow-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(
+    90deg,
+    var(--q-color, #38bdf8),
+    var(--q-color-2, #93c5fd)
+  );
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .card-top-badges {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .rarity-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--q-bg, #e6f4ff);
+  color: var(--q-ink, #1577d6);
+  font-size: 10.5px;
+  font-weight: 900;
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .stock-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(27, 49, 73, 0.06);
+  color: var(--ink-2);
+  font-size: 10.5px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .stock-pill.is-low {
+  background: #fff1f2;
+  color: #e11d48;
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .supply-stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: 12px 8px 9px;
+  border-radius: 14px;
+  background: radial-gradient(
+    circle at 50% 45%,
+    #ffffff 0%,
+    var(--q-bg, #eef7ff) 78%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.92);
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .supply-stage .item-icon {
+  --icon-size: 68px;
+  transition: transform 0.22s ease;
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .shop-item:hover .supply-stage .item-icon {
+  transform: scale(1.07) translateY(-2px);
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .item-tile-count {
+  position: absolute;
+  right: 7px;
+  bottom: 7px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(24, 48, 76, 0.84);
+  color: #ffffff;
+  font-size: 11.5px;
+  font-weight: 900;
+  line-height: 1.28;
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 3px 8px rgba(15, 32, 56, 0.22);
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .supply-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  text-align: center;
+  min-height: 40px;
+  justify-content: center;
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .supply-name {
+  margin: 0;
+  font-size: 14.5px;
+  font-weight: 900;
+  color: var(--ink-1);
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .supply-tag {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink-3);
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .shop-item > .gbtn,
+:is(#page-shop #shop-body, #modal-box .market-dialog) .card-foot > .gbtn {
+  width: 100%;
+  min-width: 0;
+  min-height: 40px;
+  padding: 5px 8px;
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .buy-btn-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 3px 7px;
+  width: 100%;
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .buy-action-word {
+  font-size: 12.5px;
+  font-weight: 900;
+}
+
+/* ==================== CHARACTER CARD (CARD SHOP) ==================== */
+:is(#page-shop #shop-body, #modal-box .market-dialog) .shop-item.is-card {
+  padding: 0;
+  background: #ffffff;
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .card-art-frame {
+  position: relative;
+  aspect-ratio: 3 / 3.6;
+  width: 100%;
+  overflow: hidden;
+  background: linear-gradient(155deg, #f5f0ff 0%, #e8f4ff 52%, #fff3e6 100%);
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .card-art-img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center top;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .shop-item.is-card:hover .card-art-img {
+  transform: scale(1.06);
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .card-art-scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.04) 55%,
+    rgba(22, 34, 62, 0.64) 100%
+  );
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .card-rarity-ribbon {
+  position: absolute;
+  top: 7px;
+  left: 7px;
+  z-index: 2;
+  padding: 2px 8px;
+  border-radius: 7px;
+  background: linear-gradient(135deg, #a855f7, #6366f1);
+  color: #fff;
+  font-size: 10.5px;
+  font-weight: 900;
+  letter-spacing: 0.7px;
+  box-shadow: 0 3px 8px rgba(99, 102, 241, 0.35);
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .card-own-pill {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  z-index: 2;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--accent-sky-deep);
+  font-size: 10px;
+  font-weight: 900;
+  box-shadow: 0 3px 8px rgba(15, 35, 65, 0.16);
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .card-own-pill.is-owned {
+  background: linear-gradient(135deg, #fef3c7, #fde68a);
+  color: #92400e;
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .card-name-overlay {
+  position: absolute;
+  left: 9px;
+  right: 9px;
+  bottom: 7px;
+  z-index: 2;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 5px;
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .card-char-name {
+  margin: 0;
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 900;
+  letter-spacing: 0.5px;
+  text-shadow: 0 2px 8px rgba(15, 23, 42, 0.72);
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .card-art-frame .item-tile-count {
+  position: static;
+  padding: 1px 6px;
+  font-size: 10.5px;
+  background: rgba(255, 255, 255, 0.24);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .card-foot {
+  padding: 8px 9px 9px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: linear-gradient(180deg, #ffffff 0%, #f8f6ff 100%);
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .card-foot-note {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--ink-3);
+}
+
+/* ==================== 8. ITEM ICON & QUALITY FRAMES ==================== */
+:is(#page-shop #shop-body, #modal-box .market-dialog) .item-icon {
+  --icon-size: 48px;
+  display: inline-block;
+  flex: none;
+  position: relative;
+  width: var(--icon-size);
+  height: var(--icon-size);
+  border: 2px solid var(--quality, #60a5fa);
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 6px 14px rgba(24, 72, 130, 0.14);
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .item-icon::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border: 6px solid transparent;
+  border-image: var(--frame) 36/6px/0 stretch;
+  border-radius: 12px;
+  pointer-events: none;
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .item-icon img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .item-token {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .item-token .item-icon {
+  --icon-size: 20px;
+  border-radius: 6px;
+  box-shadow: none;
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .item-token .item-icon::after {
+  border-width: 3px;
+  border-image-width: 3px;
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .item-token .item-icon img {
+  border-radius: 4px;
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .empty-catalog {
+  grid-column: 1 / -1;
+  padding: 36px 18px;
+  text-align: center;
+  border-radius: var(--radius-xl);
+  border: 1.5px dashed rgba(139, 92, 246, 0.34);
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--ink-2);
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .empty-catalog p {
+  margin: 0 0 12px;
+  font-size: 14.5px;
+  font-weight: 700;
+}
+
+/* ==================== 9. DIALOG / MODAL ==================== */
+#modal-mask #modal-box:has(.market-dialog) {
+  width: min(620px, calc(100vw - 24px));
+  max-height: calc(100dvh - 28px);
+  padding: 0;
+  border: 2px solid rgba(255, 255, 255, 0.96);
+  border-radius: 24px;
+  background: linear-gradient(180deg, #ffffff 0%, #f5faff 100%);
+  color: var(--ink-1);
+  box-shadow: var(--shadow-modal);
+  overflow: hidden;
+}
+
+#modal-mask #modal-box:has(.market-dialog) {
+  display: flex;
+  flex-direction: column;
+  animation: marketModalPop 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes marketModalPop {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+#modal-mask:has(.market-dialog) {
+  background: rgba(26, 62, 108, 0.36);
+  backdrop-filter: blur(6px);
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .modal-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 15px 18px;
+  background: linear-gradient(120deg, #eaf6ff 0%, #f4f0ff 55%, #fff7eb 100%);
+  border-bottom: 1.5px solid rgba(56, 152, 236, 0.16);
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .modal-head-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+:is(#page-shop #shop-body, #modal-box .market-dialog) .modal-spark {
+  color: var(--accent-sky);
+  font-size: 18px;
+}
+:is(#page-shop #shop-body, #modal-box .market-dialog) .modal-head h2 {
+  font-size: 18px;
+  font-weight: 900;
+  margin: 0;
+  color: var(--ink-1);
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .close {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(56, 152, 236, 0.22);
+  background: #ffffff;
+  color: var(--ink-2);
+  font-size: 22px;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  flex: none;
+  transition:
+    transform 0.15s ease,
+    background 0.15s ease;
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .close:hover {
+  transform: rotate(90deg);
+  background: #e8f4ff;
+  color: var(--accent-sky-deep);
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .market-modal-body {
+  padding: 18px;
+  overflow-y: auto;
+  line-height: 1.65;
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .modal-preview {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  padding: 14px;
+  border-radius: 16px;
+  background: #ffffff;
+  border: 1.5px solid var(--line-soft);
+  box-shadow: 0 4px 12px rgba(34, 98, 168, 0.06);
+  margin-bottom: 14px;
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .modal-preview .item-icon {
+  --icon-size: 76px;
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .modal-card-portrait {
+  width: 94px;
+  height: 120px;
+  border-radius: 13px;
+  object-fit: cover;
+  object-position: center top;
+  flex: none;
+  border: 2px solid #a855f7;
+  box-shadow: 0 8px 18px rgba(139, 92, 246, 0.24);
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .modal-preview-info {
+  min-width: 0;
+  flex: 1;
+}
+:is(#page-shop #shop-body, #modal-box .market-dialog) .modal-preview-info strong {
+  display: block;
+  font-size: 16.5px;
+  font-weight: 900;
+  color: var(--ink-1);
+  margin-bottom: 4px;
+}
+:is(#page-shop #shop-body, #modal-box .market-dialog) .modal-preview-info p {
+  margin: 4px 0;
+  font-size: 13px;
+  color: var(--ink-2);
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .modal-meta-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .modal-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #eef7ff;
+  color: var(--accent-sky-deep);
+  font-size: 11.5px;
+  font-weight: 800;
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .modal-ledger {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 15px;
+  background: linear-gradient(135deg, #fffaf0, #f0f8ff);
+  border: 1.5px solid rgba(245, 166, 35, 0.28);
+  margin-bottom: 14px;
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .ledger-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+:is(#page-shop #shop-body, #modal-box .market-dialog) .ledger-cell small {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink-3);
+}
+:is(#page-shop #shop-body, #modal-box .market-dialog) .ledger-cell strong {
+  font-size: 15px;
+  font-weight: 900;
+  color: var(--ink-1);
+  font-variant-numeric: tabular-nums;
+}
+:is(#page-shop #shop-body, #modal-box .market-dialog) .ledger-arrow {
+  color: var(--accent-coral);
+  margin: 0 4px;
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .modal-btns {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .modal-btns button {
+  min-width: 110px;
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .bag-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 12px;
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .bag-tab-btn {
+  min-height: 34px;
+  padding: 5px 13px;
+  border-radius: 999px;
+  border: 1.5px solid var(--line-soft);
+  background: #ffffff;
+  color: var(--ink-2);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .bag-tab-btn[aria-pressed="true"] {
+  background: linear-gradient(135deg, #1e9bff, #3b82f6);
+  border-color: transparent;
+  color: #fff;
+  box-shadow: 0 5px 12px rgba(30, 155, 255, 0.24);
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .bag-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(226px, 1fr));
+  gap: 9px;
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .bag-list article {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 9px 11px;
+  border-radius: 14px;
+  border: 1.5px solid var(--line-soft);
+  background: #ffffff;
+  box-shadow: 0 3px 9px rgba(30, 90, 150, 0.05);
+}
+
+:is(#page-shop #shop-body, #modal-box .market-dialog) .bag-list article > span:last-child {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+:is(#page-shop #shop-body, #modal-box .market-dialog) .bag-list strong {
+  font-size: 13px;
+  color: var(--ink-1);
+}
+:is(#page-shop #shop-body, #modal-box .market-dialog) .bag-list small {
+  font-size: 11px;
+  color: var(--ink-3);
+  line-height: 1.35;
+}
+:is(#page-shop #shop-body, #modal-box .market-dialog) .bag-empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 24px;
+  color: var(--ink-3);
+  font-weight: 700;
+}
+
+/* ==================== 10. TOOLTIP & TOAST ==================== */
+#page-shop #market-item-tip {
+  position: fixed;
+  z-index: 60;
+  max-width: min(330px, calc(100vw - 20px));
+  padding: 12px 14px;
+  border-radius: 15px;
+  border: 1.5px solid rgba(30, 155, 255, 0.34);
+  background: rgba(255, 255, 255, 0.97);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 16px 36px rgba(24, 72, 130, 0.18);
+  pointer-events: none;
+  line-height: 1.55;
+}
+
+#page-shop #market-item-tip strong {
+  display: block;
+  font-size: 14.5px;
+  font-weight: 900;
+  color: var(--ink-1);
+}
+#page-shop #market-item-tip p {
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: var(--ink-2);
+}
+
+@media (max-width: 1080px) {
+  :is(#page-shop #shop-body, #modal-box .market-dialog) .shop-tab-btn {
+    padding: 7px 9px;
+    gap: 7px;
+  }
+  :is(#page-shop #shop-body, #modal-box .market-dialog) .shop-tab-icon {
+    width: 32px;
+    height: 32px;
+  }
+  :is(#page-shop #shop-body, #modal-box .market-dialog) .utility-row.has-exchange {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 860px) {
+  :is(#page-shop #shop-body, #modal-box .market-dialog) .shop-hero {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  :is(#page-shop #shop-body, #modal-box .market-dialog) .hero-actions {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+@media (max-width: 640px) {
+  #page-shop #shop-body {
+    padding: 8px 8px max(24px, env(safe-area-inset-bottom));
+  }
+
+  :is(#page-shop #shop-body, #modal-box .market-dialog) .game-hud {
+    padding: 8px 10px;
+    border-radius: 16px;
+    gap: 7px;
+    margin-bottom: 8px;
+  }
+
+  :is(#page-shop #shop-body, #modal-box .market-dialog) .brand-emblem {
+    width: 32px;
+    height: 32px;
+    font-size: 16px;
+    border-radius: 10px;
+  }
+  :is(#page-shop #shop-body, #modal-box .market-dialog) .brand-kicker {
+    display: none;
+  }
+  :is(#page-shop #shop-body, #modal-box .market-dialog) .brand-title {
+    font-size: 16.5px;
+  }
+
+  :is(#page-shop #shop-body, #modal-box .market-dialog) .hud-right {
+    width: 100%;
+    justify-content: space-between;
+    gap: 6px;
+  }
+
+  :is(#page-shop #shop-body, #modal-box .market-dialog) .hud-wallet {
+    gap: 5px;
+  }
+
+  :is(#page-shop #shop-body, #modal-box .market-dialog) .hud-pill {
+    min-height: 32px;
+    padding: 3px 7px 3px 4px;
+    gap: 4px;
+  }
+
+  :is(#page-shop #shop-body, #modal-box .market-dialog) .hud-pill-icon {
+    width: 20px;
+    height: 20px;
+  }
+  :is(#page-shop #shop-body, #modal-box .market-dialog) .hud-pill-label {
+    font-size: 9px;
+  }
+  :is(#page-shop #shop-body, #modal-box .market-dialog) .hud-pill-val {
+    font-size: 11.5px;
+  }
+  :is(#page-shop #shop-body, #modal-box .market-dialog) .hud-plus {
+    width: 15px;
+    height: 15px;
+    font-size: 11px;
+  }
+
+  :is(#page-shop #shop-body, #modal-box .market-dialog) .hud-bag-btn {
+    min-height: 34px;
+    padding: 3px 9px 3px 5px;
+    border-radius: 11px;
+  }
+
+  :is(#page-shop #shop-body, #modal-box .market-dialog) .hud-bag-btn .ui-icon {
+    width: 24px;
+    height: 24px;
+  }
+  :is(#page-shop #shop-body, #modal-box .market-dialog) .hud-bag-text strong {
+    font-size: 12px;
+  }
+  :is(#page-shop #shop-body, #modal-box .market-dialog) .hud-bag-text small {
+    display: none;
+  }
+
+  /* Mobile 5-column native anime game tab bar */
+  :is(#page-shop #shop-body, #modal-box .market-dialog) .shop-tabs {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 5px;
+    margin-bottom: 8px;
+  }
+
+  :is(#page-shop #shop-body, #modal-box .market-dialog) .shop-tab-btn {
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    gap: 3px;
+    min-height: 58px;
+    padding: 6px 3px 7px;
+    border-radius: 13px;
+  }
+
+  :is(#page-shop #shop-body, #modal-box .market-dialog) .shop-tab-btn::after {
+    left: 8px;
+    right: 8px;
+    height: 3px;
+  }
+  :is(#page-shop #shop-body, #modal-box .market-dialog) .shop-tab-icon {
+    width: 28px;
+    height: 28px;
+  }
+  :is(#page-shop #shop-body, #modal-box .market-dialog) .shop-tab-meta {
+    align-items: center;
+    width: 100%;
+  }
+  :is(#page-shop #shop-body, #modal-box .market-dialog) .shop-tab-name {
+    font-size: 11px;
+    line-height: 1.15;
+  }
+  :is(#page-shop #shop-body, #modal-box .market-dialog) .shop-tab-sub {
+    display: none;
+  }
+
+  /* Compact mobile hero */
+  :is(#page-shop #shop-body, #modal-box .market-dialog) .shop-hero {
+    grid-template-columns: auto minmax(0, 1fr);
+    padding: 10px 10px;
+    gap: 8px 10px;
+    border-radius: 16px;
+    margin-bottom: 8px;
+  }
+
+  :is(#page-shop #shop-body, #modal-box .market-dialog) .hero-keeper {
+    margin: 0;
+  }
+  :is(#page-shop #shop-body, #modal-box .market-dialog) .keeper-stage {
+    width: 64px;
+    height: 64px;
+  }
+  :is(#page-shop #shop-body, #modal-box .market-dialog) .keeper-img {
+    width: 64px;
+    height: 64px;
+  }
+  :is(#page-shop #shop-body, #modal-box .market-dialog) .keeper-tag {
+    display: none;
+  }
+
+  :is(#page-shop #shop-body, #modal-box .market-dialog) .hero-shop-badge {
+    width: 22px;
+    height: 22px;
+  }
+  :is(#page-shop #shop-body, #modal-box .market-dialog) .hero-title-row h2 {
+    font-size: 16.5px;
+  }
+  :is(#page-shop #shop-body, #modal-box .market-dialog) .hero-rule-chip {
+    font-size: 10px;
+    padding: 2px 7px;
+  }
+  :is(#page-shop #shop-body, #modal-box .market-dialog) .keeper-speech {
+    font-size: 11.5px;
+    padding: 4px 8px;
+  }
+
+  :is(#page-shop #shop-body, #modal-box .market-dialog) .currency-highlight {
+    padding: 3px 9px 3px 5px;
+    font-size: 11.5px;
+  }
+  :is(#page-shop #shop-body, #modal-box .market-dialog) .currency-highlight b {
+    font-size: 14.5px;
+  }
+  :is(#page-shop #shop-body, #modal-box .market-dialog) .countdown-pill,
+:is(#page-shop #shop-body, #modal-box .market-dialog) .daily-meter {
+    font-size: 10.5px;
+    padding: 4px 8px;
+  }
+  :is(#page-shop #shop-body, #modal-box .market-dialog) .meter-track {
+    width: 40px;
+  }
+
+  :is(#page-shop #shop-body, #modal-box .market-dialog) .hero-actions {
+    gap: 6px;
+  }
+  :is(#page-shop #shop-body, #modal-box .market-dialog) .action-chip-btn {
+    min-height: 34px;
+    padding: 4px 10px;
+    font-size: 11.5px;
+  }
+
+  :is(#page-shop #shop-body, #modal-box .market-dialog) .token-exchange,
+:is(#page-shop #shop-body, #modal-box .market-dialog) .stamina-bar,
+:is(#page-shop #shop-body, #modal-box .market-dialog) .card-toolbar {
+    padding: 9px 10px;
+    border-radius: 14px;
+  }
+  :is(#page-shop #shop-body, #modal-box .market-dialog) .utility-row {
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+
+  :is(#page-shop #shop-body, #modal-box .market-dialog) .shop-grid,
+:is(#page-shop #shop-body, #modal-box .market-dialog) .shop-grid.is-card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  :is(#page-shop #shop-body, #modal-box .market-dialog) .shop-item.is-supply {
+    padding: 9px 7px 8px;
+    gap: 6px;
+    border-radius: 15px;
+  }
+  :is(#page-shop #shop-body, #modal-box .market-dialog) .supply-stage {
+    padding: 9px 5px 7px;
+  }
+  :is(#page-shop #shop-body, #modal-box .market-dialog) .supply-stage .item-icon {
+    --icon-size: 54px;
+  }
+  :is(#page-shop #shop-body, #modal-box .market-dialog) .supply-name {
+    font-size: 12.5px;
+  }
+  :is(#page-shop #shop-body, #modal-box .market-dialog) .supply-tag {
+    font-size: 10px;
+  }
+
+  :is(#page-shop #shop-body, #modal-box .market-dialog) .shop-item > .gbtn,
+:is(#page-shop #shop-body, #modal-box .market-dialog) .card-foot > .gbtn {
+    min-height: 36px;
+    padding: 4px 6px;
+    font-size: 11.5px;
+  }
+  :is(#page-shop #shop-body, #modal-box .market-dialog) .buy-action-word {
+    font-size: 11.5px;
+  }
+  :is(#page-shop #shop-body, #modal-box .market-dialog) .card-char-name {
+    font-size: 14px;
+  }
+  :is(#page-shop #shop-body, #modal-box .market-dialog) .card-foot {
+    padding: 7px 6px;
+  }
+
+  :is(#page-shop #shop-body, #modal-box .market-dialog) .modal-preview {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  :is(#page-shop #shop-body, #modal-box .market-dialog) .modal-meta-tags {
+    justify-content: center;
+  }
+  :is(#page-shop #shop-body, #modal-box .market-dialog) .bag-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 350px) {
+  :is(#page-shop #shop-body, #modal-box .market-dialog) .shop-tabs {
+    gap: 3px;
+  }
+  :is(#page-shop #shop-body, #modal-box .market-dialog) .shop-tab-btn {
+    padding: 5px 2px 6px;
+    min-height: 54px;
+  }
+  :is(#page-shop #shop-body, #modal-box .market-dialog) .shop-tab-icon {
+    width: 24px;
+    height: 24px;
+  }
+  :is(#page-shop #shop-body, #modal-box .market-dialog) .shop-tab-name {
+    font-size: 10px;
+  }
+  :is(#page-shop #shop-body, #modal-box .market-dialog) .keeper-stage,
+:is(#page-shop #shop-body, #modal-box .market-dialog) .keeper-img {
+    width: 52px;
+    height: 52px;
+  }
+  :is(#page-shop #shop-body, #modal-box .market-dialog) .pack-btn {
+    flex: 1 1 100%;
+  }
+  :is(#page-shop #shop-body, #modal-box .market-dialog) .token-exchange-controls .gbtn {
+    flex: 1 1 100%;
+  }
+}
+
+body[data-page="page-shop"] .ui-toast {
+  position: fixed;
+  z-index: 100;
+  top: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: calc(100vw - 24px);
+  padding: 10px 20px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(255, 198, 92, 0.88);
+  background: linear-gradient(135deg, #ffffff 0%, #fff7e6 100%);
+  color: #92400e;
+  font-size: 13px;
+  font-weight: 800;
+  box-shadow: 0 14px 30px rgba(217, 119, 6, 0.22);
+  pointer-events: none;
+  animation: marketToastSlide 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes marketToastSlide {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -10px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+/* ==================== 11. RESPONSIVE (1440 -> 320px ZERO OVERFLOW) ==================== */
+
+/* The brand doubles as the game's return control, including during a failed load. */
+#page-shop .market-back { margin-left: 2px; font-size: 11px; color: var(--ink-2); }
+#page-shop #shop-body .hud-brand { padding: 0; text-align: left; }
+#page-shop #shop-body .hero-keeper { padding: 0; }
+#page-shop #shop-body .stock-pill { position: relative; }
+#page-shop #shop-body .market-rules summary { display: block; list-style: none; cursor: pointer; }
+#page-shop #shop-body .market-rules summary::-webkit-details-marker { display: none; }
+#page-shop #shop-body .market-rules[open] p { margin-top: 4px; }
+#page-shop .market-load { margin: 24px auto; text-align: center; }
+#page-shop #shop-body .search-clear[hidden] { display: none; }
+#modal-mask #modal-box:has(.market-dialog) { position: relative; margin: 0; min-height: 0; border-image: none; }
+#modal-mask #modal-box:has(.market-dialog)::before, #modal-mask #modal-box:has(.market-dialog)::after,
+#modal-mask #modal-box:has(.market-dialog) > .mb-close { display: none; }
+#modal-mask #modal-box:has(.market-dialog) > .mb-scroll { display: flex; min-height: 0; overflow: hidden; padding: 0; margin: 0; }
+#modal-box .market-dialog { display: flex; flex-direction: column; width: 100%; min-height: 0; }
+#modal-box .market-dialog .modal-head { flex: none; }
+#modal-box .market-dialog .bag-full { margin-top: 10px; }
+@media (prefers-reduced-motion: reduce) {
+  #page-shop #shop-body *, #modal-mask #modal-box:has(.market-dialog) { animation: none !important; transition: none !important; }
+}

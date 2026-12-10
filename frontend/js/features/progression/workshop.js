@@ -328,10 +328,11 @@ function workshopIVRadar(state) {
 function workshopIndividual(own) {
   const state=workshopIVState(own),{rules,values,locked,lockCount}=state,previous=currentWorkshop()?.ivPrevious;
   const full=values?.some((v,i)=>v===rules.max_value&&!locked[i]);
+  const growth=starGrowthForOwn(own),perPoint=Number(growth.a.toFixed(3)),bonusCap=60+15*growth.tier;
   return `<section class="ws-individual"><header class="iv-heading"><div><h4>个体值洗练</h4></div><span>单项上限 ${rules.max_value}</span></header><div class="ws-iv-layout"><section class="individual-top">${workshopIVRadar(state)}<div class="iv-summary"><strong>${values?.reduce((a,b)=>a+b,0)||0}<small> / ${rules.stats.length*rules.max_value}</small></strong><p>当前天赋总值</p><span class="iv-save-tag">结果自动保存</span></div></section><section class="iv-controls"><div class="iv-table"><div class="table-head"><span>属性</span><span>当前值</span><span>本次变化</span><span>状态</span></div>${rules.stats.map(({stat},i)=>{
     const delta=values&&previous?values[i]-previous[i]:0;
     return `<div class="iv-row"><span>${WORKSHOP_STATS[stat]}</span><b class="${values?.[i]===rules.max_value?'positive':''}">${values?.[i]??'—'}<small>${values?.[i]===rules.max_value?' 满值':' / '+rules.max_value}</small></b><b class="${delta>0?'positive':delta<0?'negative':''}">${delta?(delta>0?'+':'')+delta:'—'}</b><small class="${locked[i]?'positive':'muted'}">${locked[i]?'锁定':'可洗'}</small></div>`;
-  }).join('')}</div><p class="iv-hint">点击六维图旁的锁可保留该项。每点个体值增加对应属性 1%；未锁定属性重新随机，可能升高或降低。</p><div class="lock-prices">${rules.lock_tokens.map((price,count)=>`<span class="${count===lockCount?'active':''}">${count} 锁 <b>◇ ${price}</b><small>${rules.solvent+count*(rules.solvent_per_lock||0)} 剂</small></span>`).join('')}</div>${full?'<p class="ws-condition">有满值属性尚未锁定，洗练前会再次提醒。</p>':''}<div class="ws-iv-roll"><b>${lockCount===rules.stats.length?'请先解锁至少一项':`本次：${rules.gold} 金币、${state.solventCost} 洗练剂、${state.tokens} 代币`}<small>持有：${SAVE.gold} 金币、${state.solvent} 洗练剂、${SAVE.token||0} 代币</small></b><button type="button" class="ws-command" data-workshop-action="iv_roll" ${state.canRoll?'':'disabled'} onclick="workshopIVAction('iv_roll')">${lockCount===rules.stats.length?'六项已锁定':'洗练并自动保存 ↻'}</button></div></section></div></section>`;
+  }).join('')}</div><p class="iv-hint">点击六维图旁的锁可保留该项。当前每点个体值增加对应属性 ${perPoint}%，折算后单项加成上限 ${bonusCap}%；未锁定属性重新随机，可能升高或降低。</p><div class="lock-prices">${rules.lock_tokens.map((price,count)=>`<span class="${count===lockCount?'active':''}">${count} 锁 <b>◇ ${price}</b><small>${rules.solvent+count*(rules.solvent_per_lock||0)} 剂</small></span>`).join('')}</div>${full?'<p class="ws-condition">有满值属性尚未锁定，洗练前会再次提醒。</p>':''}<div class="ws-iv-roll"><b>${lockCount===rules.stats.length?'请先解锁至少一项':`本次：${rules.gold} 金币、${state.solventCost} 洗练剂、${state.tokens} 代币`}<small>持有：${SAVE.gold} 金币、${state.solvent} 洗练剂、${SAVE.token||0} 代币</small></b><button type="button" class="ws-command" data-workshop-action="iv_roll" ${state.canRoll?'':'disabled'} onclick="workshopIVAction('iv_roll')">${lockCount===rules.stats.length?'六项已锁定':'洗练并自动保存 ↻'}</button></div></section></div></section>`;
 }
 
 let workshopIVPending = null;
@@ -1264,6 +1265,7 @@ function workshopMissingMaterials(view,girl,own) {
 
 function workshopTabReadyMap(girl, own) {
   const ready = {};
+  if (!Store.ready() || !own?.star || Store.pendingAction) return ready;
   try {
     ready.overview = Boolean(typeof growthStarStep === "function" && growthStarStep(girl, own)?.ready);
     ready.upgrade = Boolean(own.level < cardLevelLimit() && typeof computeHeroUpgradePlan === "function" && computeHeroUpgradePlan(own, 1));
@@ -1275,10 +1277,27 @@ function workshopTabReadyMap(girl, own) {
     })());
     ready.potential = Boolean(typeof cultivationOptions === "function" && cultivationOptions(girl.id).some(o => o.action === "potential_unlock" && o.ready));
     ready.weapon = Boolean(Store.profile?.equipment && typeof atelierGearQuote === "function" && Store.profile.equipment.slots.some(s => { const q = atelierGearQuote(girl.id, s.id); return q && (q.canUpgrade || q.canStar); }));
-    ready.carry = Boolean(Store.profile?.carry && !own.carry && Object.values(SAVE.carry_inventory || {}).some(n => n > 0));
-    ready.curios = Boolean(Store.profile?.curios && !own.curio && typeof curioBag === "function" && curioBag().length > 0);
-    ready.gems = Boolean(workshopRules() && (own.sockets || 0) > (own.gems || []).filter(Boolean).length && Object.values(SAVE.gem_inventory || {}).some(n => n > 0));
-    ready.chips = Boolean(workshopRules() && workshopRules().chip_stars.some((st, idx) => own.star >= st && !own.chips?.[idx] && Object.entries(SAVE.chip_inventory || {}).some(([k, n]) => n > 0 && (typeof chipIdentity !== "function" || chipIdentity(k)?.position === idx + 1))));
+    ready.carry = Boolean(!own.carry && Object.entries(SAVE.carry_inventory || {}).some(([id, count]) => count > 0 && Store.profile?.carry?.items?.[id]));
+    ready.curios = Boolean(Store.profile?.curios && !own.curio && typeof curioBag === "function" && curioBag().some(({i}) => !i.bound || i.bound === girl.id));
+    const rules = workshopRules();
+    if (rules) {
+      const sockets = own.sockets || 0;
+      const hasGem = Object.entries(SAVE.gem_inventory || {}).some(([id, count]) => {
+        if (count <= 0) return false;
+        return Store.profile?.gems ? Boolean(gemIdentity(id)) : Boolean(rules.gem_sets[artifactIdentity(id)?.base]);
+      });
+      const socketCost = rules.gem_sockets[sockets];
+      const canOpenSocket = socketCost && own.star >= socketCost.star && SAVE.gold >= socketCost.gold && (SAVE.mats[MAT_BY_RARITY[girl.rarity]] || 0) >= socketCost.mat;
+      ready.gems = Boolean(canOpenSocket || hasGem && rules.gem_sockets.some((_, slot) => slot < sockets && !own.gems?.[slot]));
+
+      const useV4 = typeof chipWorkshopAvailable === "function" && chipWorkshopAvailable();
+      const chipSlots = new Set(Object.entries(SAVE.chip_inventory || {}).filter(([, count]) => count > 0).map(([id]) => {
+        if (useV4) return chipIdentity(id)?.position;
+        const item = artifactIdentity(id);
+        return item?.chip ? Number(item.base.at(-1)) : 0;
+      }));
+      ready.chips = rules.chip_stars.some((stars, slot) => own.star >= stars && !own.chips?.[slot] && !(own.chip_locks & (1 << slot)) && chipSlots.has(slot + 1));
+    }
     ready.skills = Boolean(typeof trainingSkillQuote === "function" && ["normal","rage","passive"].some(line => (trainingSkillQuote(girl.id, line)?.count || 0) > 0));
   } catch (_) {}
   return ready;
@@ -1293,9 +1312,9 @@ function workshopStarCrown(star) {
 }
 
 function workshopModuleRail(view, readyMap = {}) {
-  const active = workshopModule(view.tab);
+  const active = workshopModule(view.tab), available = workshopTabKeys();
   return `<nav class="ws-modules anime-rail-nav" aria-label="角色培养五大模块" onkeydown="workshopModuleKey(event)">${Object.entries(WORKSHOP_MODULES).map(([key,module]) => {
-    const hasReady = module.tabs.some(t => readyMap[t]);
+    const hasReady = module.tabs.some(tab => available.includes(tab) && readyMap[tab]);
     return `<button type="button" class="rail-tab ${key === active ? "is-active" : ""} ${hasReady ? "has-dot" : ""}" data-workshop-module="${key}" aria-pressed="${key === active}" onclick="selectWorkshopModule('${key}')"><span class="rail-tab-ic"><img src="${module.icon}" alt=""></span><span class="rail-tab-copy"><b>${module.name}</b><small>${module.sub || ""}</small></span></button>`;
   }).join("")}</nav>`;
 }

@@ -5,6 +5,8 @@ second sync is byte-identical; unexpected engine changes stop the import.
 """
 from pathlib import Path
 import json
+import hashlib
+from star_growth_runtime import patch as patch_star_growth
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -28,6 +30,17 @@ def sync():
             import re
             scripts[10] = re.sub(r'\nObject.assign\(globalThis.FrostEquipmentCatalog,.*\);\n$', lambda _: '\nObject.assign(globalThis.FrostEquipmentCatalog,'+json.dumps(catalogs, ensure_ascii=False, separators=(',', ':'))+');\n', scripts[10])
             scripts[-1] = extension
+            patch_star_growth(scripts, name)
+            # Refresh server adapters without importing the external workbench.
+            for i, text in enumerate(scripts):
+                if text.startswith('/* Server native encounter bridge:'):
+                    scripts[i] = (ROOT/'backend/runtime/combat.js').read_text(encoding='utf-8')
+                elif text.startswith('/* Server-only campaign adapter.'):
+                    scripts[i] = (ROOT/'backend/runtime/migration.js').read_text(encoding='utf-8')
+            star_extension = (ROOT/'backend/runtime/star-growth.js').read_text(encoding='utf-8')
+            scripts[:] = [s for s in scripts if not s.startswith('/* Server-owned enemy presets.')]
+            scripts.insert(len(scripts)-1, star_extension)
+            bundle['scriptHashes'] = [hashlib.sha256(s.encode()).hexdigest() for s in scripts]
             path.write_text(json.dumps(bundle, ensure_ascii=False, indent=2)+'\n', encoding='utf-8')
             continue
         scripts[10] = '/* Server equipment catalogs; synced by scripts/sync-counterplay-runtime.py. */\n(function(root){const data='+json.dumps(catalogs, ensure_ascii=False, separators=(',', ':'))+";root.FrostEquipmentCatalog=data;if(typeof module==='object')module.exports=data;})(typeof window==='undefined'?globalThis:window);\n"

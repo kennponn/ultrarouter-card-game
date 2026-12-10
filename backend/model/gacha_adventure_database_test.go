@@ -38,6 +38,9 @@ func runGachaAdventureMatrix(t *testing.T, now time.Time) {
 		d := state.Daily.Adventure
 		require.Len(t, d.Route, 15)
 		require.Len(t, d.Opponents, 15)
+		for _, index := range d.Route[:12] {
+			require.Greater(t, d.Opponents[index].Rank, d.OwnRank)
+		}
 		for i := 1; i < len(d.Route); i++ {
 			require.Less(t, d.Opponents[d.Route[i]].Rank, d.Opponents[d.Route[i-1]].Rank)
 		}
@@ -73,5 +76,32 @@ func runGachaAdventureMatrix(t *testing.T, now time.Time) {
 		fresh := gachaState(t, user.Id, now.AddDate(0, 0, 1))
 		require.Nil(t, fresh.Daily.Adventure)
 		require.Equal(t, state.Mats["adventure_coin"], fresh.Mats["adventure_coin"])
+	})
+	t.Run("adventure_ladder_climbs_from_below_through_island_twelve", func(t *testing.T) {
+		require.NoError(t, model.InitializeGachaLadder(now))
+		for _, rank := range []int{1, 2, 20} {
+			user := gachaUser(t)
+			state := gachaState(t, user.Id, now)
+			var entry model.GachaLadderEntry
+			require.NoError(t, model.DB.Where("position = ?", rank).First(&entry).Error)
+			require.NoError(t, model.DB.Model(&entry).Update("id", user.Id).Error)
+			out, err := model.ApplyGachaAction(user.Id, model.GachaActionIntent{RequestID: uuid.NewString(), Action: "adventure_start", Choice: ptrTo(state.Daily.Date + "/0/0")}, now)
+			require.NoError(t, model.DB.Model(&model.GachaLadderEntry{}).Where("id = ?", user.Id).Update("id", entry.ID).Error)
+			require.NoError(t, err)
+			d := out.Save.Daily.Adventure
+			require.Equal(t, rank, d.OwnRank)
+			require.Equal(t, rank == 1, d.Champion)
+			for i, index := range d.Route {
+				opponent := d.Opponents[index]
+				require.False(t, opponent.Practice)
+				if i < 12 || rank == 1 {
+					require.Greater(t, opponent.Rank, rank)
+				}
+				if i > 0 {
+					require.Less(t, opponent.Rank, d.Opponents[d.Route[i-1]].Rank)
+				}
+			}
+			require.Equal(t, map[int]int{1: 2, 2: 1, 20: 17}[rank], d.Opponents[d.Route[14]].Rank)
+		}
 	})
 }

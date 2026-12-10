@@ -77,6 +77,7 @@ type GachaIndividualRules struct {
 }
 
 type GachaCultivationRules struct {
+	StarGrowth             GachaStarGrowthRules              `json:"star_growth"`
 	AdvancedShards         map[string][]int                  `json:"advanced_shards"`
 	AdvancedAwakening      []int                             `json:"advanced_awakening"`
 	AdvancedMatMultiplier  []int                             `json:"advanced_mat_multiplier"`
@@ -116,6 +117,9 @@ var gachaCultivation = func() GachaCultivationRules {
 	var rules GachaCultivationRules
 	if err := common.Unmarshal(gachaCultivationJSON, &rules); err != nil {
 		panic(err)
+	}
+	if !validGachaStarGrowthRules(rules.StarGrowth) {
+		panic("invalid star growth rules")
 	}
 	individual := rules.Individual
 	if individual.Gold < 1 || individual.Solvent < 1 || len(individual.Stats) != 6 || len(individual.LockTokens) != len(individual.Stats) || individual.LockTokens[0] != 0 {
@@ -279,6 +283,8 @@ func thawGachaRoster(document GachaDocument) (*GachaGameState, error) {
 		roster.previousArtifactGrowth = true
 	case 9:
 		roster.previousReform = true
+	case 10:
+		roster.previousStarGrowth = true
 	case gachaPowerVersion:
 	default:
 		return nil, ErrGachaRunState
@@ -352,13 +358,17 @@ func (state *GachaGameState) collection() gachaCollection {
 		}
 		for _, id := range bond.Members {
 			stats := collection.bonds[id]
+			limit := gachaCultivation.BondCap
+			if state.starGrowthEnabled() {
+				limit = gachaMaxResource // Cap after this card's own amplification.
+			}
 			switch bond.Stat {
 			case "hp":
-				stats.HP = min(gachaCultivation.BondCap, stats.HP+bonus)
+				stats.HP = min(limit, stats.HP+bonus)
 			case "atk":
-				stats.Atk = min(gachaCultivation.BondCap, stats.Atk+bonus)
+				stats.Atk = min(limit, stats.Atk+bonus)
 			case "def":
-				stats.Def = min(gachaCultivation.BondCap, stats.Def+bonus)
+				stats.Def = min(limit, stats.Def+bonus)
 			}
 			collection.bonds[id] = stats
 		}
@@ -366,9 +376,13 @@ func (state *GachaGameState) collection() gachaCollection {
 	return collection
 }
 
-func (collection gachaCollection) stats(id string, own *GachaOwnedGirl, hp, atk, def, spd float64) (float64, float64, float64, float64) {
-	apply := func(stat string, value int) {
-		multiplier := 1 + float64(value)/100
+func (collection gachaCollection) stats(id string, own *GachaOwnedGirl, hp, atk, def, spd float64, growth ...gachaStarFactors) (float64, float64, float64, float64) {
+	f := gachaStarGrowth("", 0, 1, false)
+	if len(growth) > 0 {
+		f = growth[0]
+	}
+	apply := func(stat string, value float64) {
+		multiplier := 1 + value/100
 		switch stat {
 		case "hp":
 			hp *= multiplier
@@ -377,7 +391,7 @@ func (collection gachaCollection) stats(id string, own *GachaOwnedGirl, hp, atk,
 		case "def":
 			def *= multiplier
 		case "spd":
-			spd += float64(value)
+			spd += value
 		}
 	}
 	weaponLevel := own.WeaponLevel
@@ -385,14 +399,14 @@ func (collection gachaCollection) stats(id string, own *GachaOwnedGirl, hp, atk,
 		weaponLevel = min(weaponLevel, len(gachaCultivation.WeaponOre))
 	}
 	if !collection.reform {
-		apply(gachaCultivation.Weapons[id].Stat, weaponLevel*gachaCultivation.WeaponPerLevel)
+		apply(gachaCultivation.Weapons[id].Stat, float64(weaponLevel*gachaCultivation.WeaponPerLevel))
 	}
-	apply("hp", own.WeaponAwake*gachaCultivation.WeaponVitalityPerAwake)
+	apply("hp", float64(own.WeaponAwake*gachaCultivation.WeaponVitalityPerAwake))
 	bond := collection.bonds[id]
-	apply("hp", bond.HP)
-	apply("atk", bond.Atk)
-	apply("def", bond.Def)
-	potential := 1 + float64(own.Potential*gachaCultivation.PotentialPerNode)/100
+	apply("hp", min(f.cap(float64(gachaCultivation.BondCap)), float64(bond.HP)*f.B))
+	apply("atk", min(f.cap(float64(gachaCultivation.BondCap)), float64(bond.Atk)*f.B))
+	apply("def", min(f.cap(float64(gachaCultivation.BondCap)), float64(bond.Def)*f.B))
+	potential := 1 + float64(own.Potential*gachaCultivation.PotentialPerNode)*f.A/100
 	hp, atk, def = hp*potential, atk*potential, def*potential
 	rune := gachaCultivation.Engravings[own.WeaponRune]
 	amount := rune.Value
@@ -403,17 +417,17 @@ func (collection gachaCollection) stats(id string, own *GachaOwnedGirl, hp, atk,
 		flat := max(0, own.RuneLevel-1)
 		switch rune.Stat {
 		case "atk":
-			atk += float64(flat * 3)
+			atk += float64(flat*3) * f.A
 		case "def":
-			def += float64(flat * 2)
+			def += float64(flat*2) * f.A
 		case "spd":
-			spd += float64(flat / 5)
+			spd += float64(flat/5) * f.A
 		}
 	}
 	if collection.reform && rune.Stat == "spd" {
-		spd *= 1 + float64(amount)/100
+		spd *= 1 + float64(amount)*f.A/100
 	} else {
-		apply(rune.Stat, amount)
+		apply(rune.Stat, float64(amount)*f.A)
 	}
 	return hp + float64(collection.flat.HP), atk + float64(collection.flat.Atk), def + float64(collection.flat.Def), spd
 }

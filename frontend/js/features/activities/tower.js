@@ -686,7 +686,14 @@ function finishActivityReplay(battle){
   battle.settled=true;battleRunning=false;renderBattleControls(battle,'挑战已结算');
   const continuation=typeof finishGuildWarSequence==='function'&&finishGuildWarSequence(battle);
   if(continuation)return;
-  showModal(`<h3>${esc(battle.activityBattle.result_label||(battle.report.win?'挑战胜利':'挑战结束'))}</h3><p>${esc(battle.activityBattle.name)}</p><ul>${(battle.activityBattle.drops||[]).map(d=>`<li>${esc(d)}</li>`).join('')}</ul>${typeof guildWarReplayStatsMarkup==='function'?guildWarReplayStatsMarkup(battle.activityBattle):''}<button class="fleet-button" onclick="leaveActivityReplay()">返回玩法</button>`);
+  const receipt=battle.activityBattle;
+  if (receipt.mode === 'bounty') {
+    showModal(`<h3>${esc(receipt.result_label || (battle.report.win ? '对决胜利' : '对决结束'))}</h3><p>${esc(receipt.name)}</p><ul>${(receipt.drops || []).map(drop => `<li>${esc(drop)}</li>`).join('')}</ul><button class="replay-return" onclick="leaveActivityReplay()">返回赏金竞技场</button>`);
+    return;
+  }
+  showBattleScroll(battle, {title:receipt.result_label || (battle.report.win ? '挑战胜利' : '挑战结束'), win:battle.report.win,
+    details:typeof guildWarReplayStatsMarkup==='function' ? guildWarReplayStatsMarkup(receipt) : '', drops:receipt.drops,
+    actions:'<button type="button" onclick="leaveActivityReplay()">返回玩法</button>'});
 }
 function leaveActivityReplay(){
   if(typeof cancelGuildWarReplay==='function')cancelGuildWarReplay();

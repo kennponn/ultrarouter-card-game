@@ -218,7 +218,9 @@ async function replayLadder(id) {
   } catch(e) { if (epoch===Store.sessionEpoch && Store.ready()) toast(e.message); }
 }
 function showLadderResult(result) {
-  showModal(`<h3>排名竞技 · ${result.win?"胜利":"失败"}</h3><div class="social-confirm"><h4>${esc(result.name)}</h4><div class="arena-award">#${result.own_before} → #${result.own_after}<span>我的竞技排名</span></div><p>${result.report.timed_out?"达到60回合上限，防守方获胜。":"本场排名已结算。"} ${result.arena_coin ? `本场竞技场币 +${Number(result.arena_coin)}。` : ""}历史名次达成奖励可在奖励页领取；每日 21:00 排名奖励寄至邮箱。</p><p>回放左侧为进攻方「${esc(result.attacker_name)}」，右侧为防守方「${esc(result.defender_name)}」。</p></div><div class="modal-btns"><button class="gbtn" onclick="leaveArenaReplay()"><span>返回排名竞技</span></button><button class="gbtn gbtn-primary" onclick="watchArenaResult()"><span>重看战斗</span></button></div>`);
+  showArenaReceipt(result, `排名竞技 · ${result.win?"胜利":"失败"}`,
+    `<div class="social-confirm"><h4>${esc(result.name)}</h4><div class="arena-award">#${result.own_before} → #${result.own_after}<span>我的竞技排名</span></div><p>${result.report.timed_out?"达到60回合上限，防守方获胜。":"本场排名已结算。"} ${result.arena_coin ? `本场竞技场币 +${Number(result.arena_coin)}。` : ""}历史名次达成奖励可在奖励页领取；每日 21:00 排名奖励寄至邮箱。</p><p>回放左侧为进攻方「${esc(result.attacker_name)}」，右侧为防守方「${esc(result.defender_name)}」。</p></div>`,
+    `<button class="gbtn" onclick="leaveArenaReplay()"><span>返回排名竞技</span></button><button class="gbtn gbtn-primary" onclick="watchArenaResult()"><span>重看战斗</span></button>`);
 }
 function tickLadderClock() {
   clearTimeout(arenaPollTimer);

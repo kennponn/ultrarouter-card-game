@@ -1,36 +1,5 @@
-/* Host integration for the two supplied competition layouts. */
-body[data-page="page-bounty"] #app{max-width:none}
-body[data-page="page-bounty"] #topbar,body[data-page="page-bounty"] #navbar{display:none}
-body[data-page="page-bounty"] #pages{padding:0;overflow:auto;background:var(--bg-void)}
-#page-bounty{padding:0;height:auto;min-height:100%;overflow:visible;background:var(--bg-void);--bg:var(--bg-void);--panel:var(--surface-solid-1);--panel2:var(--surface-solid-2);--line:var(--border-subtle);--gold:var(--accent-gold);--muted:var(--text-2);--text:var(--text-1);--green:var(--ok);--red:var(--danger);--font:"Microsoft YaHei","PingFang SC",system-ui,sans-serif}
-#page-bounty #bounty-body{max-width:none;width:100%;margin:0}
-#page-bounty [hidden],#page-guildwar [hidden]{display:none!important}
-#page-bounty .brand{padding:0;text-align:left}
-#page-bounty h2{display:block;letter-spacing:normal;color:inherit}
-#page-bounty .account-avatar{display:grid;place-items:center;width:36px;height:36px;border:1px solid var(--border-gold);border-radius:50%;color:var(--gold)}
-#page-bounty .picker-grid .empty{grid-column:1/-1}
-#page-bounty main{width:100%;min-width:0}
-#page-bounty h1,#page-bounty h2,#page-bounty h3{background:none;-webkit-text-fill-color:currentColor;text-shadow:none}
-#page-bounty h1:before,#page-bounty h2:before,#page-bounty h3:before{display:none}
-#page-bounty .empty-portrait{display:grid;place-items:center;aspect-ratio:.78;color:#b8aa7c;background:linear-gradient(140deg,#33382a,#1b2017);font:32px var(--font-sans);width:100%}
-#page-bounty .bounty-opponent{padding-top:12px;color:var(--muted);font-size:11px}
-#page-bounty .bounty-opponent .card-row{margin-top:8px}
-#page-bounty .bounty-opponent .unit-card{pointer-events:none}
-#page-bounty .bounty-history{border:1px solid var(--line);padding:16px;margin-top:18px;background:var(--panel)}
-#page-bounty .bounty-history summary{cursor:pointer;color:var(--gold)}
-#page-bounty .guild-task{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:3px;padding:14px;margin-top:12px}
-#page-bounty .guild-task h4{color:var(--gold);margin:0 0 8px}
-#page-bounty .guild-task p{color:var(--muted);font-size:12px}
-#page-bounty .fleet-button{background:#242a1c;color:var(--gold);border:1px solid var(--border-subtle);min-height:34px;padding:7px 12px;border-radius:3px;font-size:11px}
-#page-bounty dialog{position:fixed;inset:0;margin:auto;max-width:min(850px,calc(100vw - 30px));max-height:85dvh;overflow:auto}
-#page-bounty .modal-team>div{min-width:0;width:calc((100% - 50px)/6)}
-#page-bounty .modal-team>div .unit-card{width:100%}
-#page-bounty .modal-team>div.selected{outline:2px solid var(--gold);outline-offset:3px}
-#page-bounty .modal-footer{flex-wrap:wrap}
-#page-bounty .modal-footer>span{flex:1;min-width:140px}
-#page-bounty .picker-grid .unit-card{min-height:120px}
-#page-bounty .registration [data-bounty-countdown]{line-height:1.9;color:var(--gold)}
-#page-bounty .unit-card:disabled{opacity:.75}
+/* Host integration for guild competitions. */
+#page-guildwar [hidden]{display:none!important}
 body[data-page="page-guildwar"] #app{max-width:none}
 body[data-page="page-guildwar"] #topbar{display:none}
 body[data-page="page-guildwar"] #pages{background:var(--surface-solid-1);padding:0;overflow:auto;scrollbar-gutter:stable}
@@ -143,11 +112,4 @@ body[data-page="page-guildwar"] #topbar .res-val{color:#f4e7c7}
   #page-guildwar .g-button{padding:8px 10px;font-size:11px}
   #page-guildwar .guild-tabs>div{gap:17px}
   #page-guildwar .guild-tabs>div button{font-size:11px}
-}
-@media(max-width:600px){
-  #page-bounty dialog{max-width:calc(100vw - 22px);max-height:90dvh}
-  #page-bounty .modal-team>div{width:calc((100% - 35px)/6)}
-  #page-bounty .breadcrumb{gap:8px;font-size:10px}
-  #page-bounty .picker-grid .unit-card{min-height:100px}
-  #page-bounty .topbar{gap:10px;padding-inline:16px}
 }

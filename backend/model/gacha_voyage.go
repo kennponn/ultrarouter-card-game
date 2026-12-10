@@ -14,11 +14,13 @@ type GachaVoyagePrize struct {
 type GachaVoyagePoint struct {
 	GachaStage
 	Kind            string             `json:"kind"`
+	WinQuota        int                `json:"win_quota,omitempty"`
 	CardShardDrops  []GachaVoyagePrize `json:"card_shard_drops,omitempty"`
 	Description     string             `json:"description"`
 	Requires        []string           `json:"requires,omitempty"`
 	ChapterGate     string             `json:"chapter_gate,omitempty"`
 	CaptainMin      int                `json:"captain_min,omitempty"`
+	ScaleToCaptain  bool               `json:"scale_to_captain,omitempty"`
 	DailyLimit      int                `json:"daily_limit,omitempty"`
 	ExtraSweepPrice int                `json:"extra_sweep_price,omitempty"`
 	GroupID         string             `json:"group_id,omitempty"`

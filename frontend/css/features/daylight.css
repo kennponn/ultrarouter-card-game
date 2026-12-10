@@ -25,13 +25,8 @@
 #modal-box::before { background:var(--surface-solid-3); }
 #modal-box .mb-close { min-width:44px; min-height:44px; color:var(--text-1); background:var(--surface-solid-2); }
 body:not(.in-battle) :is(.mode-card,.growth-next,.ws-paper,.ws-detail,.at-panel,.art-bag-card) { color:var(--text-1); }
-#page-bounty :is(.bounty-dialog,.sidebar,.registration,.reward-banner,.fleet-button,.modal-head,.modal-footer),
 #page-guildwar .competition-guild-topbar { background:var(--surface-solid-1); color:var(--text-1); }
 #page-guildwar .competition-guild-topbar :is(small,b,span,button) { color:inherit; }
-#page-bounty .empty-portrait { background:var(--surface-solid-3); color:var(--text-2); }
-#page-bounty :is(.team,.shop-card,.leader-card) { background:var(--surface-solid-1); }
-#page-bounty .unit-caption { background:var(--surface-solid-1); color:var(--text-1); }
-#page-bounty .unit-caption small { color:var(--text-2); }
 body[data-voyage="open"]:not(.in-battle) #subpage-bar:not([hidden]) { display:flex!important; }
 
 .stamina-claim-icon { display:inline-flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; padding:10px 16px; min-width:80px; min-height:72px; border:1px solid var(--border-ice); border-radius:14px; background:var(--surface-solid-2); color:var(--accent-ice); font:600 12px var(--font-sans); cursor:pointer; }

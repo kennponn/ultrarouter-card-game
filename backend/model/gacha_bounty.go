@@ -76,6 +76,7 @@ type GachaBountyView struct {
 	Day          GachaBountyDay      `json:"day"`
 	Me           *GachaBountyPublic  `json:"me,omitempty"`
 	Opponent     *GachaBountyPublic  `json:"opponent,omitempty"`
+	BoardDay     string              `json:"board_day,omitempty"`
 	Board        []GachaBountyEntry  `json:"board"`
 	Match        *GachaBountyMatch   `json:"match,omitempty"`
 	History      []GachaBountyMatch  `json:"history"`
@@ -112,7 +113,7 @@ func bountyShardSource(girl *GachaGirl) string {
 	}
 	// Preserve the dedicated shard rosters of other currency shops.
 	for _, offers := range [][]GachaShopItem{gachaAdventure.Offers, gachaMarket.Offers} {
-		if slices.ContainsFunc(offers, func(o GachaShopItem) bool { return o.Resource == "shard:" + girl.ID }) {
+		if slices.ContainsFunc(offers, func(o GachaShopItem) bool { return o.Resource == "shard:"+girl.ID }) {
 			return ""
 		}
 	}
@@ -345,6 +346,9 @@ func applyGachaBountyAction(userID int, in GachaActionIntent, now time.Time) (*G
 				if err := tx.Save(&e).Error; err != nil {
 					return err
 				}
+				if !exists {
+					advanceGachaCaptainTask(s, "bounty")
+				}
 				s.Bounty.Squads = [][]string{}
 				for _, team := range teams {
 					s.Bounty.Squads = append(s.Bounty.Squads, slices.Clone(team.Squad))
@@ -427,11 +431,7 @@ func GetGachaBounty(userID int, now time.Time) (*GachaBountyView, error) {
 		} else if !errors.Is(err, gorm.ErrRecordNotFound) {
 			return err
 		}
-		if err := tx.Omit("Teams").Where("day = ?", day).
-			Where(clause.Gt{Column: clause.Column{Name: "rank"}, Value: 0}).
-			Order(clause.OrderByColumn{Column: clause.Column{Name: "rank"}}).
-			Order(clause.OrderByColumn{Column: clause.Column{Name: "user_id"}}).
-			Limit(100).Find(&v.Board).Error; err != nil {
+		if err := loadGachaBountyBoard(tx, v); err != nil {
 			return err
 		}
 		if err := tx.Omit("LeftTeams", "RightTeams", "Reports").Where("day >= ? AND day <= ? AND (left_id = ? OR right_id = ?) AND status IN ?", gachaDay(now.AddDate(0, 0, -29)), day, userID, userID, []string{"played", "bye"}).Order("day DESC, round DESC").Find(&v.History).Error; err != nil {
@@ -444,6 +444,22 @@ func GetGachaBounty(userID int, now time.Time) (*GachaBountyView, error) {
 		return nil
 	})
 	return v, err
+}
+
+func loadGachaBountyBoard(tx *gorm.DB, v *GachaBountyView) error {
+	// A tournament only replaces the public board once it has a champion.
+	finished := tx.Model(&GachaBountyDay{}).Select("day").Where("day <= ? AND status IN ?", v.Day.Day, []string{"completed", "settled"})
+	var days []string
+	if err := tx.Model(&GachaBountyEntry{}).Where("day IN (?) AND status = ?", finished, "champion").
+		Order("day DESC").Limit(1).Pluck("day", &days).Error; err != nil || len(days) == 0 {
+		return err
+	}
+	v.BoardDay = days[0]
+	return tx.Omit("Teams").Where("day = ?", v.BoardDay).
+		Where(clause.Gt{Column: clause.Column{Name: "rank"}, Value: 0}).
+		Order(clause.OrderByColumn{Column: clause.Column{Name: "rank"}}).
+		Order(clause.OrderByColumn{Column: clause.Column{Name: "user_id"}}).
+		Limit(100).Find(&v.Board).Error
 }
 
 func GetGachaBountyReplay(userID int, day string, round, bout int) (*GachaActivityBattle, error) {

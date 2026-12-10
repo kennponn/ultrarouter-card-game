@@ -2,9 +2,10 @@ let harborMailView = {epoch:-1, tab:"inbox", selected:"", busy:false, note:""};
 
 function harborMailMessages() { return Array.isArray(SAVE?.mailbox?.messages) ? SAVE.mailbox.messages : []; }
 function harborMailPending(message) { return !message.claimed && (message.captain_xp > 0 || Object.keys(message.resources || {}).length > 0); }
+function harborMailClaimable(message) { return harborMailPending(message) && canReceiveGameResources(message.resources); }
 
 function renderHarborMailBadge() {
-  const count = harborMailMessages().filter(harborMailPending).length;
+  const count = Store.ready() ? harborMailMessages().filter(harborMailClaimable).length : 0;
   document.querySelectorAll("[data-harbor-mail-badge]").forEach(badge => { badge.textContent = count ? String(count) : ""; badge.hidden = !count; });
 }
 
@@ -62,7 +63,7 @@ function renderHarborMail() {
   renderHarborMailBadge();
   const tabs = `<nav class="mail-tabs" aria-label="邮箱分类">${[["inbox","奖励邮件",pending.length],["all","全部邮件",messages.length],["redeem","兑换码",null]].map(([key,name,count]) => `<button type="button" data-mail-tab="${key}" aria-pressed="${view.tab === key}">${name}${count === null ? "" : `<small>${count}</small>`}</button>`).join("")}</nav>`;
   if (view.tab === "redeem") {
-    body.innerHTML = `${tabs}<section class="mail-redeem"><div class="mail-seal" aria-hidden="true">✦</div><h3>兑换礼包</h3><p>输入兑换码，礼包奖励立即到账。</p><form data-mail-code><label for="harbor-code">兑换码</label><input id="harbor-code" name="code" maxlength="8192" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="请输入兑换码" required><button type="submit" class="gbtn gbtn-gold" ${view.busy ? "disabled" : ""}><span>确认兑换</span></button></form><p class="mail-rule">普通礼包每账号限兑一次；每日礼包每天限兑一次，北京时间 00:00 刷新。有效期以活动公告为准。兑换不会消耗金币或体力。</p></section>`;
+    body.innerHTML = `${tabs}<section class="mail-redeem"><div class="mail-seal" aria-hidden="true">✦</div><h3>兑换礼包</h3><p>输入兑换码，礼包奖励立即到账。</p><form data-mail-code><label for="harbor-code">兑换码</label><input id="harbor-code" name="code" maxlength="40" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="请输入兑换码" required><button type="submit" class="gbtn gbtn-gold" ${view.busy ? "disabled" : ""}><span>确认兑换</span></button></form><p class="mail-rule">普通礼包每账号限兑一次；每日礼包每天限兑一次，北京时间 00:00 刷新。有效期以活动公告为准。兑换不会消耗金币或体力。</p></section>`;
   } else {
     const shown = view.tab === "all" ? messages : pending;
     const selected = shown.find(message => message.id === view.selected) || shown[0];

@@ -25,6 +25,7 @@ class GamePreviewTests(unittest.TestCase):
             'frontend/css/features/voyage.css': b'.voyage-map {}',
             'frontend/css/features/fleet.css': b'.fleet-board {}',
             'frontend/js/core/config.js': b'const apiBase = "";',
+            'game-images-sw.js': b'self.addEventListener("fetch", () => {});',
             'assets/portrait.webp': b'RIFF',
             'assets/ui/module-replica/adventure/sunlit-archipelago.webp': b'RIFF',
             'assets/ui/stage3/harbor-stage-bg.webp': b'RIFF',
@@ -97,6 +98,11 @@ class GamePreviewTests(unittest.TestCase):
         self.assertEqual(status, 200)
         self.assertEqual(headers['Content-Type'], 'image/webp')
         self.assertTrue(content.startswith(b'RIFF'))
+
+    def test_game_scoped_image_worker_is_served_as_javascript(self):
+        status, headers, _ = self.request('/gacha/game-images-sw.js')
+        self.assertEqual(status, 200)
+        self.assertIn('javascript', headers['Content-Type'])
 
     def test_source_environment_database_and_dev_files_are_not_served(self):
         for path in ('/gacha/.env', '/gacha/backend/model/gacha.go', '/gacha/scripts/preview.py', '/gacha/.local/data/game.db', '/backend/model/gacha.go', '/gacha/content/cards/c01/card.json'):

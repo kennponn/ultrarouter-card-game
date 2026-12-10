@@ -106,11 +106,13 @@ func applyGachaFeed(state *GachaGameState, intent GachaActionIntent, result *Gac
 		return ErrGachaRunState
 	}
 	receipt := &GachaFeedReceipt{LevelBefore: own.Level, Spent: map[string]int{}}
+	factors := state.starFactors(*intent.GirlID, own)
 	for _, material := range gachaTraining.Experience.Materials {
-		count := min(intent.Materials[material.ID], (room+material.XP-1)/material.XP)
+		xpPerBook := max(1, int(float64(material.XP)*factors.Experience+1e-9))
+		count := min(intent.Materials[material.ID], (room+xpPerBook-1)/xpPerBook)
 		if count > 0 {
 			receipt.Spent[material.ID] = count
-			xp := min(room, count*material.XP)
+			xp := min(room, count*xpPerBook)
 			receipt.Experience += xp
 			room -= xp
 		}

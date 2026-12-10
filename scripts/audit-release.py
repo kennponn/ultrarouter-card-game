@@ -10,7 +10,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 FRONTEND = json.loads((ROOT/'frontend/manifest.json').read_text(encoding='utf-8'))
 ROOT_FILES = {
-    'index.html', 'package.json', 'package-lock.json',
+    'index.html', 'game-images-sw.js', 'package.json', 'package-lock.json',
     '.gitignore', '.gitattributes',
     'README.md', 'CONTRIBUTING.md', 'SECURITY.md', 'ASSETS.md',
     'LICENSE', 'NOTICE', 'THIRD-PARTY-LICENSES.md', 'SOURCE.lock.json',
@@ -29,7 +29,7 @@ SCOPED_FILES = {
         'backend/model/catalogs/gacha_daily_dungeons.json', 'backend/model/catalogs/gacha_tower_runtime.json',
         'backend/model/gacha_tower_shop_test.go', 'backend/model/gacha_tower_shop_database_test.go',
         'backend/model/gacha_battle_runtime.go', 'backend/model/gacha_battle_runtime_test.go',
-        'backend/runtime/combat.js', 'backend/runtime/battle-report.js', 'backend/runtime/cultivation.js',
+        'backend/runtime/combat.js', 'backend/runtime/battle-report.js', 'backend/runtime/cultivation.js', 'backend/runtime/star-growth.js',
         'backend/COUNTERPLAY.md', 'backend/model/gacha_counterplay.go', 'backend/model/gacha_counterplay_test.go',
         'backend/runtime/equipment-counterplay.js',
         'backend/model/gacha_curios.go', 'backend/model/gacha_curio_actions.go',
@@ -88,7 +88,7 @@ SCOPED_FILES = {
         'backend/model/gacha_cultivation.go', 'backend/model/catalogs/gacha_cultivation.json',
         'backend/model/gacha_cultivation_test.go', 'backend/model/gacha_artifacts.go', 'backend/model/gacha_artifacts_test.go',
         'backend/model/gacha_items.go', 'backend/model/catalogs/gacha_items.json',
-        'backend/model/gacha_power.go', 'backend/model/gacha_power_test.go', 'backend/model/gacha_reform.go', 'backend/model/catalogs/gacha_reform_legacy.json', 'backend/model/gacha_reform_test.go', 'backend/model/gacha_reform_database_test.go',
+        'backend/model/gacha_power.go', 'backend/model/gacha_power_test.go', 'backend/model/gacha_star_growth.go', 'backend/model/gacha_star_growth_test.go', 'backend/model/gacha_reform.go', 'backend/model/catalogs/gacha_reform_legacy.json', 'backend/model/gacha_reform_test.go', 'backend/model/gacha_reform_database_test.go',
         'backend/model/gacha_equipment.go', 'backend/model/catalogs/gacha_equipment.json', 'backend/model/gacha_equipment_test.go',
         'backend/model/gacha_training.go', 'backend/model/catalogs/gacha_training.json', 'backend/model/gacha_training_test.go',
         'backend/model/gacha_carry.go', 'backend/model/catalogs/gacha_carry.json', 'backend/model/gacha_carry_test.go',
@@ -112,14 +112,14 @@ SCOPED_FILES = {
         'backend/model/gacha_guild_weekly_cooperation_test.go',
         'backend/model/gacha_festival.go', 'backend/model/catalogs/gacha_festival.json', 'backend/model/gacha_festival_test.go',
         'backend/model/gacha_mail.go', 'backend/model/catalogs/gacha_mail.json', 'backend/model/gacha_mail_test.go', 'backend/model/gacha_mail_database_test.go',
-        'backend/model/gacha_sealed_gift.go', 'backend/model/gacha_sealed_gift_test.go', 'backend/model/gacha_signed_gift_test.go',
+        'backend/model/gacha_one_time_gift_test.go',
         'backend/controller/gacha.go', 'backend/controller/gacha_authority_test.go',
         'backend/integration/gacha-routes.go.example', 'backend/integration/gacha-database.go.example',
         'backend/integration/gacha-ladder-worker.go.example',
     },
     'scripts': {
         'scripts/slice-gold-lottery.py', 'scripts/slice-item-icons.py',
-        'scripts/sync-battle-source.py',
+        'scripts/sync-battle-source.py', 'scripts/star_growth_runtime.py', 'scripts/sync-equipment-quality.py',
         'scripts/audit-release.py', 'scripts/package-release.py',
         'scripts/build-half-cpu.sh', 'scripts/preview.py', 'scripts/sync-catalog.py', 'scripts/sync-migration.cjs', 'scripts/sync-counterplay-runtime.py',
         'scripts/simulate-economy.js', 'scripts/analyze-expansion-evidence.py',
@@ -148,7 +148,7 @@ SCOPED_FILES = {
         'tests/gems-check.js',
         'tests/artifact-compatibility-check.js', 'tests/item-icons-check.js', 'tests/artifact-controls-check.js',
         'tests/curios-check.js',
-        'tests/reform-check.js',
+        'tests/reform-check.js', 'tests/star-growth-check.js',
         'tests/navigation-check.js', 'tests/helpers/game-source.cjs', 'tests/layout-check.js', 'tests/stage3-check.js',
         'tests/market-check.js',
         'tests/server-ui-check.js', 'tests/server-authority-check.js',
@@ -201,6 +201,7 @@ def release_files():
             generated_png = path.suffix == '.png' and (
                 relative.parts[:2] == ('assets', 'gen')
                 or relative.parts[:3] == ('assets', 'maps', 'migration')
+                or relative.parts[:4] == ('assets', 'ui', 'module-replica', 'bounty')
                 or relative.parts[:3] in {('assets', 'ui', 'stage2'), ('assets', 'ui', 'stage3')}
                 or relative.as_posix() == 'assets/ui/items/expansion-icons.webp'
                 or relative.as_posix() in {'assets/ui/module-replica/adventure/sunlit-archipelago.webp', 'assets/ui/module-replica/summon/astral-summon-16.webp'}

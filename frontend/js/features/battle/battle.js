@@ -23,7 +23,7 @@ async function startBattle(stageId) {
   await resumeBattle(run, true);
 }
 
-async function resumeBattle(run, starting) {
+async function resumeBattle(run, starting, confirmedResult = null) {
   if (!requireGame() || (battleRunning && !starting)) return;
   let st = run.arena ? { id: "arena", name: "竞技场 · " + run.arena.name, type: run.arena.ladder ? "排名竞技" : "玩家对战", waves: 1, img: "assets/d06-observatory.webp" } : (typeof voyageStage === "function" && voyageStage(run.stage)) || STAGES.find(x => x.id === run.stage) || GACHA_RUN_MODES[run.stage];
   if (run.guild_battle) st = { id: "guild_raid", name: run.guild_battle.stage_name, type: "公会副本", waves: 1, img: "assets/d06-observatory.webp" };
@@ -44,21 +44,39 @@ async function resumeBattle(run, starting) {
   const allies = report.allies.map((u, index) => prepare(u, index, "ally"));
   const waves = report.waves.map(wave => wave.map((u, index) => prepare(u, index, "enemy")));
   // HTTP Date has whole-second precision; do not add that rounding to a fresh report.
-  const remaining = Math.min(report.duration_ms, Math.max(0, run.ready_at - Store.serverNow()));
+  const remaining = confirmedResult ? report.duration_ms : Math.min(report.duration_ms, Math.max(0, run.ready_at - Store.serverNow()));
   const battle = {
-    stage: st, allies, waves, waveIdx: 0, log: [], rounds: 0, runId: run.id,
+    stage: st, run, confirmedResult, allies, waves, waveIdx: 0, log: [], rounds: 0, runId: run.id,
     report, activityBattle: run.activity_battle || null, arena: run.arena || null, guildBattle: run.guild_battle || null, readyAt: run.ready_at, readyDeadline: performance.now() + remaining,
     elapsed: Math.max(0, report.duration_ms - remaining), epoch: Store.sessionEpoch, abort: false,
     paused: false, menuPaused: false, steps: 0, speed: 1, skip: false, eventIndex: -1, turnOrder: [],
   };
-  if (BAT) dismissBattleMenu(BAT, false);
+  if (BAT) { dismissBattleMenu(BAT, false); BAT.vfx?.destroy(); }
   window.BattleMotion?.cancelBattleMotion();
   BAT = battle;
   battleRunning = true;
   try {
     nav("page-battle");
+    const bountyReplay = battle.activityBattle?.mode === "bounty";
+    document.getElementById("page-battle").classList.toggle("bounty-replay", bountyReplay);
+    const replayBar = document.getElementById("bounty-replay-bar");
+    if (replayBar) {
+      replayBar.hidden = !bountyReplay;
+      document.getElementById("bounty-replay-title").textContent = bountyReplay ? st.name : "";
+    }
+    const drawer = document.getElementById("battle-log");
+    drawer.hidden = true;
+    drawer.setAttribute("aria-hidden", "true");
+    drawer.querySelector(".bl-lines").replaceChildren();
+    document.getElementById("battle-log-toggle").setAttribute("aria-expanded", "false");
+    for (const id of ["wave-title", "skill-banner", "scene-flash"]) {
+      const el = document.getElementById(id);
+      clearTimeout(el._t);
+      el.classList.add("hidden");
+    }
     document.getElementById("scene-bg").style.backgroundImage = "url(" + battleSceneImage(st) + ")";
     renderBattle();
+    battle.vfx = window.BattleVFX?.attach(battle);
     batLog("进入「" + esc(st.name) + "」，正在播放战报");
     pauseHiddenBattleReplay();
     await playServerBattle(battle);
@@ -66,12 +84,14 @@ async function resumeBattle(run, starting) {
     if (battleCurrent(battle)) {
       if (battle.arena) { finishArenaReplay(battle); return; }
       if (battle.activityBattle) { finishActivityReplay(battle); return; }
-  if (battle.guildBattle) { finishGuildReplay(battle); return; }
+      if (battle.guildBattle) { finishGuildReplay(battle); return; }
+      if (battle.confirmedResult) { await battleEnd(battle); return; }
       battle.playbackFailed = true;
       renderBattleControls(battle, "战报播放中断，可重新同步或重试结算");
       showBattleRecovery(battle, "战报播放中断，奖励仍由服务器结算，不会丢失或重复发放。");
     }
   } finally {
+    battle.vfx?.destroy();
     window.BattleMotion?.cancelBattleMotion(battle);
     if (!battleCurrent(battle)) dismissBattleMenu(battle, false);
     if (BAT === battle) battleRunning = !battle.settled && !battle.abort;
@@ -86,19 +106,39 @@ function validBattleFormation(units, version = 0) {
   return slots.every(slot => Number.isInteger(slot) && slot >= 0 && slot < 6) && new Set(slots).size === slots.length;
 }
 function unitHTML(u, idx) {
-  const hpPct = Math.max(0, u.hp / u.maxHp * 100);
-  const face = unitAsset(u.girl?.battleImg || u.battleImg || (u.monsterId ? u.img : cutOf(u.girl ? u.girl.img : u.img)));
+  const hpPct = Math.max(0, (u.hp / u.maxHp) * 100);
+  const shieldPct =
+    u.shield > 0 ? Math.min(100, (u.shield / u.maxHp) * 100) : 0;
+  const face = unitAsset(
+    u.girl?.battleImg ||
+      u.battleImg ||
+      (u.monsterId ? u.img : cutOf(u.girl ? u.girl.img : u.img)),
+  );
   const element = ELEM[u.elem];
   const slot = u.slot ?? idx;
-  return `<div class="unit ${u.side === "enemy" ? "enemy" : ""} ${u.boss ? "boss" : ""} ${u.alive ? "" : "dead"}" id="u-${esc(u.uid)}" data-slot="${slot}" ${u.monsterId?`data-monster="${esc(u.monsterId)}" data-boss-role="${esc(u.bossRole||'')}"`:''} style="--bd:${-(idx * 0.9).toFixed(2)}s;--ed:${(idx * 0.09).toFixed(2)}s" title="${esc(u.name)} · 生命 ${u.hp}/${u.maxHp} · 怒气 ${u.rage}/100">
-    <span class="u-slot">${u.bossRole==='main'?'正 BOSS · ':u.bossRole==='deputy'?'副 BOSS · ':u.boss?'BOSS · ':''}${slot < 3 ? "前" : "后"}${slot + 1}</span>
-    <div class="u-body"><img class="u-face" src="${face}" alt=""></div>
-    <div class="u-name">${esc(u.name)}${element ? `<span class="u-elem" style="--elem:${element.color}" title="${element.name}系">${element.name}</span>` : ""}</div>
-    <div class="hp-bar" role="meter" aria-label="${esc(u.name)}生命" aria-valuemin="0" aria-valuemax="${u.maxHp}" aria-valuenow="${u.hp}"><div class="hp-fill" style="width:${hpPct}%"></div></div>
-    <div class="mp-bar"><div class="mp-fill" style="width:${u.rage}%"></div></div>
-    <div class="u-states" aria-label="状态">${unitStatusMarkup(u)}</div>
+  const fullRage = (u.rage || 0) >= 100 ? "full-rage" : "";
+  return `<div class="unit ${u.side === "enemy" ? "enemy" : ""} ${u.boss ? "boss" : ""} ${u.alive ? "" : "dead"} ${u.shield > 0 ? "has-shield" : ""} ${fullRage}" id="u-${esc(u.uid)}" data-slot="${slot}" ${u.monsterId ? `data-monster="${esc(u.monsterId)}" data-boss-role="${esc(u.bossRole || "")}"` : ""} style="--bd:${-(idx * 0.9).toFixed(2)}s;--ed:${(idx * 0.08).toFixed(2)}s;--fx-c:${u.girl?.fxColor || u.fxColor || "#f0ce91"}" title="${esc(u.name)} · 生命 ${u.hp}/${u.maxHp} · 怒气 ${u.rage}/100">
+    <span class="u-slot">${u.bossRole === "main" ? "正 BOSS · " : u.bossRole === "deputy" ? "副 BOSS · " : u.boss ? "BOSS · " : ""}${slot < 3 ? "前" : "后"}${slot + 1}</span>
+    <div class="u-ring" aria-hidden="true"></div>
+    <div class="u-overhead">
+      <div class="u-states" aria-label="状态">${unitStatusMarkup(u)}</div>
+      <div class="u-bars-row">
+        ${element ? `<span class="u-elem-badge" style="--elem:${element.color}" title="${element.name}系">${element.name}</span>` : ""}
+        <div class="u-bars-col">
+          <div class="hp-bar" role="meter" aria-label="${esc(u.name)}生命" aria-valuemin="0" aria-valuemax="${u.maxHp}" aria-valuenow="${u.hp}">
+            <div class="hp-trail" style="width:${hpPct}%"></div>
+            <div class="hp-fill" style="width:${hpPct}%"></div>
+            <div class="hp-shield" style="width:${shieldPct}%"></div>
+          </div>
+          <div class="mp-bar"><div class="mp-fill" style="width:${u.rage}%"></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="u-body"><img class="u-face" src="${esc(face)}" alt=""></div>
+    <div class="u-name">${esc(u.name)}</div>
   </div>`;
 }
+
 function unitStatusMarkup(u) {
   const state = u.combatState || {}, formation = state.formation || {};
   const sourceStates = [
@@ -125,23 +165,303 @@ function formationHTML(list, side) {
 function renderBattleTimeline(battle) {
   const round = document.getElementById("battle-round");
   if (round) round.textContent = battle.rounds || 0;
+  document.getElementById("battle-hud-round").textContent = battle.rounds || 0;
   const order = document.getElementById("battle-turn-order");
   const completed = battle.actedUids || [];
   const sequence = battle.turnOrder || [];
-  const upcoming = sequence.filter(uid => uid !== battle.actor && !completed.includes(uid));
-  const displayOrder = [...(battle.actor ? [battle.actor] : []), ...upcoming, ...sequence.filter(uid => uid !== battle.actor && completed.includes(uid))];
-  if (order) order.innerHTML = displayOrder.map(uid => {
-    const u = battleUnit(battle, uid);
-    if (!u) return "";
-    const active = battle.actor === uid;
-    const face = unitAsset(u.girl?.img || u.img);
-    return `<span class="turn-unit ${u.side === "enemy" ? "enemy" : "ally"} ${active ? "current" : ""} ${u.alive ? "" : "fallen"} ${!active && completed.includes(uid) ? "acted" : ""}" title="${esc(u.name)}${active ? " · 行动中" : ""}" aria-label="${esc(u.name)}${active ? " · 行动中" : ""}" ${active ? 'aria-current="step"' : ""}><img src="${esc(face)}" alt=""></span>`;
-  }).join("") || '<span class="turn-empty">等待行动</span>';
+  const upcoming = sequence.filter(
+    (uid) => uid !== battle.actor && !completed.includes(uid),
+  );
+  const actedList = sequence.filter(
+    (uid) => uid !== battle.actor && completed.includes(uid),
+  );
+  // Active unit sits at index 0 (rendered prominently at bottom "出手" node in vertical rail via flex-direction: column-reverse, or left in horizontal mode)
+  const displayOrder = [
+    ...(battle.actor ? [battle.actor] : []),
+    ...upcoming,
+    ...actedList,
+  ];
+
+  if (order) {
+    const liveQueueLen = Math.max(1, upcoming.length + (battle.actor ? 1 : 0));
+    order.innerHTML =
+      displayOrder
+        .map((uid, idx) => {
+          const u = battleUnit(battle, uid);
+          if (!u) return "";
+          const active = battle.actor === uid;
+          const isActed = !active && completed.includes(uid);
+          const face = unitAsset(u.girl?.img || u.img);
+          const elem = ELEM[u.elem];
+          let pct = 100;
+          if (!active) {
+            if (isActed) pct = Math.max(8, 26 - actedList.indexOf(uid) * 4);
+            else pct = Math.max(36, Math.round(96 - (idx / liveQueueLen) * 52));
+          }
+          return `<span class="turn-unit ${u.side === "enemy" ? "enemy" : "ally"} ${u.boss ? "is-boss" : ""} ${active ? "current" : ""} ${u.alive ? "" : "fallen"} ${isActed ? "acted" : ""}" title="${esc(u.name)} · 行动进度 ${pct}%${active ? " · 行动中" : ""}" aria-label="${esc(u.name)}${active ? " · 行动中" : ""}" ${active ? 'aria-current="step"' : ""}>
+        <img src="${esc(face)}" alt="">
+        ${elem ? `<i class="turn-elem" style="--ec:${elem.color}"></i>` : ""}
+        <b class="turn-pct">${active ? "出手" : pct + "%"}</b>
+      </span>`;
+        })
+        .join("") || '<span class="turn-empty">蓄势</span>';
+  }
   const progress = document.getElementById("battle-turn-progress");
-  if (progress) progress.textContent = `${Math.max(0, (battle.eventIndex ?? -1) + 1)}/${battle.report.events.length}`;
+  if (progress)
+    progress.textContent = `${Math.max(0, (battle.eventIndex ?? -1) + 1)}/${battle.report.events.length}`;
+}
+
+/* ---------- 顶部 Boss 专属多段血条 ---------- */
+
+const SKILL_ICONS = {
+  flame: '<path d="M12 2c1.5 3.6 5 5.4 5 10a5 5 0 1 1-10 0c0-2.6 1.5-4.8 3-6.4.2 1.7 1.3 2.7 2 2.9-.6-2.4-.5-4.6 0-6.5z"/>',
+  lotus: '<path d="M12 4c2 2.5 3 5.2 3 8s-1.3 5-3 6c-1.7-1-3-3.2-3-6s1-5.5 3-8zm-6.5 4.5c2.2 1 3.8 2.8 4.4 5.3-2.6.6-5-.3-6.4-2.2 1-1.3 1.4-2.2 2-3.1zm13 0c.6.9 1 1.8 2 3.1-1.4 1.9-3.8 2.8-6.4 2.2.6-2.5 2.2-4.3 4.4-5.3z"/>',
+  inferno: '<path d="M12 2l2.3 5.4L20 6l-2.6 5.2L22 14l-5.8 1.2L15 21l-3-4-3 4-1.2-5.8L2 14l4.6-2.8L4 6l5.7 1.4z"/>',
+  leaf: '<path d="M19 4C11 4 5 9 5 17c0 1.2.2 2.2.5 3 2.5-3.2 5.4-5.5 9.5-7-3.4 2.3-5.8 4.6-7.6 7.5 7.5-.3 12.6-5.7 12.6-13.5 0-1.1-.3-2.1-1-3z"/>',
+  shield: '<path d="M12 3l7 3v5.5c0 4.6-3 8.1-7 9.5-4-1.4-7-4.9-7-9.5V6l7-3z"/>',
+  blessing: '<path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2L12 3zm6.5 12.5l1 2.5 2.5 1-2.5 1-1 2.5-1-2.5-2.5-1 2.5-1 1-2.5z"/>',
+  compass: '<circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M15.6 8.4l-2.2 5-5 2.2 2.2-5 5-2.2z"/>',
+  wave: '<path d="M3 14c2.2-3 4.4-3 6.6 0s4.4 3 6.6 0 3.2-2.2 4.8-1.4v3.4c-1.8.8-3.2 1.8-5.4 1.8s-4.4-3-6.6-3-4.4 3-6 2v-2.8zm0-5c2.2-3 4.4-3 6.6 0s4.4 3 6.6 0 3.2-2.2 4.8-1.4v2.6c-1.8.8-3.2 1.6-5.4 1.6s-4.4-2.8-6.6-2.8-4.4 2.8-6 1.8V9z"/>',
+  treasure: '<path d="M12 2l2.8 6.2L21 9l-4.8 4.3L17.6 20 12 16.6 6.4 20l1.4-6.7L3 9l6.2-.8L12 2z"/>',
+  sword: '<path d="M19.5 4.5l-2.1 5.6-6.9 6.9 1.6 1.6-1.4 1.4-2.3-2.3-2.8 2.8-1.6-1.6 2.8-2.8-2.3-2.3 1.4-1.4 1.6 1.6 6.9-6.9 5.1-2.6z"/>',
+  dragon: '<path d="M4 17c3-1 5-4 6-8 1.5 1.8 3.5 2.2 6 .8-1.2 2.8-.6 4.7 1.8 6.2-3.4.5-6.2-.4-8.1-2.2-1.4 2.4-3.3 3.7-5.7 3.2zM14 4l6 2-3.2 3.2L14 4z"/>',
+  slash: '<path d="M4 18C7 10 13 5 20 4c-4 4.2-7.4 9-9.5 15.5L4 18zm6.5 2c1.8-4.5 5-8.2 9.5-10.5-2.6 4-4.8 7.6-6.2 11.5l-3.3-1z"/>',
+  frost: '<path d="M11 3h2v6.6l4.7-4.7 1.4 1.4-4.7 4.7H21v2h-6.6l4.7 4.7-1.4 1.4-4.7-4.7V21h-2v-6.6l-4.7 4.7-1.4-1.4 4.7-4.7H3v-2h6.6L4.9 6.3l1.4-1.4L11 9.6V3z"/>',
+  mirror: '<path d="M12 3l7 9-7 9-7-9 7-9zm0 3.6L7.8 12 12 17.4 16.2 12 12 6.6z"/>',
+  blizzard: '<path d="M12 2l3 6 6 3-6 3-3 6-3-6-6-3 6-3 3-6zm0 5.5L10.4 10.4 7.5 12l2.9 1.6L12 16.5l1.6-2.9 2.9-1.6-2.9-1.6L12 7.5z"/>',
+  arrow: '<path d="M19 5l-5.5 1.5 1.8 1.8-9.8 9.8 1.4 1.4 9.8-9.8 1.8 1.8L19 5zM5 14l-1.5 5.5L9 18l-4-4z"/>',
+  wind: '<path d="M3 10h11a3 3 0 1 0-3-3h2a1 1 0 1 1 1 1H3v2zm0 4h14a2.5 2.5 0 1 1-2.5 2.5h2A4.5 4.5 0 1 0 17 12H3v2z"/>',
+  pierce: '<path d="M21 3l-8 3 2.5 2.5L3 21l12.5-12.5L18 11l3-8zM7 6l2 2-5 5-2-2 5-5z"/>',
+  thunder: '<path d="M13 2L4.5 13.5H11L10 22L19.5 10.5H13L13 2Z"/>',
+  bell: '<path d="M12 3a6 6 0 0 0-6 6v4l-2 2.5v1h16v-1L18 13V9a6 6 0 0 0-6-6zm0 18a2.4 2.4 0 0 0 2.3-1.8H9.7A2.4 2.4 0 0 0 12 21z"/>',
+};
+
+function skillIconSvg(key) {
+  const path = SKILL_ICONS[key] || SKILL_ICONS.slash;
+  return `<svg viewBox="0 0 24 24" aria-hidden="true">${path}</svg>`;
+}
+
+function pickSkillIcon(card, skill, isUlt) {
+  const text = `${skill?.name || ""} ${skill?.desc || ""} ${skill?.visual || ""}`;
+  if (/钟|槌|锤|鼓|声|响|鸣/.test(text)) return "bell";
+  if (/盾|壁垒|护|嘲讽|甲/.test(text) || card?.role === "tank") return "shield";
+  if (/治疗|恢复|花|露|祝福|愈/.test(text) || card?.role === "heal") return isUlt ? "blessing" : "leaf";
+  if (/雷|电|弧/.test(text) || card?.elem === "thunder") return "thunder";
+  if (/冰|霜|雪|寒/.test(text) || card?.elem === "ice") return isUlt ? "blizzard" : "frost";
+  if (/火|焰|炎|烧|窑/.test(text) || card?.elem === "fire") return isUlt ? "inferno" : "flame";
+  if (/潮|水|浪|海/.test(text) || card?.elem === "water") return "wave";
+  if (/箭|矢|弓|射|枪/.test(text) || card?.atkType === "ranged") return isUlt ? "pierce" : "arrow";
+  if (/风|羽|翼/.test(text)) return "wind";
+  if (/镜|星|穹|梦|阵/.test(text) || card?.elem === "star" || card?.elem === "time") return isUlt ? "treasure" : "mirror";
+  if (card?.elem === "plant") return isUlt ? "lotus" : "leaf";
+  return isUlt ? "slash" : "sword";
+}
+
+function deriveSeal(unit, skillName) {
+  if (unit?.ultSeal) return unit.ultSeal;
+  if (unit?.girl?.ultSeal) return unit.girl.ultSeal;
+  if (unit?.boss) return "灭世";
+  const clean = String(skillName || "").replace(/[·\s\-—、，。!！?？【】「」]/g, "");
+  if (clean.length >= 2) return clean.slice(0, 2);
+  return unit?.side === "enemy" ? "敌袭" : "奥义";
+}
+
+function renderBossHud(battle) {
+  const hud = document.getElementById("boss-hud");
+  if (!hud || !battle) return;
+  const cur = battle.waves?.[battle.waveIdx] || [];
+  const boss = cur.find(u => u.alive && u.bossRole === "main") || cur.find(u => u.alive && u.boss) || cur.find(u => u.boss);
+  if (!boss) {
+    hud.hidden = true;
+    return;
+  }
+  hud.hidden = false;
+  const hpPct = Math.max(0, (boss.hp / boss.maxHp) * 100);
+  const shieldPct =
+    boss.shield > 0 ? Math.min(100, (boss.shield / boss.maxHp) * 100) : 0;
+  const layers = Math.max(0, Math.ceil((boss.hp / boss.maxHp) * 3));
+  const elem = ELEM[boss.elem];
+
+  const avatar = hud.querySelector(".boss-avatar");
+  const face = unitAsset(boss.girl?.img || boss.img);
+  if (avatar && avatar.getAttribute("src") !== face) avatar.setAttribute("src", face);
+  const nameEl = hud.querySelector(".boss-name");
+  if (nameEl) nameEl.textContent = boss.name;
+  const titleEl = hud.querySelector(".boss-title");
+  if (titleEl) titleEl.textContent = boss.title || (boss.bossRole === "deputy" ? "副首领" : "首领");
+  const elemEl = hud.querySelector(".boss-elem");
+  if (elemEl) elemEl.hidden = !elem;
+  if (elemEl && elem) {
+    elemEl.textContent = elem.name;
+    elemEl.style.setProperty("--ec", elem.color);
+  }
+  const hpText = hud.querySelector(".boss-hp-num");
+  if (hpText)
+    hpText.textContent = `${boss.hp.toLocaleString()} / ${boss.maxHp.toLocaleString()}`;
+  const layerEl = hud.querySelector(".boss-layers");
+  if (layerEl) layerEl.textContent = boss.alive ? `×${layers}` : "击破";
+
+  const fill = hud.querySelector(".boss-hp-fill");
+  const trail = hud.querySelector(".boss-hp-trail");
+  const shieldEl = hud.querySelector(".boss-hp-shield");
+  const rageFill = hud.querySelector(".boss-rage-fill");
+  if (fill) fill.style.width = hpPct + "%";
+  if (trail) trail.style.width = hpPct + "%";
+  if (shieldEl) shieldEl.style.width = shieldPct + "%";
+  if (rageFill) rageFill.style.width = (boss.rage || 0) + "%";
+  hud.classList.toggle("is-full-rage", (boss.rage || 0) >= 100 && boss.alive);
+  hud.classList.toggle("is-dead", !boss.alive);
+
+  const statesEl = hud.querySelector(".boss-states");
+  if (statesEl) statesEl.innerHTML = unitStatusMarkup(boss);
+}
+
+/* ---------- 底部当前行动角色栏 & 右下角三技能盘 ---------- */
+function battleDeckSkills(actor) {
+  const card = actor.girl, kit = card?.skills || {};
+  const atlas = card?.atlas?.skills || [];
+  const ultimate = atlas.find(s => s.type === "必杀");
+  const ultimateKey = kit.ultimate ? "ultimate" : ultimate && kit[ultimate.id] ? ultimate.id : "skill";
+  const definitions = [["normal", 1, "normal"]];
+  if (ultimateKey !== "skill" && kit.skill) definitions.push(["skill", 2, "tactic"]);
+  if (kit[ultimateKey]) definitions.push([ultimateKey, 3, "ult"]);
+  return definitions.map(([key, slot, type]) => {
+    const skill = kit[key] || {name:"普通攻击", desc:"对目标发动基础攻击。"};
+    const entry = atlas.find(s => s.name === skill.name) || {};
+    return {key, id:entry.id, slot, type, name:skill.name, desc:skill.desc || entry.text || skill.name,
+      cd:skill.cooldown ?? entry.cooldown, cost:skill.rage || entry.rage || 100, icon:pickSkillIcon(card, skill, type === "ult")};
+  });
+}
+
+function renderCombatDeck(battle, src, event) {
+  const dock = document.getElementById("actor-dock");
+  const deck = document.getElementById("skill-deck");
+  if (!dock || !deck) return;
+
+  const actor = src || battle.allies.find((u) => u.alive) || battle.allies[0];
+  if (!actor) return;
+  const isEnemy = actor.side === "enemy";
+  const elem = ELEM[actor.elem];
+  const fxColor = actor.girl?.fxColor || actor.fxColor || "#f0ce91";
+  const hpPct = Math.round((actor.hp / actor.maxHp) * 100);
+  const ragePct = Math.round(actor.rage || 0);
+  const actionLabel = battle.playbackComplete ? '战报播放完毕' : event?.skill_name
+    ? event.skill
+      ? `释放绝技 · 【${event.skill_name}】`
+      : `施展 · ${event.skill_name}`
+    : isEnemy
+      ? "敌方蓄势待发"
+      : "等待行动";
+
+  dock.style.setProperty("--fx-c", fxColor);
+  dock.classList.toggle("is-enemy", isEnemy);
+  dock.innerHTML = `
+    <div class="actor-portrait">
+      <img src="${esc(unitAsset(actor.girl?.img || actor.img))}" alt="${esc(actor.name)}">
+      ${elem ? `<span class="actor-elem" style="--ec:${elem.color}">${elem.name}</span>` : ""}
+    </div>
+    <div class="actor-info">
+      <div class="actor-head">
+        <strong>${esc(actor.name)}</strong>
+        <span class="actor-role">${esc(actor.girl?.atlas?.roleLabel || (actor.boss ? "首领" : isEnemy ? "敌阵" : "伙伴"))}</span>
+      </div>
+      <div class="actor-action-text">${esc(actionLabel)}</div>
+      <div class="actor-mini-bars">
+        <i class="amb-hp"><b style="width:${hpPct}%"></b></i>
+        <i class="amb-mp"><b style="width:${ragePct}%"></b></i>
+      </div>
+    </div>
+  `;
+
+  // Spirit gauge (灵力魂玉)
+  const spirit = Math.min(100, Math.max(0, ragePct));
+
+  if (isEnemy) {
+    deck.classList.add("is-enemy-turn");
+    deck.style.setProperty("--fx-c", fxColor);
+    deck.innerHTML = `
+      <div class="enemy-turn-card">
+        <span class="enemy-turn-seal">${esc(deriveSeal(actor, event?.skill_name))}</span>
+        <div class="enemy-turn-meta">
+          <small>${actor.boss ? "首领行动" : "敌方回合"}</small>
+          <strong>${esc(event?.skill_name || actor.skillName || actor.name)}</strong>
+        </div>
+      </div>
+    `;
+    return;
+  }
+
+  deck.classList.remove("is-enemy-turn");
+  deck.style.setProperty("--fx-c", fxColor);
+  const skills = battleDeckSkills(actor);
+  const actionSkill = event && !event.skipped && !event.passive && event.kind === "action"
+    ? skills.find(sk => sk.name === event.skill_name) || skills.find(sk => event.skill_key && (sk.key === event.skill_key || sk.id === event.skill_key))
+      || (!event.skill_key && !event.skill_name ? skills[event.skill ? skills.length - 1 : 0] : null)
+    : null;
+  const ringCirc = 2 * Math.PI * 26;
+  const ringOffset = ringCirc * (1 - ragePct / 100);
+
+  deck.innerHTML = `
+    <div class="spirit-orb" title="${esc(actor.name)} · 怒气 ${spirit}/100">
+      <div class="spirit-fill" style="height:${spirit}%"></div>
+      <span>灵</span>
+      <b>${spirit}</b>
+    </div>
+    <div class="skill-arc">
+      ${skills
+        .map((sk) => {
+          const isCasting = sk === actionSkill;
+          const isUlt = sk.slot === 3;
+          const ready = isUlt ? ragePct >= 100 || isCasting : true;
+          return `<button type="button" class="skill-orb skill-${sk.type} ${isCasting ? "is-casting" : ""} ${ready ? "is-ready" : ""}" aria-label="${esc(sk.name)}：${esc(sk.desc)}">
+          ${isUlt ? `<svg class="ult-ring" viewBox="0 0 58 58" aria-hidden="true"><circle class="ult-ring-bg" cx="29" cy="29" r="26"/><circle class="ult-ring-val" cx="29" cy="29" r="26" stroke-dasharray="${ringCirc.toFixed(1)}" stroke-dashoffset="${ringOffset.toFixed(1)}"/></svg>` : ""}
+          <span class="skill-ico">${skillIconSvg(sk.icon)}</span>
+          <span class="skill-tag">${isUlt ? "绝技" : sk.slot === 2 ? "战技" : "普攻"}</span>
+          <span class="skill-name-mini">${esc(sk.name)}</span>
+          <span class="skill-tip" role="tooltip"><strong>${esc(sk.name)}</strong><em>${isUlt ? `消耗怒气 ${sk.cost}` : sk.cd ? `冷却 ${sk.cd} 回合` : "普攻"}</em><span>${esc(sk.desc)}</span></span>
+        </button>`;
+        })
+        .join("")}
+    </div>
+  `;
+}
+
+/* ---------- 连击计数器 ---------- */
+let comboState = { hits: 0, totalDmg: 0, timer: 0 };
+function resetCombo() {
+  comboState.hits = 0;
+  comboState.totalDmg = 0;
+  clearTimeout(comboState.timer);
+  document.getElementById("combo-counter")?.classList.add("hidden");
+}
+function pushCombo(dmg) {
+  const el = document.getElementById("combo-counter");
+  if (!el || dmg <= 0) return;
+  comboState.hits += 1;
+  comboState.totalDmg += dmg;
+  if (comboState.hits < 2) return;
+  el.innerHTML = `<div class="combo-num">${comboState.hits}<small>连击</small></div><div class="combo-dmg">总伤 ${comboState.totalDmg.toLocaleString()}</div>`;
+  el.classList.remove("hidden", "pop");
+  void el.offsetWidth;
+  el.classList.add("pop");
+  clearTimeout(comboState.timer);
+  comboState.timer = setTimeout(() => el.classList.add("hidden"), 1500);
+}
+
+
+function toggleBattleSound() {
+  const on = window.BattleSFX ? window.BattleSFX.toggle() : false;
+  const btn = document.getElementById("battle-sound-toggle");
+  if (btn) {
+    btn.setAttribute("aria-pressed", String(on));
+    btn.classList.toggle("is-muted", !on);
+    btn.title = on ? "音效已开启，点击静音" : "音效已静音，点击开启";
+    btn.setAttribute("aria-label", on ? "关闭战斗音效" : "开启战斗音效");
+  }
 }
 
 function battleSceneImage(stage) {
+  if (stage?.id === "bounty" && stage.type === "activity") return "assets/ui/module-replica/bounty/bg-colosseum.png";
   const migration = globalThis.MigrationUI?.scene(stage);
   if (migration) return migration;
   // Stage cards contain decorative frames; battlefields need a wide ground plane.
@@ -159,6 +479,9 @@ function renderBattle() {
   assignUids(BAT.allies, "a");
   assignUids(cur, "e");
   renderBattleHud();
+  resetCombo();
+  renderBossHud(BAT);
+  renderCombatDeck(BAT);
   const boxes = [["side-ally", BAT.allies], ["side-enemy", cur]];
   boxes.forEach(([id, list]) => {
     const box = document.getElementById(id);
@@ -166,33 +489,46 @@ function renderBattle() {
     box.innerHTML = formationHTML(list, id === "side-ally" ? "ally" : "enemy");
     box.querySelectorAll(".unit").forEach(el => el.classList.add("enter"));
   });
-  setTimeout(() => {
-    boxes.forEach(([id]) =>
-      document.getElementById(id).querySelectorAll(".unit").forEach(el => el.classList.remove("enter")));
-  }, 850);
+  const entrants = boxes.flatMap(([id]) => [...document.getElementById(id).querySelectorAll('.unit.enter')]);
+  setTimeout(() => entrants.forEach(el => el.classList.remove('enter')), 850);
   renderBattleTimeline(BAT);
 }
 function toggleBattleLog() {
-  // Retained for older callers; reports no longer occupy the battlefield.
-  document.getElementById("battle-log-toggle")?.setAttribute("aria-expanded", "false");
+  const panel = document.getElementById("battle-log"), button = document.getElementById("battle-log-toggle");
+  panel.hidden = !panel.hidden;
+  panel.setAttribute("aria-hidden", String(panel.hidden));
+  button.setAttribute("aria-expanded", String(!panel.hidden));
+  (panel.hidden ? button : panel.querySelector("button")).focus();
+  const lines = panel.querySelector(".bl-lines");
+  lines.scrollTop = lines.scrollHeight;
 }
 function updateUnit(u) {
   const el = document.getElementById("u-" + u.uid);
   if (!el) return;
-  el.querySelector(".hp-fill").style.width = Math.max(0, u.hp / u.maxHp * 100) + "%";
+  const hpPct = Math.max(0, (u.hp / u.maxHp) * 100);
+  const shieldPct =
+    u.shield > 0 ? Math.min(100, (u.shield / u.maxHp) * 100) : 0;
+  el.querySelector(".hp-fill").style.width = hpPct + "%";
+  const trail = el.querySelector(".hp-trail");
+  if (trail) trail.style.width = hpPct + "%";
+  const shieldEl = el.querySelector(".hp-shield");
+  if (shieldEl) shieldEl.style.width = shieldPct + "%";
   el.querySelector(".hp-bar").setAttribute("aria-valuenow", u.hp);
   el.title = `${u.name} · 生命 ${u.hp}/${u.maxHp} · 怒气 ${u.rage}/100`;
-  el.querySelector(".mp-fill").style.width = u.rage + "%";
+  el.querySelector(".mp-fill").style.width = (u.rage || 0) + "%";
   el.classList.toggle("dead", !u.alive);
   el.classList.toggle("has-shield", (u.shield || 0) > 0);
+  el.classList.toggle("full-rage", (u.rage || 0) >= 100 && u.alive);
   const states = el.querySelector(".u-states");
   if (states) states.innerHTML = unitStatusMarkup(u);
+  if (u.boss && BAT) renderBossHud(BAT);
 }
+
 function batLog(msg) {
   BAT.log.push(msg);
   const el = document.querySelector("#battle-log .bl-lines");
-  el.innerHTML = BAT.log.slice(-40).map(m => "<p>" + m + "</p>").join("");
-  el.scrollTop = el.scrollHeight;
+  el.insertAdjacentHTML("beforeend", "<p>" + msg + "</p>");
+  if (!el.closest("[hidden]")) el.scrollTop = el.scrollHeight;
 }
 /* 顶部战斗 HUD：关卡名、类型、波次点 */
 function renderBattleHud() {
@@ -202,6 +538,9 @@ function renderBattleHud() {
   const box = document.getElementById("bh-waves");
   box.innerHTML = Array.from({ length: st.waves }, (_, i) =>
     `<i class="${i <= BAT.waveIdx ? "on" : ""}"></i>`).join("");
+  document.querySelector(".hud-stage-name").textContent = st.name;
+  document.getElementById("battle-hud-wave").textContent = `${BAT.waveIdx + 1}/${st.waves}`;
+  document.getElementById("hud-wave-pips").innerHTML = box.innerHTML;
   renderBattleControls(BAT, "正在播放服务器战报");
 }
 function renderBattleControls(battle, message) {
@@ -217,6 +556,7 @@ function renderBattleControls(battle, message) {
     button.before(status);
   }
   if (status) status.textContent = message;
+  document.getElementById("battle-report-status").textContent = message;
   if (!button) return;
   button.onclick = battleControl;
   button.disabled = Boolean(battle.settling);
@@ -237,24 +577,40 @@ function renderBattleControls(battle, message) {
   else if (battle.playbackComplete) button.textContent = "重新同步";
   else button.textContent = "撤退";
 }
-function floatText(u, text, cls) {
+function floatText(u, text, cls, badge = "") {
   const el = document.getElementById("u-" + u.uid);
   if (!el) return;
   const t = document.createElement("div");
   t.className = "float-text " + cls;
-  t.textContent = text;
+  const jitterX = Math.round((Math.random() - 0.5) * 34);
+  const jitterY = Math.round((Math.random() - 0.5) * 16);
+  t.style.setProperty("--jx", jitterX + "px");
+  t.style.setProperty("--jy", jitterY + "px");
+  t.innerHTML =
+    (badge ? `<em class="ft-badge">${esc(badge)}</em>` : "") +
+    `<span>${esc(text)}</span>`;
   el.appendChild(t);
-  setTimeout(() => t.remove(), 900);
+  t.addEventListener('animationend', () => t.remove(), {once:true});
 }
 
-/* ---------- 战斗特效 ---------- */
+/* ---------- 战斗特效（兼容回退 + Canvas 联动） ---------- */
+
 function unitPoint(u) {
   const el = document.getElementById("u-" + u.uid);
-  if (!el) return null;
-  const s = document.getElementById("battle-scene").getBoundingClientRect();
+  const stage =
+    document.getElementById("battle-stage") ||
+    document.getElementById("battle-scene");
+  if (!el || !stage) return null;
+  const s = stage.getBoundingClientRect();
   const r = el.getBoundingClientRect();
-  return { x: r.left - s.left + r.width / 2, y: r.top - s.top + r.height * 0.35 };
+  const sx = (stage.clientWidth || s.width) / (s.width || 1);
+  const sy = (stage.clientHeight || s.height) / (s.height || 1);
+  return {
+    x: (r.left - s.left + r.width / 2) * sx,
+    y: (r.top - s.top + r.height * 0.42) * sy,
+  };
 }
+
 function spawnFx(x, y, cls, color) {
   const d = document.createElement("div");
   d.className = "fx " + cls;
@@ -263,14 +619,17 @@ function spawnFx(x, y, cls, color) {
   document.getElementById("fx-layer").appendChild(d);
   setTimeout(() => d.remove(), 750);
 }
-function hitAnim(u) {
+function hitAnim(u, crit = false) {
   const el = document.getElementById("u-" + u.uid);
   if (!el) return;
-  const dir = u.side === "ally" ? "hit-r" : "hit-l";   // 沿受击方向击退
-  el.classList.remove("hit-r", "hit-l"); void el.offsetWidth;
+  const dir = u.side === "ally" ? "hit-r" : "hit-l";
+  el.classList.remove("hit-r", "hit-l", "hit-crit");
+  void el.offsetWidth;
   el.classList.add(dir);
-  setTimeout(() => el.classList.remove(dir), 380);
+  if (crit) el.classList.add("hit-crit");
+  setTimeout(() => el.classList.remove(dir, "hit-crit"), 420);
 }
+
 function lungeAnim(u) {
   const el = document.getElementById("u-" + u.uid);
   if (!el) return;
@@ -351,6 +710,7 @@ function skillBanner(name) {
   b._t = setTimeout(() => b.classList.add("hidden"), 750);
 }
 function sceneShake() {
+  BAT?.vfx?.shake(10, 380, 0, .4);
   const s = document.getElementById("battle-scene");
   s.classList.remove("shake"); void s.offsetWidth; s.classList.add("shake");
   setTimeout(() => s.classList.remove("shake"), 420);
@@ -359,16 +719,20 @@ function flashScene() {
   const f = document.getElementById("scene-flash");
   f.classList.remove("hidden", "go"); void f.offsetWidth;
   f.classList.add("go");
-  setTimeout(() => f.classList.add("hidden"), 520);
+  f.onanimationend = () => f.classList.add("hidden");
 }
-function waveTitle(text) {
+function waveTitle(text, sub = "") {
   const w = document.getElementById("wave-title");
-  w.textContent = text;
-  w.classList.remove("hidden", "go"); void w.offsetWidth;
+  const isBoss =
+    text.includes("BOSS") || text.includes("深渊") || text.includes("强敌");
+  w.classList.toggle("is-boss", isBoss);
+  w.innerHTML = `<div class="wt-inner"><div class="wt-main">${esc(text)}</div>${sub ? `<div class="wt-sub">${esc(sub)}</div>` : ""}</div>`;
+  w.classList.remove("hidden", "go");
+  void w.offsetWidth;
   w.classList.add("go");
-  setTimeout(() => w.classList.add("hidden"), 1150);
+  w.onanimationend = () => w.classList.add("hidden");
 }
-/* 一次攻击的完整演出：按攻击类型播放动作 -> 命中特效（受击反馈来自服务器战报） */
+
 function atkTypeOf(u) {
   if (u.girl) return u.girl.atkType || "melee";
   return u.atkType || "melee";
@@ -420,6 +784,7 @@ function renderPlaybackControls(battle) {
   }
   const menu = document.getElementById("battle-menu-open");
   if (menu) menu.disabled = Boolean(battle.settled || battle.settling || battle.menuPaused);
+  document.getElementById("battle-result-open").hidden = !battle.settled;
   renderBattleMenu(battle);
 }
 // This clock counts presentation time only. Pausing never changes ready_at.
@@ -442,7 +807,10 @@ function renderBattleMenu(battle) {
   document.getElementById("battle-menu-resume").disabled = Boolean(battle.settling);
   const exit = document.getElementById("battle-menu-exit");
   exit.disabled = Boolean(battle.settling);
-  exit.textContent = battle.menuError ? "重试退出" : battle.arena ? "返回竞技场" : battle.guildBattle ? "返回公会" : "退出战斗";
+  const bountyReplay = battle.activityBattle?.mode === "bounty";
+  document.getElementById("battle-menu-title").textContent = bountyReplay ? "战报暂停" : "战斗暂停";
+  document.getElementById("battle-menu-resume").textContent = bountyReplay ? "继续观看" : "继续战斗";
+  exit.textContent = battle.menuError ? "重试退出" : bountyReplay ? "返回赏金竞技场" : battle.arena ? "返回竞技场" : battle.guildBattle ? "返回公会" : "退出战斗";
 }
 function openBattleMenu() {
   const battle = BAT, menu = document.getElementById("battle-menu");
@@ -505,9 +873,13 @@ function closeBattleMenu() {
 // This does not pause server matches or change settlement deadlines.
 function pauseHiddenBattleReplay() {
   if (document.hidden && battleCurrent(BAT) && !BAT.playbackComplete && !BAT.settled &&
-      (BAT.activityBattle || BAT.guildBattle || BAT.arena) && !BAT.menuPaused) openBattleMenu();
+      !BAT.menuPaused) openBattleMenu();
 }
 document.addEventListener("visibilitychange", pauseHiddenBattleReplay);
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && document.body.dataset.page === 'page-battle' && !BAT?.menuPaused &&
+      document.getElementById('modal-mask')?.classList.contains('hidden') && !document.getElementById('battle-log')?.hidden) toggleBattleLog();
+});
 async function exitBattleFromMenu() {
   if (!battleCurrent(BAT) || !BAT.menuPaused || BAT.settling) return;
   BAT.menuError = "";
@@ -535,6 +907,8 @@ function setBattleSpeed(speed) {
 function skipBattlePlayback() {
   if (!battleCurrent(BAT) || BAT.playbackComplete) return;
   BAT.skip = true; BAT.paused = false; BAT.steps = 0;
+  BAT.vfx?.destroy();
+  resetCombo();
   window.BattleMotion?.cancelBattleMotion(BAT);
   renderBattleControls(BAT, "正在跳过演出");
 }
@@ -553,7 +927,9 @@ async function waitBattleMenu(battle) {
   return battleCurrent(battle);
 }
 async function waitBattleTurn(battle) {
+  battle.waitingForStep = Boolean(battle.paused && !battle.steps && !battle.skip);
   while (battleCurrent(battle) && (battle.menuPaused || (battle.paused && !battle.steps && !battle.skip))) await sleep(50);
+  battle.waitingForStep = false;
   if (battle.paused && battle.steps > 0) battle.steps--;
   return battleCurrent(battle);
 }
@@ -588,26 +964,54 @@ function mergeBattleEvent(battle, event) {
 }
 function battleImpactFeedback(src, dst, target, event, color) {
   const pos = unitPoint(dst);
-  if (target.blocked) floatText(dst, "抵挡", "heal");
-  if (target.rescued) {floatText(dst, "衣角接坠", "heal");batLog(`${esc(dst.name)} 获得致命救援，生命 ${target.hp_set}`);}
+  if (target.blocked) floatText(dst, "抵挡", "shield");
+  if (target.rescued) {
+    floatText(dst, "衣角接坠", "heal");
+    batLog(`${esc(dst.name)} 获得致命救援，生命 ${target.hp_set}`);
+  }
+  let elemBadge = "";
   if (target.elemental) {
-    const label = target.elemental === "advantage" ? "属性克制 +20%" : "属性受克 −20%";
+    elemBadge = target.elemental === "advantage" ? "克制" : "受克";
+    const label =
+      target.elemental === "advantage" ? "属性克制 +20%" : "属性受克 −20%";
     batLog(`${esc(src.name)} 对 ${esc(dst.name)} ${label}`);
   }
   if (target.damage > 0 || target.absorbed > 0) {
-    hitAnim(dst);
-    if (target.damage > 0) floatText(dst, "-" + target.damage, target.crit ? "crit dmg" : "dmg");
-    if (target.absorbed > 0) floatText(dst, "盾" + target.absorbed, "heal");
-    if (pos && event.skill) spawnFx(pos.x, pos.y, "fx-burst", color);
+    hitAnim(dst, Boolean(target.crit));
+    if (target.damage > 0) {
+      const badge = target.crit
+        ? elemBadge
+          ? `暴击·${elemBadge}`
+          : "暴击"
+        : elemBadge;
+      floatText(
+        dst,
+        "-" + target.damage.toLocaleString(),
+        target.crit ? "crit dmg" : "dmg",
+        badge,
+      );
+      pushCombo(target.damage);
+    }
+    if (target.absorbed > 0)
+      floatText(dst, "护盾吸收 " + target.absorbed, "shield");
+    if (pos && event.skill && !BAT?.vfx)
+      spawnFx(pos.x, pos.y, "fx-burst", color);
   }
+  if (target.defBreakT > 0) floatText(dst, "破甲", "debuff");
+  if (target.slowT > 0) floatText(dst, "减速", "debuff");
+  if (target.dotT > 0) floatText(dst, "侵蚀", "debuff");
+  if (target.atkUp > 0) floatText(dst, "攻击提升", "buff");
+
   if (target.heal > 0) {
-    floatText(dst, "+" + target.heal, "heal");
-    if (pos) spawnFx(pos.x, pos.y, "fx-heal");
+    floatText(dst, "+" + target.heal.toLocaleString(), "heal");
+    if (pos && !BAT?.vfx) spawnFx(pos.x, pos.y, "fx-heal");
   }
-  if (target.shield_removed > 0) floatText(dst, "削盾−" + target.shield_removed, "dmg");
+  if (target.shield_removed > 0)
+    floatText(dst, "削盾−" + target.shield_removed, "dmg");
   if (target.shield > 0) {
-    shieldAnim(dst); floatText(dst, "盾+" + target.shield, "heal");
-    if (pos) spawnFx(pos.x, pos.y, "fx-ring", "#6ea0ff");
+    shieldAnim(dst);
+    floatText(dst, "护盾 +" + target.shield, "shield");
+    if (pos && !BAT?.vfx) spawnFx(pos.x, pos.y, "fx-ring", "#6ea0ff");
   }
   if (target.self_heal > 0) {
     floatText(src, "+" + target.self_heal, "heal");
@@ -626,6 +1030,7 @@ function battleImpactFeedback(src, dst, target, event, color) {
     batLog(`${esc(dst.name)} 获得怒气 +${target.rage_delta}`);
   }
 }
+
 async function playServerBattle(battle) {
   // 刷新页面后跳过已播放的时间段；这里只重放服务器快照，不计算战斗。
   const elapsed = battle.elapsed;
@@ -660,15 +1065,21 @@ async function playServerBattle(battle) {
       mergeBattleEvent(battle, event);
       if (!skipped) {
         flashScene();
-        const boss = battle.waves[event.wave].some(u => u.boss);
-        waveTitle(boss ? "BOSS 来袭" : "第 " + (event.wave + 1) + " 波");
+        const boss = battle.waves[event.wave].find(u => u.bossRole === "main") || battle.waves[event.wave].find(u => u.boss);
+        window.BattleSFX?.play(boss ? "boss" : "wave");
+        waveTitle(boss ? "强敌来袭" : `第 ${event.wave + 1} 波 · 启战`, boss?.name || battle.stage.name);
         if (boss) sceneShake();
         batLog("—— 第 " + (event.wave + 1) + " 波 ——");
         await battleDelay(battle, duration);
       }
       continue;
     }
-    if (skipped) { mergeBattleEvent(battle, event); continue; }
+    if (skipped) {
+      const actor = battleUnit(battle, event.src);
+      if (actor) batLog(`${esc(actor.name)} · ${esc(event.skill_name || (event.skipped ? '跳过行动' : '普通攻击'))}`);
+      mergeBattleEvent(battle, event);
+      continue;
+    }
     const started = battlePlaybackTime(battle);
     const src = battleUnit(battle, event.src);
     battle.actor = event.src;
@@ -676,6 +1087,8 @@ async function playServerBattle(battle) {
       battle.turnOrder = [...new Set(battle.report.events.slice(index).filter(e => e.wave === event.wave && e.round === event.round && e.kind === "action").map(e => e.src))];
     }
     renderBattleTimeline(battle);
+    renderCombatDeck(battle, src, event);
+    resetCombo();
     let motion = null;
     try {
       if (src) {
@@ -707,6 +1120,7 @@ async function playServerBattle(battle) {
       if (!await waitBattleMenu(battle)) return;
       mergeBattleEvent(battle, event);
       if (motion) await motion.finish();
+      if (battleCurrent(battle) && !battle.skip) renderCombatDeck(battle, src, event);
     } finally {
       motion?.cancel();
       if (src) document.getElementById("u-" + src.uid)?.classList.remove("acting");
@@ -720,10 +1134,11 @@ async function playServerBattle(battle) {
   if (!battleCurrent(battle)) return;
   battle.playbackComplete = true;
   battle.actor = null;
+  renderCombatDeck(battle);
   renderBattleTimeline(battle);
   renderPlaybackControls(battle);
   // Arena reports are already settled; only live dungeon runs have a server deadline.
-  while (!battle.arena && !battle.guildBattle && !battle.activityBattle && battleCurrent(battle) && performance.now() < battle.readyDeadline) {
+  while (!battle.confirmedResult && !battle.arena && !battle.guildBattle && !battle.activityBattle && battleCurrent(battle) && performance.now() < battle.readyDeadline) {
     const remaining = battle.readyDeadline - performance.now();
     renderBattleControls(battle, "战报已结束，" + Math.ceil(remaining / 1000) + "秒后自动结算");
     await sleep(Math.min(1000, remaining));
@@ -760,7 +1175,11 @@ async function battleEnd(battle) {
   if (battle.guildBattle) { finishGuildReplay(battle); return; }
   battle.settling = true;
   renderBattleControls(battle, "正在结算…");
-  const result = await Store.finishRun(battle.runId);
+  let result = battle.confirmedResult;
+  if (!result) {
+    try { result = await Store.finishRun(battle.runId); }
+    catch { result = null; }
+  }
   battle.settling = false;
   if (!battleCurrent(battle)) return;
   if (!result) {
@@ -771,12 +1190,12 @@ async function battleEnd(battle) {
   battle.settled = true;
   battleRunning = false;
   renderBattleControls(battle, "已结算");
-  const win = result.win;
-  const st = battle.stage;
-  const drops = [...(result.drops || [])];
-  batLog(win ? "战斗胜利！数据库结算完成" : "战斗失败，无掉落");
-  waveTitle(win ? "胜 利" : "战 斗 失 败");
-  if (win) {
+  if (!battle.confirmedResult) Store.refresh().then(d => { if (d && battleCurrent(battle)) renderTopbar(); });
+  battle.confirmedResult = result;
+  batLog(result.win ? "战斗胜利" : "战斗失败");
+  window.BattleSFX?.play(result.win ? "victory" : "defeat");
+  waveTitle(result.win ? "大获全胜" : "败阵撤离", battle.stage.name);
+  if (result.win) {
     flashScene();
     battle.allies.forEach(u => {
       if (!u.alive) return;
@@ -785,28 +1204,59 @@ async function battleEnd(battle) {
       if (p) spawnFx(p.x, p.y, "fx-ring", "#ffcf6e");
     });
   }
-  // 余额同样重新读取，绝不在客户端把结算额度累加。
-  Store.refresh().then(d => { if (d && battleCurrent(battle)) renderTopbar(); });
   renderTopbar();
-  if (!battleCurrent(battle)) return;
-  showModal(`
-    <h3>${win ? "战斗胜利" : "战斗失败"}</h3>
-    ${win ? `<div class="res-stars">${starsHTML(result.stars, 26)}</div>
-    <div class="res-cond">
-      <span class="${result.alive_n === result.total_n ? "ok" : ""}">全员存活 ${result.alive_n}/${result.total_n}</span>
-      <span class="${result.fast ? "ok" : ""}">${result.rounds} 回合 · 目标 ${st.starRound}</span>
-      ${result.is_best ? `<span class="new">刷新最佳</span>` : ""}
-    </div>` : ""}
-    <p style="color:var(--sub);font-size:12px;text-align:center">${esc(st.name)} · ${esc(st.type)}</p>
-    ${typeof voyageResultSummary === "function" ? voyageResultSummary(st.id, result) : ""}
-    <ul class="drop-list">${battleDropLedger(drops)}</ul>
-    <div class="modal-btns">
-      <button class="gbtn gbtn-sm" onclick="closeModal();nav('${battleDestination(st)}')"><span>${st.progression ? "返回成长" : GACHA_RUN_MODES[st.id] ? "返回玩法" : "返回副本"}</span></button>
-      ${GACHA_RUN_MODES[st.id] && !st.progression ? "" : `<button class="gbtn gbtn-sm gbtn-primary" onclick="closeModal();retryBattle('${st.id}')"><span>再来一次</span></button>`}
-    </div>`);
+  openBattleResult();
 }
-function retryBattle(id) {
+
+function showBattleScroll(battle, {title, win, draw, seal, stars, details = '', drops, actions = ''}) {
+  const party = battle.allies.map(u => `<div class="res-ally ${u.alive ? '' : 'fallen'}"><img src="${esc(unitAsset(u.girl?.img || u.img))}" alt=""><span>${esc(u.name)}</span><i aria-label="生命 ${u.hp}/${u.maxHp}"><b style="width:${Math.max(0, Math.min(100, u.hp / u.maxHp * 100))}%"></b></i></div>`).join('');
+  const result = battle.confirmedResult;
+  const alive = result?.alive_n ?? battle.allies.filter(u => u.alive).length;
+  const total = result?.total_n ?? battle.allies.length;
+  const rounds = result?.rounds ?? battle.report.rounds ?? battle.rounds;
+  const rating = Number.isInteger(stars) ? `<div class="res-stars ${win ? '' : 'is-lose'}" role="img" aria-label="${stars} 星">${[1,2,3].map(i => `<span class="${i <= stars ? 'on' : 'off'}" aria-hidden="true" style="--si:${i-1}">${i <= stars ? '★' : '☆'}</span>`).join('')}</div>` : '';
+  showModal(`<section class="battle-result-scroll"><div class="result-seal ${win ? 'is-win' : 'is-lose'}" aria-hidden="true">${esc(seal || (draw ? '平' : win ? '胜' : '败'))}</div>
+    <p class="result-kicker">${esc(battle.stage.name)} · 战斗结算</p><h2 class="${win ? 'is-win' : 'is-lose'}">${esc(title)}</h2>${rating}
+    <div class="res-cond"><span>存活 ${alive}/${total}</span><span>${rounds} 回合</span><span>波次 ${battle.waveIdx + 1}/${battle.waves.length}</span></div>
+    <div class="res-party">${party}</div>${details}${drops ? `<ul class="drop-list">${battleDropLedger(drops)}</ul>` : ''}
+    <div class="modal-btns"><button type="button" onclick="closeModal()">查看战场</button>${actions}</div></section>`);
+}
+
+function openBattleResult() {
+  const battle = BAT;
+  if (!battleCurrent(battle) || !battle.settled) return;
+  if (battle.arena) return showArenaResult(battle.arena);
+  if (battle.guildBattle) return finishGuildReplay(battle);
+  if (battle.activityBattle) return finishActivityReplay(battle);
+  const result = battle.confirmedResult, st = battle.stage;
+  if (!result) return;
+  const target = st.starRound ? `<p>${result.fast ? '达成' : '目标'} · ${st.starRound} 回合内通关${result.is_best ? ' · 刷新最佳' : ''}</p>` : '';
+  showBattleScroll(battle, {title:result.win ? '战斗胜利' : '战斗失败', win:result.win, stars:result.stars ?? (result.win ? undefined : 0), drops:result.drops,
+    details:target + (typeof voyageResultSummary === 'function' ? voyageResultSummary(st.id, result) : ''),
+    actions:`<button type="button" onclick="replaySettledBattle()">重播战报</button><button type="button" onclick="exitBattle()">${st.progression ? '返回成长' : GACHA_RUN_MODES[st.id] ? '返回玩法' : '返回副本'}</button>${GACHA_RUN_MODES[st.id] && !st.progression ? '' : '<button type="button" class="primary" onclick="closeModal();retryBattle(BAT.stage.id)">再次挑战</button>'}`});
+}
+
+function replaySettledBattle() {
+  const battle = BAT;
+  if (!battleCurrent(battle) || !battle.settled || !battle.confirmedResult || battleRunning) return;
+  closeModal(true);
+  return resumeBattle(battle.run, false, battle.confirmedResult);
+}
+async function retryBattle(id) {
   if (!requireGame()) return;
+  const point = Store.profile?.voyage?.stages?.[id], legacy = STAGES.find(stage => stage.id === id);
+  if ((point || legacy) && stageSkipPreference.epoch === Store.sessionEpoch && !stageSkipPreference.skip) {
+    const epoch = Store.sessionEpoch;
+    if (!await exitBattle() || epoch !== Store.sessionEpoch || !Store.ready()) return;
+    if (point) openVoyage(VOYAGE_MODES[point.kind] ? 'story' : 'resources', id);
+    else {
+      stageView.ch = CHAPTERS.findIndex(chapter => chapter.stages.includes(id));
+      pickStage(id);
+    }
+    const launch = document.querySelector(point ? '#modal-mask:not(.hidden) [data-voy-detail] .stage-launch' : '#stage-detail .stage-launch');
+    if (launch && !launch.querySelector('[data-stage-skip]').checked) launch.querySelector('button').click();
+    return;
+  }
   startBattle(id);
 }
 function battleDestination(stage) {
@@ -850,7 +1300,7 @@ async function exitBattle() {
   if (battle.arena) { dismissBattleMenu(battle, false); window.BattleMotion?.cancelBattleMotion(battle); leaveArenaReplay(); return true; }
   if (battle.activityBattle) { dismissBattleMenu(battle, false); window.BattleMotion?.cancelBattleMotion(battle); leaveActivityReplay(); return true; }
   if (battle.guildBattle) { dismissBattleMenu(battle, false); window.BattleMotion?.cancelBattleMotion(battle); leaveGuildReplay(); return true; }
-  if (battle.settled) {
+  if (battle.settled || battle.confirmedResult) {
     dismissBattleMenu(battle, false);
     battle.abort = true;
     BAT = null;

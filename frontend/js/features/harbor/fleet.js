@@ -1328,7 +1328,9 @@ function finishGuildReplay(battle) {
   battle.settled = true; battleRunning = false;
   renderBattleControls(battle, "协力挑战已结算");
   const receipt = battle.guildBattle;
-  showModal(`<h3>${receipt.cleared ? "阶段首领已击败" : "协力挑战完成"}</h3><p style="text-align:center">${esc(receipt.stage_name)} · 本次伤害 ${fleetNumber(receipt.damage)}</p><p style="text-align:center">首领生命 ${fleetNumber(receipt.boss_hp)} / ${fleetNumber(receipt.boss_max_hp)}</p><ul class="drop-list">${(receipt.drops || []).map(line => `<li>${esc(line)}</li>`).join("")}</ul><div class="modal-btns"><button class="gbtn gbtn-primary" onclick="leaveGuildReplay()"><span>返回公会副本</span></button></div>`);
+  showBattleScroll(battle, {title:receipt.cleared ? "阶段首领已击败" : "协力挑战完成", win:receipt.cleared, seal:receipt.cleared ? "胜" : "战",
+    details:`<p>本次伤害 ${fleetNumber(receipt.damage)} · 首领生命 ${fleetNumber(receipt.boss_hp)} / ${fleetNumber(receipt.boss_max_hp)}</p>`,
+    drops:receipt.drops, actions:'<button type="button" onclick="leaveGuildReplay()">返回公会副本</button>'});
 }
 function leaveGuildReplay() {
   if (!BAT?.guildBattle) return;

@@ -136,10 +136,10 @@ func TestGachaWorldGenericRewardsCannotIssueRestrictedFragments(t *testing.T) {
 	state.Mailbox.Messages = append(state.Mailbox.Messages, &GachaMailMessage{ID: id, Title: "已寄达的老邮件", Sender: "航务署", CreatedAt: clock.UnixMilli(), Resources: rewards})
 	require.NoError(t, syncGachaMailbox(state))
 	intent := GachaActionIntent{Action: "mail_claim", ItemID: &id}
-	require.NoError(t, applyGachaMail(state, intent, &GachaActionResult{}, clock))
+	require.NoError(t, applyGachaMail(1, state, intent, &GachaActionResult{}, clock))
 	require.Equal(t, 80, state.Girls[hero].Shards)
 	require.Zero(t, state.Girls[hero].Star)
-	require.ErrorIs(t, applyGachaMail(state, intent, &GachaActionResult{}, clock), ErrGachaMailUnavailable)
+	require.ErrorIs(t, applyGachaMail(1, state, intent, &GachaActionResult{}, clock), ErrGachaMailUnavailable)
 }
 
 func TestGachaWorldWeeklyTicketPacing(t *testing.T) {

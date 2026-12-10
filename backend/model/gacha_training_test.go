@@ -29,6 +29,7 @@ func TestGachaTrainingAllGradeStepsAndNoPartialSpending(t *testing.T) {
 		}
 	}
 	own := state.Girls["c01"]
+	factors := state.starFactors("c01", own)
 	own.Exp = 325
 	own.Awakening, own.Branch = 3, GachaAwakeningBranches("c01")[0].ID
 	intent := trainingTestIntent("card_breakthrough", "")
@@ -48,7 +49,7 @@ func TestGachaTrainingAllGradeStepsAndNoPartialSpending(t *testing.T) {
 			assert.Equal(t, step, trained.Plus)
 			assert.Equal(t, level, own.Level)
 			assert.Equal(t, xp, own.Exp)
-			assert.Equal(t, ink-(8+4*completed+completed*(completed+1)/2), state.Mats["training_ink"])
+			assert.Equal(t, ink-gachaStarBreakCost(8+4*completed+completed*(completed+1)/2, factors), state.Mats["training_ink"])
 			completed++
 			assert.Equal(t, seals-completed/3, state.Mats["break_seal"])
 		}
@@ -78,7 +79,7 @@ func TestGachaTrainingAllGradeStepsAndNoPartialSpending(t *testing.T) {
 			assert.Equal(t, 12, own.Star)
 			assert.Equal(t, 3, own.Awakening)
 			require.True(t, validGachaCultivationState(own))
-			assert.Equal(t, ink-(8+4*completed+completed*(completed+1)/2), state.Mats["training_ink"])
+			assert.Equal(t, ink-gachaStarBreakCost(8+4*completed+completed*(completed+1)/2, factors), state.Mats["training_ink"])
 			completed++
 			assert.Equal(t, seals-completed/3, state.Mats["break_seal"])
 		}
@@ -99,7 +100,7 @@ func TestGachaTrainingAllGradeStepsAndNoPartialSpending(t *testing.T) {
 func TestGachaTrainingGoldIsRequiredBeforeAnyMaterialOrProgressIsSpent(t *testing.T) {
 	state := battleTestState([]string{"c01"}, 20, 2)
 	state.Mats["training_ink"] = 30
-	state.Gold = gachaTraining.BreakCost.GoldBase - 1
+	state.Gold = gachaStarBreakCost(gachaTraining.BreakCost.GoldBase, state.starFactors("c01", state.Girls["c01"])) - 1
 	intent := trainingTestIntent("card_breakthrough", "")
 	require.ErrorIs(t, applyGachaTrainingAction(state, intent, &GachaActionResult{}), ErrGachaFunds)
 	require.Equal(t, 30, state.Mats["training_ink"])
@@ -323,7 +324,7 @@ func TestGachaEffortConversionLossAndRandomTargets(t *testing.T) {
 			if high {
 				expected, target = raw-raw*material.MaxLossPercent/100, "res"
 			}
-			assert.Equal(t, expected, state.Girls["c01"].Training.Effort[target])
+			assert.Equal(t, gachaStarEffortGain(expected, state.starFactors("c01", state.Girls["c01"])), state.Girls["c01"].Training.Effort[target])
 			assert.Less(t, expected, raw)
 			assert.GreaterOrEqual(t, expected*100, raw*(100-material.MaxLossPercent))
 			assert.Zero(t, state.Mats[material.ID])

@@ -16,14 +16,21 @@ function gemDirected(i) {
   const r=gemRules(), used=new Set(i.rolls), pool=Object.keys(r.subs).sort();
   return r.tendencies[i.tendency].directed.map(s=>{const key=used.has(s)?pool.find(k=>!used.has(k)&&!r.special_subs.includes(k)):s;used.add(key);return key;});
 }
+function gemFixedBase(q,level,rank,scale){
+  const l=level-1,k=1+.08*Math.floor(rank/10);
+  return Math.floor((scale*(10*q.base+q.growth*l+.004*q.acceleration*l*l)+9*Math.floor(scale*10*q.base+1e-9))*k+1e-9);
+}
+function gemFixedStat(grade,level,rank,stat,scale){
+  const r=gemRules(),maximum=Math.max(scale,...Object.values(r.families).map(f=>f.flat[stat]||0));let floor=0;
+  for(let n=0;n<grade;n++)floor=Math.max(floor,gemFixedBase(r.qualities[n],level,rank,maximum))+1;
+  return Math.max(floor,gemFixedBase(r.qualities[grade],level,rank,scale));
+}
 function gemBonuses(i) {
   const r=gemRules(),q=r.qualities[i.grade],f=r.families[i.family],t=r.tendencies[i.tendency],flat={},bonus={},subs=[];
   const add=(values,scale=1)=>Object.entries(values).forEach(([k,v])=>bonus[k]=(bonus[k]||0)+v*scale);
-  const l=i.level-1,rankScale=1+.08*Math.floor(i.rank/10),base=(10*q.base+q.growth*l+.004*q.acceleration*l*l)*rankScale;
-  // Match server rounding: ten times the initial stat, with unchanged level growth.
+  const l=i.level-1;
   for(const [stat,scale] of Object.entries(f.flat)){
-    const initialBonus=f.basic_only?0:9*Math.floor(scale*10*q.base+1e-9);
-    flat[stat]=Math.floor(base*scale+initialBonus*rankScale+1e-9)+Math.floor((i.legacy||0)*scale/4);
+    flat[stat]=gemFixedStat(i.grade,i.level,i.rank,stat,scale)+Math.floor((i.legacy||0)*scale/4);
   }
   const budget=(q.budget+(i.rank-1)*q.rank_budget)*(f.core?1.4:1);
   for(const [stat,share] of Object.entries(t.shares)){let value=budget*share*r.conversion[stat];if(stat==="rage")value=Math.max(1,Math.round(value));add({[stat]:value});}

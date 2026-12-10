@@ -49,7 +49,7 @@ test('fixed stage catalog covers every farmable card, excludes restricted cards 
 function harness(t){
  const dom=new JSDOM(read('index.html'),{runScripts:'outside-only',url:'https://game.test/'});t.after(()=>dom.window.close());
  const w=dom.window;
- w.eval(['config','store','data','ui','workshop','progression','voyage-map','voyage','codex-data','codex'].map(n=>read(scriptPath(n))).join('\n;\n')+`
+ w.eval(['config','store','data','ui','item-icon-data','item-icons','workshop','progression','voyage-map','voyage','codex-data','codex'].map(n=>read(scriptPath(n))).join('\n;\n')+`
  const BAT=null;function requireGame(){return Store.ready()} function renderTopbar(){} function toast(){}
  window.fixedAPI={Store,GIRLS,materialSources,openCodex,followMaterialSource,voyageSession,setup(value){SAVE=value}};
  `);
@@ -81,7 +81,9 @@ test('codex opens the exact locked stage, chapter and difficulty without startin
   assert.ok(button,id);button.click();
   assert.equal(h.d.body.dataset.page,'page-stage');
   assert.equal(h.d.querySelector('[data-voy-detail]').dataset.voyDetail,id);
-  assert.match(h.d.querySelector('.voy-card-shard-note').textContent,/固定获得/);
+  const shard = `[data-item-tip="shard:${girl}"]`;
+  assert.equal(h.d.querySelector(`.stage-reward-rail .item-token${shard} .item-count`).textContent,String(rules.stages[id].amount));
+  if (h.book.stages[id].sweep_prize) assert.ok(h.d.querySelector(`.voy-sweep .item-token${shard}`));
   if(id.startsWith('v'))assert.equal(h.api.voyageSession().mode,h.book.stages[id].kind);
   assert.equal(h.d.querySelector('[data-voy-start]').disabled,true,'locked previews remain locked');
  }

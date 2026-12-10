@@ -9,6 +9,7 @@ const { JSDOM } = require("jsdom");
 const root = path.resolve(process.env.GACHA_TEST_ROOT || path.join(__dirname, ".."));
 const ep = {
   auth: "/api/user/auth/refresh", profile: "/api/user/gacha/profile", action: "/api/user/gacha/action",
+  receipt: "/api/user/gacha/action/receipt",
   start: "/api/user/gacha/run/start", finish: "/api/user/gacha/run/finish",
   warehouse: "/api/user/gacha/warehouse", activate: "/api/user/gacha/card/activate",
 };
@@ -64,6 +65,7 @@ function harness(t, { signedIn = true, responder, url = "https://example.test/ga
       user: { id: database.userID }, session: { sid: "session-" + database.userID, current: true },
     }) : fail(401, "AUTH");
     if (call.path === ep.profile) return ok(profile());
+    if (call.path === ep.receipt) return ok(null);
     if (call.path === ep.action) {
       const b = call.body;
       if (b.action === "gacha") {
@@ -262,6 +264,46 @@ test("uncertain mutations retain one UUID and block competing actions until retr
   assert.ok(await h.game.Store.mutate("gacha", { count: 1 }));
   assert.equal(h.calls.filter(call => call.path === ep.action).at(-1).body.request_id, first);
   assert.equal(h.database.state.totalPull, 1);
+});
+
+test("a lost response recovers the committed receipt without resubmitting the spend", async t => {
+  const h = harness(t); await until(() => h.game.Store.ready());
+  let stored, posted;
+  h.respond(async (call, defaultRespond) => {
+    if (call.path === ep.action) {
+      posted = call.body;
+      stored = defaultRespond(call);
+      return fail(500, "GACHA_INTERNAL_ERROR");
+    }
+    if (call.path === ep.receipt) { assert.deepEqual(call.body, posted); return stored; }
+    return defaultRespond(call);
+  });
+  assert.ok(await h.game.Store.mutate("gacha", {count:1}));
+  assert.equal(h.count(ep.action),1); assert.equal(h.count(ep.receipt),1);
+  assert.equal(h.game.save.gold,450); assert.equal(h.game.Store.pendingAction,null);
+});
+
+test("an empty receipt after an internal error retries the same intent once", async t => {
+  const h = harness(t); await until(() => h.game.Store.ready());
+  let attempts=0;
+  h.respond((call, defaultRespond) => call.path === ep.action && ++attempts === 1 ? fail(500,"GACHA_INTERNAL_ERROR") : defaultRespond(call));
+  assert.ok(await h.game.Store.mutate("gacha",{count:1}));
+  const requests=h.calls.filter(call=>call.path===ep.action || call.path===ep.receipt);
+  assert.deepEqual(requests.map(call=>call.path),[ep.action,ep.receipt,ep.action]);
+  assert.ok(requests.every(call=>call.body.request_id===requests[0].body.request_id));
+  assert.equal(h.game.save.gold,450);
+  h.respond(call=>call.path===ep.receipt ? ok(null) : fail(500,"GACHA_INTERNAL_ERROR"));
+  assert.equal(await h.game.Store.mutate("multi",{enabled:true}),null);
+  assert.equal(h.count(ep.action),4); assert.ok(h.game.Store.pendingAction);
+  assert.ok(h.d.querySelector('[onclick="retryGameAction()"]'));
+});
+
+test("a confirmed battle rollback leaves the next operation available", async t => {
+  const h=harness(t); await until(()=>h.game.Store.ready());
+  h.respond(()=>fail(503,"GACHA_BATTLE_BUSY"));
+  assert.equal(await h.game.Store.mutate("tower_fight",{}),null);
+  assert.equal(h.game.Store.pendingAction,null); assert.equal(h.count(ep.receipt),0);
+  h.respond(null); assert.ok(await h.game.Store.mutate("multi",{enabled:true}));
 });
 
 test("explicit retry of an uncertain toggle preserves the original value and UUID", async t => {
@@ -758,7 +800,7 @@ test("network failure and timeout retain the original intent without automatic r
   assert.equal(h.game.Store.lastError, "NETWORK_OFFLINE");
   const intent = copy(h.game.Store.pendingAction.body);
   assert.equal(h.count(ep.action), 1);
-  h.game.SITE.requestTimeoutMs = 5;
+  h.game.SITE.actionTimeoutMs = 5;
   h.respond((call, defaultRespond) => call.path === ep.action ? new Promise((resolve, reject) => {
     call.options.signal.addEventListener("abort", () => reject(Object.assign(new Error("aborted"), { name: "AbortError" })), { once: true });
   }) : defaultRespond(call));

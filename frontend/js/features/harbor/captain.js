@@ -7,7 +7,7 @@ async function claimAllCaptainRewards() {
   const journal = captainJournal(), epoch = Store.sessionEpoch, owner = captainOwner();
   if (!journal?.current || !Store.ready() || captainClaimBatch?.epoch === epoch || Store.mutationBusy || Store.pendingAction) return;
   const batch = captainClaimBatch = {epoch, owner, day:journal.day};
-  const tasks = journal.rules.tasks.filter(task => !journal.log.claimed[task.id] && (journal.log.progress[task.id] || 0) >= task.target);
+  const tasks = journal.rules.tasks.filter(task => captainTaskReady(journal, task));
   const chests = (journal.rules.chests || []).filter(chest => captainChestReady(journal, chest));
   const claims = [...tasks.map(task => ['captain_task', task.id]), ...chests.map(chest => ['captain_chest', chest.id])];
   const feedback = typeof beginRewardReceiptBatch === 'function' ? beginRewardReceiptBatch('每日任务收获') : null;
@@ -39,6 +39,7 @@ Object.assign(captainDestinations, {
   recruit:["page-growth","领招募券","#growth-contracts"],
   mentor:["page-growth","去研修"],
   artifact:["page-gacha","去宝芯召唤"],
+  bounty:["page-bounty","去报名"],
   supplies:["page-stage","选资源航线"],
   adventure:["page-adventure","去冒险"],
   relic:["page-stage","去元素裂隙"]
@@ -141,11 +142,16 @@ function captainSupplyState(journal, supply) {
   if (!journal.current) return "新日待同步";
   if (journal.log.supplies[supply.id]) return "已领取";
   if (journal.hour < supply.start) return "未开餐";
-  return journal.hour < supply.end ? "领取体力" : "已收餐";
+  if (journal.hour >= supply.end) return "已收餐";
+  return canReceiveGameResources({stamina:supply.stamina}) ? "领取体力" : "体力已达持有上限";
+}
+
+function captainTaskReady(journal, task) {
+  return journal.current && !journal.log.claimed[task.id] && (journal.log.progress[task.id] || 0) >= task.target && canReceiveGameResources({gold:task.gold});
 }
 
 function captainTasksReady(journal) {
-  return journal.current ? journal.rules.tasks.filter(task => !journal.log.claimed[task.id] && (journal.log.progress[task.id] || 0) >= task.target).length : 0;
+  return journal.current ? journal.rules.tasks.filter(task => captainTaskReady(journal, task)).length : 0;
 }
 
 function captainPoints(journal) {
@@ -153,7 +159,7 @@ function captainPoints(journal) {
 }
 
 function captainChestReady(journal, chest) {
-  return journal.current && !journal.log.chests?.[chest.id] && captainPoints(journal) >= chest.points;
+  return journal.current && !journal.log.chests?.[chest.id] && captainPoints(journal) >= chest.points && canReceiveGameResources(chest.resources);
 }
 
 function captainTaskDestination(id, log) {
@@ -264,20 +270,20 @@ function captainChests(journal) {
     const taken = journal.log.chests?.[chest.id], ready = captainChestReady(journal,chest);
     const rewards = Object.entries(chest.resources).map(([id,count]) => ({name:Store.profile?.items?.items?.[id]?.name || labels[id] || id,count}));
     return rewardChestCard({title:`${chest.points} 积分宝箱`,threshold:`${chest.points} 积分`,tier:index+1,state:taken ? "claimed" : ready ? "ready" : "locked",rewards,
-      status:taken ? "已领取" : ready ? "领取宝箱" : journal.current ? `还差 ${Math.max(0,chest.points-points)} 积分` : "待同步",attributes:{"data-captain-chest":chest.id}});
+      status:taken ? "已领取" : ready ? "领取宝箱" : !journal.current ? "待同步" : points < chest.points ? `还差 ${chest.points-points} 积分` : "奖励已达持有上限",attributes:{"data-captain-chest":chest.id}});
   }).join("")}</div><p class="captain-vault-note">最高奖励需要 ${journal.rules.chests.at(-1).points} 分。可按材料缺口选做任务，每日北京时间 00:00 重置。</p></section>`;
 }
 
 function captainWatchBoundary(journal) {
   clearTimeout(captainBoundaryTimer);
-  if (!journal?.current || !["page-captain","page-home"].includes(document.body.dataset.page)) return;
+  if (!journal?.current) return;
   const next = Math.min(24,...journal.rules.supplies.flatMap(slot => [slot.start,slot.end]).filter(hour => hour > journal.hour));
   const clock = journal.clock, delay = ((next-journal.hour)*60-clock.getUTCMinutes())*60000-clock.getUTCSeconds()*1000-clock.getUTCMilliseconds()+50;
   const epoch = Store.sessionEpoch;
   captainBoundaryTimer = setTimeout(() => {
     if (epoch !== Store.sessionEpoch || !Store.ready()) return;
     if (document.body.dataset.page === "page-captain") renderCaptain();
-    if (["page-home","page-captain"].includes(document.body.dataset.page)) renderCaptainSummary();
+    renderTopbar();
   },delay);
 }
 
@@ -323,10 +329,11 @@ function renderCaptain() {
       return `<article class="captain-meal" data-supply-state="${open ? "ready" : "closed"}"><small>${String(slot.start).padStart(2,"0")}:00–${String(slot.end).padStart(2,"0")}:00</small><h4>${esc(slot.name)}</h4><p>体力 +${slot.stamina}</p><button type="button" class="stamina-claim-icon" aria-label="${esc(slot.name)}：${status}，体力 +${slot.stamina}" title="${status}" data-captain-supply="${esc(slot.id)}" ${open ? "" : "disabled"}><img src="assets/ui/stage2/hud-stamina-plus.webp" alt=""><span>${status}</span></button></article>`;
     }).join("")}</div></section>${captainChests(journal)}
     <section class="captain-duties" aria-labelledby="captain-orders"><header class="mode-card-head"><div><p class="social-kicker">已完成 ${completed}/${rules.tasks.length} · 已领奖 ${claimed}/${rules.tasks.length}</p><h3 id="captain-orders">每日任务</h3></div><button type="button" class="gbtn gbtn-gold" data-captain-claim-all ${claimable && !claiming ? '' : 'disabled'}><span>${claiming ? '正在领取…' : `一键领取${claimable ? `（${claimable}）` : ''}`}</span><span class="sub">已完成任务与积分宝箱</span></button></header>${rules.tasks.map(task => {
-      const progress = log.progress[task.id] || 0, taken = log.claimed[task.id], ready = current && !taken && progress >= task.target;
-      const destination = !ready && !taken && current && captainTaskDestination(task.id, log);
+      const progress = log.progress[task.id] || 0, taken = log.claimed[task.id], ready = captainTaskReady(journal, task);
+      const destination = progress < task.target && !taken && current && captainTaskDestination(task.id, log);
+      const label = taken ? "已领取" : ready ? "领取奖励" : destination ? destination[1] : !current ? "待同步" : progress >= task.target ? "金币已达持有上限" : "进行中";
       const icons = {rollcall:"⚑",voyage:"⚓",drill:"⚔",wish:"✧",outfit:"✦",ladder:"♜",equipment:"⚒",skill:"✎",festival:"❖"};
-      return `<article class="captain-duty" data-captain-duty="${esc(task.id)}" data-duty-state="${taken ? "claimed" : ready ? "ready" : "active"}"><span class="captain-duty-icon" aria-hidden="true">${icons[task.id] || "✦"}</span><div class="captain-duty-copy"><h4>${esc(task.name)} <small>${progress}/${task.target}</small></h4><p>${esc(task.goal)}</p><div class="captain-duty-rewards"><small>船长经验 +${task.xp} · 金币 +${task.gold}</small>${task.points ? `<b>积分 +${task.points}</b>` : ""}</div><progress aria-label="${esc(task.name)}进度" value="${Math.min(progress,task.target)}" max="${task.target}"></progress></div><button type="button" class="gbtn gbtn-sm${ready ? " gbtn-primary" : ""}" ${destination ? `data-captain-visit="${esc(task.id)}"` : `data-captain-task="${esc(task.id)}"`} ${ready || destination ? "" : "disabled"}><span>${taken ? "已领取" : ready ? "领取奖励" : destination ? destination[1] : current ? "进行中" : "待同步"}</span></button></article>`;
+      return `<article class="captain-duty" data-captain-duty="${esc(task.id)}" data-duty-state="${taken ? "claimed" : ready ? "ready" : "active"}"><span class="captain-duty-icon" aria-hidden="true">${icons[task.id] || "✦"}</span><div class="captain-duty-copy"><h4>${esc(task.name)} <small>${progress}/${task.target}</small></h4><p>${esc(task.goal)}</p><div class="captain-duty-rewards"><small>船长经验 +${task.xp} · 金币 +${task.gold}</small>${task.points ? `<b>积分 +${task.points}</b>` : ""}</div><progress aria-label="${esc(task.name)}进度" value="${Math.min(progress,task.target)}" max="${task.target}"></progress></div><button type="button" class="gbtn gbtn-sm${ready ? " gbtn-primary" : ""}" ${destination ? `data-captain-visit="${esc(task.id)}"` : `data-captain-task="${esc(task.id)}"`} ${ready || destination ? "" : "disabled"}><span>${label}</span></button></article>`;
     }).join("")}</section>`;
   captainWatchBoundary(journal);
   if (claiming) body.querySelectorAll('button').forEach(button => { button.disabled = true; });
@@ -358,7 +365,7 @@ async function captainJournalClick(event) {
       const chest = journal.rules.chests?.find(rule => rule.id === button.dataset.captainChest);
       if (chest && captainChestReady(journal,chest)) {
         receipt = await Store.mutate("captain_chest",{item_id:`${journal.day}:${chest.id}`});
-      } else if (task && !journal.log.claimed[taskID] && journal.log.progress[taskID] >= task.target) {
+      } else if (task && captainTaskReady(journal, task)) {
         receipt = await Store.mutate("captain_task",{item_id:`${journal.day}:${taskID}`});
       } else if (supply && captainSupplyState(journal,supply) === "领取体力") {
         receipt = await Store.mutate("captain_supply",{item_id:`${journal.day}:${supplyID}`});

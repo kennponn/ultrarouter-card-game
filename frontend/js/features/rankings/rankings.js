@@ -3,7 +3,7 @@ function rankingNumber(value) { return Number(value || 0).toLocaleString("zh-CN"
 
 const fleetRankKinds = {
   power: ["战斗力", "POWER", "战力", "当前上阵编队的综合战力。"], collection: ["收藏率", "COLLECTION", "收藏率", "已获得的不同整卡占图鉴总数的比例，碎片不计。"],
-  guild: ["公会排行", "UNION", "本周航绩", "所有有效公会均可上榜，包括关闭招募和本周零航绩的公会。每 100 点讨伐伤害计 1 航绩，每次共建计 2 航绩。"], arena: ["赏金排行榜", "BOUNTY", "赛事名次", "本届赏金赛事已锁定的名次，同轮淘汰者并列排名；晋级者继续争夺更高名次。"],
+  guild: ["公会排行", "UNION", "本周航绩", "所有有效公会均可上榜，包括关闭招募和本周零航绩的公会。每 100 点讨伐伤害计 1 航绩，每次共建计 2 航绩。"], arena: ["赏金排行榜", "BOUNTY", "赛事名次", "最近一期已完赛的名次，同轮淘汰者并列。"],
   stars: ["副本星级榜", "ADVENTURE", "副本星数", "四章剧情、困难、噩梦逐关取历史最高星。同一关不重复计数；资源副本与裂隙不计。"],
 };
 const fleetRank = { mode: "", board: "power", request: 0, view: null, opener: null, detailRow: null, fromLive: false };
@@ -44,8 +44,10 @@ function fleetRankFaces(cards) {
 }
 
 function fleetBountyRows(view) {
+  const day = view.board_day || view.board[0]?.day;
+  const mine = view.board.find(entry => String(entry.user_id) === String(Store.authUserId ?? Store.profile?.user_id));
   const rows = view.board.map(entry => `<li class="rank-bounty-row${entry.user_id === Store.authUserId ? ' rank-mine' : ''}"><span class="rank-medal" data-medal="${entry.rank <= 3 ? entry.rank : 0}">${rankingNumber(entry.rank)}</span><span class="rank-player"><span><b>${esc(entry.name)}</b><small>${entry.user_id === Store.authUserId ? '我 · ' : ''}第 ${rankingNumber(entry.round)} 轮</small></span></span><strong class="rank-score">第 ${rankingNumber(entry.rank)} 名</strong><span>${entry.status === 'champion' ? '本届冠军' : '名次已锁定'}</span></li>`).join('');
-  return `<p class="rank-rule">${esc(view.day.day)} · ${fleetRankKinds.arena[3]} · 展示前 100 条记录</p><div class="rank-columns"><span>名次</span><span>船长</span><span>赛事名次</span><span>状态</span></div><div class="rank-scroll" tabindex="0" aria-label="赏金排行榜名单">${rows ? `<ol class="fleet-list rank-list">${rows}</ol>` : '<div class="rank-empty"><b>本届尚无锁定名次</b><p>比赛结算后将直接显示排名列表。</p></div>'}</div><footer class="fleet-standing rank-standing"><span>我的名次</span><b>${view.me?.rank ? `第 ${rankingNumber(view.me.rank)} 名` : view.me ? '尚未锁定' : '尚未参赛'}</b><span>${esc(view.me?.name || '')}</span><button type="button" data-rank-action="retry">刷新榜单</button></footer>`;
+  return `<p class="rank-rule">${day ? `${esc(day)} · ` : ''}${fleetRankKinds.arena[3]} 展示前 100 条记录。</p><div class="rank-columns"><span>名次</span><span>船长</span><span>赛事名次</span><span>状态</span></div><div class="rank-scroll" tabindex="0" aria-label="赏金排行榜名单">${rows ? `<ol class="fleet-list rank-list">${rows}</ol>` : '<div class="rank-empty"><b>首届比赛结束后公布榜单</b></div>'}</div><footer class="fleet-standing rank-standing"><span>我的榜单名次</span><b>${mine ? `第 ${rankingNumber(mine.rank)} 名` : '未列入榜单'}</b><span>${esc(mine?.name || '')}</span><button type="button" data-rank-action="retry">刷新榜单</button></footer>`;
 }
 
 function fleetRankRows(view) {

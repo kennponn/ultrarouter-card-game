@@ -16,14 +16,24 @@ func TestGachaDailyDungeonTiersAndPrerequisites(t *testing.T) {
 		for index, id := range group.Stages {
 			point := gachaVoyage.Stages[id]
 			level := 60 + index*10
-			require.Equal(t, level, point.CaptainMin)
 			require.Equal(t, level, point.EnemyLv)
 			require.Equal(t, &point.GachaStage, gachaStage(id))
 			require.NotNil(t, gachaDifficulty.issue(id))
-			state.Captain.Level = level - 1
-			require.ErrorIs(t, checkGachaVoyagePoint(state, point), ErrGachaLocked)
-			state.Captain.Level = level
-			if index > 0 {
+			if index == 0 {
+				require.Zero(t, point.CaptainMin)
+				require.Contains(t, point.Name, "0–60")
+				for _, captain := range []int{0, 1, 30, 59, 60, 61, 150} {
+					state.Captain.Level = captain
+					require.NoError(t, checkGachaVoyagePoint(state, point))
+					encounter := gachaDailyEncounterStage(gachaStage(id), point, state)
+					require.Equal(t, min(60, max(1, captain)), encounter.EnemyLv)
+				}
+				require.Equal(t, 60, point.EnemyLv)
+			} else {
+				require.Equal(t, level, point.CaptainMin)
+				state.Captain.Level = level - 1
+				require.ErrorIs(t, checkGachaVoyagePoint(state, point), ErrGachaLocked)
+				state.Captain.Level = level
 				prior := group.Stages[index-1]
 				delete(state.Cleared, prior)
 				state.Stars[prior] = 3
@@ -43,7 +53,7 @@ func TestGachaDailyDungeonTiersAndPrerequisites(t *testing.T) {
 		}
 	}
 	for i := 1; i <= 6; i++ {
-		require.Equal(t, 60, gachaVoyage.Stages[fmt.Sprintf("r%d", i)].CaptainMin)
+		require.Zero(t, gachaVoyage.Stages[fmt.Sprintf("r%d", i)].CaptainMin)
 		require.Equal(t, 100, gachaVoyage.Stages[fmt.Sprintf("n%d", i)].CaptainMin)
 	}
 }

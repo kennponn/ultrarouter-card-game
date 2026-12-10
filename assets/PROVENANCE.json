@@ -12220,5 +12220,188 @@
         "prompt_summary": "幻想手游培养材料自选宝箱；象牙白、青绿、金色；紫色水晶、卷轴、棱晶、叶片、金属锭；独立居中、透明背景，小尺寸清晰。"
       }
     ]
+  },
+  "unused_image_cleanup_20261210": {
+    "date": "2026-12-10",
+    "images_scanned": 1044,
+    "removed_images": 29,
+    "removed_bytes": 15023657,
+    "method": "Cross-checked exact runtime references, relative CSS URLs, catalogs, tooling inputs and dynamic path branches. SHA-256 verified local backups before deletion. Earlier provenance and permission records retained as history.",
+    "files": [
+      {
+        "path": "assets/gen/atlas-controls.webp",
+        "bytes": 413006,
+        "sha256": "a9ee6e60ec92b45ced3363c5635b416af00c7d53bb138ccc1a46f8e881f82ba6",
+        "reason": "No runtime or tool input reference; dynamic path branches checked."
+      },
+      {
+        "path": "assets/gen/atlas-harbor.webp",
+        "bytes": 722780,
+        "sha256": "084a29faeda883a4fd573ef0b380bbb8b0eb80f4451a9d4d5794585e71d5f7e0",
+        "reason": "No runtime or tool input reference; dynamic path branches checked."
+      },
+      {
+        "path": "assets/gen/atlas-map.webp",
+        "bytes": 717414,
+        "sha256": "a17ea1a979b032e0a60c29cb30e1e82efcfcd0ef60d60958155bdf622dd92064",
+        "reason": "No runtime or tool input reference; dynamic path branches checked."
+      },
+      {
+        "path": "assets/gen/atlas-workshop.webp",
+        "bytes": 665540,
+        "sha256": "8ddbda8f818d186a050eace59c244dc49cbf87866172e6dd6601ce310873dc93",
+        "reason": "No runtime or tool input reference; dynamic path branches checked."
+      },
+      {
+        "path": "assets/gen/choice-chests-atlas-2.webp",
+        "bytes": 568704,
+        "sha256": "3339355824930dc47627c55bea7476a241a89a72c5d322a65b4e1fb9e0ee462b",
+        "reason": "Byte-identical duplicate of the referenced choice-chests-atlas.webp."
+      },
+      {
+        "path": "assets/gen/cultivation-choice-chest.png",
+        "bytes": 1857566,
+        "sha256": "91528beac38ffe3571af41187510b1339f97aa5c4b2b5f94f03d67c64ce24993",
+        "reason": "Unreferenced original PNG; runtime uses the matching standalone WebP under assets/ui/items/."
+      },
+      {
+        "path": "assets/gen/gold-pouch.png",
+        "bytes": 873740,
+        "sha256": "36d6c5c730962891b475cd23ebe3aa3eb215fe4211df8c4883d76dad37af60a6",
+        "reason": "Unreferenced original PNG; runtime uses the matching standalone WebP under assets/ui/items/."
+      },
+      {
+        "path": "assets/gen/harbor-scenes.webp",
+        "bytes": 591188,
+        "sha256": "47148fb90ff232e9e70b8089741f9e462c01dba889e5550d681594ef2bcbb8d9",
+        "reason": "No runtime or tool input reference; dynamic path branches checked."
+      },
+      {
+        "path": "assets/gen/sr-choice-chest.png",
+        "bytes": 1917180,
+        "sha256": "03bc3eb0c1f284f29d52423828c6cdf5d2c0f7d8f112d6a6aaffd2bb728c6b79",
+        "reason": "Unreferenced original PNG; runtime uses the matching standalone WebP under assets/ui/items/."
+      },
+      {
+        "path": "assets/gen/ssr-choice-chest.png",
+        "bytes": 1960925,
+        "sha256": "ad61f74be1c3a4573776304c19cc62f992a743d5de8f7e870f005f4fba8fbc5a",
+        "reason": "Unreferenced original PNG; runtime uses the matching standalone WebP under assets/ui/items/."
+      },
+      {
+        "path": "assets/gen/summon-circle.webp",
+        "bytes": 124002,
+        "sha256": "602510bc56d23346816669cfa692e61e82dc6b5d61ea5e88d1935d48cade926b",
+        "reason": "No runtime or tool input reference; dynamic path branches checked."
+      },
+      {
+        "path": "assets/gen/ui-button.webp",
+        "bytes": 14080,
+        "sha256": "cd5041686250b830072a9464f1af133ed0b5dcab8b2ddedf0390c31ac3fe10ee",
+        "reason": "No runtime or tool input reference; dynamic path branches checked."
+      },
+      {
+        "path": "assets/gen/ui-check.webp",
+        "bytes": 6138,
+        "sha256": "973259c7ee3904e7540cf3c68c79d663d8eb7211ee9146f569283f4973a9b334",
+        "reason": "No runtime or tool input reference; dynamic path branches checked."
+      },
+      {
+        "path": "assets/gen/ui-festival.webp",
+        "bytes": 9960,
+        "sha256": "0a077433cd57106fffa2df9e82e9f02267b85b0589f902db06d3317627e0c26d",
+        "reason": "No runtime or tool input reference; dynamic path branches checked."
+      },
+      {
+        "path": "assets/gen/ui-gauntlet.webp",
+        "bytes": 10418,
+        "sha256": "9ea69c3eb9777dbf7d346006ff12fc2e667ecba2534c16db34c490906a7825e3",
+        "reason": "No runtime or tool input reference; dynamic path branches checked."
+      },
+      {
+        "path": "assets/gen/ui-guild-hall.webp",
+        "bytes": 134546,
+        "sha256": "425c2c62efeb0b045e529d6eed729849cbcc7e05f33d50cdcd9b57a06cc1ec90",
+        "reason": "No runtime or tool input reference; dynamic path branches checked."
+      },
+      {
+        "path": "assets/gen/ui-guildwar-chart.webp",
+        "bytes": 145462,
+        "sha256": "fb3399fb29ac1d31f014c49ab53b8216429b93122ef4ebfb5678a989ee18bee1",
+        "reason": "No runtime or tool input reference; dynamic path branches checked."
+      },
+      {
+        "path": "assets/gen/ui-harbor.webp",
+        "bytes": 89582,
+        "sha256": "3a401338091ba7cf36ff9e65704be65b3be830982119473a1f35e20fbc692165",
+        "reason": "No runtime or tool input reference; dynamic path branches checked."
+      },
+      {
+        "path": "assets/gen/ui-islands.webp",
+        "bytes": 135048,
+        "sha256": "e74f2624189d9165050de2a0cca00a98b43ab4ce606a63ceb669b69ee8f06877",
+        "reason": "No runtime or tool input reference; dynamic path branches checked."
+      },
+      {
+        "path": "assets/gen/ui-scroll.webp",
+        "bytes": 9892,
+        "sha256": "5f8e17c7af56cb7655930ca7969e047f0a0586b1bb157b1a19d9571fb78af060",
+        "reason": "No runtime or tool input reference; dynamic path branches checked."
+      },
+      {
+        "path": "assets/gen/ui-ship-log.webp",
+        "bytes": 11378,
+        "sha256": "c4d3fdd07f6241f682494da2dc2b38413f16773f5904bf45f977cc5438d362b2",
+        "reason": "No runtime or tool input reference; dynamic path branches checked."
+      },
+      {
+        "path": "assets/gen/ui-tower-masonry.webp",
+        "bytes": 19484,
+        "sha256": "9644bf700cb1f4f378bf885603a42390cb36a03c4cc8aac8c27f7ec773c5bc21",
+        "reason": "No runtime or tool input reference; dynamic path branches checked."
+      },
+      {
+        "path": "assets/gen/ui-world-observatory.webp",
+        "bytes": 119220,
+        "sha256": "854b3b68ecee9477bdfaed88e857c4e704ef81faa5170da0cf8486fcacfe89eb",
+        "reason": "No runtime or tool input reference; dynamic path branches checked."
+      },
+      {
+        "path": "assets/guild-v2/icon-supply-chart.webp",
+        "bytes": 1991892,
+        "sha256": "4c2e9c8de72a8610c1ee1382fb8dee85ccb1b82ed2d73884368306a76526229a",
+        "reason": "Unused transparency variant; runtime uses icon-supply-chart-reference.webp."
+      },
+      {
+        "path": "assets/ui/anime/icon-archive.webp",
+        "bytes": 24474,
+        "sha256": "90531bd44fa30e50b720a69f232522208bca5311e183af0e1df9464b7d9edded",
+        "reason": "Archive module uses icon-skills.webp; currency interpolation only selects gold/token."
+      },
+      {
+        "path": "assets/ui/feedback/sunlit-reward-sheet.webp",
+        "bytes": 938800,
+        "sha256": "256882957c20d64be06a055bbdc5ab67d0468582ef66a1baa6deeb66fa8ddae2",
+        "reason": "Unreferenced animation sheet; runtime uses stage3 and module-replica sheets. Only release extension allowlist mentions this path."
+      },
+      {
+        "path": "assets/ui/feedback/sunlit-summon-sheet.webp",
+        "bytes": 902446,
+        "sha256": "c6333b21030c332b2ed066b272a7a6ccb443735720df0dd8778215c862879573",
+        "reason": "Unreferenced animation sheet; runtime uses stage3 and module-replica sheets. Only release extension allowlist mentions this path."
+      },
+      {
+        "path": "assets/ui/tower-v2/node-battle.webp",
+        "bytes": 23862,
+        "sha256": "fa448aa64c97e718c5db1601cdd37c790046a6efa6b3f8f43a49c2fa7511109d",
+        "reason": "Node artwork now selects tower-v3/node-azure.webp."
+      },
+      {
+        "path": "assets/ui/tower-v2/node-elite.webp",
+        "bytes": 24930,
+        "sha256": "4c8d267a6e526d4771a1a8e56fabf59715da6f0f7dd84367c708ceb0e5a20163",
+        "reason": "Node artwork now selects tower-v3/node-amethyst.webp."
+      }
+    ]
   }
 }

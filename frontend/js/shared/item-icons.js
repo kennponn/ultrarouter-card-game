@@ -15,10 +15,8 @@ function itemIDByName(name) {
   const catalog = {...ITEM_ICON_DATA.items,...Store.profile?.items?.items};
   return Object.keys(catalog).find(id => catalog[id].name === text || catalog[id].name?.replace(/\s/g,'') === text.replace(/\s/g,'')) || '';
 }
-function itemPlainText(html) {
-  const template = document.createElement('template'); template.innerHTML = html;
-  template.content.querySelectorAll('dt,dd,li,p').forEach(el => el.append('\n'));
-  return template.content.textContent.trim();
+function itemAttributeDescription(base, secondary, effects = []) {
+  return [base && `基础属性：${base}`, secondary && `副属性：${secondary}`, ...effects].filter(Boolean);
 }
 function itemInfo(rawID, options = {}) {
   const id = itemCanonicalID(rawID), profile = Store.profile || {};
@@ -39,26 +37,26 @@ function itemInfo(rawID, options = {}) {
   if (identity?.gem2) {
     name ||= `${profile.gems.qualities[identity.grade].name}·${profile.gems.families[identity.family].name}`;
     sprite = identity.family;
-    if (typeof gemItemDetails === 'function') extra.push(itemPlainText(gemItemDetails(id)));
+    const stats = gemBonuses(identity);
+    extra = itemAttributeDescription(gemEffectText(stats.flat,true),gemEffectText(stats.bonus));
   } else if (identity?.chip4) {
     name ||= chipName(identity); sprite = identity.family;
-    extra.push(chipText(chipFlat(identity)));
-    if(profile.chips_v4.families[identity.family].basic_only)extra.push("基础系列：仅基础属性与基础套装。");
-    else {
-    extra.push(chipProgramBrief(identity.program));
-    extra.push(`频率：${identity.frequencies.map(k => profile.chips_v4.effect_names[k] || k).join('、') || '未配置'}`);
-    extra.push(`模块：${identity.modules.map(k => profile.chips_v4.modules[k]?.name || k).join('、') || '未配置'}`);
-    }
+    extra = itemAttributeDescription(chipText(chipFlat(identity)),chipSecondaryText(identity));
   } else if (identity?.curio) {
     const template = profile.curios.templates[identity.template], stats = curioBonuses(identity);
     name ||= template.name; sprite = `curio_${identity.template}`;
-    extra.push(curioFormatStats(stats.flat,false),curioFormatStats(stats.bonus,true));
+    extra = itemAttributeDescription(curioFormatStats(stats.flat,false),curioFormatStats(stats.bonus,true));
     extra.push(...(template.effects || []).map(e => `${identity.grade >= e.tier && (template.seal !== 'wax' || identity.open) ? '已激活' : '未激活'}：${curioEffectText(e)}`));
     if (template.cost_kind) extra.push(`触发代价：${({hp:'生命',rage:'怒气',benefit_loss:'增益折损'})[template.cost_kind] || template.cost_kind} ${template.cost}${template.cost_kind==='rage'?'':'%'}`);
     extra.push(`${CURIO_SEALS[template.seal]}${template.seal === 'wax' ? identity.open ? ' · 已启封' : ' · 封存中' : ''}`);
     if (identity.bound) extra.push(`已绑定：${GIRLS.find(g => g.id === identity.bound)?.name || identity.bound}`);
-  } else if (identity && identity.base !== id && typeof atelierItemDetails === 'function') {
-    extra.push(itemPlainText(atelierItemDetails(id)));
+  } else if (identity && typeof refinementItem === 'function' && ['gem','chip'].includes(item.category)) {
+    const refined = refinementItem(item.category === 'gem' ? 'gems' : 'chips',id);
+    if (refined) {
+      const stats = `${WORKSHOP_STATS[refined.spec.stat]} +${refined.value}${refined.spec.stat === 'cd' ? '%' : ''}${refined.extraHp ? ` · 生命 +${refined.extraHp}` : ''}`;
+      const effects = refined.spec.effects.filter(effect => effect.level <= refined.level).map(effect => effect.name);
+      extra = itemAttributeDescription(stats,'',effects);
+    }
   }
   if (id.startsWith('sigil_')) {
     const family = id.slice(6); sprite = `essence_${family}`;
@@ -72,7 +70,12 @@ function itemInfo(rawID, options = {}) {
   if (!ITEM_ICON_DATA.frames.includes(quality)) quality = 'white';
   const level = options.level ?? identity?.level, rank = options.rank ?? identity?.rank;
   const variant = /(?:_xp_|stamina_pack_)(\d+)$/.exec(base)?.[1] || (base.startsWith('card_stone_') ? base.split('_').at(-1).toUpperCase() : '') || (base.startsWith('chip_core_') ? ['stellar','galaxy','apocalypse','chaos','origin'].indexOf(base.slice(10))+1 : '');
-  const detail = [item.use,item.effect,options.effect,...extra,item.source || item.from,options.detail].filter(Boolean).join('\n');
+  const stamina = /^stamina_pack_(\d+)$/.exec(base)?.[1];
+  let detail = options.detail || options.effect || item.use || item.effect || '';
+  if (stamina) detail = `增加 ${stamina} 点体力。`;
+  else if (item.gold_value) detail = `获得 ${item.gold_value.toLocaleString('zh-CN')} 金币。`;
+  else if (extra.length) detail = extra.filter(Boolean).join('\n');
+  else if (item.choice_chest?.kind === 'cards') detail = [item.use,item.effect].filter(Boolean).join('\n');
   return {id,base,name:name || item.name || id,quality,sprite,position,level,rank,variant,detail,portrait:shard?.img,identity};
 }
 function itemTipAttributes(id, detail = '', name = '') {
@@ -143,6 +146,7 @@ function positionItemTooltip() {
 }
 function showItemTooltip(target) {
   if (!target?.isConnected) return;
+  if (target.closest('[data-no-item-tooltip]')) { hideItemTooltip(); return; }
   // Formation portraits own pointer gestures. Decorative rank badges must not
   // open a top-layer popover over the portrait or intercept its first click.
   if (typeof formationSourceSelector !== 'undefined' && target.closest(formationSourceSelector)) { hideItemTooltip(); return; }
@@ -160,7 +164,7 @@ function showItemTooltip(target) {
   const id = target.dataset.itemTip || target.querySelector('[data-item-id]')?.dataset.itemId;
   const info = id ? itemInfo(id,{name:target.dataset.itemName,quality:target.dataset.itemQuality}) : null;
   const title = target.dataset.itemName || info?.name || '物品详情';
-  const detail = [...new Set([info?.detail,target.dataset.itemDetail].filter(Boolean))].join('\n');
+  const detail = itemInfoUsesStats(info) ? info.detail : target.dataset.itemDetail || info?.detail;
   itemTooltip.innerHTML = `<strong>${esc(title)}</strong>${info ? `<span class="item-tip-grade" style="color:${ITEM_QUALITY_TEXT_COLORS[info.quality] || '#52616e'}">${esc(ITEM_QUALITY_NAMES[info.quality] || info.quality)}${info.level ? ` · Lv.${info.level}` : ''}${info.rank ? ` · ${info.rank}阶` : ''}</span>` : ''}<div>${esc(detail || '暂无额外说明')}</div>`;
   itemTooltipTarget = target; itemTooltip.hidden = false;
   target.setAttribute('aria-describedby',`${target.getAttribute('aria-describedby') || ''} item-hover-details`.trim());
@@ -169,12 +173,17 @@ function showItemTooltip(target) {
 }
 
 /* Compact only explicit item widgets; never rewrite general prose or form controls. */
-const ITEM_TILE_SELECTOR = '[data-bag-material],[data-bag-evidence],[data-bag-item],[data-bag-curio],.shop-item,.guild-shop-card,.sigil-card,.ws-inventory button,.curio-bag>button,.carry-case button,.art-feed-tile,.art-selected-mini,.ws-preview,.art-hero-card,.at-gear-info,.gem-inventory-cell,.mat-cell,.xp-material,.carry-fusion-outputs>span,.carry-fusion-materials>label,[data-chip-template],.ws-draw-catalog .ws-artifact-grid>div';
+const ITEM_TILE_SELECTOR = '[data-bag-material],[data-bag-evidence],[data-bag-item],[data-bag-curio],.shop-item,.guild-shop-card,.sigil-card,.ws-inventory button,.curio-bag>button,.carry-case button,.art-feed-tile,.art-selected-mini,.ws-preview,.art-hero-card,.gem-inventory-cell,.mat-cell,.xp-material,.carry-fusion-outputs>span,.carry-fusion-materials>label,[data-chip-template],.ws-draw-catalog .ws-artifact-grid>div';
+function itemInfoUsesStats(info) {
+  return info?.detail?.startsWith('基础属性：') || /^stamina_pack_\d+$/.test(info?.id || '');
+}
+
 function compactItemTile(tile) {
   if (tile.dataset.itemCompact === 'true' || !tile.querySelector('.item-icon')) return;
   const icon = tile.querySelector('.item-icon'), id = tile.dataset.bagItem || tile.dataset.bagCurio || icon.dataset.itemId;
   const content = tile.textContent.trim().replace(/[ \t]+/g,' ');
-  tile.dataset.itemCompact = 'true'; tile.dataset.itemTip = id; tile.dataset.itemDetail = content;
+  tile.dataset.itemCompact = 'true'; tile.dataset.itemTip = id;
+  tile.dataset.itemDetail = icon.dataset.itemDetail || '';
   tile.dataset.itemQuality=icon.dataset.itemQuality;
   if(icon.dataset.itemName)tile.dataset.itemName=icon.dataset.itemName;
   tile.setAttribute('aria-label',content || icon.getAttribute('aria-label'));
@@ -205,7 +214,6 @@ function compactItemTile(tile) {
     if(/封存中/.test(content))states.innerHTML+='<img src="assets/ui/items/sealed.webp" alt="封存中">';
     tile.append(states);
   }
-  if(tile.matches('.at-gear-info'))tile.querySelectorAll('.at-readout,.at-forecast,.at-source').forEach(el=>el.classList.add('item-long-description'));
   if(tile.matches('.xp-material'))tile.querySelector('label')?.classList.add('item-long-description');
   if(tile.matches('.carry-fusion-materials>label'))tile.querySelector(':scope>span:not(.item-icon)')?.classList.add('item-long-description');
   if(tile.matches('.shop-item'))tile.querySelector('.shop-mark')?.removeAttribute('aria-hidden');
@@ -244,12 +252,6 @@ function enhanceItemUI(root = document.body) {
   if(root.matches?.('.item-icon,.item-token'))icons.unshift(root);
   for(const icon of icons) if(icon.parentElement?.closest('button,a,[data-item-tip],.item-token')) icon.tabIndex=-1;
   decorateItemFrames(root);
-  root.querySelectorAll('.art-rule-drawer').forEach(drawer=>{
-    if(drawer.dataset.itemDetailsMoved || drawer.querySelector('button,input,select,a'))return;
-    const card=drawer.previousElementSibling;
-    if(!card?.matches('.art-hero-card[data-item-tip]'))return;
-    card.dataset.itemDetail+='\n'+drawer.textContent.trim();drawer.dataset.itemDetailsMoved='true';drawer.classList.add('item-long-description');
-  });
   compactItemText(root);
   // Convert exact item labels in costs and counters; numbers and actions stay visible.
   root.querySelectorAll('.tr-cost dt,.material-label>span,table th,.ws-values dt').forEach(label => {
@@ -342,6 +344,7 @@ function initItemIcons() {
   enhanceItemUI();
 }
 function itemTooltipAnchor(element) {
+  if (element.closest?.('[data-no-item-tooltip]')) return null;
   if (typeof formationSourceSelector !== 'undefined' && element.closest?.(formationSourceSelector)) return null;
   const target=element.closest?.('[data-item-tip]');
   if(!target)return null;

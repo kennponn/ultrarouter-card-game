@@ -60,7 +60,7 @@ jobs:
     timeout-minutes: 150
     env:
       GACHA_REVIEW_BASELINE: ${{ inputs.review_baseline || '' }}
-      GACHA_REVIEW_TEST_FILTER: '^(TestGachaAuthorityDatabaseMatrix|TestGachaIntentDecoder|TestGachaFixedVoyageShards|TestGachaFixedVoyageShardFailureDoesNotGrant|TestGachaEveryHardNightmareStageAwardsFarmableCardShards|TestGachaHighSeasProgressionAndCardSources|TestGachaMobileUIMaintenanceMail.*|TestChoiceChest.*|TestGachaSignedGift.*|TestGachaChoiceSupply.*)$'
+      GACHA_REVIEW_TEST_FILTER: '^(TestGachaAuthorityDatabaseMatrix|TestGachaIntentDecoder|TestGachaFixedVoyageShards|TestGachaFixedVoyageShardFailureDoesNotGrant|TestGachaEveryHardNightmareStageAwardsFarmableCardShards|TestGachaHighSeasProgressionAndCardSources|TestGachaMobileUIMaintenanceMail.*|TestGachaRedeemCodeLengthAndCatalogLookup|TestChoiceChest.*|TestGachaChoiceSupply.*|TestGachaOneTimeGift.*)$'
     steps:
       - uses: actions/checkout@v4
         with:

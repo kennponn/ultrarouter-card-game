@@ -131,6 +131,7 @@ type GachaBattleReport struct {
 }
 
 type gachaCombatUnit struct {
+	starFactors           gachaStarFactors
 	runtimeOwn            *GachaOwnedGirl
 	runtimeModifiers      map[string]any
 	runtimeEquipmentDelta map[string]float64
@@ -262,6 +263,18 @@ func simulateGachaCombat(state *GachaGameState, stage GachaStage, rng *rand.Rand
 				Spd:   template.Spd, CR: 5, CD: 130,
 			}}
 			u.Res = stage.EnemyRes
+			if state.starGrowthEnabled() {
+				star := min(12, 1+max(0, stage.EnemyLv-1)*11/149)
+				f := gachaStarGrowth("SR", star, 1, true)
+				for _, entry := range []struct {
+					value *int
+					rate  float64
+				}{{&u.MaxHP, .1}, {&u.Atk, .1}, {&u.Def, .08}} {
+					ratio := (1 + entry.rate*f.Effective) / (1 + entry.rate*float64(star-1)) * f.Radiance
+					*entry.value = int(math.Round(float64(*entry.value) * ratio))
+				}
+				u.Spd = int(math.Round(float64(u.Spd) * f.Speed))
+			}
 			if stage.EnemyElem != "" {
 				u.Elem = stage.EnemyElem
 			}
@@ -431,17 +444,18 @@ func gachaSquadUnitsChannel(state *GachaGameState, side, prefix string, special 
 			}
 		}
 		level, star := float64(max(0, own.Level-1)), float64(max(0, own.Star-max(1, girl.InitialStars)))
-		hp, atk, def, spd := gachaBaseGrowth(base, level, star)
-		hp *= 1 + 0.05*float64(gemCounts["jade"])
-		atk *= 1 + 0.05*float64(gemCounts["ruby"])
-		def *= 1 + 0.05*float64(gemCounts["sapphire"])
-		spd += float64(3 * gemCounts["wind"])
-		cr := base.CR + 3*gemCounts["amethyst"]
+		factors := state.starFactors(id, own)
+		hp, atk, def, spd := gachaBaseGrowth(base, level, factors.Effective)
+		hp *= 1 + 0.05*float64(gemCounts["jade"])*factors.B
+		atk *= 1 + 0.05*float64(gemCounts["ruby"])*factors.B
+		def *= 1 + 0.05*float64(gemCounts["sapphire"])*factors.B
+		spd += float64(3*gemCounts["wind"]) * factors.B
+		cr := base.CR + gemBonusRound(float64(3*gemCounts["amethyst"])*factors.B)
 		cd, ehr, res := base.CD, base.EHR, base.Res
 		var refinementEffects []GachaRefinementEffect
-		gemFlat, gemBonus, _ := gemEquippedBonus(own)
+		gemFlat, gemBonus, _ := gemEquippedBonus(own, factors.B)
 		hasGemEffects := len(gemBonus) > 0
-		chipLedger := chipEquippedBonus(own)
+		chipLedger := chipEquippedBonus(own, factors.B)
 		chipLedger.Bonus.add(chipAura, 1)
 		gemFlat.add(chipLedger.Flat, 1)
 		for _, key := range []string{"hp", "atk", "def", "spd", "cr", "cd"} {
@@ -450,24 +464,24 @@ func gachaSquadUnitsChannel(state *GachaGameState, side, prefix string, special 
 			}
 		}
 		res += gemBonusRound(chipLedger.Bonus["res"])
-		curioFlat, curioBonus := curioEquippedBonus(own, curioTeam.Bonus)
+		curioFlat, curioBonus := curioEquippedBonus(own, curioTeam.Bonus, factors)
 		if state.reformEnabled() {
 			gear := gachaEquipmentFlat(id, own)
 			var artifact GachaStats
 			artifact, refinementEffects = gachaEquippedArtifactGradesFor(own, true)
 			// Enhancement is a base amount; percentage growth (including rank)
 			// applies to it once, just as it does to the card's own base stats.
-			hp += float64(gear.HP+artifact.HP) + gemFlat["hp"]
-			atk += float64(gear.Atk+artifact.Atk) + gemFlat["atk"]
-			def += float64(gear.Def+artifact.Def) + gemFlat["def"]
-			spd += float64(gear.Spd+artifact.Spd) + gemFlat["spd"]
-			cr, cd = cr+artifact.CR, cd+artifact.CD
+			hp += float64(gear.HP)*factors.A + float64(artifact.HP)*factors.B + gemFlat["hp"]
+			atk += float64(gear.Atk)*factors.A + float64(artifact.Atk)*factors.B + gemFlat["atk"]
+			def += float64(gear.Def)*factors.A + float64(artifact.Def)*factors.B + gemFlat["def"]
+			spd += float64(gear.Spd)*factors.A + float64(artifact.Spd)*factors.B + gemFlat["spd"]
+			cr, cd = cr+gemBonusRound(float64(artifact.CR)*factors.B), cd+gemBonusRound(float64(artifact.CD)*factors.B)
 			cd += gemBonusRound(gemFlat["cd"])
 		}
 		hp *= 1 + gemBonus["hp"]/100
 		atk *= 1 + gemBonus["atk"]/100
 		def *= 1 + gemBonus["def"]/100
-		spd *= 1 + min(60, gemBonus["spd"])/100
+		spd *= 1 + min(factors.cap(60), gemBonus["spd"])/100
 		cr += gemBonusRound(gemBonus["cr"])
 		cd += gemBonusRound(gemBonus["cd"])
 		hp = (hp + curioFlat["hp"]) * (1 + curioBonus["hp"]/100)
@@ -477,7 +491,15 @@ func gachaSquadUnitsChannel(state *GachaGameState, side, prefix string, special 
 		cr += gemBonusRound(curioBonus["cr"])
 		cd += gemBonusRound(curioBonus["cd"])
 		res += gemBonusRound(curioBonus["res"])
-		if !state.legacyArenaStats {
+		if state.starGrowthEnabled() {
+			bonus := gachaStarPercentBonuses(id, own, gemCounts, factors)
+			hp *= 1 + bonus["hp"]/100
+			atk *= 1 + bonus["atk"]/100
+			def *= 1 + bonus["def"]/100
+			spd = spd*(1+bonus["spd"]/100) + bonus["spd_flat"]
+			cr += gemBonusRound(bonus["cr"])
+			cd += gemBonusRound(bonus["cd"])
+		} else if !state.legacyArenaStats {
 			bonus := gachaArtifactBonusesFor(own, gemCounts, state.reformEnabled())
 			speedPercent := 0
 			if state.currentAtelierRules() {
@@ -516,10 +538,10 @@ func gachaSquadUnitsChannel(state *GachaGameState, side, prefix string, special 
 		}
 		if state.masteryEnabled() && own.Training != nil {
 			percent, flat := gachaTrainingBonusesFor(own.Training, state.advancedMasteryEnabled(), state.reformEnabled())
-			factor := 1 + float64(percent)/100
-			hp, atk, def = hp*factor+float64(flat.HP), atk*factor+float64(flat.Atk), def*factor+float64(flat.Def)
-			spd += float64(flat.Spd)
-			res += flat.Res
+			factor := 1 + float64(percent)*factors.A/100
+			hp, atk, def = hp*factor+float64(flat.HP)*factors.A, atk*factor+float64(flat.Atk)*factors.A, def*factor+float64(flat.Def)*factors.A
+			spd += float64(flat.Spd) * factors.A
+			res += gemBonusRound(float64(flat.Res) * factors.A)
 		}
 		if state.reformEnabled() {
 			primary := gachaCultivation.Weapons[id].Stat
@@ -541,12 +563,15 @@ func gachaSquadUnitsChannel(state *GachaGameState, side, prefix string, special 
 			hp *= 1 + float64(late)/100
 			atk *= 1 + float64(late)/100
 			def *= 1 + float64(late)/100
-			extra := float64(gachaReformBreakSteps(own.Training)*3) / 100
+			extra := float64(gachaReformBreakSteps(own.Training)*3) * factors.B / 100
 			spd *= 1 + extra + float64(late)/500
 			cr = int(float64(cr) * (1 + extra))
 			cd = int(float64(cd) * (1 + extra))
 			ehr = int(float64(ehr) * (1 + extra))
 			res = int(float64(res) * (1 + extra + float64(late)/500))
+			// Radiance belongs after the unchanged weapon/late-stage factors,
+			// before sigils, talents, bonds, potential, runes and collection.
+			hp, atk, def, spd = hp*factors.Radiance, atk*factors.Radiance, def*factors.Radiance, spd*factors.Speed
 			rankBonus := GachaStats{}
 			for _, slots := range [][]string{own.Gems, own.Chips} {
 				for _, key := range slots {
@@ -569,11 +594,11 @@ func gachaSquadUnitsChannel(state *GachaGameState, side, prefix string, special 
 					}
 				}
 			}
-			hp *= 1 + float64(rankBonus.HP)/100
-			atk *= 1 + float64(rankBonus.Atk)/100
-			def *= 1 + float64(rankBonus.Def)/100
-			spd *= 1 + float64(rankBonus.Spd)/400
-			cr += rankBonus.CR
+			hp *= 1 + float64(rankBonus.HP)*factors.B/100
+			atk *= 1 + float64(rankBonus.Atk)*factors.B/100
+			def *= 1 + float64(rankBonus.Def)*factors.B/100
+			spd *= 1 + float64(rankBonus.Spd)*factors.B/400
+			cr += gemBonusRound(float64(rankBonus.CR) * factors.B)
 		}
 		var sigil *GachaSigil
 		if own.Sigil != "" {
@@ -581,40 +606,40 @@ func gachaSquadUnitsChannel(state *GachaGameState, side, prefix string, special 
 			if !validGachaSigil(sigil) {
 				return nil, ErrGachaSigil
 			}
-			hp *= 1 + float64(sigil.Affixes["hp"])/100
-			atk *= 1 + float64(sigil.Affixes["atk"])/100
-			def *= 1 + float64(sigil.Affixes["def"])/100
-			spd += float64(sigil.Affixes["spd"])
-			cr += sigil.Affixes["cr"]
-			cd += sigil.Affixes["cd"]
-			ehr += sigil.Affixes["ehr"]
-			res += sigil.Affixes["res"]
+			hp *= 1 + float64(sigil.Affixes["hp"])*factors.B/100
+			atk *= 1 + float64(sigil.Affixes["atk"])*factors.B/100
+			def *= 1 + float64(sigil.Affixes["def"])*factors.B/100
+			spd += float64(sigil.Affixes["spd"]) * factors.B
+			cr += gemBonusRound(float64(sigil.Affixes["cr"]) * factors.B)
+			cd += gemBonusRound(float64(sigil.Affixes["cd"]) * factors.B)
+			ehr += gemBonusRound(float64(sigil.Affixes["ehr"]) * factors.B)
+			res += gemBonusRound(float64(sigil.Affixes["res"]) * factors.B)
 			if sigil.Family == "astral" {
-				cd += 20
+				cd += gemBonusRound(20 * factors.B)
 			}
 		}
 		talentRank := min(3, max(0, own.Star-2))
 		switch own.Talent {
 		case "power":
-			atk *= 1 + 0.08*float64(talentRank)
+			atk *= 1 + 0.08*float64(talentRank)*factors.B
 			hp *= 1 - 0.04*float64(talentRank)
 		case "guardian":
-			hp *= 1 + 0.05*float64(talentRank)
-			def *= 1 + 0.10*float64(talentRank)
+			hp *= 1 + 0.05*float64(talentRank)*factors.B
+			def *= 1 + 0.10*float64(talentRank)*factors.B
 			atk *= 1 - 0.04*float64(talentRank)
 		case "swift":
-			spd += float64(4 * talentRank)
-			cr += 3 * talentRank
+			spd += float64(4*talentRank) * factors.B
+			cr += gemBonusRound(float64(3*talentRank) * factors.B)
 			res -= 2 * talentRank
 		case "siphon":
-			atk *= 1 + 0.04*float64(talentRank)
+			atk *= 1 + 0.04*float64(talentRank)*factors.B
 			def *= 1 - 0.03*float64(talentRank)
 		case "blight":
 			atk *= 1 - 0.06*float64(talentRank)
-			ehr += 4 * talentRank
+			ehr += gemBonusRound(float64(4*talentRank) * factors.B)
 		case "oracle":
-			hp *= 1 + 0.04*float64(talentRank)
-			res += 4 * talentRank
+			hp *= 1 + 0.04*float64(talentRank)*factors.B
+			res += gemBonusRound(float64(4*talentRank) * factors.B)
 			atk *= 1 - 0.02*float64(talentRank)
 		}
 		if state.BattleBuff == "assault" {
@@ -632,7 +657,7 @@ func gachaSquadUnitsChannel(state *GachaGameState, side, prefix string, special 
 			def *= 1.05
 		}
 		if !state.legacyArenaStats {
-			hp, atk, def, spd = collection.stats(id, own, hp, atk, def, spd)
+			hp, atk, def, spd = collection.stats(id, own, hp, atk, def, spd, factors)
 		}
 		if state.masteryEnabled() && !state.reformEnabled() {
 			var flat GachaStats
@@ -663,6 +688,7 @@ func gachaSquadUnitsChannel(state *GachaGameState, side, prefix string, special 
 			CR: min(cr, 100), CD: cd, EHR: min(100, ehr), Res: min(100, max(0, res)),
 			Awakening: activeRank, Branch: activeBranch,
 		}}
+		u.starFactors = factors
 		if base.SpAtk > 0 {
 			u.SpAtk = int(math.Round(float64(base.SpAtk) * atk / float64(max(1, base.Atk))))
 		}
@@ -672,32 +698,32 @@ func gachaSquadUnitsChannel(state *GachaGameState, side, prefix string, special 
 		u.healBoost = 1
 		switch own.Talent {
 		case "power":
-			u.skillBoost = 0.05 * float64(talentRank)
+			u.skillBoost = 0.05 * float64(talentRank) * factors.B
 		case "guardian":
-			u.counter = 0.4 * float64(talentRank)
+			u.counter = 0.4 * float64(talentRank) * factors.B
 		case "swift":
-			u.rageBonus = 15 * talentRank
-			u.Rage = 10 * talentRank
+			u.rageBonus = gemBonusRound(float64(15*talentRank) * factors.B)
+			u.Rage = gemBonusRound(float64(10*talentRank) * factors.B)
 		case "siphon":
-			u.lifeSteal = 0.05 * float64(talentRank)
+			u.lifeSteal = 0.05 * float64(talentRank) * factors.B
 		case "blight":
-			u.dotChance, u.dotPct, u.dotCap = 0.35+0.15*float64(talentRank), 0.01*float64(talentRank), 0.6*float64(talentRank)
+			u.dotChance, u.dotPct, u.dotCap = (0.35+0.15*float64(talentRank))*factors.B, 0.01*float64(talentRank)*factors.B, 0.6*float64(talentRank)*factors.B
 		case "oracle":
-			u.healBoost += 0.15 * float64(talentRank)
+			u.healBoost += 0.15 * float64(talentRank) * factors.B
 		}
 		if sigil != nil {
 			switch sigil.Family {
 			case "ember":
-				u.skillBoost += 0.12
+				u.skillBoost += 0.12 * factors.B
 			case "tide":
-				u.healBoost += 0.15
+				u.healBoost += 0.15 * factors.B
 			case "grove":
-				u.dotChance, u.dotPct, u.dotCap = max(u.dotChance, 0.5), max(u.dotPct, 0.01), max(u.dotCap, 0.5)
+				u.dotChance, u.dotPct, u.dotCap = max(u.dotChance, 0.5*factors.B), max(u.dotPct, 0.01*factors.B), max(u.dotCap, 0.5*factors.B)
 			case "umbra":
-				u.lifeSteal += 0.08
+				u.lifeSteal += 0.08 * factors.B
 			case "chrono":
-				u.rageBonus += 8
-				u.Rage += 45
+				u.rageBonus += gemBonusRound(8 * factors.B)
+				u.Rage += gemBonusRound(45 * factors.B)
 			}
 		}
 		if state.currentAtelierRules() {
@@ -708,13 +734,13 @@ func gachaSquadUnitsChannel(state *GachaGameState, side, prefix string, special 
 			applyGachaMilestones(u, role, own.Star)
 		}
 		for _, effect := range refinementEffects {
-			applyGachaCultivationEffect(u, effect.Effect, effect.Value)
+			applyGachaCultivationEffect(u, effect.Effect, gemBonusRound(float64(effect.Value)*factors.B))
 		}
 		if state.masteryEnabled() && own.Carry != "" {
 			applyGachaCarryEffects(u, state, gachaCarry.Items[own.Carry])
 		}
 		if state.masteryEnabled() {
-			applyGachaSkillTraining(u, own.Training, state.advancedMasteryEnabled())
+			applyGachaSkillTraining(u, own.Training, state.advancedMasteryEnabled(), factors)
 		}
 		u.Rage = min(gachaCatalog.Formula.RageMax, u.Rage+own.WeaponAwake*gachaCultivation.WeaponRagePerAwake)
 		u.runtimeOwn = own

@@ -70,6 +70,23 @@ test('pack use waits for the server, suppresses repeated clicks and stops a fail
   assert.deepEqual(plain(a.save),before);
 });
 
+test('two gold pouches preview one million gold and consume the selected quantity in one receipt',async t=>{
+  const {w,d,a,calls,pending}=fixture(t);
+  a.save.mats.gold_pouch=2;a.renderBag();
+  d.querySelector('[data-bag-item="gold_pouch"]').click();
+  const box=d.querySelector('#item-detail'), input=box.querySelector('[data-pack-quantity]');
+  assert.match(box.querySelector('.item-symbol').src,/gold_pouch\.webp$/);
+  assert.equal(box.querySelector('[data-pack-gain]').textContent,'500,000');
+  input.value='2';input.dispatchEvent(new w.Event('input',{bubbles:true}));
+  assert.equal(box.querySelector('[data-pack-gain]').textContent,'1,000,000');
+  assert.equal(box.querySelector('[data-pack-after]').textContent,'1,010,000');
+  const use=box.querySelector('[data-bag-use-pack]');use.click();use.click();
+  assert.deepEqual(calls,[['use_gold_pouch',{item_id:'gold_pouch',count:2}]]);
+  assert.equal(a.save.gold,10000);assert.equal(a.save.mats.gold_pouch,2);
+  pending.shift()(null);await new Promise(r=>setImmediate(r));
+  assert.equal(d.querySelector('#item-detail [data-bag-use-pack]').disabled,false);
+});
+
 test('mobile selection opens details, account changes reset filters and item selection',t=>{
   const {w,d,a}=fixture(t);
   w.matchMedia=()=>({matches:true});
@@ -98,6 +115,24 @@ test('wallet shortcut, slider and stepper keep amount and post-use stamina synch
  assert.equal(d.querySelector('#item-detail [data-pack-after]').textContent,'100');
  d.querySelector('#item-detail [data-pack-step="1"]').click();assert.equal(quantity.value,'3');
  assert.deepEqual(plain(a.save),before);
+});
+
+test('a stamina pack alerts only when it fits and describes just the stamina gained',t=>{
+  const {d,a}=fixture(t);
+  a.save.stamina=999999980;
+  a.renderBag();
+  const pack=()=>d.querySelector('[data-bag-item="stamina_pack_30"]');
+  assert.equal(pack().querySelector('.tile-use-dot'),null);
+  assert.equal(d.querySelector('[data-bag-tab="supplies"] .nav-usable-pip')!==null,true,'the SR chest can still be used');
+  assert.equal(d.querySelector('[data-jump-stamina]').disabled,true);
+  pack().click();
+  assert.equal(d.querySelector('#item-detail .detail-description').textContent,'增加 30 点体力。');
+  assert.equal(d.querySelector('[data-bag-use-pack]'),null);
+  a.save.stamina-=10;
+  a.renderBag();
+  assert.ok(pack().querySelector('.tile-use-dot'));
+  pack().click();
+  assert.equal(d.querySelector('[data-pack-quantity]').max,'1');
 });
 
 test('bulk dust conversion waits for each receipt, rejects duplicate clicks and stops after failure',async t=>{

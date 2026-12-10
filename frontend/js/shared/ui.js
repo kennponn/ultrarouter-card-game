@@ -99,6 +99,7 @@ function nav(pageId) {
     if (PRIMARY_PAGES.has(pageId)) pageReturnTrail.length = 0;
     else { pageReturnTrail.push(previous); if (pageReturnTrail.length > 30) pageReturnTrail.shift(); }
   }
+  if (previous === "page-shop" && typeof marketView !== "undefined") marketView.leave();
   cancelSquadDrag();
   if (typeof cancelFormationDrag === 'function') cancelFormationDrag();
   if (pageId !== "page-codex" && typeof closeCodexDialogs === "function") closeCodexDialogs(false);
@@ -167,6 +168,20 @@ function formatCurrency(value) {
 function currencyAmount(value, unit = "") {
   const full = `${value}${unit}`, compact = `${formatCurrency(value)}${unit}`;
   return full === compact ? esc(full) : `<span title="${esc(full)}">${esc(compact)}</span>`;
+}
+
+const GAME_RESOURCE_LIMIT = 1_000_000_000;
+
+function canReceiveGameResources(resources) {
+  if (!SAVE) return false;
+  return Object.entries(resources || {}).every(([id, amount]) => {
+    let stock;
+    if (id === "permits" || id === "marks") stock = SAVE.progression?.[id];
+    else if (id.startsWith("shard:")) stock = SAVE.girls?.[id.slice(6)]?.shards;
+    else if (["gold", "stamina", "token", "multi"].includes(id)) stock = SAVE[id];
+    else stock = SAVE.mats?.[id];
+    return Number.isSafeInteger(amount) && amount > 0 && (stock ?? 0) <= GAME_RESOURCE_LIMIT - amount;
+  });
 }
 
 function renderTopbar() {
@@ -242,8 +257,8 @@ function renderTopbar() {
 
   // Sync 5-Tab Supply Red-Dot
   const supplyBadge = document.getElementById("nav-supply-badge");
-  if (supplyBadge && typeof captainJournal === "function") {
-    const journal = captainJournal();
+  if (supplyBadge) {
+    const journal = typeof captainJournal === "function" && Store.ready() ? captainJournal() : null;
     const hasReady = !!(journal?.current && (
       (typeof captainTasksReady === "function" && captainTasksReady(journal) > 0) ||
       journal.rules.supplies?.some(slot => typeof captainSupplyState === "function" && captainSupplyState(journal, slot) === "领取体力") ||
@@ -302,7 +317,7 @@ function closeModal(force) {
 function showPendingAction(message) {
   if (!requireGame()) return;
   showModal(`<h3>操作尚未确认</h3><p>${esc(message)}<br>将使用原操作编号查询或重试，不会重复扣款。</p>
-    <div class="modal-btns"><button class="gbtn gbtn-primary" onclick="retryGameAction()"><span>重试原操作</span></button></div>`);
+    <div class="modal-btns"><button class="gbtn gbtn-primary" data-pending-action onclick="retryGameAction()"><span>重试原操作</span></button></div>`);
 }
 async function retryGameAction() {
   if (!requireGame()) return;
@@ -313,7 +328,10 @@ async function retryGameAction() {
   }
   const pendingIntent = Store.pendingAction?.body;
   const result = await Store.retryPendingAction();
-  if (!result) return;
+  if (!result) {
+    if (!Store.pendingAction && document.querySelector('#modal-mask:not(.hidden) [data-pending-action]')) closeModal();
+    return;
+  }
   if (typeof restoreAstralReceipt === "function") restoreAstralReceipt(pendingIntent, result);
   closeModal();
   if (battleRunning) renderTopbar();
@@ -867,6 +885,7 @@ async function refreshSite() {
   const pending = Store.refresh();
   renderTopbar(); renderSiteAccount();
   const d = await pending;
+  if (window.gameImagesReady) await window.gameImagesReady;
   document.getElementById("auth-actions").classList.remove("hidden");
   renderTopbar(); renderSiteAccount();
   if (!d) return toast(Store.lastError === "AUTH" ? "请先登录站点" : "账号同步失败，请稍后重试");
@@ -1719,8 +1738,10 @@ function starTrainingMarkup(id) {
   const step = growthStarStep(girl, own), mat = MAT_BY_RARITY[girl.rarity];
   const dedicated = !!cultivationRules()?.shards, shards = (own.shards || 0) + (dedicated ? 0 : growthDust(girl));
   const limit = growthStarMax();
+  const factors = starGrowthFactors(id), nextFactors = step && starGrowthFactors(id,{...own,star:step.next});
+  const radiance = cultivationRules()?.star_growth ? `<div class="growth-forecast-box" data-star-growth><b>星辉阶 ${factors.tier} · 生命／双攻／双防 ×${factors.radiance.toFixed(3)}${nextFactors ? ` → ×${nextFactors.radiance.toFixed(3)}` : ""}</b><p>速度 ×${factors.speed.toFixed(3)}${nextFactors ? ` → ×${nextFactors.speed.toFixed(3)}` : ""} · 自身培养收益 ×${factors.a.toFixed(3)} · 装配收益 ×${factors.b.toFixed(3)}</p><small>努力值产量 ×${factors.effort.toFixed(3)} · 喂经验 ×${factors.experience.toFixed(3)} · 突破金币及研训墨减免 ${Number(((1-factors.cost)*100).toFixed(2))}%</small></div>` : "";
   const groups = [1,7].filter(first => first <= limit).map(first => `<span class="star-grade-group" data-star-tier="${first === 1 ? 1 : 2}">${Array.from({length:Math.min(6,limit - first + 1)}, (_, index) => `<i data-star-index="${first+index}" class="${first+index <= own.star ? "is-lit" : ""}">${first+index <= own.star ? "★" : "☆"}</i>`).join("")}</span>`).join("");
-  let forecastHtml = "";
+  let forecastHtml = radiance;
   if (step) {
     const pv = previewGirlGrowth(id, clone => { clone.star = step.next; });
     if (pv) {
@@ -1729,7 +1750,7 @@ function starTrainingMarkup(id) {
         const b = pv.beforeStats[k] || 0, a = pv.afterStats[k] || 0, d = a - b;
         return d > 0 ? `<span class="fc-stat"><b>${label}</b><span>${b.toLocaleString()} → ${a.toLocaleString()}</span><em>+${d.toLocaleString()}</em></span>` : "";
       }).filter(Boolean).join("");
-      forecastHtml = `<div class="growth-forecast-box">
+      forecastHtml += `<div class="growth-forecast-box">
         <div class="fc-head">
           <span>✦ 升至 ${step.next} 星 · 属性提升预测</span>
           <strong class="fc-power">战力 ${pv.beforePower.toLocaleString()} → ${pv.afterPower.toLocaleString()} <em>${pv.powerDelta >= 0 ? "+" : ""}${pv.powerDelta.toLocaleString()}</em></strong>
@@ -1984,18 +2005,130 @@ function updateStageRunLimits() {
   const seconds = gameRestSeconds();
   const stage = STAGES.find(s => s.id === stageView.sel);
   const button = document.getElementById("stage-start");
-  if (button && stage) button.disabled = stageLocked(stage) || seconds > 0;
+  if (button && stage) button.disabled = stageLocked(stage) || seconds > 0 || SAVE.stamina < stage.cost || !!stageSquadHold(button.closest('.stage-launch'));
   const note = document.getElementById("stage-rest-note");
-  if (note) note.textContent = seconds ? `连续挑战休整中 · ${seconds} 秒后可出战，期间可养成和编队` : "出战可用 · 连续高速挑战会触发短暂休整，不影响养成与整理背包";
+  if (note && stage) note.textContent = stageLocked(stage) ? `需先通关「${STAGES.find(s => s.id === stage.unlockStage)?.name || stage.unlockStage}」` : seconds ? `休整中，${seconds} 秒后可挑战` : SAVE.stamina < stage.cost ? '体力不足' : stageSquadHold(button?.closest('.stage-launch'));
   if (typeof voyageUpdateRunButton === "function") voyageUpdateRunButton(seconds);
   if (seconds) stageRestTimer = setTimeout(updateStageRunLimits, 1000);
 }
 
-function stageItemReward(id, quantity, source, fallback) {
-  if (typeof itemToken === "function") return `<span class="mat" ${source ? `data-${source}-drop="${esc(id)}"` : ""}>${itemToken(id,quantity,{name:fallback})}</span>`;
+function stageItemReward(id, quantity, source, fallback, options = {}) {
+  if (typeof itemToken === "function") return `<span class="mat" ${source ? `data-${source}-drop="${esc(id)}"` : ""}>${itemToken(id,quantity,{name:fallback,...options})}</span>`;
   const guide = Store.profile?.items, item = guide?.items?.[id], grade = guide?.qualities?.[item?.quality];
   const paint = /^#[0-9a-f]{6}$/i.test(grade?.color || "") ? grade.color : "#818c98";
-  return `<span class="mat" ${source ? `data-${source}-drop="${esc(id)}"` : ""} ${grade ? `data-reward-quality="${esc(item.quality)}" title="${esc(grade.name)}"` : ""}><i aria-hidden="true" style="--c:${paint}"></i>${esc(item?.name || fallback || id)} ${esc(quantity)}</span>`;
+  return `<span class="mat" ${source ? `data-${source}-drop="${esc(id)}"` : ""} ${grade ? `data-reward-quality="${esc(item.quality)}" title="${esc(grade.name)}"` : ""}><i aria-hidden="true" style="--c:${paint}"></i>${esc(item?.name || fallback || id)} ×${esc(quantity)}</span>`;
+}
+
+function stageQuotaReward(point) {
+  const legacy = Store.profile?.stage_rewards?.[point.id];
+  const low = point.win_quota ?? legacy?.quota_min, high = point.win_quota ?? legacy?.quota_max;
+  if (!(high > 0) || !(low >= 0)) return '';
+  const amount = low === high ? `${high / SITE.quotaPerE} E` : `${low / SITE.quotaPerE}–${high / SITE.quotaPerE} E`;
+  const detail = low === high ? '手动挑战胜利后存入站点余额，可用于站点消费或兑换游戏代币。' : '一星通关的站点余额范围，二星加成 10%，三星加成 20%。';
+  return stageItemReward('site',amount,'','站点额度',{detail});
+}
+
+const stageCurrencyUse = {gold:'用于伙伴培养、装备强化和金币召唤。',token:'用于商店兑换和伙伴培养。'};
+
+function stageVictoryRewards(point) {
+  const reward = (id, count, options = {}, source = '') => stageItemReward(id,count,source,options.name,options);
+  const items = [stageQuotaReward(point)];
+  if (point.prize?.length) {
+    for (const {item,amount} of point.prize) items.push(reward(item,amount,{detail:stageCurrencyUse[item]}));
+  } else {
+    const range = values => values?.[0] === values?.[1] ? values?.[0] : values?.join('–');
+    for (const [item,values] of [['token',point.tokenRange],['gold',point.gold],[point.matKey,point.mat]]) {
+      if (item && values?.[1] > 0) items.push(reward(item,range(values),{detail:stageCurrencyUse[item]}));
+    }
+    const profile = Store.profile || {}, kind = point.relicTier >= 2 ? 'nightmare' : point.relicTier === 1 ? 'rift' : point.hasBoss ? 'campaign_boss' : 'campaign';
+    if (cultivationRules()) {
+      items.push(reward('forge_ore',1 + Math.floor(point.cost / 6)));
+      if (point.hasBoss) items.push(reward('weapon_core',1),reward('training_manual',1));
+    }
+    for (const [source,drops] of [['gear',profile.equipment?.drops?.[kind]],['experience',profile.training?.experience?.drops?.[kind]],['mastery',profile.training?.drops?.[kind]]]) {
+      for (const [item,count] of Object.entries(drops || {})) items.push(reward(item,count,{},source));
+    }
+    if (profile.carry?.drops?.[kind]) items.push(reward('route_badge',profile.carry.drops[kind],{},'mastery'));
+    if (cultivationRules()?.artifacts && (point.relicTier || point.hasBoss)) items.push(reward(point.relicTier ? 'chip_ticket' : 'gem_ticket',1));
+    const family = SIGIL_FAMILIES[point.lootFamily];
+    if (family && point.relicTier && (SAVE.daily.relic_runs || 0) < (profile.run_rules?.relic_daily_limit ?? 30)) {
+      items.push(reward(`essence_${point.lootFamily}`,range(point.essence),{name:family.mat}),reward(`sigil_${point.lootFamily}`,'概率',{name:family.name,detail:family.effect}));
+    }
+  }
+  for (const {item,amount} of point.card_shard_drops || []) items.push(reward(item,amount));
+  if (point.exp > 0) items.push(reward('battle_xp',point.exp,{name:'出战伙伴经验',shape:'field_notes',detail:'通关时直接计入出战伙伴，用于提升伙伴等级。'}));
+  return items.join('');
+}
+
+function stageRewardRail(contents, label) {
+  return `<div class="stage-reward-rail" role="group" tabindex="0" aria-label="${esc(label)}，可左右滑动">${contents}</div>`;
+}
+
+function bindStageRail(rail) {
+  let drag, suppressUntil = 0;
+  rail.addEventListener('pointerdown', event => {
+    if (event.pointerType !== 'touch' && event.button === 0) drag = {id:event.pointerId, x:event.clientX, left:rail.scrollLeft};
+  });
+  rail.addEventListener('pointermove', event => {
+    if (!drag || event.pointerId !== drag.id) return;
+    const delta = event.clientX - drag.x;
+    if (!drag.moved && Math.abs(delta) < 6) return;
+    if (!drag.moved) { drag.moved = true; rail.setPointerCapture(event.pointerId); rail.classList.add('is-dragging'); }
+    rail.scrollLeft = drag.left - delta;
+    event.preventDefault();
+  });
+  const finish = () => { if (drag?.moved) suppressUntil = Date.now() + 350; drag = null; rail.classList.remove('is-dragging'); };
+  for (const event of ['pointerup','pointercancel','lostpointercapture']) rail.addEventListener(event,finish);
+  rail.addEventListener('pointerleave', () => { if (!drag?.moved) drag = null; });
+  rail.addEventListener('click', event => { if (Date.now() < suppressUntil) { event.preventDefault(); event.stopPropagation(); } },true);
+  rail.addEventListener('keydown', event => {
+    if (event.target === rail && ['ArrowLeft','ArrowRight'].includes(event.key)) {
+      event.preventDefault(); rail.scrollLeft += rail.clientWidth * (event.key === 'ArrowLeft' ? -.8 : .8);
+    }
+  });
+}
+
+let stageSkipPreference = {epoch:-1, skip:true};
+function stageLaunchHTML(point, voyage) {
+  if (stageSkipPreference.epoch !== Store.sessionEpoch) stageSkipPreference = {epoch:Store.sessionEpoch, skip:true};
+  return `<div class="stage-launch"><button type="button" class="gbtn gbtn-primary" ${voyage ? `data-voy-start="${esc(point.id)}"` : 'id="stage-start"'}><span>挑战</span><small>${point.cost} 体力</small></button>
+    <label class="stage-skip"><input type="checkbox" data-stage-skip ${stageSkipPreference.skip ? 'checked' : ''}>跳过布阵</label>
+    <p class="voy-gate" ${voyage ? '' : 'id="stage-rest-note"'} role="status"></p><div data-stage-prep hidden></div></div>`;
+}
+
+function stageSquadHold(launch) {
+  if ((typeof modeSquadUI !== 'undefined' && modeSquadUI.busy) || Store.pendingAction?.body?.action === 'mode_squad') return '正在确认编队，请稍候';
+  return launch?.dataset.saveFailed ? '编队未保存，请重新调整或勾选跳过布阵' : '';
+}
+
+function bindStageChallenge(root, point, current, begin) {
+  root.querySelectorAll('.stage-reward-rail').forEach(bindStageRail);
+  const launch = root.querySelector('.stage-launch'), start = launch.querySelector('button'), skip = launch.querySelector('[data-stage-skip]'), prep = launch.querySelector('[data-stage-prep]');
+  const epoch = Store.sessionEpoch;
+  skip.onchange = () => {
+    if (!skip.isConnected || epoch !== Store.sessionEpoch || !current()) return;
+    stageSkipPreference.skip = skip.checked;
+    prep.hidden = true; prep.replaceChildren(); delete launch.dataset.saveFailed;
+    start.querySelector('span').textContent = '挑战'; updateStageRunLimits();
+  };
+  start.onclick = () => {
+    if (!start.isConnected || epoch !== Store.sessionEpoch || !Store.ready() || document.body.dataset.page !== 'page-stage' || !current()) return;
+    updateStageRunLimits();
+    if (start.disabled || stageSquadHold(launch) || Store.mutationBusy) return;
+    if (!skip.checked && prep.hidden) {
+      if (typeof modeSquadPanel !== 'function') { toast('编队尚未就绪'); return; }
+      delete modeSquadUI.selection.voyage;
+      prep.innerHTML = modeSquadPanel('voyage'); prep.hidden = false;
+      start.querySelector('span').textContent = '确认出战';
+      prep.querySelector('[data-mode-slot]')?.focus({preventScroll:true});
+      return;
+    }
+    begin(point.id);
+  };
+}
+
+function stageStarConditions(point) {
+  return `<p class="stage-stars"><b>星级条件</b><span>胜利 · 全员存活 · ${point.starRound} 回合内</span></p>`;
 }
 
 function renderStage() {
@@ -2059,45 +2192,17 @@ function renderStage() {
       <div class="cc-note">${ch.note}</div>
     </div>`;
 
-  document.getElementById("stage-detail").innerHTML = legacyStageDetailHTML(STAGES.find(x => x.id === stageView.sel));
+  const detail = document.getElementById('stage-detail'), point = STAGES.find(s => s.id === stageView.sel);
+  detail.innerHTML = legacyStageDetailHTML(point);
+  bindStageChallenge(detail,point,() => !document.body.dataset.voyage && stageView.sel === point.id,id => startBattle(id));
   updateStageRunLimits();
 }
 
-function legacyStageDetailHTML(s, inVoyage = false) {
-  const locked = stageLocked(s);
-  const prev = s.unlockStage ? STAGES.find(x => x.id === s.unlockStage) : null;
-  const best = stageStars(s.id);
-  const reward = Store.profile?.stage_rewards?.[s.id];
-  const quotaReward = reward && reward.quota_max > 0;
-  const family = SIGIL_FAMILIES[s.lootFamily];
-  const rules = Store.profile?.run_rules || { burst_limit: 12, rest_seconds: 120, relic_daily_limit: 30 };
-  const gear = Store.profile?.equipment, lootKind = s.relicTier >= 2 ? "nightmare" : s.relicTier === 1 ? "rift" : s.hasBoss ? "campaign_boss" : "campaign";
-  return `
-    <div class="sd-info">
-      <div class="sd-title">${s.name}<span class="type-chip">${s.type}</span>
-        ${best ? `<span class="sd-best">最佳 ${starsHTML(best, 12)}</span>` : ""}</div>
-      <div class="sd-desc">${locked ? "需先通关「" + prev.name + "」" : s.desc}</div>
-      <div class="sd-meta">
-        <span>敌人 Lv${s.enemyLv}</span>
-        <span>${s.waves} 波</span>
-        <span>代币 ${s.tokenRange[0]}-${s.tokenRange[1]}</span>
-        <span>金币 ${s.gold[0]}-${s.gold[1]}</span>
-        ${quotaReward ? `<span>通关余额 ${(reward.quota_min / SITE.quotaPerE).toFixed(2)}～${(reward.quota_max / SITE.quotaPerE).toFixed(2)} E</span>` : s.relicTier ? '<span>灵印材料本 · 不发放站点额度</span>' : ""}
-        <span class="mat"><i style="--c:${MATS[s.matKey].color}"></i>${MATS[s.matKey].name} ${s.mat[0]}-${s.mat[1]}</span>
-        ${cultivationRules() ? stageItemReward("forge_ore",`×${1 + Math.floor(s.cost / 6)}`,"","星锻矿") + (s.hasBoss ? stageItemReward("weapon_core","×1","","觉醒棱芯") + stageItemReward("training_manual","×1","","历练手记") : "") : ""}
-        ${Object.entries(gear?.drops?.[lootKind] || {}).map(([key, count]) => stageItemReward(key,`×${count}`,"gear",gear.materials[key].name)).join("")}
-        ${Object.entries(Store.profile?.training?.experience?.drops?.[lootKind] || {}).map(([key,count]) => stageItemReward(key,`×${count}`,"experience")).join("")}
-        ${Object.entries({ ...(Store.profile?.training?.drops?.[lootKind] || {}), ...(Store.profile?.carry?.drops?.[lootKind] ? { route_badge:Store.profile.carry.drops[lootKind] } : {}) }).map(([key,count]) => stageItemReward(key,`×${count}`,"mastery")).join("")}
-        ${cultivationRules()?.artifacts && (s.relicTier || s.hasBoss) ? stageItemReward(s.relicTier ? "chip_ticket" : "gem_ticket","×1","",ARTIFACT_TICKETS[s.relicTier ? "chip_ticket" : "gem_ticket"].name) : ""}
-        <span>三星 ≤ ${s.starRound} 回合</span>
-      </div>
-      ${family ? `<p class="sd-loot-focus">${ELEM[family.element].name}系宝石偏向本系${s.relicTier ? ` · ${family.mat} ${s.essence[0]}-${s.essence[1]} · ${s.relicTier === 2 ? "稀有/史诗" : "普通/稀有"}灵印` : ""}</p>` : ""}
-      ${s.mechanic ? `<p class="sd-mechanic">${DUNGEON_MECHANICS[s.mechanic]}</p>` : ""}
-      ${quotaReward ? `<p class="sd-reward-note">以上为一星奖励，二星 +10%，三星 +20%；副本总次数与余额产出不设每日上限，高收益本需要更多体力。</p>` : ""}
-      ${s.relicTier ? `<p class="sd-reward-note">今日灵印补给 ${SAVE.daily.relic_runs || 0}/${rules.relic_daily_limit}，开局即计次，失败/撤退不返还；超出后仍可获得普通材料、金币与经验。</p>` : ""}
-      <p class="sd-reward-note">10分钟内连续 ${rules.burst_limit} 局，当前局结算后休整 ${Math.ceil(rules.rest_seconds / 60)} 分钟。</p>${inVoyage ? "" : '<p id="stage-rest-note" class="sd-rest-note" role="status"></p>'}
-    </div>
-    ${inVoyage ? "" : `<button id="stage-start" class="gbtn gbtn-primary" ${locked || gameRestSeconds() ? "disabled" : ""} onclick="startBattle('${s.id}')"><span>出战</span><span class="sub">体力 ${s.cost}</span></button>`}`;
+function legacyStageDetailHTML(point) {
+  const best = stageStars(point.id);
+  return `<article class="stage-brief"><header><strong>${esc(point.name)}</strong><span>${esc(point.type)} · Lv.${point.enemyLv}</span><span aria-label="最佳 ${best} 星">${starsHTML(best,12)}</span></header>
+    ${stageLaunchHTML(point,false)}${stageStarConditions(point)}
+    <h4>通关奖励</h4>${stageRewardRail(stageVictoryRewards(point),'通关奖励')}</article>`;
 }
 
 function renderModes() {
@@ -2584,12 +2689,21 @@ async function roomAction(action, id, stake) {
   await refreshArenaRooms(); paintArenaSummary();
   if (arenaLobby?.room?.match) showArenaResult(arenaLobby.room.match);
 }
+function showArenaReceipt(result, title, details, actions) {
+  if (typeof BAT !== "undefined" && BAT?.settled && BAT.arena === result && battleCurrent(BAT)) {
+    showBattleScroll(BAT, {title, win:result.win, draw:result.draw, details, actions});
+  } else {
+    showModal(`<h3>${esc(title)}</h3>${details}<div class="modal-btns">${actions}</div>`);
+  }
+}
 function showArenaResult(result) {
   if (!requireGame()) return;
   lastArenaResult = result;
   lastArenaEpoch = Store.sessionEpoch;
   if (result.ladder) { showLadderResult(result); return; }
-  showModal(`<h3>${result.win ? "对战胜利" : result.draw ? "对战平局" : "对战结束"}</h3><div class="social-confirm"><h4>${esc(result.name)}</h4><p>${result.win ? "你的队伍获胜，对方预留的余额已转入" : result.draw ? "60 回合未分胜负，双方预留金额已退回" : "对方队伍获胜，本场预留余额已转给对方"}</p><div class="arena-award">${arenaDelta(result.delta_quota)}<span>站点余额变动</span></div><p>本场金额 ${result.stake_e} E · ${result.report.rounds} 回合<br>余额已结算，重看战报不会再次扣款</p></div><div class="modal-btns"><button class="gbtn gbtn-sm" onclick="leaveArenaReplay()"><span>返回竞技场</span></button><button class="gbtn gbtn-sm gbtn-primary" onclick="watchArenaResult()"><span>观看战报</span></button></div>`);
+  showArenaReceipt(result, `${result.win ? "对战胜利" : result.draw ? "对战平局" : "对战结束"}`,
+    `<div class="social-confirm"><h4>${esc(result.name)}</h4><p>${result.win ? "你的队伍获胜，对方预留的余额已转入" : result.draw ? "60 回合未分胜负，双方预留金额已退回" : "对方队伍获胜，本场预留余额已转给对方"}</p><div class="arena-award">${arenaDelta(result.delta_quota)}<span>站点余额变动</span></div><p>本场金额 ${result.stake_e} E · ${result.report.rounds} 回合<br>余额已结算，重看战报不会再次扣款</p></div>`,
+    `<button class="gbtn gbtn-sm" onclick="leaveArenaReplay()"><span>返回竞技场</span></button><button class="gbtn gbtn-sm gbtn-primary" onclick="watchArenaResult()"><span>观看战报</span></button>`);
 }
 async function replayArena(id) {
   if (!requireGame()) return;

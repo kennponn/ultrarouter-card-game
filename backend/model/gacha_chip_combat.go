@@ -83,7 +83,7 @@ func chipTeamBonus(state *GachaGameState) gachaGemBonus {
 		if own == nil {
 			continue
 		}
-		v := chipEquippedBonus(own).Bonus
+		v := chipEquippedBonus(own, state.starFactors(id, own).B).Bonus
 		for _, k := range []string{"atk", "hp", "defense", "spd"} {
 			result[map[string]string{"atk": "atk", "hp": "hp", "defense": "def", "spd": "spd"}[k]] += v["team_"+k]
 			if k != "spd" {
@@ -116,8 +116,8 @@ func applyChipCombat(u *gachaCombatUnit, bonus gachaGemBonus) {
 	g.Bonus["first_skill"] += bonus["first_skill"]
 	u.skillBoost += bonus["skill"] / 100
 	u.healBoost += bonus["heal"] / 100
-	u.lifeSteal = min(.3, u.lifeSteal+bonus["leech"]/100)
-	u.counter = min(1.5, u.counter+bonus["counter"]/100)
+	u.lifeSteal = min(u.starFactors.cap(.3), u.lifeSteal+bonus["leech"]/100)
+	u.counter = min(u.starFactors.cap(1.5), u.counter+bonus["counter"]/100)
 	u.Rage = min(100, u.Rage+gemBonusRound(bonus["rage"]))
 	u.Shield = min(u.MaxHP*40/100, u.Shield+gemBonusRound(float64(u.MaxHP)*bonus["shield"]/100))
 }

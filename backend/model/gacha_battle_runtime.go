@@ -7,15 +7,65 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"io"
 	"maps"
 	"os/exec"
 	"slices"
+	"strings"
 	"time"
 
 	"github.com/QuantumNous/new-api/common"
 )
 
 const battleNodeBootstrap = `const fs=require('node:fs'),vm=require('node:vm');const p=JSON.parse(fs.readFileSync(0,'utf8'));const h={console:{log(){},warn(){},error(){}},addEventListener(){}};h.window=h;h.globalThis=h;const c=vm.createContext(h);for(const s of p.scripts)vm.runInContext(s,c,{timeout:5000});c.request=p.request;const result=vm.runInContext('FrostNativeBattle.simulate(request)',c,{timeout:20000});process.stdout.write(JSON.stringify(result));`
+
+var ErrGachaBattleBusy = errors.New("battle workers are busy")
+var ErrGachaBattleUnavailable = errors.New("battle worker unavailable")
+
+func encodeGachaWorkerScripts(scripts []string) []byte {
+	data, err := common.Marshal(scripts)
+	if err != nil {
+		panic(err)
+	}
+	return data
+}
+
+func runGachaBattleWorker(bootstrap string, scripts []byte, request any) ([]byte, error) {
+	wait := time.NewTimer(time.Second)
+	defer wait.Stop()
+	select {
+	case towerWorkerSlots <- struct{}{}:
+		defer func() { <-towerWorkerSlots }()
+	case <-wait.C:
+		return nil, ErrGachaBattleBusy
+	}
+	body, err := common.Marshal(request)
+	if err != nil {
+		return nil, err
+	}
+	ctx, cancel := context.WithTimeout(context.Background(), 25*time.Second)
+	defer cancel()
+	cmd := exec.CommandContext(ctx, "node", "--v8-pool-size=1", "--max-old-space-size=256", "-e", bootstrap)
+	cmd.Stdin = io.MultiReader(strings.NewReader(`{"scripts":`), bytes.NewReader(scripts), strings.NewReader(`,"request":`), bytes.NewReader(body), strings.NewReader(`}`))
+	stdout, err := cmd.StdoutPipe()
+	if err != nil {
+		return nil, err
+	}
+	if err := cmd.Start(); err != nil {
+		return nil, fmt.Errorf("%w: %v", ErrGachaBattleUnavailable, err)
+	}
+	const maxReport = 32 << 20
+	data, readErr := io.ReadAll(io.LimitReader(stdout, maxReport+1))
+	if readErr != nil || len(data) > maxReport {
+		cancel()
+		_ = cmd.Wait()
+		return nil, fmt.Errorf("%w: unreadable or oversized battle report", ErrGachaBattleUnavailable)
+	}
+	if err := cmd.Wait(); err != nil {
+		return nil, fmt.Errorf("%w: %v", ErrGachaBattleUnavailable, err)
+	}
+	return data, nil
+}
 
 func (u *gachaCombatUnit) runtimeRow() (map[string]any, error) {
 	row := maps.Clone(u.runtimeModifiers)
@@ -30,6 +80,9 @@ func (u *gachaCombatUnit) runtimeRow() (map[string]any, error) {
 		row["rageBonus"], row["castRefund"] = u.rageBonus, u.castRefund
 	}
 	row["unit"], row["carry"] = u.GachaBattleUnit, u.runtimeCarry
+	if u.starFactors.B > 0 {
+		row["starGrowth"] = map[string]float64{"b": u.starFactors.B, "cap": u.starFactors.cap(1)}
+	}
 	if u.runtimeCarry == nil {
 		carry := map[string]any{}
 		if u.curio != nil {
@@ -58,9 +111,13 @@ func (u *gachaCombatUnit) runtimeRow() (map[string]any, error) {
 			return nil, err
 		}
 		row["equipment"], row["star"] = equipment, own.Star
+		if u.starFactors.B > 0 {
+			equipment["starGrowth"] = row["starGrowth"]
+		}
 		if trained := own.Training; trained != nil {
-			row["normalTraining"] = float64(min(trained.Skills["normal"], u.Level)*gachaTraining.SkillPool.NormalBPS) / 10000
-			row["rageTraining"] = float64(min(trained.Skills["rage"], u.Level)*gachaTraining.SkillPool.RageBPS) / 10000
+			factor := max(1, u.starFactors.A)
+			row["normalTraining"] = float64(min(trained.Skills["normal"], u.Level)*gachaTraining.SkillPool.NormalBPS) * factor / 10000
+			row["rageTraining"] = float64(min(trained.Skills["rage"], u.Level)*gachaTraining.SkillPool.RageBPS) * factor / 10000
 		}
 	}
 	return row, nil
@@ -95,23 +152,9 @@ func (b *gachaCombat) run(starRound int) (*GachaBattleReport, error) {
 	request := map[string]any{"allies": rows[0], "waves": rows[1:], "seed": b.rng.Uint32(), "roundLimit": limit, "starRound": starRound, "pvp": b.pvp, "mechanics": mechanics, "dual": b.dual != nil, "guildAfflictions": b.guildAfflictions}
 	// The importer appends the native adapter to the same versioned source used
 	// by migration; no second hand-maintained copy of character mechanics exists.
-	raw, err := common.Marshal(map[string]any{"scripts": gachaMigrationScripts, "request": request})
+	data, err := runGachaBattleWorker(battleNodeBootstrap, gachaMigrationScripts, request)
 	if err != nil {
 		return nil, err
-	}
-	ctx, cancel := context.WithTimeout(context.Background(), 25*time.Second)
-	defer cancel()
-	select {
-	case towerWorkerSlots <- struct{}{}:
-		defer func() { <-towerWorkerSlots }()
-	case <-ctx.Done():
-		return nil, errors.New("combat runtime busy")
-	}
-	command := exec.CommandContext(ctx, "node", "--v8-pool-size=1", "--max-old-space-size=256", "-e", battleNodeBootstrap)
-	command.Stdin = bytes.NewReader(raw)
-	data, err := command.Output()
-	if err != nil {
-		return nil, errors.New("combat runtime unavailable; check server Node.js 24+ and embedded battle rules")
 	}
 	var result struct {
 		Report GachaBattleReport `json:"report"`
@@ -123,7 +166,7 @@ func (b *gachaCombat) run(starRound int) (*GachaBattleReport, error) {
 			Carry map[string]any      `json:"carry"`
 		} `json:"final"`
 	}
-	if len(data) > 32*1024*1024 || common.Unmarshal(data, &result) != nil || result.Report.Version != 2 || result.Report.Rounds < 0 || result.Report.Rounds > limit || len(result.Report.Allies) != len(b.allies) || len(result.Report.Waves) != len(b.waves) || len(result.Report.Events) == 0 || result.Report.Win && result.Report.TimedOut {
+	if common.Unmarshal(data, &result) != nil || result.Report.Version != 2 || result.Report.Rounds < 0 || result.Report.Rounds > limit || len(result.Report.Allies) != len(b.allies) || len(result.Report.Waves) != len(b.waves) || len(result.Report.Events) == 0 || result.Report.Win && result.Report.TimedOut {
 		return nil, errors.New("invalid native combat report")
 	}
 	seen := map[string]bool{}

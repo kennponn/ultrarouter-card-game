@@ -225,7 +225,9 @@ func configureVoyageRewards(book *GachaVoyageCatalog) {
 			for _, id := range chapter.Routes[mode] {
 				point := book.Stages[id]
 				point.Cost = []int{5, 10, 12}[tier]
+				point.WinQuota = GachaArenaQuotaPerE
 				if tier > 0 {
+					point.WinQuota = 2 * GachaArenaQuotaPerE
 					point.DailyLimit = 3
 					point.ExtraSweepPrice = []int{0, 25, 40}[tier]
 				}

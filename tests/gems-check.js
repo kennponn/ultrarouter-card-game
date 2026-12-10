@@ -64,7 +64,7 @@ test('equipped gems are excluded from the fodder inventory and maximum rank has 
 });
 test('fixed growth matches specified white/red/stellar levels and stored keys preserve properties',()=>{
   const f=fixture();
-  for(const [quality,want] of [['white',247],['red',4495],['stellar',7338]]){
+  for(const [quality,want] of [['white',337],['red',5269],['stellar',8463]]){
     const i=f.gem('ruby',quality,{level:150}),key=f.api.gemKey(i);
     assert.equal(f.api.gemBonuses(i).flat.atk,want);
     assert.equal(f.api.artifactProgressKey(f.api.artifactIdentity(key)),key);

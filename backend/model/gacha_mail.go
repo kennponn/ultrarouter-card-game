@@ -41,6 +41,7 @@ type gachaGiftCode struct {
 	Daily     bool           `json:"daily,omitempty"`
 	ID        string         `json:"id"`
 	Code      string         `json:"code"`
+	PlayerID  *int           `json:"player_id"`
 	Name      string         `json:"name"`
 	Starts    string         `json:"starts"`
 	Ends      string         `json:"ends"`
@@ -90,13 +91,10 @@ func syncGachaMailbox(state *GachaGameState) error {
 	return nil
 }
 
-// Deliver the update announcement to every account on its next server sync.
-// The namespaced receipt survives inbox cleanup, so a claimed/deleted message
-// cannot be delivered again. The caller holds the player lock and persists both
-// the message and this receipt in the same transaction.
-func syncGachaUpdateMailbox(state *GachaGameState, now time.Time) (bool, error) {
-	const id = "system:update:2026-12-08"
-	if gachaDay(now) < "2026-12-08" {
+// The delivery receipt and message are persisted together under the player lock.
+// Claimed messages may be deleted, while the account's delivery receipt survives.
+func deliverGachaAnnouncement(state *GachaGameState, now time.Time, starts, id, title, body string, resources map[string]int) (bool, error) {
+	if gachaDay(now) < starts {
 		return false, nil
 	}
 	if err := syncGachaMailbox(state); err != nil {
@@ -111,9 +109,6 @@ func syncGachaUpdateMailbox(state *GachaGameState, now time.Time) (bool, error) 
 			return true, nil
 		}
 	}
-	const title = "版本更新公告与全服好礼"
-	const body = "亲爱的船长，本次游戏更新已完成！新增试炼之塔、公会战与赏金竞技场，扩展冒险之路与「百骸迁居录」副本内容，新增伙伴卡牌，并更新主页、公会、编队与培养等界面。试炼商店每周提供4位随机英雄的精选碎片，培养物资独立展示。已修复部分页面无法拖动或滚动、抽奖与领取奖励后不显示结果，以及缺失战斗函数导致对战卡死、异常判为平局的问题。感谢各位船长的支持！现向全体玩家赠送：限定券×5、120体力礼包×1、代币×300。请领取邮件附件，体力礼包领取后保存在背包中，可按需使用。祝各位船长冒险顺利！"
-	resources := map[string]int{"limited_ticket": 5, "stamina_pack_120": 1, "token": 300}
 	if err := sendGachaMail(state, id, title, body, resources, 0, now); err != nil {
 		if errors.Is(err, ErrGachaMailboxFull) {
 			// Preserve the announcement and retry after the player frees space.
@@ -125,36 +120,25 @@ func syncGachaUpdateMailbox(state *GachaGameState, now time.Time) (bool, error) 
 	return true, nil
 }
 
-// The maintenance gift has its own durable receipt, independent of the December
-// 8 announcement. Delivery and the receipt are persisted under the player lock.
+func syncGachaUpdateMailbox(state *GachaGameState, now time.Time) (bool, error) {
+	const title = "版本更新公告与全服好礼"
+	const body = "亲爱的船长，本次游戏更新已完成！新增试炼之塔、公会战与赏金竞技场，扩展冒险之路与「百骸迁居录」副本内容，新增伙伴卡牌，并更新主页、公会、编队与培养等界面。试炼商店每周提供4位随机英雄的精选碎片，培养物资独立展示。已修复部分页面无法拖动或滚动、抽奖与领取奖励后不显示结果，以及缺失战斗函数导致对战卡死、异常判为平局的问题。感谢各位船长的支持！现向全体玩家赠送：限定券×5、120体力礼包×1、代币×300。请领取邮件附件，体力礼包领取后保存在背包中，可按需使用。祝各位船长冒险顺利！"
+	resources := map[string]int{"limited_ticket": 5, "stamina_pack_120": 1, "token": 300}
+	return deliverGachaAnnouncement(state, now, "2026-12-08", "system:update:2026-12-08", title, body, resources)
+}
+
 func syncGachaMobileUIMaintenanceMailbox(state *GachaGameState, now time.Time) (bool, error) {
-	const id = "system:maintenance:2026-12-09:mobile-ui"
-	if gachaDay(now) < "2026-12-09" {
-		return false, nil
-	}
-	if err := syncGachaMailbox(state); err != nil {
-		return false, err
-	}
-	if state.Mailbox.Redeemed[id] {
-		return false, nil
-	}
-	for _, message := range state.Mailbox.Messages {
-		if message.ID == id {
-			state.Mailbox.Redeemed[id] = true
-			return true, nil
-		}
-	}
 	const title = "移动端界面修复致歉与维护补偿"
 	const body = "亲爱的船长：\n近期游戏在手机上出现首页布局拥挤、部分按钮遮挡、页面超出屏幕等问题，影响了大家的游玩体验。对此我们深表歉意，也感谢各位船长的反馈与耐心等待。\n本次已针对首页资源栏、快捷入口、看板与编队入口、底部导航、赏金竞技场、试炼之塔和培养界面完成适配修复，并检查了其他页面在手机竖屏、横屏下的布局与操作。\n现向全体船长发放维护补偿：120体力礼包×1、初级万能宝石强化石×10、初级万能芯片强化石×10、初级万能奇物强化石×10、限定券×5、招募券×10。\n请领取本邮件附件。120体力礼包领取后保存在背包中，可按需使用。再次为此次不便向大家道歉，感谢大家对星霜少女的支持！"
 	resources := map[string]int{"stamina_pack_120": 1, "gem_xp_1": 10, "chip_xp_1": 10, "curio_xp_1": 10, "limited_ticket": 5, "permits": 10}
-	if err := sendGachaMail(state, id, title, body, resources, 0, now); err != nil {
-		if errors.Is(err, ErrGachaMailboxFull) {
-			return false, nil
-		}
-		return false, err
-	}
-	state.Mailbox.Redeemed[id] = true
-	return true, nil
+	return deliverGachaAnnouncement(state, now, "2026-12-09", "system:maintenance:2026-12-09:mobile-ui", title, body, resources)
+}
+
+func syncGachaShopUIMaintenanceMailbox(state *GachaGameState, now time.Time) (bool, error) {
+	const title = "界面维护更新与补给好礼"
+	const body = "亲爱的船长：\n本次维护优化了部分界面的布局与操作，修复了商店商品详情与品质边框的显示问题。现在可以按名称查找伙伴，也可以在兑换前核对消耗和剩余库存。我们会继续根据大家的反馈，调整按钮、提示和操作步骤，让日常补给更方便。感谢各位船长的耐心与支持！\n随信送上限定召唤券×5、常驻召唤券×10、120体力礼包×3，以及初级万能宝石强化石、初级万能芯片强化石、初级万能奇物强化石各10个。请在邮箱领取附件，体力礼包可在需要时打开。"
+	resources := map[string]int{"limited_ticket": 5, "permits": 10, "stamina_pack_120": 3, "gem_xp_1": 10, "chip_xp_1": 10, "curio_xp_1": 10}
+	return deliverGachaAnnouncement(state, now, "2026-12-10", "system:maintenance:2026-12-10:shop-ui", title, body, resources)
 }
 
 func gachaMailResource(state *GachaGameState, id string) (int, bool) {
@@ -329,20 +313,20 @@ func validateGachaMailIntent(intent GachaActionIntent) error {
 	if (intent.Action == "mail_read" || intent.Action == "mail_claim") && len(*intent.ItemID) <= 100 {
 		return nil
 	}
-	if intent.Action == "redeem_code" && len(*intent.ItemID) <= gachaRedeemCodeLimit {
+	if intent.Action == "redeem_code" && len(*intent.ItemID) <= 40 {
 		return nil
 	}
 	return ErrGachaIntent
 }
 
-func applyGachaMail(state *GachaGameState, intent GachaActionIntent, receipt *GachaActionResult, now time.Time) error {
+func applyGachaMail(userID int, state *GachaGameState, intent GachaActionIntent, receipt *GachaActionResult, now time.Time) error {
 	if err := syncGachaMailbox(state); err != nil {
 		return err
 	}
 	if intent.Action == "redeem_code" {
 		code := strings.ToUpper(strings.TrimSpace(*intent.ItemID))
 		for _, gift := range gachaGiftCodes {
-			if gift.Code != code {
+			if gift.Code != code || (gift.PlayerID != nil && *gift.PlayerID != userID) {
 				continue
 			}
 			day := gachaDay(now)

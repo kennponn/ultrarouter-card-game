@@ -74,7 +74,7 @@
       const n=a.native||{};
       // The hit is recorded after afterDamage returns. Keep its life-steal
       // delta on that same hit so no snapshot can precede the damage it shows.
-      if(a.alive&&h.damage&&n.lifeSteal){const rate=Math.min(n.lifeSteal,Math.max(0,.3-(a.equipment?.bonus.leech||0)/100));h.self_heal=(h.self_heal||0)+heal(a,a,h.damage*rate);}
+      if(a.alive&&h.damage&&n.lifeSteal&&!root.FrostStarGrowth?.combinesLifeSteal(a)){const rate=Math.min(n.lifeSteal,Math.max(0,.3*(n.starGrowth?.cap||1)-(a.equipment?.bonus.leech||0)/100));h.self_heal=(h.self_heal||0)+heal(a,a,h.damage*rate);}
       let reflect=t.alive&&h.damage?t.def*(t.native?.counter||0):0;
       if(!input.pvp&&t.side==='enemy'&&mechanics.reflection){let amount=h.damage*.12*mechanics.reflection;if(guild.length)amount=Math.min(amount,Math.max(1,a.maxHp*.06));reflect+=amount;}
       if(reflect&&a.alive&&!o.passive){derived=true;try{h.reflected=(h.reflected||0)+raw(t,a,reflect*(1-cut(t,'counter_cut',70)));}finally{derived=false;}}

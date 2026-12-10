@@ -4,9 +4,11 @@ let choiceChestView = null, choiceChestPending = null;
 function choiceChestSpec(id) {
   const item = Store.profile?.items?.items?.[id];
   const spec = item?.choice_chest;
-  if (spec?.kind === 'cards' && id === 'ssr_choice_chest' && Array.isArray(spec.choices)) {
-    const choices = spec.choices.filter(key => GIRLS.some(g => g.id === key && g.rarity === 'SSR' && !g.sources?.includes('world')));
-    return choices.length ? {...spec,item,choices} : null;
+  if (spec?.kind === 'cards' && Array.isArray(spec.choices)) {
+    const rarity = {s_choice_chest:'S', sr_choice_chest:'SR', ssr_choice_chest:'SSR'}[id];
+    const eligible = new Set(GIRLS.filter(g => g.rarity === rarity && (rarity === 'SR' || !g.sources?.includes('world'))).map(g => g.id));
+    const choices = spec.choices.filter(key => eligible.has(key));
+    return choices.length ? {...spec,item,choices,rarity} : null;
   }
   if (spec?.kind === 'materials' && id === 'cultivation_choice_chest' && Array.isArray(spec.choices)) {
     const choices = spec.choices.filter(key => key === 'marks' || Store.profile.items.items[key] && !Store.profile.items.items[key].choice_chest);
@@ -66,10 +68,10 @@ function renderChoiceChest() {
   const spent = materials ? view.quantity : 1;
   const confirmText = count > 0 ? `确认自选 · 消耗 ${spent} 个${materials?'礼包':'宝箱'}` : '暂无宝箱';
   showModal(`<h3>${esc(spec.item.name)}</h3><section class="choice-chest-dialog" data-choice-chest-id="${esc(view.id)}">
-    <header class="choice-chest-intro">${itemIcon(view.id)}<div><b>${cards?'自选 SSR 整卡 ×1':materials?'每个礼包自选 1 份培养材料':`自选一件 · ${esc(ITEM_QUALITY_NAMES[spec.item.quality])}品质`}</b><p>持有 ${count} 个</p><small>${cards?'包含全部非强者世界 SSR；已拥有时按合成需求转成同卡碎片。':materials?'支持批量选择同一种材料，确认后直接入库。':`初始等级 1、阶位 1${spec.kind==='gems'?' · 倾向与附词按现有规则生成':spec.kind==='curios'?' · 封印与词条按现有规则生成':''}`}</small></div></header>
+    <header class="choice-chest-intro">${itemIcon(view.id)}<div><b>${cards?`自选 ${spec.rarity} 整卡 ×1`:materials?'每个礼包自选 1 份培养材料':`自选一件 · ${esc(ITEM_QUALITY_NAMES[spec.item.quality])}品质`}</b><p>持有 ${count} 个</p><small>${cards?esc(spec.item.effect):materials?'支持批量选择同一种材料，确认后直接入库。':`初始等级 1、阶位 1${spec.kind==='gems'?' · 倾向与附词按现有规则生成':spec.kind==='curios'?' · 封印与词条按现有规则生成':''}`}</small></div></header>
     ${spec.kind==='chips'?`<label class="choice-chest-slot">芯片位置<select data-choice-chest-slot aria-label="选择芯片位置">${Array.from({length:6},(_,i)=>`<option value="${i+1}" ${view.slot===i+1?'selected':''}>${i+1} 号位</option>`).join('')}</select></label>`:''}
     ${materials?`<label class="choice-chest-search">开启数量<input type="number" data-choice-chest-quantity min="1" max="${Math.max(1,Math.min(1000,count))}" step="1" value="${view.quantity}" aria-label="开启礼包数量"></label>`:''}
-    <p class="choice-chest-hint">请选择想要的${({gems:'宝石',chips:'芯片系列',curios:'奇物',cards:'SSR 伙伴整卡',materials:'培养材料'})[spec.kind]}，确认后领取。${searchable?`共 ${spec.choices.length} 种可选。`:''}</p>
+    <p class="choice-chest-hint">请选择想要的${({gems:'宝石',chips:'芯片系列',curios:'奇物',cards:`${spec.rarity} 伙伴整卡`,materials:'培养材料'})[spec.kind]}，确认后领取。${searchable?`共 ${spec.choices.length} 种可选。`:''}</p>
     ${searchable?`<label class="choice-chest-search">${cards?'查找伙伴':'查找材料'}<input type="search" data-choice-chest-search value="${esc(view.query)}" placeholder="输入名称或编号" autocomplete="off"></label>`:''}
     <div class="choice-chest-options" role="group" aria-label="同品质自选物品">${spec.choices.map(choice=>{
       const option = choiceChestOption(spec,choice,view.slot);

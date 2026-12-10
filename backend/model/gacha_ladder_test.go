@@ -250,7 +250,7 @@ func runGachaLadderMatrix(t *testing.T, clock time.Time) {
 		delete(legacyJournal.Daily.CaptainLog.Progress, "ladder")
 		seedGachaState(t, user.Id, legacyJournal)
 		upgraded := gachaState(t, user.Id, boundary.Add(time.Minute))
-		require.Equal(t, 1, upgraded.Daily.CaptainLog.Edition)
+		require.Equal(t, 2, upgraded.Daily.CaptainLog.Edition)
 		require.Equal(t, 5, upgraded.Daily.CaptainLog.Progress["ladder"])
 		view, err = model.GetGachaLadder(user.Id, reset.Add(-time.Second))
 		require.NoError(t, err)

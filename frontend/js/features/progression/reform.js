@@ -435,9 +435,25 @@ function finishModeTouch(event,mode) {
 }
 async function saveModeSquad(mode,ids) {
   if(!Store.ready() || modeSquadUI.busy || !ids.length || ids.length>6 || ids.some(id=>!SAVE.girls[id]?.star) || new Set(ids).size!==ids.length || ids.join(",")===modeSquadIds(mode).join(","))return;
+  const launch = mode === 'voyage' ? document.querySelector('.stage-launch [data-mode-formation="voyage"]')?.closest('.stage-launch') : null;
   const epoch=Store.sessionEpoch;modeSquadUI.busy=true;repaintModeSquad(mode);
-  try { const result=await Store.mutate('mode_squad',{choice:mode,squad:ids});if(result&&epoch===Store.sessionEpoch)toast('本活动编队已保存'); }
-  finally {modeSquadUI.busy=false;if(epoch===Store.sessionEpoch && Store.ready())repaintModeSquad(mode);}
+  if (launch) updateStageRunLimits();
+  let saved = false;
+  try {
+    const result = await Store.mutate('mode_squad',{choice:mode,squad:ids});
+    saved = !!result && epoch === Store.sessionEpoch;
+    if (saved) toast('本活动编队已保存');
+  } finally {
+    modeSquadUI.busy = false;
+    if (epoch === Store.sessionEpoch && Store.ready()) {
+      repaintModeSquad(mode);
+      if (launch?.isConnected) {
+        if (saved || launch.querySelector('[data-stage-skip]').checked) delete launch.dataset.saveFailed;
+        else launch.dataset.saveFailed = 'true';
+      }
+      if (mode === 'voyage' && document.body.dataset.page === 'page-stage') updateStageRunLimits();
+    }
+  }
 }
 function swapModeSquad(mode,from,to) {
   if(!Number.isInteger(from)||!Number.isInteger(to)||from<0||to<0||from>=6||to>=6)return;

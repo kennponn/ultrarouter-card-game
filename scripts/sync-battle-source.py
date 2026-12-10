@@ -125,14 +125,23 @@ def sync(source, check=False, text_only=False):
     scripts[16] = patch(scripts[16], 'const n=R.shareDamage(b,a,t,Math.round(amount*(o.scaled?1:b.copyScale??1)),o);', 'const n=R.shareDamage(b,a,t,Math.round(amount*(o.scaled?1:b.copyScale??1)*(o.counter||o.reflection?(ctx.equipmentCounterFactor?.(a)??1):1)),o);')
     scripts[18] = patch(scripts[18], "if(a.girlId.startsWith('xs'))v*=", "if(a.girlId.startsWith('xs')&&!o.hostAwakening)v*=")
     scripts[18] = patch(scripts[18], "if(u.maxHp<1)throw Error('服务器生命无效');", "u.rage=Math.min(100,u.rage+(u.sourceOpeningRage||0));if(u.maxHp<1)throw Error('服务器生命无效');")
+    scripts[18] = patch(scripts[18], "const old=Object.fromEntries(['adjustDamage'", """// Scale the tower's enemies after equipment and floor effects resolve.
+      for(const u of all.filter(unit=>unit.side==='enemy')){
+        const strength=.8;
+        u.hp=u.maxHp=Math.max(1,Math.round(u.maxHp*strength));
+        for(const stat of ['atk','spAtk','def','spDef','spd','shield'])u[stat]*=strength;
+      }
+      const old=Object.fromEntries(['adjustDamage'""")
     # A server-owned adapter is appended after source rules in every runtime.
-    adapters = [read(ROOT/'backend/runtime/battle-report.js'), read(ROOT/'backend/runtime/combat.js'), read(ROOT/'backend/runtime/cultivation.js'), read(ROOT/'backend/runtime/equipment-counterplay.js')]
+    adapters = [read(ROOT/'backend/runtime/battle-report.js'), read(ROOT/'backend/runtime/combat.js'), read(ROOT/'backend/runtime/cultivation.js'), read(ROOT/'backend/runtime/star-growth.js'), read(ROOT/'backend/runtime/equipment-counterplay.js')]
     for kind in ['tower', 'migration']:
         rel = Path(f'backend/model/catalogs/gacha_{kind}_runtime.json')
         bundle = load(ROOT/rel)
         bundle['sourceCombatVersion'] = 'workbench-20261208'
         bundle['hashes'] = {f: hashes[f] for f in SCRIPTS[:20 if kind == 'tower' else 17]}
         bundle['scripts'] = (scripts[:] if kind == 'tower' else scripts[:17]+[read(ROOT/'backend/runtime/migration.js')])+adapters
+        from star_growth_runtime import patch as patch_star_growth
+        patch_star_growth(bundle['scripts'], kind)
         bundle['scriptHashes'] = [hashlib.sha256(text.encode()).hexdigest() for text in bundle['scripts']]
         changes[rel] = encode(bundle)
     changed = [str(p) for p, value in changes.items() if not (ROOT/p).exists() or read(ROOT/p) != value]

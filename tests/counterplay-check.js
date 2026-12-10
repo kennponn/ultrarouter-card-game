@@ -65,7 +65,7 @@ test('catalogs and embedded runtime are identical and new loadouts produce real 
   for(const name of ['tower','migration']){
     const scope=vm.createContext({});vm.runInContext(bundles[name].scripts[10],scope);
     for(const [kind,file]of [['gems','gems'],['chips','chips_v4'],['curios','curios']])assert.deepEqual(plain(scope.FrostEquipmentCatalog[kind]),JSON.parse(read(`backend/model/catalogs/gacha_${file}.json`)));
-    assert.equal(bundles[name].scripts.at(-1),read('backend/runtime/equipment-counterplay.js'));
+    assert.equal(bundles[name].scripts.at(-1).replace(/\r\n/g,'\n'),read('backend/runtime/equipment-counterplay.js').replace(/\r\n/g,'\n'));
   }
   for(const [family,tendency,key]of [['cinder','cinder_breach','shield_cut'],['nightprism','nightprism_wither','heal_cut'],['stormglass','stormglass_hush','counter_cut']]){
     const row=ctx.FrostEquipmentRules.normalize({ally:{0:{gems:[{family,tendency,quality:'purple',level:1,rank:1,rolls:[]}]}}}).ally[0];

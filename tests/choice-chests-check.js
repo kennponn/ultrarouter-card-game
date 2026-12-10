@@ -21,6 +21,24 @@ function fixture(t) {
 }
 const tick=()=>new Promise(resolve=>setImmediate(resolve));
 
+test('SR full-roster chest searches all released SR partners and sends the selected whole card',async t=>{
+  const {a,d,w,save,calls,pending}=fixture(t),catalog=JSON.parse(read('backend/model/catalogs/gacha_catalog.json'));
+  const pool=catalog.GIRLS.filter(g=>g.rarity==='SR'),card=pool.find(g=>g.sources.includes('voyage'));
+  save.mats.sr_choice_chest=20;
+  assert.deepEqual(plain(a.choiceChestSpec('sr_choice_chest').choices),pool.map(g=>g.id));
+  a.renderBag();
+  d.querySelector('[data-bag-item="sr_choice_chest"]').click();
+  const detail=d.querySelector('#item-detail');
+  assert.match(detail.textContent,/自选.{0,12}SR.{0,8}整卡/);
+  detail.querySelector('[data-choice-chest-open]').click();
+  assert.match(d.querySelector('.choice-chest-intro img').getAttribute('src'),/sr_choice_chest\.webp$/);
+  const search=d.querySelector('[data-choice-chest-search]');search.value=card.id;search.dispatchEvent(new w.Event('input',{bubbles:true}));
+  d.querySelector('[data-choice-chest-option]:not([hidden])').click();
+  const request=a.confirmChoiceChest();assert.deepEqual(calls,[['choice_chest_open',{item_id:'sr_choice_chest',choice:card.id}]]);
+  pending.shift()({results:[{girl_id:card.id,is_new:true}],drops:[card.name+' 整卡 ×1']});await request;
+  assert.equal(d.querySelector('.choice-chest-result .choice-chest-card-portrait').alt,card.name+'整卡');
+});
+
 test('SSR choice covers every non-world SSR and previews duplicate shards at full synthesis cost', async t=>{
   const {a,d,save,calls,pending}=fixture(t), catalog=JSON.parse(read('backend/model/catalogs/gacha_catalog.json'));
   save.mats.ssr_choice_chest=10;
@@ -37,6 +55,23 @@ test('SSR choice covers every non-world SSR and previews duplicate shards at ful
   assert.deepEqual(plain(save),before);
   pending.shift()({results:[{girl_id:id,dup:true,shards:80}],drops:['重复整卡转为碎片 ×80']});await request;
   assert.equal(d.querySelector('.choice-chest-result [data-item-id]').dataset.itemId,'shard:'+id);
+});
+
+test('S chest opens from the bag with the generated icon and takes only an S choice', async t=>{
+  const {a,d,save,calls,pending}=fixture(t), catalog=JSON.parse(read('backend/model/catalogs/gacha_catalog.json'));
+  const pool=catalog.GIRLS.filter(g=>g.rarity==='S'&&!g.sources?.includes('world'));
+  const expected=pool.map(g=>g.id);
+  save.mats.s_choice_chest=20;
+  a.renderBag();
+  assert.deepEqual(plain(a.choiceChestSpec('s_choice_chest').choices),expected);
+  d.querySelector('[data-bag-item="s_choice_chest"]').click();
+  d.querySelector('[data-choice-chest-open="s_choice_chest"]').click();
+  assert.match(d.querySelector('.choice-chest-intro img').getAttribute('src'),/s_choice_chest\.webp$/);
+  d.querySelector(`[data-choice-chest-option="${expected[0]}"]`).click();
+  const request=a.confirmChoiceChest();
+  assert.deepEqual(calls,[['choice_chest_open',{item_id:'s_choice_chest',choice:expected[0]}]]);
+  pending.shift()(null);
+  await request;
 });
 
 test('cultivation choices expose all configured materials and batch only server-authorized quantities',async t=>{

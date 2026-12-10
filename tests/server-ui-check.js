@@ -40,7 +40,7 @@ w.fetch = async (url, options) => {
   else if (ep.endsWith("/profile")) data = {
     ...snapshot(), user_id: 7, name: "UI test", quota: server.quota, stored: 0, active: null,
     today: { runs: 21, run_limit: null, quota: 8000000, quota_limit: null }, active_run: server.active,
-    stage_rewards: { s1: { quota_min: 75000, quota_max: 110000 } },
+    stage_rewards: { s1: { quota_min: 500000, quota_max: 500000 } },
     market,
   };
   else if (ep.endsWith("/action")) {
@@ -165,11 +165,10 @@ function check(condition, label) { assert.ok(condition, label); checks++; consol
   check(w.document.getElementById("page-home").textContent.includes("今日产出 16.0000 E · 不设每日上限 · 今日副本 21 次（不限次数）"), "renders actual earnings and runs beyond both former daily caps");
   G.nav("page-stage");
   w.pickStage("s1");
-  check(w.document.getElementById("stage-detail").textContent.includes("0.15～0.22 E"), "stage reward preview comes from the server profile");
+  check(w.document.querySelector('#stage-detail [data-item-tip="site"] .item-count').textContent === '1 E', "stage wallet icon quotes the fixed server reward");
   check(catalog.STAGES.filter(stage => /^s\d+$/.test(stage.id)).length === 12, "all 12 main-story stages remain available alongside additional modes");
-  check(w.document.getElementById("stage-detail").textContent.includes("体力 " + catalog.STAGES.find(stage => stage.id === "s1").cost), "selected stage shows its current server catalog stamina cost");
-  const rewardNote = w.document.querySelector(".sd-reward-note").textContent;
-  check(rewardNote.includes("三星 +20%") && rewardNote.includes("余额产出不设每日上限") && rewardNote.includes("体力"), "stage preview explains star bonuses, unlimited earnings, and stamina cost");
+  check(w.document.querySelector('#stage-start small').textContent === catalog.STAGES.find(stage => stage.id === "s1").cost + ' 体力', "selected stage shows its current server catalog stamina cost");
+  check(w.document.querySelector('#stage-detail [data-stage-skip]').checked && w.document.querySelector('#stage-detail [data-stage-prep]').hidden, "legacy stage opens ready to challenge with formation collapsed");
   const chapters = [...w.document.querySelectorAll("#chapter-bar .ch-tab")];
   check(chapters.length === 6, "four main-story and two rift chapters are accessible from the chapter bar");
   w.pickChapter(2);
@@ -227,6 +226,9 @@ function check(condition, label) { assert.ok(condition, label); checks++; consol
   check(G.save.gold === 723 && G.save.token === 7, "settlement applies server rewards exactly once");
   check(G.save.stars.s1 === 2, "server result overrides client report result");
   check(w.document.querySelectorAll("#modal-box .res-stars .on").length === 2, "result displays server stars");
+  const resultStats = w.document.querySelector("#modal-box .res-cond").textContent;
+  check(resultStats.includes("存活 3/4") && resultStats.includes("22 回合"), "settlement counts and rounds come from the finish receipt");
+  check(w.document.querySelector("#modal-box .drop-list").textContent.includes("<untrusted>"), "result includes the actual server drops");
   check(!w.document.querySelector("#modal-box untrusted"), "reward text is escaped");
   const finishes = server.calls.filter(c => c.ep.endsWith("/finish"));
   check(finishes.every(c => Object.keys(c.body).join() === "run_id"), "settlement never sends stars or save");
@@ -234,6 +236,7 @@ function check(condition, label) { assert.ok(condition, label); checks++; consol
   await G.battleEnd(G.battle);
   check(G.save.gold === gold, "result UI cannot repeat settlement");
   await tick();
+  check(!w.document.querySelector("#reward-reveal[open]"), "the battle's own result remains visible after a confirmed reward");
   G.closeModal();
 
   // Direct playback verifies the non-skipped animation path without local stats.

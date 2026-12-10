@@ -19,7 +19,7 @@ def plan(files, all_checks=False):
         checks.append(['scripts/sync-catalog.py', '--check'])
     suites = {
         'test_preview.py': changed('scripts/preview.py', 'tests/test_preview.py'),
-        'test_release_privacy.py': selector or workflow or changed('scripts/audit-release.py', 'scripts/package-release.py', 'tests/test_release_privacy.py', 'frontend/manifest.json', 'release-review.json', 'backend/model/gacha_sealed_gift'),
+        'test_release_privacy.py': selector or workflow or changed('scripts/audit-release.py', 'scripts/package-release.py', 'tests/test_release_privacy.py', 'frontend/manifest.json', 'release-review.json'),
         'test_database_harness.py': workflow or changed('tests/database/', 'tests/test_database_harness.py', 'scripts/audit-release.py'),
         'test_expansion_evidence.py': changed('scripts/analyze-expansion-evidence.py', 'tests/test_expansion_evidence.py'),
         'test_release_selection.py': selector or changed('tests/test_release_selection.py'),

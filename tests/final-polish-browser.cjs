@@ -43,7 +43,7 @@ function contrast(a,b){const lum=s=>{const c=s.match(/[\d.]+/g).slice(0,3).map(N
       await page.locator('[data-bounty-buy="bounty_gem_purple"]').click();
       assert.deepEqual(await page.evaluate(()=>calls.at(-1)),{action:'bounty_shop',fields:{choice:'2026-12-08',count:1,item_id:'bounty_gem_purple'}});
       await page.evaluate(()=>{bountyUI.tab='arena';paintBounty();});
-      await page.locator('.hero-rules').click();assert.equal(await page.locator('.bounty-dialog').evaluate(el=>el.open),true);await page.locator('[data-bounty-close]').click();
+      await page.locator('[data-bounty-rules]').click();assert.equal(await page.locator('.bounty-dialog').evaluate(el=>el.open),true);await page.locator('[data-bounty-close]').click();
       await page.evaluate(()=>{showPage('page-guildwar');guildWarUI.section='islands';paintGuildWar();});
       assert.equal(await page.locator('.resource-island').count(),4);
       const island=page.locator('[data-gw-island]').last();await island.click();

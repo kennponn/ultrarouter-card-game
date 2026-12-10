@@ -63,6 +63,11 @@ function openVoyage(port, stageId) {
   if (stageId) closeModal();
   const view = voyageSession();
   view.port = port;
+  if (stageId && port === 'story' && Store.profile?.voyage) {
+    const book = Store.profile.voyage, mode = book.stages[stageId]?.kind;
+    const chapter = book.chapters.findIndex(ch => ch.routes[mode]?.includes(stageId));
+    if (chapter >= 0) { view.chapter = chapter; view.mode = mode; }
+  }
   if (Store.profile?.voyage && (port === 'resources' || port === 'rifts')) {
     view.port = 'resources';
     view.resourceMenu = port === 'rifts' ? 'rifts' : 'root';
@@ -132,7 +137,8 @@ function voyageStage(id) {
   const local = STAGES.find(stage => stage.id === id);
   const point = Store.profile?.voyage?.stages?.[id];
   if (!point) return local;
-  return { ...local, ...point, type: VOYAGE_MODES[point.kind] || (point.kind === 'rift' ? '元素裂缝' : "资源航线"), desc: point.description || local?.desc || "" };
+  const enemyLv = point.scale_to_captain ? Math.min(point.enemyLv, Math.max(1, SAVE.captain?.level || 1)) : point.enemyLv ?? local?.enemyLv;
+  return { ...local, ...point, enemyLv, type: VOYAGE_MODES[point.kind] || (point.kind === 'rift' ? '元素裂缝' : "资源航线"), desc: point.description || local?.desc || "" };
 }
 
 function voyageGate(point) {
@@ -212,29 +218,7 @@ function voyageResourceMenu(context){
   ];
   const back=tiers?(group?.kind==='rift'?'rifts':'daily'):rifts?'daily':'root';
   const title=tiers?group?.name||'副本等级':rifts?'元素裂缝':daily?'日常副本':shop?'兑换商店':'向冒险出发';
-  return `<div class="resource-menu"><div class="resource-menu-hud"><button type="button" class="resource-back" ${depth==='root'?'data-voy-home':`data-resource-page="${back}"`} aria-label="${depth==='root'?'返回星霜港':'返回上一级副本菜单'}">←</button><div class="resource-wallet"><span>金币 <b>${format(SAVE.gold)}</b></span><span>冒险币 <b>${format(SAVE.mats.adventure_coin||0)}</b></span><span>试炼币 <b>${format(SAVE.mats.trial_coin||0)}</b></span><span>体力 <b>${SAVE.stamina}</b></span></div></div><section class="menu-screen"><header class="menu-heading"><span class="eyebrow">${daily||tiers||rifts?'DAILY EXPEDITIONS':shop?'TREASURES & SUPPLIES':'THE GRAND LINE'}</span><h1>${esc(title)}</h1><span class="menu-subtitle">${tiers?'达到船长等级，并通关上一档后解锁':daily||rifts?'60 级起，每 10 级开启一档新挑战':shop?'把旅途收获变成新的力量':'选择你的下一段旅程'}</span><nav class="resource-scroll-tools" aria-label="横向浏览副本"><span>左右拖动查看</span><button type="button" data-resource-scroll="-1" aria-label="向左浏览">←</button><button type="button" data-resource-scroll="1" aria-label="向右浏览">→</button></nav></header><div class="menu-grid" tabindex="0" aria-label="${esc(title)}列表，可左右拖动" style="--card-count:${cards.length}">${cards.map((card,index)=>`<button type="button" class="expedition-card theme-${card.color}${card.locked?' is-locked':''}" ${card.action}><span class="expedition-art"><span class="card-orbit"></span><img src="${esc(GIRLS[card.hero]?.battleImg||GIRLS[card.hero]?.img||'assets/gen/ui-resource-voyage.webp')}" alt="" draggable="false"><span class="card-emblem">${['☀','⚑','♜','✧'][index%4]}</span><span class="card-badge">${esc(card.badge)}</span><span class="card-english">${card.english}</span></span><span class="card-copy"><span class="card-kicker">${esc(card.subtitle)}</span><strong class="card-title">${esc(card.name)}</strong><span class="card-description">${esc(card.description)}</span>${card.rewards?`<span class="card-rewards">${card.rewards}</span>`:''}${card.note?`<small class="card-limit">${esc(card.note)}</small>`:''}<span class="card-enter"><span>${esc(card.cta)}</span><span>↗</span></span></span></button>`).join('')}</div></section><p class="voy-status" role="status"></p></div>`;
-}
-
-function bindResourceDrag(mount) {
-  const rail=mount.querySelector('.menu-grid');
-  if(!rail)return;
-  let drag=null,suppressUntil=0;
-  rail.addEventListener('pointerdown',event=>{
-    if(event.pointerType==='touch'||event.button!==0)return;
-    drag={id:event.pointerId,x:event.clientX,left:rail.scrollLeft,moved:false};
-  });
-  rail.addEventListener('pointermove',event=>{
-    if(!drag||event.pointerId!==drag.id)return;
-    const delta=event.clientX-drag.x;
-    if(!drag.moved&&Math.abs(delta)<6)return;
-    if(!drag.moved){drag.moved=true;rail.setPointerCapture(event.pointerId);rail.classList.add('is-dragging');}
-    rail.scrollLeft=drag.left-delta;event.preventDefault();
-  });
-  const finish=()=>{if(drag?.moved)suppressUntil=Date.now()+350;drag=null;rail.classList.remove('is-dragging');};
-  rail.addEventListener('pointerup',finish);rail.addEventListener('pointercancel',finish);rail.addEventListener('lostpointercapture',finish);
-  rail.addEventListener('pointerleave',()=>{if(drag&&!drag.moved)drag=null;});
-  rail.addEventListener('click',event=>{if(Date.now()<suppressUntil){event.preventDefault();event.stopPropagation();}},true);
-  rail.addEventListener('keydown',event=>{if(event.target===rail&&['ArrowLeft','ArrowRight'].includes(event.key)){event.preventDefault();rail.scrollLeft+=(event.key==='ArrowLeft'?-1:1)*rail.clientWidth*.8;}});
+  return `<div class="resource-menu"><div class="resource-menu-hud"><button type="button" class="resource-back" ${depth==='root'?'data-voy-home':`data-resource-page="${back}"`} aria-label="${depth==='root'?'返回星霜港':'返回上一级副本菜单'}">←</button><div class="resource-wallet"><span>金币 <b>${format(SAVE.gold)}</b></span><span>冒险币 <b>${format(SAVE.mats.adventure_coin||0)}</b></span><span>试炼币 <b>${format(SAVE.mats.trial_coin||0)}</b></span><span>体力 <b>${SAVE.stamina}</b></span></div></div><section class="menu-screen"><header class="menu-heading"><span class="eyebrow">${daily||tiers||rifts?'DAILY EXPEDITIONS':shop?'TREASURES & SUPPLIES':'THE GRAND LINE'}</span><h1>${esc(title)}</h1><span class="menu-subtitle">${tiers?'达到船长等级，并通关上一档后解锁':daily||rifts?'选择副本查看开放等级与今日次数':shop?'把旅途收获变成新的力量':'选择你的下一段旅程'}</span><nav class="resource-scroll-tools" aria-label="横向浏览副本"><span>左右拖动查看</span><button type="button" data-resource-scroll="-1" aria-label="向左浏览">←</button><button type="button" data-resource-scroll="1" aria-label="向右浏览">→</button></nav></header><div class="menu-grid" tabindex="0" aria-label="${esc(title)}列表，可左右拖动" style="--card-count:${cards.length}">${cards.map((card,index)=>`<button type="button" class="expedition-card theme-${card.color}${card.locked?' is-locked':''}" ${card.action}><span class="expedition-art"><span class="card-orbit"></span><img src="${esc(GIRLS[card.hero]?.battleImg||GIRLS[card.hero]?.img||'assets/gen/ui-resource-voyage.webp')}" alt="" draggable="false"><span class="card-emblem">${['☀','⚑','♜','✧'][index%4]}</span><span class="card-badge">${esc(card.badge)}</span><span class="card-english">${card.english}</span></span><span class="card-copy"><span class="card-kicker">${esc(card.subtitle)}</span><strong class="card-title">${esc(card.name)}</strong><span class="card-description">${esc(card.description)}</span>${card.rewards?`<span class="card-rewards">${card.rewards}</span>`:''}${card.note?`<small class="card-limit">${esc(card.note)}</small>`:''}<span class="card-enter"><span>${esc(card.cta)}</span><span>↗</span></span></span></button>`).join('')}</div></section><p class="voy-status" role="status"></p></div>`;
 }
 
 function voyageItem(id) {
@@ -246,14 +230,8 @@ function voyageItem(id) {
 }
 
 function voyagePrizes(prizes) {
-  if (typeof itemToken === "function") return (prizes || []).map(prize => itemToken(prize.item,prize.amount)).join("");
+  if (typeof itemToken === "function") return (prizes || []).map(prize => itemToken(prize.item,prize.amount,{detail:stageCurrencyUse[prize.item]})).join("");
   return (prizes || []).map(prize => `<span class="voy-prize">${esc(voyageItem(prize.item))} <b>×${esc(prize.amount)}</b></span>`).join("");
-}
-
-function voyageCardShardNote(point) {
-  const drops = point.card_shard_drops || [];
-  if (!drops.length) return "";
-  return `<div class="voy-drop-grid">${voyagePrizes(drops)}</div><p class="voy-card-shard-note">通关固定获得 ${drops.map(drop=>`${esc(voyageItem(drop.item))} ×${drop.amount}`).join("、")}。${point.sweep_prize?.length ? "三星扫荡按次数获得同一角色的碎片。" : ""}</p>`;
 }
 
 function voyageTotal(ids, state = SAVE) {
@@ -296,7 +274,7 @@ function renderVoyage() {
   mount.hidden = false;
   mount.dataset.region = context.region;
   if(view.port==='resources'){
-    mount.innerHTML=voyageResourceMenu(context);mount.onclick=voyageClickMap;bindResourceDrag(mount);updateStageRunLimits();return true;
+    mount.innerHTML=voyageResourceMenu(context);mount.onclick=voyageClickMap;bindStageRail(mount.querySelector('.menu-grid'));updateStageRunLimits();return true;
   }
   mount.innerHTML = `<section class="map-panel" aria-label="副本地图"><div class="map-scroll"><div id="seaMap" class="sea-map" tabindex="-1" role="group" aria-label="${esc(title)}关卡">${voyageChart(context)}</div></div>
     <button class="map-back" type="button" data-voy-home aria-label="${esc(backLabel)}" title="${esc(backLabel)}">${voyageIcon("back")}</button>
@@ -372,47 +350,23 @@ function voyageDetail(id) {
   const point = voyageStage(id), context = voyageContext();
   if (!point || !context?.ids.includes(id)) return;
   const gate = voyageGate(point), left = voyageRemaining(point), best = voyageTotal([id]), date = SAVE.daily.date;
-  const milestones = context.view.port === "story" ? `<div class="voy-milestones"><p>首胜${SAVE.cleared[id] ? " · 已达成" : ""} ${voyagePrizes(context.book.first_clear)}</p><p>首次三星${best === 3 ? " · 已达成" : ""} ${voyagePrizes(context.book.first_three)}</p></div>` : "";
-  const waves = Array.from({length: Math.min(point.waves, 8)}, (_, wave) => {
-    const monsters = globalThis.MigrationUI?.enemies(point);
-    if (monsters) return monsters;
-    const boss = point.hasBoss && wave === point.waves-1;
-    const units = boss ? [ENEMY_TPL.at(-1)] : Array.from({length:point.enemyCount}, (_, enemy) => ENEMY_TPL[(wave * point.enemyCount + enemy) % 3]);
-    const guard = point.guard && wave === point.waves-1 && GIRLS.find(girl => girl.id === point.guard);
-    if (guard) units.splice(boss ? units.length : units.length-1, boss ? 0 : 1, guard);
-    return units;
-  });
-  const enemies = [...new Set(waves.flat())].map(enemy => `<figure><img src="${esc(enemy.img)}" alt=""><figcaption>${esc(enemy.name)}</figcaption></figure>`).join("");
-  const mobs = waves.map((wave,index) => `<p>第 ${index+1} 波 · ${wave.map(enemy => esc(enemy.name)).join("、")}</p>`).join("");
-  const rewards = point.prize ? `<div class="voy-drop-grid">${voyagePrizes(point.prize)}</div>${voyageCardShardNote(point)}<p>出战伙伴经验 +${point.exp}</p>` : `<div class="voy-legacy-loot">${legacyStageDetailHTML(point, true)}</div>${voyageCardShardNote(point)}`;
-  const sweep = point.sweep_prize?.length ? `<section class="voy-sweep"><h4>三星扫荡</h4><div class="voy-drop-grid">${voyagePrizes(point.sweep_prize)}</div>${voyageCardShardNote(point)}<p>每次直接获得上述固定物资，消耗 ${point.cost} 体力${point.daily_limit ? "及一次挑战次数" : ""}。${voyageSweepCredit(point)}不发站点额度、首胜、首次三星或其它战斗附加奖励。</p><div class="voy-sweep-buttons">${[1,3].map(count => `<button type="button" class="gbtn gbtn-sm" data-voy-sweep="${count}"><span>扫荡 ${count} 次 · ${point.cost*count} 体力</span></button>`).join("")}</div><small data-voy-sweep-status></small></section>` : "";
-  const mechanic = DUNGEON_MECHANICS[point.mechanic];
-  showModal(`<h3>${esc(point.name)}</h3><article class="voy-detail" data-voy-detail="${esc(id)}"><header><b>${esc(point.type)} · 敌人 Lv.${point.enemyLv}</b><span>历史最佳 ${starsHTML(best, 13)}</span></header><div class="voy-detail-grid"><figure class="voy-stage-art"><img src="${esc(point.img)}" alt=""><figcaption>${esc(point.desc)}</figcaption></figure><div><h4>三星挑战条件</h4><ul class="voy-star-rules"><li>战斗胜利</li><li>全员存活</li><li>${point.starRound} 回合内取胜</li></ul><h4>敌人阵容</h4><div class="voy-enemy-row">${enemies}</div></div></div><details class="voy-waves"><summary>波次情报 · ${point.waves} 波</summary>${mobs}${mechanic ? `<p>${esc(mechanic)}</p>` : ""}</details><h4>胜利奖励</h4>${rewards}${milestones}${sweep}<div class="voy-meta"><b>体力 ${point.cost}</b>${left !== null ? `<b data-voy-left>今日余 ${left}/${point.daily_limit} 次</b>` : ""}<span>当前 ${SAVE.stamina} 体力</span></div><p class="voy-gate" role="status">${gate ? `解锁条件：${esc(gate)}` : ""}</p><div class="modal-btns"><button class="gbtn gbtn-sm" type="button" data-voy-formation><span>布阵</span></button><button class="gbtn gbtn-primary" type="button" data-voy-start="${esc(id)}"><span>挑战 · ${point.cost} 体力</span></button></div></article>`);
-  const detail = document.querySelector("[data-voy-detail]");
-  const migration = globalThis.MigrationUI?.chapter(point);
-  if (migration) {
-    const art = detail.querySelector('.voy-stage-art');
-    art.innerHTML = `<div class="migration-art" style="${MigrationUI.style(migration)}" role="img" aria-label="${esc(migration.landmark)}"></div><figcaption>${esc(point.desc)}</figcaption>`;
-    const roster = MigrationUI.enemies(point);
-    const row = detail.querySelector('.voy-enemy-row');
-    row.className = 'voy-migration-enemies';
-    row.innerHTML = roster.map(m=>`<figure class="${m.role==='随从'?'':'is-boss'}"><small>${m.slot<3?'前排':'后排'} ${m.slot%3+1} · ${m.role}</small><img src="${esc(m.img)}" alt=""><figcaption>${esc(m.name)}</figcaption><small>Lv.${point.enemyLv} · 原始强度第 ${m.rank} 名</small></figure>`).join('');
-    const waveInfo = detail.querySelector('.voy-waves');
-    waveInfo.querySelector('summary').textContent = `六人遭遇 · ${point.hasBoss?'正副 Boss 协同':'完整前后排'}`;
-    waveInfo.insertAdjacentHTML('afterend',`<details class="voy-migration-skills"><summary>怪物能力与应对情报</summary>${roster.map(m=>`<p><b>${esc(m.name)} · ${esc(m.mechanic)}</b><br>${m.skills.filter(s=>s.type!=='生态').map(s=>`${esc(s.name)}〔${esc(s.type)}〕 ${esc(s.text)}`).join('<br>')}</p>`).join('')}</details>`);
-  }
-  if (typeof materialReturnButton === "function") detail.insertAdjacentHTML("beforeend",materialReturnButton());
-  detail.querySelector("header").insertAdjacentHTML("afterend",dungeonBriefing(id,point));
+  const drops = stageVictoryRewards(point);
+  const milestone = (label, achieved, prizes) => prizes?.length ? `<span class="stage-milestone"><small>${label}${achieved ? ' · 已得' : ''}</small>${voyagePrizes(prizes)}</span>` : '';
+  const bonuses = context.view.port === 'story' ? milestone('首胜',SAVE.cleared[id],context.book.first_clear) + milestone('首次三星',best === 3,context.book.first_three) : '';
+  const sweep = point.sweep_prize?.length ? `<details class="voy-sweep"><summary>三星扫荡</summary>
+    ${stageRewardRail(voyagePrizes([...point.sweep_prize,...(point.card_shard_drops || [])]),'每次扫荡奖励')}
+    <p>每次 ${point.cost} 体力${point.daily_limit ? '，扣 1 次挑战次数' : ''}。扫荡不发站点额度和首次通关奖励。</p>
+    ${voyageContractStopControl(point)}<div class="voy-sweep-buttons">${[1,3].map(n => `<button type="button" class="gbtn gbtn-sm" data-voy-sweep="${n}"><span>扫荡 ${n} 次 · ${point.cost*n} 体力</span></button>`).join('')}</div>
+    <small data-voy-sweep-status></small><details><summary>委托与每日任务</summary><p>${voyageSweepCredit(point)}</p></details></details>` : '';
+  showModal(`<h3>${esc(point.name)}</h3><article class="voy-detail stage-brief" data-voy-detail="${esc(id)}">
+    <header><b>${esc(point.type)} · Lv.${point.enemyLv}</b><span aria-label="历史最佳 ${best} 星">最佳 ${starsHTML(best,13)}</span>${left !== null ? `<span data-voy-left>今日余 ${left}/${point.daily_limit} 次</span>` : ''}</header>
+    ${stageLaunchHTML(point,true)}${stageStarConditions(point)}
+    <h4>通关奖励</h4>${stageRewardRail(drops+bonuses,'通关奖励')}${sweep}
+    ${typeof materialReturnButton === 'function' ? materialReturnButton() : ''}</article>`);
+  const detail = document.querySelector('[data-voy-detail]');
   detail.dataset.voyDay = date;
   detail.dataset.voyEpoch = String(Store.sessionEpoch);
-  detail.querySelector('.voy-sweep-buttons')?.insertAdjacentHTML('beforebegin',voyageContractStopControl(point));
-  detail.querySelector("[data-voy-formation]").onclick = () => detail.querySelector("[data-mode-formation]").scrollIntoView({block:"center"});
-  if(typeof modeSquadPanel === "function") detail.querySelector(".modal-btns").insertAdjacentHTML("beforebegin",modeSquadPanel("voyage"));
-  const start = detail.querySelector("[data-voy-start]");
-  start.onclick = () => {
-    if (!voyageCurrentDetail(detail) || start.disabled) return;
-    closeModal(); startBattle(id);
-  };
+  bindStageChallenge(detail,point,() => voyageCurrentDetail(detail),stageId => { closeModal(); startBattle(stageId); });
   detail.querySelectorAll("[data-voy-sweep]").forEach(button => { button.onclick = () => voyageSweep(detail, id, Number(button.dataset.voySweep)); });
   if (point.extra_sweep_price && !gate && best === 3 && left === 0) {
     const buy = document.createElement("button");
@@ -424,7 +378,7 @@ function voyageDetail(id) {
     buy.onclick = () => voyageSweep(detail,id,1,true);
   }
   updateStageRunLimits();
-  document.querySelector("#modal-box .mb-close")?.focus();
+  (detail.querySelector('[data-voy-start]:enabled') || document.querySelector('#modal-box .mb-close'))?.focus({preventScroll:true});
 }
 
 function voyageUpdateRunButton(seconds, retry = false) {
@@ -441,11 +395,12 @@ function voyageUpdateRunButton(seconds, retry = false) {
   const left = voyageRemaining(point), leftLabel = detail.querySelector("[data-voy-left]"), gateNote = detail.querySelector(".voy-gate");
   if (leftLabel) leftLabel.textContent = dayStatus ? "今日次数待同步" : `今日余 ${left}/${point.daily_limit} 次`;
   const reason = dayStatus || (gate ? `解锁条件：${gate}` : left === 0 ? "今日次数已用完，北京时间零点刷新" : seconds ? `连续挑战休整中，${seconds} 秒后可出战` : SAVE.stamina < point.cost ? "体力不足，可回港领取时段补给" : "");
-  button.disabled = !!reason;
+  const formationStatus = stageSquadHold(button.closest('.stage-launch'));
+  button.disabled = !!(reason || formationStatus || Store.activeRun);
   const paidButton=detail.querySelector("[data-voy-paid]");
   if (paidButton) paidButton.disabled=!!(dayStatus || gate || seconds || Store.activeRun || Store.mutationBusy || SAVE.token < point.extra_sweep_price || SAVE.stamina < point.cost || left !== 0);
   voyageDayNotice(gateNote, dayStatus);
-  if (!dayStatus) gateNote.textContent = reason;
+  if (!dayStatus) gateNote.textContent = reason || formationStatus || (Store.activeRun ? '请先结算进行中的战斗' : '');
   const sweepStatus = detail.querySelector("[data-voy-sweep-status]");
   if (sweepStatus) {
     const deny = dayStatus || (voyageTotal([point.id]) < 3 ? "本航点取得三星后可扫荡" : Store.activeRun ? "请先结算进行中的战斗" : reason);
@@ -521,17 +476,3 @@ document.addEventListener("keydown", event => {
   if (point) Array.from(document.querySelectorAll("[data-voy-point]")).find(button => button.dataset.voyPoint === point)?.focus();
   if (chest) Array.from(document.querySelectorAll("[data-voy-chest]")).find(button => button.dataset.voyChest === chest)?.focus();
 });
-
-function dungeonBriefing(key, stage = {}) {
-  if (globalThis.MigrationUI?.chapter(stage)) return `<section class="voy-briefing" data-difficulty-key="${esc(key)}" aria-label="敌情与备战"><strong>敌情 · Lv.${stage.enemyLv} 六人遭遇</strong><p>${stage.hasBoss?'正、副 Boss 分别占据前后排，与四名随从协同出战。':'敌人拥有完整前后三人阵列，优先确认护卫、治疗和控制来源。'}怪物保留各自技能与原始六维差异。</p><small>按关卡等级固定培养；等级、升星、装备与突破沿用卡牌规则。</small></section>`;
-  const book = Store.profile?.difficulty;
-  if (!book || !Object.hasOwn(book.stages || {},key)) return "";
-  const tier = book.tiers?.[book.stages[key]], encounter = book.encounters?.[key] || {};
-  if (!tier || ![tier.hp,tier.atk,tier.def].every(value => Number.isSafeInteger(value) && value > 0)) return "";
-  const element = stage.enemyElem || encounter.element, mechanic = stage.mechanic || encounter.mechanic;
-  const counters = {fire:"水",water:"木",plant:"焰",star:"时",dark:"星",time:"暗"};
-  const tactics = {fury:"优先爆发或先手控场，不要拖长回合。",barrier:"集中输出击穿护盾，利用补盾前的空档。",regrowth:"用侵蚀压制敌方回血，再集火收尾。",reflection:"准备护盾或治疗，避免主攻手被反伤击倒。",venom:"侵蚀会削弱治疗，考虑护盾和尽快减员。",silence:"封怒会打断怒技节奏，可换普攻或反击角色。"};
-  const tactic = tactics[mechanic] || (stage.waves > 1 ? "多波连续出战，给主攻手留一个续航位置。" : "先稳住生存，再按目标数量选择单攻或群攻。");
-  const advantage = Object.hasOwn(counters,element) ? `敌人为${ELEM[element].name}系，可用${counters[element]}系克制。` : "";
-  return `<section class="voy-briefing" data-difficulty-key="${esc(key)}" aria-label="敌情与备战"><strong>敌情 · ${esc(tier.name)}</strong><p>${esc(advantage)}${esc(mechanic && DUNGEON_MECHANICS[mechanic] ? DUNGEON_MECHANICS[mechanic]+"。" : "")}${esc(tactic)}</p><small>相对本关基础：生命 ×${tier.hp/100} · 攻击 ×${tier.atk/100} · 防御 ×${tier.def/100}。难度固定，不随你的战力上涨。</small></section>`;
-}

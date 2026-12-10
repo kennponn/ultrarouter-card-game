@@ -1,14 +1,19 @@
 function upgradeRules() { return Store.profile?.training?.experience; }
 
+function upgradeMaterialXP(own, material) {
+  return Math.max(1,Math.floor(material.xp*starGrowthForOwn(own).experience+1e-9));
+}
+
 function upgradeEstimate(own, selected) {
   const cap = cardLevelLimit(), spent = {};
   let room = -(own.exp || 0), experience = 0;
   for (let level = own.level; level < cap; level++) room += cardLevelCost(level);
   for (const material of upgradeRules().materials) {
-    const count = Math.min(selected[material.id] || 0,Math.ceil(Math.max(0,room)/material.xp));
+    const xp = upgradeMaterialXP(own,material);
+    const count = Math.min(selected[material.id] || 0,Math.ceil(Math.max(0,room)/xp));
     if (count < 1) continue;
     spent[material.id] = count;
-    const gain = Math.min(room,count*material.xp);
+    const gain = Math.min(room,count*xp);
     experience += gain; room -= gain;
   }
   let level = own.level, exp = (own.exp || 0) + experience;
@@ -44,7 +49,7 @@ function openUpgradePicker() {
   dialog.innerHTML = `<header><div><small>历练行囊 · 经验材料</small><h4 id="xp-picker-title">为${esc(GIRLS.find(girl => girl.id === view.id).name)}选择书卷</h4></div><button type="button" class="ws-command" data-feed-close aria-label="关闭材料选择">关闭</button></header>
     ${rules.materials.map(material => {
       const item = atelierItem(material.id), stock = SAVE.mats[material.id] || 0;
-      return `<div class="xp-material" data-feed-row="${material.id}"><button type="button" class="xp-material-card" data-feed-check="${material.id}" aria-pressed="${stock > 0}" aria-label="选入或清空${esc(item.name)}" ${stock ? '' : 'disabled'}>${atelierIcon(material.id)}<span><b>${esc(item.name)}</b><small>${material.xp.toLocaleString()} 经验 · 持有 ${stock}</small></span><output data-feed-count="${material.id}" aria-label="${esc(item.name)}选入数量">×${stock}</output></button><div class="xp-material-controls"><label class="xp-material-slider" for="xp-${material.id}"><span>${esc(item.name)}用量</span><input id="xp-${material.id}" type="range" min="0" max="${stock}" step="1" value="${stock}" data-feed-material="${material.id}" ${stock ? '' : 'disabled'}></label><div class="xp-feed-stepper" role="group" aria-label="调整${esc(item.name)}数量">${[-10,-1,1,10].map(delta => `<button type="button" data-feed-step="${delta}" data-feed-for="${material.id}" aria-label="${esc(item.name)}${delta > 0 ? '增加' : '减少'}${Math.abs(delta)}本" ${stock ? '' : 'disabled'}>${delta > 0 ? '+' : ''}${delta}</button>`).join('')}</div></div></div>${typeof cultivationCostSources === "function" ? cultivationCostSources({[material.id]:1}) : ""}`;
+      return `<div class="xp-material" data-feed-row="${material.id}"><button type="button" class="xp-material-card" data-feed-check="${material.id}" aria-pressed="${stock > 0}" aria-label="选入或清空${esc(item.name)}" ${stock ? '' : 'disabled'}>${atelierIcon(material.id)}<span><b>${esc(item.name)}</b><small>${upgradeMaterialXP(own,material).toLocaleString()} 经验 · 持有 ${stock}</small></span><output data-feed-count="${material.id}" aria-label="${esc(item.name)}选入数量">×${stock}</output></button><div class="xp-material-controls"><label class="xp-material-slider" for="xp-${material.id}"><span>${esc(item.name)}用量</span><input id="xp-${material.id}" type="range" min="0" max="${stock}" step="1" value="${stock}" data-feed-material="${material.id}" ${stock ? '' : 'disabled'}></label><div class="xp-feed-stepper" role="group" aria-label="调整${esc(item.name)}数量">${[-10,-1,1,10].map(delta => `<button type="button" data-feed-step="${delta}" data-feed-for="${material.id}" aria-label="${esc(item.name)}${delta > 0 ? '增加' : '减少'}${Math.abs(delta)}本" ${stock ? '' : 'disabled'}>${delta > 0 ? '+' : ''}${delta}</button>`).join('')}</div></div></div>${typeof cultivationCostSources === "function" ? cultivationCostSources({[material.id]:1}) : ""}`;
     }).join("")}<div class="xp-feed-presets" role="group" aria-label="按目标等级配料">${[1,5,10,150].map(levels => `<button type="button" data-feed-levels="${levels}">${levels === 150 ? '满级/最大' : `升${levels}级`}</button>`).join('')}<button type="button" class="xp-select-all" data-feed-all>取消全选</button></div><div class="xp-feed-progress"><div class="art-xp-bar" role="progressbar" aria-label="当前等级经验与预计增量" data-feed-progress><i class="art-xp-fill" data-feed-current></i><i class="art-xp-gain" data-feed-gain></i></div><output data-feed-preview aria-live="polite"></output></div><small>先用经验较少的书，满级后不再扣书。最后一本超出的经验不保留。</small><button type="button" class="ws-command" data-upgrade-submit disabled>确认一键升级</button>`;
   pane.append(dialog);
   dialog.addEventListener("close",() => { dialog.remove(); pane.querySelector("[data-upgrade-open]")?.focus({preventScroll:true}); },{once:true});
@@ -90,9 +95,10 @@ function presetUpgradeFeed(levels) {
   for (const material of rules.materials) {
     const input = [...dialog.querySelectorAll('[data-feed-material]')].find(node => node.dataset.feedMaterial === material.id);
     if (!input) continue;
-    const count = Math.min(SAVE.mats[material.id] || 0,Math.ceil(Math.max(0,remaining) / material.xp));
+    const xp = upgradeMaterialXP(own,material);
+    const count = Math.min(SAVE.mats[material.id] || 0,Math.ceil(Math.max(0,remaining) / xp));
     input.value = String(count);
-    remaining -= count * material.xp;
+    remaining -= count * xp;
   }
   refreshUpgradePreview();
 }

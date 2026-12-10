@@ -321,12 +321,25 @@ test("Stage 2 shell: 5 primary tabs, subpage return bar, dynamic summon pill, st
     ["page-captain", "补给"],
   ]);
   assert.equal(doc.querySelectorAll("#game-directory .ql-tile").length, 9);
+  const launcher = doc.querySelector("#game-directory .quick-launcher-grid");
+  assert.equal(launcher.querySelector('[data-nav="page-bounty"] b').textContent,"赏金竞技场");
+  assert.match(launcher.querySelector('[onclick="openVoyage(\'resources\')"]').textContent,/资源副本/);
+  assert.doesNotMatch(launcher.textContent,/人物图鉴|公会驻地/);
+  const voyage = { port:"resources", mode:"hard" };
+  w.voyageSession = () => voyage;
+  w.openVoyage = port => { voyage.port = port; w.nav("page-stage"); };
+  navBtns.find(button => button.dataset.nav === "page-stage").click();
+  assert.deepEqual(voyage,{ port:"story", mode:"story" });
 
   // 2. Primary -> Subpage navigation toggles subpage return bar & exclusive currency
   w.nav("page-stage");
   assert.equal(doc.body.classList.contains("is-subpage"), false);
   assert.equal(doc.getElementById("subpage-bar").hidden, true);
   assert.equal(doc.getElementById("nav-supply-badge").hidden, false);
+  w.SAVE.stamina = 1_000_000_000;
+  w.renderTopbar();
+  assert.equal(doc.getElementById("nav-supply-badge").hidden, true);
+  w.SAVE.stamina = 45;
 
   w.nav("page-tower");
   assert.equal(doc.body.classList.contains("is-subpage"), true);

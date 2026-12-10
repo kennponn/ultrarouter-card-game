@@ -473,6 +473,11 @@ body.is-subpage .game-directory {
 .ql-tile .ui-art {
   --art-size: 30px;
 }
+.ql-tile > img {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+}
 .ql-tile b {
   font-size: 13px;
   font-weight: 700;

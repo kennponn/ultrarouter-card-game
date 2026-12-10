@@ -13,9 +13,9 @@
     "frontend/css/features/fleet.css",
     "frontend/css/features/arena-ladder.css",
     "frontend/css/features/harbor-mail.css",
-    "frontend/css/features/battle.css",
     "frontend/css/features/battle-motion.css",
     "frontend/css/features/battle-menu.css",
+    "frontend/css/features/battle.css",
     "frontend/css/features/world.css",
     "frontend/css/features/codex.css",
     "frontend/css/features/reward-chests.css",
@@ -29,7 +29,6 @@
     "frontend/css/features/resource-menu.css",
     "frontend/css/features/tower-scene.css",
     "frontend/css/features/optimization.css",
-    "frontend/css/features/bounty-reference.css",
     "frontend/css/features/competition-shell.css",
     "frontend/css/layout/graphic-ui.css",
     "frontend/css/features/artifacts-ui.css",
@@ -51,9 +50,12 @@
     "frontend/css/features/cultivation-sanctum.css",
     "frontend/css/features/tower-replica.css",
     "frontend/css/features/three-module-integration.css",
-    "frontend/css/layout/responsive.css"
+    "frontend/css/layout/responsive.css",
+    "frontend/css/features/bounty-reference.css",
+    "frontend/css/features/market-reference.css"
   ],
   "scripts": [
+    "frontend/js/core/image-cache.js",
     "frontend/js/core/config.js",
     "frontend/js/core/store.js",
     "frontend/js/data/data.js",
@@ -70,6 +72,7 @@
     "frontend/js/features/collection/codex-data.js",
     "frontend/js/features/collection/codex-effects.js",
     "frontend/js/features/collection/codex.js",
+    "frontend/js/features/economy/market-view.js",
     "frontend/js/features/economy/market.js",
     "frontend/js/features/arena/ladder.js",
     "frontend/js/features/progression/progression.js",
@@ -91,6 +94,8 @@
     "frontend/js/features/progression/workshop.js",
     "frontend/js/features/activities/harbor-duty.js",
     "frontend/js/features/battle/monster-motion.js",
+    "frontend/js/features/battle/battle-sfx.js",
+    "frontend/js/features/battle/battle-vfx.js",
     "frontend/js/features/battle/battle-motion.js",
     "frontend/js/features/battle/battle.js",
     "frontend/js/features/activities/festival.js",
@@ -113,5 +118,6 @@
     "frontend/js/features/collection/bag-reference.js",
     "frontend/js/features/progression/summon-reference.js",
     "frontend/js/core/main.js"
-  ]
+  ],
+  "workers": ["game-images-sw.js"]
 }

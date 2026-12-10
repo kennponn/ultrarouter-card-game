@@ -51,7 +51,7 @@ func FinishGachaRun(userID int, runID string, abandon bool, now time.Time) (*Gac
 			return ErrGachaRunState
 		}
 		stage := gachaStage(run.Stage)
-		rule, exists := gachaStageRules[run.Stage]
+		cardRate, exists := gachaStageCardRates[run.Stage]
 		point := gachaVoyage.Stages[run.Stage]
 		directed := point != nil && len(point.Prize) != 0 && snapshot.VoyageVersion == 1
 		dailyRift := point != nil && point.Kind == "rift" && stage != nil && stage.RelicTier > 0 && snapshot.VoyageVersion == 1
@@ -141,32 +141,7 @@ func FinishGachaRun(userID int, runID string, abandon bool, now time.Time) (*Gac
 			if err := awardGachaGameRewards(state, stage, &snapshot, &report, result); err != nil {
 				return err
 			}
-			base, err := gachaRandomRange([2]int{rule.QuotaMin, rule.QuotaMax})
-			if err != nil {
-				return err
-			}
-			quota := common.QuotaRound(float64(base)*gachaStarMultiplier(report.Stars)/10) * 10
-			result.Quota = max(quota, 0)
-			if result.Quota > 0 {
-				var user User
-				if err := lockForUpdate(tx).First(&user, userID).Error; err != nil {
-					return err
-				}
-				if user.Status != common.UserStatusEnabled || user.Quota > common.MaxWalletQuota-result.Quota || user.Quota < -common.MaxWalletQuota {
-					return ErrGachaRunState
-				}
-				up := tx.Model(&User{}).Where("id = ? AND quota <= ?", userID, common.MaxWalletQuota-result.Quota).Update("quota", gorm.Expr("quota + ?", result.Quota))
-				if up.Error != nil {
-					return up.Error
-				}
-				if up.RowsAffected != 1 {
-					return ErrGachaConcurrent
-				}
-				daily.Quota += result.Quota
-				credited = result.Quota
-				result.Drops = append(result.Drops, "站点额度 +"+formatGachaQuota(result.Quota))
-			}
-			cardDrop, err := gachaChance(rule.CardRate)
+			cardDrop, err := gachaChance(cardRate)
 			if err != nil {
 				return err
 			}
@@ -205,6 +180,26 @@ func FinishGachaRun(userID int, runID string, abandon bool, now time.Time) (*Gac
 				kind = "rift"
 			}
 			recordGachaProgressionActivity(state, kind, now)
+		}
+		if result.Win && snapshot.Mode == "" && point != nil && point.WinQuota > 0 {
+			result.Quota = point.WinQuota
+			var user User
+			if err := lockForUpdate(tx).First(&user, userID).Error; err != nil {
+				return err
+			}
+			if user.Status != common.UserStatusEnabled || user.Quota > common.MaxWalletQuota-result.Quota || user.Quota < -common.MaxWalletQuota {
+				return ErrGachaRunState
+			}
+			up := tx.Model(&User{}).Where("id = ? AND quota <= ?", userID, common.MaxWalletQuota-result.Quota).Update("quota", gorm.Expr("quota + ?", result.Quota))
+			if up.Error != nil {
+				return up.Error
+			}
+			if up.RowsAffected != 1 {
+				return ErrGachaConcurrent
+			}
+			daily.Quota += result.Quota
+			credited = result.Quota
+			result.Drops = append(result.Drops, "站点额度 +"+formatGachaQuota(result.Quota))
 		}
 		if err := tx.Model(&GachaDaily{}).Where("day = ? AND user_id = ?", daily.Day, userID).Updates(map[string]any{"quota": daily.Quota, "cards": daily.Cards, "updated_at": now.UnixMilli()}).Error; err != nil {
 			return err

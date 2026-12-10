@@ -222,9 +222,8 @@ func testGachaVoyageSweepDatabase(t *testing.T, clock time.Time) {
 	state.Captain.Level = 5
 	state.Cleared[stage], state.Stars[stage], state.MultiOn = true, 3, true
 	seedGachaState(t, user.Id, state)
-	_, err = model.ApplyGachaAction(user.Id, sweepCommand(stage, day, 1), now)
+	_, err = model.ApplyGachaAction(user.Id, sweepCommand("res_manifest_lv70", day, 1), now)
 	require.ErrorIs(t, err, model.ErrGachaLocked)
-	state.Captain.Level = 60
 	state.Cleared["s1"], state.Stars[stage] = true, 2
 	seedGachaState(t, user.Id, state)
 	_, err = model.ApplyGachaAction(user.Id, sweepCommand(stage, day, 1), now)

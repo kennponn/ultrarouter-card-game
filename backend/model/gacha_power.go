@@ -152,7 +152,7 @@ func refreshGachaPowerRatings(state *GachaGameState) error {
 		}
 		for _, unit := range units {
 			rating := gachaPowerRating(unit)
-			ledger := chipEquippedBonus(state.Girls[unit.GirlID])
+			ledger := chipEquippedBonus(state.Girls[unit.GirlID], unit.starFactors.B)
 			if len(ledger.Flat) > 0 {
 				ledger.Bonus.add(chipTeamBonus(state), 1)
 				rating.Chips = &ledger
@@ -171,7 +171,7 @@ func refreshGachaPowerRatings(state *GachaGameState) error {
 			return err
 		}
 		rating := gachaPowerRating(units[0])
-		ledger := chipEquippedBonus(own)
+		ledger := chipEquippedBonus(own, units[0].starFactors.B)
 		if len(ledger.Flat) > 0 {
 			ledger.Bonus.add(chipTeamBonus(&solo), 1)
 			rating.Chips = &ledger

@@ -27,6 +27,7 @@ function selectTests(changed, all = false) {
     if (/^tests\/[^/]+-check\.js$/.test(file) && !excluded.test(path.basename(file)) && !file.endsWith('/server-ui-check.js')) selected.add(file);
     if (/bag|choice-chests/.test(file)) add('bag');
     if (/cultivation|workshop|training|atelier|experience|artifact-controls/.test(file)) add('cultivation');
+    if (/star[-_]growth/.test(file)) {add('cultivation');selected.add('tests/star-growth-check.js');}
     if (/tower/.test(file) && !file.startsWith('backend/')) add('tower');
     if (/guild|fleet/.test(file) && !file.startsWith('backend/')) add('guild');
     if (/summon|gold-draw/.test(file)) add('summon');

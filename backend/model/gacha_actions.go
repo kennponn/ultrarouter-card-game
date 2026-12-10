@@ -110,7 +110,7 @@ func ValidateGachaAction(intent GachaActionIntent) error {
 		return validateGachaVoyageIntent(intent)
 	case "voyage_sweep":
 		return validateGachaSweepIntent(intent)
-	case "shop", "shop_refresh", "use_stamina_pack":
+	case "shop", "shop_refresh", "use_stamina_pack", "use_gold_pouch":
 		return validateGachaMarketIntent(intent)
 	case "captain_task", "captain_supply", "captain_chest":
 		return validateGachaCaptainIntent(intent)
@@ -393,11 +393,7 @@ func ApplyGachaAction(userID int, intent GachaActionIntent, now time.Time) (*Gac
 				return err
 			}
 		case "mail_read", "mail_claim", "mail_all", "mail_delete_read", "redeem_code":
-			if intent.Action == "redeem_code" && (strings.HasPrefix(strings.TrimSpace(*intent.ItemID), gachaSealedGiftPrefix) || strings.HasPrefix(strings.TrimSpace(*intent.ItemID), gachaLegacyGiftPrefix)) {
-				if err := applyGachaSealedGift(userID, state, strings.TrimSpace(*intent.ItemID), result, now); err != nil {
-					return err
-				}
-			} else if err := applyGachaMail(state, intent, result, now); err != nil {
+			if err := applyGachaMail(userID, state, intent, result, now); err != nil {
 				return err
 			}
 		case "contract_claim", "daily_contract_claim":
@@ -442,7 +438,7 @@ func ApplyGachaAction(userID int, intent GachaActionIntent, now time.Time) (*Gac
 			if err := applyGachaSkillAction(state, intent, result, now); err != nil {
 				return err
 			}
-		case "shop", "shop_refresh", "use_stamina_pack":
+		case "shop", "shop_refresh", "use_stamina_pack", "use_gold_pouch":
 			if err := applyGachaMarketIntent(state, intent, result, now); err != nil {
 				return err
 			}
@@ -629,6 +625,10 @@ func ApplyGachaAction(userID int, intent GachaActionIntent, now time.Time) (*Gac
 			}
 		case "gear_upgrade", "gear_auto", "gear_star":
 			if err := applyGachaEquipmentAction(state, *intent.GirlID, *intent.ItemID, intent.Action, result); err != nil {
+				return err
+			}
+		case "gear_auto_all":
+			if err := applyGachaEquipmentAutoAll(state, *intent.GirlID, result); err != nil {
 				return err
 			}
 		case "carry_craft", "carry_equip", "carry_remove", "carry_enhance", "carry_fuse":

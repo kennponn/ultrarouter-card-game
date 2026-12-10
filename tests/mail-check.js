@@ -14,7 +14,8 @@ function mailHarness(context) {
   window.esc = value => String(value).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll('"',"&quot;");
   window.renderTopbar = () => {};
   window.requireGame = () => true; window.closeModal = () => {}; window.nav = () => {};
-  window.eval(fs.readFileSync(path.join(__dirname,"../frontend/js/features/harbor/mail.js"),"utf8"));
+  const ui = fs.readFileSync(path.join(__dirname,"../frontend/js/shared/ui.js"),"utf8");
+  window.eval(ui.slice(ui.indexOf("const GAME_RESOURCE_LIMIT"),ui.indexOf("function renderTopbar(")) + fs.readFileSync(path.join(__dirname,"../frontend/js/features/harbor/mail.js"),"utf8"));
   window.renderHarborMail();
   return {window,document:window.document,message:window.SAVE.mailbox.messages[0]};
 }
@@ -24,6 +25,11 @@ test("mail attachments remain pending until the server receipt, with a single ID
   let finish; const calls = [];
   window.Store.mutate = (action,fields) => { calls.push(JSON.parse(JSON.stringify({action,...fields}))); return new Promise(resolve => finish=resolve); };
   assert.equal(document.querySelector("[data-harbor-mail-badge]").textContent,"1");
+  window.SAVE.gold = 1_000_000_000;
+  window.renderHarborMailBadge();
+  assert.equal(document.querySelector("[data-harbor-mail-badge]").hidden,true);
+  window.SAVE.gold = 0;
+  window.renderHarborMailBadge();
   assert.equal(document.querySelector(".mail-letter h3").textContent,"<礼包>");
   const pending = window.harborMailAction("mail_claim",{item_id:message.id});
   await window.harborMailAction("mail_claim",{item_id:message.id});
@@ -32,6 +38,23 @@ test("mail attachments remain pending until the server receipt, with a single ID
   message.claimed = true; finish({drops:["金币 +300"]}); await pending;
   assert.equal(document.querySelector("[data-harbor-mail-badge]").hidden,true);
   assert.match(document.querySelector(".mail-status").textContent,/金币/);
+});
+
+test("redeem form accepts up to 40 characters and submits a trimmed catalog code", async context => {
+  const {window,document} = mailHarness(context);
+  const calls = [];
+  window.Store.mutate = async (action, fields) => {
+    calls.push({action, item_id: fields.item_id});
+    return {drops:["兑换成功"]};
+  };
+  document.querySelector('[data-mail-tab="redeem"]').click();
+  const input = document.getElementById("harbor-code");
+  assert.equal(input.maxLength, 40);
+  input.value = "  starfrostgift  ";
+  input.form.requestSubmit();
+  await new Promise(resolve => setImmediate(resolve));
+  assert.deepEqual(calls, [{action:"redeem_code", item_id:"starfrostgift"}]);
+  assert.match(document.querySelector(".mail-status").textContent, /兑换成功/);
 });
 
 test("stale accounts are ignored", async context => {

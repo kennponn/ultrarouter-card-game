@@ -196,14 +196,14 @@ async function interactions(page, viewport) {
   });
   await check('bounty-teams-and-tabs',async()=>{
     await page.evaluate(()=>{bountyUI.tab='arena';nav('page-bounty');});
-    await page.locator('.team-actions [data-bounty-edit]').first().click();
+    await page.locator('.team-tools [data-bounty-edit]').first().click();
     await measure(page,'bounty-formation','dialog[open]');
     await page.locator('dialog[open] [data-bounty-close]').first().click();
-    for(const tab of ['ranking','rewards','shop']){
-      await page.locator(`.page-tabs [data-bounty-tab="${tab}"]`).click();
+    for(const tab of ['ranking','rewards','shop','history']){
+      await page.locator(`.arena-nav [data-bounty-tab="${tab}"]`).click();
       await measure(page,'bounty-'+tab);
     }
-    await page.locator('.hero-rules').click();
+    await page.locator('[data-bounty-rules]').click();
     await measure(page,'bounty-rules','dialog[open]');
   });
   await check('tower-panels',async()=>{

@@ -22,4 +22,4 @@ CSS 中的图片路径相对于 CSS 文件，当前三个样式子目录均使�
 
 排行榜直接读取服务端榜单，不要求先进入或加入公会。公会内的成员伤害榜属于副本结算信息，仍在公会副本中显示。排行榜的演示数据始终明确标记，不能写入账号状态。
 
-静态部署需要整体复制 `index.html`、`frontend/`、`assets/`、`content/` 下的游戏图片；浏览器只需公开清单中的 CSS/JS 和图片。无需为静态资源迁移重建后端镜像。
+静态部署时将 `game-images-sw.js` 与 `index.html` 放在同一目录，一并发布 `frontend/`、`assets/`、`content/` 中的前端资源。HTTPS 或 localhost 下，浏览器按原始 URL 缓存访问过的游戏图片。替换同路径的图片时，更新 `game-images-sw.js` 中的 `imageCache` 版本，浏览器激活新版本后会清理本游戏的旧图片缓存。

@@ -343,12 +343,15 @@ test("gear auto quotes the maximum payable steps for the selected slot; receipts
   assert.equal(quote.autoCost, 12);
   assert.ok(quote.canAuto && !quote.canStar);
   assert.equal(button("gear_auto").disabled, false);
+  assert.equal(button("gear_auto_all").disabled, false);
   assert.equal(button("gear_star").disabled, true);
   await view.actAtelierGear("gear_auto");
   await view.actAtelierGear("gear_upgrade");
   await view.actAtelierGear("gear_star");
   view.selectAtelierGear("body");
   await view.actAtelierGear("gear_auto");
+  assert.equal(button("gear_auto_all").disabled, false);
+  await view.actAtelierGear("gear_auto_all");
   assert.deepEqual(state, before);
   hero.equipment = { head: { level: 2 } };
   hero.star = 1;
@@ -359,7 +362,12 @@ test("gear auto quotes the maximum payable steps for the selected slot; receipts
   view.selectAtelierGear("head");
   assert.equal(button("gear_star").disabled, false);
   await view.actAtelierGear("gear_star");
-  assert.deepEqual(calls, ["gear_auto", "gear_upgrade", "gear_star"].map(action => [action, { girl_id: "c01", item_id: "head" }]));
+  assert.deepEqual(calls, [
+    ["gear_auto", { girl_id: "c01", item_id: "head" }],
+    ["gear_upgrade", { girl_id: "c01", item_id: "head" }],
+    ["gear_auto_all", { girl_id: "c01" }],
+    ["gear_star", { girl_id: "c01", item_id: "head" }],
+  ]);
   assert.equal(state.mats.gear_rivet, 2);
   hero.equipment.head.level = 10;
   view.selectAtelierGear("head");

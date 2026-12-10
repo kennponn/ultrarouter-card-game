@@ -5,6 +5,13 @@
 
 let SITE_ACCOUNT = null;   // 仅内存保存当前登录账号，不保存访问令牌
 
+function gachaOutcomeUncertain(error) {
+  if (["AUTH", "AUTH_SESSION_CHANGED"].includes(error.message) ||
+      ["GACHA_BATTLE_BUSY", "GACHA_BATTLE_UNAVAILABLE"].includes(error.code)) return false;
+  return !error.status || error.status < 400 || error.status >= 500 || error.status === 408 ||
+    error.code === "GACHA_STATE_CONFLICT" || (error.status === 429 && error.code !== "GACHA_REST");
+}
+
 const Store = {
   serverOK: false,
   lastError: "",
@@ -63,7 +70,8 @@ const Store = {
     const url = new URL(SITE.apiBase + path, location.href);
     if (url.origin !== location.origin) throw new Error("仅支持同站点登录");
     const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), SITE.requestTimeoutMs);
+    const timeout = path === SITE.ep.action || path === SITE.ep.start ? SITE.actionTimeoutMs : SITE.requestTimeoutMs;
+    const timer = setTimeout(() => controller.abort(), timeout);
     try {
       const r = await fetch(url.href, {
         method: method || "GET",
@@ -290,7 +298,7 @@ const Store = {
       if (run && run.id) this.runSessions.set(run.id, this.sessionId);
       return run;
     } catch (e) {
-      if (e.status && e.status < 500 && e.code !== "GACHA_STATE_CONFLICT") this.pendingStart = null;
+      if (!gachaOutcomeUncertain(e) && this.pendingStart?.stage === stageId) this.pendingStart = null;
       this.lastError = e.message;
       return null;
     }
@@ -362,7 +370,8 @@ const Store = {
     const receiptPage = document.body.dataset.page;
     this.mutationBusy = true;
     try {
-      const d = await this.api(SITE.ep.action, "POST", pending.body);
+      const d = await this.submitPendingAction(pending);
+      if (this.pendingAction !== pending) return null;
       const previous = SAVE;
       const accepted = this.applyState(d);
       if (accepted && pending.body.action.startsWith("guild_") && this.profile) {
@@ -378,12 +387,35 @@ const Store = {
       }
       return d;
     } catch (e) {
-      if (e.status && e.status < 500 && e.code !== "GACHA_STATE_CONFLICT") this.pendingAction = null;
+      if (this.pendingAction !== pending) return null;
+      this.lastError = e.message;
+      if (!gachaOutcomeUncertain(e)) this.pendingAction = null;
       if (this.pendingAction && this.ready()) showPendingAction(e.message);
       else toast(e.message === "AUTH" ? "登录已失效，请重新登录" : e.message);
       return null;
     } finally {
       this.mutationBusy = false;
+    }
+  },
+
+  async submitPendingAction(pending) {
+    try {
+      return await this.api(SITE.ep.action, "POST", pending.body);
+    } catch (error) {
+      if (!gachaOutcomeUncertain(error) || this.pendingAction !== pending) throw error;
+      let receipt;
+      try {
+        receipt = await this.api(SITE.ep.actionReceipt, "POST", pending.body);
+      } catch (lookupError) {
+        if (lookupError.code === "GACHA_REQUEST_REUSED" || this.pendingAction !== pending) throw lookupError;
+        throw error;
+      }
+      if (this.pendingAction !== pending) throw new Error("AUTH_SESSION_CHANGED");
+      if (receipt) return receipt;
+      if (receipt === null && error.code === "GACHA_INTERNAL_ERROR") {
+        return this.api(SITE.ep.action, "POST", pending.body);
+      }
+      throw error;
     }
   },
 };

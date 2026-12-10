@@ -114,15 +114,89 @@ func validGachaEquipmentState(own *GachaOwnedGirl) bool {
 }
 
 func validateGachaEquipmentIntent(intent GachaActionIntent) error {
-	if intent.Count != nil || intent.Enabled != nil || intent.Choice != nil || intent.Squad != nil || intent.Config != nil || intent.QueueID != nil || intent.RoomID != nil || intent.OpponentID != nil || intent.StakeE != nil ||
-		intent.GirlID == nil || gachaGirl(*intent.GirlID) == nil || intent.ItemID == nil || gachaEquipmentSlot(*intent.ItemID) == nil {
+	if intent.Count != nil || intent.Enabled != nil || intent.Choice != nil || intent.Squad != nil || intent.Config != nil || intent.QueueID != nil || intent.RoomID != nil || intent.OpponentID != nil || intent.StakeE != nil || intent.Materials != nil ||
+		intent.GirlID == nil || gachaGirl(*intent.GirlID) == nil {
 		return ErrGachaIntent
 	}
 	switch intent.Action {
+	case "gear_auto_all":
+		if intent.ItemID == nil {
+			return nil
+		}
 	case "gear_upgrade", "gear_auto", "gear_star":
-		return nil
+		if intent.ItemID != nil && gachaEquipmentSlot(*intent.ItemID) != nil {
+			return nil
+		}
 	}
 	return ErrGachaIntent
+}
+
+func gachaEquipmentLevelLimit(state *GachaGameState) int {
+	limit := len(gachaEquipment.LevelCosts)
+	if state.Captain != nil {
+		limit = min(limit, state.Captain.Level)
+	}
+	return limit
+}
+
+func setGachaEquipmentPiece(own *GachaOwnedGirl, id string, piece GachaEquipmentPiece) {
+	if id == "weapon" {
+		own.WeaponLevel = piece.Level
+		piece.Level = 0
+	}
+	if piece != (GachaEquipmentPiece{}) {
+		if own.Equipment == nil {
+			own.Equipment = map[string]GachaEquipmentPiece{}
+		}
+		own.Equipment[id] = piece
+	}
+}
+
+func applyGachaEquipmentAutoAll(state *GachaGameState, girlID string, result *GachaActionResult) error {
+	own := state.Girls[girlID]
+	if !gachaCardOwned(own) {
+		return ErrGachaIntent
+	}
+	limit := gachaEquipmentLevelLimit(state)
+	before := make(map[string]int, len(gachaEquipment.Slots))
+	canLevel := false
+	for _, slot := range gachaEquipment.Slots {
+		level := gachaEquipmentPiece(own, slot.ID).Level
+		before[slot.ID] = level
+		canLevel = canLevel || level < limit
+	}
+	if !canLevel {
+		return ErrGachaCultivationLocked
+	}
+	// Give every piece a turn before spending more of a shared material.
+	total := 0
+	for {
+		upgraded := 0
+		for _, slot := range gachaEquipment.Slots {
+			piece := gachaEquipmentPiece(own, slot.ID)
+			if piece.Level >= limit || state.Mats[slot.LevelMat] < gachaEquipment.LevelCosts[piece.Level] {
+				continue
+			}
+			state.Mats[slot.LevelMat] -= gachaEquipment.LevelCosts[piece.Level]
+			piece.Level++
+			setGachaEquipmentPiece(own, slot.ID, piece)
+			upgraded++
+		}
+		if upgraded == 0 {
+			break
+		}
+		total += upgraded
+	}
+	if total == 0 {
+		return ErrGachaFunds
+	}
+	advanceGachaCaptainTaskBy(state, "equipment", total)
+	for _, slot := range gachaEquipment.Slots {
+		if level := gachaEquipmentPiece(own, slot.ID).Level; level > before[slot.ID] {
+			result.Drops = append(result.Drops, fmt.Sprintf("%s +%d → +%d", slot.Name, before[slot.ID], level))
+		}
+	}
+	return nil
 }
 
 func applyGachaEquipmentAction(state *GachaGameState, girlID, id, action string, result *GachaActionResult) error {
@@ -135,10 +209,7 @@ func applyGachaEquipmentAction(state *GachaGameState, girlID, id, action string,
 		return ErrGachaIntent
 	}
 	piece := gachaEquipmentPiece(own, id)
-	limit := len(gachaEquipment.LevelCosts)
-	if state.Captain != nil {
-		limit = min(limit, state.Captain.Level)
-	}
+	limit := gachaEquipmentLevelLimit(state)
 	levelBefore := piece.Level
 	material, cost, markCost := slot.LevelMat, 0, 0
 	var receipt string
@@ -182,16 +253,7 @@ func applyGachaEquipmentAction(state *GachaGameState, girlID, id, action string,
 	if markCost > 0 {
 		state.Mats[gachaEquipment.StarMarkMat] -= markCost
 	}
-	if id == "weapon" {
-		own.WeaponLevel = piece.Level
-		piece.Level = 0
-	}
-	if piece != (GachaEquipmentPiece{}) {
-		if own.Equipment == nil {
-			own.Equipment = map[string]GachaEquipmentPiece{}
-		}
-		own.Equipment[id] = piece
-	}
+	setGachaEquipmentPiece(own, id, piece)
 	if action == "weapon_upgrade" {
 		receipt = fmt.Sprintf("%s · 专武强化 +%d", gachaGirl(girlID).Name, own.WeaponLevel)
 	} else {

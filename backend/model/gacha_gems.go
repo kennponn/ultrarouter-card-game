@@ -294,6 +294,28 @@ func (out gachaGemBonus) add(values map[string]float64, scale float64) {
 		out[key] += n * scale
 	}
 }
+
+// Quality floors compare the same fixed stat across every family at the same
+// level/rank. Mixed-stat families cannot undercut the preceding quality tier.
+func gemFixedBase(q GachaGemQuality, level, rank int, scale float64) float64 {
+	l := float64(level - 1)
+	k := 1 + .08*float64(rank/10)
+	initial := 9 * math.Floor(scale*10*q.Base+1e-9)
+	return math.Floor((scale*(10*q.Base+q.Growth*l+.004*q.Acceleration*l*l)+initial)*k + 1e-9)
+}
+
+func gemFixedStat(grade, level, rank int, stat string, scale float64) float64 {
+	maximum := scale
+	for _, family := range gachaGems.Families {
+		maximum = max(maximum, family.Flat[stat])
+	}
+	floor := 0.0
+	for i := 0; i < grade; i++ {
+		floor = max(floor, gemFixedBase(gachaGems.Qualities[i], level, rank, maximum)) + 1
+	}
+	return max(floor, gemFixedBase(gachaGems.Qualities[grade], level, rank, scale))
+}
+
 func gemItemBonus(item gachaArtifactKey) (gachaGemBonus, gachaGemBonus) {
 	flat, bonus := gachaGemBonus{}, gachaGemBonus{}
 	if item.Gem == nil {
@@ -301,15 +323,8 @@ func gemItemBonus(item gachaArtifactKey) (gachaGemBonus, gachaGemBonus) {
 	}
 	q, f, t := gachaGems.Qualities[gemQualityIndex(item.Quality)], gachaGems.Families[item.Family], gachaGems.Tendencies[item.Gem.Tendency]
 	l := float64(item.Level - 1)
-	rankScale := 1 + .08*float64(item.Rank/10)
-	base := (10*q.Base + q.Growth*l + .004*q.Acceleration*l*l) * rankScale
 	for stat, scale := range f.Flat {
-		// Boost the rounded level-1 stat, preserving growth and legacy credit.
-		initialBonus := 0.0
-		if !f.BasicOnly {
-			initialBonus = 9 * math.Floor(scale*10*q.Base+1e-9)
-		}
-		flat[stat] = math.Floor(scale*base+initialBonus*rankScale+1e-9) + math.Floor(float64(item.Gem.Legacy)*scale/4)
+		flat[stat] = gemFixedStat(gemQualityIndex(item.Quality), item.Level, item.Rank, stat, scale) + math.Floor(float64(item.Gem.Legacy)*scale/4)
 	}
 	budget := q.Budget + float64(item.Rank-1)*q.RankBudget
 	if f.Core {
@@ -360,8 +375,12 @@ func gemItemBonus(item gachaArtifactKey) (gachaGemBonus, gachaGemBonus) {
 	}
 	return flat, bonus
 }
-func gemEquippedBonus(own *GachaOwnedGirl) (gachaGemBonus, gachaGemBonus, string) {
+func gemEquippedBonus(own *GachaOwnedGirl, growth ...float64) (gachaGemBonus, gachaGemBonus, string) {
 	flat, bonus := gachaGemBonus{}, gachaGemBonus{}
+	factor := 1.0
+	if len(growth) > 0 {
+		factor = growth[0]
+	}
 	families, grades := map[string]int{}, make([]int, 8)
 	for _, key := range own.Gems {
 		item, ok := parseGachaArtifactKey(key)
@@ -369,8 +388,8 @@ func gemEquippedBonus(own *GachaOwnedGirl) (gachaGemBonus, gachaGemBonus, string
 			continue
 		}
 		f, b := gemItemBonus(item)
-		flat.add(f, 1)
-		bonus.add(b, 1)
+		flat.add(f, factor)
+		bonus.add(gachaStarBonus(b, factor), 1)
 		families[item.Family]++
 		if gachaGems.Families[item.Family].BasicOnly {
 			continue

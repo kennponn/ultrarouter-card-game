@@ -12,7 +12,7 @@ const INVENTORIES={gems:'gem_inventory',chips:'chip_inventory',curios:'curio_inv
 const BAG_DATA={frames:ITEM_ICON_DATA.frames.filter(id=>Object.hasOwn(ITEM_QUALITY_NAMES,id)),
 organization: {
     supplies: {
-      packs: ['summon_sr_choice', 'stamina_pack_30', 'stamina_pack_60', 'stamina_pack_120'],
+      packs: ['summon_sr_choice', 'stamina_pack_30', 'stamina_pack_60', 'stamina_pack_120', 'gold_pouch'],
       tickets: ['arena_challenge_ticket', 'limited_ticket', 'gem_ticket', 'chip_ticket', 'curio_ticket'],
       currency: ['bounty_coin', 'constellation_badge', 'trial_coin', 'adventure_coin', 'arena_coin', 'dungeon_coin', 'expedition_coin'],
     },
@@ -113,101 +113,16 @@ function renderStructuredDetail(entry) {
     </div>`;
   }
 
-  // 3. 宝石：结构化解析 固定属性 / 累计效果 / 经验 / 词条解锁 / 获取途径
-  if (entry.group === "gems" && lines.includes("品质与倾向")) {
-    const rules = [];
-    let tendency = "", fixedStats = [], totalStats = [], exp = "", source = "";
-    const unlocks = [];
-    for (let i = 0; i < lines.length; i++) {
-      const line = lines[i];
-      if (line === "品质与倾向") { tendency = lines[++i] || ""; }
-      else if (line === "固定属性") { fixedStats = (lines[++i] || "").split(/\s*·\s*/).filter(Boolean); }
-      else if (line === "累计效果") { totalStats = (lines[++i] || "").split(/\s*·\s*/).filter(Boolean); }
-      else if (line === "经验") { exp = lines[++i] || ""; }
-      else if (/^(定向|随机)/.test(line) && /Lv\.\d+/.test(line)) {
-        const m = line.match(/^(定向|随机)(.{2})(.+?)(Lv\.\d+)(已解锁|解锁)$/);
-        if (m) unlocks.push({ kind: m[1], tag: m[2], effect: m[3].trim(), lv: m[4], unlocked: m[5] === "已解锁" });
-        else unlocks.push({ kind: "词条", tag: "", effect: line, lv: "", unlocked: line.includes("已解锁") });
-      } else if (i === lines.length - 1) {
-        source = line;
-      } else if (i <= 1) {
-        rules.push(line);
-      }
-    }
-    const [curExp = 0, maxExp = 1] = exp.split("/").map(Number);
-    const expPct = maxExp > 0 ? Math.min(100, Math.round((curExp / maxExp) * 100)) : 0;
-    return `<div class="detail-structured">
-      ${tendency ? `<div class="meta-ribbon"><span>星阵倾向</span><b>${esc(tendency)}</b></div>` : ""}
-      ${fixedStats.length ? `<section class="detail-card"><h3>基础固定属性</h3><div class="stat-pill-grid">${fixedStats.map(s => `<span class="stat-pill is-primary">${esc(s)}</span>`).join("")}</div></section>` : ""}
-      ${totalStats.length ? `<section class="detail-card"><h3>累计加成</h3><div class="stat-pill-grid">${totalStats.map(s => `<span class="stat-pill">${esc(s)}</span>`).join("")}</div></section>` : ""}
-      ${unlocks.length ? `<section class="detail-card"><h3>等级词条</h3><ul class="unlock-list">${unlocks.map(u => `<li class="${u.unlocked ? "is-open" : "is-locked"}"><span class="unlock-badge">${esc(u.lv || u.kind)}</span><span class="unlock-text"><b>${esc(u.tag ? `${u.kind}·${u.tag}` : u.kind)}</b> ${esc(u.effect)}</span><em class="unlock-state">${u.unlocked ? "已激活" : "未解锁"}</em></li>`).join("")}</ul></section>` : ""}
-      ${exp ? `<div class="mini-exp-bar"><span>当前经验</span><div class="progress-track"><span class="progress-fill" style="width:${expPct}%"></span></div><b>${esc(exp)}</b></div>` : ""}
-      ${source ? `<section class="detail-card detail-source"><h3>获取途径</h3><p>${esc(source)}</p></section>` : ""}
-      ${rules.length ? `<details class="rule-collapse"><summary>宝石升阶与星阵规则</summary>${rules.map(r => `<p>${esc(r)}</p>`).join("")}</details>` : ""}
-    </div>`;
-  }
-
-  // 4. 芯片：主属性 / 槽位与套装 / 频率模块 / 获取途径
-  if (entry.group === "chips") {
-    const slotRule = lines.find(l => l.startsWith("仅适配")) || "";
-    const setRule = lines.find(l => l.includes("同族") && l.includes("单枚")) || "";
-    const freqLine = lines.find(l => l.startsWith("频率：")) || "";
-    const modLine = lines.find(l => l.startsWith("模块：")) || "";
-    const source = lines.find(l => l.includes("召唤池")) || "";
-    const statLine = lines.find(l => /^(攻击|生命|防御|速度|暴击|暴伤)\s*\+/.test(l)) || "";
-    const stats = statLine ? statLine.split(/\s*·\s*/).filter(Boolean) : [];
-    return `<div class="detail-structured">
-      ${stats.length ? `<section class="detail-card"><h3>核心属性</h3><div class="stat-pill-grid">${stats.map(s => `<span class="stat-pill is-primary">${esc(s)}</span>`).join("")}</div></section>` : ""}
-      ${(slotRule || setRule) ? `<section class="detail-card"><h3>套装与适配</h3>${slotRule ? `<p class="chip-slot-note">${esc(slotRule)}</p>` : ""}${setRule ? `<p>${esc(setRule)}</p>` : ""}</section>` : ""}
-      ${(freqLine || modLine) ? `<div class="chip-modules">${freqLine ? `<span>${esc(freqLine)}</span>` : ""}${modLine ? `<span>${esc(modLine)}</span>` : ""}</div>` : ""}
-      ${source ? `<section class="detail-card detail-source"><h3>获取途径</h3><p>${esc(source)}</p></section>` : ""}
-    </div>`;
-  }
-
-  // 5. 奇物：属性 / 奇物特性 / 触发代价 / 档案状态
-  if (entry.group === "curios") {
-    const statLines = [];
-    const passives = [];
-    let cost = "", archive = "";
-    for (const line of lines) {
-      if (line.startsWith("未激活：") || line.startsWith("已激活：")) {
-        passives.push({ active: line.startsWith("已激活："), text: line.replace(/^(未激活|已激活)：/, "") });
-      } else if (line.startsWith("触发代价：")) {
-        cost = line.replace("触发代价：", "");
-      } else if (/^(攻击|生命|防御|速度|暴击|暴伤|治疗)/.test(line)) {
-        statLines.push(...line.split(/\s*·\s*/).filter(Boolean));
-      } else {
-        archive = line;
-      }
-    }
-    return `<div class="detail-structured">
-      ${archive ? `<div class="meta-ribbon"><span>收容状态</span><b>${esc(archive)}</b></div>` : ""}
-      ${statLines.length ? `<section class="detail-card"><h3>奇物加成</h3><div class="stat-pill-grid">${statLines.map(s => `<span class="stat-pill is-primary">${esc(s)}</span>`).join("")}</div></section>` : ""}
-      ${passives.length ? `<section class="detail-card"><h3>奇物词条</h3><ul class="unlock-list">${passives.map(p => `<li class="${p.active ? "is-open" : "is-locked"}"><span class="unlock-badge">${p.active ? "已激活" : "未激活"}</span><span class="unlock-text">${esc(p.text)}</span></li>`).join("")}</ul></section>` : ""}
-      ${cost ? `<div class="cost-callout"><span>触发代价</span><b>${esc(cost)}</b></div>` : ""}
-    </div>`;
-  }
-
-  // 6. 随身藏具：系列 / 效果 / 获取途径
-  if (entry.group === "carry" && lines.length >= 3) {
-    return `<div class="detail-structured">
-      <div class="meta-ribbon"><span>藏具系列</span><b>${esc(lines[0])}</b></div>
-      <section class="detail-card"><h3>携带效果</h3><p>${esc(lines[1])}</p><div class="stat-pill-grid" style="margin-top:8px"><span class="stat-pill is-primary">${esc(lines[2])}</span></div></section>
-      ${lines[3] ? `<section class="detail-card detail-source"><h3>获取途径</h3><p>${esc(lines[3])}</p></section>` : ""}
-    </div>`;
-  }
-
-  // 7. 标准道具（补给 / 养成材料 / 证物）：去重后精准分栏
-  const unique = [...new Set(lines)];
-  const labels = unique.length === 2 ? ["道具用途", "获取途径"] : ["道具用途", "使用说明", "获取途径"];
-  return `<div class="detail-description">${unique.map((line, index) => {
-    const label = labels[Math.min(index, labels.length - 1)];
-    const isSource = label === "获取途径";
-    return `<section class="detail-card${isSource ? " detail-source" : ""}"><h3>${label}</h3><p>${esc(line)}</p></section>`;
-  }).join("")}</div>`;
+  const descriptions = [...new Set(lines)].map(line => {
+    const stats = /^(基础属性|副属性)：(.+)$/.exec(line);
+    if (!stats) return `<p>${esc(line)}</p>`;
+    const values = stats[2].split(" · ").map(value => `<span class="stat-pill">${esc(value)}</span>`).join("");
+    return `<section class="detail-card"><h3>${stats[1]}</h3><div class="stat-pill-grid">${values}</div></section>`;
+  });
+  return `<div class="detail-description">${descriptions.join("")}</div>`;
 }
 function jumpToStaminaPacks() {
-  const packId = ["stamina_pack_120", "stamina_pack_60", "stamina_pack_30"].find(id => (SAVE.mats[id] || 0) > 0);
+  const packId = availableStaminaPack();
   if (!packId) return toast("当前没有可用的体力礼包");
   view.query = "";
   view.quality = "all";
@@ -229,7 +144,7 @@ function bagEntries() {
    if(match){category=tab;group=match[0];break;}
   }
   if(group==='other') {
-   if(typeof choiceChestSpec==='function'&&choiceChestSpec(id)){category='supplies';group='packs';}
+   if(Store.profile?.items?.items?.[id]?.choice_chest){category='supplies';group='packs';}
    else if(/^stamina_pack_/.test(id)){category='supplies';group='packs';}
    else if(/_ticket$/.test(id)){category='supplies';group='tickets';}
    else if(/_coin$/.test(id)){category='supplies';group='currency';}
@@ -249,12 +164,31 @@ function bagEntries() {
  for(const [id,count] of Object.entries(SAVE.casebook?.evidence||{})) add(id,count,'evidence','all');
  return entries;
 }
+function bagPackLimit(id) {
+  const goldValue = Store.profile?.items?.items?.[id]?.gold_value;
+  const gain = goldValue || Store.profile?.market?.packs?.[id];
+  if (!gain) return 0;
+  const balance = goldValue ? SAVE.gold : SAVE.stamina;
+  return Math.max(0, Math.min(100, SAVE.mats[id] || 0, Math.floor((GAME_RESOURCE_LIMIT - balance) / gain)));
+}
+
+function availableStaminaPack() {
+  return ["stamina_pack_120", "stamina_pack_60", "stamina_pack_30"].find(id => bagPackLimit(id) > 0);
+}
+
 function isUsableEntry(entry) {
- if(typeof choiceChestSpec==='function'&&choiceChestSpec(entry.id)) return entry.count>0;
- if(entry.id==='summon_sr_choice'||Object.hasOwn(Store.profile?.market?.packs||{},entry.id)) return entry.count>0;
- if(entry.group==='recycle')return entry.count>=(cultivationRules()?.shards?.legacy_dust_per_ore||Infinity);
- if(entry.sigil)return !sigilHolder(entry.id)||(growthBudget().refinement>0&&SAVE.gold>=500&&(SAVE.mats.sigil_dust||0)>=10);
- return false;
+  if (!Store.ready() || entry.count < 1) return false;
+  const chest = typeof choiceChestSpec === 'function' && choiceChestSpec(entry.id);
+  if (chest?.kind === 'cards') return chest.choices.some(id => {
+    const own = SAVE.girls[id];
+    return !own?.star || canReceiveGameResources({[`shard:${id}`]:RARITY[chest.rarity].shardToUnlock});
+  });
+  if (chest?.kind === 'materials') return chest.choices.some(id => canReceiveGameResources({[id]:1}));
+  if (chest) return chest.rules?.enabled !== false;
+  if (entry.id === 'summon_sr_choice') return true;
+  if (entry.group === 'recycle') return entry.count >= (cultivationRules()?.shards?.legacy_dust_per_ore || Infinity) && canReceiveGameResources({forge_ore:1});
+  if (entry.sigil) return !sigilHolder(entry.id) && canReceiveGameResources({sigil_dust:SIGIL_DUST[entry.sigil.quality]}) || (growthBudget().refinement > 0 && SAVE.gold >= 500 && (SAVE.mats.sigil_dust || 0) >= 10);
+  return bagPackLimit(entry.id) > 0;
 }
 function bagIcon(id,options={}) {
  const info=itemInfo(id,options),rank=Math.max(0,BAG_DATA.frames.indexOf(info.quality)),qt=qualityTheme(info.quality),mark=info.position||info.variant||info.rarityTag;
@@ -263,28 +197,32 @@ function bagIcon(id,options={}) {
  return markup.slice(0,end)+`<span class="item-sheen" aria-hidden="true"></span>`+(mark?`<b class="item-corner" aria-hidden="true">${esc(mark)}</b>`:'')+`<i class="item-quality-marks" aria-hidden="true">${'★'.repeat(Math.min(5,rank+1))}${rank>4?'✦':''}</i>`+markup.slice(end);
 }
 function detailActions(entry) {
- const id=esc(entry.id),pack=Store.profile?.market?.packs?.[entry.id];
- if(typeof choiceChestSpec==='function'&&choiceChestSpec(entry.id)) return `<button type="button" class="gbtn gbtn-gold" data-choice-chest-open="${id}">打开自选宝箱 ${uiIcon('arrow')}</button><p class="action-note">${choiceChestSpec(entry.id).kind==='cards'?'自选一张 SSR 整卡':choiceChestSpec(entry.id).kind==='materials'?'每包自选一份培养材料，支持批量开启':'自选一件同品质物品，每次消耗一个宝箱'}</p><p class="action-note">${esc(Store.profile.items.items[entry.id].source || '获取途径暂未设置')}</p>`;
+ const id=esc(entry.id),goldValue=Store.profile?.items?.items?.[entry.id]?.gold_value;
+ const pack=goldValue || Store.profile?.market?.packs?.[entry.id];
+ const chest = typeof choiceChestSpec === 'function' && choiceChestSpec(entry.id);
+ if(chest) return `<button type="button" class="gbtn gbtn-gold" data-choice-chest-open="${id}" ${isUsableEntry(entry) ? '' : 'disabled'}>打开自选宝箱 ${uiIcon('arrow')}</button>`;
  if(entry.id==='summon_sr_choice') return `<button class="gbtn gbtn-primary" onclick="openSummonChoice()">选择伙伴 ${uiIcon('arrow')}</button><p class="action-note">每次消耗 1 个自选箱 · 领取前可以重新选择</p>`;
  if(pack) {
+    const max = bagPackLimit(entry.id);
+    if (!max) return `<p class="action-note">${goldValue ? '金币' : '体力'}已达持有上限</p>`;
     return `<div class="pack-quantity">
       <div class="pack-qty-head">
         <span>使用数量</span>
         <div class="qty-stepper">
           <button type="button" class="qty-step" data-pack-step="-1" aria-label="减少数量">${uiIcon("minus")}</button>
-          <input type="number" data-pack-quantity data-pack-amount="${pack}" min="1" max="${Math.min(100,entry.count)}" value="1" aria-label="体力礼包使用数量">
+          <input type="number" data-pack-quantity data-pack-amount="${pack}" data-pack-resource="${goldValue?'gold':'stamina'}" min="1" max="${max}" value="1" aria-label="${goldValue?'金币袋':'体力礼包'}使用数量">
           <button type="button" class="qty-step" data-pack-step="1" aria-label="增加数量">${uiIcon("plus")}</button>
         </div>
       </div>
-      ${entry.count > 1 ? `<input type="range" class="pack-slider" data-pack-slider min="1" max="${Math.min(100,entry.count)}" value="1" aria-label="拖动调整使用数量">` : ""}
+      ${max > 1 ? `<input type="range" class="pack-slider" data-pack-slider min="1" max="${max}" value="1" aria-label="拖动调整使用数量">` : ""}
       <div class="pack-presets">
         <button type="button" data-pack-preset="1">×1</button>
-        <button type="button" data-pack-preset="${Math.min(10, entry.count)}">×10</button>
-        <button type="button" data-pack-preset="${Math.min(100,entry.count)}">最大 (${formatCount(Math.min(100,entry.count))})</button>
+        ${max > 10 ? '<button type="button" data-pack-preset="10">×10</button>' : ''}
+        <button type="button" data-pack-preset="${max}">最大 (${formatCount(max)})</button>
       </div>
     </div>
-    <button class="gbtn gbtn-primary" data-bag-use-pack="${id}" ${packPending?.epoch===Store.sessionEpoch?'disabled':''}>使用礼包 · 体力 +<span data-pack-gain>${pack}</span></button>
-    <p class="action-note">当前体力 ${formatCount(SAVE.stamina)} → 使用后 <b data-pack-after>${formatCount(SAVE.stamina+pack)}</b>（可超过恢复上限）</p>`;
+    <button class="gbtn gbtn-primary" data-bag-use-pack="${id}" ${packPending?.epoch===Store.sessionEpoch?'disabled':''}><span>${goldValue?'开袋领取':'使用礼包'} · <b data-pack-gain>${formatCount(pack)}</b> ${goldValue?'金币':'体力'}</span></button>
+    <p class="action-note">当前${goldValue?'金币':'体力'} ${formatCount(goldValue?SAVE.gold:SAVE.stamina)} → 使用后 <b data-pack-after>${formatCount((goldValue?SAVE.gold:SAVE.stamina)+pack)}</b>${goldValue?'':'（可超过恢复上限）'}</p>`;
  }
  if(entry.group==='recycle') {
   const cost=cultivationRules()?.shards?.legacy_dust_per_ore,max=cost?Math.floor(entry.count/cost):0,busy=dustPending?.epoch===Store.sessionEpoch;
@@ -410,7 +348,7 @@ function renderReferenceBag() {
   const entries = bagEntries(), { tab, group } = view;
   const scrollTop = document.querySelector(".inventory-scroll")?.scrollTop || 0;
   const navScroll = document.querySelector(".category-nav")?.scrollLeft || 0;
-  const hasPack = ["stamina_pack_120", "stamina_pack_60", "stamina_pack_30"].some(id => (SAVE.mats[id] || 0) > 0);
+  const hasPack = Boolean(availableStaminaPack());
 
   document.getElementById("bag-wallet").innerHTML = `
     <span class="wallet-resource gold">
@@ -526,19 +464,21 @@ function updatePackGain(input) {
   const gainEl = box.querySelector("[data-pack-gain]");
   if (gainEl) gainEl.textContent = formatCount(gain);
   const afterEl = box.querySelector("[data-pack-after]");
-  if (afterEl) afterEl.textContent = formatCount(SAVE.stamina + gain);
+  if (afterEl) afterEl.textContent = formatCount((input.dataset.packResource==='gold' ? SAVE.gold : SAVE.stamina) + gain);
   const slider = box.querySelector("[data-pack-slider]");
   if (slider && document.activeElement !== slider) slider.value = String(clamped);
 }
 async function usePack(button) {
  const id=button.dataset.bagUsePack,quantity=Number(button.closest('.detail-actions').querySelector('[data-pack-quantity]').value);
  if(!requireGame()||packPending?.epoch===Store.sessionEpoch)return;
- if(!Object.hasOwn(Store.profile?.market?.packs||{},id)||!Number.isSafeInteger(quantity)||quantity<1||quantity>Math.min(100,SAVE.mats[id]||0))return toast('请输入有效的礼包数量');
+ const goldPouch=Store.profile?.items?.items?.[id]?.gold_value>0;
+ if(!Number.isSafeInteger(quantity)||quantity<1||quantity>bagPackLimit(id))return toast('请输入有效的礼包数量');
  const token={epoch:Store.sessionEpoch,id};packPending=token;button.disabled=true;
  let used=0;
  try {
-  // The current server endpoint consumes one pack per authoritative action.
-  for(;used<quantity;used++) {
+  if(goldPouch) {
+   if(await Store.mutate('use_gold_pouch',{item_id:id,count:quantity})) used=quantity;
+  } else for(;used<quantity;used++) {
    if(token.epoch!==Store.sessionEpoch||!Store.ready()||document.body.dataset.page!=='page-bag')return;
    const result=await Store.mutate('use_stamina_pack',{item_id:id});
    if(!result)break;
@@ -556,8 +496,10 @@ async function usePack(button) {
  } catch(error) {
   if(token.epoch===Store.sessionEpoch&&Store.ready())toast(error.message||'礼包使用未完成，请稍后重试');
  } finally {
-  if(packPending===token)packPending=null;
-  document.querySelectorAll('[data-bag-use-pack]').forEach(node=>node.disabled=false);
+  if(packPending===token){
+   packPending=null;
+   if(token.epoch===Store.sessionEpoch)document.querySelectorAll('[data-bag-use-pack]').forEach(node=>node.disabled=false);
+  }
  }
 }
 async function exchangeDust(button) {

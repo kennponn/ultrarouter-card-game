@@ -26,6 +26,8 @@ func TestGachaVoyageRoutesHaveIndependentKeysAndRealBattleDefinitions(t *testing
 				seen[id] = true
 				point := gachaVoyage.Stages[id]
 				require.Equal(t, mode, point.Kind)
+				wantE := map[string]int{"story": 1, "hard": 2, "nightmare": 2}[mode]
+				require.Equal(t, wantE*GachaArenaQuotaPerE, point.WinQuota)
 				require.Equal(t, &point.GachaStage, gachaStage(id))
 				require.Positive(t, point.Cost)
 				for _, prior := range append(append([]string{}, point.Requires...), point.ChapterGate) {
@@ -52,8 +54,7 @@ func TestGachaVoyageRoutesHaveIndependentKeysAndRealBattleDefinitions(t *testing
 		require.Equal(t, "resources", point.Kind)
 		require.Equal(t, 3, point.DailyLimit)
 		require.NotEmpty(t, point.Prize)
-		_, walletRule := gachaStageRules[id]
-		require.False(t, walletRule)
+		require.Zero(t, point.WinQuota)
 		for _, prize := range point.Prize {
 			if prize.Item != "gold" {
 				require.NotEmpty(t, gachaItems.Items[prize.Item].Name)

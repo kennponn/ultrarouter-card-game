@@ -1,0 +1,22 @@
+{
+  "browser": "159.0.8154.6",
+  "cold": [
+    1,
+    1,
+    1
+  ],
+  "warm": [
+    0,
+    0,
+    0
+  ],
+  "restart": [
+    0,
+    0,
+    0
+  ],
+  "offlineImages": 3,
+  "apiNetworkRequests": 2,
+  "retryRequests": 2,
+  "fallback": true
+}

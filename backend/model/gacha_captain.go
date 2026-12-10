@@ -16,6 +16,7 @@ var ErrGachaCaptainClaim = errors.New("captain reward not available")
 
 const gachaCaptainLootVersion = 8
 const gachaStaminaXPVersion = 9
+const gachaCaptainLogEdition = 2
 
 type GachaCaptain struct {
 	Level int `json:"level"`
@@ -171,10 +172,10 @@ func syncGachaCaptain(state *GachaGameState) error {
 		return ErrGachaRunState
 	}
 	if state.Daily.CaptainLog == nil {
-		state.Daily.CaptainLog = &GachaCaptainDay{Edition: 1, Progress: map[string]int{"rollcall": 1}, Claimed: map[string]bool{}, Supplies: map[string]bool{}}
+		state.Daily.CaptainLog = &GachaCaptainDay{Edition: gachaCaptainLogEdition, Progress: map[string]int{"rollcall": 1}, Claimed: map[string]bool{}, Supplies: map[string]bool{}}
 	}
 	log := state.Daily.CaptainLog
-	if log.Edition < 0 || log.Edition > 1 || log.Progress == nil || log.Claimed == nil || log.Supplies == nil || log.Progress["rollcall"] != 1 {
+	if log.Edition < 0 || log.Edition > gachaCaptainLogEdition || log.Progress == nil || log.Claimed == nil || log.Supplies == nil || log.Progress["rollcall"] != 1 {
 		return ErrGachaRunState
 	}
 	for id, value := range log.Progress {
@@ -202,21 +203,30 @@ func syncGachaCaptain(state *GachaGameState) error {
 
 func migrateGachaCaptainDay(tx *gorm.DB, userID int, state *GachaGameState, now time.Time) error {
 	log := state.Daily.CaptainLog
-	if log.Edition == 1 {
+	if log.Edition == gachaCaptainLogEdition {
 		return nil
 	}
-	day, err := gachaCalendarDay(state.Daily.Date)
-	if err != nil {
+	if log.Edition == 0 {
+		day, err := gachaCalendarDay(state.Daily.Date)
+		if err != nil {
+			return err
+		}
+		var played int64
+		if err := tx.Model(&GachaLadderBattle{}).Where("attacker_id = ? AND played_at >= ? AND played_at <= ?", userID, day.UnixMilli(), now.UnixMilli()).Count(&played).Error; err != nil {
+			return err
+		}
+		if played > 0 {
+			log.Progress["ladder"] = int(min(played, int64(gachaCaptainTask("ladder").Target)))
+		}
+	}
+	var entries int64
+	if err := tx.Model(&GachaBountyEntry{}).Where("day = ? AND user_id = ?", state.Daily.Date, userID).Count(&entries).Error; err != nil {
 		return err
 	}
-	var played int64
-	if err := tx.Model(&GachaLadderBattle{}).Where("attacker_id = ? AND played_at >= ? AND played_at <= ?", userID, day.UnixMilli(), now.UnixMilli()).Count(&played).Error; err != nil {
-		return err
+	if entries > 0 {
+		advanceGachaCaptainTask(state, "bounty")
 	}
-	if played > 0 {
-		log.Progress["ladder"] = int(min(played, int64(gachaCaptainTask("ladder").Target)))
-	}
-	log.Edition = 1
+	log.Edition = gachaCaptainLogEdition
 	return nil
 }
 
@@ -397,7 +407,7 @@ func recordGachaCaptainAction(state *GachaGameState, action string) {
 	switch action {
 	case "wish":
 		advanceGachaCaptainTask(state, "wish")
-	case "card_feed", "use_manual", "card_breakthrough", "effort_train", "effort_train_max", "gear_upgrade", "gear_auto", "gear_star", "weapon_upgrade", "carry_enhance", "skill_point", "skill_auto":
+	case "card_feed", "use_manual", "card_breakthrough", "effort_train", "effort_train_max", "gear_upgrade", "gear_auto", "gear_auto_all", "gear_star", "weapon_upgrade", "carry_enhance", "skill_point", "skill_auto":
 		advanceGachaCaptainTask(state, "outfit")
 	}
 }

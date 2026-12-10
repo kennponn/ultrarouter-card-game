@@ -33,28 +33,12 @@ const (
 	gachaMaxStars = 3
 )
 
-type gachaStageRule struct {
-	QuotaMin int
-	QuotaMax int
-	CardRate float64
-}
-
-// 与前端 STAGES 一一对应；难度越高，额度与卡片掉率越高。
-var gachaStageRules = map[string]gachaStageRule{
-	"s1":  {QuotaMin: 75_000, QuotaMax: 110_000, CardRate: 0.030},
-	"s5":  {QuotaMin: 100_000, QuotaMax: 150_000, CardRate: 0.040},
-	"s2":  {QuotaMin: 200_000, QuotaMax: 275_000, CardRate: 0.060},
-	"s4":  {QuotaMin: 225_000, QuotaMax: 325_000, CardRate: 0.075},
-	"s3":  {QuotaMin: 375_000, QuotaMax: 500_000, CardRate: 0.090},
-	"s6":  {QuotaMin: 475_000, QuotaMax: 625_000, CardRate: 0.110},
-	"s7":  {QuotaMin: 425_000, QuotaMax: 575_000, CardRate: 0.115},
-	"s8":  {QuotaMin: 500_000, QuotaMax: 675_000, CardRate: 0.120},
-	"s9":  {QuotaMin: 625_000, QuotaMax: 800_000, CardRate: 0.125},
-	"s10": {QuotaMin: 600_000, QuotaMax: 775_000, CardRate: 0.130},
-	"s11": {QuotaMin: 700_000, QuotaMax: 900_000, CardRate: 0.135},
-	"s12": {QuotaMin: 750_000, QuotaMax: 1_000_000, CardRate: 0.140},
-	"r1":  {}, "r2": {}, "r3": {}, "r4": {}, "r5": {}, "r6": {},
-	"n1": {}, "n2": {}, "n3": {}, "n4": {}, "n5": {}, "n6": {},
+// Legacy encounters roll site discount cards separately from voyage rewards.
+var gachaStageCardRates = map[string]float64{
+	"s1": 0.030, "s5": 0.040, "s2": 0.060, "s4": 0.075, "s3": 0.090, "s6": 0.110,
+	"s7": 0.115, "s8": 0.120, "s9": 0.125, "s10": 0.130, "s11": 0.135, "s12": 0.140,
+	"r1": 0, "r2": 0, "r3": 0, "r4": 0, "r5": 0, "r6": 0,
+	"n1": 0, "n2": 0, "n3": 0, "n4": 0, "n5": 0, "n6": 0,
 }
 
 type gachaCardKind struct {
@@ -221,18 +205,6 @@ func gachaPickCard() gachaCardKind {
 	return gachaCardKinds[0]
 }
 
-// 星数越高产出越多：1 星原价，2 星 +10%，3 星 +20%
-func gachaStarMultiplier(stars int) float64 {
-	switch {
-	case stars >= 3:
-		return 1.2
-	case stars == 2:
-		return 1.1
-	default:
-		return 1.0
-	}
-}
-
 // ---------- 业务 ----------
 
 func GetGachaProfile(userID int, now time.Time) (*GachaProfile, error) {
@@ -287,14 +259,13 @@ func GetGachaProfile(userID int, now time.Time) (*GachaProfile, error) {
 		profile.Quota = user.Quota
 		profile.Today = gachaDailyView(dailyPointer(&daily))
 		profile.RunRules = GachaRunRules{BurstLimit: gachaBurstRunLimit, BurstWindowSec: int(gachaBurstRunWindow / time.Second), RestSeconds: int(gachaBurstRestDuration / time.Second), RelicDailyLimit: gachaRelicDailyLimit, SigilCapacity: gachaSigilCapacity}
-		profile.StageRewards = make(map[string]GachaStageRewardView, len(gachaStageRules))
-		for stage, rule := range gachaStageRules {
-			profile.StageRewards[stage] = GachaStageRewardView{QuotaMin: rule.QuotaMin, QuotaMax: rule.QuotaMax}
-		}
+		profile.StageRewards = make(map[string]GachaStageRewardView, len(gachaCatalog.Stages))
 		for index := range gachaCatalog.Stages {
 			stage := &gachaCatalog.Stages[index]
-			view, payout := profile.StageRewards[stage.ID], stage.TokenRange
-			view.TokenMin, view.TokenMax = payout[0], payout[1]
+			view := GachaStageRewardView{TokenMin: stage.TokenRange[0], TokenMax: stage.TokenRange[1]}
+			if point := gachaVoyage.Stages[stage.ID]; point != nil {
+				view.QuotaMin, view.QuotaMax = point.WinQuota, point.WinQuota
+			}
 			profile.StageRewards[stage.ID] = view
 		}
 		var active GachaCard

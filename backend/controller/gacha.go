@@ -50,6 +50,12 @@ func decodeGachaIntent(c *gin.Context, body any, allowed []string) bool {
 func writeGachaError(c *gin.Context, err error) {
 	status, code, message := http.StatusInternalServerError, "GACHA_INTERNAL_ERROR", "游戏服务暂时不可用，请稍后重试"
 	switch {
+	case errors.Is(err, model.ErrGachaBattleBusy):
+		c.Header("Retry-After", "1")
+		status, code, message = http.StatusServiceUnavailable, "GACHA_BATTLE_BUSY", "战斗服务繁忙，本次操作已撤回，请稍后重试"
+	case errors.Is(err, model.ErrGachaBattleUnavailable):
+		common.SysError("gacha battle worker: " + err.Error())
+		status, code, message = http.StatusServiceUnavailable, "GACHA_BATTLE_UNAVAILABLE", "战斗服务暂时不可用，本次操作已撤回，请稍后重试"
 	case errors.Is(err, model.ErrGachaWorldClosed):
 		status, code, message = http.StatusConflict, "GACHA_WORLD_CLOSED", "强者世界本期已闭幕或已换期，请刷新；周末只开放领奖"
 	case errors.Is(err, model.ErrGachaWorldTickets):
@@ -206,17 +212,36 @@ func GetGachaProfile(c *gin.Context) {
 	c.JSON(http.StatusOK, gin.H{"success": true, "data": profile})
 }
 
+func decodeGachaAction(c *gin.Context) (model.GachaActionIntent, bool) {
+	var body model.GachaActionIntent
+	ok := decodeGachaIntent(c, &body, []string{"request_id", "action", "count", "girl_id", "squad", "enabled", "item_id", "stake_e", "queue_id", "room_id", "choice", "config", "materials", "opponent_id"})
+	return body, ok
+}
+
+func GetGachaActionReceipt(c *gin.Context) {
+	userID, ok := gachaSessionUser(c)
+	if !ok {
+		return
+	}
+	body, ok := decodeGachaAction(c)
+	if !ok {
+		return
+	}
+	result, err := model.GetGachaActionReceipt(userID, body)
+	if err != nil {
+		writeGachaError(c, err)
+		return
+	}
+	c.JSON(http.StatusOK, gin.H{"success": true, "data": result})
+}
+
 func ApplyGachaAction(c *gin.Context) {
 	userID, ok := gachaSessionUser(c)
 	if !ok {
 		return
 	}
-	var body model.GachaActionIntent
-	if !decodeGachaIntent(c, &body, []string{"request_id", "action", "count", "girl_id", "squad", "enabled", "item_id", "stake_e", "queue_id", "room_id", "choice", "config", "materials", "opponent_id"}) {
-		return
-	}
-	if err := model.ValidateGachaAction(body); err != nil {
-		writeGachaError(c, err)
+	body, ok := decodeGachaAction(c)
+	if !ok {
 		return
 	}
 	result, err := model.ApplyGachaAction(userID, body, time.Now())

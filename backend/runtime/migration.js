@@ -26,7 +26,7 @@
       let reflecting=false;
       ctx.afterDamage=(a,t,hit,o)=>{
         old.afterDamage?.(a,t,hit,o);
-        if(a.native?.lifeSteal&&a.alive&&hit.damage)b.heal(a,a,hit.damage*a.native.lifeSteal);
+        if(a.native?.lifeSteal&&a.alive&&hit.damage&&!root.FrostStarGrowth?.combinesLifeSteal(a))b.heal(a,a,hit.damage*a.native.lifeSteal);
         if(!reflecting&&t.native?.counter&&t.alive&&a.alive&&hit.damage&&!o.passive){reflecting=true;try{b.rawDamage(t,a,t.def*t.native.counter,{indirect:true,counter:true,reason:'培养反击'});}finally{reflecting=false;}}
         if(a.native?.dotChance&&t.alive&&hit.damage&&!o.passive&&rng()<a.native.dotChance){t.dot=Math.max(t.dot||0,Math.round(Math.min(t.maxHp*a.native.dotPct,H.effectiveAttack(a)*a.native.dotCap)));t.dotT=Math.max(t.dotT||0,3);}
       };

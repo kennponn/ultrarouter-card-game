@@ -24,3 +24,7 @@
 新增配置放入 `catalogs/`，同时登记 `scripts/audit-release.py` 的逐文件白名单。角色定义仍以 `content/` 为维护源，通过 `npm run catalog:sync` 生成 `catalogs/gacha_catalog.json` 和前端数据。
 
 这是源文件职责拆分，不包含数据库迁移。Go 编译、单元测试和数据库验收必须在兼容的一次性宿主内，通过 `scripts/build-half-cpu.sh --run` 使用硬 CPU 限额；数据库行为变化还需要 SQLite、MySQL、PostgreSQL 覆盖。没有兼容宿主时，不把源文件检查称作后端集成测试。
+
+升星成长采用 v2 基础与 v3 覆盖规则，统一配置在 `catalogs/gacha_cultivation.json` 的 `star_growth`。`scale` 是全局 κ，默认 1（完整文档数值），可降到 0.5；它影响 Ω、Φ 与速度星辉，不影响加权星数和星辉阶上限。B/R 共用 q=0.40。突破金币和研训墨的折后价格向上取整、至少 1；努力值先结算随机损耗，再放大并向下取整。升星不发放一次性奖励。
+
+战力版本为 11。启动时沿用有 revision 校验的战力回填，只更新派生战力及版本，不改写存档、资源或 revision。版本 10 及更早的冻结 PvP 阵容、旧塔防快照仍按各自历史规则重放。当前普通关卡、迁入章节和塔敌人同步采用新成长；无稀有度的怪物使用 SR 的 q=1，保留原有等级、装备与关卡倍率。

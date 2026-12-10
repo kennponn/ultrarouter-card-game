@@ -16,7 +16,10 @@ import (
 	"gorm.io/gorm"
 )
 
-const adventureIslandCount = 15
+const (
+	adventureIslandCount  = 15
+	adventureLowerIslands = 12
+)
 
 var ErrGachaAdventure = errors.New("adventure route changed or action unavailable")
 var ErrGachaAdventureTeam = errors.New("no surviving adventure squad members")
@@ -112,6 +115,7 @@ type GachaAdventureDefense struct {
 	GemProtectionActive bool                       `json:"gem_protection_active,omitempty"`
 	CurioResonance      string                     `json:"curio_resonance,omitempty"`
 	Reform              bool                       `json:"reform,omitempty"`
+	StarGrowth          bool                       `json:"star_growth,omitempty"`
 	Squad               []string                   `json:"squad"`
 	Girls               map[string]*GachaOwnedGirl `json:"girls"`
 	Sigils              map[string]*GachaSigil     `json:"sigils,omitempty"`
@@ -119,7 +123,7 @@ type GachaAdventureDefense struct {
 }
 
 func adventureDefense(s *GachaGameState) GachaAdventureDefense {
-	d := GachaAdventureDefense{Reform: s.reformEnabled(), GemProtectionActive: s.GemProtectionActive, CurioResonance: s.CurioResonance, Squad: slices.Clone(s.Squad), Girls: make(map[string]*GachaOwnedGirl)}
+	d := GachaAdventureDefense{StarGrowth: s.starGrowthEnabled(), Reform: s.reformEnabled(), GemProtectionActive: s.GemProtectionActive, CurioResonance: s.CurioResonance, Squad: slices.Clone(s.Squad), Girls: make(map[string]*GachaOwnedGirl)}
 	for id, girl := range s.Girls {
 		if !gachaCardOwned(girl) {
 			continue
@@ -170,7 +174,7 @@ func adventureDefense(s *GachaGameState) GachaAdventureDefense {
 }
 
 func (d *GachaAdventureDefense) state() *GachaGameState {
-	s := &GachaGameState{previousReform: !d.Reform, GemProtectionActive: d.GemProtectionActive, CurioResonance: d.CurioResonance, Squad: d.Squad, Girls: d.Girls, Sigils: d.Sigils}
+	s := &GachaGameState{previousStarGrowth: !d.StarGrowth, previousReform: !d.Reform, GemProtectionActive: d.GemProtectionActive, CurioResonance: d.CurioResonance, Squad: d.Squad, Girls: d.Girls, Sigils: d.Sigils}
 	if d.Relic != "" {
 		s.Dispatch = &GachaDispatchState{Active: d.Relic, Relics: map[string]bool{d.Relic: true}}
 	}
@@ -248,14 +252,21 @@ func validateGachaAdventureDay(d *GachaAdventureDay) error {
 			return ErrGachaRunState
 		}
 	}
-	if d.RouteEdition == 2 {
+	if d.RouteEdition == 2 || d.RouteEdition == 3 {
 		seen := map[int]bool{}
 		if d.OwnRank < 1 || len(d.Opponents) != adventureIslandCount {
 			return ErrGachaRunState
 		}
+		lowerIslands := adventureLowerIslands
+		if d.RouteEdition == 2 {
+			lowerIslands = 8
+		}
 		for i, index := range d.Route {
 			opponent := d.Opponents[index]
-			if opponent.ID == 0 || seen[opponent.ID] || i < 8 && opponent.Rank <= d.OwnRank {
+			if opponent.ID == 0 || seen[opponent.ID] || i < lowerIslands && opponent.Rank <= d.OwnRank {
+				return ErrGachaRunState
+			}
+			if d.RouteEdition == 3 && (opponent.Rank == d.OwnRank || i > 0 && opponent.Rank >= d.Opponents[d.Route[i-1]].Rank) {
 				return ErrGachaRunState
 			}
 			seen[opponent.ID] = true
@@ -323,9 +334,6 @@ func newAdventureRoute(tx *gorm.DB, userID int, day *GachaAdventureDay) error {
 	if err := tx.Select("position").Where("id = ? AND position > 0", userID).Take(&me).Error; err != nil && !errors.Is(err, gorm.ErrRecordNotFound) {
 		return err
 	}
-	// The first eight seats are strictly below the player's arena rank.
-	// Missing seats use distinct, explicitly labelled practice captains; never
-	// repeat a real opponent or pretend the practice ranks are arena entries.
 	base := func() *gorm.DB {
 		return tx.Model(&GachaLadderEntry{}).Select("gacha_ladder_entries.*").
 			Joins("LEFT JOIN users ON users.id = gacha_ladder_entries.id").
@@ -340,61 +348,40 @@ func newAdventureRoute(tx *gorm.DB, userID int, day *GachaAdventureDay) error {
 		myRank = tail + 1
 	}
 	var lower, upper []GachaLadderEntry
-	if err := base().Where("position > ?", myRank).Order("position ASC").Limit(8).Find(&lower).Error; err != nil {
+	if err := base().Where("position < ?", myRank).Order("position DESC").Limit(adventureIslandCount - adventureLowerIslands).Find(&upper).Error; err != nil {
 		return err
 	}
-	if err := base().Where("position < ?", myRank).Order("position DESC").Limit(7).Find(&upper).Error; err != nil {
+	lowerCount := adventureIslandCount - len(upper)
+	if err := base().Where("position > ?", myRank).Order("position ASC").Limit(lowerCount).Find(&lower).Error; err != nil {
 		return err
 	}
-	slices.Reverse(lower)
+	// A concurrent ladder move can put a captain in both reads.
+	lower = slices.DeleteFunc(lower, func(entry GachaLadderEntry) bool {
+		return slices.ContainsFunc(upper, func(other GachaLadderEntry) bool { return other.ID == entry.ID })
+	})
 	tailRank := myRank
-	for _, entry := range lower {
-		tailRank = max(tailRank, entry.Rank)
+	if len(lower) > 0 {
+		tailRank = lower[len(lower)-1].Rank
 	}
 	day.Champion = me.Rank == 1
 	day.Opponents = nil
-	used := map[int]bool{}
-	appendEntry := func(entry GachaLadderEntry) error {
-		if used[entry.ID] {
-			return ErrGachaAdventure
-		}
-		used[entry.ID] = true
+	// Pad sparse ladders below their lowest selected rank, then climb toward
+	// the closest real rivals. The champion uses only lower-ranked rivals.
+	for missing := lowerCount - len(lower); missing > 0; missing-- {
+		rank := tailRank + missing
+		defender := gachaLadderBotState(time.Unix(0, 0), min(GachaLadderBots, rank))
+		power, _ := GachaSquadPower(defender)
+		day.Opponents = append(day.Opponents, GachaAdventureOpponent{ID: -100000 - missing, Practice: true, Rank: rank, Name: fmt.Sprintf("群岛演练队 %02d", len(day.Opponents)+1), Power: power, Defense: adventureDefense(defender)})
+	}
+	slices.Reverse(lower)
+	for _, entry := range append(lower, upper...) {
 		defender, err := thawGachaRoster(entry.Defense)
 		if err != nil {
 			return err
 		}
 		day.Opponents = append(day.Opponents, GachaAdventureOpponent{ID: entry.ID, Rank: entry.Rank, Name: entry.Name, Power: entry.Power, Defense: adventureDefense(defender)})
-		return nil
 	}
-	practice := func(index int) {
-		rank := tailRank + 8 - index
-		if index >= 8 {
-			rank = max(1, myRank-(index-7))
-		}
-		defender := gachaLadderBotState(time.Unix(0, 0), min(GachaLadderBots, max(1, rank)))
-		power, _ := GachaSquadPower(defender)
-		day.Opponents = append(day.Opponents, GachaAdventureOpponent{ID: -100000 - index, Practice: true, Rank: rank, Name: fmt.Sprintf("群岛演练队 %02d", index+1), Power: power, Defense: adventureDefense(defender)})
-	}
-	for i := 0; i < 8; i++ {
-		if i < len(lower) {
-			if err := appendEntry(lower[i]); err != nil {
-				return err
-			}
-		} else {
-			practice(i)
-		}
-	}
-	for i := 0; i < 7; i++ {
-		if i < len(upper) {
-			if err := appendEntry(upper[i]); err != nil {
-				return err
-			}
-		} else {
-			practice(i + 8)
-		}
-	}
-	slices.SortFunc(day.Opponents[:8], func(a, b GachaAdventureOpponent) int { return b.Rank - a.Rank })
-	day.RouteEdition, day.OwnRank = 2, myRank
+	day.RouteEdition, day.OwnRank = 3, myRank
 	day.Route = adventureRoute(adventureIslandCount)
 	day.Crew, day.Enemy = nil, nil
 	day.Round++

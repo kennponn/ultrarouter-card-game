@@ -73,13 +73,17 @@ func curioAdd(dst, src gachaGemBonus, factor float64) {
 		dst[k] += v * factor
 	}
 }
-func curioCap(b gachaGemBonus) {
-	for _, k := range []string{"hp", "atk", "def", "reduction"} {
-		b[k] = min(45, b[k])
+func curioCap(b gachaGemBonus, growth ...gachaStarFactors) {
+	f := gachaStarGrowth("", 0, 1, false)
+	if len(growth) > 0 {
+		f = growth[0]
 	}
-	b["cr"] = min(20, b["cr"])
-	b["spd"] = min(60, b["spd"])
-	b["leech"] = min(30, b["leech"])
+	for _, k := range []string{"hp", "atk", "def", "reduction"} {
+		b[k] = min(f.cap(45), b[k])
+	}
+	b["cr"] = min(f.cap(20), b["cr"])
+	b["spd"] = min(f.cap(60), b["spd"])
+	b["leech"] = min(f.cap(30), b["leech"])
 }
 
 // Threshold quality is the Nth highest among actual equipped pieces, including
@@ -264,15 +268,19 @@ func curioTeamBonus(s *GachaGameState) gachaGemBonus {
 	}
 	return b
 }
-func curioEquippedBonus(own *GachaOwnedGirl, team gachaGemBonus) (gachaGemBonus, gachaGemBonus) {
+func curioEquippedBonus(own *GachaOwnedGirl, team gachaGemBonus, growth ...gachaStarFactors) (gachaGemBonus, gachaGemBonus) {
 	flat, bonus := gachaGemBonus{}, gachaGemBonus{}
+	factors := gachaStarGrowth("", 0, 1, false)
+	if len(growth) > 0 {
+		factors = growth[0]
+	}
 	curioAdd(bonus, team, 1)
 	if i, ok := parseGachaCurio(own.Curio); ok {
 		f, p := curioBonuses(i)
-		flat = f
-		curioAdd(bonus, p, 1)
+		flat.add(f, factors.B)
+		curioAdd(bonus, gachaStarBonus(p, factors.B), 1)
 	}
-	curioCap(bonus)
+	curioCap(bonus, factors)
 	return flat, bonus
 }
 func applyGachaCurioCombat(u *gachaCombatUnit, own *GachaOwnedGirl, bonus gachaGemBonus, team *gachaCurioTeam) {
@@ -283,7 +291,7 @@ func applyGachaCurioCombat(u *gachaCombatUnit, own *GachaOwnedGirl, bonus gachaG
 	u.curio = &gachaCurioCombat{Item: i, Bonus: bonus, Uses: map[int]int{}, TriggerRound: map[string]int{}, Team: team}
 	u.skillBoost += bonus["skill"] / 100
 	u.healBoost += bonus["heal"] / 100
-	u.lifeSteal = min(.3, u.lifeSteal+bonus["leech"]/100)
+	u.lifeSteal = min(u.starFactors.cap(.3), u.lifeSteal+bonus["leech"]/100)
 	u.counter += bonus["counter"] / 100
 	u.Rage = min(100, u.Rage+gemBonusRound(bonus["rage"]))
 	u.Shield += gemBonusRound(float64(u.MaxHP) * bonus["shield"] / 100)
@@ -417,6 +425,9 @@ func (b *gachaCombat) curioTrigger(u *gachaCombatUnit, trigger string) bool {
 	}
 	c.TriggerRound[trigger] = b.rounds + 1
 	scale := curioEffectScale(i)
+	if u.starFactors.B > 0 {
+		scale *= u.starFactors.B
+	}
 	if !c.First {
 		if q >= 8 {
 			scale *= 1.5

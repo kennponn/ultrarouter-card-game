@@ -211,10 +211,13 @@ test("moving figures own their ground shadow and skill portraits cover elevated 
   const source = document.getElementById("u-a0"), layer = document.querySelector(".battle-motion-layer");
   assert.ok(source.classList.contains("bm-source"), "home-slot shadows are suppressed while the figure is cloned");
   assert.ok(document.querySelector(".bm-actor > .bm-avatar"), "the traveling actor supplies a foot-anchored CSS ellipse");
-  assert.equal(w.getComputedStyle(layer).zIndex, "50", "cut-in clears the acting and target slots");
+  const cutinLayer = document.querySelector('.battle-cutin-layer');
+  assert.ok(cutinLayer.contains(document.querySelector('.bm-cutin')));
+  assert.ok(Number(w.getComputedStyle(cutinLayer).zIndex) > Number(w.getComputedStyle(layer).zIndex), "screen-space cut-in clears the moving actors");
   const action = (await settle(beginning)).value;
   assert.equal(w.getComputedStyle(layer).zIndex, "35", "normal impacts return below the target labels");
   await settle(action.finish());
+  assert.equal(document.querySelector('.battle-cutin-layer'), null);
   assert.equal(source.classList.contains("bm-source"), false, "return restores the original ground shadows");
   assert.equal(document.querySelector(".bm-actor"), null);
 });

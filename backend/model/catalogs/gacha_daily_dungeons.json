@@ -1,5 +1,6 @@
 {
-  "min_level": 60,
+  "min_level": 0,
+  "first_tier_max_level": 60,
   "max_level": 150,
   "level_step": 10,
   "reward_step_percent": 25,

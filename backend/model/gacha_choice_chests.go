@@ -18,7 +18,23 @@ func validateGachaChoiceChestIntent(in GachaActionIntent) error {
 	switch item.ChoiceChest.Kind {
 	case "cards":
 		girl := gachaGirl(*in.Choice)
-		if *in.ItemID != "ssr_choice_chest" || in.Count != nil || girl == nil || girl.Rarity != "SSR" || gachaCardHasSource(girl, "world") {
+		if in.Count != nil || girl == nil {
+			return ErrGachaIntent
+		}
+		switch *in.ItemID {
+		case "s_choice_chest":
+			if girl.Rarity != "S" || gachaCardHasSource(girl, "world") {
+				return ErrGachaIntent
+			}
+		case "sr_choice_chest":
+			if girl.Rarity != "SR" {
+				return ErrGachaIntent
+			}
+		case "ssr_choice_chest":
+			if girl.Rarity != "SSR" || gachaCardHasSource(girl, "world") {
+				return ErrGachaIntent
+			}
+		default:
 			return ErrGachaIntent
 		}
 	case "materials":

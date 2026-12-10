@@ -97,8 +97,8 @@ func applyGachaGemCombat(u *gachaCombatUnit, bonus gachaGemBonus) {
 	u.gem = &gachaGemCombat{Bonus: bonus}
 	u.skillBoost += bonus["skill"] / 100
 	u.healBoost += bonus["heal"] / 100
-	u.lifeSteal = min(.30, u.lifeSteal+bonus["leech"]/100)
-	u.counter = min(1.50, u.counter+bonus["counter"]/100)
+	u.lifeSteal = min(u.starFactors.cap(.30), u.lifeSteal+bonus["leech"]/100)
+	u.counter = min(u.starFactors.cap(1.50), u.counter+bonus["counter"]/100)
 	u.Rage = min(100, u.Rage+gemBonusRound(bonus["rage"]))
 	u.Shield = min(u.MaxHP*40/100, u.Shield+gemBonusRound(float64(u.MaxHP)*bonus["shield"]/100))
 }
@@ -140,13 +140,13 @@ func (b *gachaCombat) gemGainRage(u *gachaCombatUnit, n int) int {
 func (b *gachaCombat) gemSpeed(u *gachaCombatUnit) float64 {
 	bonus := 0.0
 	if b.rounds == 1 {
-		bonus = min(60, u.gemValue("first_speed"))
+		bonus = min(u.starFactors.cap(60), u.gemValue("first_speed"))
 	}
 	bonus += float64(min(5, b.rounds))*u.chipValue("speed_stack5") + float64(min(10, b.rounds))*u.chipValue("speed_stack10")
 	if u.chip != nil && u.chip.NextSpeedRound == b.rounds {
 		bonus += u.chip.NextSpeed
 	}
-	return float64(u.Spd*(100-u.Slow)) * (1 + min(60, bonus)/100)
+	return float64(u.Spd*(100-u.Slow)) * (1 + min(u.starFactors.cap(60), bonus)/100)
 }
 func (b *gachaCombat) gemReduction(u *gachaCombatUnit) float64 {
 	bonus := u.gemValue("reduction") + u.curioValue("reduction") + b.chipGuard(u)
@@ -164,7 +164,7 @@ func (b *gachaCombat) gemReduction(u *gachaCombatUnit) float64 {
 			}
 		}
 	}
-	return 1 - min(45, max(0, bonus))/100
+	return 1 - min(u.starFactors.cap(45), max(0, bonus))/100
 }
 func (b *gachaCombat) gemLethal(u *gachaCombatUnit) bool {
 	if u.HP > 0 || u.gem != nil && u.gem.Rescued || u.Joinery != nil && u.Joinery.RescueUsed {
@@ -313,8 +313,8 @@ func (b *gachaCombat) gemLifeSteal(src *gachaCombatUnit, crit bool) float64 {
 			bonus *= 2
 		}
 	}
-	if src.gem != nil {
-		bonus = min(.3, bonus)
+	if src.gem != nil || src.starFactors.Omega > 0 || src.starFactors.Tier > 0 {
+		bonus = min(src.starFactors.cap(.3), bonus)
 	}
 	return bonus
 }

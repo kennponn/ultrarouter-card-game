@@ -131737,6 +131737,26 @@ let SAVE = null;
 
 function cultivationRules() { return Store.profile?.cultivation || null; }
 
+function starGrowthFactors(id, own = SAVE?.girls?.[id]) {
+  const girl = GIRLS.find(girl => girl.id === id), rules = cultivationRules()?.star_growth;
+  const star = own?.star || 1, baseline = girl?.initialStars || 1;
+  const neutral = {effective:Math.max(0,star-baseline),omega:0,radiance:1,speed:1,a:1,b:1,effort:1,experience:1,cost:1,tier:0};
+  if (!rules || !girl || !own?.star) return neutral;
+  const q = rules.quality[girl.rarity], scale = rules.scale;
+  let effective = 0;
+  for (let k=baseline+1;k<=star;k++) effective += 1+(k===12?2*q:k>=9?1.5*q:k>=6?q:0);
+  const omega = Math.round(rules.omega_base[star-1]*q*scale*1000)/1000;
+  const tier = [6,9,12].filter(k=>star>=k).length;
+  return {effective,omega,tier,radiance:Math.round((1+rules.radiance_base[star-1]*q*scale)*1000)/1000,
+    speed:1+Math.min(.5,.15*rules.radiance_base[star-1]*q*scale),a:1+omega,b:1+.8*omega,
+    effort:1+1.5*omega,experience:1+.8*omega,cost:1-Math.min(.6,.25*omega)};
+}
+
+function starGrowthForOwn(own) {
+  const id = Object.keys(SAVE?.girls || {}).find(id=>SAVE.girls[id]===own);
+  return starGrowthFactors(id,own);
+}
+
 function individualBonuses(own) {
   const rules = cultivationRules()?.individual, stats = { hp: 0, atk: 0, def: 0, spAtk:0, spDef:0, spd: 0, cr: 0, cd: 0 };
   if (rules && own?.star > 0 && own.iv_values?.length === rules.stats.length) {

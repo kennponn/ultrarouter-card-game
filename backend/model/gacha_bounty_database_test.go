@@ -27,8 +27,9 @@ func bountyTestEnroll(t *testing.T, n int, at time.Time) ([]int, []string) {
 			s.Girls[id] = &model.GachaOwnedGirl{Star: 5, Level: 1}
 		}
 		seedGachaState(t, user.Id, s)
-		_, err := model.ApplyGachaAction(user.Id, model.GachaActionIntent{RequestID: uuid.NewString(), Action: "bounty_save", Choice: ptrTo(at.Format("2006-01-02") + ":0"), Count: ptrTo(0), Squad: &ids}, at)
+		out, err := model.ApplyGachaAction(user.Id, model.GachaActionIntent{RequestID: uuid.NewString(), Action: "bounty_save", Choice: ptrTo(at.Format("2006-01-02") + ":0"), Count: ptrTo(0), Squad: &ids}, at)
 		require.NoError(t, err)
+		require.Equal(t, 1, out.Save.Daily.CaptainLog.Progress["bounty"])
 		users = append(users, user.Id)
 	}
 	return users, ids
@@ -145,6 +146,11 @@ func runGachaBountyMatrix(t *testing.T, now time.Time) {
 			}
 			if n > 0 {
 				require.NotEmpty(t, view.History, "previous-day rounds remain accessible")
+				require.Equal(t, day, view.BoardDay, "the finished board survives rollover")
+				require.Len(t, view.Board, n)
+				for _, entry := range view.Board {
+					require.Equal(t, day, entry.Day)
+				}
 			}
 		})
 	}
@@ -189,6 +195,8 @@ func runGachaBountyMatrix(t *testing.T, now time.Time) {
 		view, err = model.GetGachaBounty(users[0], start)
 		require.NoError(t, err)
 		require.Equal(t, 2, view.Day.Round)
+		require.Equal(t, base.AddDate(0, 0, 4).Format("2006-01-02"), view.BoardDay, "partial results keep the previous board")
+		require.Len(t, view.Board, 8)
 		var winner model.GachaBountyEntry
 		require.NoError(t, model.DB.First(&winner, "day = ? AND status = ?", day, "active").Error)
 		stale := model.GachaActionIntent{RequestID: uuid.NewString(), Action: "bounty_save", Choice: ptrTo(day + ":1"), Count: ptrTo(winner.Version), Squad: &ids}

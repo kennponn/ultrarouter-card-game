@@ -53,7 +53,7 @@ type GachaAction struct {
 type GachaRun struct {
 	ID           string        `gorm:"type:varchar(40);primaryKey" json:"id"`
 	UserID       int           `gorm:"index:idx_gacha_run_user;index" json:"user_id"`
-	Stage        string        `gorm:"type:varchar(16);index" json:"stage"`
+	Stage        string        `gorm:"type:varchar(64);index" json:"stage"`
 	Day          string        `gorm:"type:varchar(10);index" json:"day"`
 	Status       string        `gorm:"type:varchar(16);index" json:"status"`
 	StartedAt    int64         `json:"started_at"`
@@ -77,7 +77,7 @@ type GachaCard struct {
 	Discount    int    `json:"discount"`
 	DurationMin int    `json:"duration_min"`
 	Status      string `gorm:"type:varchar(16);index" json:"status"` // stored / active / used
-	Stage       string `gorm:"type:varchar(16)" json:"stage"`
+	Stage       string `gorm:"type:varchar(64)" json:"stage"`
 	ObtainedAt  int64  `json:"obtained_at"`
 	ActivatedAt int64  `json:"activated_at"`
 	ExpireAt    int64  `gorm:"index:idx_gacha_card_expire" json:"expire_at"`

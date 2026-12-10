@@ -96,6 +96,7 @@ func StartGachaRun(userID int, stageID, requestID string, now time.Time) (*Gacha
 			snapshot.Squad, snapshot.SquadSource = gachaResolvedSquad(state, mode)
 		}
 		point := gachaVoyage.Stages[stageID]
+		stage = gachaDailyEncounterStage(stage, point, state)
 		if err := checkGachaVoyagePoint(state, point); err != nil {
 			return err
 		}

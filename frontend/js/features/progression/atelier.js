@@ -131,15 +131,21 @@ function openGrowthGear(id, slot) {
 
 async function actAtelierGear(action) {
   const view = currentWorkshop(), flags = { gear_upgrade:"canUpgrade", gear_auto:"canAuto", gear_star:"canStar" };
-  if (!view || view.tab !== "weapon" || !Object.hasOwn(flags,action) || atelierGearPending?.epoch === Store.sessionEpoch) return;
-  const slot = view.gear || "weapon", quote = atelierGearQuote(view.id,slot);
-  if (!quote?.[flags[action]]) return;
+  if (!view || view.tab !== "weapon" || atelierGearPending?.epoch === Store.sessionEpoch) return;
+  const fields = { girl_id:view.id };
+  if (action === "gear_auto_all") {
+    if (!Store.profile.equipment.slots.some(slot => atelierGearQuote(view.id,slot.id)?.canUpgrade)) return;
+  } else {
+    const slot = view.gear || "weapon";
+    if (!Object.hasOwn(flags,action) || !atelierGearQuote(view.id,slot)?.[flags[action]]) return;
+    fields.item_id = slot;
+  }
   const token = { epoch:view.epoch };
   atelierGearPending = token;
   let result;
   try {
     paintWorkshop();
-    result = await Store.mutate(action, { girl_id:view.id, item_id:slot });
+    result = await Store.mutate(action, fields);
   } finally {
     if (atelierGearPending === token) atelierGearPending = null;
     if (token.epoch === Store.sessionEpoch && Store.ready()) {
@@ -204,6 +210,7 @@ function atelierGearPanel(view, girl, own) {
     ["gear_auto", "", quote.autoLevels > 0 ? `⚡ 一键连升至 +${autoTarget} (+${quote.autoLevels}级)` : "一键强化", quote.canAuto ? `${stat} +${autoDelta}${unit}${pvAuto ? ` · 战力 +${pvAuto.powerDelta}` : ""} ｜ 共耗 ${quote.autoCost} ${levelMat}` : levelCost ? "材料不足升级一档" : "已达强化上限", quote.canAuto],
     ["gear_star", "is-star-btn", starCost ? `${star >= 12 ? "超限突破至" : "突破升星至"} ${star + 1} 星` : "终阶已满星", starCost ? `${stat} +${starDelta}${unit}${pvStar ? ` · 战力 +${pvStar.powerDelta}` : ""} ｜ ${starMat} ${starStock}/${starCost}${quote.markCost ? ` · ${atelierItem(rules.star_mark_mat)?.name || "行旅徽记"} ${quote.markStock}/${quote.markCost}` : ""}` : `装备 ${star} 星`, quote.canStar]
   ];
+  const canAutoAll = rules.slots.some(part => atelierGearQuote(girl.id,part.id)?.canUpgrade);
   const lvMet = level >= quote.requiredLevel, stMet = own.star >= quote.requiredStar;
   const forecastCards = `<div class="gear-forecast-grid">
     <div class="gear-fc-card">
@@ -223,8 +230,8 @@ function atelierGearPanel(view, girl, own) {
   const weaponExtra = slot.id === "weapon" ? `<div class="at-weapon-extra">${atelierBoundWeapon(girl.id, own)}${typeof reformUI === "function" && reformUI() ? (own.weapon_rune ? runeReformPanel(girl.id, own) : `<details class="ws-paper rune-reform-drawer"><summary>铭纹研修与刻制 · 尚未铭刻</summary>${runeReformPanel(girl.id, own)}</details>`) : ""}</div>` : "";
 
   return `<div class="at-equip-layout is-clean-equip">
-    <section class="at-blueprint"><div class="at-blueprint-title"><small>星霜工坊</small><h4>五部位装配图</h4></div>${atelierRack(girl.id,slot.id)}<div class="at-plate-caption"><span>点击部位切换培养</span><b>伍件专属绑定</b></div></section>
-    <section class="at-gear-info">
+    <section class="at-blueprint" data-no-item-tooltip><div class="at-blueprint-title"><small>星霜工坊</small><h4>五部位装配图</h4></div>${atelierRack(girl.id,slot.id)}<div class="at-plate-caption"><span>点击部位切换培养</span></div><button type="button" class="ws-command" data-gear-action="gear_auto_all" ${canAutoAll && atelierGearPending?.epoch !== view.epoch ? "" : "disabled"} onclick="actAtelierGear('gear_auto_all')"><b>一键强化全部装备</b><small>轮流强化当前伙伴的五个部位</small></button></section>
+    <section class="at-gear-info" data-no-item-tooltip>
       <div class="at-object-title">${atelierGearArt(quote)}<div><small class="at-label">${esc(slot.name)} · ${grade ? esc(grade.name) : "专属装备"}</small><h4>${title}</h4><p>环光 ${quote.grade.glow} · ${star === rules.star_costs.length ? `${star}星终阶` : star > 12 ? `超限 ${star} 星` : star === 12 ? "十二星冠" : "角色绑定"}</p></div></div>
       <dl class="at-readout"><div><dt>强化等级</dt><dd>+${level} / ${Math.min(rules.level_costs.length,SAVE.captain?.level || 150)}</dd></div><div><dt>装备星级</dt><dd>${star} / ${rules.star_costs.length} 星</dd></div><div><dt>当前${stat}</dt><dd>+${current}${unit}</dd></div></dl>
       ${forecastCards}

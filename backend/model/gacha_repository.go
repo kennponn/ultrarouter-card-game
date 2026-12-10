@@ -88,16 +88,15 @@ func loadGachaPlayer(tx *gorm.DB, userID int, now time.Time) (*GachaPlayer, *Gac
 		return nil, nil, err
 	}
 	mailChanged = mailChanged || competitionMail
-	updateMail, err := syncGachaUpdateMailbox(&state, now)
-	if err != nil {
-		return nil, nil, err
+	for _, deliver := range []func(*GachaGameState, time.Time) (bool, error){
+		syncGachaUpdateMailbox, syncGachaMobileUIMaintenanceMailbox, syncGachaShopUIMaintenanceMailbox,
+	} {
+		delivered, err := deliver(&state, now)
+		if err != nil {
+			return nil, nil, err
+		}
+		mailChanged = mailChanged || delivered
 	}
-	mailChanged = mailChanged || updateMail
-	maintenanceMail, err := syncGachaMobileUIMaintenanceMailbox(&state, now)
-	if err != nil {
-		return nil, nil, err
-	}
-	mailChanged = mailChanged || maintenanceMail
 	if state.Tower != nil {
 		if err := syncGachaTower(&state, now); err != nil {
 			return nil, nil, err
@@ -262,6 +261,33 @@ func gachaIntentHash(intent any) (string, error) {
 	hash := sha256.Sum256(data)
 	return hex.EncodeToString(hash[:]), nil
 }
+
+func GetGachaActionReceipt(userID int, intent GachaActionIntent) (common.RawMessage, error) {
+	if userID <= 0 {
+		return nil, ErrGachaIntent
+	}
+	if err := ValidateGachaAction(intent); err != nil {
+		return nil, err
+	}
+	intent.RequestID = strings.ToLower(intent.RequestID)
+	hash, err := gachaIntentHash(intent)
+	if err != nil {
+		return nil, err
+	}
+	var action GachaAction
+	err = DB.Select("intent_hash", "result").Where("user_id = ? AND request_id = ?", userID, intent.RequestID).Take(&action).Error
+	if errors.Is(err, gorm.ErrRecordNotFound) {
+		return nil, nil
+	}
+	if err != nil {
+		return nil, err
+	}
+	if action.IntentHash != hash {
+		return nil, ErrGachaReplay
+	}
+	return common.RawMessage(action.Result), nil
+}
+
 func gachaReplayResult(tx *gorm.DB, userID int, requestID, hash string, result any) (bool, error) {
 	var action GachaAction
 	err := lockForUpdate(tx).Where("user_id = ? AND request_id = ?", userID, strings.ToLower(requestID)).First(&action).Error

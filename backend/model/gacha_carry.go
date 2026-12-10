@@ -306,7 +306,8 @@ func applyGachaCarryFusion(state *GachaGameState, intent GachaActionIntent, resu
 }
 
 func applyGachaCarryEffects(unit *gachaCombatUnit, state *GachaGameState, item GachaCarryItem) {
-	applyGachaCultivationEffect(unit, item.Effect.Stat, item.Effect.Value)
+	f := state.starFactors(unit.GirlID, state.Girls[unit.GirlID])
+	applyGachaCultivationEffect(unit, item.Effect.Stat, gemBonusRound(float64(item.Effect.Value)*f.B))
 	distinct := map[string]bool{}
 	for _, id := range state.Squad {
 		if own := state.Girls[id]; own != nil && own.Star > 0 && gachaCarry.Items[own.Carry].Set == item.Set {

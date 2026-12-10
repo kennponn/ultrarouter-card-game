@@ -37,7 +37,7 @@ function formationContext(element) {
     const root = picker ? element.closest('dialog') : document.getElementById('bounty-body');
     return {kind:'bounty',root,key:'bounty',teams:() => picker ? picker.teams : bountyUI.draft,
       allowed:() => !bountyUI.busy && bountyEditable() && bountyDraftCurrent() && (!picker || bountyUI.picker === picker),
-      commit:teams => { if (picker) {picker.teams=teams;bountyRenderPicker();} else {bountyUI.draft=teams;bountyUI.dirty=true;paintBounty();} }};
+      commit:teams => { if (picker) {picker.teams=teams;bountyRenderPicker();} else {bountyUI.draft=teams;bountyUI.dirty=true;bountyClearSelection();paintBounty();} }};
   }
   if (element.closest('#guildwar-body') && element.closest('[data-gw-edit],[data-gw-pick],[data-formation-bench="guildwar"]')) {
     const picker = element.closest('dialog') ? guildWarUI.picker : null;
@@ -187,7 +187,7 @@ document.addEventListener('pointermove',event=>{
     drag.ghost=drag.node.cloneNode(true);drag.ghost.classList.add('formation-ghost');drag.ghost.setAttribute('aria-hidden','true');
     drag.ghost.removeAttribute('id');drag.ghost.inert=true;
     drag.ghost.style.width=Math.min(130,drag.node.getBoundingClientRect().width||100)+'px';
-    (drag.node.closest('dialog[open]')||document.body).append(drag.ghost);
+    (drag.node.closest('dialog[open], #bounty-body')||document.body).append(drag.ghost);
     drag.scrollFrame=window.requestAnimationFrame(()=>scrollFormationDrag(drag));
   }
   drag.ghost.style.left=event.clientX+12+'px';drag.ghost.style.top=event.clientY+12+'px';
@@ -212,11 +212,12 @@ window.addEventListener('blur',cancelFormationDrag);
 
 let formationSelected = null;
 document.addEventListener('click',event=>{
-  if(performance.now()<formationClickUntil){
+  if(performance.now()<formationClickUntil && (!event.target.closest('#bounty-body') || event.target.closest(formationSourceSelector))){
     event.preventDefault();event.stopImmediatePropagation();return;
   }
   const reserve=event.target.closest('[data-formation-reserve]');
   if(reserve){
+    if(reserve.closest('#bounty-body'))return; // The arena handles both slot-first and reserve-first selection.
     if(startFormation(reserve,event,'selection')){formationSelected=formationDrag;formationDrag=null;toast('已选择伙伴，点击目标阵位上阵');}
     return;
   }

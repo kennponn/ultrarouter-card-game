@@ -149,7 +149,7 @@ test("late breakthroughs require four distinct chapter materials for each fixed 
 test("selected books quote a real multi-level gain, clamp at 150 and submit only material counts", async context => {
   const {view,state,document} = setup(context), own = state.girls.c01, calls = [];
   Object.assign(state.mats,{training_manual:1,field_notes:2,astral_treatise:10});
-  own.level = 149; own.exp = view.cardLevelCost(149)-601;
+  own.level = 149; own.exp = view.cardLevelCost(149)-630;
   assert.equal(view.cardLevelCost(0),100); assert.equal(view.cardLevelCost(120),49235); assert.equal(view.cardLevelCost(149),118400);
   view.Store.mutate = async (action,fields) => { calls.push([action,JSON.parse(JSON.stringify(fields))]); return null; };
   view.openWorkshop("c01","upgrade"); view.openUpgradePicker();
@@ -165,7 +165,7 @@ test("selected books quote a real multi-level gain, clamp at 150 and submit only
   document.querySelector("[data-feed-all]").click();
   assert.equal(document.querySelector('[data-upgrade-submit]').disabled,true);
   document.querySelector('[data-feed-all]').click();
-  assert.match(document.querySelector("[data-feed-preview]").textContent,/149 → Lv\.150.*601.*历练手记 ×1、斥候札记 ×1/);
+  assert.match(document.querySelector("[data-feed-preview]").textContent,/149 → Lv\.150.*630.*历练手记 ×1、斥候札记 ×1/);
   assert.doesNotMatch(document.querySelector("[data-feed-preview]").textContent,/星轨秘典/);
   document.querySelector('[data-feed-levels="1"]').click();
   assert.match(document.querySelector('[data-feed-preview]').textContent,/149 → Lv\.150.*历练手记 ×1、斥候札记 ×1/);
@@ -334,10 +334,10 @@ test("ordinary and advanced effort consume explicit materials, ignore old quota,
   state.mats.effort_stone = 100;
   assert.equal(view.trainingQuote("c01").batch,95);
   view.openWorkshop("c01","training"); view.selectTrainingPanel("effort"); view.selectEffortMaterial("effort_advanced");
-  assert.match(document.querySelector('[data-effort-material="effort_advanced"]').textContent,/每次 \+35–49.*315 金币/);
+  assert.match(document.querySelector('[data-effort-material="effort_advanced"]').textContent,/每次 \+36–50.*315 金币/);
   assert.equal(document.querySelector('[data-effort-material="effort_advanced"]').getAttribute('aria-pressed'),'true');
   const quote = view.trainingQuote("c01","effort_advanced");
-  assert.deepEqual(JSON.parse(JSON.stringify(quote.gain)),{raw:50,min:35,max:49}); assert.equal(quote.batch,4);
+  assert.deepEqual(JSON.parse(JSON.stringify(quote.gain)),{raw:50,min:36,max:50}); assert.equal(quote.batch,4);
   view.Store.mutate = async (action,fields) => {calls.push([action,JSON.parse(JSON.stringify(fields))]);return null;};
   await view.actTraining("effort_train_max");
   assert.deepEqual(calls,[["effort_train_max",{girl_id:"c01",item_id:"effort_advanced"}]]);
@@ -366,13 +366,13 @@ test("skill descriptions and exact next-rank coefficients remain visible, includ
   const {view,state,document} = setup(context);
   view.openWorkshop("c01","training"); view.selectTrainingPanel("skills");
   assert.match(document.querySelector('[data-skill-line="normal"] [data-skill-description]').textContent,/对单体造成100%攻击伤害/);
-  assert.match(document.querySelector('[data-skill-comparison="normal"]').textContent,/100%100.5%/);
+  assert.match(document.querySelector('[data-skill-comparison="normal"]').textContent,/100%100.51%/);
   state.girls.c01.awakening = 1; state.girls.c01.branch = "focus";
   view.paintWorkshop();
-  assert.match(document.querySelector('[data-skill-comparison="rage"]').textContent,/256%257.28%/);
+  assert.match(document.querySelector('[data-skill-comparison="rage"]').textContent,/256%257.31%/);
   state.girls.xs039 = {star:5,level:30,training:{skills:{rage:4,passive:3}}};
   view.openWorkshop("xs039","training"); view.selectTrainingPanel("skills");
-  assert.match(document.querySelector('[data-skill-comparison="rage"]').textContent,/163.2%164%.*275.4%276.75%.*必杀施放回怒01/);
+  assert.match(document.querySelector('[data-skill-comparison="rage"]').textContent,/163.97%164.96%.*276.7%278.37%.*必杀施放回怒01/);
   assert.match(document.querySelector('[data-skill-comparison="passive"]').textContent,/普攻额外回怒01.*3536/);
   assert.match(document.querySelector('.tr-fixed-skill').textContent,/必杀穿刺210%.*保持固定/);
   assert.match(document.querySelector('[data-skill-line="rage"] [data-skill-description]').textContent,/消耗1亮榫点/);

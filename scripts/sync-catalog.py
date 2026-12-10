@@ -132,11 +132,13 @@ def outputs(root=ROOT):
     result = {catalog_path: encode(catalog)+'\n', source_path: source}
     items_path = root/'backend/model/catalogs/gacha_items.json'
     items = read_json(items_path)
-    if 'ssr_choice_chest' in items['items']:
-        items['items']['ssr_choice_chest']['choice_chest']['choices'] = [
-            girl['id'] for girl in girls if girl['rarity'] == 'SSR' and 'world' not in girl.get('sources', [])
-        ]
-        result[items_path] = encode(items)+'\n'
+    for chest, rarity in [('s_choice_chest', 'S'), ('sr_choice_chest', 'SR'), ('ssr_choice_chest', 'SSR')]:
+        if chest in items['items']:
+            items['items'][chest]['choice_chest']['choices'] = [
+                girl['id'] for girl in girls if girl['rarity'] == rarity and
+                (rarity == 'SR' or 'world' not in girl.get('sources', []))
+            ]
+            result[items_path] = encode(items)+'\n'
     if 'cultivation_choice_chest' in items['items']:
         growth = {'skill_credit', 'effort_stone', 'effort_advanced', 'training_ink', 'break_seal', 'mat_r', 'mat_sr', 'mat_ssr', 'training_manual'}
         choices = [key for key, item in items['items'].items()

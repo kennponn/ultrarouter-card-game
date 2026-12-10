@@ -20,6 +20,7 @@ type GachaItemCategory struct {
 
 type GachaItemDesign struct {
 	ChoiceChest *GachaChoiceChestDesign `json:"choice_chest,omitempty"`
+	GoldValue   int                     `json:"gold_value,omitempty"`
 	Name        string                 `json:"name"`
 	Category    string                 `json:"category"`
 	Quality     string                 `json:"quality"`

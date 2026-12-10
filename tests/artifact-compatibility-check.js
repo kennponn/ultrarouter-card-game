@@ -62,45 +62,35 @@ test('expanded pools and icon mappings cover each new family without reusing old
  for(const id of ['cinder','verdant','tideglass','stormglass','nightprism','nova','bastion','flux'])assert.equal(manifest.sprites[id].sheet,'expansion');
  assert.ok(fs.statSync('assets/ui/items/expansion-icons.webp').size>0);
 });
-test('original repository families are unchanged and only expansion initial gem stats are tenfold',()=>{
+test('quality floors fix the player report and cross-slot initial inversions',()=>{
  const {api}=fixture();
- assert.deepEqual(Object.keys(profile.gems.families).filter(k=>profile.gems.families[k].basic_only).sort(),['amethyst','jade','ruby','sapphire','wind']);
- assert.deepEqual(Object.keys(profile.chips_v4.families).filter(k=>profile.chips_v4.families[k].basic_only).sort(),['aegis','edge','tempo']);
- for(const [family,f] of Object.entries(profile.gems.families))for(const q of profile.gems.qualities){
-  if(f.core&&['white','green','blue'].includes(q.id))continue;
-  const i=api.gemTemplate(family,q.id),flat=api.gemBonuses(i).flat;
-  for(const [stat,scale] of Object.entries(f.flat)){
-   const originalInitial=Math.floor(scale*10*q.base+1e-9);
-   assert.equal(flat[stat],originalInitial*(f.basic_only?1:10),`${family}/${q.id}/${stat}`);
-  }
- }
- for(const [old,fresh] of [['ruby','cinder'],['jade','verdant'],['sapphire','tideglass'],['wind','stormglass'],['amethyst','nightprism']]){
-  const oldItem=api.gemTemplate(old,'blue'),newItem=api.gemTemplate(fresh,'blue');
-  const oldInitial=api.gemBonuses(oldItem).flat,newInitial=api.gemBonuses(newItem).flat;
-  oldItem.level=newItem.level=150;
-  const oldGrown=api.gemBonuses(oldItem).flat,newGrown=api.gemBonuses(newItem).flat;
-  for(const stat of Object.keys(oldInitial))assert.equal(newGrown[stat]-newInitial[stat],oldGrown[stat]-oldInitial[stat],'level growth is unchanged');
- }
- const old=api.gemTemplate('ruby','red');old.level=150;assert.equal(api.gemBonuses(old).flat.atk,4495);
- const fresh=api.gemTemplate('cinder','red');assert.equal(api.gemBonuses(fresh).flat.atk,860);
- fresh.legacy=80;assert.equal(api.gemBonuses(fresh).flat.atk,880,'legacy compensation is not multiplied');
+ assert.equal(api.chipFlat(api.chipTemplate('regen','white',1)).atk,120);
+ assert.equal(api.chipFlat(api.chipTemplate('aegis','orange',1)).atk,720);
+ assert.equal(api.chipFlat(api.chipTemplate('aegis','green',6)).atk,121);
+ const ruby=api.gemTemplate('ruby','purple'),orbit=api.gemTemplate('orbit','gold');
+ ruby.level=orbit.level=150;ruby.rank=orbit.rank=60;
+ assert.ok(api.gemBonuses(orbit).flat.atk>api.gemBonuses(ruby).flat.atk);
+ const fresh=api.gemTemplate('cinder','red');fresh.legacy=80;
+ assert.equal(api.gemBonuses(fresh).flat.atk,880,'legacy credit remains additive');
 });
-test('all six chip slots multiply initial stats for every new family and preserve original growth',()=>{
+test('all families and slots keep every shared fixed stat strictly ordered by quality',()=>{
  const {api}=fixture();
- for(const [family,f] of Object.entries(profile.chips_v4.families))for(const q of profile.chips_v4.qualities){
-  if(f.core&&['white','green','blue'].includes(q.id))continue;
-  for(let slot=1;slot<=6;slot++){
-   const i=api.chipTemplate(family,q.id,slot),flat=api.chipFlat(i),original=api.chipFlat(api.chipTemplate('edge',q.id,slot));
-   for(const [stat,value] of Object.entries(original))assert.equal(flat[stat],value*(f.basic_only?1:10),`${family}/${q.id}/${slot}/${stat}`);
+ for(const [level,rank] of [[1,1],[2,1],[20,10],[75,35],[150,60]])for(const kind of ['gems','chips_v4']){
+  const r=profile[kind],ranges=[];
+  for(const [grade,q] of r.qualities.entries()){
+   const current={};
+   for(const [family,f] of Object.entries(r.families)){
+    if(f.core&&grade<3)continue;
+    for(let slot=1;slot<=(kind==='gems'?1:6);slot++){
+     const i={...(kind==='gems'?api.gemTemplate(family,q.id):api.chipTemplate(family,q.id,slot)),level,rank};
+     const flat=kind==='gems'?api.gemBonuses(i).flat:api.chipFlat(i);
+     for(const [stat,value] of Object.entries(flat)){current[stat]??={min:Infinity,max:-Infinity};current[stat].min=Math.min(current[stat].min,value);current[stat].max=Math.max(current[stat].max,value);}
+    }
+   }
+   ranges.push(current);
+   if(grade)for(const stat of Object.keys(current))if(ranges[grade-1][stat])assert.ok(current[stat].min>ranges[grade-1][stat].max,`${kind}/${q.id}/${level}/${rank}/${stat}`);
   }
  }
- const old=api.chipTemplate('edge','red',1),fresh=api.chipTemplate('nova','red',1);
- const oldInitial=api.chipFlat(old).atk,newInitial=api.chipFlat(fresh).atk;
- assert.equal(oldInitial,103);assert.equal(newInitial,1030);
- old.level=fresh.level=150;
- assert.equal(api.chipFlat(fresh).atk-newInitial,api.chipFlat(old).atk-oldInitial);
- old.rank=30;assert.equal(api.chipFlat(old).atk,8822);
- const speed=api.chipTemplate('tempo','red',6);speed.level=150;speed.rank=60;assert.equal(api.chipFlat(speed).spd,1);
 });
 test('campaign and tower equipment stats agree with the workshop for every expanded family',()=>{
  const {api}=fixture(),plain=v=>JSON.parse(JSON.stringify(v));
@@ -120,6 +110,26 @@ test('campaign and tower equipment stats agree with the workshop for every expan
    for(let slot=1;slot<=6;slot++)for(const [level,rank] of [[1,1],[20,10],[150,60]]){
     const item={...api.chipTemplate(family,q.id,slot),level,rank};
     assert.deepEqual(plain(rules.chipItem(item).flat),plain(api.chipFlat(item)),`${name}/${family}/${q.id}/${slot}/${level}/${rank}`);
+   }
+  }
+ }
+});
+test('fixed stats keep quality order at every level and every distinct rank multiplier',()=>{
+ const scope=vm.createContext({Store:{profile}});
+ const api=vm.runInContext(['gems','chips-v4'].map(n=>fs.readFileSync(scriptPath(n),'utf8')).join('\n;')+';({gemFixedStat,chipFixedStat})',scope);
+ for(const kind of ['gems','chips_v4']){
+  const gem=kind==='gems',r=profile[kind],scales={};
+  const fields=gem?Object.values(r.families).map(f=>f.flat):[{atk:1},{hp:4},{def:.65},{atk:.6,hp:2.4},{hp:2.4,def:.4},{atk:.5,hp:2,def:.33}];
+  for(const flat of fields)for(const [stat,scale] of Object.entries(flat))(scales[stat]??=new Set()).add(scale);
+  // Fixed stats use only floor(rank / 10) or floor(rank / 5), so these
+  // representatives cover every possible multiplier from rank 1 through 60.
+  const ranks=[1,...Array.from({length:60/(gem?10:5)},(_,n)=>(n+1)*(gem?10:5))];
+  for(let level=1;level<=150;level++)for(const rank of ranks)for(const [stat,values] of Object.entries(scales)){
+   let prior=-Infinity;
+   for(let grade=0;grade<r.qualities.length;grade++){
+    const current=[...values].map(scale=>(gem?api.gemFixedStat:api.chipFixedStat)(grade,level,rank,stat,scale));
+    assert.ok(Math.min(...current)>prior,`${kind}/${r.qualities[grade].id}/${level}/${rank}/${stat}`);
+    prior=Math.max(...current);
    }
   }
  }

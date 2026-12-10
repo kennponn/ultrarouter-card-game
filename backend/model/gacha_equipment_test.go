@@ -45,6 +45,8 @@ func TestGachaBoundEquipmentIntent(t *testing.T) {
 		assert.ErrorIs(t, model.ValidateGachaAction(equipmentIntent(action, "c01", "amulet")), model.ErrGachaIntent)
 	}
 	assert.ErrorIs(t, model.ValidateGachaAction(equipmentIntent("gear_grant", "c01", "head")), model.ErrGachaIntent)
+	assert.NoError(t, model.ValidateGachaAction(cultivationIntent("gear_auto_all", "c01")))
+	assert.ErrorIs(t, model.ValidateGachaAction(equipmentIntent("gear_auto_all", "c01", "head")), model.ErrGachaIntent)
 }
 
 func TestGachaBoundEquipmentSetTiersInBothCombatModes(t *testing.T) {
@@ -107,6 +109,33 @@ func TestGachaBoundEquipmentSetTiersInBothCombatModes(t *testing.T) {
 }
 
 func runGachaEquipmentMatrix(t *testing.T, now time.Time) {
+	t.Run("equipment_auto_all_shares_materials_caps_and_replays", func(t *testing.T) {
+		user := gachaUser(t)
+		state := gachaState(t, user.Id, now)
+		state.Captain.Level = 2
+		state.Mats["forge_ore"], state.Mats["gear_thread"], state.Mats["gear_plate"] = 7, 6, 10
+		seedGachaState(t, user.Id, state)
+		intent := cultivationIntent("gear_auto_all", "c01")
+		out, err := model.ApplyGachaAction(user.Id, intent, now)
+		require.NoError(t, err)
+		own := out.Save.Girls["c01"]
+		require.Equal(t, 2, own.WeaponLevel)
+		require.NotContains(t, own.Equipment, "weapon")
+		for slot, level := range map[string]int{"head": 1, "feet": 1, "hands": 2, "body": 1} {
+			require.Equal(t, level, own.Equipment[slot].Level, slot)
+		}
+		for _, id := range []string{"forge_ore", "gear_thread", "gear_plate"} {
+			require.Zero(t, out.Save.Mats[id], id)
+		}
+		require.Equal(t, 5, out.Save.Daily.CaptainLog.Progress["equipment"])
+		require.Equal(t, 1, out.Save.Daily.CaptainLog.Progress["outfit"])
+		retry, err := model.ApplyGachaAction(user.Id, intent, now)
+		require.NoError(t, err)
+		assertGachaWireEqual(t, out, retry)
+		intent.RequestID = uuid.NewString()
+		_, err = model.ApplyGachaAction(user.Id, intent, now)
+		require.ErrorIs(t, err, model.ErrGachaFunds)
+	})
 	t.Run("equipment_bound_slots_costs_auto_stars_and_legacy_weapon", func(t *testing.T) {
 		user := gachaUser(t)
 		profile, err := model.GetGachaProfile(user.Id, now)
