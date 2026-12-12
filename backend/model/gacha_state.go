@@ -43,23 +43,24 @@ type GachaOwnedGirl struct {
 	Equipment     map[string]GachaEquipmentPiece `json:"equipment,omitempty"`
 }
 type GachaGameDaily struct {
-	GoldDraws      int                `json:"gold_draws,omitempty"`
-	Adventure      *GachaAdventureDay `json:"adventure,omitempty"`
-	CaptainLog     *GachaCaptainDay   `json:"captain_log,omitempty"`
-	ArtifactFree   map[string]bool    `json:"artifact_free,omitempty"`
-	VoyageAttempts map[string]int     `json:"voyage_attempts,omitempty"`
-	Dispatch       *GachaDispatchDay  `json:"dispatch,omitempty"`
-	VigilMarks     map[string]int     `json:"vigil_marks,omitempty"`
-	EffortSpent    map[string]int     `json:"effort_spent,omitempty"`
-	SkillSpent     int                `json:"skill_spent,omitempty"`
-	Date           string             `json:"date"`
-	TokenGained    int                `json:"tokenGained"`
-	ShopBought     map[string]int     `json:"shopBought,omitempty"`
-	ArenaOpponents []int              `json:"arenaOpponents,omitempty"`
-	ArenaPlayed    int                `json:"arenaPlayed"`
-	GuildAttacked  bool               `json:"guild_attacked"`
-	GuildSupplied  bool               `json:"guild_supplied,omitempty"`
-	RelicRuns      int                `json:"relic_runs"`
+	GoldDraws       int                `json:"gold_draws,omitempty"`
+	Adventure       *GachaAdventureDay `json:"adventure,omitempty"`
+	CaptainLog      *GachaCaptainDay   `json:"captain_log,omitempty"`
+	ArtifactFree    map[string]bool    `json:"artifact_free,omitempty"`
+	VoyageAttempts  map[string]int     `json:"voyage_attempts,omitempty"`
+	VoyagePurchases map[string]int     `json:"voyage_purchases,omitempty"`
+	Dispatch        *GachaDispatchDay  `json:"dispatch,omitempty"`
+	VigilMarks      map[string]int     `json:"vigil_marks,omitempty"`
+	EffortSpent     map[string]int     `json:"effort_spent,omitempty"`
+	SkillSpent      int                `json:"skill_spent,omitempty"`
+	Date            string             `json:"date"`
+	TokenGained     int                `json:"tokenGained"`
+	ShopBought      map[string]int     `json:"shopBought,omitempty"`
+	ArenaOpponents  []int              `json:"arenaOpponents,omitempty"`
+	ArenaPlayed     int                `json:"arenaPlayed"`
+	GuildAttacked   bool               `json:"guild_attacked"`
+	GuildSupplied   bool               `json:"guild_supplied,omitempty"`
+	RelicRuns       int                `json:"relic_runs"`
 }
 type GachaPullHistory struct {
 	Name   string `json:"n"`

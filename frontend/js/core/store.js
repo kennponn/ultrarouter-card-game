@@ -377,10 +377,12 @@ const Store = {
       if (accepted && pending.body.action.startsWith("guild_") && this.profile) {
         this.profile.guild = d.guild || null;
       }
-      if (accepted && SITE_ACCOUNT && Number.isSafeInteger(d.exchange?.wallet_quota)) {
-        SITE_ACCOUNT.quota = d.exchange.wallet_quota;
-        if (this.profile) this.profile.quota = d.exchange.wallet_quota;
+      const balance = d.exchange?.wallet_quota ?? d.sweep?.wallet_quota;
+      if (accepted && SITE_ACCOUNT && Number.isSafeInteger(balance)) {
+        SITE_ACCOUNT.quota = balance;
+        if (this.profile) this.profile.quota = balance;
       }
+      if (accepted && this.profile && d.sweep?.today) this.profile.today = d.sweep.today;
       this.pendingAction = null;
       if (accepted && typeof playRewardReceipt === "function") {
         try { playRewardReceipt(pending.body.action, d, {previous, page:receiptPage}); } catch (_) { /* Presentation must not change an accepted receipt. */ }

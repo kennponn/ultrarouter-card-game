@@ -2024,7 +2024,7 @@ function stageQuotaReward(point) {
   const low = point.win_quota ?? legacy?.quota_min, high = point.win_quota ?? legacy?.quota_max;
   if (!(high > 0) || !(low >= 0)) return '';
   const amount = low === high ? `${high / SITE.quotaPerE} E` : `${low / SITE.quotaPerE}–${high / SITE.quotaPerE} E`;
-  const detail = low === high ? '手动挑战胜利后存入站点余额，可用于站点消费或兑换游戏代币。' : '一星通关的站点余额范围，二星加成 10%，三星加成 20%。';
+  const detail = low === high ? '结算时存入站点余额，可用于站点消费或兑换游戏代币。' : '一星通关的站点余额范围，二星加成 10%，三星加成 20%。';
   return stageItemReward('site',amount,'','站点额度',{detail});
 }
 
@@ -2089,9 +2089,9 @@ function bindStageRail(rail) {
 }
 
 let stageSkipPreference = {epoch:-1, skip:true};
-function stageLaunchHTML(point, voyage) {
+function stageLaunchHTML(point, voyage, sweep) {
   if (stageSkipPreference.epoch !== Store.sessionEpoch) stageSkipPreference = {epoch:Store.sessionEpoch, skip:true};
-  return `<div class="stage-launch"><button type="button" class="gbtn gbtn-primary" ${voyage ? `data-voy-start="${esc(point.id)}"` : 'id="stage-start"'}><span>挑战</span><small>${point.cost} 体力</small></button>
+  return `<div class="stage-launch${sweep ? ' has-sweep' : ''}">${sweep?.toggle || ''}<button type="button" class="gbtn gbtn-primary" ${voyage ? `data-voy-start="${esc(point.id)}"` : 'id="stage-start"'}><span>挑战</span><small>${point.cost} 体力</small></button>${sweep?.panel || ''}
     <label class="stage-skip"><input type="checkbox" data-stage-skip ${stageSkipPreference.skip ? 'checked' : ''}>跳过布阵</label>
     <p class="voy-gate" ${voyage ? '' : 'id="stage-rest-note"'} role="status"></p><div data-stage-prep hidden></div></div>`;
 }
@@ -2103,7 +2103,7 @@ function stageSquadHold(launch) {
 
 function bindStageChallenge(root, point, current, begin) {
   root.querySelectorAll('.stage-reward-rail').forEach(bindStageRail);
-  const launch = root.querySelector('.stage-launch'), start = launch.querySelector('button'), skip = launch.querySelector('[data-stage-skip]'), prep = launch.querySelector('[data-stage-prep]');
+  const launch = root.querySelector('.stage-launch'), start = launch.querySelector('[data-voy-start], #stage-start'), skip = launch.querySelector('[data-stage-skip]'), prep = launch.querySelector('[data-stage-prep]');
   const epoch = Store.sessionEpoch;
   skip.onchange = () => {
     if (!skip.isConnected || epoch !== Store.sessionEpoch || !current()) return;

@@ -178,7 +178,7 @@ func applyContractPreview(state *GachaGameState, in GachaActionIntent, out *Gach
 	snap := GachaRunSnapshot{Squad: ids, SquadSource: source, ContractSweep: *in.Enabled}
 	snapshotContractMembers(state, &point.GachaStage, &snap)
 	v := &GachaContractPreview{Day: *in.Choice, Revision: signed.Revision, Stage: point.ID, StageName: point.Name, Squad: ids, SquadSource: source, Sweep: *in.Enabled, Terms: map[string]GachaContractEstimate{}, Issues: dispatchEntryIssues(signed, &point.GachaStage, &snap)}
-	if v.Sweep && (!gachaDispatch.SweepReports || len(point.SweepPrize) == 0) {
+	if v.Sweep && (!gachaDispatch.SweepReports || !point.SweepEnabled) {
 		v.Issues = append(v.Issues, GachaContractIssue{Code: "SWEEP_UNSUPPORTED", Text: "本关不支持密约扫荡验算，请选择手动试算"})
 	} else if v.Sweep && (!state.Cleared[point.ID] || state.Stars[point.ID] != gachaMaxStars) {
 		v.Issues = append(v.Issues, GachaContractIssue{Code: "SWEEP_STARS", Text: "扫荡须先三星通关；可改为手动试算"})

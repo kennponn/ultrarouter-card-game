@@ -1,5 +1,5 @@
 {
-  "version": 2,
+  "version": 3,
   "tiers": [
     {"name":"启航","hp":100,"atk":100,"def":100},
     {"name":"整备","hp":108,"atk":106,"def":103},

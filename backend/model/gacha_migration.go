@@ -256,6 +256,7 @@ func simulateMigration(state *GachaGameState, stage GachaStage, seed [4]byte) (*
 			role = "deputy"
 		}
 		u, star := migrationEnemy(id, slot, stage.EnemyLv, role, state.starGrowthEnabled())
+		stage.difficulty.scaleEnemy(&u)
 		f := gachaStarGrowth("SR", star, 1, state.starGrowthEnabled())
 		enemies = append(enemies, map[string]any{"unit": u, "star": star, "normalTraining": float64(stage.EnemyLv*gachaTraining.SkillPool.NormalBPS) * f.A / 10000, "rageTraining": float64(stage.EnemyLv*gachaTraining.SkillPool.RageBPS) * f.A / 10000})
 	}

@@ -329,13 +329,29 @@ function voyageClickMap(event) {
 }
 
 function voyageRemaining(point) {
-  return point.daily_limit ? Math.max(0, point.daily_limit - (SAVE.daily.voyage_attempts?.[point.attempt_key||point.id] || 0)) : null;
+  return point.daily_limit ? Math.max(0, voyageAttemptLimit(point) - (SAVE.daily.voyage_attempts?.[point.attempt_key||point.id] || 0)) : null;
+}
+
+function voyageAttemptLimit(point) {
+  const packs = SAVE.daily.voyage_purchases?.[point.id] || 0;
+  return point.daily_limit + packs * (Store.profile.voyage.attempt_pack_size || 0);
+}
+
+function voyageAffordable(point) {
+  return Math.max(0, Math.min(Math.floor(SAVE.stamina / point.cost), voyageRemaining(point) ?? Infinity));
+}
+
+function voyageBurstRoom() {
+  const rules = Store.profile?.run_rules, activity = SAVE.activity;
+  const limit = rules?.burst_limit || 3;
+  if (!activity?.window_started_at || Store.serverNow() - activity.window_started_at >= rules?.burst_window_sec * 1000 || activity.starts >= limit) return limit;
+  return Math.max(0, limit - activity.starts);
 }
 
 function voyageSweepCredit(point) {
   const profile = Store.profile, rules = profile?.captain_rules;
-  const task = rules?.tasks?.find(entry => entry.id === "voyage");
-  const patrol = task?.points > 0 && rules.chests?.length ? `每成功扫荡一次，计入每日「${esc(task.name)}」一次；不计其他每日战斗任务。` : "此版本未提供扫荡计入每日巡航的规则，任务进度以服务器回执为准。";
+  const tasks = rules?.tasks?.filter(task => task.points > 0 && (task.id === 'voyage' || point.kind === 'resources' && task.id === 'supplies')) || [];
+  const patrol = tasks.length && rules.chests?.length ? `每次扫荡计入每日任务${tasks.map(task => `「${esc(task.name)}」`).join('、')}。` : '';
   const contract = point.kind === "resources" ? "资源航线不计限期委托。" : profile?.dispatch?.sweep_reports === true ? "已签主线委托时，服务器按当前编队逐场验战报；符合条款才计数，不凭历史三星计数。" : "当前服务器未提供扫荡委托战报，请手动出战。";
   return contract + patrol;
 }
@@ -349,34 +365,35 @@ function voyageContractStopControl(point) {
 function voyageDetail(id) {
   const point = voyageStage(id), context = voyageContext();
   if (!point || !context?.ids.includes(id)) return;
-  const gate = voyageGate(point), left = voyageRemaining(point), best = voyageTotal([id]), date = SAVE.daily.date;
+  const left = voyageRemaining(point), best = voyageTotal([id]), date = SAVE.daily.date;
   const drops = stageVictoryRewards(point);
   const milestone = (label, achieved, prizes) => prizes?.length ? `<span class="stage-milestone"><small>${label}${achieved ? ' · 已得' : ''}</small>${voyagePrizes(prizes)}</span>` : '';
   const bonuses = context.view.port === 'story' ? milestone('首胜',SAVE.cleared[id],context.book.first_clear) + milestone('首次三星',best === 3,context.book.first_three) : '';
-  const sweep = point.sweep_prize?.length ? `<details class="voy-sweep"><summary>三星扫荡</summary>
-    ${stageRewardRail(voyagePrizes([...point.sweep_prize,...(point.card_shard_drops || [])]),'每次扫荡奖励')}
-    <p>每次 ${point.cost} 体力${point.daily_limit ? '，扣 1 次挑战次数' : ''}。扫荡不发站点额度和首次通关奖励。</p>
-    ${voyageContractStopControl(point)}<div class="voy-sweep-buttons">${[1,3].map(n => `<button type="button" class="gbtn gbtn-sm" data-voy-sweep="${n}"><span>扫荡 ${n} 次 · ${point.cost*n} 体力</span></button>`).join('')}</div>
-    <small data-voy-sweep-status></small><details><summary>委托与每日任务</summary><p>${voyageSweepCredit(point)}</p></details></details>` : '';
+  const dynamic = point.sweep_enabled && !['hard','nightmare'].includes(point.kind);
+  const sweep = (point.sweep_enabled ?? point.sweep_prize?.length) ? {
+    toggle:`<button type="button" class="gbtn" data-voy-toggle aria-controls="voy-sweep-options" aria-expanded="false"><span>${best < 3 ? voyageIcon('lock') : ''} 扫荡 ▾</span></button>`,
+    panel:`<section id="voy-sweep-options" class="voy-sweep" hidden><div class="voy-sweep-buttons">${[1,3,...(dynamic ? ['max'] : [])].map(n=>`<button type="button" data-voy-sweep="${n}">${n === 'max' ? '' : `扫荡 ${n} 次 · ${point.cost*n} 体力`}</button>`).join('')}</div>
+      <small role="status" data-voy-sweep-status></small><button type="button" data-voy-cancel hidden>停止后续扫荡</button>${voyageContractStopControl(point)}
+      <details data-voy-receipt hidden><summary>本次扫荡结算明细</summary><p></p></details>
+      <details><summary>每次扫荡奖励与任务</summary>${stageRewardRail(point.sweep_enabled ? drops : voyagePrizes([...(point.sweep_prize || []),...(point.card_shard_drops || [])]),'每次扫荡奖励')}<p>${voyageSweepCredit(point)}</p></details></section>`
+  } : null;
   showModal(`<h3>${esc(point.name)}</h3><article class="voy-detail stage-brief" data-voy-detail="${esc(id)}">
-    <header><b>${esc(point.type)} · Lv.${point.enemyLv}</b><span aria-label="历史最佳 ${best} 星">最佳 ${starsHTML(best,13)}</span>${left !== null ? `<span data-voy-left>今日余 ${left}/${point.daily_limit} 次</span>` : ''}</header>
-    ${stageLaunchHTML(point,true)}${stageStarConditions(point)}
-    <h4>通关奖励</h4>${stageRewardRail(drops+bonuses,'通关奖励')}${sweep}
+    <header><b>${esc(point.type)} · Lv.${point.enemyLv}</b><span aria-label="历史最佳 ${best} 星">最佳 ${starsHTML(best,13)}</span>${left !== null ? `<span class="voy-attempts"><span data-voy-left></span>${point.attempt_purchase_price ? '<button type="button" data-voy-buy aria-label="购买本关挑战次数">＋</button>' : ''}</span>` : ''}</header>
+    ${stageLaunchHTML(point,true,sweep)}${stageStarConditions(point)}
+    <h4>通关奖励</h4>${stageRewardRail(drops+bonuses,'通关奖励')}
     ${typeof materialReturnButton === 'function' ? materialReturnButton() : ''}</article>`);
   const detail = document.querySelector('[data-voy-detail]');
   detail.dataset.voyDay = date;
   detail.dataset.voyEpoch = String(Store.sessionEpoch);
   bindStageChallenge(detail,point,() => voyageCurrentDetail(detail),stageId => { closeModal(); startBattle(stageId); });
-  detail.querySelectorAll("[data-voy-sweep]").forEach(button => { button.onclick = () => voyageSweep(detail, id, Number(button.dataset.voySweep)); });
-  if (point.extra_sweep_price && !gate && best === 3 && left === 0) {
-    const buy = document.createElement("button");
-    buy.type="button"; buy.className="gbtn gbtn-sm"; buy.dataset.voyPaid="";
-    const label = document.createElement("span");
-    label.textContent=`加扫 1 次 · ${point.extra_sweep_price} 代币 + ${point.cost} 体力`;
-    buy.append(label);
-    detail.querySelector(".voy-sweep-buttons").append(buy);
-    buy.onclick = () => voyageSweep(detail,id,1,true);
+  if (sweep) {
+    const toggle = detail.querySelector('[data-voy-toggle]'), panel = detail.querySelector('.voy-sweep');
+    toggle.onclick = () => { panel.hidden = !panel.hidden; toggle.setAttribute('aria-expanded', String(!panel.hidden)); };
+    panel.querySelectorAll('[data-voy-sweep]').forEach(button => { button.onclick = () => voyageSweep(detail, point, button); });
+    panel.querySelector('[data-voy-cancel]').onclick = () => { detail.dataset.stopSweep = '1'; };
   }
+  const buy = detail.querySelector('[data-voy-buy]');
+  if (buy) buy.onclick = () => voyageBuyAttempts(detail, point, buy);
   updateStageRunLimits();
   (detail.querySelector('[data-voy-start]:enabled') || document.querySelector('#modal-box .mb-close'))?.focus({preventScroll:true});
 }
@@ -393,41 +410,94 @@ function voyageUpdateRunButton(seconds, retry = false) {
   if (!dayStatus && detail.dataset.voyDay !== SAVE.daily.date) { voyageDetail(point.id); return; }
   const gate = voyageGate(point);
   const left = voyageRemaining(point), leftLabel = detail.querySelector("[data-voy-left]"), gateNote = detail.querySelector(".voy-gate");
-  if (leftLabel) leftLabel.textContent = dayStatus ? "今日次数待同步" : `今日余 ${left}/${point.daily_limit} 次`;
+  if (leftLabel) leftLabel.textContent = dayStatus ? "今日次数待同步" : `今日余 ${left}/${voyageAttemptLimit(point)} 次`;
   const reason = dayStatus || (gate ? `解锁条件：${gate}` : left === 0 ? "今日次数已用完，北京时间零点刷新" : seconds ? `连续挑战休整中，${seconds} 秒后可出战` : SAVE.stamina < point.cost ? "体力不足，可回港领取时段补给" : "");
   const formationStatus = stageSquadHold(button.closest('.stage-launch'));
-  button.disabled = !!(reason || formationStatus || Store.activeRun);
-  const paidButton=detail.querySelector("[data-voy-paid]");
-  if (paidButton) paidButton.disabled=!!(dayStatus || gate || seconds || Store.activeRun || Store.mutationBusy || SAVE.token < point.extra_sweep_price || SAVE.stamina < point.cost || left !== 0);
+  button.disabled = !!(reason || formationStatus || Store.activeRun || detail.dataset.sweeping);
+  const buy = detail.querySelector('[data-voy-buy]');
+  if (buy) {
+    const bought = SAVE.daily.voyage_purchases?.[point.id] || 0;
+    const exhausted = bought >= Store.profile.voyage.attempt_purchase_limit;
+    buy.disabled = !!(dayStatus || gate || exhausted || Store.mutationBusy || detail.dataset.sweeping);
+    buy.title = exhausted ? '本关今日购买已达上限' : `购买 ${Store.profile.voyage.attempt_pack_size} 次 · ${point.attempt_purchase_price*(bought+1)} 代币`;
+  }
   voyageDayNotice(gateNote, dayStatus);
   if (!dayStatus) gateNote.textContent = reason || formationStatus || (Store.activeRun ? '请先结算进行中的战斗' : '');
   const sweepStatus = detail.querySelector("[data-voy-sweep-status]");
   if (sweepStatus) {
-    const deny = dayStatus || (voyageTotal([point.id]) < 3 ? "本航点取得三星后可扫荡" : Store.activeRun ? "请先结算进行中的战斗" : reason);
+    const locked = voyageTotal([point.id]) < 3;
+    const toggle = detail.querySelector('[data-voy-toggle]');
+    if (toggle.disabled !== locked) toggle.firstElementChild.innerHTML = `${locked ? voyageIcon('lock') : ''} 扫荡 ▾`;
+    toggle.disabled = locked;
+    toggle.title = locked ? '本关取得三星后解锁扫荡' : '选择扫荡次数';
+    const deny = dayStatus || (locked ? toggle.title : Store.activeRun ? "请先结算进行中的战斗" : reason);
     detail.querySelectorAll("[data-voy-sweep]").forEach(control => {
-      const count = Number(control.dataset.voySweep);
-      control.disabled = !!deny || Store.mutationBusy || SAVE.stamina < point.cost * count || left !== null && left < count;
+      const dynamic = control.dataset.voySweep === 'max';
+      const count = dynamic ? voyageAffordable(point) : Number(control.dataset.voySweep);
+      if (dynamic) control.textContent = `按体力扫荡 ${count} 次 · ${point.cost*count} 体力`;
+      control.disabled = !!(deny || Store.mutationBusy || detail.dataset.sweeping) || count < 1 || count > voyageAffordable(point) || !dynamic && count > voyageBurstRoom();
     });
-    sweepStatus.textContent = deny || "";
+    if (!detail.dataset.sweeping) {
+      const restAhead = detail.querySelector('[data-voy-sweep="max"]') && voyageAffordable(point) > voyageBurstRoom();
+      sweepStatus.textContent = deny || (restAhead ? `本轮可扫荡 ${voyageBurstRoom()} 次，按体力扫荡将在休整后继续。` : '');
+    }
   }
 }
 
-async function voyageSweep(detail, id, count, paid = false) {
-  const button = detail.querySelector(paid ? "[data-voy-paid]" : `[data-voy-sweep="${count}"]`);
-  if (!button || !requireGame() || !voyageCurrentDetail(detail) || button.disabled) return;
-  const epoch = Store.sessionEpoch;
-  detail.querySelectorAll("[data-voy-sweep]").forEach(control => { control.disabled = true; });
+async function voyageBuyAttempts(detail, point, button) {
+  if (!voyageCurrentDetail(detail) || button.disabled || Store.mutationBusy) return;
+  const book = Store.profile.voyage, ordinal = (SAVE.daily.voyage_purchases?.[point.id] || 0) + 1;
+  const price = ordinal * point.attempt_purchase_price;
+  if (SAVE.token < price) return toast(`需要 ${price} 代币，当前有 ${SAVE.token}`);
+  if (!window.confirm(`花费 ${price} 代币，为「${point.name}」增加 ${book.attempt_pack_size} 次挑战？这是本关今日第 ${ordinal}/${book.attempt_purchase_limit} 次购买。`)) return;
   button.disabled = true;
-  const stop=detail.querySelector('[data-voy-contract-stop]');
-  const receipt = await Store.mutate("voyage_sweep", {item_id:id, count, choice:detail.dataset.voyDay, ...(paid ? {enabled:true} : {}), ...(stop ? {stop_on_contract:stop.checked} : {})});
-  if (epoch !== Store.sessionEpoch || !Store.ready()) return;
-  if (!receipt) { if (detail.isConnected) updateStageRunLimits(); return; }
-  renderTopbar();
-  if (document.body.dataset.page === "page-stage") {
-    renderStage();
-    if (detail.isConnected && !document.getElementById("modal-mask").classList.contains("hidden")) voyageDetail(id);
+  const result = await Store.mutate('voyage_attempt_buy', {item_id:point.id, count:ordinal, choice:detail.dataset.voyDay});
+  if (!voyageCurrentDetail(detail)) return;
+  if (result) { renderTopbar(); renderStage(); toast(result.drops?.join(' · ') || '挑战次数已增加'); }
+  else { await Store.refresh(); if (!voyageCurrentDetail(detail)) return; }
+  updateStageRunLimits();
+}
+
+async function voyageSweep(detail, point, button) {
+  if (!requireGame() || !voyageCurrentDetail(detail) || button.disabled || detail.dataset.sweeping || Store.mutationBusy) return;
+  const dynamic = button.dataset.voySweep === 'max';
+  const target = dynamic ? voyageAffordable(point) : Number(button.dataset.voySweep);
+  const stop = detail.querySelector('[data-voy-contract-stop]')?.checked;
+  const status = detail.querySelector('[data-voy-sweep-status]'), cancel = detail.querySelector('[data-voy-cancel]');
+  const breakdown = detail.querySelector('[data-voy-receipt]'), drops = new Map();
+  let done = 0;
+  detail.dataset.sweeping = '1';
+  cancel.hidden = !dynamic || target <= voyageBurstRoom();
+  try {
+    updateStageRunLimits();
+    while (done < target && voyageCurrentDetail(detail) && !detail.dataset.stopSweep) {
+      const seconds = gameRestSeconds();
+      if (seconds) {
+        if (!dynamic || !done) break;
+        status.textContent = `已扫荡 ${done}/${target} 次，休整 ${seconds} 秒后继续`;
+        await new Promise(resolve => setTimeout(resolve, 1000));
+        continue;
+      }
+      const count = dynamic ? Math.min(target-done, voyageAffordable(point), voyageBurstRoom()) : target;
+      if (count < 1 || Store.activeRun || Store.mutationBusy) break;
+      status.textContent = `正在扫荡 · ${done}/${target}`;
+      const receipt = await Store.mutate('voyage_sweep', {item_id:point.id, count, choice:detail.dataset.voyDay, ...(stop === undefined ? {} : {stop_on_contract:stop})});
+      if (!receipt || !voyageCurrentDetail(detail)) break;
+      done += receipt.sweep?.count ?? count;
+      for (const drop of receipt.drops || []) drops.set(drop, (drops.get(drop) || 0) + 1);
+      breakdown.querySelector('summary').textContent = `本次扫荡结算明细（${done} 次）`;
+      breakdown.querySelector('p').textContent = Array.from(drops, ([drop, times]) => times > 1 ? `${drop}（${times} 次）` : drop).join(' · ');
+      breakdown.hidden = !drops.size;
+      renderTopbar(); renderStage();
+      if (!receipt.sweep || receipt.sweep.count < count || stop && !voyageContractStopControl(point)) break;
+    }
+  } finally {
+    delete detail.dataset.sweeping; delete detail.dataset.stopSweep;
+    if (voyageCurrentDetail(detail)) {
+      cancel.hidden = true; updateStageRunLimits();
+      if (done) toast(`「${point.name}」已扫荡 ${done} 次`);
+    }
   }
-  toast((receipt.drops || []).join(" · ") || "扫荡已结算");
 }
 
 function voyageChest(id) {

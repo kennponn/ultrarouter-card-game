@@ -657,11 +657,14 @@ func applyGachaSkillTraining(unit *gachaCombatUnit, trained *GachaCardTraining, 
 	}
 	unit.girl.Skills.Normal.Mult *= 1 + normalBonus
 	boost := 1 + rageBonus
-	skill := &unit.girl.Skills.Skill
-	skill.Mult *= boost
-	skill.HealMult *= boost
-	skill.ShieldMult *= boost
-	skill.LowHPShield *= boost
+	for _, skill := range []*GachaSkill{&unit.girl.Skills.Skill, unit.baseRageSkill} {
+		if skill != nil {
+			skill.Mult *= boost
+			skill.HealMult *= boost
+			skill.ShieldMult *= boost
+			skill.LowHPShield *= boost
+		}
+	}
 	unit.castRefund = refund
 	unit.rageBonus += extra
 }

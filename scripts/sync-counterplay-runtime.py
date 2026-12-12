@@ -37,6 +37,8 @@ def sync():
                     scripts[i] = (ROOT/'backend/runtime/combat.js').read_text(encoding='utf-8')
                 elif text.startswith('/* Server-only campaign adapter.'):
                     scripts[i] = (ROOT/'backend/runtime/migration.js').read_text(encoding='utf-8')
+                elif text.startswith('/* Existing game awakening routes.'):
+                    scripts[i] = (ROOT/'backend/runtime/cultivation.js').read_text(encoding='utf-8')
             star_extension = (ROOT/'backend/runtime/star-growth.js').read_text(encoding='utf-8')
             scripts[:] = [s for s in scripts if not s.startswith('/* Server-owned enemy presets.')]
             scripts.insert(len(scripts)-1, star_extension)

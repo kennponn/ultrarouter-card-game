@@ -3,6 +3,7 @@ package model
 import (
 	"context"
 	"errors"
+	"math"
 	"strings"
 	"time"
 
@@ -114,66 +115,12 @@ func FinishGachaRun(userID int, runID string, abandon bool, now time.Time) (*Gac
 			}
 			if snapshot.RulesVersion >= gachaExperienceLootVersion {
 				settleGachaVigil(state, stage, &snapshot, &report, result)
-				if err := awardGachaExperienceMaterials(state, stage, result); err != nil {
-					return err
-				}
 			}
-			if snapshot.RulesVersion >= gachaMasteryLootVersion {
-				if err := awardGachaMasteryLoot(state, stage, result); err != nil {
-					return err
-				}
-			}
-			if snapshot.RulesVersion >= gachaEquipmentLootVersion {
-				if err := awardGachaEquipmentMaterials(state, stage, result); err != nil {
-					return err
-				}
-			}
-			if snapshot.RulesVersion >= gachaArtifactLootVersion {
-				if err := awardGachaArtifactTicket(state, stage, result); err != nil {
-					return err
-				}
-			}
-			if snapshot.RulesVersion >= gachaCultivationLootVersion {
-				if err := awardGachaCultivationLoot(state, stage, result); err != nil {
-					return err
-				}
-			}
-			if err := awardGachaGameRewards(state, stage, &snapshot, &report, result); err != nil {
+			if err := awardGachaLegacyLoot(tx, userID, state, stage, &snapshot, &report, daily, cardRate, result, now); err != nil {
 				return err
 			}
-			cardDrop, err := gachaChance(cardRate)
-			if err != nil {
-				return err
-			}
-			if cardDrop {
-				total := 0
-				for _, kind := range gachaCardKinds {
-					total += kind.Weight
-				}
-				roll, err := gachaRandom(total)
-				if err != nil {
-					return err
-				}
-				kind := gachaCardKinds[0]
-				for _, candidate := range gachaCardKinds {
-					if roll < candidate.Weight {
-						kind = candidate
-						break
-					}
-					roll -= candidate.Weight
-				}
-				id, err := uuid.NewRandom()
-				if err != nil {
-					return err
-				}
-				card := GachaCard{ID: "card_" + strings.ReplaceAll(id.String(), "-", ""), UserID: userID, Kind: kind.Kind, Name: kind.Name, Discount: kind.Discount, DurationMin: kind.DurationMin, Status: "stored", Stage: run.Stage, ObtainedAt: now.UnixMilli()}
-				if err := tx.Create(&card).Error; err != nil {
-					return err
-				}
-				run.CardID = card.ID
-				daily.Cards++
-				result.Card = gachaCardView(&card, now)
-				result.Drops = append(result.Drops, "倍率卡："+card.Name)
+			if result.Card != nil {
+				run.CardID = result.Card.ID
 			}
 			kind := "campaign"
 			if stage.RelicTier > 0 {
@@ -183,21 +130,9 @@ func FinishGachaRun(userID int, runID string, abandon bool, now time.Time) (*Gac
 		}
 		if result.Win && snapshot.Mode == "" && point != nil && point.WinQuota > 0 {
 			result.Quota = point.WinQuota
-			var user User
-			if err := lockForUpdate(tx).First(&user, userID).Error; err != nil {
+			if _, err := creditGachaVoyageQuota(tx, userID, daily, result.Quota); err != nil {
 				return err
 			}
-			if user.Status != common.UserStatusEnabled || user.Quota > common.MaxWalletQuota-result.Quota || user.Quota < -common.MaxWalletQuota {
-				return ErrGachaRunState
-			}
-			up := tx.Model(&User{}).Where("id = ? AND quota <= ?", userID, common.MaxWalletQuota-result.Quota).Update("quota", gorm.Expr("quota + ?", result.Quota))
-			if up.Error != nil {
-				return up.Error
-			}
-			if up.RowsAffected != 1 {
-				return ErrGachaConcurrent
-			}
-			daily.Quota += result.Quota
 			credited = result.Quota
 			result.Drops = append(result.Drops, "站点额度 +"+formatGachaQuota(result.Quota))
 		}
@@ -257,4 +192,88 @@ func SettleCompletedGachaRuns(ctx context.Context, now time.Time) error {
 		failure = errors.Join(failure, err)
 	}
 	return failure
+}
+
+func awardGachaLegacyLoot(tx *gorm.DB, userID int, state *GachaGameState, stage *GachaStage, snapshot *GachaRunSnapshot, report *GachaBattleReport, daily *GachaDaily, cardRate float64, result *GachaFinishResult, now time.Time) error {
+	if snapshot.RulesVersion >= gachaExperienceLootVersion {
+		if err := awardGachaExperienceMaterials(state, stage, result); err != nil {
+			return err
+		}
+	}
+	if snapshot.RulesVersion >= gachaMasteryLootVersion {
+		if err := awardGachaMasteryLoot(state, stage, result); err != nil {
+			return err
+		}
+	}
+	if snapshot.RulesVersion >= gachaEquipmentLootVersion {
+		if err := awardGachaEquipmentMaterials(state, stage, result); err != nil {
+			return err
+		}
+	}
+	if snapshot.RulesVersion >= gachaArtifactLootVersion {
+		if err := awardGachaArtifactTicket(state, stage, result); err != nil {
+			return err
+		}
+	}
+	if snapshot.RulesVersion >= gachaCultivationLootVersion {
+		if err := awardGachaCultivationLoot(state, stage, result); err != nil {
+			return err
+		}
+	}
+	if err := awardGachaGameRewards(state, stage, snapshot, report, result); err != nil {
+		return err
+	}
+	cardDrop, err := gachaChance(cardRate)
+	if err != nil {
+		return err
+	}
+	if cardDrop {
+		total := 0
+		for _, kind := range gachaCardKinds {
+			total += kind.Weight
+		}
+		roll, err := gachaRandom(total)
+		if err != nil {
+			return err
+		}
+		kind := gachaCardKinds[0]
+		for _, candidate := range gachaCardKinds {
+			if roll < candidate.Weight {
+				kind = candidate
+				break
+			}
+			roll -= candidate.Weight
+		}
+		id, err := uuid.NewRandom()
+		if err != nil {
+			return err
+		}
+		card := GachaCard{ID: "card_" + strings.ReplaceAll(id.String(), "-", ""), UserID: userID, Kind: kind.Kind, Name: kind.Name, Discount: kind.Discount, DurationMin: kind.DurationMin, Status: "stored", Stage: stage.ID, ObtainedAt: now.UnixMilli()}
+		if err := tx.Create(&card).Error; err != nil {
+			return err
+		}
+		daily.Cards++
+		result.Card = gachaCardView(&card, now)
+		result.Drops = append(result.Drops, "倍率卡："+card.Name)
+	}
+	return nil
+}
+
+func creditGachaVoyageQuota(tx *gorm.DB, userID int, daily *GachaDaily, amount int) (int, error) {
+	var user User
+	if err := lockForUpdate(tx).First(&user, userID).Error; err != nil {
+		return 0, err
+	}
+	if amount <= 0 || daily.Quota > math.MaxInt-amount || user.Status != common.UserStatusEnabled || user.Quota > common.MaxWalletQuota-amount || user.Quota < -common.MaxWalletQuota {
+		return 0, ErrGachaRunState
+	}
+	update := tx.Model(&User{}).Where("id = ? AND quota <= ?", userID, common.MaxWalletQuota-amount).Update("quota", gorm.Expr("quota + ?", amount))
+	if update.Error != nil {
+		return 0, update.Error
+	}
+	if update.RowsAffected != 1 {
+		return 0, ErrGachaConcurrent
+	}
+	daily.Quota += amount
+	return user.Quota + amount, nil
 }

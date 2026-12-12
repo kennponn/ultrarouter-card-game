@@ -84,6 +84,8 @@ func writeGachaError(c *gin.Context, err error) {
 		status, code, message = http.StatusConflict, "GACHA_STAGE_LOCKED", "尚未满足关卡的前置通关或船长等级条件"
 	case errors.Is(err, model.ErrGachaVoyageLimit):
 		status, code, message = http.StatusConflict, "GACHA_VOYAGE_LIMIT", "此航点的今日次数已用完，北京时间零点刷新"
+	case errors.Is(err, model.ErrGachaVoyagePurchase):
+		status, code, message = http.StatusConflict, "GACHA_VOYAGE_PURCHASE_CHANGED", "本关购买次数已更新，请重新确认价格"
 	case errors.Is(err, model.ErrGachaVoyageChest):
 		status, code, message = http.StatusConflict, "GACHA_VOYAGE_CHEST", "本档星箱已寄送或本章此难度星数不足，请查看副本与邮箱"
 	case errors.Is(err, model.ErrGachaSweepStars):

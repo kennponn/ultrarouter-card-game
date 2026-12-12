@@ -9,11 +9,12 @@ import (
 )
 
 type GachaAwakeningPreview struct {
-	GirlID    string     `json:"girl_id"`
-	Rank      int        `json:"rank"`
-	TrialRank int        `json:"trial_rank"`
-	Before    GachaSkill `json:"before"`
-	After     GachaSkill `json:"after"`
+	GirlID       string     `json:"girl_id"`
+	Rank         int        `json:"rank"`
+	TrialRank    int        `json:"trial_rank"`
+	Before       GachaSkill `json:"before"`
+	After        GachaSkill `json:"after"`
+	PreviousRank int        `json:"previous_rank"`
 }
 
 func validateTrialDiagnosis(in GachaActionIntent) error {
@@ -104,6 +105,7 @@ func applyAwakeningPreview(s *GachaGameState, in GachaActionIntent, out *GachaAc
 	}
 	girl := gachaGirl(id)
 	before := gachaAwakeningSkill(girl, defense.Girls[id])
+	previousRank, _ := selectedAwakening(defense.Girls[id])
 	defense.Girls[id].UseSecondary = false
 	defense.Girls[id].Awakening, defense.Girls[id].Branch = *in.Count, *in.Choice
 	after := gachaAwakeningSkill(girl, defense.Girls[id])
@@ -112,6 +114,6 @@ func applyAwakeningPreview(s *GachaGameState, in GachaActionIntent, out *GachaAc
 	if err != nil {
 		return err
 	}
-	out.ActivityBattle = &GachaActivityBattle{Name: fmt.Sprintf("试剑台 · %s · %d阶预演", after.Name, *in.Count), Mode: "awakening", Report: report, Drops: []string{"预演不消耗体力与契约印，不产出奖励、不登记活动；角色培养保持原样"}, Preview: &GachaAwakeningPreview{GirlID: id, Rank: *in.Count, TrialRank: trial, Before: before, After: after}}
+	out.ActivityBattle = &GachaActivityBattle{Name: fmt.Sprintf("试剑台 · %s · %d阶预演", after.Name, *in.Count), Mode: "awakening", Report: report, Drops: []string{"预演不消耗体力与契约印，不产出奖励、不登记活动；角色培养保持原样"}, Preview: &GachaAwakeningPreview{GirlID: id, Rank: *in.Count, TrialRank: trial, Before: before, After: after, PreviousRank: previousRank}}
 	return nil
 }

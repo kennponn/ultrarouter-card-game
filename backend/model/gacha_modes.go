@@ -55,12 +55,21 @@ type GachaWeeklyBossState struct {
 }
 
 type GachaGuildMember struct {
+	*GachaGuildMemberStats
 	LastSeenAt int64  `json:"last_seen_at,omitempty"`
 	Online     bool   `json:"online"`
 	UserID     int    `json:"user_id"`
 	Name       string `json:"name"`
 	Role       string `json:"role,omitempty"`
 	CanKick    bool   `json:"can_kick,omitempty"`
+}
+
+// Populated only on the public roster projection, never stored on the founder.
+type GachaGuildMemberStats struct {
+	Level        int    `json:"level"`
+	Power        int    `json:"power"`
+	Contribution int    `json:"contribution"`
+	PortraitID   string `json:"portrait_id,omitempty"`
 }
 
 // The founder's locked player row owns the roster and shared boss. Other players
@@ -467,7 +476,7 @@ func getGachaGuildView(tx *gorm.DB, userID int, state *GachaGameState, now time.
 		nextXP = guildLevelXP[level]
 	}
 	members := slices.Clone(owner.Members)
-	if err := guildMemberPresence(tx, members, now); err != nil {
+	if err := guildMemberProfiles(tx, members, owner.Code, now); err != nil {
 		return nil, err
 	}
 	for i := range members {

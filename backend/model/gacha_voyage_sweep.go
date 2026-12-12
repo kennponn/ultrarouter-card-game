@@ -3,43 +3,68 @@ package model
 import (
 	"errors"
 	"fmt"
-	"slices"
 	"time"
 
 	"gorm.io/gorm"
 )
 
 var (
-	ErrGachaSweepStars = errors.New("sweep requires a three-star clearance")
-	ErrGachaSweepDate  = errors.New("sweep day has changed")
-	ErrGachaSweepBurst = errors.New("sweep batch would cross the rest threshold")
+	ErrGachaVoyagePurchase = errors.New("voyage attempt purchase quote changed")
+	ErrGachaSweepStars     = errors.New("sweep requires a three-star clearance")
+	ErrGachaSweepDate      = errors.New("sweep day has changed")
+	ErrGachaSweepBurst     = errors.New("sweep batch would cross the rest threshold")
 )
 
-func gachaSweepPrizes(point *GachaVoyagePoint) []GachaVoyagePrize {
-	if point.RelicTier != 0 || !slices.Contains([]string{"story", "hard", "nightmare", "resources"}, point.Kind) {
-		return nil
-	}
-	if len(point.Prize) > 0 {
-		return slices.Clone(point.Prize)
-	}
-	if point.Kind == "story" {
-		return []GachaVoyagePrize{{"forge_ore", 2}, {"training_ink", 1}, {"effort_stone", 2}}
-	}
-	return nil
-}
-
 func validateGachaSweepIntent(intent GachaActionIntent) error {
-	if intent.ItemID == nil || intent.Count == nil || *intent.Count != 1 && *intent.Count != 3 || intent.Choice == nil || intent.Materials != nil || intent.GirlID != nil || intent.Squad != nil || intent.OpponentID != nil || intent.StakeE != nil || intent.QueueID != nil || intent.RoomID != nil || intent.Config != nil {
+	if intent.ItemID == nil || intent.Count == nil || intent.Choice == nil || intent.Enabled != nil || intent.Materials != nil || intent.GirlID != nil || intent.Squad != nil || intent.OpponentID != nil || intent.StakeE != nil || intent.QueueID != nil || intent.RoomID != nil || intent.Config != nil {
 		return ErrGachaIntent
 	}
 	if _, err := gachaCalendarDay(*intent.Choice); err != nil {
 		return ErrGachaIntent
 	}
-	if point := gachaVoyage.Stages[*intent.ItemID]; point == nil || len(point.SweepPrize) == 0 {
-		return ErrGachaIntent
-	} else if intent.Enabled != nil && (!*intent.Enabled || point.ExtraSweepPrice <= 0 || *intent.Count != 1) {
+	point, count := gachaVoyage.Stages[*intent.ItemID], *intent.Count
+	if point == nil || !point.SweepEnabled || count < 1 {
 		return ErrGachaIntent
 	}
+	if intent.Action == "voyage_attempt_buy" {
+		if point.AttemptPurchasePrice <= 0 || count > gachaVoyage.AttemptPurchaseLimit {
+			return ErrGachaIntent
+		}
+	} else if count > gachaBurstRunLimit || point.AttemptPurchasePrice > 0 && count != 1 && count != 3 {
+		return ErrGachaIntent
+	}
+	return nil
+}
+
+func gachaVoyageAttemptLimit(state *GachaGameState, point *GachaVoyagePoint) int {
+	if point.AttemptPurchasePrice <= 0 {
+		return point.DailyLimit
+	}
+	return point.DailyLimit + min(gachaVoyage.AttemptPurchaseLimit, max(0, state.Daily.VoyagePurchases[point.ID]))*gachaVoyage.AttemptPackSize
+}
+
+func buyGachaVoyageAttempts(state *GachaGameState, intent GachaActionIntent, result *GachaActionResult, now time.Time) error {
+	if *intent.Choice != state.Daily.Date || state.Daily.Date != gachaDay(now) {
+		return ErrGachaSweepDate
+	}
+	point := gachaVoyage.Stages[*intent.ItemID]
+	if err := checkGachaVoyagePoint(state, point); err != nil && !errors.Is(err, ErrGachaVoyageLimit) {
+		return err
+	}
+	ordinal := *intent.Count
+	if ordinal != state.Daily.VoyagePurchases[point.ID]+1 || ordinal > gachaVoyage.AttemptPurchaseLimit {
+		return ErrGachaVoyagePurchase
+	}
+	price := point.AttemptPurchasePrice * ordinal
+	if state.Token < price {
+		return ErrGachaFunds
+	}
+	if state.Daily.VoyagePurchases == nil {
+		state.Daily.VoyagePurchases = map[string]int{}
+	}
+	state.Token -= price
+	state.Daily.VoyagePurchases[point.ID] = ordinal
+	result.Drops = []string{fmt.Sprintf("%s挑战次数 +%d（消耗 %d 代币）", point.Name, gachaVoyage.AttemptPackSize, price)}
 	return nil
 }
 
@@ -61,7 +86,7 @@ func spendGachaVoyageAttempts(state *GachaGameState, point *GachaVoyagePoint, co
 	}
 	key := gachaVoyageAttemptKey(point)
 	used := state.Daily.VoyageAttempts[key]
-	if used < 0 || count < 1 || used > point.DailyLimit-count {
+	if used < 0 || count < 1 || used > gachaVoyageAttemptLimit(state, point)-count {
 		return ErrGachaVoyageLimit
 	}
 	if state.Daily.VoyageAttempts == nil {
@@ -76,16 +101,7 @@ func sweepGachaVoyage(tx *gorm.DB, userID int, state *GachaGameState, intent Gac
 		return ErrGachaSweepDate
 	}
 	point, count := gachaVoyage.Stages[*intent.ItemID], *intent.Count
-	paid := intent.Enabled != nil && *intent.Enabled
-	err := checkGachaVoyagePoint(state, point)
-	if paid {
-		if !errors.Is(err, ErrGachaVoyageLimit) {
-			return ErrGachaIntent
-		}
-		if state.Token < point.ExtraSweepPrice {
-			return ErrGachaFunds
-		}
-	} else if err != nil {
+	if err := checkGachaVoyagePoint(state, point); err != nil {
 		return err
 	}
 	if !state.Cleared[point.ID] || state.Stars[point.ID] != gachaMaxStars {
@@ -119,39 +135,56 @@ func sweepGachaVoyage(tx *gorm.DB, userID int, state *GachaGameState, intent Gac
 		}
 		notices = append(notices, fmt.Sprintf("密约已达成，执行%d/%d场；未执行场次不扣体力和次数、不发奖励", count, requested))
 	}
-	prizes := slices.Clone(point.SweepPrize)
-	seen := make(map[string]bool, len(prizes))
-	for index, prize := range prizes {
-		if seen[prize.Item] || prize.Amount < 1 || prize.Amount > gachaMaxResource/count {
-			return ErrGachaRunState
-		}
-		seen[prize.Item] = true
-		prizes[index].Amount *= count
-	}
-	if paid {
-		state.Token -= point.ExtraSweepPrice
-	} else if err := spendGachaVoyageAttempts(state, point, count); err != nil {
+	if err := spendGachaVoyageAttempts(state, point, count); err != nil {
 		return err
 	}
-	drops, err := grantGachaVoyagePrize(state, prizes)
+	daily, err := gachaDailyLocked(tx, userID, state.Daily.Date, now)
 	if err != nil {
 		return err
 	}
-	if len(point.CardShardDrops) > 0 {
-		cardDrops, err := awardGachaVoyageCardShards(state, point, count)
+	squad, _ := gachaResolvedSquad(state, "voyage")
+	snapshot := GachaRunSnapshot{Squad: squad, RulesVersion: gachaStaminaXPVersion, VoyageVersion: 1}
+	report := GachaBattleReport{Win: true, Stars: gachaMaxStars}
+	loot := GachaFinishResult{Win: true}
+	for range count {
+		if err := spendGachaStamina(state, point.Cost, now, &loot.Drops); err != nil {
+			return err
+		}
+		if len(point.Prize) > 0 {
+			if err := awardGachaDirectedLoot(state, point, &snapshot, &loot); err != nil {
+				return err
+			}
+		} else {
+			snapshot.MultiUsed = state.MultiOn && state.Multi > 0
+			if snapshot.MultiUsed {
+				state.Multi--
+				state.MultiOn = state.Multi > 0
+			}
+			if err := awardGachaLegacyLoot(tx, userID, state, &point.GachaStage, &snapshot, &report, daily, gachaStageCardRates[point.ID], &loot, now); err != nil {
+				return err
+			}
+		}
+	}
+	receipt := &GachaVoyageSweepReceipt{Count: count, Quota: point.WinQuota * count}
+	if receipt.Quota > 0 {
+		balance, err := creditGachaVoyageQuota(tx, userID, daily, receipt.Quota)
 		if err != nil {
 			return err
 		}
-		drops = append(drops, cardDrops...)
+		receipt.WalletQuota = &balance
+		loot.Drops = append(loot.Drops, "站点额度 +"+formatGachaQuota(receipt.Quota))
 	}
-	if err := spendGachaStamina(state, point.Cost*count, now, &drops); err != nil {
+	daily.Runs += count
+	if err := tx.Model(daily).Updates(map[string]any{"runs": daily.Runs, "cards": daily.Cards, "quota": daily.Quota, "updated_at": now.UnixMilli()}).Error; err != nil {
 		return err
 	}
+	receipt.Today = gachaDailyView(daily)
+	result.Sweep = receipt
 	state.Activity = budget.Activity
 	advanceGachaCaptainTaskBy(state, "voyage", count)
 	if point.Kind == "resources" {
 		advanceGachaCaptainTaskBy(state, "supplies", count)
 	}
-	result.Drops = append(drops, notices...)
+	result.Drops = append(loot.Drops, notices...)
 	return nil
 }

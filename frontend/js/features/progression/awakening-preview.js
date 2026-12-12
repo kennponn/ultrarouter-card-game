@@ -102,8 +102,10 @@ function awakeningPreviewComparison(preview){
   const labels={target:'目标',hits:'命中次数',mult:'伤害倍率',ignoreDefPct:'穿防百分比',ignoreSpDef:'特殊穿防',healMult:'治疗倍率',shieldMult:'护盾倍率',rageGain:'回怒',rageDrain:'减怒',stunChance:'控制概率',cleanse:'净化数量',shieldReflect:'反射比例',lowHPBonus:'低血增伤',lowHPShield:'低血护盾',dotPct:'持续伤害比例',dotCap:'持续伤害上限倍率',teamAtkUp:'全队攻击加成',defBreak:'削防',taunt:'嘲讽',extraTurn:'额外行动'};
   const targets={enemy:'单体敌人',allEnemies:'全体敌人',team:'全队',ally:'单体队友'};
   const value=(key,v)=>v===true?'是':v===false?'否':key==='target'?(targets[v]||String(v)):Number.isFinite(v)?String(Math.round(v*10000)/10000):String(v??0);
-  const rows=Object.entries(labels).filter(([key])=>(preview.before[key]??0)!==(preview.after[key]??0));
-  return `<section class="ws-paper"><h4>${esc(preview.before.name)} → ${esc(preview.after.name)} · ${preview.rank}阶预演</h4><table><thead><tr><th>技能项</th><th>当前</th><th>预演</th></tr></thead><tbody>${rows.map(([key,label])=>`<tr><td>${label}</td><td>${esc(value(key,preview.before[key]))}</td><td>${esc(value(key,preview.after[key]))}</td></tr>`).join('')||'<tr><td colspan="3">当前技能字段与预演相同</td></tr>'}</tbody></table><p>差异来自服务器技能定义；正式出战仍使用已培养的分支和阶位。</p></section>`;
+  const before=preview.previous_rank===0 ? {} : preview.before;
+  const girl=GIRLS.find(card=>card.id===preview.girl_id), base=girl?.skills && growthRageDefinition(girl);
+  const rows=Object.entries(labels).filter(([key])=>(before[key]??0)!==(preview.after[key]??0));
+  return `<section class="ws-paper">${base ? `<h4>原怒气技 · ${esc(base.name)}</h4><p>${esc(base.desc || '')}</p>` : ''}<h4>追加觉醒效果 · ${esc(preview.after.name)} · ${preview.rank}阶</h4><table><thead><tr><th>技能项</th><th>当前追加效果</th><th>预演追加效果</th></tr></thead><tbody>${rows.map(([key,label])=>`<tr><td>${label}</td><td>${esc(value(key,before[key]))}</td><td>${esc(value(key,preview.after[key]))}</td></tr>`).join('')||'<tr><td colspan="3">当前分支与预演效果相同</td></tr>'}</tbody></table></section>`;
 }
 async function startAwakeningPreview(id){
   if(awakeningPreviewPending(id)||!Store.ready())return;

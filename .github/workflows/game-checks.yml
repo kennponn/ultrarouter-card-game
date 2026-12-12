@@ -47,6 +47,8 @@ jobs:
           git diff --name-only -z "$base...HEAD" | python -c 'import json,sys; json.dump([p for p in sys.stdin.read().split("\0") if p],sys.stdout)' > "$RUNNER_TEMP/ui-changes.json"
       - name: Verify changed source and preview boundaries
         run: python scripts/test-release.py --files "$RUNNER_TEMP/ui-changes.json"
+      - name: Pull UI test image with bounded retries
+        run: sh scripts/pull-ci-image.sh node:24-bookworm-slim
       - name: Run affected UI checks under the hard CPU quota
         env:
           FULL_UI: ${{ inputs.full_ui || false }}
@@ -62,7 +64,7 @@ jobs:
     timeout-minutes: 150
     env:
       GACHA_REVIEW_BASELINE: ${{ inputs.review_baseline || '' }}
-      GACHA_REVIEW_TEST_FILTER: '^(TestGachaAuthorityDatabaseMatrix|TestGachaIntentDecoder|TestGachaFixedVoyageShards|TestGachaFixedVoyageShardFailureDoesNotGrant|TestGachaEveryHardNightmareStageAwardsFarmableCardShards|TestGachaHighSeasProgressionAndCardSources|TestGachaMobileUIMaintenanceMail.*|TestGachaRedeemCodeLengthAndCatalogLookup|TestChoiceChest.*|TestGachaSignedGift.*|TestGachaChoiceSupply.*|TestGachaOneTimeGift.*)$'
+      GACHA_REVIEW_TEST_FILTER: '^(TestGachaAuthorityDatabaseMatrix|TestGachaIntentDecoder|TestGachaFixedVoyageShards|TestGachaFixedVoyageShardFailureDoesNotGrant|TestGachaEveryHardNightmareStageAwardsFarmableCardShards|TestGachaHighSeasProgressionAndCardSources|TestGachaMobileUIMaintenanceMail.*|TestGachaRedeemCodeLengthAndCatalogLookup|TestChoiceChest.*|TestGachaSignedGift.*|TestGachaChoiceSupply.*|TestGachaOneTimeGift.*|TestGachaRevokedOneTimeGiftCode.*)$'
     steps:
       - uses: actions/checkout@v4
         with:
@@ -80,6 +82,8 @@ jobs:
             git fetch --no-tags origin "$GACHA_REVIEW_BASELINE"
             git cat-file -e "$GACHA_REVIEW_BASELINE^{commit}"
           fi
+      - name: Pull database test image with bounded retries
+        run: sh scripts/pull-ci-image.sh ubuntu:24.04
       - name: Run real three-engine databases, fixed rewards and same-database upgrades
         run: |
           mkdir "$RUNNER_TEMP/game-evidence"

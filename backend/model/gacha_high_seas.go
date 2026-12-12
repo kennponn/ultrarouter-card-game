@@ -229,7 +229,7 @@ func configureVoyageRewards(book *GachaVoyageCatalog) {
 				if tier > 0 {
 					point.WinQuota = 2 * GachaArenaQuotaPerE
 					point.DailyLimit = 3
-					point.ExtraSweepPrice = []int{0, 25, 40}[tier]
+					point.AttemptPurchasePrice = 20
 				}
 				if tier == 0 {
 					point.ShardSR, point.ShardSSR = 0, 0

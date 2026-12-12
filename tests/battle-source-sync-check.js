@@ -69,11 +69,24 @@ test('paid awakening routes cast the native branch and retain the original sourc
   for(const [id,branch]of [['xs238','mirror'],['xs271','rally'],['xs078','sweep']]){
     const a=row(h,id,0,'ally',{awakening:3,branch,maxHp:50000,hp:20000}),b=row(h,'c06',1,'ally',{maxHp:50000,hp:10000}),e=row(h,'c01',0,'enemy',{maxHp:500000,hp:500000,atk:10000});
     const skill={...catalog.GIRLS.find(c=>c.id===id).cultivationSkill,name:'本地觉醒验证',target:branch==='sweep'?'allEnemies':'team',mult:1.2,healMult:1,shieldMult:1,shieldReflect:branch==='mirror'?.5:0,teamAtkUp:branch==='rally'?35:0,rageGain:branch==='rally'?20:0,buffTurns:2,cleanse:1,dotPct:branch==='sweep'?.02:0,dotCap:1};
-    a.skills={skill,normal:{mult:1}};
-    const result=h.FrostNativeBattle.simulate(request([a,b],[e],{roundLimit:3}));valid(result);
-    assert(result.report.events.some(x=>x.src==='a0'&&x.skill_key==='awakening:'+branch),id+': '+JSON.stringify(result.report.events.filter(x=>x.src==='a0').map(x=>({kind:x.kind,key:x.skill_key,skill:x.skill_name,rage:x.units.find(u=>u.uid==='a0')?.rage}))));
+    a.awakeningSkill=skill;
+    const result=h.FrostNativeBattle.simulate(request([a,b],[e],{roundLimit:12}));valid(result);
+    const cast=result.report.events.find(x=>x.src==='a0'&&x.skill_name?.includes(' · 本地觉醒验证'));
+    assert.ok(cast,id);assert.ok(cast.skill_key==='ultimate'||cast.skill_key.endsWith('-skill-2'));
     assert(h.FrostRoster.getCard(id).combatProfile);
     if(branch==='rally')assert(result.report.events.some(x=>x.targets.some(t=>t.rage_delta>0)));
+  }
+});
+test('an awakened legacy rage skill keeps its 300% hit and three-turn defense break on both branches',()=>{
+  const h=context();
+  for (const branch of ['focus','sweep']) {
+    const a=row(h,'c19',0,'ally',{awakening:2,branch,spd:300}), e=row(h,'c06',0,'enemy',{hp:90000,maxHp:90000});
+    a.skills={normal:{mult:1},skill:{name:'破甲斩',mult:3,target:'enemy',defBreak:30,defBreakTurns:3}};
+    const base=h.FrostNativeBattle.simulate(request([a],[e],{roundLimit:1})).report.events.find(x=>x.src==='a0'&&x.skill);
+    a.awakeningSkill={name:branch,target:branch==='focus'?'enemy':'allEnemies',mult:.8};
+    const cast=h.FrostNativeBattle.simulate(request([a],[e],{roundLimit:1})).report.events.find(x=>x.src==='a0'&&x.skill);
+    assert.equal(cast.skill_name,'破甲斩 · '+branch);assert.equal(cast.targets[0].damage,base.targets[0].damage);assert.equal(cast.targets.length,2);
+    const target=cast.units.find(u=>u.uid==='e0');assert.equal(target.defBreak,30);assert.equal(target.defBreakT,3);
   }
 });
 test('source opening rage combines with server rage once and is not granted again in carried battles',()=>{

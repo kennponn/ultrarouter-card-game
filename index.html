@@ -6,6 +6,7 @@
 <title>星霜少女</title>
 <style>html[data-starting-image-cache] body { display: none }</style>
 <script src="frontend/js/core/image-cache.js?v=d5cfbe942369"></script>
+<script src="frontend/js/core/viewport.js?v=7b18d7ee7f1f"></script>
 <link rel="stylesheet" href="frontend/css/base/tokens.css?v=dcb97c8e84b6">
 <link rel="stylesheet" href="frontend/css/base/style.css?v=077e328dfc21">
 <link rel="stylesheet" href="frontend/css/base/components.css?v=ebb2ef2edd26">
@@ -34,7 +35,7 @@
 <link rel="stylesheet" href="frontend/css/features/adventure-reference.css?v=b10e5e23515f">
 <link rel="stylesheet" href="frontend/css/features/resource-menu.css?v=49b6949af564">
 <link rel="stylesheet" href="frontend/css/features/tower-scene.css?v=323b8662dc81">
-<link rel="stylesheet" href="frontend/css/features/optimization.css?v=f33ffc459716">
+<link rel="stylesheet" href="frontend/css/features/optimization.css?v=80dcbae7343f">
 <link rel="stylesheet" href="frontend/css/features/competition-shell.css?v=1e7a958876db">
 <link rel="stylesheet" href="frontend/css/layout/graphic-ui.css?v=d161f26024b6">
 <link rel="stylesheet" href="frontend/css/features/artifacts-ui.css?v=6b4a628d7bdd">
@@ -56,11 +57,16 @@
   <link rel="stylesheet" href="frontend/css/features/cultivation-sanctum.css?v=5dc46768335d">
   <link rel="stylesheet" href="frontend/css/features/tower-replica.css?v=5485b6780aad">
   <link rel="stylesheet" href="frontend/css/features/three-module-integration.css?v=d542541ab6b6">
-  <link rel="stylesheet" href="frontend/css/layout/responsive.css?v=c947dcf59d8f">
+  <link rel="stylesheet" href="frontend/css/layout/responsive.css?v=df93d57be7d0">
   <link rel="stylesheet" href="frontend/css/features/bounty-reference.css?v=2c4317cd1bda">
   <link rel="stylesheet" href="frontend/css/features/market-reference.css?v=b3d06a1d73f1">
 </head>
 <body>
+
+<div id="landscape-controls" hidden>
+  <span>横屏畅玩</span>
+  <button id="landscape-fullscreen" type="button">点此全屏</button>
+</div>
 
 <!-- 登录校验层：确认站点账号与数据库档案后自动进入 -->
 <div id="title-screen">
@@ -705,12 +711,12 @@
 </div>
 
 <script src="frontend/js/core/config.js?v=ace06dba32b9"></script>
-<script src="frontend/js/core/store.js?v=9748fec9caa5"></script>
+<script src="frontend/js/core/store.js?v=e4b30f983062"></script>
 <script src="frontend/js/data/data.js?v=fa5cec63c971"></script>
 <script src="frontend/js/data/migration.js?v=c62d6a3659a0"></script>
 <script src="frontend/js/data/monster-sequences.js?v=6e7beeb1b534"></script>
 <script src="frontend/js/features/voyage/migration-ui.js?v=cf4e379ccdc2"></script>
-<script src="frontend/js/shared/ui.js?v=95ee975193bd"></script>
+<script src="frontend/js/shared/ui.js?v=e65fc2a51002"></script>
 <script src="frontend/js/shared/ui-sequences.js?v=156fefa56fb5"></script>
 <script src="frontend/js/shared/sunlit-art.js?v=a317b22ecf79"></script>
 <script src="frontend/js/shared/item-icon-data.js?v=476370b853f6"></script>
@@ -723,20 +729,20 @@
 <script src="frontend/js/features/economy/market-view.js?v=91b5f16894db"></script>
 <script src="frontend/js/features/economy/market.js?v=88c2bdad1a80"></script>
 <script src="frontend/js/features/arena/ladder.js?v=820fdec071cd"></script>
-<script src="frontend/js/features/progression/progression.js?v=74427a0dca66"></script>
-<script src="frontend/js/features/progression/awakening-preview.js?v=4d36024b2311"></script>
+<script src="frontend/js/features/progression/progression.js?v=6a19df96b941"></script>
+<script src="frontend/js/features/progression/awakening-preview.js?v=b36d0e26427a"></script>
 <script src="frontend/js/features/progression/dual-wings.js?v=a16617e3a430"></script>
 <script src="frontend/js/features/progression/friends.js?v=c4c89246424f"></script>
 <script src="frontend/js/features/progression/gems.js?v=6132f920aefa"></script>
 <script src="frontend/js/features/progression/chips-v4.js?v=0dd07825ae68"></script>
 <script src="frontend/js/features/progression/curios.js?v=37a5fcb7c057"></script>
 <script src="frontend/js/features/progression/atelier.js?v=b35c9acea693"></script>
-<script src="frontend/js/features/progression/training.js?v=d22092ba21b7"></script>
+<script src="frontend/js/features/progression/training.js?v=30fc8db1add5"></script>
 <script src="frontend/js/features/progression/experience.js?v=fa9c6f38bb80"></script>
 <script src="frontend/js/features/progression/vigil.js?v=8c5cfbc26647"></script>
 <script src="frontend/js/features/activities/cases.js?v=46195cf717df"></script>
 <script src="frontend/js/features/activities/cipher.js?v=2057b054c698"></script>
-<script src="frontend/js/features/activities/dispatch.js?v=6f85596bd2e5"></script>
+<script src="frontend/js/features/activities/dispatch.js?v=3be180337595"></script>
 <script src="frontend/js/features/progression/carry.js?v=1bbf905ecf90"></script>
 <script src="frontend/js/features/activities/world.js?v=0fd8dfa317ed"></script>
 <script src="frontend/js/features/progression/workshop.js?v=3207df4dd7fd"></script>
@@ -749,9 +755,9 @@
 <script src="frontend/js/features/activities/festival.js?v=42334318b4a9"></script>
 <script src="frontend/js/features/harbor/captain.js?v=0f923a90daeb"></script>
 <script src="frontend/js/features/voyage/voyage-map.js?v=3774258df87e"></script>
-<script src="frontend/js/features/voyage/voyage.js?v=0733c0c3a451"></script>
+<script src="frontend/js/features/voyage/voyage.js?v=6e402f3e655e"></script>
 <script src="frontend/js/features/rankings/rankings.js?v=76b600c17d6e"></script>
-<script src="frontend/js/features/harbor/fleet.js?v=9e340c1c465b"></script>
+<script src="frontend/js/features/harbor/fleet.js?v=fbfb1003ce70"></script>
 <script src="frontend/js/features/harbor/mail.js?v=84933dccdff0"></script>
 <script src="frontend/js/features/collection/card-exchange.js?v=f21e2d0bf122"></script>
 <script src="frontend/js/features/activities/adventure.js?v=113ece9b7e52"></script>

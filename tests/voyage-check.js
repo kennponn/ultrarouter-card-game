@@ -211,7 +211,7 @@ test("uncleared stars cannot appear in totals or enable sweeps, and all prerequi
 test("sweeps require three stars, available attempts and stamina and submit only the dated server intent", async context => {
   const {save,api,find,calls} = voyageHarness(context);
   save.cleared.s1=true; save.cleared.res_manifest=true; save.stars.res_manifest=2; api.openVoyage("resources","res_manifest");
-  assert.equal(find('[data-voy-sweep="1"]').disabled,true); assert.match(find(".voy-sweep").textContent,/不发站点额度/);
+  assert.equal(find('[data-voy-sweep="1"]').disabled,true); assert.ok(find("[data-voy-toggle] [data-art=lock]")); assert.ok(find("[data-voy-toggle]").disabled);
   save.stars.res_manifest=3; save.stamina=12; api.openVoyage("resources","res_manifest"); assert.equal(find('[data-voy-sweep="1"]').disabled,false); assert.equal(find('[data-voy-sweep="3"]').disabled,true);
   save.stamina=120; save.daily.voyage_attempts.res_manifest=1; api.openVoyage("resources","res_manifest"); assert.equal(find('[data-voy-sweep="3"]').disabled,true);
   save.daily.voyage_attempts.res_manifest=0; api.Store.activeRun={id:"in_progress"}; api.openVoyage("resources","res_manifest"); assert.equal(find('[data-voy-sweep="1"]').disabled,true);
@@ -237,41 +237,39 @@ test("signed contracts default to stopping when complete and disclose the full-b
   assert.equal(save.stamina,120);
 });
 
-test("exhausted hard stages show an explicit paid sweep price and send server consent only when funded", async context => {
-  const {save,book,api,find,calls} = voyageHarness(context);
-  Object.assign(book.stages.v1h1,{cost:10,daily_limit:3,extra_sweep_price:25});
-  save.captain.level=60; save.cleared.v1h1=true; save.stars.v1h1=3;
-  save.daily.voyage_attempts.v1h1=3; save.token=24;
+test("hard stage packs quote the next price, confirm once and keep daily attempts separate", async context => {
+  const {dom,save,book,api,find,calls}=voyageHarness(context);
+  Object.assign(book,{attempt_pack_size:3,attempt_purchase_limit:10});
+  Object.assign(book.stages.v1h1,{cost:10,daily_limit:3,attempt_purchase_price:20,sweep_enabled:true});
+  save.captain.level=60; save.cleared.v1h1=true; save.stars.v1h1=3; save.token=100; save.stamina=0;
+  save.daily.voyage_attempts.v1h1=3; api.Store.refresh=async()=>null;
   find('[data-voy-mode="hard"]').click(); find('[data-voy-point="v1h1"]').click();
-  assert.equal(find('[data-voy-start]').disabled,true);
-  assert.equal(find('[data-voy-sweep="1"]').disabled,true);
-  assert.match(find('[data-voy-paid]').textContent,/25 代币 \+ 10 体力/);
-  assert.equal(find('[data-voy-paid]').disabled,true);
-  await find('[data-voy-paid]').onclick(); assert.deepEqual(calls,[]);
-  save.token=25; save.stamina=9; api.updateStageRunLimits();
-  assert.equal(find('[data-voy-paid]').disabled,true);
-  save.stamina=10; api.Store.activeRun={id:"pending"}; api.updateStageRunLimits();
-  assert.equal(find('[data-voy-paid]').disabled,true);
-  api.Store.activeRun=null; api.updateStageRunLimits();
-  assert.equal(find('[data-voy-paid]').disabled,false);
-  await find('[data-voy-paid]').onclick();
-  assert.deepEqual(calls,[["voyage_sweep",{item_id:"v1h1",count:1,choice:"2026-11-27",enabled:true}]]);
-  assert.equal(save.token,25); assert.equal(save.stamina,10); assert.equal(save.daily.voyage_attempts.v1h1,3);
+  assert.equal(find('[data-voy-sweep="max"]'),null); assert.equal(find('[data-voy-toggle] [data-art=lock]'),null);
+  const buy=find('[data-voy-buy]');assert.match(find('[data-voy-left]').textContent,/0\/3/);
+  const messages=[];dom.window.confirm=text=>{messages.push(text);return false;};
+  await buy.onclick();assert.deepEqual(calls,[]);assert.match(messages[0],/20 代币.*3 次/);
+  dom.window.confirm=()=>true;await buy.onclick();assert.deepEqual(calls,[['voyage_attempt_buy',{item_id:'v1h1',count:1,choice:'2026-11-27'}]]);
+  save.daily.voyage_purchases={v1h1:1};api.updateStageRunLimits();assert.match(buy.title,/40 代币/);assert.match(find('[data-voy-left]').textContent,/3\/6/);
+  save.daily.voyage_purchases.v1h1=10;api.updateStageRunLimits();assert.ok(buy.disabled);
+  save.daily.voyage_purchases.v1h1=1;api.updateStageRunLimits();api.Store.serverNow=()=>Date.parse('2026-11-27T16:00:00Z');await buy.onclick();assert.equal(calls.length,1);
 });
 
-test("paid sweeps disappear while free attempts remain and a stale midnight button cannot charge", async context => {
-  const {save,book,api,find,calls} = voyageHarness(context);
-  Object.assign(book.stages.v1h1,{cost:10,daily_limit:3,extra_sweep_price:25});
-  save.captain.level=60; save.cleared.v1h1=true; save.stars.v1h1=3; save.token=100;
-  save.daily.voyage_attempts.v1h1=2;
-  find('[data-voy-mode="hard"]').click(); find('[data-voy-point="v1h1"]').click();
-  assert.equal(find('[data-voy-paid]'),null); assert.equal(find('[data-voy-sweep="1"]').disabled,false);
-  api.closeOnly(); save.daily.voyage_attempts.v1h1=3; find('[data-voy-point="v1h1"]').click();
-  const paid=find('[data-voy-paid]'); assert.equal(paid.disabled,false);
-  api.Store.serverNow=()=>Date.parse("2026-11-27T16:00:00Z");
-  api.Store.refresh=async()=>{throw Error("offline")};
-  await paid.onclick(); await new Promise(done=>setImmediate(done));
-  assert.deepEqual(calls,[]); assert.equal(save.token,100); assert.equal(paid.disabled,true);
+test("story dropdown sits left of challenge and sweeps the affordable count across a rest window", async context => {
+  const {dom,save,book,api,find,calls}=voyageHarness(context);
+  const point=book.stages.s1;point.sweep_enabled=true;point.cost=5;
+  save.cleared.s1=true;save.stars.s1=3;save.stamina=35;
+  const clock=api.Store.serverNow();let now=clock;
+  api.Store.serverNow=()=>now;api.Store.profile.run_rules={burst_limit:3,burst_window_sec:600};
+  api.Store.mutate=async(a,fields)=>{
+    calls.push(fields.count);save.stamina-=fields.count*5;
+    save.activity={starts:fields.count,window_started_at:now,rest_until:fields.count===3?now+1000:0};
+    return {sweep:{count:fields.count},drops:Array(fields.count).fill('金币 x30')};
+  };
+  const timer=dom.window.setTimeout.bind(dom.window);dom.window.setTimeout=(fn,ms)=>ms===1000?timer(()=>{now+=1000;fn();},0):timer(fn,ms);
+  api.openVoyage('story','s1');const toggle=find('[data-voy-toggle]');assert.equal(toggle.nextElementSibling,find('[data-voy-start]'));toggle.click();
+  const max=find('[data-voy-sweep="max"]');assert.match(max.textContent,/7 次/);await max.onclick();assert.deepEqual(calls,[3,3,1]);assert.equal(save.stamina,0);
+  const receipt=find('[data-voy-receipt]');assert.equal(receipt.hidden,false);
+  assert.match(receipt.querySelector('summary').textContent,/7 次/);assert.equal(receipt.querySelector('p').textContent,'金币 x30（7 次）');
 });
 
 test("an idle voyage detail crosses Beijing midnight; only the confirmed new attempts unlock actions", async context => {

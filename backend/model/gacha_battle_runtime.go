@@ -103,7 +103,12 @@ func (u *gachaCombatUnit) runtimeRow() (map[string]any, error) {
 	}
 	row["vigilAspect"], row["vigilValue"] = u.vigilAspect, u.vigilValue
 	if u.girl != nil {
-		row["skills"], row["matBonus"] = u.girl.Skills, u.girl.MatBonus
+		skills := u.girl.Skills
+		if u.baseRageSkill != nil {
+			row["awakeningSkill"] = skills.Skill
+			skills.Skill = *u.baseRageSkill
+		}
+		row["skills"], row["matBonus"] = skills, u.girl.MatBonus
 	}
 	if own := u.runtimeOwn; own != nil {
 		equipment, err := towerEquipment(own)

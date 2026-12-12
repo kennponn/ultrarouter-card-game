@@ -244,6 +244,80 @@ async function interactions(page, viewport) {
   });
 }
 
+async function checkPhoneRotation(page) {
+  const session=await page.context().newCDPSession(page);
+  const rotate=(width,height,type,angle)=>session.send('Emulation.setDeviceMetricsOverride',{
+    width,height,screenWidth:width,screenHeight:height,mobile:true,deviceScaleFactor:2,screenOrientation:{type,angle}
+  });
+  const geometry=()=>page.evaluate(()=>({layout:document.documentElement.clientWidth,visible:visualViewport.width,scale:visualViewport.scale,
+    navbar:getComputedStyle(document.getElementById('navbar')).position,screenWidth:screen.width,
+    height:visualViewport.height,app:document.getElementById('app').getBoundingClientRect().toJSON(),
+    controls:document.getElementById('landscape-controls').getBoundingClientRect().toJSON()}));
+  const fits=async(width)=>{
+    const result=await geometry();
+    assert.equal(result.layout,width,JSON.stringify(result));
+    assert.ok(Math.abs(result.scale-1)<.01,JSON.stringify(result));
+    assert.ok(Math.abs(result.visible-width)<2,JSON.stringify(result));
+    assert.ok(Math.abs(result.app.width-width)<2,JSON.stringify(result));
+    assert.ok(Math.abs(result.app.bottom-result.height)<2,JSON.stringify(result));
+    assert.ok(Math.abs(result.app.top-result.controls.height)<2,JSON.stringify(result));
+    return result;
+  };
+  await rotate(390,844,'portraitPrimary',0);
+  await page.evaluate(()=>nav('page-home'));
+  await page.waitForFunction(()=>document.documentElement.clientWidth===390);
+  const portrait=await fits(390);
+  await rotate(844,390,'landscapePrimary',90);
+  await page.locator('#landscape-fullscreen').waitFor({state:'visible'});
+  const landscape=await fits(844);
+  assert.ok(landscape.controls.height>=44);
+  await page.locator('#navbar button:visible').first().tap();
+  await page.waitForFunction(()=>document.fullscreenElement===document.documentElement);
+  await fits(844);
+  // Back/Escape must not trap the player in fullscreen on their next game action.
+  await page.evaluate(()=>document.exitFullscreen());
+  await page.locator('#landscape-fullscreen').waitFor({state:'visible'});
+  await page.locator('#navbar button:visible').first().tap();
+  assert.equal(await page.evaluate(()=>!!document.fullscreenElement),false);
+  await page.locator('#landscape-fullscreen').tap();
+  await page.waitForFunction(()=>document.fullscreenElement===document.documentElement);
+  await rotate(390,844,'portraitPrimary',0);
+  await page.waitForFunction(()=>!document.fullscreenElement && document.documentElement.clientWidth===390 && Math.abs(visualViewport.scale-1)<.01);
+  const restored=await fits(390);
+  assert.equal(restored.navbar,portrait.navbar);
+  // A browser toolbar changing the available height must not scale the game.
+  await session.send('Emulation.setDeviceMetricsOverride',{
+    width:844,height:300,screenWidth:844,screenHeight:390,mobile:true,deviceScaleFactor:2,
+    screenOrientation:{type:'landscapePrimary',angle:90}
+  });
+  await page.waitForFunction(()=>innerHeight===300);
+  const toolbar=await fits(844);
+  // Opening the keyboard in portrait is not a device rotation.
+  await session.send('Emulation.setDeviceMetricsOverride',{
+    width:390,height:280,screenWidth:390,screenHeight:844,mobile:true,deviceScaleFactor:2,
+    screenOrientation:{type:'portraitPrimary',angle:0}
+  });
+  await page.waitForFunction(()=>!document.documentElement.classList.contains('mobile-landscape'));
+  await fits(390);
+  await page.evaluate(()=>{
+    for(const method of ['requestFullscreen','webkitRequestFullscreen']) Object.defineProperty(document.documentElement,method,{configurable:true,value:undefined});
+  });
+  await rotate(740,360,'landscapePrimary',90);
+  await page.waitForFunction(()=>document.documentElement.clientWidth===740);
+  const fallback=await fits(740);
+  assert.equal(fallback.controls.height,0);
+  assert.equal(await page.evaluate(()=>!!document.fullscreenElement),false);
+  // Opening the link while the phone is already horizontal follows the same path.
+  await page.reload();await seed(page);
+  await page.locator('#landscape-fullscreen').waitFor({state:'visible'});
+  await fits(740);
+  await page.locator('#landscape-fullscreen').tap();
+  await page.waitForFunction(()=>document.fullscreenElement===document.documentElement);
+  await fits(740);
+  report.checks.push({label:'native phone sizing, rotation, touch fullscreen, manual exit, toolbar, keyboard, unsupported API and landscape load',passed:true,portrait,landscape,restored,toolbar,fallback});
+  await session.detach();
+}
+
 (async () => {
   await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
   let browser;
@@ -266,6 +340,13 @@ async function interactions(page, viewport) {
     });
     await page.goto(`http://127.0.0.1:${server.address().port}/`);
     await seed(page);
+    if(process.argv.includes('--landscape')) {
+      await checkPhoneRotation(page);
+      assert.deepEqual(report.errors,[]);
+      report.passed=true;
+      console.log(JSON.stringify(report.checks));
+      return;
+    }
     const sizes=process.env.UI_QUICK==='1'?[{width:320,height:640},{width:390,height:844},{width:844,height:390}]:[{width:320,height:640},{width:360,height:800},{width:390,height:844},{width:430,height:932},{width:768,height:1024},{width:844,height:390},{width:1440,height:900}];
     const pages=await page.locator('.page').evaluateAll(nodes=>nodes.map(n=>n.id).filter(id=>id!=='page-battle'));
     for(const viewport of sizes){
@@ -293,7 +374,7 @@ async function interactions(page, viewport) {
         await page.evaluate(id=>{nav(id);document.getElementById('pages').scrollTop=1e6;},id);
         await measure(page,id+'-bottom');
       }
-      if(process.env.UI_QUICK!=='1')await interactions(page,viewport);
+      if(process.env.UI_QUICK!=='1')await interactions(page,await page.evaluate(()=>({width:innerWidth,height:innerHeight})));
     }
     const issues=report.views.filter(v=>v.overflow.length||v.documentWidth>v.viewport.width+1||v.covered.length||v.characterOverlap);
     console.log(JSON.stringify({views:report.views.length,errors:report.errors,issues:issues.map(v=>({viewport:v.viewport,label:v.label,overflow:v.overflow.slice(0,3),covered:v.covered.slice(0,3)}))},null,2));

@@ -80,7 +80,7 @@ func diagnoseContractSquad(s *GachaGameState, ids []string, stage GachaStage) Ga
 		if girl == nil || !gachaCardOwned(own) {
 			continue
 		}
-		for _, skill := range []GachaSkill{girl.Skills.Normal, gachaAwakeningSkill(girl, own)} {
+		for _, skill := range []GachaSkill{girl.Skills.Normal, girl.Skills.Skill, girl.Skills.Ultimate, gachaAwakeningSkill(girl, own)} {
 			for _, f := range contractSkillFunctions(skill) {
 				covered[f] = true
 			}

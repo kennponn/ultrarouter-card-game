@@ -24,3 +24,9 @@ class ReleaseSelectionTests(unittest.TestCase):
         tests = [c[-1] for c in plan if '-m' in c]
         self.assertEqual(tests, ['test_release_privacy.py', 'test_database_harness.py'])
         self.assertFalse(any('test_*.py' in c or any('database/run' in v for v in c) for c in plan))
+
+    def test_backend_tests_and_image_puller_select_harness_checks(self):
+        for path in ['backend/model/gacha_mail_test.go', 'scripts/pull-ci-image.sh', 'scripts/test-release.py']:
+            with self.subTest(path=path):
+                plan = selector.plan([path])
+                self.assertIn(['-m', 'unittest', 'discover', '-s', 'tests', '-p', 'test_database_harness.py'], plan)

@@ -1,3 +1,43 @@
+/* Use the real phone viewport, including when its browser cannot enter fullscreen. */
+html.mobile-landscape { --landscape-toolbar-height: 0px; }
+html.landscape-fullscreen-prompt { --landscape-toolbar-height: calc(48px + env(safe-area-inset-top, 0px)); }
+html.mobile-landscape body #app {
+  width: 100%;
+  max-width: none;
+  /* Page-specific shells must also reserve the fullscreen entry above the game. */
+  height: calc(100dvh - var(--landscape-toolbar-height)) !important;
+  margin-top: var(--landscape-toolbar-height) !important;
+}
+html.mobile-landscape #title-screen { top: var(--landscape-toolbar-height); }
+#landscape-controls[hidden] { display: none; }
+#landscape-controls {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 80;
+  height: var(--landscape-toolbar-height);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: env(safe-area-inset-top, 0px) max(12px, env(safe-area-inset-right, 0px)) 0 max(12px, env(safe-area-inset-left, 0px));
+  color: var(--text-1);
+  background: var(--surface-solid-1);
+  border-bottom: 1px solid var(--border-gold);
+  font-size: 13px;
+}
+#landscape-fullscreen {
+  min-height: 44px;
+  padding: 0 20px;
+  border: 1px solid var(--border-gold);
+  border-radius: 12px;
+  background: var(--surface-solid-2);
+  color: var(--text-1);
+  font: 700 14px var(--font-sans);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+#landscape-fullscreen:focus-visible { outline: 2px solid var(--accent-gold); outline-offset: 1px; }
+
 /* Leave the desktop summon scroller above its fixed navigation dock. */
 @media (min-width: 1001px), (min-width: 901px) and (min-height: 501px) {
   body[data-page="page-gacha"] #pages {

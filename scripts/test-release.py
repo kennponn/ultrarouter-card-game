@@ -13,6 +13,7 @@ def plan(files, all_checks=False):
     paths = set(files)
     workflow = '.github/workflows/game-checks.yml' in paths
     selector = 'scripts/test-release.py' in paths
+    backend_tests = any(p.startswith('backend/') and p.endswith('_test.go') for p in paths)
     def changed(*prefixes):
         return any(p.startswith(prefixes) for p in paths)
     if all_checks or changed('content/', 'frontend/js/data/data.js', 'backend/model/catalogs/gacha_catalog.json', 'scripts/sync-catalog.py'):
@@ -20,7 +21,7 @@ def plan(files, all_checks=False):
     suites = {
         'test_preview.py': changed('scripts/preview.py', 'tests/test_preview.py'),
         'test_release_privacy.py': selector or workflow or changed('scripts/audit-release.py', 'scripts/package-release.py', 'tests/test_release_privacy.py', 'frontend/manifest.json', 'release-review.json', 'backend/model/gacha_sealed_gift', 'backend/model/catalogs/gacha_mail.json'),
-        'test_database_harness.py': workflow or changed('tests/database/', 'tests/test_database_harness.py', 'scripts/audit-release.py'),
+        'test_database_harness.py': selector or workflow or backend_tests or changed('tests/database/', 'tests/test_database_harness.py', 'scripts/audit-release.py', 'scripts/pull-ci-image.sh'),
         'test_expansion_evidence.py': changed('scripts/analyze-expansion-evidence.py', 'tests/test_expansion_evidence.py'),
         'test_release_selection.py': selector or changed('tests/test_release_selection.py'),
     }

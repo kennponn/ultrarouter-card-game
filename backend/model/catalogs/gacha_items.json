@@ -2242,7 +2242,7 @@
       "category": "supply",
       "quality": "gold",
       "icon": "supply",
-      "source": "一次性兑换码 STARFROSTGIFT 与每日兑换码 STARFROSTSRDAILY。",
+      "source": "每日兑换码 STARFROSTSRDAILY。",
       "use": "在背包中选择数量并打开。",
       "effect": "每袋获得 500,000 金币。",
       "gold_value": 500000

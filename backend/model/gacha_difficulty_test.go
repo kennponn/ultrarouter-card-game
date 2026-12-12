@@ -191,6 +191,39 @@ func TestGachaDifficultyUsesFixedEnemiesAndPreservesNativeMechanics(t *testing.T
 	require.Equal(t, manual.Waves, swept.Waves, "sweep verification cannot face the old unscaled enemies")
 }
 
+func TestGachaCampaignHalfStrength(t *testing.T) {
+	for _, key := range []string{"s1", "v1h1", "v1n2", "v5n2", "res_ink", "r1"} {
+		t.Run(key, func(t *testing.T) {
+			point := gachaVoyage.Stages[key]
+			issued := gachaDifficulty.issue(key)
+			campaign := slices.Contains([]string{"story", "hard", "nightmare"}, point.Kind)
+			if !campaign {
+				require.Zero(t, issued.EnemyStatPercent)
+				return
+			}
+			require.Equal(t, 50, issued.EnemyStatPercent)
+			prior := *issued
+			prior.EnemyStatPercent = 0
+			state := newGachaState(difficultyTestDay)
+			before, err := simulateGachaCombat(state, gachaCombatStage(point.GachaStage, &prior), difficultyRNG(7))
+			require.NoError(t, err)
+			after, err := simulateGachaCombat(state, gachaCombatStage(point.GachaStage, issued), difficultyRNG(7))
+			require.NoError(t, err)
+			require.Equal(t, before.Allies, after.Allies)
+			for wave, foes := range before.Waves {
+				for slot, foe := range foes {
+					got := after.Waves[wave][slot]
+					require.Equal(t, foe.Name, got.Name)
+					require.Equal(t, foe.Spd, got.Spd)
+					for _, pair := range [][2]int{{foe.MaxHP, got.MaxHP}, {foe.Atk, got.Atk}, {foe.SpAtk, got.SpAtk}, {foe.Def, got.Def}, {foe.SpDef, got.SpDef}} {
+						require.InDelta(t, float64(pair[0])/2, pair[1], 1)
+					}
+				}
+			}
+		})
+	}
+}
+
 func TestGachaDifficultySeededClearability(t *testing.T) {
 	attack := []string{"c04", "c11", "c19", "c23"}
 	sustain := []string{"c28", "c24", "c11", "c19"}

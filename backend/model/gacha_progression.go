@@ -490,21 +490,21 @@ func GachaAwakeningBranches(girlID string) []GachaAwakeningBranch {
 		if girlID == "c04" {
 			names = [2]string{"\u7834\u7532\u9f99\u67aa", "\u71ce\u539f\u9f99\u67aa"}
 		}
-		return []GachaAwakeningBranch{{"focus", names[0], "\u5355\u4f53\u7a7f\u900f\uff1b\u4e09\u9636\u5bf9\u534a\u8840\u4ee5\u4e0b\u76ee\u6807\u8ffd\u52a0\u4f24\u5bb3"},
-			{"sweep", names[1], "\u964d\u4f4e\u5355\u4f53\u500d\u7387\uff0c\u6539\u4e3a\u7fa4\u653b\u5e76\u9644\u52a0\u6301\u7eed\u4fb5\u8680\u707c\u70e7"}}
+		return []GachaAwakeningBranch{{"focus", names[0], "追加单体穿透攻击，三阶对半血以下目标增伤。"},
+			{"sweep", names[1], "追加群体攻击，附加持续侵蚀。"}}
 	case "tank":
 		names := [2]string{"\u5b88\u62a4\u4e4b\u58c1", "\u8346\u68d8\u4e4b\u58c1"}
 		if girlID == "c07" {
 			names = [2]string{"\u5b88\u62a4\u661f\u58c1", "\u8346\u68d8\u661f\u58c1"}
 		}
-		return []GachaAwakeningBranch{{"guard", names[0], "\u7fa4\u4f53\u62a4\u76fe\u4e0e\u5632\u8bbd\uff1b\u4e8c\u9636\u51c0\u5316\uff0c\u4e09\u9636\u4fdd\u62a4\u4f4e\u8840\u961f\u53cb"},
-			{"mirror", names[1], "\u62a4\u76fe\u91cf\u51cf\u5c11\uff0c\u5c06\u62a4\u76fe\u5438\u6536\u7684\u4e00\u90e8\u5206\u4f24\u5bb3\u53cd\u51fb\u7ed9\u653b\u51fb\u8005"}}
+		return []GachaAwakeningBranch{{"guard", names[0], "追加全队护盾与自身嘲讽，二阶净化，三阶保护低血队友。"},
+			{"mirror", names[1], "追加全队护盾与自身嘲讽，护盾吸收的部分伤害反射给攻击者。"}}
 	case "heal":
-		return []GachaAwakeningBranch{{"purify", "\u51c0\u5316\u6f6e\u751f", "\u7fa4\u4f53\u6cbb\u7597\u4e0e\u51c0\u5316\uff1b\u4e09\u9636\u4e3a\u4f4e\u8840\u961f\u53cb\u989d\u5916\u63d0\u4f9b\u62a4\u76fe"},
-			{"renew", "\u56de\u54cd\u4e4b\u606f", "\u96c6\u4e2d\u6cbb\u7597\u8840\u91cf\u6700\u4f4e\u7684\u961f\u53cb\uff0c\u9644\u52a0\u62a4\u76fe\u4e0e\u6012\u6c14\uff0c\u653e\u5f03\u7fa4\u4f53\u51c0\u5316"}}
+		return []GachaAwakeningBranch{{"purify", "\u51c0\u5316\u6f6e\u751f", "追加全队治疗与净化，三阶为低血队友提供护盾。"},
+			{"renew", "\u56de\u54cd\u4e4b\u606f", "追加治疗血量比例最低的队友，并给予护盾与怒气。"}}
 	default:
-		return []GachaAwakeningBranch{{"rally", "\u534f\u594f\u661f\u6b4c", "\u7fa4\u4f53\u653b\u51fb\u4e0e\u6012\u6c14\u652f\u63f4\uff1b\u4e09\u9636\u4f4e\u8840\u961f\u53cb\u83b7\u5f97\u4fdd\u62a4"},
-			{"suppress", "\u5c01\u7981\u56de\u54cd", "\u6539\u4e3a\u5355\u4f53\u63a7\u5236\u3001\u7834\u7532\u548c\u524a\u6012\uff0c\u653e\u5f03\u7fa4\u4f53\u653b\u51fb\u589e\u76ca"}}
+		return []GachaAwakeningBranch{{"rally", "\u534f\u594f\u661f\u6b4c", "追加全队攻击增益、护盾与怒气，三阶保护低血队友。"},
+			{"suppress", "\u5c01\u7981\u56de\u54cd", "追加单体控制、破甲和削怒。"}}
 	}
 }
 

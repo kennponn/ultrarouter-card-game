@@ -6,6 +6,7 @@ import (
 	"time"
 	"unicode/utf8"
 
+	"github.com/QuantumNous/new-api/common"
 	"gorm.io/gorm"
 )
 
@@ -84,23 +85,48 @@ func touchGachaPresence(tx *gorm.DB, userID int, now time.Time) error {
 	return tx.Model(&GachaPlayer{}).Where("user_id = ? AND last_seen_at < ?", userID, now.UnixMilli()-30000).UpdateColumn("last_seen_at", now.UnixMilli()).Error
 }
 
-func guildMemberPresence(tx *gorm.DB, members []GachaGuildMember, now time.Time) error {
+func guildMemberProfiles(tx *gorm.DB, members []GachaGuildMember, code string, now time.Time) error {
 	ids := make([]int, len(members))
+	byID := make(map[int]*GachaGuildMember, len(members))
 	for i, m := range members {
 		ids[i] = m.UserID
+		byID[m.UserID] = &members[i]
 	}
-	var players []GachaPlayer
-	if err := tx.Select("user_id", "last_seen_at").Where("user_id IN ?", ids).Find(&players).Error; err != nil {
+	rows, err := tx.Model(&GachaPlayer{}).Select("user_id", "last_seen_at", "power", "fleet_portrait", "state").Where("user_id IN ?", ids).Rows()
+	if err != nil {
 		return err
 	}
-	times := map[int]int64{}
-	for _, player := range players {
-		times[player.UserID] = player.LastSeenAt
+	defer rows.Close()
+	week := gachaWeekKey(now)
+	for rows.Next() {
+		var player GachaPlayer
+		if err := rows.Scan(&player.UserID, &player.LastSeenAt, &player.Power, &player.FleetPortrait, &player.State); err != nil {
+			return err
+		}
+		var profile struct {
+			Captain       *GachaCaptain       `json:"captain"`
+			GuildProgress *GachaGuildProgress `json:"guild_progress"`
+		}
+		if err := common.Unmarshal([]byte(player.State), &profile); err != nil {
+			return err
+		}
+		member := byID[player.UserID]
+		member.GachaGuildMemberStats = &GachaGuildMemberStats{Level: gachaCaptainLevel(&GachaGameState{Captain: profile.Captain}), Power: player.Power}
+		var portrait GachaFleetPortrait
+		if player.FleetPortrait != "" && common.Unmarshal([]byte(player.FleetPortrait), &portrait) == nil {
+			if profile.Captain == nil && portrait.Level > 0 {
+				member.Level = portrait.Level
+			}
+			if len(portrait.Team) > 0 {
+				member.PortraitID = portrait.Team[0].ID
+			}
+		}
+		if progress := profile.GuildProgress; progress != nil && progress.Activity != nil && progress.Activity.Week == week {
+			member.Contribution = progress.Activity.Contributions[code]
+		}
+		seen := player.LastSeenAt
+		member.LastSeenAt = seen
+		member.Online = seen > 0 && seen <= now.UnixMilli() && now.UnixMilli()-seen < 90000
 	}
-	for i := range members {
-		seen := times[members[i].UserID]
-		members[i].LastSeenAt = seen
-		members[i].Online = seen > 0 && seen <= now.UnixMilli() && now.UnixMilli()-seen < 90000
-	}
-	return nil
+	return rows.Err()
 }

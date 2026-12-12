@@ -56,6 +56,7 @@
   ],
   "scripts": [
     "frontend/js/core/image-cache.js",
+    "frontend/js/core/viewport.js",
     "frontend/js/core/config.js",
     "frontend/js/core/store.js",
     "frontend/js/data/data.js",

@@ -46,9 +46,10 @@ func TestGachaVoyageSweepIntent(t *testing.T) {
 			require.NoError(t, model.ValidateGachaAction(sweepCommand(point, day, count)))
 		}
 	}
-	for _, intent := range []model.GachaActionIntent{sweepCommand("r1", day, 1), sweepCommand("n1", day, 1), sweepCommand("weekly_boss", day, 1), sweepCommand("s1", "2026-11-31", 1), sweepCommand("s1", day, 0), sweepCommand("s1", day, 2), sweepCommand("s1", day, 4)} {
+	for _, intent := range []model.GachaActionIntent{sweepCommand("r1", day, 1), sweepCommand("n1", day, 1), sweepCommand("weekly_boss", day, 1), sweepCommand("s1", "2026-11-31", 1), sweepCommand("s1", day, 0), sweepCommand("v1h1", day, 2), sweepCommand("v1n1", day, 4), sweepCommand("s1", day, 13)} {
 		require.ErrorIs(t, model.ValidateGachaAction(intent), model.ErrGachaIntent)
 	}
+	require.NoError(t, model.ValidateGachaAction(sweepCommand("s1", day, 12)))
 	intent := sweepCommand("s1", day, 1)
 	intent.Choice = nil
 	require.ErrorIs(t, model.ValidateGachaAction(intent), model.ErrGachaIntent)
@@ -147,63 +148,89 @@ func testGachaVoyageSweepDatabase(t *testing.T, clock time.Time) {
 			}
 		}
 	})
-	t.Run("paid_sweep_requires_explicit_consent_after_the_free_three", func(t *testing.T) {
-		now := clock
-		day := now.In(time.FixedZone("Beijing", 8*3600)).Format("2006-01-02")
+	t.Run("attempt_packs_are_quoted_per_stage_and_date_and_shared_with_manual_challenges", func(t *testing.T) {
 		user := gachaUser(t)
-		profile, err := model.GetGachaProfile(user.Id, now)
+		profile, err := model.GetGachaProfile(user.Id, clock)
 		require.NoError(t, err)
-		stage := "v5h3"
-		point := profile.Voyage.Stages[stage]
 		state := profile.Save
-		state.Captain.Level = 60
-		state.Token = 100
-		state.Stamina = 120
-		for _, id := range point.Requires {
-			state.Cleared[id] = true
+		state.Captain.Level, state.Stamina, state.Token = 80, 120, 1120
+		for id := range profile.Voyage.Stages {
+			state.Cleared[id], state.Stars[id] = true, 3
 		}
-		state.Cleared[stage] = true
-		state.Stars[stage] = 3
 		seedGachaState(t, user.Id, state)
-		consent := true
-		buy := sweepCommand(stage, day, 1)
-		buy.Enabled = &consent
-		_, err = model.ApplyGachaAction(user.Id, buy, now)
-		require.ErrorIs(t, err, model.ErrGachaIntent)
-		free, err := model.ApplyGachaAction(user.Id, sweepCommand(stage, day, 3), now)
+		stage, other, day := "v5h3", "v5h2", state.Daily.Date
+		buy := func(id string, ordinal int) model.GachaActionIntent {
+			in := sweepCommand(id, day, ordinal)
+			in.Action = "voyage_attempt_buy"
+			return in
+		}
+		free, err := model.ApplyGachaAction(user.Id, sweepCommand(stage, day, 3), clock)
 		require.NoError(t, err)
 		require.Equal(t, 3, free.Save.Daily.VoyageAttempts[stage])
-		require.Equal(t, 100, free.Save.Token)
-		// Each clear awards the one explicit fixed source, with no random bonus.
-		totalShards := func(save *model.GachaGameState) int {
-			total := 0
-			for _, own := range save.Girls {
-				total += own.Shards
-			}
-			return total
-		}
-		require.Len(t, point.CardShardDrops, 1)
-		drop := point.CardShardDrops[0]
-		card := strings.TrimPrefix(drop.Item, "shard:")
-		shards := func(save *model.GachaGameState) int {
-			if own := save.Girls[card]; own != nil {
-				return own.Shards
-			}
-			return 0
-		}
-		require.Equal(t, totalShards(state)+3*drop.Amount, totalShards(free.Save))
-		require.Equal(t, shards(state)+3*drop.Amount, shards(free.Save))
-		_, err = model.ApplyGachaAction(user.Id, sweepCommand(stage, day, 1), now)
+		require.Equal(t, 3*profile.Voyage.Stages[stage].WinQuota, free.Sweep.Quota)
+		require.Equal(t, user.Quota+free.Sweep.Quota, *free.Sweep.WalletQuota)
+		_, err = model.ApplyGachaAction(user.Id, sweepCommand(stage, day, 1), clock)
 		require.ErrorIs(t, err, model.ErrGachaVoyageLimit)
-		paid, err := model.ApplyGachaAction(user.Id, buy, now)
+		first := buy(stage, 1)
+		purchase, err := model.ApplyGachaAction(user.Id, first, clock)
 		require.NoError(t, err)
-		require.Equal(t, 100-point.ExtraSweepPrice, paid.Save.Token)
-		require.Equal(t, 120-4*point.Cost, paid.Save.Stamina)
-		require.Equal(t, totalShards(free.Save)+drop.Amount, totalShards(paid.Save))
-		require.Equal(t, shards(free.Save)+drop.Amount, shards(paid.Save))
-		retry, err := model.ApplyGachaAction(user.Id, buy, now)
+		require.Equal(t, 1100, purchase.Save.Token)
+		require.Equal(t, free.Save.Stamina, purchase.Save.Stamina)
+		retry, err := model.ApplyGachaAction(user.Id, first, clock)
 		require.NoError(t, err)
-		requireGachaWireEqual(t, paid, retry)
+		requireGachaWireEqual(t, purchase, retry)
+		_, err = model.ApplyGachaAction(user.Id, buy(stage, 1), clock)
+		require.ErrorIs(t, err, model.ErrGachaVoyagePurchase)
+		run, err := model.StartGachaRun(user.Id, stage, uuid.NewString(), clock)
+		require.NoError(t, err)
+		require.Equal(t, 4, run.Save.Daily.VoyageAttempts[stage])
+		_, err = model.FinishGachaRun(user.Id, run.ID, true, clock)
+		require.NoError(t, err)
+		for n := 2; n <= 10; n++ {
+			purchase, err = model.ApplyGachaAction(user.Id, buy(stage, n), clock)
+			require.NoError(t, err)
+			require.Equal(t, 1120-10*n*(n+1), purchase.Save.Token)
+		}
+		_, err = model.ApplyGachaAction(user.Id, buy(stage, 11), clock)
+		require.Error(t, err)
+		purchase, err = model.ApplyGachaAction(user.Id, buy(other, 1), clock)
+		require.NoError(t, err)
+		require.Zero(t, purchase.Save.Token)
+		_, err = model.ApplyGachaAction(user.Id, buy(other, 2), clock)
+		require.ErrorIs(t, err, model.ErrGachaFunds)
+		_, err = model.ApplyGachaAction(user.Id, buy(other, 2), clock.AddDate(0, 0, 1))
+		require.ErrorIs(t, err, model.ErrGachaSweepDate)
+		next := gachaState(t, user.Id, clock.AddDate(0, 0, 1))
+		require.Empty(t, next.Daily.VoyagePurchases)
+		require.Empty(t, next.Daily.VoyageAttempts)
+	})
+	t.Run("legacy_story_dynamic_sweep_grants_the_displayed_loot_and_wallet_once", func(t *testing.T) {
+		user := gachaUser(t)
+		p, err := model.GetGachaProfile(user.Id, clock)
+		require.NoError(t, err)
+		s := p.Save
+		s.Captain.Level = 50
+		s.Stamina = 120
+		s.Cleared["s1"], s.Stars["s1"] = true, 3
+		seedGachaState(t, user.Id, s)
+		point := p.Voyage.Stages["s1"]
+		cmd := sweepCommand("s1", s.Daily.Date, 5)
+		result, err := model.ApplyGachaAction(user.Id, cmd, clock)
+		require.NoError(t, err)
+		require.Equal(t, 5, result.Sweep.Count)
+		require.Equal(t, s.Stamina-5*point.Cost, result.Save.Stamina)
+		require.GreaterOrEqual(t, result.Save.Gold-s.Gold, 5*point.Gold[0])
+		require.LessOrEqual(t, result.Save.Gold-s.Gold, 5*point.Gold[1])
+		require.GreaterOrEqual(t, result.Save.Mats[point.MatKey]-s.Mats[point.MatKey], 5*point.Mat[0])
+		require.Greater(t, result.Save.Token, s.Token)
+		require.Greater(t, result.Save.Mats["forge_ore"], s.Mats["forge_ore"])
+		require.Equal(t, user.Quota+5*point.WinQuota, *result.Sweep.WalletQuota)
+		again, err := model.ApplyGachaAction(user.Id, cmd, clock)
+		require.NoError(t, err)
+		requireGachaWireEqual(t, result, again)
+		var u model.User
+		require.NoError(t, model.DB.First(&u, user.Id).Error)
+		require.Equal(t, *result.Sweep.WalletQuota, u.Quota)
 	})
 	zone := time.FixedZone("Beijing", 8*3600)
 	local := clock.In(zone)
@@ -217,7 +244,8 @@ func testGachaVoyageSweepDatabase(t *testing.T, clock time.Time) {
 	require.NotNil(t, point)
 	assert.Equal(t, point.Prize, point.SweepPrize)
 	assert.NotEmpty(t, profile.Voyage.Stages["v1n1"].SweepPrize)
-	assert.Equal(t, []model.GachaVoyagePrize{{Item: "forge_ore", Amount: 2}, {Item: "training_ink", Amount: 1}, {Item: "effort_stone", Amount: 2}}, profile.Voyage.Stages["s1"].SweepPrize)
+	assert.True(t, profile.Voyage.Stages["s1"].SweepEnabled)
+	assert.Empty(t, profile.Voyage.Stages["s1"].SweepPrize)
 	state := profile.Save
 	state.Captain.Level = 5
 	state.Cleared[stage], state.Stars[stage], state.MultiOn = true, 3, true
@@ -251,7 +279,7 @@ func testGachaVoyageSweepDatabase(t *testing.T, clock time.Time) {
 	assert.Equal(t, abandoned.Save.Captain.XP+point.Cost, first.Save.Captain.XP)
 	assert.Equal(t, 1, first.Save.Daily.CaptainLog.Progress["voyage"])
 	assert.Zero(t, first.Save.Daily.CaptainLog.Progress["drill"])
-	assert.Equal(t, abandoned.Save.Girls, first.Save.Girls)
+	assert.GreaterOrEqual(t, first.Save.Girls[state.Squad[0]].Exp, abandoned.Save.Girls[state.Squad[0]].Exp)
 	assert.Equal(t, abandoned.Save.Multi, first.Save.Multi)
 	assert.Equal(t, abandoned.Save.Token, first.Save.Token)
 	assert.Equal(t, abandoned.Save.Stars, first.Save.Stars)

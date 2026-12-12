@@ -217,15 +217,18 @@ async function updateTrainingClock() {
   scheduleTrainingClock();
 }
 
-// Mirrors gachaAwakeningSkill's scalable fields; training bonuses apply after awakening.
+// Training scales the original skill separately from the awakening follow-up.
 function trainingBaseSkill(girl, own) {
-  const skill = {...girl.skills.skill}, rank = own.awakening || 0;
-  if (!rank) return skill;
+  const selected = own.use_secondary && own.secondary ? own.secondary : {rank:own.awakening, branch:own.branch};
+  const rank = selected.rank || 0;
+  if (!rank) return girl.skills.skill;
+  const skill = {...(girl.cultivationSkill || girl.skills.skill)};
+  const role = girl.cultivationRole || girl.role;
   const targets = {focus:"enemy",sweep:"allEnemies",guard:"team",mirror:"team",purify:"team",renew:"ally",rally:"team",suppress:"enemy"};
-  skill.target = targets[own.branch] || skill.target;
-  switch (own.branch) {
-    case "focus": if (girl.role === "adps") skill.mult *= 1.6; break;
-    case "sweep": skill.mult *= girl.role === "sdps" ? .48+rank*.025 : .85; break;
+  skill.target = targets[selected.branch] || skill.target;
+  switch (selected.branch) {
+    case "focus": if (role === "adps") skill.mult *= 1.6; break;
+    case "sweep": skill.mult *= role === "sdps" ? .48+rank*.025 : .85; break;
     case "guard": skill.shieldMult = Math.max(1.2,skill.shieldMult || 0)*(1+rank*.1); if (rank === 3) skill.lowHPShield = .5; break;
     case "mirror": skill.shieldMult = Math.max(1.2,skill.shieldMult || 0)*.65; break;
     case "purify": if (girl.skills.skill.target === "ally") skill.healMult *= .7; if (rank === 3) skill.lowHPShield = .5; break;
@@ -245,8 +248,13 @@ function trainingSkillValues(girl, own, line, level, rules) {
   const skill = line === "normal" ? girl.skills.normal : trainingBaseSkill(girl,own);
   const boost = 1+level*(line === "normal" ? rules.normal_bps : rules.rage_bps)*starGrowthForOwn(own).a/10000;
   const rows = [["研修倍率加成",percent(boost-1)]];
-  for (const [key,label] of [["mult","伤害倍率"],["healMult","治疗倍率"],["shieldMult","护盾倍率"],["lowHPShield","低血护盾倍率"]]) {
-    if (skill[key] > 0 && !(key === "mult" && ["ally","team"].includes(skill.target))) rows.push([label,percent(skill[key]*boost)]);
+  const awakened = line === 'rage' && own.awakening > 0;
+  const original = girl.id === 'xs039' ? girl.skills.skill : growthRageDefinition(girl);
+  const parts = awakened ? [[original,'原技'],[skill,'']] : [[line === 'rage' ? original : skill,'']];
+  for (const [part,prefix] of parts) {
+    for (const [key,label] of [["mult","伤害倍率"],["healMult","治疗倍率"],["shieldMult","护盾倍率"],["lowHPShield","低血护盾倍率"]]) {
+      if (part[key] > 0 && !(key === "mult" && ["ally","team"].includes(part.target))) rows.push([prefix+label,percent(part[key]*boost)]);
+    }
   }
   if (line === "rage") rows.push([girl.id === "xs039" ? "必杀施放回怒" : "施放回怒",`${Math.floor(level/rules.cast_refund_every)}`]);
   return rows;
@@ -269,7 +277,7 @@ function trainingSkillPanel(id) {
     const {learned,effective,cap,next,count,cost} = trainingSkillQuote(id,line);
     const boost = line === "normal" ? `普攻倍率 +${percent(effective*rules.normal_bps*starGrowthForOwn(own).a)}` : line === "rage" ? `伤害、治疗及护盾倍率 +${percent(effective*rules.rage_bps*starGrowthForOwn(own).a)}，施放回怒 ${Math.floor(effective/rules.cast_refund_every)}` : `普攻额外回复 ${Math.floor(effective/rules.normal_rage_every)} 怒气`;
     const step = line === "normal" ? `每级 +${percent(rules.normal_bps*starGrowthForOwn(own).a)}` : line === "rage" ? `每级 +${percent(rules.rage_bps*starGrowthForOwn(own).a)}，每 ${rules.cast_refund_every} 级回怒 +1` : `每 ${rules.normal_rage_every} 级回怒 +1`;
-    const description = line === "normal" ? girl.skills.normal.desc : line === "rage" ? skill.desc : "普攻时额外回复怒气。每达到一个回怒等级节点增加1点；未到节点的等级会保留进度。卡牌自身的被动机制不受这一项加点影响。";
+    const description = line === "normal" ? girl.skills.normal.desc : line === "rage" ? (girl.id === "xs039" ? girl.skills.skill.desc : skill.desc) : "普攻时额外回复怒气。每达到一个回怒等级节点增加1点；未到节点的等级会保留进度。卡牌自身的被动机制不受这一项加点影响。";
     const availability = learned >= cap ? '已达当前等级上限' : !(pool.points + (SAVE.mats?.skill_credit || 0)) ? '等待技能点恢复' : !count ? `还差 ${next-(SAVE.gold || 0)} 金币` : '';
     return `<section data-skill-line="${line}"><div><small>${({normal:"普攻",rage:"怒气技",passive:"被动"})[line]}</small><h4>${esc(names[line])}</h4><div class="tr-skill-ranks">生效 Lv.<b data-skill-effective>${effective}</b> / ${cap} · 已学 <b data-skill-learned>${learned}</b></div><progress aria-label="${esc(names[line])}生效等级" value="${effective}" max="${cap || 1}"></progress><p class="tr-skill-description" data-skill-description>${esc(description || "")}</p>${trainingSkillComparison(girl,own,line,learned,effective,cap,rules)}<p>${boost}</p><small>${step}</small>${line === "rage" && girl.id === "xs039" ? '<p class="tr-fixed-skill">此项提升对榫换位的切开伤害与救援治疗，并增加必杀施放回怒。必杀穿刺210%、条件追加40%、脉冲、领域与致命救助机制保持固定。</p>' : ''}</div><div class="tr-skill-actions">${learned < cap ? trainingSources({gold:next}) : ""}${availability ? `<strong>${availability}</strong>` : ''}<button type="button" class="ws-command" data-skill-up="${line}" ${count && !busy ? "" : "disabled"} onclick="actTraining('skill_point','${line}')">升 1 级 <small>${learned >= cap ? '等级受限' : `1 点 · ${next} 金币`}</small></button><button type="button" class="ws-command" data-skill-auto="${line}" ${count && !busy ? "" : "disabled"} onclick="actTraining('skill_auto','${line}')">${count ? `自动升至 Lv.${learned+count}` : '自动升级'} <small>${count} 点 · ${cost} 金币</small></button></div></section>`;
   }).join("")}</div>${girl.id === "xs039" ? `<div class="tr-fixed-skill"><h4>独立技能与固有机制</h4>${(girl.atlas?.skills || []).filter(entry => entry.id !== "xs039-skill-1").map(entry => `<details><summary>${esc(entry.name)} · 固定机制</summary><p class="tr-skill-description">${esc(entry.text || entry.description || "")}</p></details>`).join("")}</div>` : ""}<small>倍率为技能基础系数与研修加成；实战还会计算角色属性、装备、状态和目标防御。自动升只使用已有技能点，不代购。</small></section>`;

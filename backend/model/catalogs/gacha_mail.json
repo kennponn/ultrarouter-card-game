@@ -1,89 +1,13 @@
 [
   {
-    "id": "welcome-2026",
-    "code": "STARFROST2026",
-    "name": "启航欢迎礼包",
-    "starts": "2026-11-27",
-    "ends": "2027-12-31",
-    "resources": {
-      "gold": 300,
-      "stamina": 30,
-      "field_notes": 2
-    }
-  },
-  {
-    "id": "voyage-2026",
-    "code": "VOYAGEGIFT",
-    "name": "副本探索礼包",
-    "starts": "2026-11-27",
-    "ends": "2027-12-31",
-    "resources": {
-      "gold": 100,
-      "training_ink": 2,
-      "gear_rivet": 5
-    }
-  },
-  {
-    "id": "ssr-choice-supply-2026",
-    "code": "STARFROSTSSR",
-    "name": "星霜自选补给礼包",
-    "starts": "2026-12-09",
-    "ends": "9999-12-31",
-    "resources": {
-      "stamina_pack_120": 3,
-      "gem_choice_chest_stellar": 10,
-      "chip_choice_chest_origin": 10,
-      "curio_choice_chest_apocalypse": 10,
-      "ssr_choice_chest": 10,
-      "cultivation_choice_chest": 50
-    }
-  },
-  {
-    "id": "daily-choice-supply-2026",
-    "code": "STARFROSTDAILY",
-    "name": "每日自选补给礼包",
-    "starts": "2026-12-09",
+    "id": "harbor-daily-supply",
+    "code": "STARFROSTPILOT",
+    "name": "每日礼包测试",
+    "starts": "2026-12-11",
     "ends": "9999-12-31",
     "daily": true,
     "resources": {
-      "stamina_pack_120": 3,
-      "gem_choice_chest_stellar": 1,
-      "chip_choice_chest_origin": 1,
-      "curio_choice_chest_apocalypse": 1,
-      "ssr_choice_chest": 1,
-      "cultivation_choice_chest": 10
-    }
-  },
-  {
-    "id": "one-time-choice-supply-2026",
-    "code": "STARFROSTGIFT",
-    "name": "星霜优化礼包",
-    "starts": "2026-12-10",
-    "ends": "9999-12-31",
-    "daily": false,
-    "resources": {
-      "stamina_pack_120": 30,
-      "ssr_choice_chest": 30,
-      "cultivation_choice_chest": 200,
-      "sr_choice_chest": 100,
-      "s_choice_chest": 200,
-      "gold_pouch": 4
-    }
-  },
-  {
-    "id": "daily-sr-card-supply",
-    "code": "STARFROSTSRDAILY",
-    "name": "新版本大更新礼包",
-    "starts": "2026-12-09",
-    "ends": "9999-12-31",
-    "daily": true,
-    "resources": {
-      "stamina_pack_120": 3,
-      "ssr_choice_chest": 5,
-      "cultivation_choice_chest": 50,
-      "sr_choice_chest": 20,
-      "s_choice_chest": 20,
-      "gold_pouch": 3
+      "gold": 1
     }
   }
 ]

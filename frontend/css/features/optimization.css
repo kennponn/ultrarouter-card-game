@@ -87,6 +87,18 @@ body[data-page="page-stage"] :is(#modal-box,#stage-detail) .stage-launch > .gbtn
 .stage-skip input:focus-visible,.stage-reward-rail:focus-visible { outline:2px solid #216b70; outline-offset:2px; }
 .stage-launch [data-stage-prep] { width:100%; }
 .stage-launch .voy-gate:empty,.stage-launch [hidden] { display:none; }
+.stage-launch.has-sweep { grid-template-columns:minmax(0,1fr) minmax(0,1.4fr); column-gap:8px; }
+.stage-launch.has-sweep > :not(button) { grid-column:1 / -1; }
+.stage-launch [data-voy-toggle] { width:100%; min-width:0; min-height:46px; margin:0; }
+.stage-launch [data-voy-toggle] .ui-art { width:14px; height:14px; }
+.stage-launch .voy-sweep { width:100%; box-sizing:border-box; }
+.stage-launch .voy-sweep-buttons { display:grid; gap:0; border:1px solid var(--hair); border-radius:10px; overflow:hidden; }
+.voy-sweep-buttons button,.voy-sweep [data-voy-cancel] { min-height:42px; padding:6px 14px; text-align:start; font:inherit; color:var(--ink); background:var(--paper); border:0; cursor:pointer; }
+.voy-sweep-buttons button + button { border-top:1px solid var(--hair); }
+.voy-sweep-buttons button:disabled { opacity:.5; }
+.voy-sweep-buttons button:enabled:is(:hover,:focus-visible) { background:#dfede4; }
+.voy-attempts { display:inline-flex; align-items:center; gap:5px; }
+.voy-attempts button { min-width:32px; min-height:32px; padding:0; border:1px solid #91ada0; border-radius:50%; background:#eef5e9; color:#28594c; font:bold 18px/1 system-ui; cursor:pointer; }
 body[data-page="page-stage"] .stage-stars { display:flex; flex-wrap:wrap; align-items:center; gap:4px 12px; margin:3px 0 8px; font-size:12px; }
 .stage-stars b { color:#566961; }
 .stage-brief .stage-reward-rail { display:flex; flex-wrap:nowrap; align-items:center; gap:7px; max-width:100%; min-width:0; box-sizing:border-box; overflow-x:auto; overscroll-behavior-x:contain; scrollbar-width:thin; scrollbar-color:#b3c4b9 transparent; padding:4px 3px 7px; cursor:grab; user-select:none; }

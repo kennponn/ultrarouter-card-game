@@ -59,13 +59,18 @@ function growthStarStep(girl, own) {
 
 function growthBranches(id) { return Store.profile?.progression?.branches?.[id] || []; }
 
+function growthRageDefinition(girl) {
+  return girl.skills.ultimate || girl.skills[`${girl.id}-skill-2`] || girl.skills.skill;
+}
+
 function growthSkill(id) {
   const girl = GIRLS.find(g => g.id === id);
   const own = SAVE?.girls[id];
-  if (!own?.awakening) return girl.skills.skill;
+  const base = growthRageDefinition(girl);
+  if (!own?.awakening) return base;
   const branchID=own.use_secondary&&own.secondary?own.secondary.branch:own.branch;
   const branch = growthBranches(id).find(b => b.id === branchID);
-  return { name: branch?.name || "觉醒技能", desc: branch?.description || "服务器按已选择的专属路线结算技能" };
+  return branch ? {...base, name:`${base.name} · ${branch.name}`, desc:`${base.desc || ''} 觉醒分支「${branch.name}」：${branch.description}`} : base;
 }
 
 function growthGoal(id) {
@@ -225,9 +230,10 @@ function growthAwakeningMarkup(id) {
   const cost = Store.profile.progression.rules.awakening_costs[rank - 1];
   const eligible = !full && ready && passed && p.marks >= cost;
   const branches = growthBranches(id);
-  return `<article class="mode-card growth-awakening" id="growth-awakening"><div class="growth-hero-head"><img src="${girl.img}" alt="${esc(girl.name)}" loading="lazy"><div><p class="social-kicker">角色专属 · 技能有取舍</p><h3>${esc(girl.name)} · 觉醒${own.awakening || 0}/3</h3><p>Lv${own.level} · ${own.star}星 · ${full ? "三阶已完成" : `下一阶需${level}级${star}星`}</p></div></div>
+  return `<article class="mode-card growth-awakening" id="growth-awakening"><div class="growth-hero-head"><img src="${girl.img}" alt="${esc(girl.name)}" loading="lazy"><div><p class="social-kicker">角色专属觉醒</p><h3>${esc(girl.name)} · 觉醒${own.awakening || 0}/3</h3><p>Lv${own.level} · ${own.star}星 · ${full ? "三阶已完成" : `下一阶需${level}级${star}星`}</p></div></div>
     <div class="growth-exp"><span>等级经验 ${own.level >= cardLevelLimit() ? `已达当前卡级上限 Lv.${cardLevelLimit()}` : `${own.exp || 0}/${cardLevelCost(own.level)}`}</span><div class="mode-progress"><div style="width:${own.level >= cardLevelLimit() ? 100 : Math.min(100,(own.exp || 0)/cardLevelCost(own.level)*100)}%"></div></div></div>
     <p class="mode-note">${full ? "路线可以低成本改选；接着培养第二支队伍。" : `觉醒${rank}消耗${cost}契约印，当前${p.marks}。${passed ? "专属试炼已通过。" : "需要先通过对应试炼。"}`}</p>
+    <p class="mode-note"><b>原怒气技 · ${esc(growthRageDefinition(girl).name)}</b>　${esc(growthRageDefinition(girl).desc || '')}　施放后追加所选觉醒效果。</p>
     <div class="growth-branches">${branches.map(b => `<div class="growth-branch ${b.id === own.branch ? "selected" : ""}"><b>${esc(b.name)}</b><p>${esc(b.description)}</p><button type="button" class="gbtn gbtn-sm" onclick="confirmGrowthBranch('${id}','${b.id}')" ${own.awakening ? b.id === own.branch || SAVE.gold < 250 ? "disabled" : "" : !eligible ? "disabled" : ""}><span>${own.awakening ? b.id === own.branch ? "当前路线" : "改选 · 250金币" : "选择路线并觉醒"}</span></button></div>`).join("")}</div>
     <div class="growth-actions"><button type="button" data-growth-run class="gbtn gbtn-sm" onclick="startGrowthRun('trial_${id}_${rank}')" ${!ready || battleRunning ? "disabled" : ""}><span>${passed ? "练习专属试炼" : `挑战${rank}阶专属试炼`}</span><span class="sub">免费重试 · 练习不重复产出</span></button>${own.awakening && !full ? `<button type="button" class="gbtn gbtn-sm gbtn-primary" onclick="confirmGrowthAwakening('${id}')" ${eligible ? "" : "disabled"}><span>觉醒${rank}阶 · ${cost}契约印</span></button>` : ""}<button type="button" class="gbtn gbtn-sm" onclick="openGirl('${id}')"><span>查看装备与升星</span></button></div>${typeof diagnosePersonalTrial === "function" ? `<button class="gbtn gbtn-sm" onclick="diagnosePersonalTrial('${id}',${rank})"><span>查看本阶功能诊断</span></button>` : ""}${typeof growthSecondaryMarkup === "function" ? growthSecondaryMarkup(id) : ""}${typeof growthPreviewMarkup === "function" ? growthPreviewMarkup(id) : ""}${growthMaterialSources({contract_mark:full ? 0 : cost,gold:own.awakening ? 250 : 0})}</article>`;
 }

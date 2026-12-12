@@ -131,6 +131,7 @@ type GachaBattleReport struct {
 }
 
 type gachaCombatUnit struct {
+	baseRageSkill         *GachaSkill
 	starFactors           gachaStarFactors
 	runtimeOwn            *GachaOwnedGirl
 	runtimeModifiers      map[string]any
@@ -301,6 +302,7 @@ func simulateGachaCombat(state *GachaGameState, stage GachaStage, rng *rand.Rand
 				u.Name = stage.BossName
 			}
 			u.HP = u.MaxHP
+			stage.difficulty.scaleEnemy(&u.GachaBattleUnit)
 			units = append(units, u)
 			initial = append(initial, u.GachaBattleUnit)
 		}
@@ -328,6 +330,7 @@ func simulateGachaCombat(state *GachaGameState, stage GachaStage, rng *rand.Rand
 			unit.MaxHP = unit.HP
 			unit.Atk = int(math.Round(float64(unit.Atk) * atkScale))
 			unit.Def = int(math.Round(float64(unit.Def) * defScale))
+			stage.difficulty.scaleEnemy(&unit.GachaBattleUnit)
 			if bossWave {
 				units = append(units, unit)
 				initial = append(initial, unit.GachaBattleUnit)
@@ -689,6 +692,10 @@ func gachaSquadUnitsChannel(state *GachaGameState, side, prefix string, special 
 			Awakening: activeRank, Branch: activeBranch,
 		}}
 		u.starFactors = factors
+		if activeRank > 0 && activeBranch != "" {
+			base := girl.Skills.Skill
+			u.baseRageSkill = &base
+		}
 		if base.SpAtk > 0 {
 			u.SpAtk = int(math.Round(float64(base.SpAtk) * atk / float64(max(1, base.Atk))))
 		}

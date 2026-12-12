@@ -3,7 +3,9 @@ from pathlib import Path
 import hashlib
 import importlib.util
 import json
+import os
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -22,6 +24,7 @@ class DatabaseHarnessTests(unittest.TestCase):
         workflow = (PROJECT / '.github/workflows/game-checks.yml').read_text(encoding='utf-8')
         entry_points = set(re.findall(r'sh /src/(\S+\.sh)', workflow))
         self.assertIn('tests/database/ci.sh', entry_points)
+        entry_points.update(re.findall(r'sh (scripts/\S+\.sh)', workflow))
         for entry in entry_points:
             self.assertIn(entry, published)
             for dependency in re.findall(r'sh /src/(\S+\.sh)', (PROJECT / entry).read_text(encoding='utf-8')):
@@ -81,8 +84,9 @@ class DatabaseHarnessTests(unittest.TestCase):
                     'TestGachaRedeemCodeLengthAndCatalogLookup',
                     'TestGachaSignedGiftRequiresHostTrust', 'TestGachaSignedGiftValidatesAccountSignatureAndEnvelope',
                     'TestGachaSignedGiftIdentityAndCapacityAreAtomic',
-                    'TestGachaChoiceSupplyCalendarAndDurableMarkers', 'TestGachaChoiceSupplyCapacityDoesNotConsumeEligibility',
-                    'TestGachaOneTimeGiftRewardsAndDurableConsumption', 'TestGachaOneTimeGiftCapacityFailureKeepsRewardsAndEligibility'}
+                    'TestGachaChoiceSupplyCalendarAndDurableMarkers', 'TestGachaChoiceSupplyCapacityDoesNotConsumeEligibility', 'TestGachaChoiceSupplyTargetAccount',
+                    'TestGachaChoiceSupplyUnregisteredHarborGift',
+                    'TestGachaRevokedOneTimeGiftCodeStaysDisabled', 'TestGachaRevokedOneTimeGiftCodeDoesNotGrantAtCapacityBoundary'}
         self.assertEqual({name for name in names if selected.fullmatch(name)}, expected)
         for name in ('TestGachaHighSeasCombatMatrix', 'TestGachaHighSeasAllRouteCombatCoverage',
                      'TestGachaBattleDeterministicAndReadOnly', 'TestReviewUpgradeLegacy'):
@@ -94,6 +98,44 @@ class DatabaseHarnessTests(unittest.TestCase):
                        "the baseline's original gift receipt remains replayable",
                        'replay and duplicate gift attempts cannot reissue assets'):
             self.assertIn(marker, fixture)
+
+    def test_image_pull_retries_only_downloads_and_stops_at_three_attempts(self):
+        shell = shutil.which('sh')
+        if not shell and os.name == 'nt':
+            git = shutil.which('git')
+            candidate = Path(git).parent.parent / 'bin/bash.exe' if git else None
+            if candidate and candidate.is_file():
+                shell = str(candidate)
+        if not shell:
+            self.skipTest('A POSIX shell is required for the CI image pull fixture')
+        for failures, expected_attempts, expected_status in [(0, 1, 0), (2, 3, 0), (9, 3, 1)]:
+            with self.subTest(failures=failures), tempfile.TemporaryDirectory() as directory:
+                root = Path(directory)
+                commands = root / 'bin'
+                commands.mkdir()
+                docker = commands / 'docker'
+                docker.write_text('''#!/bin/sh
+set -eu
+attempt=0
+if [ -f attempts ]; then read -r attempt < attempts; fi
+attempt=$((attempt + 1))
+printf '%s\\n' "$attempt" > attempts
+printf '%s\\n' "$*" >> calls
+[ "$attempt" -gt "$PULL_TEST_FAILURES" ]
+''', encoding='utf-8')
+                docker.chmod(0o755)
+                sleeper = commands / 'sleep'
+                sleeper.write_text('#!/bin/sh\nprintf "%s\\n" "$1" >> delays\n', encoding='utf-8')
+                sleeper.chmod(0o755)
+                result = subprocess.run([
+                    shell, '-c', 'PATH="$PWD/bin:$PATH"; export PATH; exec sh "$PULL_TEST_SCRIPT" ubuntu:24.04',
+                ], cwd=root, env={**os.environ, 'PULL_TEST_FAILURES': str(failures),
+                                 'PULL_TEST_SCRIPT': (PROJECT / 'scripts/pull-ci-image.sh').as_posix()},
+                   capture_output=True, text=True, timeout=15)
+                self.assertEqual(result.returncode, expected_status, result.stderr)
+                self.assertEqual((root / 'calls').read_text().splitlines(), ['pull ubuntu:24.04'] * expected_attempts)
+                delays = (root / 'delays').read_text().splitlines() if (root / 'delays').exists() else []
+                self.assertEqual(delays, ['5', '10'][:expected_attempts - 1])
 
 if __name__ == '__main__':
     unittest.main()

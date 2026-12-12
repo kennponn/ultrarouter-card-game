@@ -31,10 +31,11 @@ type GachaDifficultyCatalog struct {
 }
 
 type GachaIssuedDifficulty struct {
-	Version     int    `json:"version"`
-	Key         string `json:"key"`
-	Tier        int    `json:"tier"`
-	BossElement string `json:"boss_element,omitempty"`
+	Version          int    `json:"version"`
+	Key              string `json:"key"`
+	Tier             int    `json:"tier"`
+	BossElement      string `json:"boss_element,omitempty"`
+	EnemyStatPercent int    `json:"enemy_stat_percent,omitempty"`
 	GachaDifficultyTier
 	GachaDifficultyEncounter
 }
@@ -122,11 +123,29 @@ func (catalog GachaDifficultyCatalog) issue(key string) *GachaIssuedDifficulty {
 	if !ok {
 		return nil
 	}
-	if stage := gachaVoyage.Stages[key]; stage != nil && len(stage.MonsterTeam) == 6 {
-		return &GachaIssuedDifficulty{Version: catalog.Version, Key: key, Tier: index, GachaDifficultyTier: GachaDifficultyTier{Name: "同级培养 · 六人遭遇", HP: 100, Atk: 100, Def: 100}, GachaDifficultyEncounter: GachaDifficultyEncounter{Level: stage.EnemyLv}}
-	}
-	return &GachaIssuedDifficulty{Version: catalog.Version, Key: key, Tier: index,
+	issued := &GachaIssuedDifficulty{Version: catalog.Version, Key: key, Tier: index,
 		GachaDifficultyTier: catalog.Tiers[index], GachaDifficultyEncounter: catalog.Encounters[key]}
+	if stage := gachaVoyage.Stages[key]; stage != nil {
+		if len(stage.MonsterTeam) == 6 {
+			issued.GachaDifficultyTier = GachaDifficultyTier{Name: "同级培养 · 六人遭遇", HP: 100, Atk: 100, Def: 100}
+			issued.GachaDifficultyEncounter = GachaDifficultyEncounter{Level: stage.EnemyLv}
+		}
+		if stage.Kind == "story" || stage.Kind == "hard" || stage.Kind == "nightmare" {
+			issued.EnemyStatPercent = 50
+		}
+	}
+	return issued
+}
+
+func (d *GachaIssuedDifficulty) scaleEnemy(u *GachaBattleUnit) {
+	if d == nil || d.EnemyStatPercent == 0 {
+		return
+	}
+	for _, stat := range []*int{&u.HP, &u.MaxHP, &u.Atk, &u.SpAtk, &u.Def, &u.SpDef, &u.Shield} {
+		if *stat > 0 {
+			*stat = max(1, (*stat*d.EnemyStatPercent+50)/100)
+		}
+	}
 }
 
 func issueGachaCombatStage(stage GachaStage, snapshot *GachaRunSnapshot, cleared map[string]bool) (GachaStage, error) {

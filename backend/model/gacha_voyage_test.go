@@ -198,7 +198,8 @@ func TestGachaVoyageEffortRewardsAndSweepSources(t *testing.T) {
 			assert.Equal(t, 1, prizes["effort_advanced"])
 		}
 	}
-	assert.Contains(t, gachaVoyage.Stages["s1"].SweepPrize, GachaVoyagePrize{"effort_stone", 2})
+	assert.True(t, gachaVoyage.Stages["s1"].SweepEnabled)
+	assert.Empty(t, gachaVoyage.Stages["s1"].SweepPrize)
 }
 
 func TestGachaHighSeasProgressionAndCardSources(t *testing.T) {

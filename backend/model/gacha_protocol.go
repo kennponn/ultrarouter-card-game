@@ -24,6 +24,7 @@ type GachaPullResult struct {
 	Shards int    `json:"shards"`
 }
 type GachaActionResult struct {
+	Sweep            *GachaVoyageSweepReceipt   `json:"sweep,omitempty"`
 	TrialDiagnosis   *GachaContractDiagnosis    `json:"trial_diagnosis,omitempty"`
 	ContractPreview  *GachaContractPreview      `json:"contract_preview,omitempty"`
 	ActivityBattle   *GachaActivityBattle       `json:"activity_battle,omitempty"`
@@ -46,6 +47,13 @@ type GachaActionResult struct {
 	Decomposition    *GachaShardDecomposition   `json:"decomposition,omitempty"`
 	Sigil            *GachaSigil                `json:"sigil,omitempty"`
 	ProgressionRules *GachaProgressionConfig    `json:"progression_rules,omitempty"`
+}
+
+type GachaVoyageSweepReceipt struct {
+	Count       int            `json:"count"`
+	Quota       int            `json:"quota"`
+	WalletQuota *int           `json:"wallet_quota,omitempty"`
+	Today       GachaDailyView `json:"today"`
 }
 type GachaShardDecomposition struct {
 	GirlID string `json:"girl_id"`

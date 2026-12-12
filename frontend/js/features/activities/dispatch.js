@@ -159,7 +159,7 @@ function dispatchPreviewMarkup(view,contract) {
   if(!stage)return dispatchNote('暂无已解锁的可试算关卡。');
   view.contractPreviewStage=stage.id;
   const mode=view.contractPreviewMode||'manual', busy=dispatchPending?.epoch===Store.sessionEpoch;
-  const sweep=Store.profile.dispatch.sweep_reports===true&&stage.sweep_prize?.length>0;
+  const sweep=Store.profile.dispatch.sweep_reports===true&&(stage.sweep_enabled ?? (stage.sweep_prize?.length>0));
   const receipt=view.contractPreviewResult, result=receipt?.context===dispatchPreviewContext()&&receipt.stage===stage.id&&receipt.mode===mode?receipt.result:null;
   const interval=value=>`${Math.floor(value.low*100)}%～${Math.ceil(value.high*100)}%`;
   const diagnosis=result?.diagnosis?`<details open><summary>关卡功能诊断</summary><ul>${result.diagnosis.needs.map(n=>`<li>${esc(n.name)} · ${n.covered?'已有技能覆盖':'当前队伍缺少'}：${esc(n.reason)}</li>`).join('')}</ul><ul>${result.diagnosis.suggestions.map(s=>`<li>${esc(GIRLS.find(g=>g.id===s.girl_id)?.name||s.girl_id)} · ${esc(s.name)} ${s.rank}阶：可补充${s.needs.map(esc).join('、')}</li>`).join('')}</ul><p>按当前角色技能判断功能；装备效果、触发概率与敌方抗性仍以实战为准。建议不代表已解锁，可先在试剑台预演。</p></details>`:'';

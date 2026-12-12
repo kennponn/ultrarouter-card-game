@@ -967,8 +967,21 @@ async function refreshFleetPresence() {
     pane.innerHTML=fleetMembers(guild);fleetFilterMembers();viewport.scrollTop=scroll;
   } else for(const node of nodes) {
     const member=guild.members.find(m=>String(m.user_id)===node.dataset.memberPresence);
-    if(member)node.textContent=fleetPresenceLabel(member,guild.server_now);
+    if(member) {
+      node.textContent=fleetPresenceLabel(member,guild.server_now);
+      node.classList.toggle('is-online', !!member.online);
+      const row=node.closest('[data-member-row]');
+      if(row) {
+        const stats=row.querySelector('.crew-card-stats');
+        stats.innerHTML=fleetMemberStats(member,guild);
+        const ring=row.querySelector('.crew-avatar-ring'), image=ring.querySelector('img'), portrait=fleetMemberAvatar(member);
+        ring.classList.toggle('is-online', !!member.online);
+        ring.classList.toggle('is-offline', !member.online);
+        if(image.getAttribute('src')!==portrait) image.src=portrait;
+      }
+    }
   }
+  if(nodes.length) fleetFilterMembers();
   const notice=document.querySelector('#fleet-pane .guild-notice');
   if(notice && !notice.querySelector('[aria-expanded="true"]'))notice.outerHTML=fleetNotice(guild);
   renderGuildChrome();
@@ -1012,6 +1025,13 @@ function openGuildNotice() {
   dialog.querySelector('form').onsubmit=event=>{event.preventDefault();submit();};
   dialog.querySelector('[data-notice-clear]').onclick=()=>{if(!busy&&window.confirm('确定清空当前公会公告？'))submit(true);};
   updateCount();dialog.showModal();text.focus();
+}
+
+function fleetMemberStats(member,guild) {
+  const contribution=member.contribution ?? (member.user_id===Store.profile.user_id ? guild.activity?.contribution : null);
+  return `<div class="stat-pill"><small>船长等级</small><b>${Number.isFinite(member.level) ? `Lv.${member.level}` : '—'}</b></div>
+    <div class="stat-pill"><small>舰队战力</small><b>${Number.isFinite(member.power) ? fleetNumber(member.power) : '—'}</b></div>
+    <div class="stat-pill"><small>本周贡献</small><b>${Number.isFinite(contribution) ? fleetNumber(contribution) : '—'}</b></div>`;
 }
 
 function fleetMembers(guild) {
@@ -1079,11 +1099,7 @@ function fleetMembers(guild) {
                 <h4>${esc(m.name)}${isMe ? ' <em class="me-tag">我</em>' : ""}</h4>
                 <span class="role-chip role-${esc(m.role || "member")}">${esc(fleetRoleName(m.role))}</span>
               </div>
-              <div class="crew-card-stats">
-                <div class="stat-pill"><small>船长等级</small><b>${Number.isFinite(m.level) ? `Lv.${m.level}` : "—"}</b></div>
-                <div class="stat-pill"><small>舰队战力</small><b>${Number.isFinite(m.power) ? fleetNumber(m.power) : "—"}</b></div>
-                <div class="stat-pill"><small>本周贡献</small><b>${Number.isFinite(m.contribution) ? fleetNumber(m.contribution) : isMe && Number.isFinite(guild.activity?.contribution) ? fleetNumber(guild.activity.contribution) : "—"}</b></div>
-              </div>
+              <div class="crew-card-stats">${fleetMemberStats(m,guild)}</div>
             </div>
 
             <div class="crew-card-act">
@@ -1467,7 +1483,7 @@ function renderFleet() {
 function fleetMemberAvatar(memberOrId) {
   const uid = typeof memberOrId === "object" ? memberOrId?.user_id : Number(memberOrId);
   const catalog = typeof GIRLS === "undefined" ? [] : GIRLS;
-  let girl = null;
+  let girl = memberOrId?.portrait_id && catalog.find(card=>card.id===memberOrId.portrait_id);
   if (!girl && catalog.length) {
     const idx = Math.abs(Number(uid) || 0) % Math.min(28, catalog.length);
     girl = catalog[idx];

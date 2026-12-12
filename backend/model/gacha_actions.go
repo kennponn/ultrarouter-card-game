@@ -108,7 +108,7 @@ func ValidateGachaAction(intent GachaActionIntent) error {
 		return validateGachaProgressionIntent(intent)
 	case "voyage_chest":
 		return validateGachaVoyageIntent(intent)
-	case "voyage_sweep":
+	case "voyage_sweep", "voyage_attempt_buy":
 		return validateGachaSweepIntent(intent)
 	case "shop", "shop_refresh", "use_stamina_pack", "use_gold_pouch":
 		return validateGachaMarketIntent(intent)
@@ -397,7 +397,7 @@ func ApplyGachaAction(userID int, intent GachaActionIntent, now time.Time) (*Gac
 				if err := applyGachaSealedGift(userID, state, strings.TrimSpace(*intent.ItemID), result, now); err != nil {
 					return err
 				}
-			} else if err := applyGachaMail(state, intent, result, now); err != nil {
+			} else if err := applyGachaMail(state, userID, intent, result, now); err != nil {
 				return err
 			}
 		case "contract_claim", "daily_contract_claim":
@@ -416,6 +416,11 @@ func ApplyGachaAction(userID int, intent GachaActionIntent, now time.Time) (*Gac
 			}
 		case "voyage_sweep":
 			if err := sweepGachaVoyage(tx, userID, state, intent, result, now); err != nil {
+				return err
+			}
+			walletDelta = result.Sweep.Quota
+		case "voyage_attempt_buy":
+			if err := buyGachaVoyageAttempts(state, intent, result, now); err != nil {
 				return err
 			}
 		case "cipher_guess", "cipher_practice":
@@ -731,7 +736,10 @@ func ApplyGachaAction(userID int, intent GachaActionIntent, now time.Time) (*Gac
 	if err != nil {
 		return nil, err
 	}
-	if walletDelta != 0 && common.RedisEnabled {
+	if walletDelta > 0 {
+		syncCreditUserQuotaCache(userID, walletDelta, "gacha voyage sweep")
+		RecordLog(userID, LogTypeSystem, "扫荡产出站点额度 +"+formatGachaQuota(walletDelta))
+	} else if walletDelta < 0 && common.RedisEnabled {
 		if cacheErr := cacheIncrUserQuota(userID, int64(walletDelta)); cacheErr != nil {
 			common.SysError(fmt.Sprintf("gacha token exchange cache sync failed for user %d: %v", userID, cacheErr))
 		}
