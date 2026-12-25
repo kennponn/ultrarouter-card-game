@@ -67,7 +67,7 @@ class DatabaseHarnessTests(unittest.TestCase):
             self.assertIn(name, runner)
         self.assertIn('[ -z "${GACHA_REVIEW_TEST_FILTER:-}" ]', runner)
 
-    def test_database_filter_keeps_authority_and_rewards_without_combat_suites(self):
+    def test_database_filter_covers_authority_rewards_and_performance_regressions(self):
         workflow = (PROJECT / '.github/workflows/game-checks.yml').read_text(encoding='utf-8')
         expression = next(line.split(": ", 1)[1].strip("'") for line in workflow.splitlines() if 'GACHA_REVIEW_TEST_FILTER:' in line)
         selected = re.compile(expression)
@@ -90,6 +90,36 @@ class DatabaseHarnessTests(unittest.TestCase):
                     'TestGachaChoiceSupplyUnregisteredHarborGift',
                     'TestGachaRevokedOneTimeGiftCodeStaysDisabled', 'TestGachaRevokedOneTimeGiftCodeDoesNotGrantAtCapacityBoundary',
                     'TestGachaRevokedOneTimeGiftCodePublicCatalogsContainNoActiveCodes'}
+        expected.update({
+            'TestGachaBattlePoolMatchesOneshotAndNoCrossBattlePollution',
+            'TestGachaBattlePoolOneshotFallbackSwitch',
+            'TestGachaBattlePoolRotatesAtMaxRuns',
+            'TestGachaBattlePoolTimeoutKillsAndRespawns',
+            'TestGachaCatalogLookupAndSlimSize',
+            'TestGachaCleanupSlimReceiptsAndTTL',
+            'TestGachaGuildsMigrationAndLockIsolation',
+            'TestGachaIncrementalCardPowerEquivalence',
+            'TestGachaIndexesAndIdempotentMigration',
+            'TestGachaIndexesCacheConcurrencyAndFleetNoStateScan',
+            'TestGachaLockDecoupleArenaSettlingAndRecovery',
+            'TestGachaLockDecoupleContractPreview',
+            'TestGachaLockDecoupleGuildWarAndGuildDaily',
+            'TestGachaLockDecoupleLadderChallenge',
+            'TestGachaLockDecouplePVEStartRun',
+            'TestGachaOptionsCacheAndInvalidation',
+            'TestGachaPatchActionAndRunEnvelope',
+            'TestGachaPatchDiffAndRoundtrip',
+            'TestGachaPerfConcurrencySuite',
+            'TestGachaPerfReplayRetentionThreeDaysAndThreeEditions',
+            'TestGachaPerfRollbackSwitches',
+            'TestGachaPerfSQLCountersAndOptionsCache',
+            'TestGachaReadOnlyControllerHTTP',
+            'TestGachaReadOnlyEndpointsAndOmitSave',
+            'TestGachaReadOnlyPresenceThrottle',
+            'TestGachaReadOnlyProfileAndETag',
+            'TestGachaStaticCatalogCompactProfileEquivalence',
+            'TestGachaStaticCatalogPrebuiltAndPrecompressed',
+        })
         self.assertEqual({name for name in names if selected.fullmatch(name)}, expected)
         for name in ('TestGachaHighSeasCombatMatrix', 'TestGachaHighSeasAllRouteCombatCoverage',
                      'TestGachaBattleDeterministicAndReadOnly', 'TestReviewUpgradeLegacy'):
