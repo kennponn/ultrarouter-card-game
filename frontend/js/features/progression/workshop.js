@@ -192,8 +192,21 @@ function selectWorkshopItem(id) {
   paintWorkshop(`[data-workshop-item="${item.id}"]`);
 }
 
+function workshopGirlById(id) {
+  if (!id) return undefined;
+  if (typeof GIRLS_BY_ID !== "undefined") return GIRLS_BY_ID.get(id);
+  if (typeof GIRLS !== "undefined" && Array.isArray(GIRLS)) {
+    if (workshopGirlById.src !== GIRLS) {
+      workshopGirlById.src = GIRLS;
+      workshopGirlById.map = new Map(GIRLS.map(entry => [entry.id, entry]));
+    }
+    return workshopGirlById.map.get(id);
+  }
+  return undefined;
+}
+
 function workshopSlotInfo(view) {
-  const own = SAVE.girls[view.id], rules = workshopRules(), girl = GIRLS.find(entry => entry.id === view.id);
+  const own = SAVE.girls[view.id], rules = workshopRules(), girl = workshopGirlById(view.id);
   const gems = view.tab === "gems", slots = gems ? own.gems || [] : own.chips || [];
   const open = gems ? view.slot <= (own.sockets || 0) : own.star >= rules.chip_stars[view.slot - 1];
   const locked = !gems && !!((own.chip_locks || 0) & (1 << (view.slot - 1)));
@@ -769,7 +782,7 @@ function cultivationPageMarkup(view, girl, roster, header, stage, book) {
 function paintWorkshop(focusSelector) {
   const view = currentWorkshop();
   if (!view) return;
-  const girl = GIRLS.find(entry => entry.id === view.id), own = SAVE.girls[view.id];
+  const girl = workshopGirlById(view.id), own = SAVE.girls[view.id];
   let content;
   switch (view.tab) {
     case "upgrade": content = upgradeWorkshopSheet(view,girl,own); break;
@@ -821,7 +834,9 @@ function paintWorkshop(focusSelector) {
     const snapshot = previous?.cultivationSnapshot;
     if (snapshot && previous.parentElement === page && snapshot.header === header && snapshot.stage === stage && snapshot.order === order) {
       previous.dataset.tab = view.tab;
-      previous.querySelector('.cultivation-center').innerHTML = book;
+      const center = previous.querySelector('.cultivation-center');
+      center.innerHTML = book;
+      window.UI?.enhanceContainer?.(center);
     } else {
       page.innerHTML = cultivationPageMarkup(view,girl,roster,header,stage,book);
       page.querySelector('.cultivation-frame').cultivationSnapshot = {header,stage,order};
@@ -829,6 +844,7 @@ function paintWorkshop(focusSelector) {
       if (query) filterCultivationRoster(query);
       page.querySelector(".cultivation-portraits").scrollTop = rosterOffset;
       if (previous?.dataset.cultivationCard !== view.id) page.querySelector('[data-workshop-hero][aria-pressed="true"]')?.scrollIntoView?.({block:"nearest"});
+      window.UI?.enhanceContainer?.(page);
     }
   } else {
     showModal(`<h3 class="workshop-modal-title sr-only">角色培养舱</h3>${workshopSanctumHeader(girl)}<div class="hero-workshop ws-frame anime-workshop-grid" data-workshop-frame data-cultivation-card="${girl.id}" data-tab="${view.tab}">${workshopCardPanel(girl,own,readyMap,powerDelta)}<section class="ws-work-pane" data-workshop-pane>${workshopSubTabs(view,readyMap)}<div class="ws-pane-body">${content}</div></section><aside class="ws-rail" aria-label="角色培养五大模块">${workshopModuleRail(view,readyMap)}</aside></div>`);
@@ -1067,7 +1083,7 @@ function workshopArtifactLayout(view,girl,content) {
 }
 
 function workshopEntry(id) {
-  const girl = GIRLS.find(entry => entry.id === id), own = SAVE.girls[id];
+  const girl = workshopGirlById(id), own = SAVE.girls[id];
   const tabs = workshopTabKeys();
   const summary = [own.star + "/" + growthStarMax() + " 星"];
   if (tabs.includes("weapon")) summary.push("专武 +" + (own.weapon_level || 0));
@@ -1277,9 +1293,10 @@ function renderArtifactPool() {
   const ticketArt = typeof atelierItem === "function" && atelierItem(key) ? atelierIcon(key) : "";
   body.innerHTML = `<div class="ws-draw-head"><div class="ws-draw-head-brand"><img class="ws-draw-emblem" src="assets/ui/stage3/${gems ? "pool-gems.webp" : "pool-chips.webp"}" alt="" aria-hidden="true"><div><small class="ws-kicker">✦ ${gems ? "GEM ASTROLABE · 宝石召唤" : "CHIP MATRIX · 芯片召唤"}</small><h2>${gems ? "宝石星匣" : "芯片矩阵"}</h2><p>专属召唤券来源：${esc(ticket.from)}</p></div></div><strong class="at-ticket-count">${ticketArt}<span>${ticket.name} <b>×${count}</b></span></strong></div><div class="ws-draw-layout"><section class="ws-draw-catalog"><h4>召唤池 <small>当前品质每${gems ? "种宝石" : "种编号芯片"} 1/${items.length}${grades ? " · 80%产出宝芯，20%强化石；下方为宝芯条件品质概率" : ""}</small></h4>${filters}${gems && Store.profile?.gems ? '<p class="art-note">先抽品质，再从该品质可出的品类中等概率抽取。新增宝石可出白、绿、蓝、紫，金色及以上仅出原有宝石。</p>' : ""}<div class="ws-artifact-grid">${items.map(item => `<div>${workshopItemIcon(item)}<b>${esc(item.name)}</b><small>${esc(item.effect)}</small>${item.quality && item.refine.grade>=4 ? `<small>${artifactGradeEffects(item.refine).filter(effect=>effect.active).map(effect=>esc(effect.name)).join(" · ")}</small>` : ""}</div>`).join("")}</div></section><section class="ws-draw-controls"><h4>召唤</h4>${artifactDrawControls(key,count)}<h4>兑换召唤券</h4><p>星锻矿 ${ore}/${price}</p><button type="button" class="ws-command" data-ticket="${key}" ${ore < price ? "disabled" : ""} onclick="convertArtifactTicket()">兑换 1 张${ticket.name}</button><div class="ws-draw-receipt" aria-live="polite"><h4>本次结果</h4>${workshopDrawReceipt(pool,items)}</div></section></div>`;
   if (origin) {
-    const label = origin.id ? `${GIRLS.find(girl => girl.id === origin.id).name}装配` : `${WORKSHOP_TABS[origin.tab]}背包`;
+    const label = origin.id ? `${workshopGirlById(origin.id).name}装配` : `${WORKSHOP_TABS[origin.tab]}背包`;
     body.querySelector(".ws-draw-head").insertAdjacentHTML("beforeend", `<button type="button" class="ws-command" data-draw-return onclick="returnFromArtifactDraw()">‹ 返回${esc(label)}</button>`);
   }
+  window.UI?.enhanceContainer?.(body);
   return true;
 }
 
@@ -1370,7 +1387,9 @@ function workshopBagBody() {
 function renderWorkshopBag() {
   if (!workshopRules()) return false;
   if (workshopBag.epoch !== Store.sessionEpoch) workshopBag = { epoch:Store.sessionEpoch, tab:"materials", group:"workshop" };
-  document.getElementById("bag-body").innerHTML = `<section class="ws-bag"><nav class="ws-tabs" aria-label="背包分类">${Object.entries(workshopBagTabs()).map(([key,label]) => `<button type="button" data-bag-tab="${key}" aria-pressed="${workshopBag.tab === key}" onclick="selectWorkshopBag('${key}')">${label}</button>`).join("")}</nav>${SAVE.mats?.summon_sr_choice && typeof openSummonChoice === "function" ? `<button class="ws-command" onclick="openSummonChoice()">打开 SR 卡自选箱 ×${SAVE.mats.summon_sr_choice}</button>` : ""}${workshopBagBody()}</section>`;
+  const bagBody = document.getElementById("bag-body");
+  bagBody.innerHTML = `<section class="ws-bag"><nav class="ws-tabs" aria-label="背包分类">${Object.entries(workshopBagTabs()).map(([key,label]) => `<button type="button" data-bag-tab="${key}" aria-pressed="${workshopBag.tab === key}" onclick="selectWorkshopBag('${key}')">${label}</button>`).join("")}</nav>${SAVE.mats?.summon_sr_choice && typeof openSummonChoice === "function" ? `<button class="ws-command" onclick="openSummonChoice()">打开 SR 卡自选箱 ×${SAVE.mats.summon_sr_choice}</button>` : ""}${workshopBagBody()}</section>`;
+  window.UI?.enhanceContainer?.(bagBody);
   return true;
 }
 
@@ -1393,7 +1412,7 @@ function materialStock(id) {
   return SAVE.mats?.[id] || 0;
 }
 function materialName(id) {
-  if (id.startsWith("shards:")) return (GIRLS.find(girl => girl.id === id.slice(7))?.name || "角色") + "碎片";
+  if (id.startsWith("shards:")) return (workshopGirlById(id.slice(7))?.name || "角色") + "碎片";
   return Store.profile?.items?.items?.[id]?.name || ({gold:"金币",token:"代币",stamina:"体力",contract_mark:"契约印"})[id] || MATS[id]?.name || id;
 }
 function materialSources(id) {
@@ -1435,7 +1454,7 @@ function materialSources(id) {
   if (id === "sigil_dust") add("sigils","灵印回收","在背包分解未装备灵印取得粉尘","bag","sigils");
   if (id === "gem_ticket" || id === "chip_ticket") add("ticket:ore","星锻矿兑换召唤券","召唤页查看兑换所需星锻矿","draw",id === "gem_ticket" ? "gems" : "chips");
   if (id.startsWith("shards:")) {
-    const card = GIRLS.find(girl => girl.id === id.slice(7));
+    const card = workshopGirlById(id.slice(7));
     const paths = card && typeof cardSources === "function" ? cardSources(card) : [];
     for (const [stageId,stage] of Object.entries(profile.voyage?.stages || {})) {
       const drops=[...(stage.card_shard_drops || []),...(stage.prize || [])].filter(prize=>prize.item === "shard:"+card?.id && prize.amount>0);
@@ -1487,7 +1506,7 @@ function returnToMaterialWorkshop() {
 }
 function materialReturnLabel() {
   if (materialReturn?.epoch !== Store.sessionEpoch || !Store.ready() || !SAVE.girls[materialReturn.workshop?.id]?.star) return "";
-  const view = materialReturn.workshop, girl = GIRLS.find(card => card.id === view.id);
+  const view = materialReturn.workshop, girl = workshopGirlById(view.id);
   return `返回${girl?.name || "角色"} · ${workshopTabName(view.tab)}`;
 }
 function materialReturnButton() {

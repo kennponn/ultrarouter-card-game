@@ -53,8 +53,22 @@ const marketView = (() => {
   let query = '', filter = 'all', fastBuy = false, speech = '', pokeIndex = 0;
   let epoch, clock, dialogOpener;
 
+  let marketGirlSource = null, marketGirlMap = new Map();
+  function marketGirlById(id) {
+    if (!id) return undefined;
+    if (typeof GIRLS_BY_ID !== 'undefined') return GIRLS_BY_ID.get(id);
+    if (typeof GIRLS !== 'undefined' && Array.isArray(GIRLS)) {
+      if (marketGirlSource !== GIRLS) {
+        marketGirlSource = GIRLS;
+        marketGirlMap = new Map(GIRLS.map(entry => [entry.id, entry]));
+      }
+      return marketGirlMap.get(id);
+    }
+    return undefined;
+  }
+
   function design(id) {
-    const girl = GIRLS.find(entry => entry.id === id);
+    const girl = marketGirlById(id);
     if (girl) return {name: girl.name, quality: ({SSR: 'gold', SR: 'purple', S: 'green', R: 'blue', A: 'green', B: 'white'})[girl.rarity] || 'white',
       art: girl.img, girl, use: `每份 5 枚同卡碎片，可用于合成与升星。当前持有 ${fmt(SAVE.girls?.[id]?.shards)} 枚。`};
     const item = {...ITEM_ICON_DATA.items[id], ...Store.profile.items?.items?.[id]};
@@ -200,6 +214,7 @@ const marketView = (() => {
     };
     root.addEventListener('focusin', onFocusIn);
     root.addEventListener('focusout', hideTip);
+    window.UI?.enhanceContainer?.(root);
     root.onkeydown = e => {
       if (e.key === 'Escape') hideTip();
       if (['Enter',' '].includes(e.key) && e.target.matches('[data-shop-offer]')) { e.preventDefault(); e.target.click(); }

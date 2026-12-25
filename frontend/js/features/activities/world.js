@@ -65,9 +65,22 @@ function worldChestMarkup(entry, chests, busy, past = false) {
   }).join("");
 }
 
+function worldGirlById(id) {
+  if (!id) return undefined;
+  if (typeof GIRLS_BY_ID !== "undefined") return GIRLS_BY_ID.get(id);
+  if (typeof GIRLS !== "undefined" && Array.isArray(GIRLS)) {
+    if (worldGirlById.src !== GIRLS) {
+      worldGirlById.src = GIRLS;
+      worldGirlById.map = new Map(GIRLS.map(girl => [girl.id, girl]));
+    }
+    return worldGirlById.map.get(id);
+  }
+  return undefined;
+}
+
 function worldRankClaim(entry, busy) {
   if (!(entry.final_rank > 0)) return "";
-  const hero = GIRLS.find(girl => girl.id === entry.hero);
+  const hero = worldGirlById(entry.hero);
   return worldActionButton("world_rank", entry.week, null, `第 ${entry.final_rank} 名 · ${hero?.name || "英雄"}碎片 ${entry.prize_shards} · ${entry.rank_claimed ? "已领取" : "领取排名奖励"}`, busy || entry.rank_claimed);
 }
 
@@ -84,14 +97,14 @@ function worldPanelMarkup(state, view, hero, busy) {
       <section><img src="assets/ui/module-replica/port/cup.webp" alt=""><div><h4>排名奖励</h4><p>满 ${minimum} 分上榜，前 20 名获得奖励。</p></div></section>
       <section><img src="assets/ui/module-replica/port/chest-5.webp" alt=""><div><h4>限定券来源</h4><p>每日任务积分箱、竞技场排名和本活动积分箱。</p></div></section></div>
       <button type="button" class="sea-btn sw-known" data-world-action="close-panel">知道了</button><details><summary>查看概率详情</summary><p>北京时间每周一 00:00 至周五 24:00 开放召唤，周末休息。本期主角从公布的名单中选取。</p><h4>召唤与积分</h4><p>每抽消耗 1 张限定券，获得 1 积分。每抽 ${view.shard_percent}% 获得 1 枚本期限定碎片，其余结果为${odds}。每次只获得上述一种结果，限定角色不直接出整卡；不计入常驻保底。</p><p>同卡碎片集齐 ${RARITY.SSR.shardToUnlock} 枚后，可在图鉴主动合成。重复整卡保留在角色工坊，可自行分解。</p><h4>排名奖励</h4><p>积分超过 ${minimum-1} 分（达到 ${minimum} 分）才有上榜资格，结算时全服前 20 名获得本期英雄碎片。同分先达到者优先，再同分按玩家编号；最终奖励以结算名次为准。已结算往期保留原排名领奖资格。个人积分宝箱不受上榜门槛影响，50 分宝箱仍可领取。</p><h4>普通整卡名单</h4><p>${names}</p></details>`;
-    const rotation = (view.rotation || []).map(id => GIRLS.find(girl => girl.id === id)).filter(Boolean);
+    const rotation = (view.rotation || []).map(id => worldGirlById(id)).filter(Boolean);
     if (rotation.length) content += `<h4>轮换卡池</h4><p data-world-rotation>${rotation.map(girl => esc(girl.name)).join(" → ")}</p><p>仅轮换此名单内的角色；已经开启的赛季继续使用原定英雄。</p>`;
-    const next = GIRLS.find(girl => girl.id === view.next_hero);
+    const next = worldGirlById(view.next_hero);
     if (next) content += `<p>下期预告：${esc(next.name)}</p>`;
   } else if (state.panel === "history") {
     title = "往期领奖";
     content = (view.unclaimed || []).map(entry => {
-      const girl = GIRLS.find(candidate => candidate.id === entry.hero);
+      const girl = worldGirlById(entry.hero);
       if (!girl) return "";
       return `<section class="sw-past-season"><h4>${esc(entry.week)} · ${esc(girl.name)}</h4><p>本期积分：${entry.points}</p><div class="sw-past-chests">${worldChestMarkup(entry,entry.chests || view.chests,busy,true)}</div>${worldRankClaim(entry,busy)}</section>`;
     }).join("") || '<p>暂无待领取的往期奖励。</p>';
@@ -120,7 +133,7 @@ function renderWorldPool(body) {
   const reload = `<button type="button" id="sw-refresh" class="sw-refresh" data-world-action="refresh"${state.pending || state.busy ? " disabled" : ""}><span aria-hidden="true">↻</span>${state.pending ? "同步中" : "刷新榜单"}</button>`;
   const status = state.error ? `<div class="sw-status" role="status">${esc(state.error)} · 请重新同步。${view ? "" : reload}</div>` : "";
   if (!view) { body.innerHTML = `<section class="sw-loading"><h2 class="sw-loading-title">强者世界</h2>${status || '<p role="status">正在读取本周英雄与榜单…</p>'}${state.error ? "" : reload}</section>`; return; }
-  const hero = GIRLS.find(girl => girl.id === view.hero), tickets = SAVE.mats.limited_ticket || 0;
+  const hero = worldGirlById(view.hero), tickets = SAVE.mats.limited_ticket || 0;
   const busy = state.busy || Boolean(state.pending) || Boolean(state.error), open = view.open && now < view.closes_at;
   const next = new Intl.DateTimeFormat("zh-CN", {timeZone:"Asia/Shanghai", month:"numeric", day:"numeric"}).format(view.next_open);
   const rank = view.settled ? view.me.final_rank : view.board.find(entry => entry.self)?.rank;

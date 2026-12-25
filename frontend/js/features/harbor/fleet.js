@@ -211,7 +211,7 @@ function fleetNoGuild() {
             </article>
             <article>
               <img src="assets/guild-v2/icon-war.webp" alt="">
-              <div><b>群岛星海争霸</b><small>六人独立编队残血接力，最高 3 倍收益</small></div>
+              <div><b>群岛星海争霸</b><small>六人独立编队残血接力，赢取 168 小时资源岛产出</small></div>
             </article>
           </div>
           <div class="hero-actions">
@@ -1058,9 +1058,9 @@ function openGuildNotice() {
       const fields={item_id:clear?'':text.value,count:version};if(clear)fields.enabled=true;
       const result=await Store.mutate('guild_notice',fields);
       if(epoch!==Store.sessionEpoch){dialog.close();dialog.remove();return;}
-      if(result){dialog.close();dialog.remove();toast('公会公告已更新');await fleetLoad();return;}
+      if(result){dialog.close();dialog.remove();toast('公会公告已更新');await fleetLoad(result.guild === undefined);return;}
       status.textContent='保存未完成，本次输入已保留。';
-      if(await Store.refresh()) {
+      if(await Store.refresh({ force: true })) {
         const latest=Store.profile?.guild;
         if(latest?.code!==code||!fleetCanReview(latest)){status.textContent='你的公会职务已变更，暂时无法编辑公告';return;}
         if((latest.notice?.version||0)!==version){
@@ -1262,24 +1262,30 @@ async function fleetLoad(syncProfile = false) {
   if (!sameTab) viewport.scrollTop = 0;
   if (!prior) pane.innerHTML = '<p class="fleet-empty" role="status">正在读取港务记录…</p>';
   try {
-    if (syncProfile || tab !== "directory") {
-      if (!await Store.refresh()) throw new Error("暂未取得最新公会记录");
+    const shouldSync = syncProfile === true ||
+      (syncProfile === "stale" && tab !== "directory") ||
+      (tab !== "directory" && !Store.profile?.guild);
+    if (shouldSync) {
+      const refreshed = syncProfile === "stale" && typeof Store.refreshIfStale === "function"
+        ? await Store.refreshIfStale(30000)
+        : await Store.refresh();
+      if (!refreshed) throw new Error("暂未取得最新公会记录");
       if (!fleetCurrent(request, epoch)) return;
       renderTopbar();
       renderGuildChrome();
       if (tab === 'directory' && Store.profile?.guild && pane.querySelector('[data-fleet-act="withdraw"]')) {
         fleetScreen.tab = 'crew';
-        return fleetLoad();
+        return fleetLoad(false);
       }
     }
-    if (tab !== "directory") { pane.innerHTML = ({crew:fleetCrew,growth:fleetGrowth,raid:fleetRaid,shop:fleetShop,members:fleetMembers})[tab](Store.profile?.guild); pane.dataset.loadedTab=tab; if(tab === "members") fleetFilterMembers(); viewport.scrollTop=scroll; return; }
+    if (tab !== "directory") { pane.innerHTML = ({crew:fleetCrew,growth:fleetGrowth,raid:fleetRaid,shop:fleetShop,members:fleetMembers})[tab](Store.profile?.guild); pane.dataset.loadedTab=tab; window.UI?.enhanceContainer?.(pane); if(tab === "members") fleetFilterMembers(); viewport.scrollTop=scroll; return; }
     const after = tab === "directory" ? fleetScreen.pages.at(-1) : 0;
     const data = await Store.api(`${SITE.ep.fleet}?board=${tab}&after=${after}`, "GET");
     if (!fleetCurrent(request, epoch)) return;
     if (data?.board !== tab || !Array.isArray(data.entries)) throw new Error("榜单记录暂不可用");
     fleetScreen.next = data.next || 0;
     pane.innerHTML = fleetBoardMarkup(data);
-    pane.dataset.loadedTab=tab; viewport.scrollTop=scroll;
+    pane.dataset.loadedTab=tab; window.UI?.enhanceContainer?.(pane); viewport.scrollTop=scroll;
   } catch (error) {
     if (fleetCurrent(request, epoch)) {
       if(prior){pane.innerHTML=prior;viewport.scrollTop=scroll;toast(error.message);}
@@ -1305,7 +1311,7 @@ async function fleetMutate(action, fields, message) {
       const receipt = result.guild_battle;
       return await resumeBattle({ id: "guild-" + Date.now(), stage: "guild_raid", guild_battle: receipt, result: receipt.report, ready_at: Store.serverNow() + receipt.report.duration_ms }, false);
     }
-    await fleetLoad();
+    await fleetLoad(result.guild === undefined);
   } finally { if (fleetScreen.mutationEpoch === epoch) fleetScreen.mutationEpoch = null; }
 }
 
@@ -1343,7 +1349,7 @@ async function fleetRunBatch(nextIntent, limit, message, summarize) {
       fleetScreen.busy = false;
       fleetScreen.mutationEpoch = null;
       if (current()) {
-        if (page === "page-fleet") await fleetLoad();
+        if (page === "page-fleet") await fleetLoad(receipts.length === 0 || receipts.some(item => item?.guild === undefined));
         else await renderGuildWar(true);
         if (current() && receipts.length && summarize) summarize(receipts);
       }
@@ -1571,7 +1577,7 @@ function renderFleet() {
   root.innerHTML = `<div id="fleet-pane" class="harbor-canvas"></div>`;
   root.onclick = fleetClick;
   root.onsubmit = fleetSubmit;
-  return fleetLoad();
+  return fleetLoad("stale");
 }
 
 

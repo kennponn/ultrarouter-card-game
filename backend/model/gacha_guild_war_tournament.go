@@ -6,11 +6,14 @@ import (
 	"math/big"
 	"math/rand/v2"
 	"slices"
+	"sync"
 	"time"
 
 	"github.com/QuantumNous/new-api/common"
 	"gorm.io/gorm"
 )
+
+var gachaGuildWarFightFn = fightGachaCompetition
 
 type guildWarMember struct {
 	CombatVersion int                               `json:"combat_version,omitempty"`
@@ -53,6 +56,9 @@ func lockDueGachaGuildWars(tx *gorm.DB, now time.Time) error {
 	if _, err := lockGachaCompetition(tx, "guildwar", now); err != nil {
 		return err
 	}
+	if err := upgradeActiveGuildWars(tx, now); err != nil {
+		return err
+	}
 	var editions []GachaGuildWarEdition
 	if err := tx.Where("status = ? AND start_at <= ?", "open", now.UnixMilli()).Order("start_at ASC").Find(&editions).Error; err != nil {
 		return err
@@ -60,6 +66,71 @@ func lockDueGachaGuildWars(tx *gorm.DB, now time.Time) error {
 	for i := range editions {
 		if err := freezeGuildWar(tx, &editions[i]); err != nil {
 			return err
+		}
+	}
+	return nil
+}
+
+func upgradeActiveGuildWars(tx *gorm.DB, now time.Time) error {
+	var editions []GachaGuildWarEdition
+	if err := tx.Where("status IN ? AND end_at > ? AND guilds > 0 AND version <> ?", []string{"active", "settled"}, now.UnixMilli(), guildWarVersion).Order("start_at ASC").Find(&editions).Error; err != nil {
+		return err
+	}
+	if len(editions) == 0 {
+		return nil
+	}
+	rules := guildWarRankedProduction()
+	rawRules, err := common.Marshal(rules)
+	if err != nil {
+		return err
+	}
+	for i := range editions {
+		edition := &editions[i]
+		edition.Hourly, edition.Version = GachaDocument(rawRules), guildWarVersion
+		if err := tx.Model(&GachaGuildWarEdition{}).Where("id = ?", edition.ID).Updates(map[string]any{"hourly": edition.Hourly, "version": edition.Version}).Error; err != nil {
+			return err
+		}
+		if edition.Status != "settled" {
+			continue
+		}
+		var islands []GachaGuildWarIsland
+		if err := tx.Where("edition = ?", edition.ID).Find(&islands).Error; err != nil {
+			return err
+		}
+		for _, island := range islands {
+			hourly, num, den, err := rules.island(island.Rank, edition.Guilds)
+			if err != nil {
+				return err
+			}
+			var oldClaimed map[string]int
+			if err := common.Unmarshal([]byte(island.Claimed), &oldClaimed); err != nil {
+				return err
+			}
+			probe := island
+			probe.Hourly, probe.Numerator, probe.Denominator, probe.Claimed = hourly, num, den, GachaDocument("{}")
+			_, _, totals, err := guildWarIslandAmounts(&probe, now)
+			if err != nil {
+				return err
+			}
+			newClaimed := map[string]int{}
+			for id, total := range totals {
+				if prev := oldClaimed[id]; prev > 0 {
+					newClaimed[id] = min(prev, total)
+				}
+			}
+			rawClaimed, err := common.Marshal(newClaimed)
+			if err != nil {
+				return err
+			}
+			if err := tx.Model(&GachaGuildWarIsland{}).Where("edition = ? AND user_id = ?", island.Edition, island.UserID).Updates(map[string]any{
+				"hourly":      hourly,
+				"numerator":   num,
+				"denominator": den,
+				"claimed":     GachaDocument(rawClaimed),
+				"version":     island.Version + 1,
+			}).Error; err != nil {
+				return err
+			}
 		}
 	}
 	return nil
@@ -352,32 +423,73 @@ func guildWarEffectiveDamage(report *GachaBattleReport) [2]int64 {
 	return damage
 }
 
-func playGuildWarWave(tx *gorm.DB, e *GachaGuildWarEdition, m *GachaGuildWarMatch) error {
+type guildWarPairTask struct {
+	pair     int
+	leftIdx  int
+	rightIdx int
+	leftHP   map[string]GachaAdventureHealth
+	rightHP  map[string]GachaAdventureHealth
+	seed     [2]uint64
+}
+
+type guildWarWavePlan struct {
+	edition        GachaGuildWarEdition
+	match          GachaGuildWarMatch
+	expectedStatus string
+	expectedWave   int
+	nextWave       int
+	checkpoint     guildWarCheckpoint
+	pairs          []guildWarPairTask
+	tieBreakSeed   [2]uint64
+}
+
+type guildWarWaveComputed struct {
+	bouts      []GachaGuildWarBout
+	status     string
+	winner     string
+	loser      string
+	decision   string
+	checkpoint GachaDocument
+}
+
+func guildWarWaveConcurrency() int {
+	workers := gachaBattleWorkerCount()
+	if workers < 1 {
+		return 1
+	}
+	if workers > 4 {
+		return 4
+	}
+	return workers
+}
+
+func prepareGuildWarWavePlan(tx *gorm.DB, e *GachaGuildWarEdition, m *GachaGuildWarMatch) (*guildWarWavePlan, error) {
 	var c guildWarCheckpoint
 	if err := common.Unmarshal([]byte(m.Checkpoint), &c); err != nil {
-		return err
+		return nil, err
 	}
+	expectedStatus := m.Status
+	expectedWave := m.Wave
 	if m.Status == "pending" {
 		var err error
 		c.Left, c.MaxHP[0], err = initialGuildWarMembers(tx, e.ID, m.LeftCode)
 		if err != nil {
-			return err
+			return nil, err
 		}
 		c.Right, c.MaxHP[1], err = initialGuildWarMembers(tx, e.ID, m.RightCode)
 		if err != nil {
-			return err
+			return nil, err
 		}
-		m.Status = "active"
 	}
 	a, b := guildWarAlive(c.Left), guildWarAlive(c.Right)
 	if len(a) == 0 || len(b) == 0 {
-		return ErrGachaRunState
+		return nil, ErrGachaRunState
 	}
-	m.Wave++
-	rng := guildWarRNG(e, m.Round, m.Slot, m.Wave)
+	nextWave := m.Wave + 1
+	rng := guildWarRNG(e, m.Round, m.Slot, nextWave)
 	rng.Shuffle(len(a), func(i, j int) { a[i], a[j] = a[j], a[i] })
 	rng.Shuffle(len(b), func(i, j int) { b[i], b[j] = b[j], b[i] })
-	waiting := GachaGuildWarWaiting{Wave: m.Wave, Left: []int{}, Right: []int{}}
+	waiting := GachaGuildWarWaiting{Wave: nextWave, Left: []int{}, Right: []int{}}
 	for _, i := range a[min(len(a), len(b)):] {
 		waiting.Left = append(waiting.Left, c.Left[i].ID)
 	}
@@ -385,25 +497,98 @@ func playGuildWarWave(tx *gorm.DB, e *GachaGuildWarEdition, m *GachaGuildWarMatc
 		waiting.Right = append(waiting.Right, c.Right[i].ID)
 	}
 	c.Waiting = append(c.Waiting, waiting)
-	for pair := 0; pair < min(len(a), len(b)); pair++ {
-		left, right := &c.Left[a[pair]], &c.Right[b[pair]]
+	pairCount := min(len(a), len(b))
+	pairs := make([]guildWarPairTask, 0, pairCount)
+	for pair := 0; pair < pairCount; pair++ {
+		leftIdx, rightIdx := a[pair], b[pair]
+		left, right := &c.Left[leftIdx], &c.Right[rightIdx]
 		lh, err := guildWarCarry(&left.Team, left.Health)
 		if err != nil {
-			return err
+			return nil, err
 		}
 		rh, err := guildWarCarry(&right.Team, right.Health)
 		if err != nil {
-			return err
+			return nil, err
 		}
-		bout, lh, rh, err := fightGachaCompetition(&left.Team, &right.Team, lh, rh, rng)
-		if err != nil {
-			return err
+		pairs = append(pairs, guildWarPairTask{
+			pair:     pair,
+			leftIdx:  leftIdx,
+			rightIdx: rightIdx,
+			leftHP:   lh,
+			rightHP:  rh,
+			seed:     [2]uint64{rng.Uint64(), rng.Uint64()},
+		})
+	}
+	tieBreakSeed := [2]uint64{rng.Uint64(), rng.Uint64()}
+	return &guildWarWavePlan{
+		edition:        *e,
+		match:          *m,
+		expectedStatus: expectedStatus,
+		expectedWave:   expectedWave,
+		nextWave:       nextWave,
+		checkpoint:     c,
+		pairs:          pairs,
+		tieBreakSeed:   tieBreakSeed,
+	}, nil
+}
+
+func executeGuildWarWavePlan(ctx context.Context, plan *guildWarWavePlan) (*guildWarWaveComputed, error) {
+	type pairOutcome struct {
+		bout *GachaCompetitionBout
+		lh   map[string]GachaAdventureHealth
+		rh   map[string]GachaAdventureHealth
+		err  error
+	}
+	outcomes := make([]pairOutcome, len(plan.pairs))
+	runCtx, cancel := context.WithCancel(ctx)
+	defer cancel()
+	sem := make(chan struct{}, guildWarWaveConcurrency())
+	var wg sync.WaitGroup
+	for idx := range plan.pairs {
+		wg.Add(1)
+		go func(i int) {
+			defer wg.Done()
+			select {
+			case sem <- struct{}{}:
+			case <-runCtx.Done():
+				outcomes[i].err = runCtx.Err()
+				return
+			}
+			defer func() { <-sem }()
+			if err := runCtx.Err(); err != nil {
+				outcomes[i].err = err
+				return
+			}
+			task := plan.pairs[i]
+			left := &plan.checkpoint.Left[task.leftIdx]
+			right := &plan.checkpoint.Right[task.rightIdx]
+			pairRNG := rand.New(rand.NewPCG(task.seed[0], task.seed[1]))
+			bout, lh, rh, err := gachaGuildWarFightFn(&left.Team, &right.Team, task.leftHP, task.rightHP, pairRNG)
+			if err != nil {
+				outcomes[i].err = err
+				cancel()
+				return
+			}
+			outcomes[i] = pairOutcome{bout: bout, lh: lh, rh: rh}
+		}(idx)
+	}
+	wg.Wait()
+	for _, out := range outcomes {
+		if out.err != nil {
+			return nil, out.err
 		}
+	}
+	c := &plan.checkpoint
+	bouts := make([]GachaGuildWarBout, 0, len(plan.pairs))
+	for idx, task := range plan.pairs {
+		out := outcomes[idx]
+		bout, lh, rh := out.bout, out.lh, out.rh
+		left, right := &c.Left[task.leftIdx], &c.Right[task.rightIdx]
 		left.Health, right.Health = lh, rh
 		stats := guildWarCombatStats(bout.Report)
 		guildWarAccumulateStats(left, stats.Cards[0])
 		guildWarAccumulateStats(right, stats.Cards[1])
-		left.LastWave, right.LastWave = m.Wave, m.Wave
+		left.LastWave, right.LastWave = plan.nextWave, plan.nextWave
 		left.Out = guildWarOutcome(lh, !bout.LeftWin)
 		right.Out = guildWarOutcome(rh, bout.LeftWin)
 		if left.Out == "阵亡" && right.Out == "阵亡" {
@@ -415,55 +600,101 @@ func playGuildWarWave(tx *gorm.DB, e *GachaGuildWarEdition, m *GachaGuildWarMatc
 		}
 		report, err := common.Marshal(bout.Report)
 		if err != nil {
-			return err
+			return nil, err
 		}
 		health, err := common.Marshal([]map[string]GachaAdventureHealth{lh, rh})
 		if err != nil {
-			return err
+			return nil, err
 		}
-		row := GachaGuildWarBout{Edition: e.ID, Round: m.Round, Slot: m.Slot, Wave: m.Wave, Pair: pair, LeftID: left.ID, RightID: right.ID, LeftName: left.Name, RightName: right.Name, LeftOut: left.Out, RightOut: right.Out, Decision: bout.Decision, Report: GachaDocument(report), Health: GachaDocument(health)}
-		if err := tx.Create(&row).Error; err != nil {
-			return err
-		}
+		bouts = append(bouts, GachaGuildWarBout{
+			Edition:   plan.edition.ID,
+			Round:     plan.match.Round,
+			Slot:      plan.match.Slot,
+			Wave:      plan.nextWave,
+			Pair:      task.pair,
+			LeftID:    left.ID,
+			RightID:   right.ID,
+			LeftName:  left.Name,
+			RightName: right.Name,
+			LeftOut:   left.Out,
+			RightOut:  right.Out,
+			Decision:  bout.Decision,
+			Report:    GachaDocument(report),
+			Health:    GachaDocument(health),
+		})
 	}
-	a, b = guildWarAlive(c.Left), guildWarAlive(c.Right)
+	status := "active"
+	winner := plan.match.Winner
+	loser := ""
+	decision := plan.match.Decision
+	a, b := guildWarAlive(c.Left), guildWarAlive(c.Right)
 	if len(a) == 0 || len(b) == 0 {
 		leftWin := len(a) > 0
-		m.Decision = "对方全部阵亡或超时淘汰"
+		decision = "对方全部阵亡或超时淘汰"
 		if len(a) == 0 && len(b) == 0 {
 			x := new(big.Int).Mul(big.NewInt(c.Damage[0]), big.NewInt(c.MaxHP[0]))
 			y := new(big.Int).Mul(big.NewInt(c.Damage[1]), big.NewInt(c.MaxHP[1]))
 			leftWin = x.Cmp(y) > 0
-			m.Decision = "双方同时全灭，按累计有效伤害占对方初始生命比例裁定"
+			decision = "双方同时全灭，按累计有效伤害占对方初始生命比例裁定"
 			if x.Cmp(y) == 0 {
-				leftWin = rng.IntN(2) == 0
-				m.Decision = "双方同时全灭且伤害比例相同，按固定等概率抽签裁定"
+				tieRNG := rand.New(rand.NewPCG(plan.tieBreakSeed[0], plan.tieBreakSeed[1]))
+				leftWin = tieRNG.IntN(2) == 0
+				decision = "双方同时全灭且伤害比例相同，按固定等概率抽签裁定"
 			}
 		}
-		m.Winner = m.RightCode
-		loser := m.LeftCode
+		winner = plan.match.RightCode
+		loser = plan.match.LeftCode
 		if leftWin {
-			m.Winner = m.LeftCode
-			loser = m.RightCode
+			winner = plan.match.LeftCode
+			loser = plan.match.RightCode
 		}
-		m.Status = "played"
-		if err := tx.Model(&GachaGuildWarRank{}).Where("edition = ? AND code = ?", e.ID, m.Winner).Update("wins", gorm.Expr("wins + ?", 1)).Error; err != nil {
-			return err
-		}
-		if err := tx.Model(&GachaGuildWarRank{}).Where("edition = ? AND code = ?", e.ID, loser).Update("losses", gorm.Expr("losses + ?", 1)).Error; err != nil {
-			return err
-		}
+		status = "played"
 	}
 	raw, err := common.Marshal(c)
 	if err != nil {
+		return nil, err
+	}
+	return &guildWarWaveComputed{
+		bouts:      bouts,
+		status:     status,
+		winner:     winner,
+		loser:      loser,
+		decision:   decision,
+		checkpoint: GachaDocument(raw),
+	}, nil
+}
+
+func commitGuildWarWaveResult(tx *gorm.DB, plan *guildWarWavePlan, computed *guildWarWaveComputed) error {
+	var current GachaGuildWarMatch
+	if err := tx.Where("edition = ? AND round = ? AND slot = ?", plan.match.Edition, plan.match.Round, plan.match.Slot).First(&current).Error; err != nil {
 		return err
 	}
-	m.Checkpoint = GachaDocument(raw)
+	if current.Status != plan.expectedStatus || current.Wave != plan.expectedWave {
+		return nil
+	}
+	if len(computed.bouts) > 0 {
+		if err := tx.CreateInBatches(&computed.bouts, 50).Error; err != nil {
+			return err
+		}
+	}
+	if computed.status == "played" {
+		if err := tx.Model(&GachaGuildWarRank{}).Where("edition = ? AND code = ?", plan.edition.ID, computed.winner).Update("wins", gorm.Expr("wins + ?", 1)).Error; err != nil {
+			return err
+		}
+		if err := tx.Model(&GachaGuildWarRank{}).Where("edition = ? AND code = ?", plan.edition.ID, computed.loser).Update("losses", gorm.Expr("losses + ?", 1)).Error; err != nil {
+			return err
+		}
+	}
+	current.Wave = plan.nextWave
+	current.Status = computed.status
+	current.Winner = computed.winner
+	current.Decision = computed.decision
+	current.Checkpoint = computed.checkpoint
 	// Slot zero is a valid composite key. GORM Save treats a zero primary-key
 	// component as a new row, so the first match must be updated explicitly.
 	updated := tx.Model(&GachaGuildWarMatch{}).
-		Where("edition = ? AND round = ? AND slot = ?", m.Edition, m.Round, m.Slot).
-		Select("wave", "status", "winner", "decision", "checkpoint").Updates(m)
+		Where("edition = ? AND round = ? AND slot = ? AND status = ? AND wave = ?", current.Edition, current.Round, current.Slot, plan.expectedStatus, plan.expectedWave).
+		Select("wave", "status", "winner", "decision", "checkpoint").Updates(&current)
 	if updated.Error != nil {
 		return updated.Error
 	}
@@ -525,19 +756,19 @@ func finishGuildWar(tx *gorm.DB, e *GachaGuildWarEdition, groups [][]string, now
 	return tx.Save(e).Error
 }
 
-func advanceGuildWar(tx *gorm.DB, e *GachaGuildWarEdition, now time.Time) error {
+func advanceGuildWarOrPlanWave(tx *gorm.DB, e *GachaGuildWarEdition, now time.Time) (*guildWarWavePlan, error) {
 	var matches []GachaGuildWarMatch
 	if err := tx.Where("edition = ? AND round = ?", e.ID, e.Round).Order("slot ASC").Find(&matches).Error; err != nil {
-		return err
+		return nil, err
 	}
 	for i := range matches {
 		if matches[i].Status == "pending" || matches[i].Status == "active" {
-			return playGuildWarWave(tx, e, &matches[i])
+			return prepareGuildWarWavePlan(tx, e, &matches[i])
 		}
 	}
 	var groups [][]string
 	if err := common.Unmarshal([]byte(e.Groups), &groups); err != nil {
-		return err
+		return nil, err
 	}
 	next := [][]string{}
 	slot := 0
@@ -545,7 +776,7 @@ func advanceGuildWar(tx *gorm.DB, e *GachaGuildWarEdition, now time.Time) error 
 		winners, losers := []string{}, []string{}
 		for i := 0; i < len(group); i += 2 {
 			if slot >= len(matches) {
-				return ErrGachaRunState
+				return nil, ErrGachaRunState
 			}
 			m := matches[slot]
 			slot++
@@ -559,18 +790,44 @@ func advanceGuildWar(tx *gorm.DB, e *GachaGuildWarEdition, now time.Time) error 
 		next = append(next, winners, losers)
 	}
 	if len(next) == 0 {
-		return ErrGachaRunState
+		return nil, ErrGachaRunState
 	}
 	if len(next[0]) == 1 {
-		return finishGuildWar(tx, e, next, now)
+		return nil, finishGuildWar(tx, e, next, now)
 	}
-	return prepareGuildWarRound(tx, e, next)
+	return nil, prepareGuildWarRound(tx, e, next)
+}
+
+func hasPendingGachaGuildWarWork(db *gorm.DB, now time.Time) (bool, error) {
+	dueLock, err := hasDueGachaGuildWarLock(db, now)
+	if err != nil || dueLock {
+		return dueLock, err
+	}
+	var active struct{ ID string }
+	err = db.Model(&GachaGuildWarEdition{}).Select("id").Where("status = ?", "active").Limit(1).Take(&active).Error
+	if errors.Is(err, gorm.ErrRecordNotFound) {
+		return false, nil
+	}
+	if err != nil {
+		return false, err
+	}
+	return true, nil
 }
 
 // Each worker tick commits at most one wave, or one round transition. A crash
 // cannot discard already committed waves or reroll their original reports.
 func SettleGachaGuildWars(ctx context.Context, now time.Time) error {
-	return gachaTransaction(func(tx *gorm.DB) error {
+	if ctx == nil {
+		ctx = context.Background()
+	}
+	pending, err := hasPendingGachaGuildWarWork(DB.WithContext(ctx), now)
+	if err != nil || !pending {
+		return err
+	}
+	var plan *guildWarWavePlan
+	settledEdition := false
+	err = gachaTransaction(func(tx *gorm.DB) error {
+		plan = nil
 		tx = tx.WithContext(ctx)
 		if err := lockDueGachaGuildWars(tx, now); err != nil {
 			return err
@@ -583,7 +840,30 @@ func SettleGachaGuildWars(ctx context.Context, now time.Time) error {
 		if err != nil {
 			return err
 		}
-		return advanceGuildWar(tx, &e, now)
+		plan, err = advanceGuildWarOrPlanWave(tx, &e, now)
+		if err == nil && plan == nil && e.Status == "settled" {
+			settledEdition = true
+		}
+		return err
+	})
+	if err != nil || plan == nil {
+		if err == nil && settledEdition {
+			if _, purgeErr := purgeExpiredGachaGuildWarReplaysAsOf(DB.WithContext(ctx), GachaGuildWarReplayRetentionEditions, 500, now); purgeErr != nil {
+				return purgeErr
+			}
+		}
+		return err
+	}
+	computed, err := executeGuildWarWavePlan(ctx, plan)
+	if err != nil {
+		return err
+	}
+	return gachaTransaction(func(tx *gorm.DB) error {
+		tx = tx.WithContext(ctx)
+		if _, err := lockGachaCompetition(tx, "guildwar", now); err != nil {
+			return err
+		}
+		return commitGuildWarWaveResult(tx, plan, computed)
 	})
 }
 

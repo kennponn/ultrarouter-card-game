@@ -219,7 +219,7 @@ type GachaWorldBossDay struct {
 }
 
 type GachaWorldBossEntry struct {
-	Day                 string        `gorm:"type:varchar(10);primaryKey;index:idx_gacha_wb_rank,priority:1" json:"day"`
+	Day                 string        `gorm:"type:varchar(10);primaryKey;index:idx_gacha_wb_rank,priority:1;index:idx_gacha_wb_dawn,priority:1" json:"day"`
 	UserID              int           `gorm:"primaryKey;autoIncrement:false" json:"user_id"`
 	Name                string        `gorm:"type:varchar(128)" json:"name"`
 	Attempts            int           `json:"attempts"`
@@ -230,11 +230,11 @@ type GachaWorldBossEntry struct {
 	Squad               GachaDocument `gorm:"not null" json:"-"`
 	ClaimedMilestones   GachaDocument `gorm:"not null" json:"-"`
 	CelebrationClaimed  bool          `json:"celebration_claimed"`
-	DawnAssistGranted   bool          `json:"dawn_assist_granted"`
+	DawnAssistGranted   bool          `gorm:"index:idx_gacha_wb_dawn,priority:2" json:"dawn_assist_granted"`
 	SlayerRewardGranted bool          `json:"slayer_reward_granted"`
 	SettledRank         int           `json:"settled_rank"`
 	SettledMailSent     bool          `json:"settled_mail_sent"`
-	LastHitAt           int64         `json:"last_hit_at"`
+	LastHitAt           int64         `gorm:"index:idx_gacha_wb_dawn,priority:3" json:"last_hit_at"`
 	UpdatedAt           int64         `json:"updated_at"`
 }
 
@@ -465,6 +465,23 @@ func worldBossSquadForState(state *GachaGameState) []string {
 }
 
 func buildWorldBossView(tx *gorm.DB, userID int, state *GachaGameState, revision int64, now time.Time) (*GachaWorldBossView, error) {
+	return buildWorldBossViewMode(tx, userID, state, revision, now, false)
+}
+
+func loadWorldBossBoardCached(db *gorm.DB, dayStr string) (gachaWorldBossBoardSnapshot, error) {
+	return gachaWorldBossBoardCache.GetOrLoad(db, "wb:"+dayStr, gachaWorldBossBoardCacheTTL, func() (gachaWorldBossBoardSnapshot, error) {
+		var snap gachaWorldBossBoardSnapshot
+		if err := db.Where("day = ? AND total_damage > 0", dayStr).
+			Order("total_damage DESC, last_hit_at ASC, user_id ASC").
+			Limit(100).Find(&snap.Entries).Error; err != nil {
+			return snap, err
+		}
+		_ = db.Model(&GachaWorldBossEntry{}).Where("day = ? AND total_damage > 0", dayStr).Count(&snap.Participants).Error
+		return snap, nil
+	})
+}
+
+func buildWorldBossViewMode(tx *gorm.DB, userID int, state *GachaGameState, revision int64, now time.Time, useBoardCache bool) (*GachaWorldBossView, error) {
 	day, err := ensureWorldBossDay(tx, now, false)
 	if err != nil {
 		return nil, err
@@ -479,13 +496,22 @@ func buildWorldBossView(tx *gorm.DB, userID int, state *GachaGameState, revision
 	phase := wbPhaseForPercent(hpPct)
 
 	var entries []GachaWorldBossEntry
-	if err := tx.Where("day = ? AND total_damage > 0", day.Day).
-		Order("total_damage DESC, last_hit_at ASC, user_id ASC").
-		Limit(100).Find(&entries).Error; err != nil {
-		return nil, err
-	}
 	var participants int64
-	_ = tx.Model(&GachaWorldBossEntry{}).Where("day = ? AND total_damage > 0", day.Day).Count(&participants).Error
+	if useBoardCache {
+		snap, err := loadWorldBossBoardCached(tx, day.Day)
+		if err != nil {
+			return nil, err
+		}
+		entries = slices.Clone(snap.Entries)
+		participants = snap.Participants
+	} else {
+		if err := tx.Where("day = ? AND total_damage > 0", day.Day).
+			Order("total_damage DESC, last_hit_at ASC, user_id ASC").
+			Limit(100).Find(&entries).Error; err != nil {
+			return nil, err
+		}
+		_ = tx.Model(&GachaWorldBossEntry{}).Where("day = ? AND total_damage > 0", day.Day).Count(&participants).Error
+	}
 
 	denom := float64(max(int64(1), day.TotalDamage))
 	if day.MaxHP > day.TotalDamage {
@@ -599,6 +625,22 @@ func buildWorldBossView(tx *gorm.DB, userID int, state *GachaGameState, revision
 }
 
 func GetGachaWorldBoss(userID int, now time.Time) (*GachaWorldBossView, error) {
+	dayStr, _, _, _ := worldBossScheduleTimes(now)
+	var existingDay GachaWorldBossDay
+	if err := DB.Select("day").Where("day = ?", dayStr).Take(&existingDay).Error; err == nil {
+		player, state, dirty, needsInit, err := loadGachaPlayerReadOnly(DB, userID, now)
+		if err != nil {
+			return nil, err
+		}
+		if !dirty && !needsInit {
+			if !captainCanUse(state, "worldboss") {
+				return nil, ErrGachaCultivationLocked
+			}
+			return buildWorldBossViewMode(DB, userID, state, player.Revision, now, true)
+		}
+	} else if !errors.Is(err, gorm.ErrRecordNotFound) {
+		return nil, err
+	}
 	var view *GachaWorldBossView
 	err := gachaTransaction(func(tx *gorm.DB) error {
 		player, state, err := loadGachaPlayer(tx, userID, now)
@@ -1000,7 +1042,7 @@ func SettleGachaWorldBoss(ctx context.Context, now time.Time) error {
 	if now.Before(settleAt) {
 		return nil
 	}
-	return gachaTransaction(func(tx *gorm.DB) error {
+	err := gachaTransaction(func(tx *gorm.DB) error {
 		var day GachaWorldBossDay
 		err := lockForUpdate(tx).Where("day = ?", dayStr).Take(&day).Error
 		if errors.Is(err, gorm.ErrRecordNotFound) {
@@ -1042,4 +1084,8 @@ func SettleGachaWorldBoss(ctx context.Context, now time.Time) error {
 		day.SettledAt = now.UnixMilli()
 		return tx.Save(&day).Error
 	})
+	if err == nil {
+		InvalidateGachaWorldBossBoardCache()
+	}
+	return err
 }

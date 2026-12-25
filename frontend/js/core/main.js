@@ -5,10 +5,15 @@
 function boot() {
   Store.init();
   lockGame("正在确认站点登录并读取数据库档案…");
+  if (typeof Store.hydrateFromSnapshot === "function") {
+    void Store.hydrateFromSnapshot();
+  }
   syncSiteAccount();
 }
 
 function lockGame(message) {
+  document.body.classList.remove("swr-hydrating");
+  delete document.body.dataset.swrHydrating;
   window.HarborAccess?.stop();
   window.UnlockGuide?.stop();
   window.resetWorldBoss?.();
@@ -47,8 +52,24 @@ function lockGame(message) {
 
 function requireGame() {
   if (Store.ready()) return true;
+  if (Store.isHydrating) {
+    if (typeof toast === "function") toast("正在同步最新档案，请稍候");
+    return false;
+  }
   lockGame(Store.connecting ? "正在验证站点账号…" : "请登录站点后进入游戏");
   return false;
+}
+
+function renderHydratingSnapshot() {
+  if (!Store.isHydrating || !SAVE) return;
+  document.getElementById("title-screen")?.classList.add("hidden");
+  document.getElementById("app")?.classList.remove("hidden");
+  document.body.classList.add("swr-hydrating");
+  document.body.dataset.swrHydrating = "1";
+  document.body.dataset.page = "page-home";
+  if (typeof renderTopbar === "function") renderTopbar();
+  if (typeof renderHome === "function") renderHome();
+  if (typeof renderSiteAccount === "function") renderSiteAccount();
 }
 
 function openHomeRanking(opener) {
@@ -69,7 +90,10 @@ function openHomeFriends(opener) {
 
 function unlockGame() {
   if (!Store.ready()) return;
-  const alreadyOpen = !document.getElementById("app").classList.contains("hidden");
+  const wasHydrating = document.body.classList.contains("swr-hydrating");
+  document.body.classList.remove("swr-hydrating");
+  delete document.body.dataset.swrHydrating;
+  const alreadyOpen = !wasHydrating && !document.getElementById("app").classList.contains("hidden");
   document.getElementById("title-screen").classList.add("hidden");
   document.getElementById("app").classList.remove("hidden");
   // A same-account refresh must not rebuild tabs, dialogs, or an in-progress form.
@@ -150,9 +174,21 @@ document.getElementById("modal-mask").addEventListener("click", e => {
 });
 
 /* 返回游戏或站点切换账号时，同步账号；不在后台定时轮转登录 Cookie。 */
-window.addEventListener("focus", () => syncSiteAccount(true));
+let lastHiddenAt = 0;
+window.addEventListener("focus", () => {
+  const hiddenMs = lastHiddenAt ? Date.now() - lastHiddenAt : 0;
+  syncSiteAccount(true, { hiddenMs });
+});
 document.addEventListener("visibilitychange", () => {
-  if (document.visibilityState === "visible") syncSiteAccount(true);
+  if (document.hidden || document.visibilityState === "hidden") {
+    lastHiddenAt = Date.now();
+    return;
+  }
+  if (document.visibilityState === "visible") {
+    const hiddenMs = lastHiddenAt ? Date.now() - lastHiddenAt : 0;
+    lastHiddenAt = 0;
+    syncSiteAccount(true, { hiddenMs });
+  }
 });
 
 function onSiteSessionEvent(event) {
@@ -190,6 +226,7 @@ function toggleHarborEvents(force) {
   const button = document.getElementById('event-toggle');
   button.setAttribute('aria-expanded', String(open));
   button.firstChild.nodeValue = open ? '›' : '‹';
+  window.HarborAccess?.groups?.();
 }
 document.addEventListener('pointerdown', event => {
   if (!event.target.closest('#event-shelf')) toggleHarborEvents(false);
@@ -231,7 +268,7 @@ document.addEventListener("keydown", event => {
 
 let presenceBusy = false;
 setInterval(async () => {
-  if(presenceBusy || document.visibilityState !== "visible" || !Store.ready()) return;
+  if(presenceBusy || document.hidden || document.visibilityState !== "visible" || !Store.ready()) return;
   presenceBusy = true;
   const epoch=Store.sessionEpoch;
   try {
@@ -241,7 +278,6 @@ setInterval(async () => {
       renderOnlineRewards();
       if (typeof renderCheckinBadge === 'function') renderCheckinBadge();
     }
-    if(epoch===Store.sessionEpoch && document.body.dataset.page==="page-fleet" && !Store.mutationBusy) await refreshFleetPresence();
   } catch (_) { /* A failed heartbeat never fabricates offline roster entries. */ }
   finally { presenceBusy=false; }
 },60000);

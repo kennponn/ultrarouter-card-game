@@ -8,6 +8,42 @@ function esc(value) {
   })[ch]);
 }
 
+const UI = (typeof window !== "undefined" && window.UI) ? window.UI : {};
+UI.enhanceContainer = function(el) {
+  if (!el) return;
+  if (typeof window !== "undefined" && window.ItemIcons && typeof window.ItemIcons.enhance === "function") {
+    window.ItemIcons.enhance(el);
+  } else if (typeof enhanceItemUI === "function") {
+    enhanceItemUI(el);
+  }
+  if (typeof window !== "undefined" && window.HarborAccess && typeof window.HarborAccess.apply === "function") {
+    window.HarborAccess.apply(el);
+  }
+  if (typeof window !== "undefined" && window.FormationDrag && typeof window.FormationDrag.bind === "function") {
+    window.FormationDrag.bind(el);
+  } else if (typeof refreshFormationSelects === "function") {
+    if (el.matches?.("[data-formation-selects]")) refreshFormationSelects(el);
+    el.querySelectorAll?.("[data-formation-selects]").forEach(refreshFormationSelects);
+  }
+};
+UI.mountHTML = function(el, html) {
+  if (!el) return;
+  el.innerHTML = html;
+  UI.enhanceContainer(el);
+};
+if (typeof window !== "undefined") window.UI = UI;
+
+function setTextIfChanged(el, text) {
+  if (!el) return;
+  const next = String(text);
+  if (el.textContent !== next) el.textContent = next;
+}
+function setHiddenIfChanged(el, hidden) {
+  if (!el) return;
+  const next = Boolean(hidden);
+  if (el.hidden !== next) el.hidden = next;
+}
+
 /* ---------- 页面路由 ---------- */
 const PRIMARY_PAGES = new Set(["page-home", "page-squad", "page-cultivation", "page-stage", "page-captain"]);
 const PRIMARY_LABELS = {
@@ -48,33 +84,40 @@ function renderSubpageBar(pageId) {
   if (!bar) return;
   const activePage = pageId || document.body?.dataset?.page || "page-home";
   const isSubpage = !PRIMARY_PAGES.has(activePage) && activePage !== "page-battle";
-  bar.hidden = !isSubpage;
+  setHiddenIfChanged(bar, !isSubpage);
   if (!isSubpage) return;
   const meta = SUBPAGE_META[activePage] || { title: "星霜航域", kicker: "子模块", parent: "page-home", rule: "default" };
   const targetParent = pageReturnTrail.at(-1) || (PRIMARY_PAGES.has(lastPrimaryPage) ? lastPrimaryPage : (meta.parent || "page-home"));
   const backLabel = document.getElementById("subpage-back-label");
-  if (backLabel) backLabel.textContent = `‹ 返回${PRIMARY_LABELS[targetParent] || SUBPAGE_META[targetParent]?.title || ""}`;
+  setTextIfChanged(backLabel, `‹ 返回${PRIMARY_LABELS[targetParent] || SUBPAGE_META[targetParent]?.title || ""}`);
   const kicker = document.getElementById("subpage-kicker");
-  if (kicker) kicker.textContent = meta.kicker;
+  setTextIfChanged(kicker, meta.kicker);
   const title = document.getElementById("subpage-title");
-  if (title) title.textContent = meta.title;
+  setTextIfChanged(title, meta.title);
   const currencyBox = document.getElementById("subpage-currency");
   if (currencyBox) {
     const tower = activePage === 'page-tower';
-    currencyBox.tabIndex = tower ? 0 : -1;
-    currencyBox.onclick = tower ? () => towerOpenPanel('shop') : null;
-    currencyBox.onkeydown = tower ? event => { if(['Enter',' '].includes(event.key)){event.preventDefault();towerOpenPanel('shop');} } : null;
-    if(tower){currencyBox.setAttribute('role','button');currencyBox.setAttribute('aria-label','试炼币，打开试炼商店');}
-    else {currencyBox.removeAttribute('role');currencyBox.removeAttribute('aria-label');}
+    if (currencyBox.dataset.towerBind !== String(tower)) {
+      currencyBox.dataset.towerBind = String(tower);
+      currencyBox.tabIndex = tower ? 0 : -1;
+      currencyBox.onclick = tower ? () => towerOpenPanel('shop') : null;
+      currencyBox.onkeydown = tower ? event => { if(['Enter',' '].includes(event.key)){event.preventDefault();towerOpenPanel('shop');} } : null;
+      if(tower){currencyBox.setAttribute('role','button');currencyBox.setAttribute('aria-label','试炼币，打开试炼商店');}
+      else {currencyBox.removeAttribute('role');currencyBox.removeAttribute('aria-label');}
+    }
     if (SAVE && typeof meta.currency === "function") {
       const [cLabel, cVal] = meta.currency();
-      currencyBox.hidden = false;
+      setHiddenIfChanged(currencyBox, false);
       const lblEl = document.getElementById("subpage-currency-label");
       const valEl = document.getElementById("subpage-currency-val");
-      if (lblEl) lblEl.textContent = cLabel;
-      if (valEl) valEl.textContent = cVal;
+      if (lblEl && lblEl.dataset.currencyName !== cLabel) {
+        lblEl.dataset.currencyName = cLabel;
+        lblEl.textContent = cLabel;
+        delete lblEl.dataset.itemLabel;
+      }
+      setTextIfChanged(valEl, cVal);
     } else {
-      currencyBox.hidden = true;
+      setHiddenIfChanged(currencyBox, true);
     }
   }
 }
@@ -132,6 +175,7 @@ function nav(pageId, cultivationId) {
   if (typeof stopDualWingsView === 'function') stopDualWingsView();
   if (typeof stopBountyUpdates === 'function') stopBountyUpdates();
   if (typeof stopGuildWarUpdates === 'function') stopGuildWarUpdates();
+  if (typeof stopWorldBossUpdates === 'function') stopWorldBossUpdates();
   if(pageId !== 'page-battle' && typeof cancelGuildWarReplay === 'function')cancelGuildWarReplay();
   if (typeof closeGameDirectory === "function") closeGameDirectory();
   if (typeof discardArtifactReturn === "function") discardArtifactReturn();
@@ -173,6 +217,7 @@ function nav(pageId, cultivationId) {
               },
               "page-mail": typeof renderHarborMail === "function" ? renderHarborMail : null }[pageId];
   if (R) R();
+  UI.enhanceContainer(document.getElementById(pageId));
   if (pageId === "page-modes") refreshModes();
   renderTopbar();
 }
@@ -225,8 +270,18 @@ function renderTopbar() {
   if (typeof renderFestivalToday === "function") renderFestivalToday();
   const staminaEl = document.getElementById("res-stamina");
   if (staminaEl) {
-    staminaEl.title = SAVE.stamina + "/" + SAVE.staminaMax;
-    staminaEl.textContent = document.body.dataset.page === "page-home" && SAVE.stamina >= 1000000 ? formatCurrency(SAVE.stamina) + "/" + SAVE.staminaMax : staminaEl.title;
+    const staminaTitle = SAVE.stamina + "/" + SAVE.staminaMax;
+    const staminaText = document.body.dataset.page === "page-home" && SAVE.stamina >= 1000000 ? formatCurrency(SAVE.stamina) + "/" + SAVE.staminaMax : staminaTitle;
+    if (staminaEl.title !== staminaTitle) staminaEl.title = staminaTitle;
+    setTextIfChanged(staminaEl, staminaText);
+    const staminaDetail = `体力 ${staminaTitle}`;
+    if (staminaEl.parentElement) {
+      if (staminaEl.parentElement.dataset.itemTip) {
+        if (staminaEl.parentElement.dataset.itemDetail !== staminaDetail) staminaEl.parentElement.dataset.itemDetail = staminaDetail;
+      } else if (staminaEl.parentElement.title !== staminaDetail) {
+        staminaEl.parentElement.title = staminaDetail;
+      }
+    }
   }
   const currencyResources = [["token", "代币", SAVE.token], ["gold", "金币", SAVE.gold], ["budget", "今日战斗代币", SAVE.daily.tokenGained || 0]];
   if (document.getElementById("res-site")) {
@@ -234,23 +289,33 @@ function renderTopbar() {
     currencyResources.push(["site", "站点余额", siteBalance, " E"]);
   }
   const status = Store.connecting ? "同步中" : "未登录";
+  const hydratingStatus = Store.isHydrating ? "同步中…" : status;
   for (const [id, label, amount, unit = ""] of currencyResources) {
     const value = document.getElementById(`res-${id}`);
     if (!value) continue;
-    value.textContent = amount === null ? status : `${formatCurrency(amount)}${unit}`;
-    if (value.parentElement) value.parentElement.title = `${label} ${amount === null ? status : `${amount}${unit}`}`;
+    const displayStatus = id === "site" ? hydratingStatus : status;
+    const nextText = amount === null ? displayStatus : `${formatCurrency(amount)}${unit}`;
+    setTextIfChanged(value, nextText);
+    const nextDetail = `${label} ${amount === null ? displayStatus : `${amount}${unit}`}`;
+    if (value.parentElement) {
+      if (value.parentElement.dataset.itemTip) {
+        if (value.parentElement.dataset.itemDetail !== nextDetail) value.parentElement.dataset.itemDetail = nextDetail;
+      } else if (value.parentElement.title !== nextDetail) {
+        value.parentElement.title = nextDetail;
+      }
+    }
   }
   for (const balance of document.querySelectorAll('[data-sea-balance]')) {
-    balance.textContent = expeditionBalance(SAVE[balance.dataset.seaBalance]);
+    setTextIfChanged(balance, expeditionBalance(SAVE[balance.dataset.seaBalance]));
   }
   const multiEl = document.getElementById("res-multi");
-  if (multiEl) multiEl.textContent = "x" + SAVE.multi + (SAVE.multiOn ? "（使用中）" : "");
+  setTextIfChanged(multiEl, "x" + SAVE.multi + (SAVE.multiOn ? "（使用中）" : ""));
 
   // Sync Captain Plaque avatar & nickname
   if (typeof captainIdentity === "function") {
     const identity = captainIdentity();
     const nameEl = document.getElementById("res-captain-name");
-    if (nameEl) nameEl.textContent = identity?.name && identity.name !== "昵称待同步" ? identity.name : "船长";
+    setTextIfChanged(nameEl, identity?.name && identity.name !== "昵称待同步" ? identity.name : "船长");
     const avatarEl = document.getElementById("topbar-captain-avatar");
     const portraitKey = identity?.portrait?.id || "anchor";
     if (avatarEl && avatarEl.dataset.portrait !== portraitKey) {
@@ -264,8 +329,8 @@ function renderTopbar() {
   const summonPill = document.getElementById("res-summon-pill");
   const onGacha = document.body?.dataset?.page === "page-gacha";
   if (tokenPill && summonPill) {
-    tokenPill.hidden = onGacha;
-    summonPill.hidden = !onGacha;
+    setHiddenIfChanged(tokenPill, onGacha);
+    setHiddenIfChanged(summonPill, !onGacha);
     const activePool = document.querySelector('#gacha-pools [aria-pressed="true"]')?.dataset?.drawPool
       || document.getElementById("artifact-draw")?.dataset?.drawPool
       || "heroes";
@@ -289,9 +354,13 @@ function renderTopbar() {
       sLabel = "招募券"; sText = lim > 0 ? `${formatCurrency(permits)} · 限${formatCurrency(lim)}` : formatCurrency(permits);
       sTitle = `招募券 ${permits} · 限定券 ${lim}`;
     }
-    if (summonLbl) summonLbl.textContent = sLabel;
-    if (summonVal) summonVal.textContent = sText;
-    summonPill.title = sTitle;
+    setTextIfChanged(summonLbl, sLabel);
+    setTextIfChanged(summonVal, sText);
+    if (summonPill.dataset.itemTip) {
+      if (summonPill.dataset.itemDetail !== sTitle) summonPill.dataset.itemDetail = sTitle;
+    } else if (summonPill.title !== sTitle) {
+      summonPill.title = sTitle;
+    }
   }
 
   // Sync 5-Tab Supply Red-Dot
@@ -303,7 +372,7 @@ function renderTopbar() {
       journal.rules.supplies?.some(slot => typeof captainSupplyState === "function" && captainSupplyState(journal, slot) === "领取体力") ||
       journal.rules.chests?.some(chest => typeof captainChestReady === "function" && captainChestReady(journal, chest))
     ));
-    supplyBadge.hidden = !hasReady;
+    setHiddenIfChanged(supplyBadge, !hasReady);
   }
 
   renderSubpageBar(document.body?.dataset?.page);
@@ -341,6 +410,7 @@ function showModal(html) {
   while (rest.firstChild) scroll.appendChild(rest.firstChild);
   box.appendChild(scroll);
   document.getElementById("modal-mask").classList.remove("hidden");
+  UI.enhanceContainer(box);
 }
 function closeModal(force) {
   if (force !== true && BAT && !BAT.abort && !BAT.settled && BAT.playbackComplete) {
@@ -354,6 +424,7 @@ function closeModal(force) {
   document.querySelectorAll('dialog[data-upgrade-picker]').forEach(dialog => dialog.remove());
   if (typeof stopFriendsView === 'function') stopFriendsView();
   document.getElementById("modal-mask").classList.add("hidden");
+  if (typeof hideItemTooltip === "function") hideItemTooltip();
 }
 function showPendingAction(message) {
   if (!requireGame()) return;
@@ -449,7 +520,7 @@ const PAGE_RULES = {
   adventure: { title: "冒险之路说明", summary: "节点式海域探索玩法，产出冒险币与高阶养成物资。", items: ["按航线推进探索节点，遭遇守护敌舰、随机事件与补给宝箱。", "获得的冒险币可在冒险商店兑换珍稀突破与星盘材料。"] },
   tower: { title: "试炼之塔说明", summary: "500 层逐级攀登挑战，每 5 层设有里程碑实体宝箱。", items: ["首次开战锁定本轮攀登阵容，每通过一层立即记录最高层数。", "每日享有 1 次重置机会，重置后可对已达成扫荡条件的层数一键扫荡。", "每逢 5 的倍数层解锁突破宝箱，产出试炼币与高阶养成材料。"] },
   bounty: { title: "赏金竞技场说明", summary: "三支队伍三局两胜制每日淘汰赛事。", items: ["北京时间每日 19:30 报名截止，20:00 首轮自动开战；三队各 6 人，18 名角色不得重复。", "每轮开战前 30 秒锁定角色、站位与队序。三局两胜，2:0 时不打第三局；败者淘汰，同轮淘汰者并列名次。", "比赛结束且到达 21:00 后以邮件发奖，第 1 名奖励 1000 赏金币。赏金商店每周一 00:00 重置限购；自选箱在背包开启。"] },
-  guildwar: { title: "公会战与资源岛说明", summary: "每周全名次排名赛，参赛成员获得独立资源岛权益。", items: ["北京时间每周一 20:00 截止报名并自动开战。每名成员保存一支最多 6 人的队伍，培养或换装后需重新保存。", "同场公会对战残血接力，阵亡成员退出；新的公会对战恢复全员。胜者争夺高名次，败者继续争夺较低名次。", "新届第 1 名每名有效参赛成员每日获得 20000 金币，初级宝石、芯片、奇物强化石各 20；后续名次按比例递减，仅一家参赛也按冠军发放。", "权益从周一 20:00 累计 168 小时，到期未领收益保留。退出或换会不影响已锁定权益，旧届按原配置结算。悬停、聚焦或轻触岛屿可查看名字与收益。"] },
+  guildwar: { title: "公会战与资源岛说明", summary: "每周全名次排名赛，参赛成员获得独立资源岛权益。", items: ["北京时间每周一 20:00 截止报名并自动开战。每名成员保存一支最多 6 人的队伍，培养或换装后需重新保存。", "同场公会对战残血接力，阵亡成员退出；新的公会对战恢复全员。胜者争夺高名次，败者继续争夺较低名次。", "第 1 名每名有效参赛成员每日产出 30000 金币、高级强化石各 24、装备强化随机礼包 24、高级努力值 12、高级潜能石 16；第 2–4 名按排名奖励表分档，第 5 名起等差递减至末名为第 4 名的 50%，仅一家参赛也按冠军发放。", "权益从周一 20:00 累计 168 小时，到期未领收益保留。退出或换会不影响已锁定权益，悬停、聚焦或轻触岛屿可查看名字与日产量。"] },
   festival: { title: "港口活动说明", summary: "周期庆典日历、每日集章与限时港口委托。", items: ["完成当日庆典指定目标即可盖章领奖，累计集章数可开启阶段大奖。", "部分常驻特色委托（如异闻调查、强者世界）也可由此快速进入。"] },
   fleet: { title: "公会驻地说明", summary: "与伙伴共建母港，协力讨伐首领，参加每周公会战。", items: ["加入公会后可捐献、参与协力副本及公会战。公会成长会开放更多副本，已开放副本保留。", "协力副本每日共用挑战次数，伤害由成员共同累计；每周一 00:00 重置。剩余次数与阶段奖励可在副本页查看。", "个人公会币用于公会商店兑换，每日北京时间 09:00、14:00、21:00 自动补货。", "公会战需要单独编队并报名，每周一 20:00 自动开战；排名决定个人资源岛产出。成员与职位页可查看成员和管理权限。"] },
   mail: { title: "邮箱与兑换码说明", summary: "查收竞技结算、维护补给信件，或输入礼包兑换码。", items: ["带附件的信件点击领取后直接入库，已读无附件信件可统一清理。", "在兑换码分页输入有效口令即可实时核验并发放奖励。"] },
@@ -651,9 +722,9 @@ function homeOwnedGirls() {
   const orderedIds = [...new Set([...squadIds, ...GIRLS.map(g => g.id)])];
   const owned = orderedIds
     .filter(id => SAVE.girls[id]?.star > 0)
-    .map(id => GIRLS.find(g => g.id === id))
+    .map(id => GIRLS_BY_ID.get(id))
     .filter(Boolean);
-  return owned.length ? owned : [GIRLS.find(g => g.id === "c04") || GIRLS[0]];
+  return owned.length ? owned : [GIRLS_BY_ID.get("c04") || GIRLS[0]];
 }
 
 function currentHomeMascot() {
@@ -818,7 +889,7 @@ function renderHome() {
   const summonThumbEl = document.getElementById("home-summon-thumb");
   if (summonThumbEl && typeof GIRLS !== "undefined" && GIRLS.length) {
     const worldHeroId = typeof currentWorldPool === "function" ? currentWorldPool()?.view?.hero : "";
-    const spotHero = GIRLS.find(g => g.id === (worldHeroId || gachaSpotlightId))
+    const spotHero = GIRLS_BY_ID.get((worldHeroId || gachaSpotlightId))
       || GIRLS.find(g => g.rarity === "SSR")
       || GIRLS[0];
     if (spotHero?.img && summonThumbEl.getAttribute("src") !== spotHero.img) {
@@ -841,6 +912,7 @@ function renderHome() {
   renderSiteAccount();
   if (typeof renderFestivalToday === "function") renderFestivalToday();
   if (typeof renderGrowthSummary === "function") renderGrowthSummary();
+  UI.enhanceContainer(document.getElementById("page-home"));
 }
 
 /* ---------- 站点账号 ---------- */
@@ -907,6 +979,8 @@ async function openWarehouse() {
   const active = w.active;
   const cards = (w.cards || []).filter(c => c.status === "stored");
   const used = (w.cards || []).filter(c => c.status !== "stored");
+  if (Store.profile) Store.profile.stored = cards.length;
+  renderSiteAccount();
   const activeHTML = active
     ? `<div class="wh-active">
         <div><div class="wh-k">生效中</div>
@@ -945,8 +1019,9 @@ async function activateCard(cardId) {
   if (epoch !== Store.sessionEpoch || !Store.ready()) return;
   if (!r.ok) return toast("激活失败：" + (r.msg || "稍后再试"));
   toast(r.card.name + " 已生效");
-  await Store.refresh();
-  if (epoch !== Store.sessionEpoch || !Store.ready()) return;
+  if (Store.profile && Number.isSafeInteger(Store.profile.stored) && Store.profile.stored > 0) {
+    Store.profile.stored -= 1;
+  }
   renderTopbar(); renderSiteAccount();
   openWarehouse();
 }
@@ -966,7 +1041,6 @@ function fmtRemain(ms) {
 
 async function refreshSite() {
   if (Store.connecting) return;
-  Store.accessExpiresAt = 0;
   const pending = Store.refresh();
   renderTopbar(); renderSiteAccount();
   const d = await pending;
@@ -979,18 +1053,33 @@ async function refreshSite() {
 }
 
 let lastBackgroundSync = -Infinity;
-async function syncSiteAccount(background = false) {
-  if (Store.connecting) return;
-  if (background && performance.now() - lastBackgroundSync < 3000) return;
-  if (background) lastBackgroundSync = performance.now();
-  Store.accessExpiresAt = 0;
-  const pending = Store.refresh();
+let siteAccountSyncPromise = null;
+async function syncSiteAccount(background = false, options = {}) {
+  if (siteAccountSyncPromise) return siteAccountSyncPromise;
+  if (Store.connecting) return Store.profilePromise || null;
+  const hiddenMs = Number.isFinite(options?.hiddenMs) ? options.hiddenMs : 0;
+  const dayChanged = typeof Store.isDayChanged === "function" && Store.isDayChanged();
+  if (background) {
+    if (Store.ready()) {
+      const sinceSync = Store.lastProfileSyncAt ? Date.now() - Store.lastProfileSyncAt : Infinity;
+      if (hiddenMs < 30000 && sinceSync < 60000 && !dayChanged) return null;
+    }
+    if (performance.now() - lastBackgroundSync < 3000) return null;
+    lastBackgroundSync = performance.now();
+  }
+  const pending = background && typeof Store.refreshIfStale === "function"
+    ? Store.refreshIfStale({ maxAgeMs: 30000, force: !Store.ready() || hiddenMs >= 30000 || dayChanged })
+    : Store.refresh();
+  siteAccountSyncPromise = (async () => {
   document.getElementById("auth-actions").classList.add("hidden");
   renderTopbar(); renderSiteAccount();
   const d = await pending;
   document.getElementById("auth-actions").classList.remove("hidden");
   if (d) unlockGame();
   renderTopbar(); renderSiteAccount();
+  return d;
+  })().finally(() => { siteAccountSyncPromise = null; });
+  return siteAccountSyncPromise;
 }
 
 function openSiteLogin() {
@@ -1015,7 +1104,7 @@ function cardHTML(g, isNew, extra) {
 
 function selectGachaSpotlight(girlId) {
   if (!requireGame()) return;
-  const target = GIRLS.find(g => g.id === girlId);
+  const target = GIRLS_BY_ID.get(girlId);
   if (!target) return;
   gachaSpotlightId = target.id;
   renderGachaBanner();
@@ -1193,6 +1282,7 @@ function renderGacha() {
                       : `<span class="gx-empty">暂无记录</span>`}
       </span>
     </div>`;
+  UI.enhanceContainer(document.getElementById("page-gacha"));
 }
 
 async function doGacha(times, choice) {
@@ -1206,7 +1296,7 @@ async function doGacha(times, choice) {
     const outcome = await Store.mutate("gacha", { count: times, ...(choice === 'gold' ? {choice} : {}) });
     if (!outcome || state !== currentStandardSummon() || !Store.ready()) return;
     state.results = (outcome.results || []).map(r => ({
-      g: GIRLS.find(g => g.id === r.girl_id), isNew: r.is_new, dup: r.dup, shards: r.shards,
+      g: GIRLS_BY_ID.get(r.girl_id), isNew: r.is_new, dup: r.dup, shards: r.shards,
     })).filter(r => r.g);
     renderTopbar();
     if (!standardPoolVisible()) return;
@@ -1234,7 +1324,7 @@ function powerOf(id) {
   return Math.round(base * (1 + (own?.awakening || 0) * weight));
 }
 function squadBondGroups(ids) {
-  const selected = ids.map(id => GIRLS.find(g => g.id === id)).filter(Boolean);
+  const selected = ids.map(id => GIRLS_BY_ID.get(id)).filter(Boolean);
   const names = {tank:'守护',sdps:'单攻',adps:'群攻',heal:'治疗',support:'辅助'};
   const groups = [], elements = new Set(selected.map(g => g.elem));
   for (const element of elements) {
@@ -1260,7 +1350,7 @@ function codexSummary() {
 
 function collectionCrewMarkup(bond, cardId) {
   const { spec, owned, percent } = bond, rules = cultivationRules();
-  const members = spec.members.map(member => GIRLS.find(girl => girl.id === member));
+  const members = spec.members.map(member => GIRLS_BY_ID.get(member));
   const stat = CULTIVATION_STATS[spec.stat], advanced = percent > 0 && members.every(girl => SAVE.girls[girl.id]?.star >= rules.bond_star);
   return `<article class="at-bond ${percent ? "is-active" : ""}" ${cardId ? "data-card-bond" : "data-album-bond"}="${spec.members.join('-')}"><div class="at-bond-title"><h4>${esc(spec.name)}</h4><em>${advanced ? "进阶已生效" : percent ? "已激活" : `待集齐 ${owned}/${members.length}`}</em></div><div class="at-partners">${members.map(girl => {
     const star = SAVE.girls[girl.id]?.star || 0, contents = `<img src="${girl.img}" alt="" loading="lazy"><span><b>${esc(girl.name)}</b><small>${star ? `${star} 星` : "未获得"}</small></span>`;
@@ -1273,7 +1363,7 @@ function collectionAlbumMarkup() {
   if (!rules) return "";
   const crews = rules.crews || rules.fellowships || rules.bonds, active = crews.filter(spec => spec.members.every(id => SAVE.girls[id]?.star > 0)).length;
   return `<details class="collection-album"><summary>收藏图鉴 · 羁绊 ${active}/${crews.length} <small>全员 ${codexSummary()}</small></summary><p>获得同组全部整卡，即为组员激活羁绊；碎片不计，也不要求上阵。</p><div class="at-squad-bonds">${SAVE.squad.map(id => {
-    const girl = GIRLS.find(entry => entry.id === id), bonds = collectionBonds(id);
+    const girl = GIRLS_BY_ID.get(id), bonds = collectionBonds(id);
     return `<button type="button" class="collection-partner" onclick="openCodex('${id}','bonds')"><img src="${girl.img}" alt="" loading="lazy"><span><b>${esc(girl.name)}</b><small>羁绊 ${bonds.filter(bond => bond.percent).length}/${bonds.length}</small></span></button>`;
   }).join("")}</div></details>`;
 }
@@ -1339,7 +1429,7 @@ function showCrewBonds(expanded) {
   if (!expanded) { toggle?.focus({preventScroll:true}); return; }
   const rules = cultivationRules(), groups = rules?.crews || rules?.fellowships || rules?.bonds || [];
   const rows = groups.map(spec => {
-    const girl = GIRLS.find(g => g.id === spec.members[0]);
+    const girl = GIRLS_BY_ID.get(spec.members[0]);
     const count = spec.members.filter(id => SAVE.girls[id]?.star > 0).length;
     return {name:spec.name, girl, count, total:spec.members.length};
   }).filter(row => row.girl);
@@ -1385,7 +1475,7 @@ function renderSquad() {
     if (!id) return `<button type="button" class="team-slot empty" data-squad-slot="${i}" onclick="selectSquadSlot(${i})" aria-label="${rank}空位 ${i + 1}，将已选队员移至队尾">
         <img class="slot-add" src="assets/gen/ui-add.webp" alt="">
         <span class="slot-lb">${rank} ${i + 1}</span></button>`;
-    const g = GIRLS.find(x => x.id === id);
+    const g = GIRLS_BY_ID.get(id);
     const own = SAVE.girls[id];
     power += powerOf(id);
     const s = finalStats(id, true);
@@ -1404,7 +1494,7 @@ function renderSquad() {
   document.getElementById("team-count").textContent = SAVE.squad.length + "/" + SQUAD_LIMIT;
   const selection = document.getElementById("squad-selection");
   if (selection) {
-    const index = SAVE.squad.indexOf(squadSelectedId), girl = GIRLS.find(g => g.id === squadSelectedId);
+    const index = SAVE.squad.indexOf(squadSelectedId), girl = GIRLS_BY_ID.get(squadSelectedId);
     selection.innerHTML = girl ? `<div><img src="${girl.img}" alt=""><b>${index < 3 ? '前排' : '后排'} ${index+1} · ${esc(girl.name)}</b>　⇌　点队友换位，点伙伴替换</div>
       <button type="button" onclick="selectSquadSlot(${index})">× 取消选位</button>` : "拖动队员换位，拖回列表可下阵";
   }
@@ -1416,6 +1506,7 @@ function renderSquad() {
     <button type="button" class="crew-toggle" aria-expanded="false" aria-controls="crew-bonds" onclick="showCrewBonds(true)">上阵羁绊　⌄</button><div class="bond-line"><b>上阵羁绊</b>${squadBondLabels(SAVE.squad).map(x => `<span>${esc(x)}</span>`).join("")}</div>${collectionAlbumMarkup()}`;
 
   renderSquadRoster();
+  UI.enhanceContainer(document.getElementById("page-squad"));
 }
 
 function updateSquadFilters(state, matched, total) {
@@ -1495,6 +1586,7 @@ function renderSquadRoster() {
       return persistSquad(next);
     });
   });
+  UI.enhanceContainer(document.getElementById("owned-list"));
 }
 function setSquadBusy(busy) {
   const slots = document.getElementById("squad-slots");
@@ -1686,7 +1778,7 @@ async function exchangeLegacyDust(itemId) {
 }
 
 function confirmShardDecompose(id, count) {
-  const g = GIRLS.find(x => x.id === id);
+  const g = GIRLS_BY_ID.get(id);
   if (!g || !Number.isSafeInteger(count) || count < 1) return;
   const rate = cultivationRules()?.shards?.per_ore[g.rarity];
   if (rate) count -= count % rate;
@@ -1702,7 +1794,7 @@ function confirmShardDecompose(id, count) {
 }
 async function decomposeShards(id, count) {
   if (!requireGame()) return;
-  const girl = GIRLS.find(entry => entry.id === id), rate = cultivationRules()?.shards?.per_ore[girl?.rarity] || 1;
+  const girl = GIRLS_BY_ID.get(id), rate = cultivationRules()?.shards?.per_ore[girl?.rarity] || 1;
   if (!girl || !Number.isSafeInteger(count) || count < 1 || count % rate || count > recyclableShards(girl, SAVE.girls[id])) return;
   const epoch = Store.sessionEpoch;
   const result = await Store.mutate("shard_decompose", { girl_id: id, count });
@@ -1801,7 +1893,7 @@ function roleAwakeningMarkup(id, own, preview, layerIndex) {
   const { rules, unlocked, ranks, active, points, width, total, current, remaining, ready, ringCost } = state;
   const growth = cultivationRules().primary_growth;
   const primary = growth ? '<p class="ra-origin">生命、双攻、双防额外提升 '+primaryAwakeningBonus(points,state.capacity)+'%（满阶 '+primaryAwakeningBonus(total,state.capacity)+'%）。每点 +'+growth.awakening_point_bps/100+'%，星枢核计一点，另加 '+growth.awakening_ring_bps/100+'%。</p>' : '';
-  const girl = GIRLS.find(card => card.id === id);
+  const girl = GIRLS_BY_ID.get(id);
   const branches = rules.cards[id], branch = branches.find(entry => entry.path === (active || preview)) || branches[0];
   const secondary = branches.find(entry => entry !== branch);
   const key = branch.path, path = rules.paths[key];
@@ -1880,7 +1972,7 @@ function sigilAffixMarkup(sigil) {
 function sigilCard(sigil, action) {
   const family = SIGIL_FAMILIES[sigil.family];
   const holder = sigilHolder(sigil.id);
-  const holderName = holder && GIRLS.find(g => g.id === holder)?.name;
+  const holderName = holder && GIRLS_BY_ID.get(holder)?.name;
   const emblem = typeof atelierIcon === "function" && Store.profile?.items ? atelierIcon(`sigil_${sigil.family}`,({1:"white",2:"blue",3:"purple"})[sigil.quality],"seal") : '<span class="sigil-mark">◇</span>';
   return `<article class="sigil-card quality-${sigil.quality}" style="--sigil:${family.color}"><div class="sigil-heading">${emblem}<div><small>${SIGIL_QUALITY[sigil.quality]} · 随机双词条</small><h4>${family.name}</h4></div></div><div class="sigil-affixes">${sigilAffixMarkup(sigil)}</div><p>${family.effect}</p>${holder ? `<span class="sigil-holder">${esc(holderName || "少女")} 已装备</span>` : action}${SAVE.progression ? `<button type="button" class="gbtn gbtn-sm sigil-refine" onclick="openSigilRefine('${sigil.id}')"><span>定向一条属性</span></button>` : ""}</article>`;
 }
@@ -1894,7 +1986,7 @@ function openSigilPicker(girlId) {
   const available = ownedSigils().sort((a, b) => b.quality - a.quality);
   const body = `<div class="subm-body-pad"><div class="subm-inline-head"><p class="mode-note">可替换当前灵印，旧灵印自动退回背包。缺少心仪流派可直接切换至灵印工坊打造。</p><button type="button" class="ws-command" onclick="openSigilBagSubmodal('${girlId}')">⚒️ 前往打造史诗灵印 ›</button></div><div class="sigil-grid">${available.length ? available.map(sigil => {
     const holder = sigilHolder(sigil.id);
-    return sigilCard(sigil, holder && holder !== girlId ? `<span class="art-pill-meta">${esc(GIRLS.find(g => g.id === holder)?.name || holder)}佩戴中</span>` : holder === girlId ? `<span class="art-badge is-ok">当前已佩戴</span>` : `<button class="gbtn gbtn-sm gbtn-primary" onclick="confirmSigilEquip('${girlId}','${sigil.id}')"><span>装备</span></button>`);
+    return sigilCard(sigil, holder && holder !== girlId ? `<span class="art-pill-meta">${esc(GIRLS_BY_ID.get(holder)?.name || holder)}佩戴中</span>` : holder === girlId ? `<span class="art-badge is-ok">当前已佩戴</span>` : `<button class="gbtn gbtn-sm gbtn-primary" onclick="confirmSigilEquip('${girlId}','${sigil.id}')"><span>装备</span></button>`);
   }).join("") : '<p class="social-empty">暂无灵印库存，点击右上角「前往打造史诗灵印」即可现场制作。</p>'}</div></div>`;
   if (typeof showSmartOverlay === "function") return showSmartOverlay("选装流派灵印", body, { kind: "sigil-picker", girlId });
   showModal(`<h3>选择灵印</h3>${body}`);
@@ -1979,7 +2071,7 @@ async function chooseRoleNode(id, path, key, count, confirmed = false) {
     const title = `锁定「${branch.name}」？`;
     const cost = ring ? state.ringCost : state.cost;
     const effect = ring ? `升满「${esc(layer.name)}」并突破星枢核` : `点亮「${esc(node.name)}」1 级`;
-    const body = `<div class="subm-body-pad"><div class="social-confirm"><p>消耗 ${cost} 枚${esc(GIRLS.find(card => card.id === id).name)}碎片，${effect}。</p>
+    const body = `<div class="subm-body-pad"><div class="social-confirm"><p>消耗 ${cost} 枚${esc(GIRLS_BY_ID.get(id).name)}碎片，${effect}。</p>
       ${ring ? "" : `<div class="ra-effects">${roleEffectText(node.effects)}</div>`}
       <p>首次投入后锁定路线。只有整卡重生才能改选，重生会清空培养进度并返还实际投入的碎片。</p></div>
       <div class="modal-btns"><button type="button" class="gbtn" onclick="if(typeof isSubmodalOpen==='function'&&isSubmodalOpen())closeSubmodal();else openWorkshop('${id}','talent')">取消</button>
@@ -2021,7 +2113,7 @@ function previewGirlGrowth(girlId, mutator) {
 }
 
 function starTrainingMarkup(id) {
-  const girl = GIRLS.find(entry => entry.id === id), own = SAVE.girls[id];
+  const girl = GIRLS_BY_ID.get(id), own = SAVE.girls[id];
   const step = growthStarStep(girl, own), mat = MAT_BY_RARITY[girl.rarity];
   const shards = own.shards || 0;
   const limit = growthStarMax();
@@ -2053,7 +2145,7 @@ function starTrainingMarkup(id) {
 }
 
 function cultivationOptions(id) {
-  const rules = cultivationRules(), own = SAVE.girls[id], girl = GIRLS.find(entry => entry.id === id);
+  const rules = cultivationRules(), own = SAVE.girls[id], girl = GIRLS_BY_ID.get(id);
   if (!girl || !rules || !own?.star) return [];
   const level = own.weapon_level || 0, awake = own.weapon_awake || 0, potential = own.potential || 0;
   const ore = SAVE.mats.forge_ore || 0, cores = SAVE.mats.weapon_core || 0, manuals = SAVE.mats.training_manual || 0;
@@ -2149,7 +2241,7 @@ function openCardSource(id) {
 
 function openGirl(id) {
   if (!requireGame()) return;
-  const g = GIRLS.find(x => x.id === id);
+  const g = GIRLS_BY_ID.get(id);
   if (!g) return;
   const own = SAVE.girls[id];
   if (!(own?.star > 0) && typeof openCodex === "function") return openCodex(id);
@@ -2261,7 +2353,7 @@ async function starUp(id) {
   if (!requireGame()) return;
   const epoch = Store.sessionEpoch, own = SAVE.girls[id];
   if (!own?.star || own.star >= growthStarMax()) return;
-  if (cultivationRules()?.shards && !growthStarStep(GIRLS.find(girl => girl.id === id), own)?.ready) return;
+  if (cultivationRules()?.shards && !growthStarStep(GIRLS_BY_ID.get(id), own)?.ready) return;
   if (!await Store.mutate("star", { girl_id: id }) || epoch !== Store.sessionEpoch || !Store.ready()) return;
   refreshCultivationViews(id);
   toast(`已升至 ${SAVE.girls[id].star} 星`);
@@ -2536,6 +2628,7 @@ function renderStage() {
   detail.innerHTML = legacyStageDetailHTML(point);
   bindStageChallenge(detail,point,() => !document.body.dataset.voyage && stageView.sel === point.id,id => startBattle(id));
   updateStageRunLimits();
+  UI.enhanceContainer(document.getElementById("page-stage"));
 }
 
 function legacyStageDetailHTML(point) {
@@ -2565,7 +2658,7 @@ function showInventoryInfo(name, description, count) {
 }
 
 function showShardInventory(id) {
-  const girl = GIRLS.find(g => g.id === id), own = SAVE.girls[id];
+  const girl = GIRLS_BY_ID.get(id), own = SAVE.girls[id];
   if (girl && own) showInventoryInfo(`${girl.name}碎片`, `用于合成、升星与12星角色觉醒。解锁需要 ${RARITY[girl.rarity].shardToUnlock} 片，请在伙伴或图鉴中操作。`, own.shards || 0);
 }
 
@@ -2590,7 +2683,7 @@ function renderBag() {
   // 碎片：已拥有（含 0 碎片，方便看升星进度）或未解锁但在攒碎片
   const list = Object.keys(SAVE.girls).map(id => {
     const own = SAVE.girls[id];
-    const g = GIRLS.find(x => x.id === id);
+    const g = GIRLS_BY_ID.get(id);
     return { g, own, n: own.shards || 0 };
   }).filter(x => x.n > 0 || x.own.level > 0 || x.own.star > 0)
     .sort((a, b) => b.n - a.n);
@@ -2623,25 +2716,60 @@ function renderBag() {
         </div>`;
       }).join("") : `<div class="bag-empty">还没有碎片，副本与召唤都可以获得</div>`}
     </div>`;
+  UI.enhanceContainer(body);
 }
 
 /* ---------- 代币商店与异步竞技场 ---------- */
 let socialViewVersion = 0;
 let socialData = null;
+let socialFetchedAt = 0;
+let socialFetchedEpoch = -1;
 let arenaTab = "ladder";
 let lastArenaResult = null;
 let lastArenaEpoch = -1;
+const SOCIAL_CACHE_TTL_MS = 30000;
 
-async function loadSocial(page, render) {
+async function fetchSocialData(force = false) {
+  const epoch = Store.sessionEpoch;
+  if (typeof Store.cachedGet === "function") {
+    const data = await Store.cachedGet("social", SITE.ep.social, SOCIAL_CACHE_TTL_MS, force);
+    if (epoch === Store.sessionEpoch) {
+      socialData = data;
+      socialFetchedAt = Date.now();
+      socialFetchedEpoch = epoch;
+    }
+    return data;
+  }
+  const dayChanged = typeof Store.isDayChanged === "function" && Store.isDayChanged();
+  if (!force && socialData && socialFetchedEpoch === epoch && !dayChanged && Date.now() - socialFetchedAt < SOCIAL_CACHE_TTL_MS) {
+    return socialData;
+  }
+  const data = await Store.api(SITE.ep.social, "GET");
+  if (epoch === Store.sessionEpoch) {
+    socialData = data;
+    socialFetchedAt = Date.now();
+    socialFetchedEpoch = epoch;
+  }
+  return data;
+}
+
+async function loadSocial(page, render, force = false) {
   const version = ++socialViewVersion;
   const epoch = Store.sessionEpoch;
   const body = document.getElementById(page === "page-shop" ? "shop-body" : "arena-body");
-  body.innerHTML = '<p class="social-empty" role="status">正在读取商店与玩家档案…</p>';
+  const dayChanged = typeof Store.isDayChanged === "function" && Store.isDayChanged();
+  const socialWarm = !force && socialData && socialFetchedEpoch === epoch && !dayChanged && Date.now() - socialFetchedAt < SOCIAL_CACHE_TTL_MS;
+  const profileWarm = !force && Store.ready() && Store.profile && Store.lastProfileSyncAt && !dayChanged && Date.now() - Store.lastProfileSyncAt < 30000;
+  if (!socialWarm && !profileWarm) {
+    body.innerHTML = '<p class="social-empty" role="status">正在读取商店与玩家档案…</p>';
+  }
   try {
-    const profile = await Store.refresh();
+    const syncProfile = () => {
+      if (!force && typeof Store.refreshIfStale === "function") return Store.refreshIfStale(30000);
+      return Store.refresh();
+    };
+    const [profile, data] = await Promise.all([syncProfile(), fetchSocialData(force)]);
     if (!profile || version !== socialViewVersion || epoch !== Store.sessionEpoch || document.body.dataset.page !== page) return;
-    const data = await Store.api(SITE.ep.social, "GET");
-    if (version !== socialViewVersion || epoch !== Store.sessionEpoch || document.body.dataset.page !== page) return;
     socialData = data;
     renderTopbar();
     render();
@@ -2669,25 +2797,28 @@ function stopArenaPolling() {
   arenaPollTimer = null;
   arenaQueueVersion++;
 }
-function renderArena() {
+function renderArena(force = false) {
   if (!requireGame()) return;
   stopArenaPolling();
   if (arenaViewEpoch !== Store.sessionEpoch) {
     arenaViewEpoch = Store.sessionEpoch;
     socialData = null;
+    socialFetchedAt = 0;
+    socialFetchedEpoch = -1;
     arenaQueue = null;
     arenaLobby = null;
     arenaHistoryFilter = arenaRoomFilter = "all";
     ladderData = null;
+    if (typeof invalidateLadderCache === "function") invalidateLadderCache();
     ladderRecordFilter = "all";
   }
   syncArenaTabs();
   paintArenaSummary();
   if (arenaTab.startsWith("ladder")) {
     socialViewVersion++;
-    return renderLadder();
+    return renderLadder(force);
   }
-  return loadSocial("page-arena", paintArena);
+  return loadSocial("page-arena", paintArena, force);
 }
 function arenaOwnSquad() {
   return SAVE.squad.flatMap(id => SAVE.girls[id] ? [{ id, ...SAVE.girls[id] }] : []);
@@ -2727,7 +2858,7 @@ function pickArenaTab(tab) {
 }
 function arenaSquadHTML(squad) {
   return (squad || []).slice(0,6).map(own => {
-    const girl = GIRLS.find(g => g.id === (typeof own === 'string' ? own : own?.id));
+    const girl = GIRLS_BY_ID.get((typeof own === 'string' ? own : own?.id));
     if (!girl) return '';
     const level = own.level ? 'Lv.' + own.level : '';
     const title = [girl.name, level, own.star ? own.star+'星' : ''].filter(Boolean).join(' · ');
@@ -2736,7 +2867,7 @@ function arenaSquadHTML(squad) {
 }
 function arenaRoomLeader(room) {
   const entry = arenaBoard().find(player => player.user_id === room?.host_id);
-  return GIRLS.find(girl => girl.id === entry?.squad?.[0]?.id);
+  return GIRLS_BY_ID.get(entry?.squad?.[0]?.id);
 }
 function syncArenaTabs() {
   document.getElementById('page-arena').dataset.tab = arenaTab;
@@ -2840,7 +2971,7 @@ function paintArenaQueue() {
   const limit = remaining === 0;
   const blocked = !socialData?.arena_enabled || !SAVE.squad.length || limit || available < arenaStake;
   const seconds = Math.min(120, Math.max(0, Math.ceil((arenaQueue.expire_at - Store.serverNow()) / 1000)));
-  const leader = !waiting && GIRLS.find(g => g.id === SAVE.squad[0]);
+  const leader = !waiting && GIRLS_BY_ID.get(SAVE.squad[0]);
   document.getElementById("arena-body").innerHTML = `<div class="arena-duel-banner"><div class="arena-duel-team">${leader ? `<img src="${leader.img}" alt="${leader.name}">` : '<span class="arena-emblem" aria-hidden="true">✦</span>'}<div><p class="social-kicker">${waiting ? "本场阵容已锁定" : "我的出战编队"}</p><h3>${esc(SITE_ACCOUNT?.name || "星霜旅人")}</h3><p>战力 <b>${(waiting ? arenaQueue.power : SAVE.power || 0).toLocaleString()}</b></p><span>${waiting ? "以入队时保存的阵容出战" : `${SAVE.squad.length} 位少女 · 准备交锋`}</span></div></div><span class="arena-versus" aria-hidden="true">VS</span><div class="arena-duel-target"><span class="arena-target-emblem" aria-hidden="true">◇</span><b>${waiting ? "寻找势均力敌的对手" : "下一位对手，静待相逢"}</b><span>同金额 · 战力差 ≤ 20%</span></div></div><div class="arena-queue">
     <div class="arena-queue-head"><div><p class="social-kicker">双方自愿 · 同金额匹配 · 今日剩余 ${remaining} / 5</p><h3>${waiting ? "正在等待对手" : "选择本场匹配金额"}</h3></div><div class="arena-available"><span>可用站点余额</span><b>${available.toFixed(4)} E</b></div></div>
     ${waiting ? `<div class="arena-wait" role="status"><strong>已预留 ${arenaQueue.stake_e} E</strong><p>${seconds > 0 ? `最多再等待 ${seconds} 秒` : "正在确认超时退款…"} · 使用入队时保存的阵容</p><p>入队战力 <b>${arenaQueue.power.toLocaleString()}</b> · 对手范围 <b>${arenaQueue.min_power.toLocaleString()}～${arenaQueue.max_power.toLocaleString()}</b></p><p>匹配成功后立即结算。取消需在匹配成功前生效。</p><button class="gbtn gbtn-primary" onclick="cancelArenaQueue()"><span>取消匹配并退款</span></button></div>` : `
@@ -2871,7 +3002,7 @@ async function refreshArenaQueue() {
     }
     paintArenaQueue();
     if (data.status === "waiting" && document.body.dataset.page === "page-arena" && arenaTab === "queue" && !document.hidden) {
-      arenaPollTimer = setTimeout(refreshArenaQueue, 3000);
+      arenaPollTimer = setTimeout(refreshArenaQueue, 4000);
     }
   } catch (e) {
     if (!current() || document.body.dataset.page !== "page-arena" || arenaTab !== "queue") return;
@@ -2909,7 +3040,7 @@ async function cancelArenaQueue() {
 document.addEventListener("visibilitychange", () => {
   if (document.hidden) stopArenaPolling();
   else if (Store.ready() && document.body.dataset.page === "page-arena" && arenaTab.startsWith("ladder")) renderArena();
-  else if (Store.ready() && document.body.dataset.page === "page-arena" && arenaTab === "queue") refreshArenaQueue();
+  else if (Store.ready() && document.body.dataset.page === "page-arena" && arenaTab === "queue" && (!arenaQueue || arenaQueue.status === "waiting")) refreshArenaQueue();
   else if (Store.ready() && document.body.dataset.page === "page-arena" && arenaTab === "rooms") refreshArenaRooms();
 });
 
@@ -2987,7 +3118,7 @@ async function refreshArenaRooms() {
     if (SITE_ACCOUNT) SITE_ACCOUNT.quota = data.quota;
     if (ended) { await Store.refresh(); if (!current()) return; paintArenaSummary(); }
     paintArenaRooms(); renderTopbar();
-    if (!document.hidden) arenaPollTimer = setTimeout(refreshArenaRooms, 5000);
+    if (!document.hidden) arenaPollTimer = setTimeout(refreshArenaRooms, 8000);
   } catch (e) {
     if (!current()) return;
     toast("大厅同步失败，请稍后刷新");
@@ -3047,7 +3178,8 @@ function showArenaResult(result) {
 async function replayArena(id) {
   if (!requireGame()) return;
   try {
-    const result = await Store.api(SITE.ep.arenaReplay + "?request_id=" + encodeURIComponent(id), "GET");
+    const replayPath = SITE.ep.arenaReplay + "?request_id=" + encodeURIComponent(id);
+    const result = await (typeof Store.fetchReplay === "function" ? Store.fetchReplay(replayPath) : Store.api(replayPath, "GET"));
     showArenaResult(result);
   } catch (e) { if (Store.ready()) toast(e.message); }
 }

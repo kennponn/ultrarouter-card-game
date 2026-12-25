@@ -476,13 +476,7 @@ func gachaSquadUnitsChannel(state *GachaGameState, side, prefix string, special 
 			return nil, ErrGachaRunState
 		}
 		seen[id] = true
-		var girl *GachaGirl
-		for j := range gachaCatalog.Girls {
-			if gachaCatalog.Girls[j].ID == id {
-				girl = &gachaCatalog.Girls[j]
-				break
-			}
-		}
+		girl := gachaGirl(id)
 		if girl == nil {
 			return nil, errors.New("unknown gacha girl")
 		}

@@ -28,6 +28,10 @@ type GachaPlayer struct {
 	FleetName       string        `gorm:"type:varchar(64);not null;default:''"`
 	FleetWeek       string        `gorm:"type:varchar(8);not null;default:'';index:idx_gacha_fleet_score,priority:1"`
 	FleetScore      int           `gorm:"not null;default:0;index:idx_gacha_fleet_score,priority:2"`
+	FleetListed     bool          `gorm:"not null;default:false"`
+	FleetManualApproval bool      `gorm:"not null;default:false"`
+	FleetGuildLevel int           `gorm:"not null;default:0"`
+	FleetMemberLimit int          `gorm:"not null;default:0"`
 	CreatedAt       int64
 	UpdatedAt       int64
 }
@@ -48,7 +52,27 @@ type GachaAction struct {
 	RequestID  string        `gorm:"type:varchar(36);primaryKey"`
 	IntentHash string        `gorm:"type:varchar(64);not null"`
 	Result     GachaDocument `gorm:"not null"`
-	CreatedAt  int64
+	CreatedAt  int64         `gorm:"index:idx_gacha_action_created_at"`
+}
+
+// GachaGuild stores shared guild state independently from the founder's player row
+// so concurrent guild member actions do not contend on the leader's gacha_players lock.
+type GachaGuild struct {
+	Code           string        `gorm:"column:guild_code;type:varchar(16);primaryKey"`
+	LeaderUserID   int           `gorm:"column:leader_user_id;not null;uniqueIndex:idx_gacha_guilds_leader"`
+	Name           string        `gorm:"column:name;type:varchar(64);not null;default:'';index:idx_gacha_guilds_name"`
+	MemberCount    int           `gorm:"column:member_count;not null;default:0;index:idx_gacha_guilds_directory,priority:2"`
+	MemberLimit    int           `gorm:"column:member_limit;not null;default:10;index:idx_gacha_guilds_directory,priority:3"`
+	GuildLevel     int           `gorm:"column:guild_level;not null;default:1"`
+	Listed         bool          `gorm:"column:listed;not null;default:false;index:idx_gacha_guilds_directory,priority:1"`
+	ManualApproval bool          `gorm:"column:manual_approval;not null;default:false"`
+	Week           string        `gorm:"column:week;type:varchar(8);not null;default:'';index:idx_gacha_guilds_score,priority:1"`
+	TotalPower     int64         `gorm:"column:total_power;not null;default:0"`
+	ActivityScore  int           `gorm:"column:activity_score;not null;default:0;index:idx_gacha_guilds_score,priority:2"`
+	GuildRevision  int64         `gorm:"column:guild_revision;not null;default:1"`
+	State          GachaDocument `gorm:"column:state;not null"`
+	CreatedAt      int64         `gorm:"column:created_at;not null;default:0"`
+	UpdatedAt      int64         `gorm:"column:updated_at;not null;default:0;index:idx_gacha_guilds_updated"`
 }
 
 // GachaRun 是一局副本的凭证：签发时记下关卡，结算时校验状态与有效期。

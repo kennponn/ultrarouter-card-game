@@ -1,6 +1,7 @@
 package model
 
 import (
+	"bytes"
 	"errors"
 	"fmt"
 	"slices"
@@ -465,23 +466,21 @@ func getGachaGuildView(tx *gorm.DB, userID int, state *GachaGameState, now time.
 	if state.Guild == nil {
 		return nil, nil
 	}
-	owner := state.Guild
-	if owner.LeaderID != userID {
-		var player GachaPlayer
-		if err := tx.Select("user_id", "state").Where("user_id = ?", owner.LeaderID).First(&player).Error; err != nil {
-			if errors.Is(err, gorm.ErrRecordNotFound) {
-				return nil, nil
-			}
-			return nil, err
-		}
-		var leaderState GachaGameState
-		if err := common.Unmarshal([]byte(player.State), &leaderState); err != nil {
-			return nil, err
-		}
-		owner = leaderState.Guild
+	_, owner, missing, err := loadGachaGuildReadOnly(tx, state.Guild.Code, state.Guild.LeaderID)
+	if err != nil {
+		return nil, err
+	}
+	if missing || owner == nil {
+		return nil, nil
+	}
+	if !migrateGuildOwner(owner) {
+		return nil, ErrGachaRunState
 	}
 	if !validGachaGuildOwner(owner, state.Guild.LeaderID, state.Guild.Code) || !slices.ContainsFunc(owner.Members, func(member GachaGuildMember) bool { return member.UserID == userID }) {
 		return nil, nil
+	}
+	if userID == owner.LeaderID {
+		syncFounderGuildSnapshot(state.Guild, owner)
 	}
 	viewOwner := *owner
 	resetGuildBoss(&viewOwner, now)
@@ -539,6 +538,44 @@ func getGachaGuildView(tx *gorm.DB, userID int, state *GachaGameState, now time.
 		CanClaim: canClaim, BossElement: weeklyBossElement(week)}, nil
 }
 
+func gachaGuildActionNeedsWarGate(action string) bool {
+	switch action {
+	case "guild_create", "guild_join", "guild_leave", "guild_withdraw":
+		return true
+	default:
+		return false
+	}
+}
+
+func lookupGachaGuildLeaderHint(db *gorm.DB, userID int) (int, error) {
+	var current GachaPlayer
+	err := db.Select("fleet_indexed", "fleet_leader").Where("user_id = ?", userID).First(&current).Error
+	if errors.Is(err, gorm.ErrRecordNotFound) {
+		return 0, nil
+	}
+	if err != nil {
+		return 0, err
+	}
+	if current.FleetIndexed {
+		return current.FleetLeader, nil
+	}
+	var fallback GachaPlayer
+	if err := db.Select("state").Where("user_id = ?", userID).First(&fallback).Error; err != nil {
+		if errors.Is(err, gorm.ErrRecordNotFound) {
+			return 0, nil
+		}
+		return 0, err
+	}
+	var saved GachaGameState
+	if err := common.Unmarshal([]byte(fallback.State), &saved); err != nil {
+		return 0, err
+	}
+	if saved.Guild != nil {
+		return saved.Guild.LeaderID, nil
+	}
+	return 0, nil
+}
+
 func applyGachaGuildAction(userID int, intent GachaActionIntent, now time.Time) (*GachaActionResult, error) {
 	if intent.Action == "guild_kick" || intent.Action == "guild_review" {
 		return applyGachaGuildMemberAction(userID, intent, now)
@@ -549,71 +586,53 @@ func applyGachaGuildAction(userID int, intent GachaActionIntent, now time.Time) 
 		return nil, err
 	}
 	leaderID := 0
+	guildCode := ""
 	if intent.Action == "guild_join" || intent.Action == "guild_withdraw" {
-		leaderID = gachaGuildLeaderFromCode(*intent.ItemID)
+		guildCode = strings.ToUpper(*intent.ItemID)
+		leaderID = gachaGuildLeaderFromCode(guildCode)
 	} else if intent.Action != "guild_create" {
 		// Locate the second lock before opening a transaction, including with a
 		// one-connection pool. Membership is rechecked after both rows are locked.
-		var current GachaPlayer
-		lookup := DB.Select("state").Where("user_id = ?", userID).First(&current).Error
-		if lookup != nil && !errors.Is(lookup, gorm.ErrRecordNotFound) {
+		var lookup error
+		leaderID, lookup = lookupGachaGuildLeaderHint(DB, userID)
+		if lookup != nil {
 			return nil, lookup
 		}
-		if lookup == nil {
-			var saved GachaGameState
-			if err := common.Unmarshal([]byte(current.State), &saved); err != nil {
-				return nil, err
-			}
-			if saved.Guild != nil {
-				leaderID = saved.Guild.LeaderID
-			}
+		if leaderID > 0 {
+			guildCode = fmt.Sprintf("%08X", leaderID)
 		}
 	}
+	needsWarGate := gachaGuildActionNeedsWarGate(intent.Action)
 	result := &GachaActionResult{}
 	err = gachaTransaction(func(tx *gorm.DB) error {
-		var ownerPlayer GachaPlayer
-		if err := lockDueGachaGuildWars(tx, now); err != nil {
-			return err
+		if needsWarGate {
+			if err := lockDueGachaGuildWars(tx, now); err != nil {
+				return err
+			}
 		}
-		var ownerState GachaGameState
-		var ownerMissing bool
-		loadOwner := func() error {
-			if leaderID <= 0 || leaderID == userID {
-				return nil
+		// Unified lock order: always lock gacha_guilds BEFORE any gacha_players row.
+		var guildRow *GachaGuild
+		var guildState *GachaGuildState
+		guildMissing := true
+		guildMigrated := false
+		if intent.Action != "guild_create" && guildCode != "" {
+			var gErr error
+			guildRow, guildState, guildMissing, gErr = lockGachaGuildForUpdate(tx, guildCode, leaderID, now)
+			if gErr != nil {
+				return gErr
 			}
-			err := lockForUpdate(tx).Where("user_id = ?", leaderID).First(&ownerPlayer).Error
-			if errors.Is(err, gorm.ErrRecordNotFound) {
-				ownerMissing = true
-				return nil
-			}
-			if err != nil {
-				return err
-			}
-			if err := decodeGachaCipherDocument([]byte(ownerPlayer.State), &ownerState); err != nil {
-				return err
-			}
-			if err := migrateGachaEffort(&ownerState); err != nil {
-				return err
-			}
-			resetGachaWeeklyModes(&ownerState, now)
-			if err := syncGachaGuildProgress(&ownerState, now); err != nil {
-				return err
-			}
-			return nil
-		}
-		if leaderID > 0 && leaderID < userID {
-			if err := loadOwner(); err != nil {
-				return err
+			if !guildMissing && guildState != nil {
+				beforeGuild, _ := common.Marshal(guildState)
+				if !migrateGuildOwner(guildState) {
+					return ErrGachaRunState
+				}
+				afterGuild, _ := common.Marshal(guildState)
+				guildMigrated = !bytes.Equal(beforeGuild, afterGuild)
 			}
 		}
 		player, state, err := loadGachaPlayer(tx, userID, now)
 		if err != nil {
 			return err
-		}
-		if leaderID > userID {
-			if err := loadOwner(); err != nil {
-				return err
-			}
 		}
 		if replay, err := gachaReplayResult(tx, userID, intent.RequestID, hash, result); replay || err != nil {
 			return err
@@ -622,15 +641,12 @@ func applyGachaGuildAction(userID int, intent GachaActionIntent, now time.Time) 
 			return err
 		}
 		*result = GachaActionResult{}
-		owner := &ownerState
-		if leaderID == userID {
-			owner = state
-		}
-		if intent.Action != "guild_create" && intent.Action != "guild_join" && state.Guild != nil && state.Guild.LeaderID != leaderID {
+		if intent.Action != "guild_create" && intent.Action != "guild_join" && intent.Action != "guild_withdraw" && state.Guild != nil && state.Guild.LeaderID != leaderID {
 			return ErrGachaConcurrent
 		}
 		week := gachaWeekKey(now)
-		ownerChanged := false
+		guildChanged := guildMigrated
+		guildDeleted := false
 		goldBefore := state.Gold
 		switch intent.Action {
 		case "guild_create":
@@ -644,16 +660,24 @@ func applyGachaGuildAction(userID int, intent GachaActionIntent, now time.Time) 
 			if err := tx.Select("display_name").First(&user, userID).Error; err != nil {
 				return err
 			}
-			state.Guild = &GachaGuildState{Code: fmt.Sprintf("%08X", userID), Name: strings.TrimSpace(*intent.ItemID), LeaderID: userID,
+			createdGuild := &GachaGuildState{Code: fmt.Sprintf("%08X", userID), Name: strings.TrimSpace(*intent.ItemID), LeaderID: userID,
 				Listed: intent.Enabled != nil && *intent.Enabled, GrowthVersion: guildGrowthVersion, RaidVersion: guildRaidVersion, RaidHP: newGuildRaidHP(0), Members: []GachaGuildMember{{UserID: userID, Name: fleetPublicName(user.DisplayName, userID), Role: "leader"}}, Week: week, BossHP: guildRaids[0].HP, BossMaxHP: guildRaids[0].HP, ContributionWeek: week}
+			record, err := buildGachaGuildRecord(createdGuild, 1, now.UnixMilli(), now.UnixMilli())
+			if err != nil {
+				return err
+			}
+			if err := tx.Create(record).Error; err != nil {
+				return err
+			}
+			state.Guild = createdGuild
 		case "guild_withdraw":
 			pending := state.GuildRequest
 			if state.Guild != nil || pending == nil || pending.Code != strings.ToUpper(*intent.ItemID) || pending.ID != *intent.Choice {
 				return ErrGachaGuildRequest
 			}
-			if !ownerMissing && owner.Guild != nil && owner.Guild.Code == pending.Code {
-				owner.Guild.Applicants = slices.DeleteFunc(owner.Guild.Applicants, func(a GachaGuildApplicant) bool { return a.UserID == userID && a.ID == pending.ID })
-				ownerChanged = true
+			if !guildMissing && guildState != nil && guildState.Code == pending.Code {
+				guildState.Applicants = slices.DeleteFunc(guildState.Applicants, func(a GachaGuildApplicant) bool { return a.UserID == userID && a.ID == pending.ID })
+				guildChanged = true
 			}
 			state.GuildRequest = nil
 			result.Drops = append(result.Drops, "已撤回入会申请")
@@ -662,10 +686,10 @@ func applyGachaGuildAction(userID int, intent GachaActionIntent, now time.Time) 
 			if state.GuildRequest != nil {
 				return ErrGachaGuildRequest
 			}
-			if state.Guild != nil || ownerMissing || leaderID == userID || !validGachaGuildOwner(owner.Guild, leaderID, code) {
+			if state.Guild != nil || guildMissing || leaderID == userID || !validGachaGuildOwner(guildState, leaderID, code) {
 				return ErrGachaGuild
 			}
-			if len(owner.Guild.Members) >= guildCapacity(owner.Guild) {
+			if len(guildState.Members) >= guildCapacity(guildState) {
 				return ErrGachaGuildLimit
 			}
 			var leader User
@@ -675,7 +699,7 @@ func applyGachaGuildAction(userID int, intent GachaActionIntent, now time.Time) 
 			if leader.Status != common.UserStatusEnabled {
 				return ErrGachaGuild
 			}
-			if slices.ContainsFunc(owner.Guild.Members, func(member GachaGuildMember) bool { return member.UserID == userID }) {
+			if slices.ContainsFunc(guildState.Members, func(member GachaGuildMember) bool { return member.UserID == userID }) {
 				return ErrGachaGuild
 			}
 			var user User
@@ -683,23 +707,24 @@ func applyGachaGuildAction(userID int, intent GachaActionIntent, now time.Time) 
 				return err
 			}
 			name := fleetPublicName(user.DisplayName, userID)
-			if owner.Guild.ManualApproval {
-				if len(owner.Guild.Applicants) >= 100 {
+			if guildState.ManualApproval {
+				if len(guildState.Applicants) >= 100 {
 					return ErrGachaGuildLimit
 				}
 				id := uuid.NewString()
-				owner.Guild.Applicants = append(owner.Guild.Applicants, GachaGuildApplicant{ID: id, UserID: userID, Name: name})
-				state.GuildRequest = &GachaGuildRequest{ID: id, Code: code, Name: owner.Guild.Name}
+				guildState.Applicants = append(guildState.Applicants, GachaGuildApplicant{ID: id, UserID: userID, Name: name})
+				state.GuildRequest = &GachaGuildRequest{ID: id, Code: code, Name: guildState.Name}
 				result.Drops = append(result.Drops, "入会申请已提交，等待公会审核")
 			} else {
-				joinGachaGuild(owner.Guild, state, userID, name, now)
+				joinGachaGuild(guildState, state, userID, name, now)
 			}
-			ownerChanged = true
+			guildChanged = true
 		case "guild_approval":
-			if state.Guild == nil || leaderID != userID || !validGachaGuildOwner(state.Guild, userID, state.Guild.Code) {
+			if state.Guild == nil || guildMissing || leaderID != userID || !validGachaGuildOwner(guildState, userID, state.Guild.Code) {
 				return ErrGachaGuild
 			}
-			state.Guild.ManualApproval = *intent.Enabled
+			guildState.ManualApproval = *intent.Enabled
+			guildChanged = true
 		case "guild_leave":
 			if err := invalidateGuildWarRegistration(tx, userID, now); err != nil {
 				return err
@@ -707,69 +732,77 @@ func applyGachaGuildAction(userID int, intent GachaActionIntent, now time.Time) 
 			if state.Guild == nil {
 				return ErrGachaGuild
 			}
-			if !ownerMissing && validGachaGuildOwner(owner.Guild, leaderID, state.Guild.Code) {
-				if leaderID == userID && len(owner.Guild.Members) > 1 {
+			if !guildMissing && validGachaGuildOwner(guildState, leaderID, state.Guild.Code) {
+				if leaderID == userID && len(guildState.Members) > 1 {
 					return ErrGachaGuildLimit
 				}
-				if leaderID != userID {
-					owner.Guild.Members = slices.DeleteFunc(owner.Guild.Members, func(member GachaGuildMember) bool { return member.UserID == userID })
-					ownerChanged = true
+				if leaderID == userID {
+					guildDeleted = true
+				} else {
+					guildState.Members = slices.DeleteFunc(guildState.Members, func(member GachaGuildMember) bool { return member.UserID == userID })
+					guildChanged = true
 				}
 			}
 			state.Guild = nil
 			state.Daily.GuildTreeBP = 0
 		case "guild_notice", "guild_attack", "guild_claim", "guild_listing", "guild_supply", "guild_supply_claim", "guild_water", "guild_shop", "guild_role", "guild_checkin", "guild_activity_claim", "guild_mission_claim":
-			if state.Guild == nil || ownerMissing || !validGachaGuildOwner(owner.Guild, leaderID, state.Guild.Code) ||
-				!slices.ContainsFunc(owner.Guild.Members, func(member GachaGuildMember) bool { return member.UserID == userID }) {
+			if state.Guild == nil || guildMissing || !validGachaGuildOwner(guildState, leaderID, state.Guild.Code) ||
+				!slices.ContainsFunc(guildState.Members, func(member GachaGuildMember) bool { return member.UserID == userID }) {
 				return ErrGachaGuild
 			}
-			resetGuildBoss(owner.Guild, now)
+			beforeResetWeek := guildState.Week
+			resetGuildBoss(guildState, now)
+			if guildState.Week != beforeResetWeek {
+				guildChanged = true
+			}
 			switch intent.Action {
 			case "guild_notice":
-				if err := applyGuildNotice(owner.Guild, userID, intent, now); err != nil {
+				if err := applyGuildNotice(guildState, userID, intent, now); err != nil {
 					return err
 				}
-				ownerChanged = true
+				guildChanged = true
 				result.Drops = append(result.Drops, "公会公告已更新")
 			case "guild_checkin", "guild_activity_claim", "guild_mission_claim":
-				if err := applyGuildActivity(state, owner.Guild, intent, result, now); err != nil {
+				if err := applyGuildActivity(state, guildState, intent, result, now); err != nil {
 					return err
 				}
-				ownerChanged = true
+				guildChanged = true
 			case "guild_listing":
-				if !guildCanManage(owner.Guild, userID) {
+				if !guildCanManage(guildState, userID) {
 					return ErrGachaGuild
 				}
-				owner.Guild.Listed = *intent.Enabled
-				ownerChanged = true
+				guildState.Listed = *intent.Enabled
+				guildChanged = true
 			case "guild_role":
-				if err := applyGuildRole(owner.Guild, userID, *intent.OpponentID, *intent.ItemID); err != nil {
+				if err := applyGuildRole(guildState, userID, *intent.OpponentID, *intent.ItemID); err != nil {
 					return err
 				}
-				ownerChanged = true
+				guildChanged = true
 			case "guild_water":
-				if err := applyGuildWater(state, owner.Guild, *intent.ItemID, result, now); err != nil {
+				if err := applyGuildWater(state, guildState, *intent.ItemID, result, now); err != nil {
 					return err
 				}
-				ownerChanged = true
+				guildChanged = true
 			case "guild_supply", "guild_supply_claim":
-				if err := applyFleetCargo(state, owner.Guild, intent, result, now); err != nil {
+				if err := applyFleetCargo(state, guildState, intent, result, now); err != nil {
 					return err
 				}
-				ownerChanged = intent.Action == "guild_supply"
+				if intent.Action == "guild_supply" {
+					guildChanged = true
+				}
 			case "guild_shop":
-				if err := applyGuildShop(state, owner.Guild, *intent.ItemID, gachaShopQuantity(intent.Count), result, now); err != nil {
+				if err := applyGuildShop(state, guildState, *intent.ItemID, gachaShopQuantity(intent.Count), result, now); err != nil {
 					return err
 				}
 			case "guild_claim":
-				if err := applyGuildClaim(state, owner.Guild, intent.Count, result, now); err != nil {
+				if err := applyGuildClaim(state, guildState, intent.Count, result, now); err != nil {
 					return err
 				}
 			case "guild_attack":
-				if err := applyGuildRaidStage(state, owner.Guild, userID, intent.Count, result, now); err != nil {
+				if err := applyGuildRaidStage(state, guildState, userID, intent.Count, result, now); err != nil {
 					return err
 				}
-				ownerChanged = true
+				guildChanged = true
 			}
 		default:
 			return ErrGachaIntent
@@ -777,10 +810,17 @@ func applyGachaGuildAction(userID int, intent GachaActionIntent, now time.Time) 
 		if err := applyGachaGoldRebate(state, goldBefore-state.Gold, result); err != nil {
 			return err
 		}
-		if ownerChanged && leaderID != userID {
-			if err := storeGachaPlayer(tx, &ownerPlayer, owner, now); err != nil {
+		if guildDeleted && guildRow != nil {
+			if err := tx.Where("guild_code = ?", guildRow.Code).Delete(&GachaGuild{}).Error; err != nil {
 				return err
 			}
+		} else if guildChanged && guildRow != nil && guildState != nil {
+			if err := updateGachaGuildRow(tx, guildRow, guildState, now); err != nil {
+				return err
+			}
+		}
+		if leaderID == userID && state.Guild != nil && guildState != nil {
+			syncFounderGuildSnapshot(state.Guild, guildState)
 		}
 		if intent.Action == "guild_attack" {
 			recordGachaProgressionActivity(state, "weekly", now)
@@ -807,7 +847,7 @@ func joinGachaGuild(owner *GachaGuildState, state *GachaGameState, userID int, n
 	state.GuildRequest = nil
 }
 
-// Lock the acting officer, founder and target in user-ID order, matching join/leave.
+// Lock gacha_guilds first, then acting officer and target in ascending user-ID order.
 func applyGachaGuildMemberAction(userID int, intent GachaActionIntent, now time.Time) (*GachaActionResult, error) {
 	intent.RequestID = strings.ToLower(intent.RequestID)
 	hash, err := gachaIntentHash(intent)
@@ -815,22 +855,15 @@ func applyGachaGuildMemberAction(userID int, intent GachaActionIntent, now time.
 		return nil, err
 	}
 	targetID := *intent.OpponentID
-	var hinted GachaPlayer
-	if err := DB.Select("state").Where("user_id = ?", userID).First(&hinted).Error; err != nil {
+	leaderID, err := lookupGachaGuildLeaderHint(DB, userID)
+	if err != nil {
 		return nil, ErrGachaGuild
 	}
-	var hint GachaGameState
-	if err := common.Unmarshal([]byte(hinted.State), &hint); err != nil {
-		return nil, err
-	}
-	leaderID := 0
-	if hint.Guild != nil {
-		leaderID = hint.Guild.LeaderID
+	guildCode := ""
+	if leaderID > 0 {
+		guildCode = fmt.Sprintf("%08X", leaderID)
 	}
 	ids := []int{userID, targetID}
-	if leaderID > 0 {
-		ids = append(ids, leaderID)
-	}
 	slices.Sort(ids)
 	ids = slices.Compact(ids)
 	result := &GachaActionResult{}
@@ -838,6 +871,19 @@ func applyGachaGuildMemberAction(userID int, intent GachaActionIntent, now time.
 		players := map[int]*GachaPlayer{}
 		if err := lockDueGachaGuildWars(tx, now); err != nil {
 			return err
+		}
+		var guildRow *GachaGuild
+		var owner *GachaGuildState
+		guildMissing := true
+		if guildCode != "" {
+			var gErr error
+			guildRow, owner, guildMissing, gErr = lockGachaGuildForUpdate(tx, guildCode, leaderID, now)
+			if gErr != nil {
+				return gErr
+			}
+			if !guildMissing && owner != nil && !migrateGuildOwner(owner) {
+				return ErrGachaRunState
+			}
 		}
 		for _, id := range ids {
 			player := &GachaPlayer{}
@@ -859,7 +905,7 @@ func applyGachaGuildMemberAction(userID int, intent GachaActionIntent, now time.
 		if err := checkGachaAccess(state, intent); err != nil {
 			return err
 		}
-		if state.Guild == nil || state.Guild.LeaderID != leaderID || players[leaderID] == nil || players[targetID] == nil || targetID == userID {
+		if state.Guild == nil || state.Guild.LeaderID != leaderID || guildMissing || owner == nil || players[targetID] == nil || targetID == userID {
 			return ErrGachaGuild
 		}
 		players[userID] = player
@@ -881,7 +927,6 @@ func applyGachaGuildMemberAction(userID int, intent GachaActionIntent, now time.
 			}
 			states[id] = other
 		}
-		owner := states[leaderID].Guild
 		if !validGachaGuildOwner(owner, leaderID, state.Guild.Code) || guildRole(owner, userID) == "" {
 			return ErrGachaGuild
 		}
@@ -919,6 +964,12 @@ func applyGachaGuildMemberAction(userID int, intent GachaActionIntent, now time.
 			if err := invalidateGuildWarRegistration(tx, targetID, now); err != nil {
 				return err
 			}
+		}
+		if err := updateGachaGuildRow(tx, guildRow, owner, now); err != nil {
+			return err
+		}
+		if leaderID == userID && state.Guild != nil {
+			syncFounderGuildSnapshot(state.Guild, owner)
 		}
 		for _, id := range ids {
 			if err := storeGachaPlayer(tx, players[id], states[id], now); err != nil {

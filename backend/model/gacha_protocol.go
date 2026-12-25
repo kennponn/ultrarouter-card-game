@@ -38,8 +38,14 @@ type GachaActionResult struct {
 	Feed             *GachaFeedReceipt          `json:"feed,omitempty"`
 	ArtifactLoot     []GachaArtifactLoot        `json:"artifact_loot,omitempty"`
 	ArtifactPayment  *GachaArtifactPayment      `json:"artifact_payment,omitempty"`
-	Save             *GachaGameState            `json:"save"`
+	Save             *GachaGameState            `json:"save,omitempty"`
 	Revision         int64                      `json:"revision"`
+	BaseRevision     *int64                     `json:"base_revision,omitempty"`
+	ETag             string                     `json:"etag,omitempty"`
+	FullSave         *bool                      `json:"full_save,omitempty"`
+	Patch            map[string]any             `json:"patch,omitempty"`
+	Deleted          *GachaStateDeleted         `json:"deleted,omitempty"`
+	ReceiptSlim      bool                       `json:"receipt_slim,omitempty"`
 	StarPassGranted  bool                       `json:"star_pass_granted,omitempty"`
 	Drops            []string                   `json:"drops,omitempty"`
 	Guild            *GachaGuildView            `json:"guild,omitempty"`
@@ -74,8 +80,14 @@ type GachaRunResult struct {
 	ReadyAt    int64                  `json:"ready_at"`
 	ExpireAt   int64                  `json:"expire_at"`
 	Result     *GachaBattleReport     `json:"result"`
-	Save       *GachaGameState        `json:"save"`
+	Save       *GachaGameState        `json:"save,omitempty"`
 	Revision   int64                  `json:"revision"`
+	BaseRevision *int64               `json:"base_revision,omitempty"`
+	ETag         string               `json:"etag,omitempty"`
+	FullSave     *bool                `json:"full_save,omitempty"`
+	Patch        map[string]any       `json:"patch,omitempty"`
+	Deleted      *GachaStateDeleted   `json:"deleted,omitempty"`
+	ReceiptSlim  bool                 `json:"receipt_slim,omitempty"`
 	Scene      *GachaRunScene         `json:"scene,omitempty"`
 	Difficulty *GachaIssuedDifficulty `json:"difficulty,omitempty"`
 }

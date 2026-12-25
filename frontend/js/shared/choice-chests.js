@@ -8,7 +8,7 @@ function choiceChestSpec(id) {
   if (access?.materialOpen(id) === false || access?.feature(spec?.kind) === false) return null;
   if (spec?.kind === 'shards') {
     if (!Array.isArray(spec.choices) || spec.choices.length !== 1) return null;
-    const girl = GIRLS.find(entry => entry.id === spec.choices[0]);
+    const girl = GIRLS_BY_ID.get(spec.choices[0]);
     return girl ? {...spec,item,girl} : null;
   }
   if (spec?.kind === 'cards' && (id === 'all_card_choice_chest' || spec.duplicate_shards > 0) && Array.isArray(spec.choices)) {
@@ -34,7 +34,7 @@ function choiceChestSpec(id) {
 
 function choiceChestOption(spec, choice, slot = 1) {
   if (spec.kind === 'cards') {
-    const girl = GIRLS.find(g => g.id === choice);
+    const girl = GIRLS_BY_ID.get(choice);
     const own = SAVE.girls?.[choice];
     return {id:choice,name:girl.name,portrait:girl.img,detail:own?.star ? `整卡 ×1 · 已拥有，转为同卡碎片 ×${spec.duplicate_shards || RARITY[girl.rarity].shardToUnlock}` : '整卡 ×1 · 解锁此伙伴'};
   }
@@ -104,7 +104,7 @@ function chestPreview(view, spec) {
     detail = `<b class="choice-quality">${esc(quality)}</b><p>Lv.1　·　1阶</p><strong>${esc(option.detail)}</strong>
       ${kind==='chips'?chestWornSlots(view.choice):`<small>${esc(kind==='gems'?'倾向与随机词条以实际获得为准':item.effect)}</small>`}`;
   }
-  const suffix = kind==='chips'?` · ${view.slot}号位`:kind==='cards'?` ${GIRLS.find(g=>g.id===view.choice).rarity}`:'';
+  const suffix = kind==='chips'?` · ${view.slot}号位`:kind==='cards'?` ${GIRLS_BY_ID.get(view.choice).rarity}`:'';
   return `<div class="choice-art">${art}</div><h4>${esc(option.name+suffix)}</h4>${detail}`;
 }
 
@@ -198,7 +198,7 @@ async function confirmChoiceChest() {
   try {
     const result = await Store.mutate('choice_chest_open', fields);
     if (!result && spec.duplicate_shards && !Store.pendingAction && request.epoch === Store.sessionEpoch && Store.ready() && dialog.isConnected) {
-      await Store.refresh();
+      await Store.refresh({ force: true });
       if (request.epoch === Store.sessionEpoch && Store.ready() && dialog.isConnected && !document.getElementById('modal-mask').classList.contains('hidden')) {
         renderChoiceChest();
       }
@@ -212,7 +212,7 @@ async function confirmChoiceChest() {
     if (!dialog.isConnected || document.getElementById('modal-mask').classList.contains('hidden')) return;
     const loot = result.artifact_loot || [];
     const cards = (result.results || []).map(pull => {
-      const girl = GIRLS.find(g=>g.id===pull.girl_id);
+      const girl = GIRLS_BY_ID.get(pull.girl_id);
       if (!girl) return '';
       return pull.shards > 0 ? itemToken('shard:'+girl.id,pull.shards) : `<img class="choice-chest-card-portrait" src="${esc(girl.img)}" alt="${esc(girl.name)}整卡">`;
     }).join('');

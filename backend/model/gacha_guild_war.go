@@ -96,12 +96,12 @@ type GachaGuildWarEdition struct {
 }
 
 type GachaGuildWarEntry struct {
-	Edition   string        `gorm:"type:varchar(10);primaryKey" json:"edition"`
+	Edition   string        `gorm:"type:varchar(10);primaryKey;index:idx_gacha_gw_entry_guild_status,priority:1;index:idx_gacha_gw_entry_status,priority:1" json:"edition"`
 	UserID    int           `gorm:"primaryKey;autoIncrement:false" json:"user_id"`
-	GuildCode string        `gorm:"type:varchar(16);index" json:"guild_code"`
+	GuildCode string        `gorm:"type:varchar(16);index;index:idx_gacha_gw_entry_guild_status,priority:2" json:"guild_code"`
 	GuildName string        `gorm:"type:varchar(128)" json:"guild_name"`
 	Name      string        `gorm:"type:varchar(128)" json:"name"`
-	Status    string        `gorm:"type:varchar(16)" json:"status"`
+	Status    string        `gorm:"type:varchar(16);index:idx_gacha_gw_entry_guild_status,priority:3;index:idx_gacha_gw_entry_status,priority:2" json:"status"`
 	Version   int           `json:"version"`
 	Team      GachaDocument `gorm:"not null" json:"-"`
 }
@@ -195,7 +195,7 @@ type GachaGuildWarView struct {
 	Matches     []GachaGuildWarMatch         `json:"matches"`
 	MyGuildCode string                       `json:"my_guild_code"`
 	Islands     []guildWarIslandView         `json:"islands"`
-	Save        *GachaGameState              `json:"save"`
+	Save        *GachaGameState              `json:"save,omitempty"`
 	Revision    int64                        `json:"revision"`
 }
 
@@ -460,6 +460,32 @@ func publicGuildWarEntry(e GachaGuildWarEntry, viewerID int) (guildWarPublicEntr
 }
 
 func GetGachaGuildWar(userID int, edition string, now time.Time, options ...GachaGuildWarQuery) (*GachaGuildWarView, error) {
+	return GetGachaGuildWarWithOptions(userID, edition, false, now, options...)
+}
+
+func hasDueGachaGuildWarLock(db *gorm.DB, now time.Time) (bool, error) {
+	var gate GachaCompetitionGate
+	if err := db.Where("kind = ?", "guildwar").First(&gate).Error; err != nil {
+		if errors.Is(err, gorm.ErrRecordNotFound) {
+			return true, nil
+		}
+		return false, err
+	}
+	var row struct{ ID string }
+	if err := db.Model(&GachaGuildWarEdition{}).Select("id").Where("status = ? AND start_at <= ?", "open", now.UnixMilli()).Limit(1).Take(&row).Error; err == nil {
+		return true, nil
+	} else if !errors.Is(err, gorm.ErrRecordNotFound) {
+		return false, err
+	}
+	if err := db.Model(&GachaGuildWarEdition{}).Select("id").Where("status IN ? AND end_at > ? AND guilds > 0 AND version <> ?", []string{"active", "settled"}, now.UnixMilli(), guildWarVersion).Limit(1).Take(&row).Error; err == nil {
+		return true, nil
+	} else if !errors.Is(err, gorm.ErrRecordNotFound) {
+		return false, err
+	}
+	return false, nil
+}
+
+func GetGachaGuildWarWithOptions(userID int, edition string, omitSave bool, now time.Time, options ...GachaGuildWarQuery) (*GachaGuildWarView, error) {
 	q := GachaGuildWarQuery{}
 	if len(options) > 0 {
 		q = options[0]
@@ -467,30 +493,22 @@ func GetGachaGuildWar(userID int, edition string, now time.Time, options ...Gach
 	if userID <= 0 || edition != "" && !validGuildWarEdition(edition) || !q.valid() {
 		return nil, ErrGachaIntent
 	}
-	v := &GachaGuildWarView{}
-	err := gachaTransaction(func(tx *gorm.DB) error {
-		// Reset appended rows and optional membership on every transaction retry.
-		*v = GachaGuildWarView{Rewards: guildWarRewardPreview(), ServerNow: now.UnixMilli(), Entries: []guildWarPublicEntry{}, History: []GachaGuildWarEdition{}, Board: []GachaGuildWarRank{}, Matches: []GachaGuildWarMatch{}, Islands: []guildWarIslandView{}, Pages: map[string]GachaGuildWarPage{}}
-		if err := lockDueGachaGuildWars(tx, now); err != nil {
-			return err
-		}
-		p, s, err := loadGachaPlayer(tx, userID, now)
-		if err != nil {
-			return err
-		}
+	buildView := func(tx *gorm.DB, p *GachaPlayer, s *GachaGameState) (*GachaGuildWarView, error) {
+		v := &GachaGuildWarView{Rewards: guildWarRewardPreview(), ServerNow: now.UnixMilli(), Entries: []guildWarPublicEntry{}, History: []GachaGuildWarEdition{}, Board: []GachaGuildWarRank{}, Matches: []GachaGuildWarMatch{}, Islands: []guildWarIslandView{}, Pages: map[string]GachaGuildWarPage{}, Revision: p.Revision}
+		var err error
 		v.Guild, err = getGachaGuildView(tx, userID, s, now)
 		if err != nil {
-			return err
+			return nil, err
 		}
 		start := guildWarNextStart(now)
 		v.Next = GachaGuildWarEdition{ID: gachaDay(start), StartAt: start.UnixMilli(), EndAt: start.AddDate(0, 0, 7).UnixMilli(), Status: "open", Version: guildWarVersion}
 		v.Pages["history"], err = guildWarReadPage(tx.Omit("Groups", "Hourly", "Seed").Order("start_at DESC, id DESC"), q.History, &v.History)
 		if err != nil {
-			return err
+			return nil, err
 		}
 		var running int64
 		if err := tx.Model(&GachaGuildWarEdition{}).Where("status = ?", "active").Count(&running).Error; err != nil {
-			return err
+			return nil, err
 		}
 		v.CanEdit = v.Guild != nil && running == 0
 		var entries []GachaGuildWarEntry
@@ -500,12 +518,12 @@ func GetGachaGuildWar(userID int, edition string, now time.Time, options ...Gach
 			}
 			return ""
 		}(), "open").Order("user_id ASC").Find(&entries).Error; err != nil {
-			return err
+			return nil, err
 		}
 		for _, e := range entries {
 			public, err := publicGuildWarEntry(e, userID)
 			if err != nil {
-				return err
+				return nil, err
 			}
 			if e.UserID == userID {
 				v.Me = &public
@@ -526,18 +544,18 @@ func GetGachaGuildWar(userID int, edition string, now time.Time, options ...Gach
 		if selected != "" {
 			var e GachaGuildWarEdition
 			if err := tx.Omit("Groups", "Hourly", "Seed").Where("id = ?", selected).First(&e).Error; err != nil {
-				return ErrGachaGuildWar
+				return nil, ErrGachaGuildWar
 			}
 			v.Edition = &e
 			var mine GachaGuildWarEntry
 			if err := tx.Select("guild_code").Where("edition = ? AND user_id = ? AND status = ?", selected, userID, "locked").First(&mine).Error; err == nil {
 				v.MyGuildCode = mine.GuildCode
 			} else if !errors.Is(err, gorm.ErrRecordNotFound) {
-				return err
+				return nil, err
 			}
 			v.Pages["board"], err = guildWarReadPage(tx.Where("edition = ?", selected).Order("rank_position ASC, low ASC, code ASC"), q.Board, &v.Board)
 			if err != nil {
-				return err
+				return nil, err
 			}
 			matches := tx.Omit("Checkpoint").Where("edition = ?", selected)
 			if q.Filter == "mine" || q.Filter == "guild" {
@@ -556,17 +574,17 @@ func GetGachaGuildWar(userID int, edition string, now time.Time, options ...Gach
 			}
 			v.Pages["matches"], err = guildWarReadPage(matches.Order("round ASC, slot ASC"), q.Matches, &v.Matches)
 			if err != nil {
-				return err
+				return nil, err
 			}
 		}
 		var islands []GachaGuildWarIsland
 		if err := guildWarEligibleIslands(tx, userID).Order("edition DESC").Find(&islands).Error; err != nil {
-			return err
+			return nil, err
 		}
 		for _, i := range islands {
 			rates, _, available, err := guildWarIslandAmounts(&i, now)
 			if err != nil {
-				return err
+				return nil, err
 			}
 			has := false
 			for _, n := range available {
@@ -575,17 +593,50 @@ func GetGachaGuildWar(userID int, edition string, now time.Time, options ...Gach
 			if has || now.UnixMilli() < i.EndAt {
 				rules, err := guildWarProductionRules(i.Hourly)
 				if err != nil {
-					return err
+					return nil, err
 				}
 				scaleGachaGold(available)
 				scaleGachaGold(rates)
 				v.Islands = append(v.Islands, guildWarIslandView{GachaGuildWarIsland: i, Rates: rates, Available: available, PeriodSeconds: rules.PeriodSeconds, RankScale: rules.RankScale})
 			}
 		}
+		if !omitSave {
+			v.Save = s
+		}
+		return v, nil
+	}
+
+	dueLock, err := hasDueGachaGuildWarLock(DB, now)
+	if err != nil {
+		return nil, err
+	}
+	if !dueLock {
+		p, s, dirty, needsInit, err := loadGachaPlayerReadOnly(DB, userID, now)
+		if err != nil {
+			return nil, err
+		}
+		if !dirty && !needsInit {
+			return buildView(DB, p, s)
+		}
+	}
+
+	v := &GachaGuildWarView{}
+	err = gachaTransaction(func(tx *gorm.DB) error {
+		if err := lockDueGachaGuildWars(tx, now); err != nil {
+			return err
+		}
+		p, s, err := loadGachaPlayer(tx, userID, now)
+		if err != nil {
+			return err
+		}
 		if err := storeGachaPlayer(tx, p, s, now); err != nil {
 			return err
 		}
-		v.Save, v.Revision = s, p.Revision
+		built, err := buildView(tx, p, s)
+		if err != nil {
+			return err
+		}
+		*v = *built
 		return nil
 	})
 	return v, err
@@ -674,11 +725,19 @@ func GetGachaGuildWarReport(userID int, edition string, round, slot int, now tim
 	return v, err
 }
 func GetGachaGuildWarReplay(userID int, edition string, round, slot, wave, pair int, now time.Time) (*GachaActivityBattle, error) {
+	view, _, _, err := GetGachaGuildWarReplayIfModified(userID, edition, round, slot, wave, pair, "", now)
+	return view, err
+}
+
+func GetGachaGuildWarReplayIfModified(userID int, edition string, round, slot, wave, pair int, ifNoneMatch string, now time.Time) (*GachaActivityBattle, string, bool, error) {
 	if userID <= 0 || !validGuildWarEdition(edition) || round < 1 || slot < 0 || wave < 1 || pair < 0 {
-		return nil, ErrGachaIntent
+		return nil, "", false, ErrGachaIntent
 	}
+	var matchStatus string
 	var bout GachaGuildWarBout
 	var next *GachaGuildWarReplayCursor
+	notModified := false
+	var etag string
 	err := DB.Transaction(func(tx *gorm.DB) error {
 		var m GachaGuildWarMatch
 		if err := tx.Omit("Checkpoint").Where("edition = ? AND round = ? AND slot = ?", edition, round, slot).First(&m).Error; err != nil {
@@ -687,26 +746,42 @@ func GetGachaGuildWarReplay(userID int, edition string, round, slot, wave, pair 
 		if err := guildWarMatchAccess(tx, userID, &m, now); err != nil {
 			return err
 		}
+		matchStatus = m.Status
+		var following GachaGuildWarBout
+		err := tx.Select("wave", "pair").Where("edition = ? AND round = ? AND slot = ? AND (wave > ? OR (wave = ? AND pair > ?))", edition, round, slot, wave, wave, pair).Order("wave ASC, pair ASC").Take(&following).Error
+		if err != nil && !errors.Is(err, gorm.ErrRecordNotFound) {
+			return err
+		}
+		if err == nil {
+			next = &GachaGuildWarReplayCursor{Wave: following.Wave, Pair: following.Pair}
+		}
+		nextWave, nextPair := 0, 0
+		if next != nil {
+			nextWave, nextPair = next.Wave, next.Pair
+		}
+		etag = fmt.Sprintf(`"gw-replay-%s-%d-%d-%d-%d-%s-%d-%d"`, edition, round, slot, wave, pair, matchStatus, nextWave, nextPair)
+		if ifNoneMatch != "" && gachaETagMatches(ifNoneMatch, etag) {
+			var exists struct{ Wave int }
+			if err := tx.Model(&GachaGuildWarBout{}).Select("wave").Where("edition = ? AND round = ? AND slot = ? AND wave = ? AND pair = ?", edition, round, slot, wave, pair).Take(&exists).Error; err != nil {
+				return err
+			}
+			notModified = true
+			return nil
+		}
 		if err := tx.Where("edition = ? AND round = ? AND slot = ? AND wave = ? AND pair = ?", edition, round, slot, wave, pair).First(&bout).Error; err != nil {
 			return err
 		}
-		var following GachaGuildWarBout
-		err := tx.Select("wave", "pair").Where("edition = ? AND round = ? AND slot = ? AND (wave > ? OR (wave = ? AND pair > ?))", edition, round, slot, wave, wave, pair).Order("wave ASC, pair ASC").Take(&following).Error
-		if errors.Is(err, gorm.ErrRecordNotFound) {
-			return nil
-		}
-		if err != nil {
-			return err
-		}
-		next = &GachaGuildWarReplayCursor{Wave: following.Wave, Pair: following.Pair}
 		return nil
 	})
 	if err != nil {
-		return nil, err
+		return nil, "", false, err
+	}
+	if notModified {
+		return nil, etag, true, nil
 	}
 	var report GachaBattleReport
 	if err := common.Unmarshal([]byte(bout.Report), &report); err != nil {
-		return nil, err
+		return nil, "", false, err
 	}
 	label := "左方获胜"
 	if !report.Win {
@@ -724,5 +799,5 @@ func GetGachaGuildWarReplay(userID int, edition string, round, slot, wave, pair 
 	}
 	details := guildWarCombatStats(&report)
 	details.Next = next
-	return &GachaActivityBattle{GuildWar: details, Mode: "guildwar", ResultLabel: label, Name: fmt.Sprintf("%s 第%d轮 第%d波 · %s 对 %s（左方视角）", edition, round, wave, bout.LeftName, bout.RightName), Report: &report, Drops: []string{bout.Decision, "左方：" + left, "右方：" + right}}, nil
+	return &GachaActivityBattle{GuildWar: details, Mode: "guildwar", ResultLabel: label, Name: fmt.Sprintf("%s 第%d轮 第%d波 · %s 对 %s（左方视角）", edition, round, wave, bout.LeftName, bout.RightName), Report: &report, Drops: []string{bout.Decision, "左方：" + left, "右方：" + right}}, etag, false, nil
 }

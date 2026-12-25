@@ -1035,19 +1035,45 @@ func gachaGuildMemberships(tx *gorm.DB, ids []int, now time.Time) (map[int]gacha
 	if len(leaders) == 0 {
 		return verified, nil
 	}
-	var owners []GachaPlayer
-	if err := tx.Select("user_id", "state").Where("user_id IN ?", leaders).Find(&owners).Error; err != nil {
+	var guilds []GachaGuild
+	if err := tx.Select("leader_user_id", "state").Where("leader_user_id IN ?", leaders).Find(&guilds).Error; err != nil {
 		return nil, err
 	}
-	for _, player := range owners {
-		var state GachaGameState
-		if common.Unmarshal([]byte(player.State), &state) != nil || !validGachaGuildOwner(state.Guild, player.UserID, fmt.Sprintf("%08X", player.UserID)) {
+	resolvedLeaders := map[int]bool{}
+	for _, row := range guilds {
+		var owner GachaGuildState
+		if common.Unmarshal([]byte(row.State), &owner) != nil || !validGachaGuildOwner(&owner, row.LeaderUserID, fmt.Sprintf("%08X", row.LeaderUserID)) {
 			continue
 		}
+		resolvedLeaders[row.LeaderUserID] = true
 		for id, member := range members {
-			if member.LeaderID == player.UserID && member.Code == state.Guild.Code && guildRole(state.Guild, id) != "" {
-				member.Name = state.Guild.Name
+			if member.LeaderID == row.LeaderUserID && member.Code == owner.Code && guildRole(&owner, id) != "" {
+				member.Name = owner.Name
 				verified[id] = member
+			}
+		}
+	}
+	var fallbackLeaders []int
+	for _, leaderID := range leaders {
+		if !resolvedLeaders[leaderID] {
+			fallbackLeaders = append(fallbackLeaders, leaderID)
+		}
+	}
+	if len(fallbackLeaders) > 0 {
+		var owners []GachaPlayer
+		if err := tx.Select("user_id", "state").Where("user_id IN ?", fallbackLeaders).Find(&owners).Error; err != nil {
+			return nil, err
+		}
+		for _, player := range owners {
+			var state GachaGameState
+			if common.Unmarshal([]byte(player.State), &state) != nil || !validGachaGuildOwner(state.Guild, player.UserID, fmt.Sprintf("%08X", player.UserID)) {
+				continue
+			}
+			for id, member := range members {
+				if member.LeaderID == player.UserID && member.Code == state.Guild.Code && guildRole(state.Guild, id) != "" {
+					member.Name = state.Guild.Name
+					verified[id] = member
+				}
 			}
 		}
 	}

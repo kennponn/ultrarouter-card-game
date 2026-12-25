@@ -75,7 +75,17 @@
     button.setAttribute('aria-expanded', String(expanded));
     button.firstChild.nodeValue = expanded ? '›' : '‹';
   }
-  let previous, observer;
+  let previous;
+  function apply(root = document) {
+    if (!root || !Store.profile?.feature_levels) return;
+    filter(root);
+    if (root === document || root === document.body ||
+        root.closest?.('#event-shelf,#game-directory') ||
+        root.querySelector?.('#event-shelf,#game-directory')) {
+      groups();
+    }
+    if (guide) schedulePosition();
+  }
   function sync() {
     if (!Store.ready()) return;
     const level=SAVE.captain?.level || 1, epoch=Store.sessionEpoch;
@@ -84,20 +94,8 @@
       filter(document);
     }
     groups();
-    if (!observer) {
-      observer=new MutationObserver(changes=>{
-        let layout=false;
-        for(const change of changes) {
-          if (change.target.closest?.('#event-shelf,#game-directory')) layout=true;
-          for(const child of change.addedNodes) if(child.nodeType===1) filter(child);
-        }
-        if(layout) groups();
-      });
-      observer.observe(document.body,{subtree:true,childList:true});
-      const drawer=document.getElementById('event-drawer');
-      if(drawer) observer.observe(drawer,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden']});
-    }
     if (guide && !pending()) stop();
+    else if (guide) schedulePosition();
     window.UnlockGuide?.sync();
   }
   // 首次挑战由服务端签发后结束。中途刷新可重走免费的导航步骤。
@@ -109,10 +107,42 @@
     ['#seaMap [data-voy-point="s1"]','第一站','点击航标，查看敌人和通关奖励。'],
     ['#modal-mask:not(.hidden) [data-voy-detail="s1"] [data-voy-start]','出战','使用初始阵容挑战首关。战斗会自动进行。']
   ];
-  let guide = null;
+  const INTERCEPT_EVENTS = ['pointerdown','pointerup','touchstart','touchmove','click','contextmenu','wheel','keydown','dragstart'];
+  let guide = null, guideListenersBound = false;
+  function schedulePosition() {
+    if (!guide || guide.frame) return;
+    guide.frame = requestAnimationFrame(() => {
+      if (!guide) return;
+      guide.frame = 0;
+      position();
+    });
+  }
+  function bindGuideListeners() {
+    if (guideListenersBound) return;
+    guideListenersBound = true;
+    for (const type of INTERCEPT_EVENTS) {
+      window.addEventListener(type, intercept, {capture: true, passive: false});
+    }
+    window.addEventListener('resize', schedulePosition, {passive: true});
+    window.addEventListener('orientationchange', schedulePosition, {passive: true});
+    window.addEventListener('scroll', schedulePosition, {capture: true, passive: true});
+  }
+  function unbindGuideListeners() {
+    if (!guideListenersBound) return;
+    guideListenersBound = false;
+    for (const type of INTERCEPT_EVENTS) {
+      window.removeEventListener(type, intercept, {capture: true});
+    }
+    window.removeEventListener('resize', schedulePosition);
+    window.removeEventListener('orientationchange', schedulePosition);
+    window.removeEventListener('scroll', schedulePosition, {capture: true});
+  }
   function stop() {
     if (!guide) return;
     cancelAnimationFrame(guide.frame);
+    clearTimeout(guide.retryTimer);
+    guide.resizeObserver?.disconnect();
+    unbindGuideListeners();
     guide.target?.removeAttribute('data-guided');
     guide.el.remove();
     guide = null;
@@ -123,7 +153,15 @@
     el.id = 'voyage-tutorial';
     el.innerHTML = '<div class="guide-ring"></div><article role="status" aria-live="polite"><small></small><b></b><p></p><button hidden>重新同步</button></article>';
     document.body.append(el);
-    guide = {el,step:0,frame:0,since:performance.now(),target:null};
+    guide = {el,step:0,frame:0,retryTimer:0,since:performance.now(),target:null,resizeObserver:null,geometry:''};
+    if (typeof ResizeObserver !== 'undefined') {
+      const resizeObserver = new ResizeObserver(schedulePosition);
+      resizeObserver.observe(document.documentElement);
+      const card = el.querySelector('article');
+      if (card) resizeObserver.observe(card);
+      guide.resizeObserver = resizeObserver;
+    }
+    bindGuideListeners();
     el.querySelector('button').onclick = async () => {
       const current=guide;
       await Store.refresh();
@@ -140,8 +178,10 @@
     const target=document.querySelector(selector);
     const card=el.querySelector('article'), ring=el.firstElementChild;
     if (target!==g.target) {
+      if (g.target && g.resizeObserver) { try { g.resizeObserver.unobserve(g.target); } catch (_) {} }
       g.target?.removeAttribute('data-guided');g.target=target;
       target?.setAttribute('data-guided','');
+      if (target && g.resizeObserver) { try { g.resizeObserver.observe(target); } catch (_) {} }
       target?.scrollIntoView({block:'nearest',inline:'nearest'});
       target?.focus({preventScroll:true});
     }
@@ -155,18 +195,29 @@
       card.querySelector('small').textContent='启航指引　'+(g.step+1)+' / '+steps.length;
       card.querySelector('b').textContent=title; card.querySelector('p').textContent=line;
     }
+    if (blocked) {
+      if (!g.retryTimer) {
+        g.retryTimer = setTimeout(() => {
+          if (guide !== g) return;
+          g.retryTimer = 0;
+          position();
+        }, 250);
+      }
+    } else if (g.retryTimer) {
+      clearTimeout(g.retryTimer);
+      g.retryTimer = 0;
+    }
     const {innerWidth:w,innerHeight:h}=window;
     const box=blocked?{left:w/2,top:h/2,width:0,height:0,bottom:h/2}:rect;
     const x=box.left+box.width/2;
     const geometry=[w,h,box.left,box.top,box.width,box.height,card.offsetHeight].join();
-    if(g.geometry===geometry) {g.frame=requestAnimationFrame(position);return;}
+    if(g.geometry===geometry) return;
     g.geometry=geometry;
     Object.assign(ring.style,{left:box.left-3+'px',top:box.top-3+'px',width:box.width+6+'px',height:box.height+6+'px'});
     const below=box.bottom+card.offsetHeight+24<h;
     const y=below?box.bottom+14:box.top-card.offsetHeight-14;
     card.style.left=Math.max(8,Math.min(w-card.offsetWidth-8,x-card.offsetWidth/2))+'px';
     card.style.top=Math.max(8,Math.min(h-card.offsetHeight-8,y))+'px';
-    g.frame=requestAnimationFrame(position);
   }
   function intercept(event) {
     if(!guide)return;
@@ -187,10 +238,13 @@
       if(g!==guide || step!==g.step)return;
       const page=document.body.dataset.page;
       const done=step===0?page==='page-squad':step===1?page==='page-home':step===2?page==='page-stage':step===3?!!document.querySelector(steps[4][0]):false;
-      if(done) {g.step++;g.since=performance.now();g.target?.removeAttribute('data-guided');g.target=null;}
+      if(done) {
+        if (g.target && g.resizeObserver) { try { g.resizeObserver.unobserve(g.target); } catch (_) {} }
+        g.step++;g.since=performance.now();g.target?.removeAttribute('data-guided');g.target=null;
+        schedulePosition();
+      }
       else if(step===4) g.since=performance.now();
     },0);
   }
-  for(const type of ['pointerdown','pointerup','touchstart','touchmove','click','contextmenu','wheel','keydown','dragstart']) window.addEventListener(type,intercept,{capture:true,passive:false});
-  window.HarborAccess={feature,materialOpen,pageOpen,sync,stop,start,pending};
+  window.HarborAccess={feature,materialOpen,pageOpen,apply,groups,sync,stop,start,pending};
 })();

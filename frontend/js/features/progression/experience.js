@@ -42,7 +42,7 @@ function openUpgradePicker() {
   if (!Store.ready() || view?.tab !== "upgrade" || !own?.star || !rules || own.level >= cardLevelLimit() || activeUpgradePicker()) return;
   const pane = visibleWorkshop()?.querySelector(`[data-upgrade-sheet="${view.id}"]`);
   if (!pane) return;
-  const girl = GIRLS.find(g => g.id === view.id);
+  const girl = GIRLS_BY_ID.get(view.id);
   const dialog = document.createElement("dialog");
   dialog.dataset.upgradePicker = view.id; dialog.dataset.epoch = String(Store.sessionEpoch);
   dialog.upgradeContext = {view,page:document.body.dataset.page,account:Store.authUserId};

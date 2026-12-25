@@ -1,12 +1,13 @@
 package model
 
 import (
+	"bytes"
 	crand "crypto/rand"
 	"encoding/hex"
 	"errors"
+	"fmt"
 	"maps"
 	mrand "math/rand"
-	"slices"
 	"strconv"
 	"sync"
 	"time"
@@ -81,20 +82,21 @@ type GachaDailyView struct {
 }
 
 type GachaProfile struct {
-	FeatureLevels  map[string]int                  `json:"feature_levels"`
+	CatalogVersion string                          `json:"catalog_version"`
+	FeatureLevels  map[string]int                  `json:"feature_levels,omitempty"`
 	Almanac        [][]almanacLoot                 `json:"almanac"`
-	SevenDay       *GachaSevenDayRules             `json:"seven_day"`
+	SevenDay       *GachaSevenDayRules             `json:"seven_day,omitempty"`
 	Online         GachaOnlineView                 `json:"online"`
-	AdventureRules *GachaAdventureRules            `json:"adventure_rules"`
+	AdventureRules *GachaAdventureRules            `json:"adventure_rules,omitempty"`
 	TokenExchange  GachaTokenExchangeRules         `json:"token_exchange"`
 	Market         *GachaMarketRules               `json:"market"`
-	CaptainRules   *GachaCaptainRules              `json:"captain_rules"`
-	Voyage         *GachaVoyageCatalog             `json:"voyage"`
-	Difficulty     *GachaDifficultyCatalog         `json:"difficulty"`
+	CaptainRules   *GachaCaptainRules              `json:"captain_rules,omitempty"`
+	Voyage         *GachaVoyageCatalog             `json:"voyage,omitempty"`
+	Difficulty     *GachaDifficultyCatalog         `json:"difficulty,omitempty"`
 	Festival       *GachaFestivalRules             `json:"festival"`
-	Dispatch       *GachaDispatchRules             `json:"dispatch"`
-	Vigil          *GachaVigilRules                `json:"vigil"`
-	Cases          *GachaCaseRules                 `json:"cases"`
+	Dispatch       *GachaDispatchRules             `json:"dispatch,omitempty"`
+	Vigil          *GachaVigilRules                `json:"vigil,omitempty"`
+	Cases          *GachaCaseRules                 `json:"cases,omitempty"`
 	UserID         int                             `json:"user_id"`
 	Name           string                          `json:"name"`
 	Quota          int                             `json:"quota"`
@@ -104,21 +106,21 @@ type GachaProfile struct {
 	Save           *GachaGameState                 `json:"save"`
 	Revision       int64                           `json:"revision"`
 	ActiveRun      *GachaRunResult                 `json:"active_run"`
-	StageRewards   map[string]GachaStageRewardView `json:"stage_rewards"`
+	StageRewards   map[string]GachaStageRewardView `json:"stage_rewards,omitempty"`
 	Guild          *GachaGuildView                 `json:"guild,omitempty"`
 	RunRules       GachaRunRules                   `json:"run_rules"`
 	Progression    GachaProgressionView            `json:"progression"`
-	Cultivation    *GachaCultivationRules          `json:"cultivation"`
-	Training       *GachaTrainingRules             `json:"training"`
-	Equipment      *GachaEquipmentRules            `json:"equipment"`
-	ArtifactGrades *GachaArtifactGradeRules        `json:"artifact_grades"`
-	Gems           *GachaGemRules                  `json:"gems"`
+	Cultivation    *GachaCultivationRules          `json:"cultivation,omitempty"`
+	Training       *GachaTrainingRules             `json:"training,omitempty"`
+	Equipment      *GachaEquipmentRules            `json:"equipment,omitempty"`
+	ArtifactGrades *GachaArtifactGradeRules        `json:"artifact_grades,omitempty"`
+	Gems           *GachaGemRules                  `json:"gems,omitempty"`
 	ChipsV4        *GachaChipRules                 `json:"chips_v4,omitempty"`
 	FriendsEnabled bool                            `json:"friends_enabled"`
 	Curios         *GachaCurioRules                `json:"curios,omitempty"`
-	GoldDraw       *GachaGoldDrawRules             `json:"gold_draw"`
-	Items          *GachaItemAtlas                 `json:"items"`
-	Carry          *GachaCarryRules                `json:"carry"`
+	GoldDraw       *GachaGoldDrawRules             `json:"gold_draw,omitempty"`
+	Items          *GachaItemAtlas                 `json:"items,omitempty"`
+	Carry          *GachaCarryRules                `json:"carry,omitempty"`
 }
 
 type GachaRunRules struct {
@@ -137,21 +139,27 @@ type GachaStageRewardView struct {
 }
 
 type GachaFinishResult struct {
-	Win         bool            `json:"win"`
-	Rounds      int             `json:"rounds"`
-	AliveN      int             `json:"alive_n"`
-	TotalN      int             `json:"total_n"`
-	Fast        bool            `json:"fast"`
-	IsBest      bool            `json:"is_best"`
-	Drops       []string        `json:"drops"`
-	Save        *GachaGameState `json:"save"`
-	Revision    int64           `json:"revision"`
-	Quota       int             `json:"quota"`
-	WalletQuota int             `json:"wallet_quota"`
-	Stars       int             `json:"stars"`
-	Card        *GachaCardView  `json:"card"`
-	Today       GachaDailyView  `json:"today"`
-	QuotaLeft   *int            `json:"quota_left"` // nil means unlimited; old receipts retain their numeric value.
+	Win          bool               `json:"win"`
+	Rounds       int                `json:"rounds"`
+	AliveN       int                `json:"alive_n"`
+	TotalN       int                `json:"total_n"`
+	Fast         bool               `json:"fast"`
+	IsBest       bool               `json:"is_best"`
+	Drops        []string           `json:"drops"`
+	Save         *GachaGameState    `json:"save,omitempty"`
+	Revision     int64              `json:"revision"`
+	BaseRevision *int64             `json:"base_revision,omitempty"`
+	ETag         string             `json:"etag,omitempty"`
+	FullSave     *bool              `json:"full_save,omitempty"`
+	Patch        map[string]any     `json:"patch,omitempty"`
+	Deleted      *GachaStateDeleted `json:"deleted,omitempty"`
+	ReceiptSlim  bool               `json:"receipt_slim,omitempty"`
+	Quota        int                `json:"quota"`
+	WalletQuota  int                `json:"wallet_quota"`
+	Stars        int                `json:"stars"`
+	Card         *GachaCardView     `json:"card"`
+	Today        GachaDailyView     `json:"today"`
+	QuotaLeft    *int               `json:"quota_left"` // nil means unlimited; old receipts retain their numeric value.
 }
 
 // ---------- 工具 ----------
@@ -212,112 +220,203 @@ func gachaPickCard() gachaCardKind {
 // ---------- 业务 ----------
 
 func GetGachaProfile(userID int, now time.Time) (*GachaProfile, error) {
-	profile := &GachaProfile{}
-	err := gachaTransaction(func(tx *gorm.DB) error {
-		player, state, err := loadGachaPlayer(tx, userID, now)
+	profile, _, _, err := GetGachaProfileIfModifiedWithOptions(userID, "", false, now)
+	return profile, err
+}
+
+func GetGachaProfileIfModified(userID int, ifNoneMatch string, now time.Time) (*GachaProfile, string, bool, error) {
+	return GetGachaProfileIfModifiedWithOptions(userID, ifNoneMatch, false, now)
+}
+
+func GetGachaProfileIfModifiedWithOptions(userID int, ifNoneMatch string, compact bool, now time.Time) (*GachaProfile, string, bool, error) {
+	if userID <= 0 {
+		return nil, "", false, ErrGachaIntent
+	}
+	if ifNoneMatch != "" {
+		meta, err := loadGachaProfileMetaWithOptions(DB, userID, compact, now)
 		if err != nil {
-			return err
+			return nil, "", false, err
 		}
-		var user User
-		if err := tx.First(&user, userID).Error; err != nil {
-			return err
+		if meta.CanUse304 && gachaETagMatches(ifNoneMatch, meta.ETag) {
+			return nil, meta.ETag, true, nil
 		}
-		day := gachaDay(now)
-		profile.Online, err = touchGachaPresence(tx, player, now)
+	}
+	player, state, dirty, needsInit, err := loadGachaPlayerReadOnly(DB, userID, now)
+	if err != nil {
+		return nil, "", false, err
+	}
+	if !dirty && !needsInit {
+		profile, etag, err := buildGachaProfileView(DB, player, state, compact, now)
 		if err != nil {
-			return err
+			return nil, "", false, err
 		}
-		var daily GachaDaily
-		if err := tx.Where("day = ? AND user_id = ?", day, userID).First(&daily).Error; err != nil && !errors.Is(err, gorm.ErrRecordNotFound) {
-			return err
-		}
-		profile.UserID = user.Id
-		profile.Name = user.Username
-		profile.FeatureLevels = gachaFeatureLevels
-		profile.Cultivation = &gachaCultivation
-		profile.Training = &gachaTraining
-		profile.CaptainRules = &gachaCaptainRules
-		profile.Vigil = &gachaVigil
-		profile.Dispatch = &gachaDispatch
-		profile.Festival = festivalEdition(now)
-		profile.Cases = &gachaCases
-		profile.Equipment = &gachaEquipment
-		profile.ArtifactGrades = &gachaArtifactGrades
-		profile.Gems = &gachaGems
-		profile.ChipsV4 = &gachaChips
-		profile.FriendsEnabled = true
-		if gachaCurios.Enabled {
-			profile.Curios = &gachaCurios
-		}
-		profile.GoldDraw = &gachaGoldDrawRules
-		profile.Carry = &gachaCarry
-		profile.Market = gachaMarketView(state.Market)
-		profile.AdventureRules = &gachaAdventure
-		profile.Items = almanacItems(state)
-		profile.Almanac = state.Almanac.rewards()
-		if state.SevenDay != nil && !state.SevenDay.Expired {
-			profile.SevenDay = &gachaSevenDayRules
-		}
-		profile.Voyage = &gachaVoyage
-		profile.Difficulty = &gachaDifficulty
-		profile.Progression = GachaProgressionView{DualTiers: slices.Clone(gachaDualTiers), MarkOffers: slices.Clone(gachaContractOffers), Features: maps.Clone(state.ContractFeatures), SecondaryCosts: gachaSecondaryCosts, Rules: state.ProgressionRules, Branches: map[string][]GachaAwakeningBranch{},
-			CanConfigure: user.Role >= common.RoleAdminUser, DailyBankDays: 7, WeeklyBankWeeks: 2, PowerWeights: maps.Clone(gachaAwakeningPowerWeights)}
-		for index := range profile.Progression.DualTiers {
-			profile.Progression.DualTiers[index].Gold *= gachaGoldUnit
-		}
-		for _, girl := range gachaCatalog.Girls {
-			profile.Progression.Branches[girl.ID] = GachaAwakeningBranches(girl.ID)
-		}
-		profile.TokenExchange = gachaTokenExchangeRules()
-		profile.Quota = user.Quota
-		profile.Today = gachaDailyView(dailyPointer(&daily))
-		profile.RunRules = GachaRunRules{BurstLimit: gachaBurstRunLimit, BurstWindowSec: int(gachaBurstRunWindow / time.Second), RestSeconds: int(gachaBurstRestDuration / time.Second), RelicDailyLimit: gachaRelicDailyLimit, SigilCapacity: gachaSigilCapacity}
-		profile.StageRewards = make(map[string]GachaStageRewardView, len(gachaCatalog.Stages))
-		for index := range gachaCatalog.Stages {
-			stage := &gachaCatalog.Stages[index]
-			view := GachaStageRewardView{TokenMin: stage.TokenRange[0], TokenMax: stage.TokenRange[1]}
-			if point := gachaVoyage.Stages[stage.ID]; point != nil {
-				view.QuotaMin, view.QuotaMax = point.WinQuota, point.WinQuota
+		return profile, etag, false, nil
+	}
+	var profile *GachaProfile
+	var etag string
+	socialChanged := false
+	err = gachaTransaction(func(tx *gorm.DB) error {
+		if player != nil && player.FleetLeader == userID {
+			if guildRow, guildState, missing, gErr := lockGachaGuildForUpdate(tx, fmt.Sprintf("%08X", userID), userID, now); gErr != nil {
+				return gErr
+			} else if !missing && guildRow != nil && guildState != nil {
+				beforeGuild, _ := common.Marshal(guildState)
+				if !migrateGuildOwner(guildState) {
+					return ErrGachaRunState
+				}
+				afterGuild, _ := common.Marshal(guildState)
+				if !bytes.Equal(beforeGuild, afterGuild) {
+					if err := updateGachaGuildRow(tx, guildRow, guildState, now); err != nil {
+						return err
+					}
+				}
 			}
-			profile.StageRewards[stage.ID] = view
 		}
-		var active GachaCard
-		if err := tx.Where("user_id = ? AND status = ? AND expire_at > ?", userID, "active", now.UnixMilli()).Order("discount DESC").First(&active).Error; err == nil {
-			profile.Active = gachaCardView(&active, now)
-		} else if !errors.Is(err, gorm.ErrRecordNotFound) {
-			return err
-		}
-		var stored int64
-		if err := tx.Model(&GachaCard{}).Where("user_id = ? AND status = ?", userID, "stored").Count(&stored).Error; err != nil {
-			return err
-		}
-		profile.Stored = int(stored)
-		if err := storeGachaPlayer(tx, player, state, now); err != nil {
-			return err
-		}
-		profile.Save = state
-		profile.Guild, err = getGachaGuildView(tx, userID, state, now)
+		lockedPlayer, lockedState, err := loadGachaPlayerForUpdate(tx, userID, now)
 		if err != nil {
 			return err
 		}
-		profile.Revision = player.Revision
-		profile.ActiveRun = nil
-		var run GachaRun
-		if err := tx.Where("user_id = ? AND status = ? AND expire_at > ? AND ready_at > ?", userID, "running", now.UnixMilli(), 0).Order("started_at DESC").First(&run).Error; err == nil {
-			view, err := gachaRunView(&run, state, player.Revision)
-			if err != nil {
-				return err
-			}
-			profile.ActiveRun = view
-		} else if !errors.Is(err, gorm.ErrRecordNotFound) {
+		prevPower, prevArena := lockedPlayer.Power, lockedPlayer.ArenaPoints
+		if err := storeGachaPlayer(tx, lockedPlayer, lockedState, now); err != nil {
 			return err
 		}
-		return nil
+		socialChanged = lockedPlayer.Power != prevPower || lockedPlayer.ArenaPoints != prevArena
+		profile, etag, err = buildGachaProfileView(tx, lockedPlayer, lockedState, compact, now)
+		return err
 	})
 	if err != nil {
-		return nil, err
+		return nil, "", false, err
 	}
-	return profile, nil
+	if socialChanged {
+		InvalidateGachaSocialCache()
+	}
+	return profile, etag, false, nil
+}
+
+func buildGachaProfileView(tx *gorm.DB, player *GachaPlayer, state *GachaGameState, compact bool, now time.Time) (*GachaProfile, string, error) {
+	userID := player.UserID
+	profile := &GachaProfile{}
+	var user User
+	if err := tx.Select("id", "status", "username", "quota", "role").First(&user, userID).Error; err != nil {
+		return nil, "", err
+	}
+	day := gachaDay(now)
+	profile.Online = onlineViewReadOnly(player, now)
+	var daily GachaDaily
+	if err := tx.Where("day = ? AND user_id = ?", day, userID).First(&daily).Error; err != nil && !errors.Is(err, gorm.ErrRecordNotFound) {
+		return nil, "", err
+	}
+	profile.UserID = user.Id
+	profile.Name = user.Username
+	profile.CatalogVersion = GachaCatalogVersion()
+	profile.Festival = festivalEdition(now)
+	profile.FriendsEnabled = true
+	profile.Market = gachaMarketView(state.Market)
+	profile.Almanac = state.Almanac.rewards()
+	profile.Progression = GachaProgressionView{
+		Features:        maps.Clone(state.ContractFeatures),
+		SecondaryCosts:  gachaSecondaryCosts,
+		Rules:           state.ProgressionRules,
+		CanConfigure:    user.Role >= common.RoleAdminUser,
+		DailyBankDays:   7,
+		WeeklyBankWeeks: 2,
+	}
+	profile.TokenExchange = gachaTokenExchangeRules()
+	profile.Quota = user.Quota
+	profile.Today = gachaDailyView(dailyPointer(&daily))
+	profile.RunRules = GachaRunRules{BurstLimit: gachaBurstRunLimit, BurstWindowSec: int(gachaBurstRunWindow / time.Second), RestSeconds: int(gachaBurstRestDuration / time.Second), RelicDailyLimit: gachaRelicDailyLimit, SigilCapacity: gachaSigilCapacity}
+	if !compact {
+		profile.FeatureLevels = gachaStaticBundle.FeatureLevels
+		profile.Cultivation = gachaStaticBundle.Cultivation
+		profile.Training = gachaStaticBundle.Training
+		profile.CaptainRules = gachaStaticBundle.CaptainRules
+		profile.Vigil = gachaStaticBundle.Vigil
+		profile.Dispatch = gachaStaticBundle.Dispatch
+		profile.Cases = gachaStaticBundle.Cases
+		profile.Equipment = gachaStaticBundle.Equipment
+		profile.ArtifactGrades = gachaStaticBundle.ArtifactGrades
+		profile.Gems = gachaStaticBundle.Gems
+		profile.ChipsV4 = gachaStaticBundle.ChipsV4
+		profile.Curios = gachaStaticBundle.Curios
+		profile.GoldDraw = gachaStaticBundle.GoldDraw
+		profile.Carry = gachaStaticBundle.Carry
+		profile.AdventureRules = gachaStaticBundle.AdventureRules
+		profile.Items = almanacItems(state)
+		if state.SevenDay != nil && !state.SevenDay.Expired {
+			profile.SevenDay = gachaStaticBundle.SevenDay
+		}
+		profile.Voyage = gachaStaticBundle.Voyage
+		profile.Difficulty = gachaStaticBundle.Difficulty
+		profile.StageRewards = gachaStaticBundle.StageRewards
+		profile.Progression.DualTiers = gachaStaticBundle.Progression.DualTiers
+		profile.Progression.MarkOffers = gachaStaticBundle.Progression.MarkOffers
+		profile.Progression.Branches = gachaStaticBundle.Progression.Branches
+		profile.Progression.PowerWeights = gachaStaticBundle.Progression.PowerWeights
+	}
+	var active GachaCard
+	activeCardID := ""
+	if err := tx.Where("user_id = ? AND status = ? AND expire_at > ?", userID, "active", now.UnixMilli()).Order("discount DESC").First(&active).Error; err == nil {
+		profile.Active = gachaCardView(&active, now)
+		activeCardID = active.ID
+	} else if !errors.Is(err, gorm.ErrRecordNotFound) {
+		return nil, "", err
+	}
+	var stored int64
+	if err := tx.Model(&GachaCard{}).Where("user_id = ? AND status = ?", userID, "stored").Count(&stored).Error; err != nil {
+		return nil, "", err
+	}
+	profile.Stored = int(stored)
+	profile.Save = state
+	var err error
+	profile.Guild, err = getGachaGuildView(tx, userID, state, now)
+	if err != nil {
+		return nil, "", err
+	}
+	profile.Revision = player.Revision
+	profile.ActiveRun = nil
+	activeRunID := ""
+	var run GachaRun
+	if err := tx.Where("user_id = ? AND status = ? AND expire_at > ? AND ready_at > ?", userID, "running", now.UnixMilli(), 0).Order("started_at DESC").First(&run).Error; err == nil {
+		view, err := gachaRunView(&run, state, player.Revision)
+		if err != nil {
+			return nil, "", err
+		}
+		profile.ActiveRun = view
+		activeRunID = run.ID
+	} else if !errors.Is(err, gorm.ErrRecordNotFound) {
+		return nil, "", err
+	}
+	var guildRev int64
+	if player.FleetLeader > 0 {
+		var guildRow struct{ GuildRevision int64 }
+		if err := tx.Model(&GachaGuild{}).Select("guild_revision").Where("leader_user_id = ?", player.FleetLeader).Take(&guildRow).Error; err == nil {
+			guildRev = guildRow.GuildRevision
+		} else if !errors.Is(err, gorm.ErrRecordNotFound) {
+			return nil, "", err
+		} else if player.FleetLeader == userID {
+			guildRev = player.Revision
+		} else {
+			var leader struct{ Revision int64 }
+			if err := tx.Model(&GachaPlayer{}).Select("revision").Where("user_id = ?", player.FleetLeader).Take(&leader).Error; err == nil {
+				guildRev = leader.Revision
+			} else if !errors.Is(err, gorm.ErrRecordNotFound) {
+				return nil, "", err
+			}
+		}
+	}
+	etag := buildGachaProfileETag(gachaProfileMeta{
+		Player:        *player,
+		User:          user,
+		TodayKey:      day,
+		GuildRevision: guildRev,
+		ActiveRunID:   activeRunID,
+		Daily:         daily,
+		ActiveCardID:  activeCardID,
+		StoredCards:   stored,
+		OnlineMinutes: profile.Online.Minutes,
+		Compact:       compact,
+	})
+	return profile, etag, nil
 }
 
 func dailyPointer(d *GachaDaily) *GachaDaily {

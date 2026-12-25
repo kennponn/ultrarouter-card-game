@@ -3449,7 +3449,7 @@ body[data-page="page-bounty"] #app #pages { padding: 0; overflow: hidden auto; b
 #page-bounty [data-bounty-slot],
 #page-bounty [data-bounty-pick],
 #page-bounty [data-formation-reserve] {
-  touch-action: none;
+  touch-action: pan-y;
   user-select: none;
   -webkit-user-select: none;
   cursor: grab;

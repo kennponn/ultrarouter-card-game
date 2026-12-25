@@ -6,7 +6,19 @@
   const today = () => SAVE.daily?.adventure || {round:0,cleared:0,turn:0};
   const rules = () => Store.profile?.adventure_rules;
   const balance = () => SAVE.mats?.adventure_coin || 0;
-  const partner = id => GIRLS.find(girl => girl.id === id);
+  let partnerMapSrc = null, partnerMap = null;
+  const partner = id => {
+    if (!id) return undefined;
+    if (typeof GIRLS_BY_ID !== "undefined") return GIRLS_BY_ID.get(id);
+    if (typeof GIRLS !== "undefined" && Array.isArray(GIRLS)) {
+      if (partnerMapSrc !== GIRLS) {
+        partnerMapSrc = GIRLS;
+        partnerMap = new Map(GIRLS.map(girl => [girl.id, girl]));
+      }
+      return partnerMap.get(id);
+    }
+    return undefined;
+  };
   const active = () => Store.ready() && document.body.dataset.page === "page-adventure";
   const actionQuote = day => `${SAVE.daily.date}/${day.round}/${day.turn}`;
   const opponent = (day, i) => day.opponents?.[day.route?.[i]];
@@ -61,12 +73,14 @@
     if (root.dataset.view==='crew') {
       root.innerHTML = '<div class="stage-launch is-preparing">' + stagePreparationHTML('adventure','冒险之路','data-adv="view-map"') +
         `<button class="sea-btn" data-stage-confirm data-adv="view-map">${root.dataset.returnIsland===undefined?'返回海图':'返回岛屿'}</button></div>`;
+      window.UI?.enhanceContainer?.(root);
       return;
     }
     root.innerHTML=`<header class="isle-head"><button class="sea-btn ivory" onclick="nav('page-home')">返回港湾</button><h1>冒险之路</h1><button data-adv="guide" aria-label="航行指南">?</button>
       <button class="adv-purse" data-adv="shop"><img src="assets/ui/items/adventure_coin.webp" alt="冒险币">${balance().toLocaleString('zh-CN')}　|　冒险商店</button></header>
       <div class="isle-scroll" role="region" aria-label="十五岛蛇形航线" tabindex="0"><div class="isle-chart"><svg class="isle-route" aria-hidden="true"><path class="adv-route-base"/><path class="adv-route-done"/></svg>${spec.islands.map((name,i)=>island(i,day,name)).join('')}</div></div>
       <div class="isle-navigate"><button data-adv="prev" aria-label="前一段航线">▲</button><button data-adv="locate">回到当前岛</button><button data-adv="next" aria-label="后一段航线">▼</button></div>${expeditionParty(day)}`;
+    window.UI?.enhanceContainer?.(root);
     if(typeof ResizeObserver!=='undefined') {
       mapObserver=new ResizeObserver(()=>drawRoute(root));
       mapObserver.observe(root.querySelector('.isle-chart'));

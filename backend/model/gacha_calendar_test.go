@@ -109,8 +109,8 @@ func TestCheckinRewardRatesAndCriticalDouble(t *testing.T) {
 		{name: "star pass adds two vouchers", rewardID: "limited_ticket", starPass: true, critRoll: 10, wantAmount: 3},
 		{name: "critical doubles pass voucher", rewardID: "curio_ticket", starPass: true, critRoll: gachaCheckinCritChance - 1, wantAmount: 6},
 		{name: "ordinary equipment material box", rewardID: "gear_material_box", critRoll: 10, wantAmount: 1},
-		{name: "equipment bonus", rewardID: "gear_material_box", starPass: true, critRoll: 10, wantAmount: 53},
-		{name: "equipment critical", rewardID: "gear_material_box", starPass: true, critRoll: 0, wantAmount: 56},
+		{name: "equipment bonus", rewardID: "gear_material_box", starPass: true, critRoll: 10, wantAmount: 153},
+		{name: "equipment critical", rewardID: "gear_material_box", starPass: true, critRoll: 0, wantAmount: 156},
 	}
 	for _, test := range tests {
 		t.Run(test.name, func(t *testing.T) {
@@ -127,10 +127,16 @@ func TestCheckinRewardRatesAndCriticalDouble(t *testing.T) {
 			require.NoError(t, claimGachaCheckinWithRolls(state, day, out, now, findRoll(test.rewardID), test.critRoll))
 			require.Equal(t, beforeGold+1000*gachaGoldUnit, state.Gold)
 			require.Equal(t, test.wantAmount, state.Checkins[day][test.rewardID])
-			for _, id := range []string{"stellar_core", "gem_choice_chest_stellar", "chip_choice_chest_origin", "curio_choice_chest_apocalypse"} {
+			for id, want := range map[string]int{
+				"stellar_core": 15, "gem_choice_chest_stellar": 5, "chip_choice_chest_origin": 5, "curio_choice_chest_apocalypse": 5,
+				"gem_xp_3": 100, "chip_xp_3": 100, "curio_xp_3": 100,
+				"season_ssr_choice": 10, "season_sr_choice": 20, "season_s_choice": 20,
+				"astral_treatise": 50,
+				"potential_xp_2":  30,
+			} {
 				if test.starPass {
-					require.Equal(t, 5, state.Checkins[day][id])
-					require.Equal(t, 5, state.Mats[id])
+					require.Equal(t, want, state.Checkins[day][id], id)
+					require.Equal(t, want, state.Mats[id], id)
 				} else {
 					require.NotContains(t, state.Checkins[day], id)
 					require.Zero(t, state.Mats[id])
@@ -138,7 +144,7 @@ func TestCheckinRewardRatesAndCriticalDouble(t *testing.T) {
 			}
 			if test.rewardID != "gear_material_box" {
 				if test.starPass {
-					require.Equal(t, 50, state.Mats["gear_material_box"])
+					require.Equal(t, 150, state.Mats["gear_material_box"])
 				} else {
 					require.Zero(t, state.Mats["gear_material_box"])
 				}
@@ -157,6 +163,11 @@ func TestCheckinStreakAcrossMonths(t *testing.T) {
 	for _, owned := range []bool{false, true} {
 		s := newGachaState(start)
 		s.Mailbox = &GachaMailbox{Redeemed: map[string]bool{gachaStarPassMarker: owned}}
+		gearBoxTotal := 0
+		stellarCoreTotal := 0
+		chestTotal := 0
+		upgradeTotal := 0
+		potentialTotal := 0
 		for day := 1; day <= 100; day++ {
 			at := start.AddDate(0, 0, day-1)
 			regenGachaState(s, at)
@@ -180,9 +191,34 @@ func TestCheckinStreakAcrossMonths(t *testing.T) {
 				require.Equal(t, 658*gachaGoldUnit, preview)
 			}
 			if owned {
-				require.Equal(t, day*50, s.Mats["gear_material_box"])
+				rewards := s.Checkins[s.Daily.Date]
+				gearBoxAmount := 150 + int(int64(150)*int64(preview)/int64(gachaCheckinGold))
+				gearBoxTotal += gearBoxAmount
+				stellarCoreAmount := 15 + int(int64(15)*int64(preview)/int64(gachaCheckinGold))
+				stellarCoreTotal += stellarCoreAmount
+				chestAmount := 5 + int(int64(5)*int64(preview)/int64(gachaCheckinGold))
+				chestTotal += chestAmount
+				upgradeAmount := 100 + preview/gachaGoldUnit/10
+				upgradeTotal += upgradeAmount
+				potentialAmount := 30 + int(int64(30)*int64(preview)/int64(gachaCheckinGold))
+				potentialTotal += potentialAmount
+				require.Equal(t, gearBoxAmount, rewards["gear_material_box"])
+				require.Equal(t, gearBoxTotal, s.Mats["gear_material_box"])
+				for _, id := range []string{"gem_xp_3", "chip_xp_3", "curio_xp_3"} {
+					require.Equal(t, upgradeAmount, rewards[id], id)
+					require.Equal(t, upgradeTotal, s.Mats[id], id)
+				}
+				require.Equal(t, 10+preview/gachaGoldUnit/100, rewards["season_ssr_choice"])
+				require.Equal(t, 20+preview/gachaGoldUnit/50, rewards["season_sr_choice"])
+				require.Equal(t, 20+preview/gachaGoldUnit/50, rewards["season_s_choice"])
+				require.Equal(t, 50+preview/gachaGoldUnit/20, rewards["astral_treatise"])
+				require.Equal(t, potentialAmount, rewards["potential_xp_2"])
+				require.Equal(t, potentialTotal, s.Mats["potential_xp_2"])
+				require.Equal(t, stellarCoreAmount, rewards["stellar_core"])
+				require.Equal(t, stellarCoreTotal, s.Mats["stellar_core"])
 				for _, id := range gachaCheckinChests {
-					require.Equal(t, day*5, s.Mats[id])
+					require.Equal(t, chestAmount, rewards[id], id)
+					require.Equal(t, chestTotal, s.Mats[id], id)
 				}
 			}
 		}
@@ -193,6 +229,18 @@ func TestCheckinStreakAcrossMonths(t *testing.T) {
 		require.NoError(t, claimGachaCheckinWithRolls(s, s.Daily.Date, &GachaActionResult{}, next, 0, 0))
 		require.Equal(t, 1, s.CheckinStreak)
 		require.Equal(t, gachaCheckinGold, s.Checkins[s.Daily.Date]["gold"])
+		if owned {
+			for id, want := range map[string]int{
+				"gear_material_box": 150, "stellar_core": 15,
+				"gem_choice_chest_stellar": 5, "chip_choice_chest_origin": 5, "curio_choice_chest_apocalypse": 5,
+				"gem_xp_3": 100, "chip_xp_3": 100, "curio_xp_3": 100,
+				"season_ssr_choice": 10, "season_sr_choice": 20, "season_s_choice": 20,
+				"astral_treatise": 50,
+				"potential_xp_2":  30,
+			} {
+				require.Equal(t, want, s.Checkins[s.Daily.Date][id], id)
+			}
+		}
 	}
 }
 
@@ -213,7 +261,13 @@ func TestCheckinLegacyHistoryAndCapacity(t *testing.T) {
 	claim := func() error {
 		return claimGachaCheckinWithRolls(s, s.Daily.Date, &GachaActionResult{}, now, 0, 0)
 	}
-	for id, qty := range map[string]int{"stellar_core": 5, "gem_choice_chest_stellar": 5, "chip_choice_chest_origin": 5, "curio_choice_chest_apocalypse": 5, "gear_material_box": 50} {
+	for id, qty := range map[string]int{
+		"stellar_core": 15, "gem_choice_chest_stellar": 5, "chip_choice_chest_origin": 5, "curio_choice_chest_apocalypse": 5,
+		"gear_material_box": 157, "gem_xp_3": 105, "chip_xp_3": 105, "curio_xp_3": 105,
+		"season_ssr_choice": 10, "season_sr_choice": 21, "season_s_choice": 21,
+		"astral_treatise": 52,
+		"potential_xp_2":  31,
+	} {
 		s.Mats[id] = gachaMaxResource - qty + 1
 		require.ErrorIs(t, claim(), ErrGachaCapacity)
 		require.Equal(t, gold, s.Gold)

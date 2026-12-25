@@ -21,7 +21,9 @@ test('check-in history displays only the rewards received on the selected day', 
   w.SAVE.mailbox={redeemed:{'limited:star_pass_unique':true}};
   w.renderCheckinCalendar(panel);
   assert.doesNotMatch(panel.textContent,/曜星核|stellar_core/);
-  const today={gold:1025,gear_material_box:53,stellar_core:5,gem_choice_chest_stellar:5,chip_choice_chest_origin:5,curio_choice_chest_apocalypse:5};
+  const today={gold:1100,gear_material_box:160,gem_xp_3:110,chip_xp_3:110,curio_xp_3:110,stellar_core:15,astral_treatise:55,potential_xp_2:33,
+    gem_choice_chest_stellar:5,chip_choice_chest_origin:5,curio_choice_chest_apocalypse:5,
+    season_ssr_choice:11,season_sr_choice:22,season_s_choice:22};
   w.SAVE.checkins={'2026-12-16':today,'2026-12-15':{gold:1000,gear_material_box:1}};
   w.renderCheckinCalendar(panel);
   const detail=()=>panel.querySelector('[data-checkin-detail]').textContent;

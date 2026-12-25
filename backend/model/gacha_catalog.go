@@ -2,6 +2,8 @@ package model
 
 import (
 	_ "embed"
+	"crypto/sha256"
+	"encoding/hex"
 	"slices"
 
 	"github.com/QuantumNous/new-api/common"
@@ -206,6 +208,11 @@ type GachaCatalog struct {
 
 //go:embed catalogs/gacha_catalog.json
 var gachaCatalogJSON []byte
+var gachaCatalogVersion = func() string {
+	sum := sha256.Sum256(gachaCatalogJSON)
+	return hex.EncodeToString(sum[:6])
+}()
+var gachaGirlsByID map[string]*GachaGirl
 var gachaCatalog = func() *GachaCatalog {
 	var catalog GachaCatalog
 	if err := common.Unmarshal(gachaCatalogJSON, &catalog); err != nil {
@@ -227,16 +234,15 @@ var gachaCatalog = func() *GachaCatalog {
 	if goldWeight != 100 || len(catalog.Gacha.GoldRates) != 4 {
 		panic("invalid gold summon rates")
 	}
+	gachaGirlsByID = make(map[string]*GachaGirl, len(catalog.Girls))
+	for i := range catalog.Girls {
+		gachaGirlsByID[catalog.Girls[i].ID] = &catalog.Girls[i]
+	}
 	return &catalog
 }()
 
 func gachaGirl(id string) *GachaGirl {
-	for i := range gachaCatalog.Girls {
-		if gachaCatalog.Girls[i].ID == id {
-			return &gachaCatalog.Girls[i]
-		}
-	}
-	return nil
+	return gachaGirlsByID[id]
 }
 
 func gachaGem(id string) (GachaGemSpec, bool) {

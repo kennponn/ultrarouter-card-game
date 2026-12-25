@@ -86,7 +86,7 @@ func gachaLadderBestTier(id string) (GachaLadderBestRewardTier, bool) {
 }
 
 type GachaLadderMail struct {
-	UserID       int                  `gorm:"primaryKey;autoIncrement:false" json:"-"`
+	UserID       int                  `gorm:"primaryKey;autoIncrement:false;index:idx_gacha_ladder_mail_pending,priority:1" json:"-"`
 	Day          string               `gorm:"type:varchar(10);primaryKey" json:"day"`
 	Rank         int                  `json:"rank"`
 	Materials    GachaLadderMaterials `gorm:"embedded;embeddedPrefix:reward_" json:"materials"`
@@ -96,8 +96,8 @@ type GachaLadderMail struct {
 	StaminaPacks int                  `gorm:"not null;default:0" json:"stamina_pack_120,omitempty"`
 	Token        int                  `gorm:"not null;default:0" json:"token"`
 	SettledAt    int64                `json:"settled_at"`
-	Claimed      bool                 `gorm:"not null;default:false" json:"claimed"`
-	DeliveredAt  int64                `gorm:"not null;default:0" json:"delivered_at"`
+	Claimed      bool                 `gorm:"not null;default:false;index:idx_gacha_ladder_mail_pending,priority:2" json:"claimed"`
+	DeliveredAt  int64                `gorm:"not null;default:0;index:idx_gacha_ladder_mail_pending,priority:3" json:"delivered_at"`
 }
 
 type GachaLadderBattle struct {
@@ -396,13 +396,17 @@ func removeGachaLadderSeats(tx *gorm.DB, ids []int) error {
 // are safe. Request-time catch-up is a second line of defense, not a client clock.
 func SettleGachaLadder(ctx context.Context, now time.Time) error {
 	started := time.Now()
-	return gachaTransaction(func(tx *gorm.DB) error {
+	err := gachaTransaction(func(tx *gorm.DB) error {
 		tx = tx.WithContext(ctx)
 		if err := lockGachaLadder(tx); err != nil {
 			return err
 		}
 		return settleGachaLadder(tx, now.Add(time.Since(started)))
 	})
+	if err == nil {
+		InvalidateGachaLadderBoardCache()
+	}
+	return err
 }
 
 func gachaLadderDefense(entry *GachaLadderEntry, state *GachaGameState) error {
@@ -463,7 +467,191 @@ func gachaLadderIdentity(tx *gorm.DB, userID int) (string, error) {
 	return user.Username, nil
 }
 
+func cloneGachaLadderEntries(src []GachaLadderEntry) []GachaLadderEntry {
+	out := make([]GachaLadderEntry, len(src))
+	for i, entry := range src {
+		if len(entry.Squad) > 0 {
+			entry.Squad = slices.Clone(entry.Squad)
+		}
+		out[i] = entry
+	}
+	return out
+}
+
+func loadGachaLadderBoardCached(db *gorm.DB, now time.Time) (gachaLadderBoardSnapshot, error) {
+	key := "ladder:" + gachaDay(now)
+	return gachaLadderBoardCache.GetOrLoad(db, key, gachaLadderBoardCacheTTL, func() (gachaLadderBoardSnapshot, error) {
+		var snap gachaLadderBoardSnapshot
+		if err := db.Model(&GachaLadderEntry{}).Where("position > 0").Count(&snap.Total).Error; err != nil {
+			return snap, err
+		}
+		if err := db.Where("position > 0").Order("position ASC").Limit(50).Find(&snap.Board).Error; err != nil {
+			return snap, err
+		}
+		ids := make([]int, 0, len(snap.Board))
+		for _, entry := range snap.Board {
+			if entry.ID > 0 {
+				ids = append(ids, entry.ID)
+			}
+		}
+		guilds, err := gachaGuildMemberships(db, ids, now)
+		if err != nil {
+			return snap, err
+		}
+		for i := range snap.Board {
+			if err := gachaLadderPublic(&snap.Board[i], guilds[snap.Board[i].ID], now); err != nil {
+				return snap, err
+			}
+		}
+		return snap, nil
+	})
+}
+
+func buildGachaLadderView(tx *gorm.DB, userID int, now time.Time, useBoardCache bool) (*GachaLadderView, error) {
+	view := &GachaLadderView{Limit: GachaLadderDailyLimit, Remaining: GachaLadderDailyLimit,
+		ServerNow: now.UnixMilli(), NextSettlement: gachaLadderBoundary(now, 21).AddDate(0, 0, 1).UnixMilli(),
+		NextReset: gachaLadderBoundary(now, 5).AddDate(0, 0, 1).UnixMilli(), Rewards: slices.Clone(gachaLadderRewards), BestRewards: slices.Clone(gachaLadderBestRewards),
+		Opponents: []GachaLadderEntry{}, Board: []GachaLadderEntry{}, History: []GachaLadderBattle{}, Mail: []GachaLadderMail{}}
+	if useBoardCache {
+		snap, err := loadGachaLadderBoardCached(tx, now)
+		if err != nil {
+			return nil, err
+		}
+		view.Total = snap.Total
+		view.Board = cloneGachaLadderEntries(snap.Board)
+	} else {
+		if err := tx.Model(&GachaLadderEntry{}).Where("position > 0").Count(&view.Total).Error; err != nil {
+			return nil, err
+		}
+		if err := tx.Where("position > 0").Order("position ASC").Limit(50).Find(&view.Board).Error; err != nil {
+			return nil, err
+		}
+	}
+	var me GachaLadderEntry
+	err := tx.First(&me, "id = ?", userID).Error
+	if err != nil && !errors.Is(err, gorm.ErrRecordNotFound) {
+		return nil, err
+	}
+	if err == nil {
+		view.BestRank = me.BestRank
+	}
+	if err == nil && me.Rank > 0 {
+		view.Me = &me
+		if me.Day == gachaLadderBoundary(now, 5).Format("2006-01-02") {
+			view.Remaining = max(0, GachaLadderDailyLimit-me.Used)
+		}
+		// Server-chosen rank bands; refresh samples one entry per band.
+		low := max(1, me.Rank*40/100)
+		high := min(int(view.Total), max(6, me.Rank+2))
+		count := high - low
+		bands := min(5, count)
+		positions := make([]int, 0, bands)
+		for band := 0; band < bands; band++ {
+			start, end := band*count/bands, (band+1)*count/bands
+			pick, err := gachaRandom(end - start)
+			if err != nil {
+				return nil, err
+			}
+			position := low + start + pick
+			if position >= me.Rank {
+				position++
+			}
+			positions = append(positions, position)
+		}
+		if len(positions) > 0 {
+			if err := tx.Where("position IN ?", positions).Order("position ASC").Find(&view.Opponents).Error; err != nil {
+				return nil, err
+			}
+		}
+	}
+	ids := []int{userID}
+	if !useBoardCache {
+		for _, entry := range view.Board {
+			if entry.ID > 0 {
+				ids = append(ids, entry.ID)
+			}
+		}
+	}
+	for _, entry := range view.Opponents {
+		if entry.ID > 0 {
+			ids = append(ids, entry.ID)
+		}
+	}
+	guilds, err := gachaGuildMemberships(tx, ids, now)
+	if err != nil {
+		return nil, err
+	}
+	if view.Me != nil {
+		if err := gachaLadderPublic(view.Me, guilds[userID], now); err != nil {
+			return nil, err
+		}
+	}
+	if !useBoardCache {
+		for i := range view.Board {
+			if err := gachaLadderPublic(&view.Board[i], guilds[view.Board[i].ID], now); err != nil {
+				return nil, err
+			}
+		}
+	}
+	for i := range view.Opponents {
+		if err := gachaLadderPublic(&view.Opponents[i], guilds[view.Opponents[i].ID], now); err != nil {
+			return nil, err
+		}
+	}
+	if err := tx.Select("id", "attacker_id", "defender_id", "attacker_name", "defender_name", "attacker_before", "attacker_after", "defender_before", "defender_after", "attack_win", "played_at").Where("attacker_id = ? OR defender_id = ?", userID, userID).Order("played_at DESC, id DESC").Limit(20).Find(&view.History).Error; err != nil {
+		return nil, err
+	}
+	var bestRewards []GachaLadderMail
+	if err := tx.Where("user_id = ? AND kind = ?", userID, "best").Find(&bestRewards).Error; err != nil {
+		return nil, err
+	}
+	for i := range view.BestRewards {
+		tier := &view.BestRewards[i]
+		for _, reward := range bestRewards {
+			if reward.Day != fmt.Sprintf("best:%d", tier.MaxRank) {
+				continue
+			}
+			tier.Claimed, tier.DeliveredAt = reward.Claimed, reward.DeliveredAt
+			tier.CanClaim = view.BestRank > 0 && view.BestRank <= tier.MaxRank && !reward.Claimed && reward.DeliveredAt == 0
+			break
+		}
+	}
+	if err := tx.Where("user_id = ? AND kind <> ?", userID, "best").Order("day DESC").Limit(60).Find(&view.Mail).Error; err != nil {
+		return nil, err
+	}
+	return view, nil
+}
+
 func GetGachaLadder(userID int, now time.Time) (*GachaLadderView, error) {
+	due := gachaLadderBoundary(now, 21)
+	var gate GachaLadderGate
+	gateErr := DB.First(&gate, 1).Error
+	if gateErr == nil && gate.SettledThrough >= due.UnixMilli() {
+		if _, err := gachaLadderIdentity(DB, userID); err != nil {
+			return nil, err
+		}
+		var meBest struct {
+			BestRank       int
+			BestRewardRank int
+		}
+		meBestErr := DB.Model(&GachaLadderEntry{}).Select("best_rank", "best_reward_rank").Where("id = ?", userID).Take(&meBest).Error
+		if meBestErr != nil && !errors.Is(meBestErr, gorm.ErrRecordNotFound) {
+			return nil, meBestErr
+		}
+		needsBestSync := meBestErr == nil && meBest.BestRank > 0 && (meBest.BestRewardRank == 0 || meBest.BestRank < meBest.BestRewardRank)
+		if !needsBestSync {
+			_, _, dirty, needsInit, err := loadGachaPlayerReadOnly(DB, userID, now)
+			if err != nil {
+				return nil, err
+			}
+			if !dirty && !needsInit {
+				return buildGachaLadderView(DB, userID, now, true)
+			}
+		}
+	} else if gateErr != nil && !errors.Is(gateErr, gorm.ErrRecordNotFound) {
+		return nil, gateErr
+	}
+
 	view := &GachaLadderView{}
 	started := time.Now()
 	err := gachaTransaction(func(tx *gorm.DB) error {
@@ -480,100 +668,19 @@ func GetGachaLadder(userID int, now time.Time) (*GachaLadderView, error) {
 		if err := settleGachaLadder(tx, now); err != nil {
 			return err
 		}
-		*view = GachaLadderView{Limit: GachaLadderDailyLimit, Remaining: GachaLadderDailyLimit,
-			ServerNow: now.UnixMilli(), NextSettlement: gachaLadderBoundary(now, 21).AddDate(0, 0, 1).UnixMilli(),
-			NextReset: gachaLadderBoundary(now, 5).AddDate(0, 0, 1).UnixMilli(), Rewards: slices.Clone(gachaLadderRewards), BestRewards: slices.Clone(gachaLadderBestRewards),
-			Opponents: []GachaLadderEntry{}, Board: []GachaLadderEntry{}, History: []GachaLadderBattle{}, Mail: []GachaLadderMail{}}
-		if err := tx.Model(&GachaLadderEntry{}).Where("position > 0").Count(&view.Total).Error; err != nil {
-			return err
-		}
-		if err := tx.Where("position > 0").Order("position ASC").Limit(50).Find(&view.Board).Error; err != nil {
-			return err
-		}
-		var me GachaLadderEntry
-		err := tx.First(&me, "id = ?", userID).Error
-		if err != nil && !errors.Is(err, gorm.ErrRecordNotFound) {
-			return err
-		}
-		if err == nil {
-			view.BestRank = me.BestRank
-		}
-		if err == nil && me.Rank > 0 {
-			view.Me = &me
-			if me.Day == gachaLadderBoundary(now, 5).Format("2006-01-02") {
-				view.Remaining = max(0, GachaLadderDailyLimit-me.Used)
-			}
-			// Server-chosen rank bands; refresh samples one entry per band.
-			low := max(1, me.Rank*40/100)
-			high := min(int(view.Total), max(6, me.Rank+2))
-			count := high - low
-			bands := min(5, count)
-			positions := make([]int, 0, bands)
-			for band := 0; band < bands; band++ {
-				start, end := band*count/bands, (band+1)*count/bands
-				pick, err := gachaRandom(end - start)
-				if err != nil {
-					return err
-				}
-				position := low + start + pick
-				if position >= me.Rank {
-					position++
-				}
-				positions = append(positions, position)
-			}
-			if len(positions) > 0 {
-				if err := tx.Where("position IN ?", positions).Order("position ASC").Find(&view.Opponents).Error; err != nil {
-					return err
-				}
-			}
-		}
-		ids := []int{userID}
-		for _, entries := range [][]GachaLadderEntry{view.Board, view.Opponents} {
-			for _, entry := range entries {
-				if entry.ID > 0 {
-					ids = append(ids, entry.ID)
-				}
-			}
-		}
-		guilds, err := gachaGuildMemberships(tx, ids, now)
-		if err != nil {
-			return err
-		}
-		if view.Me != nil {
-			if err := gachaLadderPublic(view.Me, guilds[userID], now); err != nil {
-				return err
-			}
-		}
-		for _, entries := range [][]GachaLadderEntry{view.Board, view.Opponents} {
-			for i := range entries {
-				if err := gachaLadderPublic(&entries[i], guilds[entries[i].ID], now); err != nil {
-					return err
-				}
-			}
-		}
-		if err := tx.Select("id", "attacker_id", "defender_id", "attacker_name", "defender_name", "attacker_before", "attacker_after", "defender_before", "defender_after", "attack_win", "played_at").Where("attacker_id = ? OR defender_id = ?", userID, userID).Order("played_at DESC, id DESC").Limit(20).Find(&view.History).Error; err != nil {
-			return err
-		}
 		if _, _, err := loadGachaPlayer(tx, userID, now); err != nil {
 			return err
 		}
-		var bestRewards []GachaLadderMail
-		if err := tx.Where("user_id = ? AND kind = ?", userID, "best").Find(&bestRewards).Error; err != nil {
+		built, err := buildGachaLadderView(tx, userID, now, false)
+		if err != nil {
 			return err
 		}
-		for i := range view.BestRewards {
-			tier := &view.BestRewards[i]
-			for _, reward := range bestRewards {
-				if reward.Day != fmt.Sprintf("best:%d", tier.MaxRank) {
-					continue
-				}
-				tier.Claimed, tier.DeliveredAt = reward.Claimed, reward.DeliveredAt
-				tier.CanClaim = view.BestRank > 0 && view.BestRank <= tier.MaxRank && !reward.Claimed && reward.DeliveredAt == 0
-				break
-			}
-		}
-		return tx.Where("user_id = ? AND kind <> ?", userID, "best").Order("day DESC").Limit(60).Find(&view.Mail).Error
+		*view = *built
+		return nil
 	})
+	if err == nil {
+		InvalidateGachaLadderBoardCache()
+	}
 	return view, err
 }
 
@@ -611,6 +718,9 @@ func validateGachaLadderIntent(intent GachaActionIntent) error {
 }
 
 func applyGachaLadderAction(userID int, intent GachaActionIntent, now time.Time) (*GachaActionResult, error) {
+	if intent.Action == "ladder_challenge" {
+		return applyGachaLadderChallengeAction(userID, intent, now)
+	}
 	intent.RequestID = strings.ToLower(intent.RequestID)
 	hash, err := gachaIntentHash(intent)
 	if err != nil {
@@ -752,6 +862,258 @@ func applyGachaLadderAction(userID int, intent GachaActionIntent, now time.Time)
 		result.Save, result.Revision = state, player.Revision
 		return recordGachaAction(tx, userID, intent.RequestID, hash, result, now)
 	})
+	if err == nil {
+		InvalidateGachaLadderBoardCache()
+	}
+	return result, err
+}
+
+var gachaLadderSimulateFn = SimulateGachaArena
+
+func applyGachaLadderChallengeAction(userID int, intent GachaActionIntent, now time.Time) (*GachaActionResult, error) {
+	intent.RequestID = strings.ToLower(intent.RequestID)
+	hash, err := gachaIntentHash(intent)
+	if err != nil {
+		return nil, err
+	}
+	due := gachaLadderBoundary(now, 21)
+	var gate GachaLadderGate
+	gateErr := DB.First(&gate, 1).Error
+	if errors.Is(gateErr, gorm.ErrRecordNotFound) || (gateErr == nil && gate.SettledThrough < due.UnixMilli()) {
+		if err := gachaTransaction(func(tx *gorm.DB) error {
+			if err := lockGachaLadder(tx); err != nil {
+				return err
+			}
+			return settleGachaLadder(tx, now)
+		}); err != nil {
+			return nil, err
+		}
+		InvalidateGachaLadderBoardCache()
+	} else if gateErr != nil {
+		return nil, gateErr
+	}
+
+	result := &GachaActionResult{}
+	if replay, err := gachaReplayResult(DB, userID, intent.RequestID, hash, result); err != nil {
+		return nil, err
+	} else if replay {
+		return result, nil
+	}
+
+	// Phase A: read-only snapshot & precondition validation without holding GachaLadderGate.
+	if _, err := gachaLadderIdentity(DB, userID); err != nil {
+		return nil, err
+	}
+	player, state, _, needsInit, err := loadGachaPlayerReadOnly(DB, userID, now)
+	if err != nil {
+		return nil, err
+	}
+	if needsInit {
+		var initRev int64
+		var initState *GachaGameState
+		if err := gachaTransaction(func(tx *gorm.DB) error {
+			loaded, loadedState, err := loadGachaPlayer(tx, userID, now)
+			if err != nil {
+				return err
+			}
+			if err := storeGachaPlayer(tx, loaded, loadedState, now); err != nil {
+				return err
+			}
+			initRev = loaded.Revision
+			initState = loadedState
+			return nil
+		}); err != nil {
+			return nil, err
+		}
+		player = &GachaPlayer{UserID: userID, Revision: initRev}
+		state = initState
+	}
+	if err := checkGachaAccess(state, intent); err != nil {
+		return nil, err
+	}
+	var me GachaLadderEntry
+	err = DB.First(&me, "id = ?", userID).Error
+	if err != nil && !errors.Is(err, gorm.ErrRecordNotFound) {
+		return nil, err
+	}
+	if err != nil || me.Rank <= 0 {
+		return nil, ErrGachaLadder
+	}
+	opponentID, expectedRank := *intent.OpponentID, *intent.Count
+	if opponentID == me.ID {
+		return nil, ErrGachaIntent
+	}
+	battleDay := gachaLadderBoundary(now, 5).Format("2006-01-02")
+	used := me.Used
+	if me.Day != battleDay {
+		used = 0
+	}
+	useTicket := used >= GachaLadderDailyLimit
+	if useTicket && state.Mats[gachaLadderChallengeTicket] < 1 || now.UnixMilli() < me.CooldownUntil {
+		return nil, ErrGachaLadderLimit
+	}
+	var opponent GachaLadderEntry
+	if err := DB.First(&opponent, "id = ?", opponentID).Error; err != nil {
+		return nil, ErrGachaLadder
+	}
+	if opponent.Rank != expectedRank || opponent.Rank < max(1, me.Rank*40/100) || opponent.Rank > max(6, me.Rank+2) {
+		return nil, ErrGachaLadder
+	}
+	var member gachaGuildMembership
+	if opponentID > 0 {
+		if _, err := gachaLadderIdentity(DB, opponentID); err != nil {
+			return nil, ErrGachaLadder
+		}
+		members, err := gachaGuildMemberships(DB, []int{opponentID}, now)
+		if err != nil {
+			return nil, err
+		}
+		member = members[opponentID]
+	}
+	defense, err := ladderDefenseAt(&opponent, member, now)
+	if err != nil {
+		return nil, err
+	}
+	snapshotRevision := player.Revision
+	attackerRank := me.Rank
+	defenderRank := opponent.Rank
+	defenderDefense := opponent.Defense
+
+	// Phase B: simulate combat outside GachaLadderGate and any DB transaction.
+	report, err := gachaLadderSimulateFn(state, defense)
+	if err != nil {
+		return nil, err
+	}
+	reportJSON, err := common.Marshal(report)
+	if err != nil {
+		return nil, err
+	}
+
+	// Phase C: short write transaction under GachaLadderGate with CAS verification.
+	started := time.Now()
+	err = gachaTransaction(func(tx *gorm.DB) error {
+		if err := lockGachaLadder(tx); err != nil {
+			return err
+		}
+		commitNow := now.Add(time.Since(started))
+		name, err := gachaLadderIdentity(tx, userID)
+		if err != nil {
+			return err
+		}
+		if err := settleGachaLadder(tx, commitNow); err != nil {
+			return err
+		}
+		lockedPlayer, lockedState, rawRevision, err := loadGachaPlayerForUpdateWithRawRevision(tx, userID, commitNow)
+		if err != nil {
+			return err
+		}
+		if replay, err := gachaReplayResult(tx, userID, intent.RequestID, hash, result); replay || err != nil {
+			return err
+		}
+		if err := checkGachaAccess(lockedState, intent); err != nil {
+			return err
+		}
+		*result = GachaActionResult{}
+		var lockedMe GachaLadderEntry
+		if err := tx.First(&lockedMe, "id = ?", userID).Error; err != nil || lockedMe.Rank <= 0 {
+			return ErrGachaLadder
+		}
+		commitDay := gachaLadderBoundary(commitNow, 5).Format("2006-01-02")
+		if commitDay != battleDay {
+			return ErrGachaLadder
+		}
+		if lockedMe.Day != commitDay {
+			lockedMe.Day, lockedMe.Used = commitDay, 0
+		}
+		commitUseTicket := lockedMe.Used >= GachaLadderDailyLimit
+		if commitUseTicket && lockedState.Mats[gachaLadderChallengeTicket] < 1 || commitNow.UnixMilli() < lockedMe.CooldownUntil {
+			return ErrGachaLadderLimit
+		}
+		var lockedOpponent GachaLadderEntry
+		if err := tx.First(&lockedOpponent, "id = ?", opponentID).Error; err != nil {
+			return ErrGachaLadder
+		}
+		if lockedMe.Rank != attackerRank || lockedOpponent.Rank != defenderRank || lockedOpponent.Rank != expectedRank || lockedOpponent.Defense != defenderDefense {
+			return ErrGachaLadder
+		}
+		if rawRevision != snapshotRevision {
+			return ErrGachaConcurrent
+		}
+		lockedMe.Name = name
+		if opponentID > 0 {
+			oppName, err := gachaLadderIdentity(tx, opponentID)
+			if err != nil {
+				return ErrGachaLadder
+			}
+			lockedOpponent.Name = oppName
+		}
+		battle := GachaLadderBattle{
+			ID:             uuid.NewString(),
+			AttackerID:     lockedMe.ID,
+			DefenderID:     lockedOpponent.ID,
+			AttackerName:   lockedMe.Name,
+			DefenderName:   lockedOpponent.Name,
+			AttackerBefore: lockedMe.Rank,
+			DefenderBefore: lockedOpponent.Rank,
+			AttackWin:      report.Win && !report.TimedOut,
+			PlayedAt:       commitNow.UnixMilli(),
+			Report:         GachaDocument(reportJSON),
+		}
+		if battle.AttackWin && lockedOpponent.Rank < lockedMe.Rank {
+			if err := tx.Model(&GachaLadderEntry{}).Where("id = ?", lockedMe.ID).Update("position", 0).Error; err != nil {
+				return err
+			}
+			lockedMe.Rank, lockedOpponent.Rank = lockedOpponent.Rank, lockedMe.Rank
+			lockedMe.BestRank = gachaLadderBestRank(lockedMe.BestRank, lockedMe.Rank)
+			if err := tx.Save(&lockedOpponent).Error; err != nil {
+				return err
+			}
+		}
+		if commitUseTicket {
+			lockedState.Mats[gachaLadderChallengeTicket]--
+		}
+		lockedMe.Used++
+		lockedMe.CooldownUntil = commitNow.Add(10 * time.Second).UnixMilli()
+		if err := tx.Save(&lockedMe).Error; err != nil {
+			return err
+		}
+		battle.AttackerAfter, battle.DefenderAfter = lockedMe.Rank, lockedOpponent.Rank
+		if err := tx.Create(&battle).Error; err != nil {
+			return err
+		}
+		result.Ladder, err = gachaLadderResult(battle, lockedMe.ID)
+		if err != nil {
+			return err
+		}
+		coins := gachaMarket.ChallengeLoss
+		if result.Ladder.Win {
+			coins = gachaMarket.ChallengeWin
+		}
+		if lockedState.Mats["arena_coin"] > gachaMaxResource-coins {
+			return ErrGachaCapacity
+		}
+		lockedState.Mats["arena_coin"] += coins
+		result.Ladder.ArenaCoin = coins
+		if err := recordGuildPersonalActivity(lockedState, "arena", commitNow); err != nil {
+			return err
+		}
+		advanceGachaCaptainTask(lockedState, "ladder")
+		recordAlmanac(lockedState, "arena", 1)
+		if err := queueGachaLadderBestRewards(tx, commitNow); err != nil {
+			return err
+		}
+		if _, err := syncGachaLadderMailbox(tx, userID, lockedState, commitNow); err != nil {
+			return err
+		}
+		if err := storeGachaPlayer(tx, lockedPlayer, lockedState, commitNow); err != nil {
+			return err
+		}
+		result.Save, result.Revision = lockedState, lockedPlayer.Revision
+		return recordGachaAction(tx, userID, intent.RequestID, hash, result, commitNow)
+	})
+	if err == nil {
+		InvalidateGachaLadderBoardCache()
+	}
 	return result, err
 }
 
@@ -858,4 +1220,31 @@ func GetGachaLadderReplay(userID int, id string) (*GachaLadderResult, error) {
 		return nil, ErrGachaIntent
 	}
 	return gachaLadderResult(battle, userID)
+}
+
+func GetGachaLadderReplayIfModified(userID int, id, ifNoneMatch string) (*GachaLadderResult, string, bool, error) {
+	if !validateGachaUUID(id) {
+		return nil, "", false, ErrGachaIntent
+	}
+	if _, err := gachaLadderIdentity(DB, userID); err != nil {
+		return nil, "", false, err
+	}
+	normID := strings.ToLower(id)
+	etag := fmt.Sprintf(`"ladder-replay-%d-%s"`, userID, normID)
+	if ifNoneMatch != "" && gachaETagMatches(ifNoneMatch, etag) {
+		var battle struct{ ID string }
+		if err := DB.Model(&GachaLadderBattle{}).Select("id").Where("id = ? AND (attacker_id = ? OR defender_id = ?)", normID, userID, userID).Take(&battle).Error; err != nil {
+			return nil, "", false, ErrGachaIntent
+		}
+		return nil, etag, true, nil
+	}
+	var battle GachaLadderBattle
+	if err := DB.Where("id = ? AND (attacker_id = ? OR defender_id = ?)", normID, userID, userID).First(&battle).Error; err != nil {
+		return nil, "", false, ErrGachaIntent
+	}
+	res, err := gachaLadderResult(battle, userID)
+	if err != nil {
+		return nil, "", false, err
+	}
+	return res, etag, false, nil
 }

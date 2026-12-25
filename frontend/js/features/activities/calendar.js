@@ -110,7 +110,7 @@ async function submitCheckin(panel, day) {
       const receipt = await Store.mutate('checkin_claim', {item_id:day});
       if (receipt || !current() || Store.pendingAction) return;
     }
-    await Store.refresh();
+    await Store.refresh({ force: true });
   } finally {
     panel.busy = false;
     panel.removeAttribute('aria-busy');

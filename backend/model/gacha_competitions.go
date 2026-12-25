@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"strings"
 	"time"
 
 	"github.com/QuantumNous/new-api/common"
@@ -20,13 +21,14 @@ type GachaCompetitionGate struct {
 }
 
 type GachaCompetitionMail struct {
-	UserID          int           `gorm:"primaryKey;autoIncrement:false"`
+	UserID          int           `gorm:"primaryKey;autoIncrement:false;index:idx_gacha_comp_mail_pending,priority:1"`
 	ID              string        `gorm:"type:varchar(80);primaryKey"`
 	Title           string        `gorm:"type:varchar(128)"`
+	Body            string        `gorm:"type:text"`
 	Resources       GachaDocument `gorm:"not null"`
 	Rank            int
-	SettledAt       int64
-	DeliveredAt     int64 `gorm:"not null;default:0"`
+	SettledAt       int64         `gorm:"index:idx_gacha_comp_mail_pending,priority:3"`
+	DeliveredAt     int64         `gorm:"not null;default:0;index:idx_gacha_comp_mail_pending,priority:2"`
 	GoldUnitVersion int   `gorm:"not null;default:0"`
 }
 
@@ -97,9 +99,12 @@ func syncGachaCompetitionMailbox(tx *gorm.DB, userID int, s *GachaGameState, now
 		}
 		// The daily prefix allows the existing overflow mailbox to preserve
 		// offline rewards; the durable outbox marker survives message deletion.
-		body := fmt.Sprintf("最终名次第%d名，奖励按结算快照发放。", mail.Rank)
-		if mail.Rank == 0 {
-			body = "助战奖励已由服务器确认，每日最多五次。"
+		body := strings.TrimSpace(mail.Body)
+		if body == "" {
+			body = fmt.Sprintf("最终名次第%d名，奖励按结算快照发放。", mail.Rank)
+			if mail.Rank == 0 {
+				body = "助战奖励已由服务器确认，每日最多五次。"
+			}
 		}
 		if err := sendGachaMail(s, "daily:competition:"+mail.ID, mail.Title, body, resources, 0, now); err != nil {
 			return false, err
@@ -130,21 +135,34 @@ func SettleGachaCompetitions(ctx context.Context, now time.Time) error {
 }
 
 func GetGachaActivityReplay(userID int, requestID string) (*GachaActivityBattle, error) {
+	view, _, _, err := GetGachaActivityReplayIfModified(userID, requestID, "")
+	return view, err
+}
+
+func GetGachaActivityReplayIfModified(userID int, requestID, ifNoneMatch string) (*GachaActivityBattle, string, bool, error) {
 	if userID <= 0 || !validateGachaUUID(requestID) {
-		return nil, ErrGachaIntent
+		return nil, "", false, ErrGachaIntent
+	}
+	normID := strings.ToLower(requestID)
+	etag := fmt.Sprintf(`"activity-replay-%d-%s"`, userID, normID)
+	if ifNoneMatch != "" && gachaETagMatches(ifNoneMatch, etag) {
+		var action struct{ RequestID string }
+		if err := DB.Model(&GachaAction{}).Select("request_id").Where("user_id = ? AND request_id = ? AND result LIKE ?", userID, normID, `%"activity_battle"%`).Take(&action).Error; err == nil {
+			return nil, etag, true, nil
+		}
 	}
 	var action GachaAction
-	if err := DB.Where("user_id = ? AND request_id = ?", userID, requestID).First(&action).Error; err != nil {
-		return nil, ErrGachaIntent
+	if err := DB.Where("user_id = ? AND request_id = ?", userID, normID).First(&action).Error; err != nil {
+		return nil, "", false, ErrGachaIntent
 	}
 	var result struct {
 		ActivityBattle *GachaActivityBattle `json:"activity_battle"`
 	}
 	if err := common.Unmarshal([]byte(action.Result), &result); err != nil {
-		return nil, err
+		return nil, "", false, err
 	}
 	if result.ActivityBattle == nil || result.ActivityBattle.Report == nil {
-		return nil, ErrGachaIntent
+		return nil, "", false, ErrGachaIntent
 	}
-	return result.ActivityBattle, nil
+	return result.ActivityBattle, etag, false, nil
 }

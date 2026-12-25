@@ -110,13 +110,21 @@ test('tower ignores a previous account response and preserves current account co
   resolve({});await load;assert.equal(document.getElementById('tower-body').textContent,'new account');
 });
 test('ranking rewards are expanded and show actual rank ranges and current award',t=>{
-  const {api,document}=fixture(t),body=document.getElementById('tower-body');
+  const {api,save,document}=fixture(t),body=document.getElementById('tower-body');
+  save.tower.cleared=150;
   api.towerUI.view.rank=8;
   body.innerHTML=api.towerMarkup(api.towerUI.view);api.towerOpenPanel('ranking');
-  assert.equal(body.querySelectorAll('.tower-rank-tier').length,8);
+  const tiers=body.querySelectorAll('.tower-rank-tier');
+  assert.equal(tiers.length,8);
   assert.equal(body.querySelector('#tower-panel details'),null);
   assert.match(body.querySelector('.tower-rank-tier.is-current').textContent,/第 4–10 名/);
   assert.match(body.querySelector('.tower-rank-current').textContent,/limited_ticket ×5/);
+  assert.match(body.querySelector('.tower-rank-current').textContent,/gem_xp_3 ×15/);
+  assert.match(body.querySelector('.tower-rank-current').textContent,/装备强化随机礼包 ×20/);
+  assert.match(tiers[0].textContent,/gem_xp_3 ×100/);
+  assert.match(tiers[0].textContent,/装备强化随机礼包 ×150/);
+  assert.match(tiers[1].textContent,/gem_xp_3 ×30/);
+  assert.match(tiers[1].textContent,/装备强化随机礼包 ×50/);
   assert.match(body.textContent,/强化石/);
   assert.match(body.textContent,/1–74 层初级、75–149 层中级、150–500 层高级/);
 });

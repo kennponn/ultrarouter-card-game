@@ -14,7 +14,14 @@ func RunGachaLadderWorker(ctx context.Context) {
 	ticker := time.NewTicker(5 * time.Second)
 	defer ticker.Stop()
 	var nextDailyCheck time.Time
+	var nextReplayPurge time.Time
 	for {
+		if !time.Now().Before(nextReplayPurge) {
+			if _, err := PurgeExpiredGachaReplays(DB, GachaReplayRetention, GachaGuildWarReplayRetentionEditions, 500, time.Now()); err != nil && ctx.Err() == nil {
+				common.SysError("gacha expired replay purge failed: " + err.Error())
+			}
+			nextReplayPurge = time.Now().Add(time.Hour)
+		}
 		if !time.Now().Before(nextDailyCheck) {
 			if err := SettleGachaLadder(ctx, time.Now()); err != nil && ctx.Err() == nil {
 				common.SysError("ranked arena settlement failed: " + err.Error())

@@ -257,21 +257,40 @@ func testGachaFleetDatabase(t *testing.T, now time.Time) {
 		baseline := board(observer.Id, "guild", 0, now)
 		require.Positive(t, baseline.MyRank)
 		var ahead []model.GachaPlayer
+		var aheadGuilds []model.GachaGuild
 		var ids []int
+		var codes []string
 		for range 50 {
 			user := gachaUser(t)
 			ids = append(ids, user.Id)
-			guildState, err := common.Marshal(model.GachaGameState{Guild: &model.GachaGuildState{
-				Code: fmt.Sprintf("%08X", user.Id), Name: fmt.Sprintf("灯塔%04X", user.Id), LeaderID: user.Id,
+			guildCode := fmt.Sprintf("%08X", user.Id)
+			codes = append(codes, guildCode)
+			guildObj := &model.GachaGuildState{
+				Code: guildCode, Name: fmt.Sprintf("灯塔%04X", user.Id), LeaderID: user.Id,
 				Members: []model.GachaGuildMember{{UserID: user.Id, Role: "leader"}},
 				Week:    owner.FleetWeek, BossHP: 24000, BossMaxHP: 24000, RaidVersion: 1, Listed: true,
-			}})
+			}
+			guildState, err := common.Marshal(model.GachaGameState{Guild: guildObj})
+			require.NoError(t, err)
+			guildDoc, err := common.Marshal(guildObj)
 			require.NoError(t, err)
 			ahead = append(ahead, model.GachaPlayer{UserID: user.Id, State: model.GachaDocument(guildState), Revision: 1, FleetIndexed: true, FleetEdition: owner.FleetEdition,
 				FleetLeader: user.Id, FleetMembers: 1, FleetName: fmt.Sprintf("灯塔%04X", user.Id), FleetWeek: owner.FleetWeek, FleetScore: owner.FleetScore + 1})
+			aheadGuilds = append(aheadGuilds, model.GachaGuild{
+				Code: guildCode, LeaderUserID: user.Id, Name: guildObj.Name,
+				MemberCount: 1, MemberLimit: 10, GuildLevel: 1, Listed: true,
+				Week: owner.FleetWeek, ActivityScore: owner.FleetScore + 1, GuildRevision: 1,
+				State: model.GachaDocument(guildDoc), CreatedAt: now.UnixMilli(), UpdatedAt: now.UnixMilli(),
+			})
 		}
 		require.NoError(t, model.DB.CreateInBatches(&ahead, 20).Error)
-		t.Cleanup(func() { assert.NoError(t, model.DB.Where("user_id IN ?", ids).Delete(&model.GachaPlayer{}).Error) })
+		require.NoError(t, model.DB.CreateInBatches(&aheadGuilds, 20).Error)
+		model.ResetGachaRuntimeCachesForTest()
+		t.Cleanup(func() {
+			assert.NoError(t, model.DB.Where("guild_code IN ?", codes).Delete(&model.GachaGuild{}).Error)
+			assert.NoError(t, model.DB.Where("user_id IN ?", ids).Delete(&model.GachaPlayer{}).Error)
+			model.ResetGachaRuntimeCachesForTest()
+		})
 		standing := board(observer.Id, "guild", 0, now)
 		require.Len(t, standing.Entries, 50)
 		assert.Equal(t, -1, findCode(standing, code))

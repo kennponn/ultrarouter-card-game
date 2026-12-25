@@ -287,7 +287,7 @@ function bindVoyageMenu(mount) {
 
 function voyageItem(id) {
   if (id.startsWith("card:") || id.startsWith("shard:")) {
-    const [kind,cardId] = id.split(":"), card = GIRLS.find(girl => girl.id === cardId);
+    const [kind,cardId] = id.split(":"), card = GIRLS_BY_ID.get(cardId);
     return (card?.name || cardId) + (kind === "card" ? "整卡" : "碎片");
   }
   return id === "gold" ? "金币" : id === "token" ? "代币" : Store.profile?.items?.items?.[id]?.name || id;
@@ -338,7 +338,7 @@ function renderVoyage() {
   mount.hidden = false;
   mount.dataset.region = context.region;
   if(view.port==='resources'){
-    mount.innerHTML=voyageResourceMenu(context);mount.onclick=voyageClickMap;bindVoyageMenu(mount);updateStageRunLimits();return true;
+    mount.innerHTML=voyageResourceMenu(context);mount.onclick=voyageClickMap;bindVoyageMenu(mount);window.UI?.enhanceContainer?.(mount);updateStageRunLimits();return true;
   }
   mount.innerHTML = `<section class="map-panel" aria-label="副本地图"><div class="map-scroll"><div id="seaMap" class="sea-map" tabindex="-1" role="group" aria-label="${esc(title)}关卡">${voyageChart(context)}</div></div>
     <button class="map-back" type="button" data-voy-home aria-label="${esc(backLabel)}" title="${esc(backLabel)}">${voyageIcon("back")}</button>
@@ -347,6 +347,7 @@ function renderVoyage() {
     ${arrows}<div class="map-bottom-layer"><nav id="difficultyNav" class="difficulty-nav" aria-label="关卡难度">${tabs}</nav>${chestPanel}</div><span class="voy-status" role="status"></span></section>`;
   VoyageMap.drawRoutes(mount);
   mount.onclick = voyageClickMap;
+  window.UI?.enhanceContainer?.(mount);
   updateStageRunLimits();
   return true;
 }

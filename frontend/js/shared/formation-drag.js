@@ -6,7 +6,7 @@ function formationBench(kind, ids = GIRLS.filter(g => SAVE.girls[g.id]?.star).ma
   const locked = kind === 'bounty' ? bountyUI.busy || !bountyEditable() || !bountyDraftCurrent() :
     kind === 'guildwar' ? guildWarUI.busy || !guildWarEditable() || !guildWarCurrent() : false;
   return `<details class="formation-bench" data-formation-bench="${esc(kind)}" open><summary>替补席 · 拖到阵位上阵，拖回这里下阵</summary><div>${ids.map(id => {
-    const g = GIRLS.find(g => g.id === id);
+    const g = GIRLS_BY_ID.get(id);
     return g ? `<button type="button" draggable="${!locked}" ${locked ? 'disabled' : ''} data-formation-reserve="${esc(id)}" aria-label="${esc(g.name)}，拖动上阵或点选后点阵位"><img src="${esc(g.img)}" alt="" draggable="false"><span>${esc(g.name)}</span></button>` : '';
   }).join('')}</div></details>`;
 }
@@ -177,7 +177,7 @@ document.addEventListener('pointermove',event=>{
   if(!drag.active){
     const dx=Math.abs(event.clientX-drag.x),dy=Math.abs(event.clientY-drag.y);
     if(Math.hypot(dx,dy)<8)return;
-    // Portraits reserve touch gestures for moving in both axes, including front/back rows.
+    if(event.pointerType==='touch'&&dy>dx){cancelFormationDrag();return;}
   }
   event.preventDefault();event.stopImmediatePropagation();
   drag.lastX=event.clientX;drag.lastY=event.clientY;
@@ -240,7 +240,7 @@ function refreshFormationSelects(root) {
     let card=select.parentElement.querySelector('[data-formation-slot]');
     if(!card){card=document.createElement('button');card.type='button';card.className='formation-select-card';card.dataset.formationSlot=`${team},${slot}`;select.before(card);
       const remove=document.createElement('button');remove.type='button';remove.className='formation-remove';remove.dataset.formationRemove=`${team},${slot}`;remove.textContent='下阵';remove.setAttribute('aria-label',`第${team+1}队第${slot+1}位下阵`);select.after(remove);}
-    const girl=GIRLS.find(g=>g.id===select.value);
+    const girl=GIRLS_BY_ID.get(select.value);
     const signature=`${select.value}:${select.disabled}`;
     if(card.dataset.signature!==signature){
       card.dataset.signature=signature;card.draggable=!!girl;card.disabled=select.disabled;
@@ -253,10 +253,10 @@ function refreshFormationSelects(root) {
   if(root.dataset.benchSignature!==signature){root.querySelector('[data-formation-bench]')?.remove();root.insertAdjacentHTML('beforeend',formationBench(root.dataset.formationSelects,[...candidateIDs]));root.dataset.benchSignature=signature;}
   root.querySelectorAll('[data-formation-reserve]').forEach(b=>{b.disabled=!!root.querySelector('select:disabled');});
 }
-let formationRefreshQueued=false;
-const formationObserver=new MutationObserver(()=>{
-  if(formationRefreshQueued)return;formationRefreshQueued=true;
-  queueMicrotask(()=>{formationRefreshQueued=false;document.querySelectorAll('[data-formation-selects]').forEach(refreshFormationSelects);});
-});
-formationObserver.observe(document.getElementById('app'),{childList:true,subtree:true});
+function bindFormationDrag(root = document) {
+  if (!root) return;
+  if (root.matches?.('[data-formation-selects]')) refreshFormationSelects(root);
+  root.querySelectorAll?.('[data-formation-selects]').forEach(refreshFormationSelects);
+}
+window.FormationDrag = { bind: bindFormationDrag, refreshSelects: refreshFormationSelects, cancel: cancelFormationDrag };
 document.addEventListener('change',event=>{const root=event.target.closest('[data-formation-selects]');if(root)refreshFormationSelects(root);});

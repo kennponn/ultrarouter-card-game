@@ -1,7 +1,10 @@
 package controller
 
 import (
+	"encoding/json"
 	"errors"
+	"fmt"
+	"hash/fnv"
 	"github.com/QuantumNous/new-api/common"
 	"github.com/QuantumNous/new-api/middleware"
 	"github.com/QuantumNous/new-api/model"
@@ -10,8 +13,111 @@ import (
 	"net/http"
 	"slices"
 	"strconv"
+	"strings"
 	"time"
 )
+
+const (
+	gachaCachePrivateRevalidate = "private, no-cache"
+	gachaCacheReplayImmutable   = "private, max-age=259200, immutable"
+	gachaCacheStaticImmutable   = "public, max-age=31536000, immutable"
+	gachaCacheStaticShort       = "public, max-age=60"
+)
+
+func gachaOmitSave(c *gin.Context) bool {
+	raw := strings.TrimSpace(c.Query("omit_save"))
+	return raw == "1" || strings.EqualFold(raw, "true")
+}
+
+func gachaCompactProfile(c *gin.Context) bool {
+	raw := strings.TrimSpace(c.Query("compact"))
+	if raw == "1" || strings.EqualFold(raw, "true") {
+		return true
+	}
+	header := strings.TrimSpace(c.GetHeader("X-Gacha-Compact"))
+	return header == "1" || strings.EqualFold(header, "true")
+}
+
+func gachaPatchOptions(c *gin.Context) model.GachaPatchOptions {
+	raw := strings.TrimSpace(c.GetHeader("X-Gacha-Patch"))
+	if raw != "1" && !strings.EqualFold(raw, "true") {
+		return model.GachaPatchOptions{}
+	}
+	opts := model.GachaPatchOptions{Enabled: true}
+	baseHeader := strings.TrimSpace(c.GetHeader("X-Gacha-Base-Revision"))
+	if baseHeader != "" {
+		if rev, err := strconv.ParseInt(baseHeader, 10, 64); err == nil && rev >= 0 {
+			opts.BaseRevision = rev
+			opts.HasBaseRev = true
+		}
+	}
+	return opts
+}
+
+func gachaAcceptsGzip(header string) bool {
+	for _, part := range strings.Split(header, ",") {
+		item := strings.TrimSpace(part)
+		if item == "" {
+			continue
+		}
+		segments := strings.Split(item, ";")
+		if !strings.EqualFold(strings.TrimSpace(segments[0]), "gzip") {
+			continue
+		}
+		disabled := false
+		for _, param := range segments[1:] {
+			kv := strings.SplitN(strings.TrimSpace(param), "=", 2)
+			if len(kv) == 2 && strings.EqualFold(strings.TrimSpace(kv[0]), "q") {
+				if q, err := strconv.ParseFloat(strings.TrimSpace(kv[1]), 64); err == nil && q <= 0 {
+					disabled = true
+				}
+			}
+		}
+		if !disabled {
+			return true
+		}
+	}
+	return false
+}
+
+func normalizePollingSaveForETag(save *model.GachaGameState) *model.GachaGameState {
+	if save == nil {
+		return nil
+	}
+	copied := *save
+	copied.StaminaTs = 0
+	if copied.SkillPool != nil {
+		pool := *copied.SkillPool
+		pool.TickAt = 0
+		copied.SkillPool = &pool
+	}
+	return &copied
+}
+
+func writeGachaPollingJSON(c *gin.Context, data any, etagTarget any) {
+	h := fnv.New64a()
+	_ = json.NewEncoder(h).Encode(etagTarget)
+	etag := fmt.Sprintf(`W/"%x"`, h.Sum64())
+	c.Header("ETag", etag)
+	c.Header("Cache-Control", gachaCachePrivateRevalidate)
+	if model.GachaETagMatches(c.GetHeader("If-None-Match"), etag) {
+		c.Status(http.StatusNotModified)
+		c.Writer.WriteHeaderNow()
+		return
+	}
+	c.JSON(http.StatusOK, gin.H{"success": true, "data": data})
+}
+
+func writeGachaReplayResponse(c *gin.Context, data any, etag string, notModified bool) {
+	c.Header("ETag", etag)
+	c.Header("Cache-Control", gachaCacheReplayImmutable)
+	if notModified {
+		c.Status(http.StatusNotModified)
+		c.Writer.WriteHeaderNow()
+		return
+	}
+	c.JSON(http.StatusOK, gin.H{"success": true, "data": data})
+}
 
 // Game state and rewards require a dashboard session, never a manually bound PAT.
 func gachaSessionUser(c *gin.Context) (int, bool) {
@@ -224,12 +330,47 @@ func GetGachaProfile(c *gin.Context) {
 	if !ok {
 		return
 	}
-	profile, err := model.GetGachaProfile(userID, time.Now())
+	profile, etag, notModified, err := model.GetGachaProfileIfModifiedWithOptions(userID, c.GetHeader("If-None-Match"), gachaCompactProfile(c), time.Now())
 	if err != nil {
 		writeGachaError(c, err)
 		return
 	}
+	if etag != "" {
+		c.Header("ETag", etag)
+	}
+	c.Header("Cache-Control", gachaCachePrivateRevalidate)
+	if notModified {
+		c.Status(http.StatusNotModified)
+		c.Writer.WriteHeaderNow()
+		return
+	}
 	c.JSON(http.StatusOK, gin.H{"success": true, "data": profile})
+}
+
+func GetGachaStaticCatalog(c *gin.Context) {
+	if _, ok := gachaSessionUser(c); !ok {
+		return
+	}
+	version, raw, gz := model.GetGachaStaticCatalogPayload()
+	etag := `"` + version + `"`
+	c.Header("ETag", etag)
+	c.Header("Vary", "Accept-Encoding")
+	if strings.TrimSpace(c.Query("v")) == version {
+		c.Header("Cache-Control", gachaCacheStaticImmutable)
+	} else {
+		c.Header("Cache-Control", gachaCacheStaticShort)
+	}
+	if model.GachaETagMatches(c.GetHeader("If-None-Match"), etag) {
+		c.Status(http.StatusNotModified)
+		c.Writer.WriteHeaderNow()
+		return
+	}
+	if gachaAcceptsGzip(c.GetHeader("Accept-Encoding")) && len(gz) > 0 {
+		c.Header("Content-Encoding", "gzip")
+		c.Data(http.StatusOK, "application/json; charset=utf-8", gz)
+		return
+	}
+	c.Data(http.StatusOK, "application/json; charset=utf-8", raw)
 }
 
 func decodeGachaAction(c *gin.Context) (model.GachaActionIntent, bool) {
@@ -265,10 +406,13 @@ func ApplyGachaAction(c *gin.Context) {
 	if !ok {
 		return
 	}
-	result, err := model.ApplyGachaAction(userID, body, time.Now())
+	result, err := model.ApplyGachaActionWithOptions(userID, body, gachaPatchOptions(c), time.Now())
 	if err != nil {
 		writeGachaError(c, err)
 		return
+	}
+	if result.ETag != "" {
+		c.Header("ETag", result.ETag)
 	}
 	c.JSON(http.StatusOK, gin.H{"success": true, "data": result})
 }
@@ -309,12 +453,12 @@ func GetGachaArenaReplay(c *gin.Context) {
 	if !ok {
 		return
 	}
-	result, err := model.GetGachaArenaReplay(userID, c.Query("request_id"))
+	result, etag, notModified, err := model.GetGachaArenaReplayIfModified(userID, c.Query("request_id"), c.GetHeader("If-None-Match"))
 	if err != nil {
 		writeGachaError(c, err)
 		return
 	}
-	c.JSON(http.StatusOK, gin.H{"success": true, "data": result})
+	writeGachaReplayResponse(c, result, etag, notModified)
 }
 
 func GetGachaArenaQueue(c *gin.Context) {
@@ -327,7 +471,7 @@ func GetGachaArenaQueue(c *gin.Context) {
 		writeGachaError(c, err)
 		return
 	}
-	c.JSON(http.StatusOK, gin.H{"success": true, "data": result})
+	writeGachaPollingJSON(c, result, result)
 }
 
 func GetGachaActivityReplay(c *gin.Context) {
@@ -335,12 +479,12 @@ func GetGachaActivityReplay(c *gin.Context) {
 	if !ok {
 		return
 	}
-	view, err := model.GetGachaActivityReplay(userID, c.Query("request_id"))
+	view, etag, notModified, err := model.GetGachaActivityReplayIfModified(userID, c.Query("request_id"), c.GetHeader("If-None-Match"))
 	if err != nil {
 		writeGachaError(c, err)
 		return
 	}
-	c.JSON(http.StatusOK, gin.H{"success": true, "data": view})
+	writeGachaReplayResponse(c, view, etag, notModified)
 }
 
 func GetGachaGuildWar(c *gin.Context) {
@@ -359,12 +503,15 @@ func GetGachaGuildWar(c *gin.Context) {
 			*value = n
 		}
 	}
-	view, err := model.GetGachaGuildWar(userID, c.Query("edition"), time.Now(), page)
+	view, err := model.GetGachaGuildWarWithOptions(userID, c.Query("edition"), gachaOmitSave(c), time.Now(), page)
 	if err != nil {
 		writeGachaError(c, err)
 		return
 	}
-	c.JSON(http.StatusOK, gin.H{"success": true, "data": view})
+	normalized := *view
+	normalized.ServerNow = 0
+	normalized.Save = normalizePollingSaveForETag(view.Save)
+	writeGachaPollingJSON(c, view, &normalized)
 }
 func GetGachaGuildWarReport(c *gin.Context) {
 	userID, ok := gachaSessionUser(c)
@@ -411,12 +558,12 @@ func GetGachaGuildWarReplay(c *gin.Context) {
 		}
 		values[i] = value
 	}
-	view, err := model.GetGachaGuildWarReplay(userID, c.Query("edition"), values[0], values[1], values[2], values[3], time.Now())
+	view, etag, notModified, err := model.GetGachaGuildWarReplayIfModified(userID, c.Query("edition"), values[0], values[1], values[2], values[3], c.GetHeader("If-None-Match"), time.Now())
 	if err != nil {
 		writeGachaError(c, err)
 		return
 	}
-	c.JSON(http.StatusOK, gin.H{"success": true, "data": view})
+	writeGachaReplayResponse(c, view, etag, notModified)
 }
 
 func GetGachaTower(c *gin.Context) {
@@ -429,7 +576,10 @@ func GetGachaTower(c *gin.Context) {
 		writeGachaError(c, err)
 		return
 	}
-	c.JSON(http.StatusOK, gin.H{"success": true, "data": view})
+	normalized := *view
+	normalized.ServerNow = 0
+	normalized.Save = normalizePollingSaveForETag(view.Save)
+	writeGachaPollingJSON(c, view, &normalized)
 }
 
 func GetGachaBounty(c *gin.Context) {
@@ -437,12 +587,15 @@ func GetGachaBounty(c *gin.Context) {
 	if !ok {
 		return
 	}
-	view, err := model.GetGachaBounty(userID, time.Now())
+	view, err := model.GetGachaBountyWithOptions(userID, gachaOmitSave(c), time.Now())
 	if err != nil {
 		writeGachaError(c, err)
 		return
 	}
-	c.JSON(http.StatusOK, gin.H{"success": true, "data": view})
+	normalized := *view
+	normalized.ServerNow = 0
+	normalized.Save = normalizePollingSaveForETag(view.Save)
+	writeGachaPollingJSON(c, view, &normalized)
 }
 func GetGachaBountyReplay(c *gin.Context) {
 	userID, ok := gachaSessionUser(c)
@@ -459,12 +612,12 @@ func GetGachaBountyReplay(c *gin.Context) {
 		writeGachaError(c, model.ErrGachaIntent)
 		return
 	}
-	view, err := model.GetGachaBountyReplay(userID, c.Query("day"), round, bout)
+	view, etag, notModified, err := model.GetGachaBountyReplayIfModified(userID, c.Query("day"), round, bout, c.GetHeader("If-None-Match"))
 	if err != nil {
 		writeGachaError(c, err)
 		return
 	}
-	c.JSON(http.StatusOK, gin.H{"success": true, "data": view})
+	writeGachaReplayResponse(c, view, etag, notModified)
 }
 func GachaPresence(c *gin.Context) {
 	userID, ok := gachaSessionUser(c)
@@ -490,7 +643,7 @@ func GetGachaArenaRooms(c *gin.Context) {
 		writeGachaError(c, err)
 		return
 	}
-	c.JSON(http.StatusOK, gin.H{"success": true, "data": result})
+	writeGachaPollingJSON(c, result, result)
 }
 
 func GetGachaLadder(c *gin.Context) {
@@ -529,7 +682,10 @@ func GetGachaWorldBoss(c *gin.Context) {
 		writeGachaError(c, err)
 		return
 	}
-	c.JSON(http.StatusOK, gin.H{"success": true, "data": view})
+	normalized := *view
+	normalized.ServerNow = 0
+	normalized.Save = normalizePollingSaveForETag(view.Save)
+	writeGachaPollingJSON(c, view, &normalized)
 }
 
 func GetGachaLadderReplay(c *gin.Context) {
@@ -537,12 +693,12 @@ func GetGachaLadderReplay(c *gin.Context) {
 	if !ok {
 		return
 	}
-	result, err := model.GetGachaLadderReplay(userID, c.Query("request_id"))
+	result, etag, notModified, err := model.GetGachaLadderReplayIfModified(userID, c.Query("request_id"), c.GetHeader("If-None-Match"))
 	if err != nil {
 		writeGachaError(c, err)
 		return
 	}
-	c.JSON(http.StatusOK, gin.H{"success": true, "data": result})
+	writeGachaReplayResponse(c, result, etag, notModified)
 }
 
 func StartGachaRun(c *gin.Context) {
@@ -557,10 +713,13 @@ func StartGachaRun(c *gin.Context) {
 	if !decodeGachaIntent(c, &body, []string{"stage", "request_id"}) {
 		return
 	}
-	run, err := model.StartGachaRun(userID, body.Stage, body.RequestID, time.Now())
+	run, err := model.StartGachaRunWithOptions(userID, body.Stage, body.RequestID, gachaPatchOptions(c), time.Now())
 	if err != nil {
 		writeGachaError(c, err)
 		return
+	}
+	if run.ETag != "" {
+		c.Header("ETag", run.ETag)
 	}
 	c.JSON(http.StatusOK, gin.H{"success": true, "data": run})
 }
@@ -577,10 +736,13 @@ func FinishGachaRun(c *gin.Context) {
 	if !decodeGachaIntent(c, &body, []string{"run_id", "abandon"}) {
 		return
 	}
-	result, err := model.FinishGachaRun(userID, body.RunID, body.Abandon, time.Now())
+	result, err := model.FinishGachaRunWithOptions(userID, body.RunID, body.Abandon, gachaPatchOptions(c), time.Now())
 	if err != nil {
 		writeGachaError(c, err)
 		return
+	}
+	if result.ETag != "" {
+		c.Header("ETag", result.ETag)
 	}
 	c.JSON(http.StatusOK, gin.H{"success": true, "data": result})
 }
@@ -622,7 +784,7 @@ func GetGachaFriends(c *gin.Context) {
 	if !ok {
 		return
 	}
-	view, err := model.GetGachaFriends(userID, time.Now())
+	view, err := model.GetGachaFriendsWithOptions(userID, gachaOmitSave(c), time.Now())
 	if err != nil {
 		writeGachaError(c, err)
 		return

@@ -70,7 +70,7 @@ function growthRageDefinition(girl) {
 }
 
 function growthSkill(id) {
-  const girl = GIRLS.find(g => g.id === id);
+  const girl = GIRLS_BY_ID.get(id);
   const own = SAVE?.girls[id];
   const base = growthRageDefinition(girl);
   if (!own?.awakening) return base;
@@ -80,7 +80,7 @@ function growthSkill(id) {
 }
 
 function growthGoal(id) {
-  const girl = GIRLS.find(g => g.id === id);
+  const girl = GIRLS_BY_ID.get(id);
   const own = SAVE?.girls[id];
   const p = SAVE?.progression;
   if (!girl || !own || own.star < 1 || !p) return { title: "先领取入门奖励", note: "通关主线、领取招募券并选择第一名核心角色。", action: "stage" };
@@ -213,7 +213,7 @@ function renderGrowth() {
   const fallback = dossier ? "" : `
     <article class="growth-next"><div><p class="social-kicker">培养目标 · 可随时换人</p><h3>${esc(goal.title)}</h3><p>${esc(goal.note)}</p><button type="button" class="gbtn gbtn-sm" onclick="followGrowthGoal()"><span>前往对应玩法</span></button></div><label class="growth-select">关注角色<select id="growth-hero" onchange="selectGrowthGirl(this.value)">${growthHeroOptions(growthSelectedGirl, true)}</select></label></article>
     <div data-feature="rune" class="growth-roadmap" aria-label="成长路线"><span><b>入门</b>核心自选与主线</span><span><b>首周</b>基础阵容与许愿</span><span><b>进阶</b>${cultivationRules() ? "技能觉醒与专武铭刻" : "技能觉醒与路线"}</span><span><b>长线</b>${cultivationRules()?.role_awakening ? `${cultivationRules().role_awakening.unlock_star}星开启角色觉醒` : cultivationRules() ? `${growthStarMax()}星突破与收藏羁绊` : "八人双队与周挑战"}</span></div>
-    ${cultivationRules() && SAVE.girls[growthSelectedGirl]?.star ? typeof workshopEntry === "function" && workshopRules() ? workshopEntry(growthSelectedGirl) : `<section id="growth-cultivation" class="cultivation-workbench"><h3>${esc(GIRLS.find(girl => girl.id === growthSelectedGirl).name)} · 卡牌培养</h3>${starTrainingMarkup(growthSelectedGirl)}${cultivationPanel(growthSelectedGirl)}${collectionMarkup(growthSelectedGirl)}</section>` : ""}`;
+    ${cultivationRules() && SAVE.girls[growthSelectedGirl]?.star ? typeof workshopEntry === "function" && workshopRules() ? workshopEntry(growthSelectedGirl) : `<section id="growth-cultivation" class="cultivation-workbench"><h3>${esc(GIRLS_BY_ID.get(growthSelectedGirl).name)} · 卡牌培养</h3>${starTrainingMarkup(growthSelectedGirl)}${cultivationPanel(growthSelectedGirl)}${collectionMarkup(growthSelectedGirl)}</section>` : ""}`;
   const section = body.dataset.section || 'manual';
   body.dataset.section = section;
   body.innerHTML = `${growthNavigation(section)}<div class="book-manual">${dossier}${fallback}</div>
@@ -235,6 +235,7 @@ function renderGrowth() {
   if(window.HarborAccess?.feature("dual") !== false) updateGrowthTeams(false);
   body.querySelectorAll("[data-growth-run]").forEach(button => { button.dataset.baseBlocked = button.disabled ? "1" : "0"; });
   updateGrowthRest(true);
+  window.UI?.enhanceContainer?.(body);
 }
 
 function followGrowthGoal() {
@@ -270,7 +271,7 @@ function updateGrowthRest(startTimer = false) {
 function growthMaterialSources(costs) { return typeof cultivationCostSources === "function" ? cultivationCostSources(costs) : ""; }
 
 function growthAwakeningMarkup(id) {
-  const own = SAVE.girls[id], girl = GIRLS.find(g => g.id === id);
+  const own = SAVE.girls[id], girl = GIRLS_BY_ID.get(id);
   if (!own || !girl) return "";
   const p = SAVE.progression, rank = Math.min(3, (own.awakening || 0) + 1);
   const full = own.awakening === 3, level = 30 + rank * 10, star = rank + 2;
@@ -305,7 +306,7 @@ function growthDualMarkup() {
   return `<article class="mode-card growth-dual" id="growth-dual"><div class="mode-card-head"><div><p class="social-kicker">每队 4–6 人 · 每周机制轮换</p><h3>双队契约试炼</h3></div><span class="growth-badge">${dual.cleared ? `本周完成 · ${dual.best_rounds}回合` : `已完成${dual.phase || 0}/2战`}</span></div><p class="mode-note">一队清场，一队应对首领机制。每名角色至少40级3星；两战各消耗14体力，失败可重试。保存时两队人数相同、角色不重复，未选位置按顺序补齐。开局锁定名单，试炼两队独立保存，不受普通编队影响。需通关主线第六关后解锁。</p>
     <div class="growth-team-editor" data-formation-selects="growth">${[0, 1].map(team => `<fieldset><legend>第${team + 1}队 · 最多6人</legend>${Array.from({ length: 6 }, (_, slot) => `<label>${slot < 3 ? "前排" : "后排"}${slot + 1}<select id="growth-team-${team * 6 + slot}" onchange="updateGrowthTeams()"><option value="">${slot < 4 ? "请选择角色" : "可选角色"}</option>${growthHeroOptions(selected[team][slot], true)}</select></label>`).join("")}</fieldset>`).join("")}</div>
     <p id="growth-team-warning" class="growth-team-warning" role="status"></p><div class="growth-actions"><button type="button" class="gbtn gbtn-sm" id="growth-team-save" onclick="saveGrowthTeams()"><span>保存试炼两队</span></button><button type="button" data-growth-run class="gbtn gbtn-sm gbtn-primary" id="growth-dual-start" onclick="startGrowthRun('dual_trial')" ${dual.cleared || !SAVE.cleared.s6 || SAVE.stamina < 14 ? "disabled" : ""}><span>${dual.cleared ? "本周试炼已完成" : `挑战第${(dual.phase || 0) + 1}战 · 14体力`}</span></button></div>
-    ${!dual.cleared ? growthMaterialSources({stamina:14}) : ""}${locked ? `<div class="growth-locked"><b>本周锁定名单</b>${dual.squads.map((team, i) => `<p>第${i + 1}队：${team.map(id => esc(GIRLS.find(g => g.id === id)?.name || id)).join("、")}</p>`).join("")}</div>` : ""}</article>`;
+    ${!dual.cleared ? growthMaterialSources({stamina:14}) : ""}${locked ? `<div class="growth-locked"><b>本周锁定名单</b>${dual.squads.map((team, i) => `<p>第${i + 1}队：${team.map(id => esc(GIRLS_BY_ID.get(id)?.name || id)).join("、")}</p>`).join("")}</div>` : ""}</article>`;
 }
 
 function growthTeamSelection() {
@@ -374,7 +375,7 @@ async function claimGrowthDay(day, action) {
 
 async function wishGrowthGirl() {
   const id = document.getElementById("growth-wish")?.value;
-  if (availableGrowthWish(GIRLS.find(g => g.id === id))) await growthMutate("wish", { girl_id: id });
+  if (availableGrowthWish(GIRLS_BY_ID.get(id))) await growthMutate("wish", { girl_id: id });
 }
 
 async function claimGrowthWeek(week) {
@@ -396,7 +397,7 @@ async function unlockShardGirl(id) {
 
 function confirmGrowthStarter(id) {
   if (!requireGame()) return;
-  const girl = GIRLS.find(g => g.id === id);
+  const girl = GIRLS_BY_ID.get(id);
   if (!girl || !cardSources(girl).includes("starter")) return;
   showModal(`<h3>选择${esc(girl.name)}？</h3><section class="book-choice book-starter"><img src="${esc(girl.battleImg || girl.img)}" alt=""><div><strong class="book-rarity">${esc(girl.rarity)}</strong><p>每个账号仅可自选一次</p><p>已拥有将转为专属碎片与入门经验</p></div></section><div class="modal-btns"><button class="gbtn" onclick="closeModal()"><span>再想想</span></button><button class="gbtn gbtn-primary" onclick="growthMutate('starter_select',{girl_id:'${id}'})"><span>确认选择</span></button></div>`);
 }

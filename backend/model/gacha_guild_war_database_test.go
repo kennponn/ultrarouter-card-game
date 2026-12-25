@@ -389,4 +389,41 @@ func runGachaGuildWarMatrix(t *testing.T, now time.Time) {
 		require.NoError(t, err)
 		require.NotEmpty(t, view.Islands, "expired balances remain claimable without guild membership")
 	})
+	t.Run("active_legacy_island_upgrades_to_ranked_rewards", func(t *testing.T) {
+		start := base.AddDate(0, 0, 7*150)
+		edition := start.Format("2006-01-02")
+		first := gachaVeteran(t, start.Add(-time.Hour))
+		second := gachaVeteran(t, start.Add(-time.Hour))
+		legacyHourly := model.GachaDocument(`{"period_seconds":86400,"rank_scale":3,"amounts":{"gold":20000,"gem_xp_1":20,"chip_xp_1":20,"curio_xp_1":20}}`)
+		require.NoError(t, model.DB.Create(&model.GachaGuildWarEdition{
+			ID: edition, StartAt: start.UnixMilli(), EndAt: start.Add(168 * time.Hour).UnixMilli(),
+			Status: "settled", Version: "guild-war-2-daily", Guilds: 2, Groups: model.GachaDocument("[]"), Hourly: legacyHourly,
+		}).Error)
+		for idx, user := range []int{first.Id, second.Id} {
+			num := int64(3)
+			if idx == 1 {
+				num = 1
+			}
+			require.NoError(t, model.DB.Create(&model.GachaGuildWarEntry{
+				Edition: edition, UserID: user, GuildCode: fmt.Sprintf("LG%d", idx+1), GuildName: fmt.Sprintf("旧版公会%d", idx+1),
+				Name: fmt.Sprintf("玩家%d", idx+1), Status: "locked", Version: 1, Team: model.GachaDocument(`{"squad":["c01"]}`),
+			}).Error)
+			require.NoError(t, model.DB.Create(&model.GachaGuildWarIsland{
+				Edition: edition, UserID: user, GuildName: fmt.Sprintf("旧版公会%d", idx+1), Rank: idx + 1,
+				StartAt: start.UnixMilli(), EndAt: start.Add(168 * time.Hour).UnixMilli(),
+				Numerator: num, Denominator: 1, Version: 1, Hourly: legacyHourly, Claimed: model.GachaDocument(`{"gold":10000}`),
+			}).Error)
+		}
+		when := start.Add(24 * time.Hour)
+		firstView, err := model.GetGachaGuildWar(first.Id, edition, when)
+		require.NoError(t, err)
+		require.Len(t, firstView.Islands, 1)
+		require.Equal(t, firstView.Rewards[0], firstView.Islands[0].Rates)
+		require.Equal(t, map[string]int{"gold": 20000 * testGoldUnit, "gem_xp_3": 24, "chip_xp_3": 24, "curio_xp_3": 24, "gear_material_box": 24, "effort_advanced": 12, "potential_xp_2": 16}, firstView.Islands[0].Available)
+		secondView, err := model.GetGachaGuildWar(second.Id, edition, when)
+		require.NoError(t, err)
+		require.Len(t, secondView.Islands, 1)
+		require.Equal(t, secondView.Rewards[1], secondView.Islands[0].Rates)
+		require.Equal(t, map[string]int{"gold": 14000 * testGoldUnit, "gem_xp_2": 20, "chip_xp_2": 20, "curio_xp_2": 20, "gear_material_box": 20, "effort_advanced": 10, "potential_xp_1": 14}, secondView.Islands[0].Available)
+	})
 }

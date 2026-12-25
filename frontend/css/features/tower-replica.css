@@ -1046,7 +1046,7 @@ body[data-page="page-tower"] #modal-box::before { background:linear-gradient(135
 body[data-page="page-tower"] #modal-box .mb-close { min-width:40px; min-height:40px; color:var(--text-1); background:#fffdf8; }
 
 /* 出战编队 */
-body[data-page="page-tower"] #owned-list .card { touch-action:none; user-select:none; -webkit-user-select:none; cursor:grab; }
+body[data-page="page-tower"] #owned-list .card { touch-action:pan-y; user-select:none; -webkit-user-select:none; cursor:grab; }
 body[data-page="page-tower"] :is(#owned-list .card) img { pointer-events:none; -webkit-user-drag:none; }
 body[data-page="page-tower"] .formation-dragging { opacity:.45!important; }
 body[data-page="page-tower"] .formation-drop-target { outline:3px solid var(--accent-ice)!important; outline-offset:3px; box-shadow:0 0 0 6px #cde8df!important; }

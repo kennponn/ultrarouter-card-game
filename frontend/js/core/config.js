@@ -8,6 +8,7 @@ const SITE = {
   ep: {
     session:   "/api/user/auth/refresh",       // POST  复用站点 HttpOnly 登录 Cookie
     profile:   "/api/user/gacha/profile",      // GET  账号 + 今日产出
+    staticCatalog: "/api/user/gacha/static-catalog", // GET 不可变静态规则目录
     presence:  "/api/user/gacha/presence",     // POST 当前前台会话的在线心跳
     guildwar: "/api/user/gacha/guildwar",
     guildwarReport: "/api/user/gacha/guildwar/report",

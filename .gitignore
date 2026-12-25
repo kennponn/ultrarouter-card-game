@@ -24,3 +24,7 @@ __pycache__/
 
 # Private development notes
 /docs/
+
+update-local.cmd
+
+scripts/update-local.ps1

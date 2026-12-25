@@ -2,7 +2,7 @@
 .mode-formation h4 { margin: 0 0 12px; }
 .mode-formation h4 small { display: block; font-size: 12px; font-weight: normal; margin-top: 6px; }
 .mode-slots { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; }
-.mode-slots button { display: grid; justify-items: center; gap: 4px; padding: 8px; border: 1px solid var(--border-subtle); border-radius: 8px; background: var(--surface-solid-1); color: inherit; touch-action: none; }
+.mode-slots button { display: grid; justify-items: center; gap: 4px; padding: 8px; border: 1px solid var(--border-subtle); border-radius: 8px; background: var(--surface-solid-1); color: inherit; touch-action: pan-y; }
 .mode-slots button[aria-pressed="true"] { outline: 3px solid #287b87; }
 .mode-slots img { width: 48px; height: 48px; object-fit: cover; border-radius: 50%; pointer-events: none; }
 .mode-slots span,.mode-slots small { pointer-events: none; }

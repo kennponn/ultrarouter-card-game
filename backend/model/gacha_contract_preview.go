@@ -1,15 +1,84 @@
 package model
 
 import (
+	"context"
 	"fmt"
 	"math"
 	"slices"
+	"strings"
+	"sync"
 	"time"
 
 	"github.com/QuantumNous/new-api/common"
+	"gorm.io/gorm"
 )
 
 const gachaContractPreviewSamples = 12
+
+var (
+	gachaContractPreviewSimulateFn = SimulateGachaCombat
+	gachaContractPreviewCooldown   = 1500 * time.Millisecond
+	gachaContractPreviewGuardMu    sync.Mutex
+	gachaContractPreviewGuard      = map[gachaContractPreviewGuardKey]*gachaContractPreviewSlot{}
+)
+
+type gachaContractPreviewGuardKey struct {
+	db     *gorm.DB
+	userID int
+}
+
+type gachaContractPreviewSlot struct {
+	inFlight   bool
+	lastDoneAt time.Time
+}
+
+func acquireContractPreviewGuard(userID int, now time.Time) (func(bool), error) {
+	gachaContractPreviewGuardMu.Lock()
+	defer gachaContractPreviewGuardMu.Unlock()
+	key := gachaContractPreviewGuardKey{db: DB, userID: userID}
+	slot := gachaContractPreviewGuard[key]
+	if slot == nil {
+		slot = &gachaContractPreviewSlot{}
+		gachaContractPreviewGuard[key] = slot
+	}
+	if slot.inFlight {
+		return nil, ErrGachaBattleBusy
+	}
+	if gachaContractPreviewCooldown > 0 && !slot.lastDoneAt.IsZero() && !now.Before(slot.lastDoneAt) && now.Sub(slot.lastDoneAt) < gachaContractPreviewCooldown {
+		return nil, ErrGachaBattleBusy
+	}
+	slot.inFlight = true
+	released := false
+	return func(completed bool) {
+		gachaContractPreviewGuardMu.Lock()
+		defer gachaContractPreviewGuardMu.Unlock()
+		if released {
+			return
+		}
+		released = true
+		slot.inFlight = false
+		if completed {
+			slot.lastDoneAt = now
+		}
+	}, nil
+}
+
+func resetContractPreviewGuard() {
+	gachaContractPreviewGuardMu.Lock()
+	gachaContractPreviewGuard = map[gachaContractPreviewGuardKey]*gachaContractPreviewSlot{}
+	gachaContractPreviewGuardMu.Unlock()
+}
+
+func contractPreviewConcurrency() int {
+	workers := gachaBattleWorkerCount()
+	if workers < 1 {
+		return 1
+	}
+	if workers > 3 {
+		return 3
+	}
+	return workers
+}
 
 type GachaContractIssue struct {
 	Code  string `json:"code"`
@@ -197,17 +266,49 @@ func applyContractPreview(state *GachaGameState, in GachaActionIntent, out *Gach
 	stage := point.GachaStage
 	v.Difficulty = gachaDifficulty.issue(stage.ID)
 	stage = gachaCombatStage(stage, v.Difficulty)
+	reports := make([]*GachaBattleReport, gachaContractPreviewSamples)
+	errs := make([]error, gachaContractPreviewSamples)
+	ctx, cancel := context.WithCancel(context.Background())
+	defer cancel()
+	sem := make(chan struct{}, contractPreviewConcurrency())
+	var wg sync.WaitGroup
+	for idx := range gachaContractPreviewSamples {
+		wg.Add(1)
+		go func(sampleIndex int) {
+			defer wg.Done()
+			select {
+			case sem <- struct{}{}:
+			case <-ctx.Done():
+				return
+			}
+			defer func() { <-sem }()
+			if ctx.Err() != nil {
+				return
+			}
+			// Fresh combat-only objects for every independent sample, never live save pointers.
+			var defense GachaAdventureDefense
+			if err := common.Unmarshal(raw, &defense); err != nil {
+				errs[sampleIndex] = err
+				cancel()
+				return
+			}
+			report, err := gachaContractPreviewSimulateFn(defense.state(), stage)
+			if err != nil {
+				errs[sampleIndex] = err
+				cancel()
+				return
+			}
+			reports[sampleIndex] = report
+		}(idx)
+	}
+	wg.Wait()
+	for _, simErr := range errs {
+		if simErr != nil {
+			return simErr
+		}
+	}
 	base, terms := 0, map[string]int{}
-	for range gachaContractPreviewSamples {
-		// Fresh combat-only objects for every independent sample, never live save pointers.
-		var defense GachaAdventureDefense
-		if err := common.Unmarshal(raw, &defense); err != nil {
-			return err
-		}
-		report, err := SimulateGachaCombat(defense.state(), stage)
-		if err != nil {
-			return err
-		}
+	for _, report := range reports {
 		issues := dispatchBattleIssues(signed, &stage, &snap, report, report.Win)
 		if len(issues) == 0 {
 			base++
@@ -235,4 +336,85 @@ func applyContractPreview(state *GachaGameState, in GachaActionIntent, out *Gach
 		v.Terms[term.ID] = contractEstimate(terms[term.ID], v.Samples)
 	}
 	return nil
+}
+
+func applyGachaContractPreviewAction(userID int, intent GachaActionIntent, now time.Time) (*GachaActionResult, error) {
+	if err := validateContractPreview(intent); err != nil {
+		return nil, err
+	}
+	intent.RequestID = strings.ToLower(intent.RequestID)
+	hash, err := gachaIntentHash(intent)
+	if err != nil {
+		return nil, err
+	}
+	result := &GachaActionResult{}
+	if replay, err := gachaReplayResult(DB, userID, intent.RequestID, hash, result); err != nil {
+		return nil, err
+	} else if replay {
+		return result, nil
+	}
+	release, err := acquireContractPreviewGuard(userID, now)
+	if err != nil {
+		return nil, err
+	}
+	completed := false
+	defer func() { release(completed) }()
+
+	_, state, _, needsInit, err := loadGachaPlayerReadOnly(DB, userID, now)
+	if err != nil {
+		return nil, err
+	}
+	if needsInit {
+		var initState *GachaGameState
+		if err := gachaTransaction(func(tx *gorm.DB) error {
+			loaded, loadedState, err := loadGachaPlayer(tx, userID, now)
+			if err != nil {
+				return err
+			}
+			if err := storeGachaPlayer(tx, loaded, loadedState, now); err != nil {
+				return err
+			}
+			initState = loadedState
+			return nil
+		}); err != nil {
+			return nil, err
+		}
+		state = initState
+	}
+	if err := checkGachaAccess(state, intent); err != nil {
+		return nil, err
+	}
+	if !allowContractAction(state, intent) {
+		return nil, ErrGachaCultivationLocked
+	}
+	previewResult := &GachaActionResult{}
+	if err := applyContractPreview(state, intent, previewResult, now); err != nil {
+		return nil, err
+	}
+	err = gachaTransaction(func(tx *gorm.DB) error {
+		lockedPlayer, lockedState, err := loadGachaPlayerForUpdate(tx, userID, now)
+		if err != nil {
+			return err
+		}
+		if replay, err := gachaReplayResult(tx, userID, intent.RequestID, hash, result); replay || err != nil {
+			return err
+		}
+		if err := checkGachaAccess(lockedState, intent); err != nil {
+			return err
+		}
+		if !allowContractAction(lockedState, intent) {
+			return ErrGachaCultivationLocked
+		}
+		*result = GachaActionResult{
+			Save:            lockedState,
+			Revision:        lockedPlayer.Revision,
+			ContractPreview: previewResult.ContractPreview,
+		}
+		return recordGachaAction(tx, userID, intent.RequestID, hash, result, now)
+	})
+	if err != nil {
+		return nil, err
+	}
+	completed = true
+	return result, nil
 }

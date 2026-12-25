@@ -1,6 +1,11 @@
 package model
 
-import "math"
+import (
+	"hash/fnv"
+	"math"
+	"slices"
+	"strconv"
+)
 
 // Versioned reference assessment, not a predicted win probability. Only final
 // battle stats/effects enter this function: no levels, stars, gear or IV scores.
@@ -148,6 +153,30 @@ func gachaPowerRating(u *gachaCombatUnit) GachaPowerRating {
 func refreshGachaPowerRatings(state *GachaGameState) error {
 	state.CardPower = map[string]GachaPowerRating{}
 	state.SquadPower = map[string]GachaPowerRating{}
+	if err := refreshGachaSquadPower(state); err != nil {
+		return err
+	}
+	recomputed := 0
+	for id, own := range state.Girls {
+		if !gachaCardOwned(own) {
+			continue
+		}
+		rating, err := computeSingleGachaCardPower(state, id, own)
+		if err != nil {
+			return err
+		}
+		state.CardPower[id] = rating
+		recomputed++
+	}
+	state.lastPowerRecomputed = recomputed
+	state.ClearPowerDirty()
+	state.powerGlobalHash = gachaGlobalPowerHash(state)
+	state.powerHashSet = true
+	return nil
+}
+
+func refreshGachaSquadPower(state *GachaGameState) error {
+	state.SquadPower = map[string]GachaPowerRating{}
 	if len(state.Squad) > 0 {
 		units, err := gachaSquadUnits(state, "ally", "a")
 		if err != nil {
@@ -163,23 +192,272 @@ func refreshGachaPowerRatings(state *GachaGameState) error {
 			state.SquadPower[unit.GirlID] = rating
 		}
 	}
+	return nil
+}
+
+func computeSingleGachaCardPower(state *GachaGameState, id string, own *GachaOwnedGirl) (GachaPowerRating, error) {
+	solo := *state
+	solo.Squad = []string{id}
+	units, err := gachaSquadUnits(&solo, "ally", "a")
+	if err != nil {
+		return GachaPowerRating{}, err
+	}
+	rating := gachaPowerRating(units[0])
+	ledger := chipEquippedBonus(own, units[0].starFactors.B)
+	if len(ledger.Flat) > 0 {
+		ledger.Bonus.add(chipTeamBonus(&solo), 1)
+		rating.Chips = &ledger
+	}
+	return rating, nil
+}
+
+func (s *GachaGameState) MarkGirlPowerDirty(id string) {
+	if s == nil || id == "" {
+		return
+	}
+	if s.dirtyPowerGirls == nil {
+		s.dirtyPowerGirls = map[string]struct{}{}
+	}
+	s.dirtyPowerGirls[id] = struct{}{}
+}
+
+func (s *GachaGameState) MarkAllPowerDirty() {
+	if s == nil {
+		return
+	}
+	s.powerDirtyAll = true
+}
+
+func (s *GachaGameState) MarkSquadPowerDirty() {
+	if s == nil {
+		return
+	}
+	s.squadPowerDirty = true
+}
+
+func (s *GachaGameState) HasPowerDirty() bool {
+	if s == nil {
+		return false
+	}
+	return s.powerDirtyAll || s.squadPowerDirty || len(s.dirtyPowerGirls) > 0
+}
+
+func (s *GachaGameState) ClearPowerDirty() {
+	if s == nil {
+		return
+	}
+	s.powerDirtyAll = false
+	s.squadPowerDirty = false
+	if len(s.dirtyPowerGirls) > 0 {
+		clear(s.dirtyPowerGirls)
+	}
+}
+
+func (s *GachaGameState) LastPowerRecomputedCount() int {
+	if s == nil {
+		return 0
+	}
+	return s.lastPowerRecomputed
+}
+
+func gachaGlobalPowerHash(state *GachaGameState) uint64 {
+	hasher := fnv.New64a()
+	writeStr := func(v string) {
+		_, _ = hasher.Write([]byte(v))
+		_, _ = hasher.Write([]byte{0})
+	}
+	writeInt := func(v int) {
+		writeStr(strconv.Itoa(v))
+	}
+	writeBool := func(v bool) {
+		if v {
+			_, _ = hasher.Write([]byte{1})
+		} else {
+			_, _ = hasher.Write([]byte{0})
+		}
+	}
+	writeInt(state.ReformEdition)
+	writeInt(state.CardInvestmentEdition)
+	writeBool(state.previousReform)
+	writeBool(state.previousStarGrowth)
+	writeBool(state.previousBalance)
+	writeBool(state.previousPrimaryGrowth)
+	writeBool(state.previousEquipmentGrowth)
+	writeBool(state.previousTalent)
+	writeBool(state.previousArtifactGrowth)
+	writeBool(state.legacyArenaStats)
+	writeStr(state.BattleBuff)
+	writeBool(state.GemProtectionActive)
+	writeInt(state.Daily.GuildTreeBP)
+	if !state.legacyArenaStats {
+		coll := state.collection()
+		writeInt(coll.flat.HP)
+		writeInt(coll.flat.Atk)
+		writeInt(coll.flat.Def)
+		writeInt(coll.flat.Spd)
+		bondKeys := make([]string, 0, len(coll.bonds))
+		for k := range coll.bonds {
+			bondKeys = append(bondKeys, k)
+		}
+		slices.Sort(bondKeys)
+		for _, k := range bondKeys {
+			b := coll.bonds[k]
+			writeStr(k)
+			writeInt(b.HP)
+			writeInt(b.Atk)
+			writeInt(b.Def)
+		}
+	}
+	return hasher.Sum64()
+}
+
+func gachaCapturePowerBaseline(state *GachaGameState) {
+	if state == nil {
+		return
+	}
+	state.powerGlobalHash = gachaGlobalPowerHash(state)
+	state.powerHashSet = true
+}
+
+func refreshGachaCardPowerIncremental(state *GachaGameState) error {
+	if state == nil {
+		return nil
+	}
+	currentGlobal := gachaGlobalPowerHash(state)
+	if state.CardPower == nil || state.powerDirtyAll || !state.powerHashSet || currentGlobal != state.powerGlobalHash {
+		return refreshGachaPowerRatings(state)
+	}
+	recomputed := 0
+	for id := range state.CardPower {
+		if !gachaCardOwned(state.Girls[id]) {
+			delete(state.CardPower, id)
+		}
+	}
 	for id, own := range state.Girls {
 		if !gachaCardOwned(own) {
 			continue
 		}
-		solo := *state
-		solo.Squad = []string{id}
-		units, err := gachaSquadUnits(&solo, "ally", "a")
+		if _, ok := state.CardPower[id]; !ok {
+			state.MarkGirlPowerDirty(id)
+		}
+	}
+	squadNeedsRefresh := state.squadPowerDirty || state.SquadPower == nil || len(state.SquadPower) != len(state.Squad)
+	if !squadNeedsRefresh {
+		for _, id := range state.Squad {
+			if _, ok := state.SquadPower[id]; !ok {
+				squadNeedsRefresh = true
+				break
+			}
+			if _, dirty := state.dirtyPowerGirls[id]; dirty {
+				squadNeedsRefresh = true
+				break
+			}
+		}
+	}
+	for id := range state.dirtyPowerGirls {
+		own := state.Girls[id]
+		if !gachaCardOwned(own) {
+			delete(state.CardPower, id)
+			continue
+		}
+		rating, err := computeSingleGachaCardPower(state, id, own)
 		if err != nil {
 			return err
 		}
-		rating := gachaPowerRating(units[0])
-		ledger := chipEquippedBonus(own, units[0].starFactors.B)
-		if len(ledger.Flat) > 0 {
-			ledger.Bonus.add(chipTeamBonus(&solo), 1)
-			rating.Chips = &ledger
-		}
 		state.CardPower[id] = rating
+		recomputed++
 	}
+	if squadNeedsRefresh {
+		if err := refreshGachaSquadPower(state); err != nil {
+			return err
+		}
+	}
+	state.lastPowerRecomputed = recomputed
+	state.ClearPowerDirty()
+	state.powerGlobalHash = currentGlobal
+	state.powerHashSet = true
 	return nil
+}
+
+func markGachaPowerDirtyBeforeAction(state *GachaGameState, intent GachaActionIntent) {
+	if state == nil || intent.ItemID == nil || *intent.ItemID == "" {
+		return
+	}
+	itemID := *intent.ItemID
+	switch intent.Action {
+	case "sigil_equip", "sigil_remove":
+		for id, own := range state.Girls {
+			if own != nil && own.Sigil == itemID {
+				state.MarkGirlPowerDirty(id)
+			}
+		}
+	case "curio_equip", "curio_remove", "curio_handover", "curio_feed", "curio_rank", "curio_ascend", "curio_reforge", "curio_transcode", "curio_unseal", "curio_reseal", "curio_resonate":
+		for id, own := range state.Girls {
+			if own != nil && own.Curio == itemID {
+				state.MarkGirlPowerDirty(id)
+			}
+		}
+	}
+}
+
+func markGachaPowerDirtyForAction(state *GachaGameState, intent GachaActionIntent) {
+	if state == nil {
+		return
+	}
+	switch intent.Action {
+	case "checkin_claim", "online_claim",
+		"mail_read", "mail_claim", "mail_all", "mail_delete_read", "redeem_code",
+		"captain_task", "captain_supply", "captain_chest",
+		"shop", "shop_refresh", "use_stamina_pack", "use_gold_pouch", "use_gear_material_box",
+		"token_exchange", "voyage_chest", "voyage_sweep", "voyage_attempt_buy",
+		"daily_contract_claim", "contract_claim", "contract_sign", "contract_resign",
+		"contract_exclusive_sign", "contract_order_reroll", "contract_letter_claim",
+		"contract_fragment_exchange", "contract_triple_claim", "dispatch_contract_claim",
+		"contract_preview", "awakening_preview", "trial_diagnosis", "contract_shop", "contract_style",
+		"whale_start", "whale_sail", "whale_sell", "whale_abandon",
+		"almanac_claim", "almanac_focus", "almanac_wish", "almanac_trial", "almanac_style",
+		"seven_day_track", "seven_day_claim", "seven_day_claim_all", "seven_day_trial", "seven_day_supply_buy", "seven_day_wish_set",
+		"cipher_guess", "cipher_practice", "festival_play", "festival_album",
+		"case_open", "case_step", "case_close",
+		"adventure_start", "adventure_reset", "adventure_fight", "adventure_sweep", "adventure_buy",
+		"world_pull", "world_chest", "world_rank",
+		"multi", "mode_squad", "expedition_route",
+		"shard_decompose", "card_recycle_copy", "skill_buy",
+		"sigil_salvage", "sigil_salvage_low", "sigil_craft",
+		"draw_gems", "draw_chips", "convert_tickets", "salvage_dust",
+		"gem2_salvage", "gem2_smelt", "gem2_exchange",
+		"chip4_salvage", "chip4_convert", "chip4_cancel", "chip4_exchange", "chip4_draw",
+		"curio_draw", "curio_salvage", "curio_choose",
+		"carry_craft", "carry_fuse",
+		"gold_draw", "summon_chest", "summon_choice", "choice_chest_open",
+		"dual_prepare", "dual_replace", "dual_fight", "progression_config",
+		"guild_notice", "guild_settings", "guild_request", "guild_request_cancel", "guild_request_review",
+		"guild_supply", "guild_beacon", "guild_create", "guild_join", "guild_leave", "guild_kick", "guild_role", "guild_transfer":
+		return
+	case "squad", "team_select":
+		state.MarkSquadPowerDirty()
+		return
+	case "level", "star", "card_feed", "card_breakthrough",
+		"effort_train", "effort_train_max", "effort_promote",
+		"talent", "skill_point", "skill_auto",
+		"gear_upgrade", "gear_auto", "gear_star", "weapon_upgrade",
+		"gem_socket", "gem_equip", "gem_remove",
+		"chip_equip", "chip_remove", "chip_lock",
+		"carry_equip", "carry_remove", "carry_enhance",
+		"secondary_train", "secondary_branch", "secondary_select",
+		"vigil_bind", "vigil_ascend", "vigil_refocus", "vigil_ground", "vigil_stance",
+		"rune_craft", "rune_feed", "rune_rank",
+		"curio_equip", "curio_remove", "curio_handover",
+		"sigil_equip", "sigil_remove",
+		"card_rebirth", "card_dismantle":
+		if intent.GirlID != nil && *intent.GirlID != "" {
+			state.MarkGirlPowerDirty(*intent.GirlID)
+			return
+		}
+		if !state.HasPowerDirty() {
+			state.MarkAllPowerDirty()
+		}
+	default:
+		state.MarkAllPowerDirty()
+	}
 }

@@ -40,7 +40,7 @@ async function resumeBattle(run, starting, confirmedResult = null) {
     return toast("服务器战报不完整，请重新同步");
   }
   st = { ...st, waves: report.waves.length };
-  const prepare = (u, index, side) => ({ ...u, ...battleStatusFields(u), uid: u.uid || side[0] + index, side, slot: report.version >= 2 ? u.slot : index, girl: GIRLS.find(g => g.id === u.girlId) });
+  const prepare = (u, index, side) => ({ ...u, ...battleStatusFields(u), uid: u.uid || side[0] + index, side, slot: report.version >= 2 ? u.slot : index, girl: GIRLS_BY_ID.get(u.girlId) });
   const allies = report.allies.map((u, index) => prepare(u, index, "ally"));
   const waves = report.waves.map(wave => wave.map((u, index) => prepare(u, index, "enemy")));
   for (const enemy of waves.flat()) {
@@ -989,7 +989,7 @@ function mergeBattleEvent(battle, event, animate = false) {
       Object.assign(unit, snapshot.identity, { slot, girlId });
       if (unit.bellPhase === 2 && unit.bellEntry?.phase) setBellAppearance(unit, unit.bellEntry.phase);
       if (replaced) {
-        unit.girl = GIRLS.find(g => g.id === girlId);
+        unit.girl = GIRLS_BY_ID.get(girlId);
         unit.starCrown = false;
       }
       updateUnit(unit);

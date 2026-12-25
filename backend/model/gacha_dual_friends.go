@@ -1,6 +1,7 @@
 package model
 
 import (
+	"errors"
 	"slices"
 	"time"
 
@@ -12,15 +13,15 @@ import (
 // One row per player/tier/week. Freeze the accepted friends at first completion
 // so deleting friends cannot improve the previous week's cosmetic eligibility.
 type GachaDualScore struct {
-	Week    string        `gorm:"type:varchar(8);primaryKey" json:"week"`
+	Week    string        `gorm:"type:varchar(8);primaryKey;index:idx_gacha_dual_score_pending,priority:3" json:"week"`
 	Tier    string        `gorm:"type:varchar(16);primaryKey" json:"tier"`
-	UserID  int           `gorm:"primaryKey;autoIncrement:false" json:"user_id"`
+	UserID  int           `gorm:"primaryKey;autoIncrement:false;index:idx_gacha_dual_score_pending,priority:1" json:"user_id"`
 	Name    string        `gorm:"type:varchar(128)" json:"name"`
 	Rounds  int           `json:"rounds"`
 	Score   int           `json:"score"`
 	Circle  GachaDocument `json:"-"`
 	Awarded bool          `json:"awarded"`
-	Settled bool          `json:"settled"`
+	Settled bool          `gorm:"index:idx_gacha_dual_score_pending,priority:2" json:"settled"`
 }
 type GachaDualFriendView struct {
 	Week     string           `json:"week"`
@@ -30,8 +31,8 @@ type GachaDualFriendView struct {
 }
 
 func acceptedFriendIDs(tx *gorm.DB, userID int) ([]int, error) {
-	var links []GachaFriendLink
-	if err := tx.Where("accepted = ? AND (low = ? OR high = ?)", true, userID, userID).Limit(100).Find(&links).Error; err != nil {
+	links, err := loadUserFriendLinks(tx, userID, true)
+	if err != nil {
 		return nil, err
 	}
 	ids := []int{userID}
@@ -102,8 +103,32 @@ func GetGachaDualFriends(userID int, week string, now time.Time) (*GachaDualFrie
 	if !validGachaWeek(week) || week > gachaWeekKey(now) {
 		return nil, ErrGachaIntent
 	}
+	currentWeek := gachaWeekKey(now)
+	p, s, dirty, needsInit, err := loadGachaPlayerReadOnly(DB, userID, now)
+	if err != nil {
+		return nil, err
+	}
+	if !dirty && !needsInit {
+		var pendingCheck struct{ UserID int }
+		pendingErr := DB.Model(&GachaDualScore{}).Select("user_id").
+			Where("user_id = ? AND settled = ? AND week < ?", userID, false, currentWeek).
+			Limit(1).Take(&pendingCheck).Error
+		if errors.Is(pendingErr, gorm.ErrRecordNotFound) {
+			ids, err := acceptedFriendIDs(DB, userID)
+			if err != nil {
+				return nil, err
+			}
+			out := &GachaDualFriendView{Week: week, Rows: []GachaDualScore{}, Save: s, Revision: p.Revision}
+			if err := DB.Where("week = ? AND user_id IN ?", week, ids).Order("tier ASC, score DESC, rounds ASC, user_id ASC").Find(&out.Rows).Error; err != nil {
+				return nil, err
+			}
+			return out, nil
+		} else if pendingErr != nil {
+			return nil, pendingErr
+		}
+	}
 	out := &GachaDualFriendView{Week: week, Rows: []GachaDualScore{}}
-	err := gachaTransaction(func(tx *gorm.DB) error {
+	err = gachaTransaction(func(tx *gorm.DB) error {
 		if _, err := lockGachaCompetition(tx, "friends", now); err != nil {
 			return err
 		}
@@ -113,7 +138,7 @@ func GetGachaDualFriends(userID int, week string, now time.Time) (*GachaDualFrie
 		}
 		// Every access settles all previously completed weeks, including offline gaps.
 		var pending []GachaDualScore
-		if err := tx.Where("user_id = ? AND week < ? AND settled = ?", userID, gachaWeekKey(now), false).Order("week ASC").Limit(100).Find(&pending).Error; err != nil {
+		if err := tx.Where("user_id = ? AND settled = ? AND week < ?", userID, false, currentWeek).Order("week ASC").Limit(100).Find(&pending).Error; err != nil {
 			return err
 		}
 		for _, self := range pending {

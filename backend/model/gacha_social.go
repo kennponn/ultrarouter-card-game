@@ -4,9 +4,11 @@ import (
 	cryptorand "crypto/rand"
 	"encoding/binary"
 	"errors"
+	"fmt"
 	"maps"
 	"math"
 	"math/rand/v2"
+	"slices"
 
 	"github.com/QuantumNous/new-api/common"
 	"gorm.io/gorm"
@@ -215,35 +217,89 @@ func GetGachaSocial(userID int) (*GachaSocialView, error) {
 		return nil, ErrGachaIntent
 	}
 	var player GachaPlayer
-	if err := DB.First(&player, "user_id = ?", userID).Error; err != nil {
+	if err := DB.Select("user_id", "power", "arena_points").First(&player, "user_id = ?", userID).Error; err != nil {
 		return nil, err
 	}
 	view := &GachaSocialView{PowerBoard: []GachaCompetitor{}, ArenaBoard: []GachaCompetitor{}, Opponents: []GachaCompetitor{}, ArenaLimit: GachaArenaDailyLimit}
 	view.ArenaEnabled = GachaArenaEnabled()
-	query := gachaCompetitors(DB).Select("gacha_players.user_id, gacha_players.power, gacha_players.arena_points, gacha_players.power_portrait AS state, COALESCE(users.display_name, '') AS name")
-	if err := query.Order("gacha_players.power DESC, gacha_players.user_id ASC").Limit(fleetBoardLimit).Scan(&view.PowerBoard).Error; err != nil {
-		return nil, err
-	}
-	for i := range view.PowerBoard {
-		entry := &view.PowerBoard[i]
-		entry.Name = fleetPublicName(entry.Name, entry.UserID)
-		var portrait GachaFleetPortrait
-		if err := common.Unmarshal([]byte(entry.State), &portrait); err != nil {
+	loadBoard := func() ([]GachaCompetitor, error) {
+		var rows []GachaCompetitor
+		query := gachaCompetitors(DB).Select("gacha_players.user_id, gacha_players.power, gacha_players.arena_points, gacha_players.power_portrait AS state, COALESCE(users.display_name, '') AS name")
+		if err := query.Order("gacha_players.power DESC, gacha_players.user_id ASC").Limit(fleetBoardLimit).Scan(&rows).Error; err != nil {
 			return nil, err
 		}
-		entry.Squad = portrait.Team
-		entry.State = ""
-	}
-	if player.Power > 0 {
-		if err := gachaCompetitors(DB).Where("gacha_players.power > ? OR (gacha_players.power = ? AND gacha_players.user_id < ?)", player.Power, player.Power, userID).Count(&view.PowerRank).Error; err != nil {
-			return nil, err
-		}
-		view.PowerRank++
-		if player.ArenaPoints > 0 {
-			if err := gachaCompetitors(DB).Where("gacha_players.arena_points > ? OR (gacha_players.arena_points = ? AND (gacha_players.power > ? OR (gacha_players.power = ? AND gacha_players.user_id < ?)))", player.ArenaPoints, player.ArenaPoints, player.Power, player.Power, userID).Count(&view.ArenaRank).Error; err != nil {
+		for i := range rows {
+			entry := &rows[i]
+			entry.Name = fleetPublicName(entry.Name, entry.UserID)
+			var portrait GachaFleetPortrait
+			if err := common.Unmarshal([]byte(entry.State), &portrait); err != nil {
 				return nil, err
 			}
-			view.ArenaRank++
+			entry.Squad = portrait.Team
+			entry.State = ""
+		}
+		return rows, nil
+	}
+	board, err := gachaSocialBoardCache.GetOrLoad(DB, "power_board", gachaSocialCacheTTL, loadBoard)
+	if err != nil {
+		return nil, err
+	}
+	if len(board) > 0 {
+		ids := make([]int, 0, len(board))
+		for _, entry := range board {
+			ids = append(ids, entry.UserID)
+		}
+		var disabledIDs []int
+		if err := DB.Model(&User{}).Where("id IN ? AND status <> ?", ids, common.UserStatusEnabled).Pluck("id", &disabledIDs).Error; err != nil {
+			return nil, err
+		}
+		if len(disabledIDs) > 0 {
+			InvalidateGachaSocialCache()
+			board, err = gachaSocialBoardCache.GetOrLoad(DB, "power_board", gachaSocialCacheTTL, loadBoard)
+			if err != nil {
+				return nil, err
+			}
+		}
+	}
+	view.PowerBoard = make([]GachaCompetitor, len(board))
+	topPowerRank := int64(0)
+	for i, entry := range board {
+		if len(entry.Squad) > 0 {
+			entry.Squad = slices.Clone(entry.Squad)
+		}
+		if entry.UserID == userID && entry.Power == player.Power {
+			topPowerRank = int64(i + 1)
+		}
+		view.PowerBoard[i] = entry
+	}
+	if player.Power > 0 {
+		if topPowerRank > 0 && player.ArenaPoints <= 0 {
+			view.PowerRank = topPowerRank
+		} else {
+			rankKey := fmt.Sprintf("u%d-p%d-a%d", userID, player.Power, player.ArenaPoints)
+			ranks, err := gachaSocialRankCache.GetOrLoad(DB, rankKey, gachaSocialCacheTTL, func() (gachaSocialRankSnapshot, error) {
+				var snap gachaSocialRankSnapshot
+				if topPowerRank > 0 {
+					snap.PowerRank = topPowerRank
+				} else {
+					if err := gachaCompetitors(DB).Where("gacha_players.power > ? OR (gacha_players.power = ? AND gacha_players.user_id < ?)", player.Power, player.Power, userID).Count(&snap.PowerRank).Error; err != nil {
+						return snap, err
+					}
+					snap.PowerRank++
+				}
+				if player.ArenaPoints > 0 {
+					if err := gachaCompetitors(DB).Where("gacha_players.arena_points > ? OR (gacha_players.arena_points = ? AND (gacha_players.power > ? OR (gacha_players.power = ? AND gacha_players.user_id < ?)))", player.ArenaPoints, player.ArenaPoints, player.Power, player.Power, userID).Count(&snap.ArenaRank).Error; err != nil {
+						return snap, err
+					}
+					snap.ArenaRank++
+				}
+				return snap, nil
+			})
+			if err != nil {
+				return nil, err
+			}
+			view.PowerRank = ranks.PowerRank
+			view.ArenaRank = ranks.ArenaRank
 		}
 	}
 	return view, nil

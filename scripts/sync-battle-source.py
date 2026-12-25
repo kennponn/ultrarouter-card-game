@@ -40,6 +40,116 @@ def encode(value):
     return json.dumps(value, ensure_ascii=False, indent=2, allow_nan=False)+'\n'
 
 
+def encode_compact(value):
+    return json.dumps(value, ensure_ascii=False, separators=(',', ':'), allow_nan=False)+'\n'
+
+
+def slim_battle_card(card):
+    slim = {}
+    for key in (
+        'id', 'name', 'rarity', 'elem', 'role', 'atkType', 'base', 'skills',
+        'combatProfile', 'battleEdition', 'statProfile', 'initialStars',
+        'combatStatus', 'round5Overhaul', 'round6Overhaul', 'round7Overhaul',
+        'img', 'battleImg', 'fxColor', 'sources', 'dupGain', 'matBonus', 'milestone',
+    ):
+        if key in card:
+            slim[key] = card[key]
+    art = card.get('art')
+    if isinstance(art, dict) and 'status' in art:
+        slim['art'] = {'status': art['status']}
+    atlas = card.get('atlas')
+    if isinstance(atlas, dict):
+        slim_atlas = {}
+        for key in ('number', 'role', 'roleLabel', 'elementLabel'):
+            if key in atlas:
+                slim_atlas[key] = atlas[key]
+        expansion = atlas.get('expansion')
+        if isinstance(expansion, dict) and 'recommendedSlots' in expansion:
+            slim_atlas['expansion'] = {'recommendedSlots': expansion['recommendedSlots']}
+        basic = atlas.get('basic')
+        if isinstance(basic, dict):
+            slim_basic = {}
+            if 'id' in basic:
+                slim_basic['id'] = basic['id']
+            if 'tags' in basic:
+                slim_basic['tags'] = basic['tags']
+            if slim_basic:
+                slim_atlas['basic'] = slim_basic
+        atlas_skills = atlas.get('skills')
+        if isinstance(atlas_skills, list):
+            slim_skills = []
+            for item in atlas_skills:
+                if not isinstance(item, dict):
+                    continue
+                entry = {}
+                for key in ('id', 'type', 'tags'):
+                    if key in item:
+                        entry[key] = item[key]
+                if entry:
+                    slim_skills.append(entry)
+            slim_atlas['skills'] = slim_skills
+        if slim_atlas:
+            slim['atlas'] = slim_atlas
+    return slim
+
+
+def slim_battle_card_catalog_script(script_text):
+    anchor = 'const data = '
+    start = script_text.index(anchor) + len(anchor)
+    data, end = json.JSONDecoder().raw_decode(script_text, start)
+    slim_data = dict(data)
+    slim_data['cards'] = [slim_battle_card(card) for card in data.get('cards', [])]
+    compact_json = json.dumps(slim_data, ensure_ascii=False, separators=(',', ':'), allow_nan=False)
+    return script_text[:start] + compact_json + script_text[end:]
+
+
+def slim_battle_monster_catalog_script(script_text):
+    anchor = 'const catalog = '
+    start = script_text.index(anchor) + len(anchor)
+    catalog, end = json.JSONDecoder().raw_decode(script_text, start)
+    slim_catalog = dict(catalog)
+    slim_cards = []
+    for card in catalog.get('cards', []):
+        slim = {}
+        for key in ('id', 'number', 'name', 'form', 'chapter', 'chapterName', 'trait', 'formType', 'stats', 'img', 'battleImg'):
+            if key in card:
+                slim[key] = card[key]
+        if isinstance(card.get('skills'), list):
+            slim_skills = []
+            for skill in card['skills']:
+                if not isinstance(skill, dict):
+                    continue
+                entry = {}
+                for key in ('id', 'name', 'type', 'annotation', 'cooldown', 'text'):
+                    if key in skill:
+                        entry[key] = skill[key]
+                if entry:
+                    slim_skills.append(entry)
+            slim['skills'] = slim_skills
+        slim_cards.append(slim)
+    slim_catalog['cards'] = slim_cards
+    compact_json = json.dumps(slim_catalog, ensure_ascii=False, separators=(',', ':'), allow_nan=False)
+    return script_text[:start] + compact_json + script_text[end:]
+
+
+def slim_existing_runtime(check=False):
+    runtime_path = ROOT/'backend/model/catalogs/gacha_battle_runtime.json'
+    bundle = load(runtime_path)
+    scripts = list(bundle['scripts'])
+    scripts[0] = slim_battle_card_catalog_script(scripts[0])
+    scripts[1] = slim_battle_monster_catalog_script(scripts[1])
+    bundle['scripts'] = scripts
+    bundle['scriptHashes'] = [hashlib.sha256(text.encode()).hexdigest() for text in scripts]
+    encoded = encode_compact(bundle)
+    if check:
+        if read(runtime_path) != encoded:
+            raise ValueError('Battle runtime is not slimmed: ' + str(runtime_path))
+        print(f'Verified slim battle runtime ({len(encoded.encode("utf-8"))} bytes).')
+        return
+    runtime_path.write_text(encoded, encoding='utf-8')
+    print(f'Slimmed battle runtime to {len(encoded.encode("utf-8"))} bytes.')
+
+
 def patch(text, old, new):
     if text.count(old) != 1:
         raise ValueError('Source anchor changed: '+old[:100])
@@ -260,6 +370,8 @@ def sync(source, check=False, text_only=False, comparison=None):
     import runpy
     patch_equipment = runpy.run_path(str(Path(__file__).with_name('sync-equipment-quality.py')))['patch_rules']
     scripts[11] = patch_equipment(scripts[11])
+    scripts[0] = slim_battle_card_catalog_script(scripts[0])
+    scripts[1] = slim_battle_monster_catalog_script(scripts[1])
     scripts.extend([synergies, *adapters])
     bundle = {
         'sourceCombatVersion': 'workbench-20261212',
@@ -267,7 +379,7 @@ def sync(source, check=False, text_only=False, comparison=None):
         'scripts': scripts,
         'scriptHashes': [hashlib.sha256(text.encode()).hexdigest() for text in scripts],
     }
-    changes[Path('backend/model/catalogs/gacha_battle_runtime.json')] = encode(bundle)
+    changes[Path('backend/model/catalogs/gacha_battle_runtime.json')] = encode_compact(bundle)
     changed = [str(p) for p, value in changes.items() if not (ROOT/p).exists() or read(ROOT/p) != value]
     if check:
         if changed or assets:
@@ -297,9 +409,15 @@ def sync(source, check=False, text_only=False, comparison=None):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('source', type=Path)
+    parser.add_argument('source', type=Path, nargs='?')
     parser.add_argument('--check', action='store_true')
+    parser.add_argument('--slim-runtime', action='store_true', help='Slim backend/model/catalogs/gacha_battle_runtime.json in place.')
     parser.add_argument('--comparison', type=Path, help='Write the optional import comparison to this JSON file.')
     parser.add_argument('--text-only', action='store_true', help='Never read or copy image bytes; fail if an asset is missing.')
     args = parser.parse_args()
-    sync(args.source.resolve(), args.check, args.text_only, args.comparison)
+    if args.slim_runtime:
+        slim_existing_runtime(args.check)
+    else:
+        if args.source is None:
+            parser.error('the following arguments are required: source (or pass --slim-runtime)')
+        sync(args.source.resolve(), args.check, args.text_only, args.comparison)

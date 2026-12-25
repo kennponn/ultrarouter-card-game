@@ -70,11 +70,14 @@ function scheduleMarketRestock(page, callback) {
     if (epoch === Store.sessionEpoch && Store.ready() && document.body.dataset.page === page) callback();
   }, Math.max(1000, Math.min(86401000, next - Store.serverNow() + 1000)));
 }
-async function loadGameMarket() {
+async function loadGameMarket(force = false) {
   const epoch = Store.sessionEpoch, request = ++marketLoadVersion;
   const body = document.getElementById("shop-body");
-  marketView.loading(body);
-  const profile = await Store.refresh();
+  const needsFresh = force || !Store.profile?.market || !SAVE?.market || cardShelfChanged();
+  if (needsFresh) marketView.loading(body);
+  const profile = !needsFresh && typeof Store.refreshIfStale === "function"
+    ? await Store.refreshIfStale(30000)
+    : await Store.refresh();
   if (epoch !== Store.sessionEpoch || request !== marketLoadVersion || document.body.dataset.page !== "page-shop") return;
   if (!profile?.market || !SAVE?.market || cardShelfChanged()) {
     marketView.loading(body, true);
@@ -82,7 +85,7 @@ async function loadGameMarket() {
   }
   renderTopbar();
   paintShop();
-  scheduleMarketRestock("page-shop", renderShop);
+  scheduleMarketRestock("page-shop", () => loadGameMarket(true));
   marketView.startClock();
   return true;
 }
@@ -92,13 +95,13 @@ function staminaPackShelf() {
   return `<div class="social-wallet"><b>我的体力礼包</b>${Object.entries(packs).filter(([id]) => /^stamina_pack_\d+$/.test(id)).sort((first,second) => first[1]-second[1]).map(([id,amount]) => `<button type="button" class="social-refresh" onclick="openStaminaPack('${id}',${Store.sessionEpoch})" ${(SAVE.mats[id] || 0) > 0 ? "" : "disabled"}>${typeof itemToken === "function" ? `${itemToken(id,SAVE.mats[id] || 0)} 使用` : `使用 ${amount} 体力礼包（${SAVE.mats[id] || 0}）`}</button>`).join("")}</div>`;
 }
 function paintShop() {
-  if (cardShelfChanged()) return loadGameMarket();
+  if (cardShelfChanged()) return loadGameMarket(true);
   marketView.paint();
   updateTokenExchange();
 }
 function confirmShopItem(id) {
   if (!requireGame()) return;
-  if (cardShelfChanged()) return loadGameMarket();
+  if (cardShelfChanged()) return loadGameMarket(true);
   const item = marketView.offer(id);
   if (!item || shopBlockReason(item)) return;
   const slot = shopQuoteSlot(item), epoch = Store.sessionEpoch;

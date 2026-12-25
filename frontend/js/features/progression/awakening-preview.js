@@ -52,9 +52,21 @@ async function mutateSecondary(action,fields){
 function trainSecondary(id,branch){const own=SAVE.girls[id];return mutateSecondary('secondary_train',{girl_id:id,choice:branch,count:own.secondary?.rank||0});}
 function changeSecondaryBranch(id){const own=SAVE.girls[id];if(!own?.secondary||!window.confirm(`消耗${formatCurrency(GOLD_COSTS.branch)}金币交换主副修路线，双方阶位保持原样？`))return;return mutateSecondary('secondary_branch',{girl_id:id,choice:own.branch,count:own.secondary.rank});}
 function selectSecondary(id,enabled){return mutateSecondary('secondary_select',{girl_id:id,count:SAVE.team_on,enabled});}
+function awakeningGirlById(id) {
+  if (!id) return undefined;
+  if (typeof GIRLS_BY_ID !== 'undefined') return GIRLS_BY_ID.get(id);
+  if (typeof GIRLS !== 'undefined' && Array.isArray(GIRLS)) {
+    if (awakeningGirlById.src !== GIRLS) {
+      awakeningGirlById.src = GIRLS;
+      awakeningGirlById.map = new Map(GIRLS.map(girl => [girl.id, girl]));
+    }
+    return awakeningGirlById.map.get(id);
+  }
+  return undefined;
+}
 function trialDiagnosisMarkup(d) {
   const needs=d.needs.map(n=>`<li><img src="assets/ui/module-replica/${n.covered?'voyage/check':'handbook/flame'}.webp" alt=""><div><b>${n.covered?'已覆盖':'缺少'}${esc(n.name)}</b><small>${n.covered?'已有技能覆盖':'当前队伍缺少'} · ${esc(n.reason)}</small></div></li>`).join('');
-  const tips=d.suggestions.map(s=>`<p>${esc(GIRLS.find(g=>g.id===s.girl_id)?.name||s.girl_id)} · ${esc(s.name)} ${s.rank}阶可补充${s.needs.map(esc).join('、')}</p>`).join('');
+  const tips=d.suggestions.map(s=>`<p>${esc(awakeningGirlById(s.girl_id)?.name||s.girl_id)} · ${esc(s.name)} ${s.rank}阶可补充${s.needs.map(esc).join('、')}</p>`).join('');
   return `<h3>专属试炼 · 队伍诊断</h3><section class="book-choice book-diagnosis"><ul>${needs}</ul><div>${tips||'当前队员没有额外可推荐的分支'}</div><p>☑ 本次诊断不消耗资源</p><small>按当前主队与主副修技能判断，装备和敌方抗性以实战为准。</small></section>`;
 }
 async function diagnosePersonalTrial(id,rank){
@@ -120,7 +132,7 @@ function awakeningPreviewComparison(preview){
   const targets={enemy:'单体敌人',allEnemies:'全体敌人',team:'全队',ally:'单体队友'};
   const value=(key,v)=>v===true?'是':v===false?'否':key==='target'?(targets[v]||String(v)):Number.isFinite(v)?String(Math.round(v*10000)/10000):String(v??0);
   const before=preview.previous_rank===0 ? {} : preview.before;
-  const girl=GIRLS.find(card=>card.id===preview.girl_id), base=girl?.skills && growthRageDefinition(girl);
+  const girl=awakeningGirlById(preview.girl_id), base=girl?.skills && growthRageDefinition(girl);
   const rows=Object.entries(labels).filter(([key])=>(before[key]??0)!==(preview.after[key]??0));
   const skill = (name,config,icon) => `<div><b>${name}</b><img src="assets/ui/module-replica/handbook/${icon}.webp" alt="">${rows.map(([key,label])=>`<p>${label} <strong>${key==='mult'?'×':''}${esc(value(key,config[key]))}</strong></p>`).join('')||'<p>当前分支与预演效果相同</p>'}</div>`;
   return `<h3>技能觉醒 · ${preview.rank}阶预演</h3><section class="book-choice book-preview"><div class="book-pair">${skill('当前',before,'starlight')}${skill('觉醒后',preview.after,'sunrise')}</div><p>追加觉醒效果 · ${esc(preview.after.name)}</p>${base?`<details><summary>原怒气技 · ${esc(base.name)}</summary>${esc(base.desc||'')}</details>`:''}</section>`;

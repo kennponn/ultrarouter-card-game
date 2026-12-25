@@ -197,6 +197,7 @@ function openSubmodal(cfg = {}) {
   </header>${cfg.topStrip || ""}<div class="subm-scroll">${cfg.body || ""}</div>${cfg.footer ? `<footer class="subm-footer">${cfg.footer}</footer>` : ""}`;
   mask.classList.remove("hidden");
   mask.onclick = event => { if (event.target === mask) closeSubmodal(); };
+  window.UI?.enhanceContainer?.(card);
   const sc = card.querySelector(".subm-scroll");
   if (sc && prevScroll) sc.scrollTop = prevScroll;
   card.querySelector('input[type="search"],button:not(:disabled)')?.focus({preventScroll:true});
@@ -298,7 +299,7 @@ function cultivationManagementTabs() {
 function renderArtifactSubmodalContent() {
   const st = wsSubmodalState, view = currentWorkshop();
   if (!st || !view || !["gems", "chips", "curios"].includes(st.kind)) return;
-  const kind = st.kind, girl = GIRLS.find(g => g.id === view.id), own = SAVE.girls[view.id];
+  const kind = st.kind, girl = GIRLS_BY_ID.get(view.id), own = SAVE.girls[view.id];
   if (!view._cachedSubmodalParts || view._cachedSubmodalParts.tab !== kind || view._cachedSubmodalParts.slot !== view.slot) {
     wsSubmodalPainting = true; try { paintWorkshop(); } finally { wsSubmodalPainting = false; }
   }
@@ -493,7 +494,7 @@ async function autoEquipHeroArtifacts(girlId, kind) {
 }
 
 function openQuickLoadoutSubmodal(girlId) {
-  const girl = GIRLS.find(g => g.id === girlId), own = SAVE.girls?.[girlId];
+  const girl = GIRLS_BY_ID.get(girlId), own = SAVE.girls?.[girlId];
   if (!girl || !own?.star) return;
   const curio = curioIdentity(own.curio), curioSpec = curio ? curioRules().templates[curio.template] : null;
   const carryId = own.carry, sigil = own.sigil && SAVE.sigils?.[own.sigil];
@@ -570,7 +571,7 @@ function openCarryPickerSubmodal(girlId, focusId) {
     return `<button type="button" class="loadout-slot-card ${worn ? "is-filled" : ""} ${k === pickId ? "is-active" : ""}" onclick="openCarryPickerSubmodal('${girlId}','${k}')">${atelierIcon(k)}<b>${esc(carryName(k))}</b><small>${worn ? "✓ 当前佩戴" : `库存 ×${stk}`}</small><small>${esc(carryEffect(p.effect))}</small></button>`;
   }).join("")}</div></div>`).join("");
   const detail = quote ? `<div class="art-mgmt-card subm-sticky-top"><div class="art-sec-head"><h4>选中：${esc(carryName(quote.id))}（库存 ×${quote.count}）</h4><div class="ws-actions"><button type="button" class="ws-command is-accent" onclick="submodalCarryAction('${girlId}','carry_equip','${quote.id}')" ${quote.equip ? "" : "disabled"}>⚡ 立即佩戴</button><button type="button" class="ws-command" onclick="submodalCarryAction('${girlId}','carry_craft','${quote.id}')" ${quote.craft ? "" : "disabled"}>⚒️ 配方制作 1 件</button></div></div><div class="xp-mini-strip">${quote.recipe.map(r => `<span class="xp-mini-chip ${r.have >= r.cost ? "is-met" : "is-miss"}">${atelierIcon(r.key)}<b>${esc(carryName(r.key))}</b><em>${r.have}/${r.cost}</em></span>`).join("")}</div></div>` : "";
-  openSubmodal({ kind: "carry-picker", girlId, carryPick: pickId, size: "lg", kicker: "CARRYCURIO · 随身藏具匣", title: `${GIRLS.find(g => g.id === girlId)?.name || ""} · 选装与制作随身藏具`, body: `<div class="subm-body-pad">${detail}${grid}</div>` });
+  openSubmodal({ kind: "carry-picker", girlId, carryPick: pickId, size: "lg", kicker: "CARRYCURIO · 随身藏具匣", title: `${GIRLS_BY_ID.get(girlId)?.name || ""} · 选装与制作随身藏具`, body: `<div class="subm-body-pad">${detail}${grid}</div>` });
 }
 
 async function submodalCarryAction(girlId, action, itemId) {

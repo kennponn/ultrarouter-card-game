@@ -6,6 +6,8 @@ Captains at level 90 or above who have cleared the first Star Sand Convoy tier (
 
 Version 8 issues one ticket per Beijing date and keeps up to three. Eight ports trade 24 local goods. Confirming departure debits purchases and freight by occupied slot and distance. The server records origin and cost for each crate, draws the tide and quotes the destination. Players can sell any subset at the first two ports. Each additional sale of the same family lowers the next bid. The final port settles all remaining cargo. Net gold equals actual sales less purchases and freight. Each action runs in the existing player transaction with replay protection. The old batch allocator is a compatibility no-op. Earlier voyages and outstanding credits retain their original settlement terms.
 
+On Windows, a workspace with the private local comparison harness can rebuild its local test backend by double-clicking update-local.cmd. The updater builds from the current worktree, preserves both SQLite saves, backs up the previous executable, and restarts the local game pages if they were already running. It requires Docker Desktop in Linux-container mode and Node.js 24 or newer.
+
 This repository contains **only the card game**, not the maintainer's website or the complete new-api platform.
 
 Included: the browser game, 37 character definitions (29 existing characters and 8 draft adapters awaiting final card content), game artwork, server-owned game rules, dungeon battles, progression, inventory, token shop, rankings, voluntary PvP matchmaking, custom rooms, and game regression tests.

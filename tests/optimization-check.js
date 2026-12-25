@@ -107,10 +107,31 @@ test('guild war drag edits only the draft and refuses a changed server version',
   assert.deepEqual(h.calls,[]);assert.deepEqual(view.me.squad,['c08','c06']);
 });
 
+test('vertical touch swipe over guild war cards yields to page scroll and mobile scroll rules remain active',async t=>{
+  const h=harness(t);h.d.body.dataset.page='page-guildwar';h.w.Store.serverNow=()=>1000;
+  const api=h.w.guildTest,view={next:{id:'2026-12-07',start_at:100000,end_at:604900000},can_edit:true,guild:{code:'A',name:'舰队',member_limit:55},
+    me:{status:'open',version:1,squad:['c08','c06']},entries:[],history:[],board:[],matches:[],islands:[],my_guild_code:'A'};
+  api.guildWarUI.view=view;api.guildWarUI.epoch=1;api.resetGuildWarDraft(view);api.paintGuildWar();
+  const source=h.d.querySelector('[data-formation-bench="guildwar"] [data-gw-reserve="c21"]');
+  const target=h.d.querySelector('[data-gw-slot="2"]');
+  h.d.elementFromPoint=()=>target;
+  h.pointer(source,'pointerdown',40,40);
+  const move=h.pointer(h.d,'pointermove',44,90);
+  assert.equal(move.defaultPrevented,false);
+  assert.equal(h.d.querySelector('.formation-ghost'),null);
+  h.pointer(h.d,'pointerup',44,90);await flush();
+  assert.equal(api.guildWarUI.draft[2],'');assert.equal(api.guildWarUI.dirty,false);
+  const daylight=read('frontend/css/features/daylight.css'),port=read('frontend/css/features/port.css');
+  assert.match(daylight,/\.page\.active:where\(:not\(/);
+  assert.doesNotMatch(daylight,/touch-action:\s*none/);
+  assert.match(port,/\.port-view\.active\s*\{[^}]*overflow-y:auto/);
+  assert.match(port,/#gw-panel-rewards,#gw-panel-islands\)\s*\{\s*overflow:visible/);
+});
+
 test('all subpages have a working return path and nested pages unwind without stale voyage layout',t=>{
   const h=harness(t);
-  for(const name of ['Home','Gacha','Squad','Stage','Modes','Bag','Shop','Arena','Captain','Festival','Fleet','HarborMail','Growth','Adventure','Tower','Bounty','GuildWar','Cases','Codex'])h.w['render'+name]=()=>{};
-  h.w.refreshModes=()=>{};h.w.stopArenaPolling=()=>{};
+  for(const name of ['Home','Gacha','Squad','Stage','Modes','Bag','Shop','Arena','Captain','Festival','Fleet','HarborMail','Growth','Adventure','Tower','Bounty','GuildWar','Cases','Codex','SevenDay'])h.w['render'+name]=()=>{};
+  h.w.refreshModes=()=>{};h.w.stopArenaPolling=()=>{};h.w.sevenDayVisible=()=>true;
   for(const page of h.d.querySelectorAll('.page')){
     if(['page-home','page-squad','page-cultivation','page-stage','page-captain','page-battle'].includes(page.id))continue;
     h.w.nav('page-home');h.w.nav(page.id);

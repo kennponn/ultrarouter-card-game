@@ -132531,6 +132531,14 @@ const GIRLS = [
   }
 ];
 // END GENERATED GIRLS
+const GIRLS_BY_ID = new Map(GIRLS.map(girl => [girl.id, girl]));
+function getGirlById(id) {
+  return id ? GIRLS_BY_ID.get(id) : undefined;
+}
+if (typeof window !== "undefined") {
+  window.GIRLS_BY_ID = GIRLS_BY_ID;
+  window.getGirlById = getGirlById;
+}
 
 // BEGIN GENERATED CODEX_PREVIEWS — run python scripts/sync-catalog.py
 const CODEX_PREVIEWS = [];
@@ -134150,7 +134158,7 @@ function starStatLabel(stat) {
 }
 
 function starGrowthFactors(id, own = SAVE?.girls?.[id]) {
-  const girl = GIRLS.find(girl => girl.id === id), rules = cultivationRules()?.star_growth;
+  const girl = GIRLS_BY_ID.get(id), rules = cultivationRules()?.star_growth;
   const star = own?.star || 1, baseline = girl?.initialStars || 1;
   const neutral = {effective:Math.max(0,star-baseline),omega:0,radiance:1,speed:1,a:1,b:1,effort:1,experience:1,cost:1,tier:0};
   if (!rules || !girl || !own?.star) return neutral;
@@ -134353,7 +134361,7 @@ function boundGearBonuses(id, own) {
 function starMilestones(id) {
   const route = cultivationRules()?.star_growth?.routes?.[id];
   if (route) return route.map(step => ({...step,name:starStatLabel(step.stat),description:starBonusLabel(step.stat, step.percent) + (cultivationRules().primary_growth ? ' · 五维累计 +'+Number(primaryStarBonus(id, step.star).toFixed(2))+'%' : ''),active:(SAVE?.girls?.[id]?.star || 0)>=step.star}));
-  const girl = GIRLS.find(entry => entry.id === id), star = SAVE?.girls[id]?.star || 0;
+  const girl = GIRLS_BY_ID.get(id), star = SAVE?.girls[id]?.star || 0;
   const describe = {
     rage: value => `开战时初始怒气 +${value}`,
     rage_gain: value => `每次普攻额外回复 ${value} 怒气`,
@@ -134403,7 +134411,7 @@ function finalStats(girlId, includeBonds = false) {
 }
 
 function previewStatChannel(girlId, includeBonds, special) {
-  const g = GIRLS.find(x => x.id === girlId);
+  const g = GIRLS_BY_ID.get(girlId);
   const own = SAVE.girls[girlId];
   const lv = own && own.star > 0 ? Math.max(1,own.level) : 1;
   const st = own && own.star > 0 ? own.star : g.initialStars || RARITY[g.rarity].baseStar;
@@ -134464,7 +134472,7 @@ function previewStatChannel(girlId, includeBonds, special) {
     cr += effects.cr || 0; cd += effects.cd || 0; res += effects.res || 0; ehr += effects.ehr || 0;
   }
   if (includeBonds && SAVE.squad.includes(girlId)) {
-    const team = SAVE.squad.map(id => GIRLS.find(girl => girl.id === id)).filter(Boolean);
+    const team = SAVE.squad.map(id => GIRLS_BY_ID.get(id)).filter(Boolean);
     if (team.filter(girl => girl.elem === g.elem).length >= 2) atk *= 1.06;
     if (team.filter(girl => girl.role === g.role).length >= 3) hp *= 1.07;
     if (new Set(team.map(girl => girl.elem)).size >= 4) def *= 1.05;

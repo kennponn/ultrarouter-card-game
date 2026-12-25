@@ -3,7 +3,7 @@ function cardExchangeRules() {
 }
 
 function exchangeResourceName(id) {
-  if (id.startsWith("shard:")) return (GIRLS.find(card => card.id === id.slice(6))?.name || "") + "碎片";
+  if (id.startsWith("shard:")) return (GIRLS_BY_ID.get(id.slice(6))?.name || "") + "碎片";
   if (id.startsWith("evidence:")) return Store.profile?.cases?.evidence?.[id.slice(9)] || "证物";
   return Store.profile?.items?.items?.[id]?.name || {gold:"金币",token:"代币",marks:"契约印"}[id] || id;
 }
@@ -59,7 +59,7 @@ function openSummonChoice(selected) {
   const rules = cardExchangeRules();
   if (!rules?.choice?.length || !requireGame()) return;
   const boxes = SAVE.mats?.summon_sr_choice || 0;
-  const girls = rules.choice.map(id => GIRLS.find(g => g.id === id)).filter(Boolean);
+  const girls = rules.choice.map(id => GIRLS_BY_ID.get(id)).filter(Boolean);
   if (!girls.length) return;
   const girl = girls.find(g=>g.id===selected) || girls[0];
   showModal(`<h3 data-marina="sr-choice">SR 卡自选箱</h3><section class="sr-choice">
@@ -71,7 +71,7 @@ function openSummonChoice(selected) {
 }
 
 function confirmSummonChoice(id) {
-  const girl = GIRLS.find(g => g.id===id);
+  const girl = GIRLS_BY_ID.get(id);
   if (!girl || !cardExchangeRules()?.choice.includes(id) || !(SAVE.mats?.summon_sr_choice>0)) return;
   const owned=SAVE.girls?.[id]?.star;
   showModal(`<h3 data-marina="sr-confirm">选择${esc(girl.name)}？</h3><section class="sr-confirm">
@@ -107,7 +107,7 @@ function cardExchangeCommands(girl, own) {
 }
 
 function cardResetPreview(id, mode) {
-  const girl=GIRLS.find(g=>g.id===id), own=SAVE.girls[id], rules=cardExchangeRules();
+  const girl=GIRLS_BY_ID.get(id), own=SAVE.girls[id], rules=cardExchangeRules();
   if (!rules || !girl || !own?.star || !["rebirth","copy","owned"].includes(mode)) return;
   const rebirth = mode === "rebirth", copy = mode === "copy";
   const items = exchangeRewardText(own.investment?.paid);
@@ -133,7 +133,7 @@ function cardResetPreview(id, mode) {
 function previewCardReset(id, mode) {
   const preview = cardResetPreview(id, mode);
   if (!preview) return;
-  const girl = GIRLS.find(g => g.id === id), own = SAVE.girls[id];
+  const girl = GIRLS_BY_ID.get(id), own = SAVE.girls[id];
   showModal(`<h3>${preview.label} · ${esc(preview.name)}</h3><section class="cp-reset"><div class="recovery-selected"><img class="recovery-portrait" alt="" src="${esc(girl.img)}"><b>${esc(preview.name)} · ${own.star} 星 · Lv.${own.level}</b></div>${preview.html}</section>
     <div class="modal-btns"><button class="gbtn" onclick="closeModal();if(document.body.dataset.page!=='page-cultivation')openWorkshop('${id}')"><span>返回</span></button><button class="gbtn gbtn-primary" onclick="commitCardReset('${id}','${mode}')" ${preview.blocked ? "disabled" : ""}><span>确认${preview.label}</span></button></div>`);
 }

@@ -119,15 +119,18 @@ test('old account controls cannot save or open its replay after a session change
 test('slow bounty reads are shared across repeated refreshes',async t=>{
   const f=fixture(t);let done;f.store.api=url=>{f.reads.push(url);return new Promise(r=>done=r);};
   const pending=Array.from({length:20},()=>f.api.renderBounty());assert.equal(f.reads.length,1);
-  done(f.view);await Promise.all(pending);assert.equal(f.reads.length,1);assert.equal(f.timers.at(-1).delay,5000);
+  done(f.view);await Promise.all(pending);assert.equal(f.reads.length,1);assert.equal(f.timers.at(-1).delay,20000);
+  f.store.api=async url=>{f.reads.push(url);return f.view;};
+  f.view.day.status='locked';await f.api.renderBounty();assert.equal(f.timers.at(-1).delay,8000);
+  f.view.day.status='settled';await f.api.renderBounty();assert.equal(f.timers.at(-1).delay,30000);
 });
 test('bounty failures back off without discarding drafts and reconnect restores the normal interval',async t=>{
   const f=fixture(t);f.api.bountyUI.dirty=true;f.api.bountyUI.draft[0][0]='c18';const before=f.document.body.innerHTML;
   f.store.api=async()=>{throw Error('offline');};
-  for(const delay of [10000,20000,30000,30000]){await f.api.renderBounty();assert.equal(f.timers.at(-1).delay,delay);}
+  for(const delay of [40000,60000,60000,60000]){await f.api.renderBounty();assert.equal(f.timers.at(-1).delay,delay);}
   assert.equal(f.alerts.length,1);assert.equal(f.document.body.innerHTML,before);assert.equal(f.api.bountyUI.draft[0][0],'c18');
   f.store.api=async url=>{f.reads.push(url);return f.view;};f.document.defaultView.dispatchEvent(new f.document.defaultView.Event('online'));
-  await new Promise(setImmediate);assert.equal(f.reads.length,1);assert.equal(f.timers.at(-1).delay,5000);assert.equal(f.api.bountyUI.draft[0][0],'c18');
+  await new Promise(setImmediate);assert.equal(f.reads.length,1);assert.equal(f.timers.at(-1).delay,20000);assert.equal(f.api.bountyUI.draft[0][0],'c18');
 });
 test('bounty initial failure provides retry and hidden or departed pages do not poll',async t=>{
   const f=fixture(t);f.api.bountyUI.view=null;f.store.api=async()=>{throw Error('offline');};await f.api.renderBounty();assert.match(f.document.body.textContent,/等待重连.*重试/);

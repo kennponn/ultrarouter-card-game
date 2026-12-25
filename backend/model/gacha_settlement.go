@@ -29,7 +29,18 @@ func FinishGachaRun(userID int, runID string, abandon bool, now time.Time) (*Gac
 			return ErrGachaRunState
 		}
 		if run.Result != "" {
-			return common.Unmarshal([]byte(run.Result), result)
+			if err := common.Unmarshal([]byte(run.Result), result); err != nil {
+				return err
+			}
+			if result.Save == nil {
+				slimState, _, err := loadGachaPlayerStateForSlimReplay(tx, userID)
+				if err != nil {
+					return err
+				}
+				result.Save = slimState
+			}
+			result.ReceiptSlim = false
+			return nil
 		}
 		if run.Status != "running" || run.Snapshot == "" || run.BattleReport == "" || run.ReadyAt <= 0 {
 			return ErrGachaRunState
@@ -151,7 +162,15 @@ func FinishGachaRun(userID int, runID string, abandon bool, now time.Time) (*Gac
 		if err := tx.Model(&User{}).Where("id = ?", userID).Select("quota").Scan(&result.WalletQuota).Error; err != nil {
 			return err
 		}
-		data, err := common.Marshal(result)
+		slimResult := *result
+		slimResult.Save = nil
+		slimResult.BaseRevision = nil
+		slimResult.ETag = ""
+		slimResult.FullSave = nil
+		slimResult.Patch = nil
+		slimResult.Deleted = nil
+		slimResult.ReceiptSlim = true
+		data, err := common.Marshal(&slimResult)
 		if err != nil {
 			return err
 		}
@@ -167,6 +186,7 @@ func FinishGachaRun(userID int, runID string, abandon bool, now time.Time) (*Gac
 	if err != nil {
 		return nil, err
 	}
+	InvalidateGachaSocialCache()
 	if credited > 0 {
 		syncCreditUserQuotaCache(userID, credited, "gacha dungeon")
 		RecordLog(userID, LogTypeSystem, "副本产出站点额度 +"+formatGachaQuota(credited))

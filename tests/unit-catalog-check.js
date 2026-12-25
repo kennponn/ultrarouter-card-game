@@ -38,8 +38,9 @@ test("card-owned definitions agree with the client and server catalogs and own t
   }
   const enemies = [...groups.enemies, ...groups.bosses];
   const playable = groups.cards.filter(card => card.availability !== "preview");
+  const backendPlayable = playable.map(({ atlas, ...rest }) => rest);
   const previews = groups.cards.filter(card => card.availability === "preview");
-  assert.deepEqual(catalog.GIRLS, playable);
+  assert.deepEqual(catalog.GIRLS, backendPlayable);
   assert.deepEqual(plain(context.units.CODEX_PREVIEWS), previews);
   for (const card of previews) {
     assert.deepEqual(card.sources, []);

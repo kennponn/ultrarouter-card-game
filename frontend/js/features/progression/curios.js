@@ -51,7 +51,7 @@ function curioFormatStats(o,percent){
 function curioDetails(i){
   const r=curioRules(),t=r.templates[i.template],q=r.qualities[i.grade],stats=curioBonuses(i);
   const cost={hp:`每次触发消耗自身${t.cost}%最大生命（至少保留1点）`,rage:`每次触发消耗${t.cost}怒气（不足扣至0）`,benefit_loss:`赠予增益折损${t.cost}%`}[t.cost_kind];
-  const boundName=i.bound?GIRLS.find(g=>g.id===i.bound)?.name||i.bound:'';
+  const boundName=i.bound?GIRLS_BY_ID.get(i.bound)?.name||i.bound:'';
   return `<div class="art-hero-card" data-artifact-quality="${esc(i.quality)}">
     <div class="art-hero-icon">${curioItemIcon(i)}</div>
     <div class="art-hero-meta">
@@ -83,7 +83,7 @@ function curioBagPanel(){
   const bag=curioBag(),r=curioRules(),total=bag.reduce((s,v)=>s+v.n,0),stubs=SAVE.mats.curio_stub||0,bank=SAVE.mats.curio_xp_bank||0;
   return `<div class="ws-bag-head"><h4>奇物背包 · ${total} 件 <small>存根 ${stubs.toLocaleString()}${bank?` · 储备经验 ${bank.toLocaleString()}`:''}</small></h4></div>
   <div class="ws-artifact-grid ws-bag-grid art-curio-bag-grid">${bag.map(v=>{
-    const t=r.templates[v.i.template],stats=curioBonuses(v.i),bound=v.i.bound?GIRLS.find(g=>g.id===v.i.bound)?.name||v.i.bound:'';
+    const t=r.templates[v.i.template],stats=curioBonuses(v.i),bound=v.i.bound?GIRLS_BY_ID.get(v.i.bound)?.name||v.i.bound:'';
     return `<button type="button" class="art-bag-card" data-artifact-quality="${esc(v.i.quality)}" data-bag-curio="${esc(v.key)}" onclick="openCurioFromBag(this.dataset.bagCurio)">
       ${curioItemIcon(v.i)}
       <b>${esc(r.qualities[v.i.grade].name)}·${esc(t.name)}</b>
@@ -183,7 +183,7 @@ function curioWorkshopPanel(view){
     <small class="ws-kicker">CURIO VAULT</small>
     <h4>奇物库存 · ${bag.reduce((s,v)=>s+v.n,0)} 件</h4>
     <div class="curio-bag ws-inventory">${bag.map(v=>{
-      const t=r.templates[v.i.template],bound=v.i.bound?GIRLS.find(g=>g.id===v.i.bound)?.name||v.i.bound:'';
+      const t=r.templates[v.i.template],bound=v.i.bound?GIRLS_BY_ID.get(v.i.bound)?.name||v.i.bound:'';
       return `<button type="button" data-curio-item="${esc(v.key)}" data-artifact-quality="${esc(v.i.quality)}" class="${selected?.key===v.key?'is-selected':''}" aria-pressed="${selected?.key===v.key}" onclick="curioSelect(this.dataset.curioItem)">${curioItemIcon(v.i)}<span><b>${esc(curioName(v.i))}</b><small>${t.annex?'附榜':'正榜'} · ${esc(CURIO_HALLS[t.hall])} · ${esc(CURIO_SEALS[t.seal])}${bound?` · 已绑定(${esc(bound)})`:''}</small></span><em>×${v.n}</em></button>`;
     }).join('')||'<p class="art-empty-inline">暂时没有闲置奇物，可在右侧寄存所抽取。</p>'}</div>
     ${selected?`<div class="art-selected-preview">${curioDetails(selected.i)}</div>`:'<p class="art-note">点击库存奇物查看属性、装配或分解转码。</p>'}

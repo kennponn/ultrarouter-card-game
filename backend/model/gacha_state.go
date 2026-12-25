@@ -95,6 +95,12 @@ type GachaGameState struct {
 	GoldDrawHistory         []GachaGoldDrawReceipt      `json:"gold_draw_history,omitempty"`
 	SquadPower              map[string]GachaPowerRating `json:"squad_power,omitempty"`
 	CardPower               map[string]GachaPowerRating `json:"card_power,omitempty"`
+	dirtyPowerGirls         map[string]struct{}
+	powerDirtyAll           bool
+	squadPowerDirty         bool
+	powerGlobalHash         uint64
+	powerHashSet            bool
+	lastPowerRecomputed     int
 	ModeSquads              map[string][]string         `json:"mode_squads,omitempty"`
 	ReformEdition           int                         `json:"reform_edition,omitempty"`
 	previousReform          bool

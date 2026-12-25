@@ -62,7 +62,16 @@ function sevenDayCatalog() {
 }
 
 function sevenDayGirl(girlId) {
-  return typeof GIRLS !== 'undefined' ? GIRLS.find(girl => girl.id === girlId) : null;
+  if (!girlId) return null;
+  if (typeof GIRLS_BY_ID !== 'undefined') return GIRLS_BY_ID.get(girlId) || null;
+  if (typeof GIRLS !== 'undefined' && Array.isArray(GIRLS)) {
+    if (sevenDayGirl.src !== GIRLS) {
+      sevenDayGirl.src = GIRLS;
+      sevenDayGirl.map = new Map(GIRLS.map(girl => [girl.id, girl]));
+    }
+    return sevenDayGirl.map.get(girlId) || null;
+  }
+  return null;
 }
 
 function sevenDayUnlockedDay(state, catalog) {
@@ -236,7 +245,7 @@ function renderSevenDayBadge() {
   }
   const state = SAVE.seven_day;
   const entry = document.querySelector('[data-nav="page-seven-day"]');
-  if (entry) entry.hidden = false;
+  if (entry) { entry.hidden = false; window.HarborAccess?.groups?.(); }
   const badge = document.querySelector('[data-seven-day-badge]');
   if (badge) badge.hidden = !sevenDayReady();
   const epoch = Store.sessionEpoch;
@@ -286,7 +295,7 @@ function clearSevenDay() {
   clearTimeout(sevenDayTimer);
   sevenDayView = null;
   const entry = document.querySelector('[data-nav="page-seven-day"]');
-  if (entry) entry.hidden = true;
+  if (entry) { entry.hidden = true; window.HarborAccess?.groups?.(); }
   const badge = document.querySelector('[data-seven-day-badge]');
   if (badge) badge.hidden = true;
   clearSevenDayReturnBar();
@@ -819,6 +828,7 @@ function renderSevenDay() {
     ${body}
     ${sevenDayModalOverlay(state, catalog, view)}
   </main>`;
+  window.UI?.enhanceContainer?.(page);
   if (oldTab !== page.querySelector('.sd-shell').className || oldModal !== Boolean(view.modal)) page.scrollTop = 0;
   if (view.modal) {
     for (const panel of page.querySelectorAll('.sd-shell > :not(.sd-overlay)')) panel.inert = true;

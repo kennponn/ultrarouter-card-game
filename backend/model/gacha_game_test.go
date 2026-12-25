@@ -165,6 +165,18 @@ func seedGachaState(t *testing.T, id int, state *model.GachaGameState) {
 	data, err := common.Marshal(document)
 	require.NoError(t, err)
 	require.NoError(t, model.DB.Model(&model.GachaPlayer{}).Where("user_id = ?", id).Update("state", string(data)).Error)
+	if state.Guild != nil && state.Guild.LeaderID == id && state.Guild.Code != "" && len(state.Guild.Members) > 0 {
+		guildBytes, gErr := common.Marshal(state.Guild)
+		require.NoError(t, gErr)
+		_ = model.DB.Model(&model.GachaGuild{}).Where("guild_code = ?", state.Guild.Code).Updates(map[string]any{
+			"name":            state.Guild.Name,
+			"member_count":    len(state.Guild.Members),
+			"listed":          state.Guild.Listed,
+			"manual_approval": state.Guild.ManualApproval,
+			"week":            state.Guild.Week,
+			"state":           model.GachaDocument(guildBytes),
+		}).Error
+	}
 }
 
 func gachaTestSigil(family string, quality int) *model.GachaSigil {
@@ -203,7 +215,7 @@ func gachaRequest(t *testing.T, userID int, session bool, handler gin.HandlerFun
 }
 
 func gachaSchemaModels() []any {
-	return []any{&model.GachaFriendLink{}, &model.GachaAssistDay{}, &model.GachaDualScore{}, &model.GachaRun{}, &model.GachaCard{}, &model.GachaDaily{}, &model.GachaPlayer{}, &model.GachaLimitedStock{}, &model.GachaAction{}, &model.GachaArenaGate{}, &model.GachaArenaSeat{}, &model.GachaArenaDuel{}, &model.GachaArenaEntry{}, &model.GachaArenaRoom{}, &model.GachaLadderGate{}, &model.GachaLadderEntry{}, &model.GachaLadderMail{}, &model.GachaLadderBattle{}, &model.GachaWorldSeason{}, &model.GachaWorldEntry{}, &model.GachaCompetitionGate{}, &model.GachaCompetitionMail{}, &model.GachaTowerEntry{}, &model.GachaBountyDay{}, &model.GachaBountyEntry{}, &model.GachaBountyMatch{}, &model.GachaGuildWarEdition{}, &model.GachaGuildWarEntry{}, &model.GachaGuildWarRank{}, &model.GachaGuildWarMatch{}, &model.GachaGuildWarBout{}, &model.GachaGuildWarIsland{}}
+	return []any{&model.GachaFriendLink{}, &model.GachaAssistDay{}, &model.GachaDualScore{}, &model.GachaRun{}, &model.GachaCard{}, &model.GachaDaily{}, &model.GachaPlayer{}, &model.GachaGuild{}, &model.GachaLimitedStock{}, &model.GachaAction{}, &model.GachaArenaGate{}, &model.GachaArenaSeat{}, &model.GachaArenaDuel{}, &model.GachaArenaEntry{}, &model.GachaArenaRoom{}, &model.GachaLadderGate{}, &model.GachaLadderEntry{}, &model.GachaLadderMail{}, &model.GachaLadderBattle{}, &model.GachaWorldSeason{}, &model.GachaWorldEntry{}, &model.GachaCompetitionGate{}, &model.GachaCompetitionMail{}, &model.GachaTowerEntry{}, &model.GachaBountyDay{}, &model.GachaBountyEntry{}, &model.GachaBountyMatch{}, &model.GachaGuildWarEdition{}, &model.GachaGuildWarEntry{}, &model.GachaGuildWarRank{}, &model.GachaGuildWarMatch{}, &model.GachaGuildWarBout{}, &model.GachaGuildWarIsland{}}
 }
 
 func gachaRoomPlayer(t *testing.T, now time.Time) model.User {
@@ -479,7 +491,7 @@ func TestGachaAuthorityDatabaseMatrix(t *testing.T) {
 				delete(legacyFields, "arena")
 				legacyBytes, err = common.Marshal(legacyFields)
 				require.NoError(t, err)
-				require.NoError(t, model.DB.Migrator().DropTable(&model.GachaPlayer{}, &model.GachaLimitedStock{}, &model.GachaAction{}, &model.GachaRun{}, &model.GachaCard{}, &model.GachaArenaGate{}, &model.GachaArenaSeat{}, &model.GachaArenaDuel{}, &model.GachaArenaEntry{}, &model.GachaWorldEntry{}, &model.GachaWorldSeason{}))
+				require.NoError(t, model.DB.Migrator().DropTable(&model.GachaPlayer{}, &model.GachaGuild{}, &model.GachaLimitedStock{}, &model.GachaAction{}, &model.GachaRun{}, &model.GachaCard{}, &model.GachaArenaGate{}, &model.GachaArenaSeat{}, &model.GachaArenaDuel{}, &model.GachaArenaEntry{}, &model.GachaWorldEntry{}, &model.GachaWorldSeason{}))
 				require.NoError(t, model.DB.Migrator().DropTable(&model.GachaCompetitionGate{}, &model.GachaCompetitionMail{}, &model.GachaTowerEntry{}, &model.GachaBountyDay{}, &model.GachaBountyEntry{}, &model.GachaBountyMatch{}, &model.GachaGuildWarEdition{}, &model.GachaGuildWarEntry{}, &model.GachaGuildWarRank{}, &model.GachaGuildWarMatch{}, &model.GachaGuildWarBout{}, &model.GachaGuildWarIsland{}))
 				require.NoError(t, model.DB.Migrator().DropTable(&model.GachaFriendLink{}, &model.GachaAssistDay{}, &model.GachaDualScore{}))
 				require.NoError(t, model.DB.AutoMigrate(&releasedGachaRun{}, &releasedGachaCard{}, &releasedGachaPlayer{}))
@@ -2338,7 +2350,7 @@ func TestGachaAuthorityDatabaseMatrix(t *testing.T) {
 				initDB()
 				repeat, err = model.ApplyGachaAction(user.Id, first, now)
 				require.NoError(test, err)
-				assertGachaWireEqual(test, out, repeat)
+				requireGachaSlimReceiptReplayEqual(test, out, repeat)
 				saved := gachaState(test, user.Id, now)
 				card = saved.Girls[girl]
 				require.Equal(test, "nova", card.Talent)
@@ -3690,6 +3702,7 @@ func runGachaProgressionMatrix(t *testing.T, now time.Time) {
 	t.Run("progression_configuration_changes_do_not_rewrite_an_already_issued_training_reward", func(t *testing.T) {
 		t.Cleanup(func() {
 			require.NoError(t, model.DB.Where(&model.Option{Key: "GachaProgressionConfig"}).Delete(&model.Option{}).Error)
+			model.InvalidateGachaOptionsCache()
 		})
 		user := gachaUser(t)
 		state := gachaState(t, user.Id, now)
@@ -3715,6 +3728,7 @@ func runGachaProgressionMatrix(t *testing.T, now time.Time) {
 	t.Run("progression_config_requires_admin_and_only_future_entitlements_use_new_budgets", func(t *testing.T) {
 		t.Cleanup(func() {
 			require.NoError(t, model.DB.Where(&model.Option{Key: "GachaProgressionConfig"}).Delete(&model.Option{}).Error)
+			model.InvalidateGachaOptionsCache()
 		})
 		user := gachaVeteran(t, now)
 		profile, err := model.GetGachaProfile(user.Id, now)
@@ -3736,6 +3750,7 @@ func runGachaProgressionMatrix(t *testing.T, now time.Time) {
 		_, err = model.ApplyGachaAction(user.Id, intent, now.AddDate(0, 0, 1))
 		assert.ErrorIs(t, err, model.ErrGachaConfigVersion)
 		require.NoError(t, model.DB.Where(&model.Option{Key: "GachaProgressionConfig"}).Delete(&model.Option{}).Error)
+		model.InvalidateGachaOptionsCache()
 	})
 }
 
@@ -3755,4 +3770,16 @@ func requireGachaWireEqual(t *testing.T, expected, actual any, message ...any) {
 	if !assertGachaWireEqual(t, expected, actual, message...) {
 		t.FailNow()
 	}
+}
+
+func requireGachaSlimReceiptReplayEqual(t *testing.T, expected, actual *model.GachaActionResult, message ...any) {
+	t.Helper()
+	require.NotNil(t, expected)
+	require.NotNil(t, actual)
+	require.NotNil(t, actual.Save)
+	left := *expected
+	right := *actual
+	left.Save = nil
+	right.Save = nil
+	requireGachaWireEqual(t, &left, &right, message...)
 }

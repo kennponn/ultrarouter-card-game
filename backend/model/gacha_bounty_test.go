@@ -150,3 +150,28 @@ func TestBountyIntentRequiresExplicitRoundAndForbidsManualStart(t *testing.T) {
 	require.NoError(t, validateGachaBountyIntent(GachaActionIntent{Action: "bounty_save", Choice: &choice, Count: &count, Squad: &ids}))
 	require.Error(t, validateGachaBountyIntent(GachaActionIntent{Action: "bounty_start", Choice: &choice, Count: &count, Squad: &ids}))
 }
+
+func TestBountyBoutCapsRoundsAndFallsBackWithoutBlocking(t *testing.T) {
+	s, _ := dispatchTestState(t)
+	s.Squad = []string{"c01", "c08"}
+	left, right := adventureDefense(s), adventureDefense(s)
+	bout, err := fightGachaBountyBout(&left, &right, dispatchRNG(82))
+	require.NoError(t, err)
+	require.NotNil(t, bout)
+	require.NotNil(t, bout.Report)
+	require.LessOrEqual(t, bout.Report.Rounds, gachaBountyRoundLimit)
+	require.Equal(t, bout.LeftWin, bout.Report.Win)
+
+	t.Setenv("PATH", t.TempDir())
+	fallback, err := fightGachaBountyBout(&left, &right, dispatchRNG(82))
+	require.NoError(t, err)
+	require.NotNil(t, fallback)
+	require.NotNil(t, fallback.Report)
+	require.NotEmpty(t, fallback.Report.Events)
+	require.Contains(t, fallback.Decision, "兜底")
+}
+
+func TestBountyRetentionCutoffIsThreeDays(t *testing.T) {
+	now := time.Date(2026, 12, 23, 20, 0, 0, 0, gameZone)
+	require.Equal(t, "2026-12-21", bountyRetentionCutoffDay(now))
+}

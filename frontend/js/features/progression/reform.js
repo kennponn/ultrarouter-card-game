@@ -462,7 +462,7 @@ function modeCrewSlots(mode,preview = false) {
   const adventure = mode === 'adventure', ids = modeSquadIds(mode), selected = preview ? null : modeSquadUI.selection[mode];
   const disabled = modeSquadUI.busy ? 'disabled' : '';
   return Array.from({length:6},(_,i) => {
-    const girl = GIRLS.find(g => g.id === ids[i]);
+    const girl = GIRLS_BY_ID.get(ids[i]);
     return `<button type="button" draggable="${!!girl && !preview}" ${adventure ? `class="adv-slot" data-zone="${i<3?'front':'back'}"` : ''} data-mode-slot="${i}" aria-pressed="${selected === i}" ${disabled}
       title="${i < 3 ? '前排' : '后排'} ${i%3+1} · ${esc(girl?.name || '空位')}" onclick="${preview ? `Expedition.open('formation','${mode}')` : `selectModeSquadSlot('${mode}',${i})`}">${modeCrewHero(girl,true,adventure)}</button>`;
   }).join('');
@@ -488,7 +488,7 @@ function modeSquadPanel(mode) {
     </div><div class="mode-reserves${adventure ? ' adv-bench' : ''}" data-formation-bench="mode">${reserves}<p ${owned.length ? 'hidden' : ''}>没有符合条件的伙伴</p></div></div>
     <div class="crew-summary"><button type="button" class="sea-btn ivory" onclick="recommendModeCrew('${mode}')" ${disabled}><i class="sea-icon si-helm"></i>推荐阵容</button>
       <span>已上阵 <b>${ids.length}/6</b><i class="sea-icon si-blades"></i>队伍战力 <b>${power ?? '—'}</b></span></div>
-    ${modeSquadUI.busy ? '<div class="crew-note" role="status">正在保存编队…</div>' : ids[selected] && ids.length>1 ? `<button class="crew-note" type="button" onclick="setModeSquadCard('${mode}','')">${esc(GIRLS.find(g => g.id === ids[selected])?.name)} · 下阵</button>` : ''}
+    ${modeSquadUI.busy ? '<div class="crew-note" role="status">正在保存编队…</div>' : ids[selected] && ids.length>1 ? `<button class="crew-note" type="button" onclick="setModeSquadCard('${mode}','')">${esc(GIRLS_BY_ID.get(ids[selected])?.name)} · 下阵</button>` : ''}
   </section>`;
 }
 
@@ -501,6 +501,7 @@ function repaintModeSquad(mode) {
     next.innerHTML = modeSquadPanel(mode);
     const root = next.content.firstElementChild;
     el.replaceWith(root);
+    window.UI?.enhanceContainer?.(root);
     if (list) {
       root.querySelectorAll('.crew-tools :is(select,input)').forEach((node,i) => node.value = controls[i].value);
       filterModeCrew(root);

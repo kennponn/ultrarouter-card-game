@@ -17,10 +17,22 @@ function caseOutcomeText(rules, report) {
 }
 
 function casePressureMark(delta) { return delta>0 ? `+${delta}` : String(delta); }
+function caseGirlById(id) {
+  if (!id) return undefined;
+  if (typeof GIRLS_BY_ID !== "undefined") return GIRLS_BY_ID.get(id);
+  if (typeof GIRLS !== "undefined" && Array.isArray(GIRLS)) {
+    if (caseGirlById.src !== GIRLS) {
+      caseGirlById.src = GIRLS;
+      caseGirlById.map = new Map(GIRLS.map(girl => [girl.id, girl]));
+    }
+    return caseGirlById.map.get(id);
+  }
+  return undefined;
+}
 
 function caseActPanel(rules,book) {
   const active=book.active, file=rules.files[active.case_id], step=active.trail.length, act=file.acts[step];
-  const leader=GIRLS.find(girl=>girl.id===active.leader);
+  const leader=caseGirlById(active.leader);
   const oath=rules.oaths[active.oath];
   const choices=act ? `<div class="case-moves">${act.options.map((option,index)=>{
     const relief=!!(option.relief && active.clues[option.relief]), tide=!active.oath_used && active.oath==="tide" && option.id==="dare", lantern=!active.oath_used && active.oath==="lantern" && option.id==="survey";
@@ -90,7 +102,7 @@ function renderCases() {
   if (!Store.profile?.cases || !SAVE.casebook) { host.innerHTML = '<p class="fleet-empty">调查局尚未开放，请稍后同步资料。</p>'; return; }
   if (casesScreen.epoch !== Store.sessionEpoch) casesScreen = {epoch:Store.sessionEpoch,id:SAVE.squad.find(id => SAVE.girls[id]?.star) || ""};
   if (!SAVE.girls[casesScreen.id]?.star) casesScreen.id="";
-  const girl = GIRLS.find(card => card.id === casesScreen.id), own=SAVE.girls[casesScreen.id];
+  const girl = caseGirlById(casesScreen.id), own=SAVE.girls[casesScreen.id];
   host.innerHTML = casesWorkshopPanel(girl,own);
 }
 function selectCaseLeader(id) {

@@ -160,7 +160,8 @@ def outputs(root=ROOT):
     enemies = groups['enemies'] + groups['bosses']
     catalog_path = root/'backend/model/catalogs/gacha_catalog.json'
     catalog = read_json(catalog_path)
-    catalog['GIRLS'], catalog['ENEMY_TPL'] = girls, enemies
+    backend_girls = [{key: value for key, value in girl.items() if key != 'atlas'} for girl in girls]
+    catalog['GIRLS'], catalog['ENEMY_TPL'] = backend_girls, enemies
     for stage in catalog['STAGES']:
         if stage['id'].startswith('s'):
             stage.update(cost=5, shardSR=0, shardSSR=0)

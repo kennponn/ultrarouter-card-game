@@ -88,6 +88,10 @@ func checkinGoldBonus(days int, pass bool) int {
 	return bonus * gachaGoldUnit
 }
 
+func checkinPassBonusAmount(base, bonus int) int {
+	return base + int(int64(base)*int64(bonus)/int64(gachaCheckinGold))
+}
+
 func syncGachaCheckin(s *GachaGameState, now time.Time) {
 	last := now.In(gameZone)
 	if s.Checkins[gachaDay(now)] == nil {
@@ -131,11 +135,23 @@ func claimGachaCheckinWithRolls(s *GachaGameState, day string, out *GachaActionR
 	}
 	rewards := map[string]int{"gold": gachaCheckinGold + bonus, reward.ID: amount}
 	if pass {
-		rewards["stellar_core"] = 5
 		for _, id := range gachaCheckinChests {
-			rewards[id] = 5
+			rewards[id] += checkinPassBonusAmount(5, bonus)
 		}
-		rewards["gear_material_box"] += 50
+		for id, base := range map[string]int{
+			"gear_material_box": 150,
+			"stellar_core":      15,
+			"gem_xp_3":          100,
+			"chip_xp_3":         100,
+			"curio_xp_3":        100,
+			"season_ssr_choice": 10,
+			"season_sr_choice":  20,
+			"season_s_choice":   20,
+			"astral_treatise":   50,
+			"potential_xp_2":    30,
+		} {
+			rewards[id] += checkinPassBonusAmount(base, bonus)
+		}
 	}
 	if err := grantGachaDirectResources(s, rewards, out, now); err != nil {
 		return err

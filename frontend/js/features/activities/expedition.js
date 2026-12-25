@@ -121,7 +121,7 @@ const Expedition = (() => {
         <strong>${esc(name)}</strong><div>${members.map(g=>face(g,false)).join('')}</div>
         <b>${art('marina/'+stat)}${esc(effect)}</b></article>`;
     }).join('');
-    return `${header('远征与协作 · 队伍羁绊')}<div class="ex-team ex-sheet">${ids.map(id=>face(GIRLS.find(g=>g.id===id),true)).join('')}</div>
+    return `${header('远征与协作 · 队伍羁绊')}<div class="ex-team ex-sheet">${ids.map(id=>face(GIRLS_BY_ID.get(id),true)).join('')}</div>
       <div class="ex-team-stats">${summary(mode)}</div>
       <div class="ex-resonance">${cards || `<p class="ex-sheet">${squadBondLabels(ids)[0]}<br>四种元素齐备触发四象协奏</p>`}</div>
       <p class="ex-caption">✦　羁绊加成计入战斗与战力　✦</p>
@@ -172,7 +172,10 @@ const Expedition = (() => {
   }
   async function refresh() {
     if (!Store.ready()) return;
-    const epoch = Store.sessionEpoch, data = await Store.refresh();
+    const epoch = Store.sessionEpoch;
+    const data = typeof Store.refreshIfStale === "function"
+      ? await Store.refreshIfStale(30000)
+      : await Store.refresh();
     if (!data || epoch !== Store.sessionEpoch || !Store.ready()) return;
     renderTopbar(); draw();
   }

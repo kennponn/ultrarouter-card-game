@@ -48,7 +48,7 @@ body[data-voyage="open"]:not(.in-battle) #subpage-bar:not([hidden]) { display:fl
 #reward-receipt>small { padding-top:8px; color:var(--text-2); }
 @keyframes receipt-arrive { from{opacity:0;transform:translateY(14px)} to{opacity:1;transform:translateY(0)} }
 
-[data-mode-slot], [data-mode-reserve], [data-bounty-slot], [data-bounty-pick], [data-gw-slot], [data-gw-pick], [data-formation-slot], [data-formation-reserve], #owned-list .card { touch-action:none; user-select:none; -webkit-user-select:none; cursor:grab; }
+[data-mode-slot], [data-mode-reserve], [data-bounty-slot], [data-bounty-pick], [data-gw-slot], [data-gw-pick], [data-formation-slot], [data-formation-reserve], #owned-list .card { touch-action:pan-y; user-select:none; -webkit-user-select:none; cursor:grab; }
 :is([data-mode-slot],[data-mode-reserve],[data-bounty-slot],[data-bounty-pick],[data-gw-slot],[data-gw-pick],#owned-list .card) img { pointer-events:none; -webkit-user-drag:none; }
 .formation-dragging { opacity:.45!important; }
 .formation-drop-target { outline:3px solid var(--accent-ice)!important; outline-offset:3px; box-shadow:0 0 0 6px #cde8df!important; }
@@ -73,7 +73,7 @@ body[data-voyage="open"]:not(.in-battle) #subpage-bar:not([hidden]) { display:fl
 /* One scrolling shell; long pages must not be clipped by desktop fixed heights. */
 body:not(.in-battle) #app { height:100dvh; min-height:0; }
 body:not(.in-battle) #pages { flex:1 1 auto; min-height:0; overflow-y:auto; overflow-x:hidden; padding-bottom:calc(104px + env(safe-area-inset-bottom)); scroll-padding-bottom:110px; }
-body:not(.in-battle) #pages > .page.active:not(#page-stage):not(#page-tower):not(#page-bag):not(#page-squad):not(#page-cultivation) { height:auto; min-height:100%; overflow:visible; }
+body:not(.in-battle) #pages > .page.active:where(:not(#page-stage,#page-tower,#page-bag,#page-squad,#page-cultivation)) { height:auto; min-height:100%; overflow:visible; }
 body:not(.in-battle) #page-squad #owned-list { mask-image:none; -webkit-mask-image:none; }
 @media (min-width:901px) {
   body[data-page="page-squad"]:not(.in-battle) #pages { overflow:hidden; }
@@ -149,7 +149,7 @@ body[data-page="page-gacha"] :is(.stage-eyebrow,.summon-empty p,.gb-kicker,.hero
 body[data-page="page-gacha"] :is(.pool-tab-copy small,.stage-free-status,.stage-wallet,.text-action,.text-action span,.rules-catalog small) { font-size:12px; }
 
 /* Portraits own both drag axes; scroll using the surrounding gaps and headers. */
-body :is([data-squad-id],#owned-list .card,[data-mode-slot],[data-mode-reserve],[data-bounty-slot],[data-bounty-pick],[data-gw-slot],[data-gw-pick],[data-formation-slot],[data-formation-reserve]) { touch-action:none!important; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none; cursor:grab; }
+body :is([data-squad-id],#owned-list .card,[data-mode-slot],[data-mode-reserve],[data-bounty-slot],[data-bounty-pick],[data-gw-slot],[data-gw-pick],[data-formation-slot],[data-formation-reserve]) { touch-action:pan-y!important; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none; cursor:grab; }
 body :is([data-squad-id],#owned-list .card,[data-mode-slot],[data-mode-reserve],[data-bounty-slot],[data-bounty-pick],[data-gw-slot],[data-gw-pick],[data-formation-slot],[data-formation-reserve]) img { -webkit-user-drag:none; pointer-events:none; }
 
 .gl-shell,.gl-dialog { --gl-bg:var(--surface-solid-1); --gl-panel:var(--surface-solid-2); --gl-gold:var(--accent-gold); --gl-muted:var(--text-2); color:var(--text-1); color-scheme:light; box-shadow:var(--shadow-card); }

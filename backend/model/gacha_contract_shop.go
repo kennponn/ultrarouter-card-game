@@ -129,6 +129,10 @@ func applyContractShop(s *GachaGameState, in GachaActionIntent, out *GachaAction
 // Trusted host option; game clients cannot set rollout flags. Existing issued
 // contracts, weekly entitlements and frozen combat results retain their rules.
 func loadContractFeatures(tx *gorm.DB) (map[string]bool, error) {
+	return loadContractFeaturesCached(tx)
+}
+
+func loadContractFeaturesDB(tx *gorm.DB) (map[string]bool, error) {
 	flags := map[string]bool{"seven": true, "contracts": true, "orders": true, "preview": true, "diagnosis": true, "secondary": true, "shop": true, "dual": true, "borrow": true}
 	var option Option
 	err := tx.Select("value").Where(&Option{Key: "GachaContractFeatures"}).First(&option).Error

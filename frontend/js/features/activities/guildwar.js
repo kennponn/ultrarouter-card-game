@@ -4,9 +4,18 @@ function stopGuildWarUpdates(){clearTimeout(guildWarUI.timer);clearTimeout(guild
 let guildWarReplayContext=null,guildWarReplayRequest=0;
 function cancelGuildWarReplay(){guildWarReplayRequest++;guildWarReplayContext=null;}
 function setGuildWarReplayContext(context){guildWarReplayContext=context;}
+function guildWarGirlById(id){
+  if(!id)return undefined;
+  if(typeof GIRLS_BY_ID!=='undefined')return GIRLS_BY_ID.get(id);
+  if(typeof GIRLS!=='undefined'&&Array.isArray(GIRLS)){
+    if(guildWarGirlById.src!==GIRLS){guildWarGirlById.src=GIRLS;guildWarGirlById.map=new Map(GIRLS.map(girl=>[girl.id,girl]));}
+    return guildWarGirlById.map.get(id);
+  }
+  return undefined;
+}
 function guildWarCardStatsMarkup(rows){
   if(!rows?.length)return '';
-  return `<ul class="guildwar-card-stats">${rows.map(r=>`<li><b>${esc(r.name||GIRLS.find(g=>g.id===r.girl_id)?.name||r.girl_id)}</b><p>有效伤害 ${r.damage||0} · 实际治疗 ${r.healing||0} · 提供护盾 ${r.shielding||0}</p><p>生命受伤 ${r.taken||0} · 护盾吸收 ${r.absorbed||0} · 怒气技能 ${r.casts||0} 次</p></li>`).join('')}</ul>`;
+  return `<ul class="guildwar-card-stats">${rows.map(r=>`<li><b>${esc(r.name||guildWarGirlById(r.girl_id)?.name||r.girl_id)}</b><p>有效伤害 ${r.damage||0} · 实际治疗 ${r.healing||0} · 提供护盾 ${r.shielding||0}</p><p>生命受伤 ${r.taken||0} · 护盾吸收 ${r.absorbed||0} · 怒气技能 ${r.casts||0} 次</p></li>`).join('')}</ul>`;
 }
 function guildWarReplayStatsMarkup(receipt){
   if(!receipt.guildwar?.cards)return '';
@@ -20,7 +29,8 @@ async function playGuildWarReplay(cursor,automatic,token=++guildWarReplayRequest
   const epoch=Store.sessionEpoch,origin=document.body.dataset.page;
   try{
     const {edition,round,slot,wave,pair}=cursor;
-    const receipt=await Store.api(`${SITE.ep.guildwarReplay}?edition=${encodeURIComponent(edition)}&round=${round}&slot=${slot}&wave=${wave}&pair=${pair}`,'GET');
+    const replayPath=`${SITE.ep.guildwarReplay}?edition=${encodeURIComponent(edition)}&round=${round}&slot=${slot}&wave=${wave}&pair=${pair}`;
+    const receipt=await (typeof Store.fetchReplay==='function'?Store.fetchReplay(replayPath):Store.api(replayPath,'GET'));
     if(epoch!==Store.sessionEpoch||token!==guildWarReplayRequest||document.body.dataset.page!==origin)return;
     document.querySelectorAll('#guildwar-body dialog[open]').forEach(dialog=>dialog.close());
     const context={cursor,automatic,token,epoch};
@@ -63,8 +73,8 @@ function retryGuildWarSequence(){
 }
 function guildWarPager(kind,page){if(!page||page.total<=page.size)return '';const n=page.number,pages=Math.max(1,Math.ceil(page.total/page.size));return `<nav class="fleet-actions" aria-label="${{history:'历届记录',matches:'比赛列表',board:'排行榜',report:'成员战报'}[kind]}分页"><button class="fleet-button" data-gw-page="${kind}" data-gw-number="${n-1}" ${n<=1?'disabled':''}>上一页</button><span>第 ${n} / ${pages} 页 · 共 ${page.total} 条</span><button class="fleet-button" data-gw-page="${kind}" data-gw-number="${n+1}" ${page.more?'':'disabled'}>下一页</button></nav>`;}
 function guildWarQueryString(){const fields=[];if(guildWarUI.edition)fields.push('edition='+encodeURIComponent(guildWarUI.edition));for(const [key,n] of Object.entries(guildWarUI.pages))if(n>1)fields.push(key+'_page='+n);if(guildWarUI.filter!=='all')fields.push('filter='+guildWarUI.filter);return fields.length?'?'+fields.join('&'):'';}
-function guildWarHealthMarkup(rows){return (rows||[]).map(h=>`${esc(GIRLS.find(g=>g.id===h.girl_id)?.name||h.girl_id)} ${h.hp}/${h.max_hp}${h.hp===0?'（阵亡）':''}`).join(' · ');}
-function guildWarStatsMarkup(r){if(!r.stats?.length)return '';return `<div class="guildwar-stats">${r.stats.map((s,n)=>`<section><h5>${esc(n?r.match.right_name:r.match.left_name)}</h5><p>初始 ${s.members} 人 · 可继续参战 ${s.active} · 阵亡 ${s.fallen} · 超时淘汰 ${s.eliminated}</p><p>实际剩余生命 ${s.health_complete===false?'部分早期记录缺失':`${s.hp}/${s.max_hp}`} · 有效伤害 ${s.damage}</p><details><summary>锁定成员与当前状态</summary><ul>${s.roster.map(m=>`<li><b>${esc(m.name)}</b> · ${esc(m.out||'可继续参战')}<p>${(m.squad||[]).map(id=>esc(GIRLS.find(g=>g.id===id)?.name||id)).join('、')}</p><small>${guildWarHealthMarkup(m.health)||'尚无已保存的生命记录'}</small><p>${m.last_wave?'最近出战：第 '+m.last_wave+' 波':'尚无出战记录'}</p>${m.combat_complete===false?'<p>早期角色统计不完整，仅显示已记录部分</p>':''}${guildWarCardStatsMarkup(m.combat)}</li>`).join('')}</ul></details></section>`).join('')}</div>`;}
+function guildWarHealthMarkup(rows){return (rows||[]).map(h=>`${esc(guildWarGirlById(h.girl_id)?.name||h.girl_id)} ${h.hp}/${h.max_hp}${h.hp===0?'（阵亡）':''}`).join(' · ');}
+function guildWarStatsMarkup(r){if(!r.stats?.length)return '';return `<div class="guildwar-stats">${r.stats.map((s,n)=>`<section><h5>${esc(n?r.match.right_name:r.match.left_name)}</h5><p>初始 ${s.members} 人 · 可继续参战 ${s.active} · 阵亡 ${s.fallen} · 超时淘汰 ${s.eliminated}</p><p>实际剩余生命 ${s.health_complete===false?'部分早期记录缺失':`${s.hp}/${s.max_hp}`} · 有效伤害 ${s.damage}</p><details><summary>锁定成员与当前状态</summary><ul>${s.roster.map(m=>`<li><b>${esc(m.name)}</b> · ${esc(m.out||'可继续参战')}<p>${(m.squad||[]).map(id=>esc(guildWarGirlById(id)?.name||id)).join('、')}</p><small>${guildWarHealthMarkup(m.health)||'尚无已保存的生命记录'}</small><p>${m.last_wave?'最近出战：第 '+m.last_wave+' 波':'尚无出战记录'}</p>${m.combat_complete===false?'<p>早期角色统计不完整，仅显示已记录部分</p>':''}${guildWarCardStatsMarkup(m.combat)}</li>`).join('')}</ul></details></section>`).join('')}</div>`;}
 function guildWarTime(ms){return new Date(ms).toLocaleString('zh-CN',{timeZone:'Asia/Shanghai',hour12:false});}
 function guildWarResource(id) {
   const itemName = Store.profile?.items?.items?.[id]?.name;
@@ -84,7 +94,7 @@ function guildWarStars(id) {
   const stars = SAVE.girls[id]?.star;
   return Number.isInteger(stars) && stars > 0 ? `${stars} 星` : '';
 }
-function guildWarCharacter(id,i,editable=false){const g=GIRLS.find(g=>g.id===id);return `<${editable?'button type="button"':'div'} class="war-character" ${editable && typeof trainingFrame === "function" ? trainingFrame(SAVE.girls[id]) : ""} ${editable?`data-gw-edit="${i}" data-gw-slot="${i}" draggable="${!!id}" ${guildWarEditable()&&!guildWarUI.busy?'':'disabled'}`:''}><span class="war-position">${i<3?'前排':'后排'} ${i%3+1}</span>${g?.img?`<img src="${esc(g.img)}" alt="" loading="lazy">`:'<span class="war-empty-slot">＋</span>'}<strong>${esc(g?.name||'空位待命')}</strong><small>${g?`${esc(g.rarity||'')}${editable ? ' '+guildWarStars(id) : ''}`:'选择伙伴'}</small></${editable?'button':'div'}>`;}
+function guildWarCharacter(id,i,editable=false){const g=guildWarGirlById(id);return `<${editable?'button type="button"':'div'} class="war-character" ${editable && typeof trainingFrame === "function" ? trainingFrame(SAVE.girls[id]) : ""} ${editable?`data-gw-edit="${i}" data-gw-slot="${i}" draggable="${!!id}" ${guildWarEditable()&&!guildWarUI.busy?'':'disabled'}`:''}><span class="war-position">${i<3?'前排':'后排'} ${i%3+1}</span>${g?.img?`<img src="${esc(g.img)}" alt="" loading="lazy">`:'<span class="war-empty-slot">＋</span>'}<strong>${esc(g?.name||'空位待命')}</strong><small>${g?`${esc(g.rarity||'')}${editable ? ' '+guildWarStars(id) : ''}`:'选择伙伴'}</small></${editable?'button':'div'}>`;}
 function guildWarMatchesMarkup(matches, v) {
   const code = v.my_guild_code || v.guild?.code;
   return matches.filter(m => m.left_code || m.right_code).map(m => {
@@ -212,7 +222,7 @@ function guildWarEntry(v) {
   const busy = guildWarUI.busy, edit = guildWarEditable(v) && !busy, signed = v.me?.status === 'open';
   const rank = v.board.find(r=>r.code === (v.my_guild_code || v.guild?.code));
   const members = v.entries.map((e,n)=>{
-    const squad = (e.squad || []).map(id=>GIRLS.find(g=>g.id===id)).filter(Boolean);
+    const squad = (e.squad || []).map(id=>guildWarGirlById(id)).filter(Boolean);
     return `<button type="button" class="regatta-member" data-gw-roster="${n}" title="查看阵容">
       <img src="${esc(squad[0]?.img || fleetMemberAvatar(e))}" alt=""><span><b>${esc(e.name)}</b>
         <span>${squad.slice(0,6).map(g=>`<img src="${esc(g.img)}" alt="${esc(g.name)}">`).join('')}</span>
@@ -302,7 +312,7 @@ function guildWarMarkup(v) {
 }
 
 
-function guildWarOpenDialog(content){const dialog=document.querySelector('#guildwar-body .war-team-dialog');dialog.innerHTML=`<header class="g-dialog-heading"><div><span class="g-overline">GUILD WAR FORMATION</span><h2>编成你的出战队伍</h2></div><button class="g-icon-button" data-gw-close aria-label="关闭">×</button></header>${content}`;if(!dialog.open)dialog.showModal();}
+function guildWarOpenDialog(content){const dialog=document.querySelector('#guildwar-body .war-team-dialog');dialog.innerHTML=`<header class="g-dialog-heading"><div><span class="g-overline">GUILD WAR FORMATION</span><h2>编成你的出战队伍</h2></div><button class="g-icon-button" data-gw-close aria-label="关闭">×</button></header>${content}`;window.UI?.enhanceContainer?.(dialog);if(!dialog.open)dialog.showModal();}
 function guildWarRenderPicker(){const p=guildWarUI.picker;if(!p)return;guildWarOpenDialog(`<p class="war-muted">先选择位置，再选择角色替换。截止 ${guildWarTime(guildWarUI.view.next.start_at)}</p><div class="war-editor-toolbar"><span>独立编成你的出战队伍</span><button class="g-text-button" data-gw-copy>复制当前编队</button></div><div class="war-editor-slots">${p.squad.map((id,i)=>`<div class="war-editor-slot ${p.slot===i?'is-selected':''}">${guildWarCharacter(id,i,true)}</div>`).join('')}</div><div class="war-editor-toolbar"><h3>可上阵角色</h3><button class="g-text-button g-danger" data-gw-remove>移除所选位置</button></div><div class="war-card-picker" data-formation-bench="guildwar">${GIRLS.filter(g=>SAVE.girls[g.id]?.star>0).map(g=>`<button class="war-pick-card ${p.squad.includes(g.id)?'is-used':''}" draggable="true" data-gw-pick="${esc(g.id)}">${g.img?`<img src="${esc(g.img)}" alt="" loading="lazy">`:''}<span><strong>${esc(g.name)}</strong><small>${esc(g.rarity||'')} ${guildWarStars(g.id)}</small></span><em>${p.squad.includes(g.id)?'已上阵':'选择'}</em></button>`).join('')}</div><footer class="g-dialog-actions"><span>${p.squad.filter(Boolean).length} / 6 位</span><button class="g-button" data-gw-close>取消</button><button class="g-button g-button-primary" data-gw-apply>保存并报名</button></footer>`);}
 
 function guildWarPairTeams(report, bout) {
@@ -335,15 +345,35 @@ function guildWarReportMarkup(){
   const waves=[...new Set(r.bouts.map(b=>b.wave))];
   return `<header class="g-dialog-heading"><div><span class="g-overline">ROUND ${r.match.round} · GUILD WAR REPORT</span><h2>${esc(r.match.left_name||'轮空')} 对 ${esc(r.match.right_name||'轮空')}</h2></div><button class="g-icon-button" data-gw-close aria-label="关闭公会战报">×</button></header><div class="war-versus-summary"><div><h3>${esc(r.match.left_name||'轮空')}</h3><p>${r.stats?.[0]?`可继续参战 ${r.stats[0].active} / ${r.stats[0].members} 人`:'等待战况'}</p></div><strong>VS</strong><div><h3>${esc(r.match.right_name||'轮空')}</h3><p>${r.stats?.[1]?`可继续参战 ${r.stats[1].active} / ${r.stats[1].members} 人`:'等待战况'}</p></div></div><p class="war-judgment">${esc(r.match.decision||'正在进行')}</p><div class="war-report-toolbar"><span class="war-muted">按波次查看成员战斗</span>${r.match.status==='played'&&r.bouts.length?'<button class="g-button" data-gw-sequence>▶ 全场回放</button>':''}</div>${waves.map(wave=>`<details class="war-wave" open><summary>第 ${wave} 波<span>同波队伍同时作战 · 存活成员残血接力</span></summary>${r.bouts.filter(b=>b.wave===wave).map(b=>`<article class="war-pair"><div><span><strong>${esc(b.left_name)}</strong><small>${esc(b.left_out||'残血继续参战')}</small><em>${guildWarHealthMarkup(b.end_health?.[0])}</em></span><i>VS</i><span><strong>${esc(b.right_name)}</strong><small>${esc(b.right_out||'残血继续参战')}</small><em>${guildWarHealthMarkup(b.end_health?.[1])}</em></span></div><div><span class="war-muted">${esc(b.decision||'')}</span>${guildWarPairTeams(r,b) ? `<button class="g-button" data-gw-compare="${b.wave},${b.pair}">阵容对照</button>` : ''}<button class="g-button" data-gw-replay="${b.round},${b.slot},${b.wave},${b.pair}" data-gw-replay-edition="${esc(b.edition)}">▶ 战斗回放</button></div></article>`).join('')}</details>`).join('')||'<p class="war-empty">暂无成员战斗；轮空不产生虚假战报。</p>'}${guildWarPager('report',r.page)}${guildWarStatsMarkup(r)}${guildWarWaitingMarkup(r)}`;
 }
+function guildWarViewSig(view) {
+  if (!view) return '';
+  const { save, server_now, revision, ...rest } = view;
+  return JSON.stringify([
+    rest,
+    guildWarUI.section,
+    guildWarUI.edition,
+    guildWarUI.filter,
+    guildWarUI.draft,
+    guildWarUI.dirty,
+    guildWarUI.busy,
+    guildWarUI.activeSlot,
+    guildWarUI.benchRarity,
+    guildWarUI.pages,
+    guildWarEditable(view),
+  ]);
+}
+
 function paintGuildWar() {
   const body = document.getElementById('guildwar-body');
   if (!body || !guildWarUI.view) return;
+  guildWarUI.lastViewSig = guildWarViewSig(guildWarUI.view);
   const expanded = Array.from(body.querySelectorAll('[data-gw-island][aria-expanded=true]'),el=>el.getAttribute('aria-controls'));
   const scrollers = '.war-bench-grid,.regatta-members,.regatta-log,.regatta-board,#gw-panel-islands,#gw-panel-rewards';
   const offsets = Array.from(body.querySelectorAll(scrollers),el=>el.scrollTop);
   const search = body.querySelector('[data-gw-search]');
   const caret = search && search === document.activeElement ? search.selectionStart : null;
   body.innerHTML = guildWarMarkup(guildWarUI.view);
+  window.UI?.enhanceContainer?.(body);
   body.querySelectorAll('[data-gw-island]').forEach(el=>{
     if (expanded.includes(el.getAttribute('aria-controls'))) {
       el.setAttribute('aria-expanded','true');
@@ -379,23 +409,35 @@ function filterGuildWarBench(body) {
 }
 function guildWarTick() {
   clearTimeout(guildWarUI.clock);
-  if (guildWarUI.epoch!==Store.sessionEpoch || document.body.dataset.page!=='page-guildwar' || !guildWarUI.view) return;
+  if (guildWarUI.epoch!==Store.sessionEpoch || document.body.dataset.page!=='page-guildwar' || document.hidden || !guildWarUI.view) return;
   const body=document.getElementById('guildwar-body'),v=guildWarUI.view,label=body.querySelector('[data-gw-countdown]');
   const deadline=body.querySelector('[data-gw-deadline]');
   const minutes=Math.ceil((v.next.start_at-Store.serverNow())/60000);
-  if(deadline)deadline.textContent=minutes>0?`报名剩余 ${minutes} 分钟`:'报名截止';
-  if(label)label.textContent=minutes>0?`截止 ${guildWarTime(v.next.start_at)} · 剩余 ${minutes} 分钟`:'报名截止，正在读取锁定结果…';
+  const deadlineText=minutes>0?`报名剩余 ${minutes} 分钟`:'报名截止';
+  const labelText=minutes>0?`截止 ${guildWarTime(v.next.start_at)} · 剩余 ${minutes} 分钟`:'报名截止，正在读取锁定结果…';
+  if(deadline && deadline.textContent!==deadlineText)deadline.textContent=deadlineText;
+  if(label && label.textContent!==labelText)label.textContent=labelText;
   if (!guildWarEditable()) body.querySelectorAll('[data-gw-slot],[data-gw-save],[data-gw-cancel],[data-gw-reserve],[data-gw-sync-main],[data-gw-clear-slot]').forEach(el=>{
-    el.disabled=true;
-    el.setAttribute('aria-disabled','true');
-    el.draggable=false;
-    if (el.hasAttribute('data-gw-slot')) el.tabIndex=-1;
+    if (!el.disabled) el.disabled=true;
+    if (el.getAttribute('aria-disabled')!=='true') el.setAttribute('aria-disabled','true');
+    if (el.draggable) el.draggable=false;
+    if (el.hasAttribute('data-gw-slot') && el.tabIndex!==-1) el.tabIndex=-1;
   });
-  guildWarUI.clock=setTimeout(guildWarTick,500);
+  guildWarUI.clock=setTimeout(guildWarTick,1000);
+}
+function guildWarPollInterval(view=guildWarUI.view) {
+  const now=Store.serverNow();
+  const activeMatch=(view?.matches||[]).some(match=>match&&!['played','bye'].includes(match.status));
+  const editionActive=['running','active','fighting','locked'].includes(view?.edition?.status);
+  const pastStart=Boolean(view?.next?.start_at && now>=view.next.start_at);
+  let base=30000;
+  if (activeMatch || editionActive || pastStart) base=8000;
+  else if (view?.can_edit && view?.next?.start_at && now<view.next.start_at) base=15000;
+  return guildWarUI.failures ? Math.min(60000, base * 2 ** guildWarUI.failures) : base;
 }
 async function renderGuildWar(force=false){
   if(document.body.dataset.page!=='page-guildwar'||document.hidden||!requireGame())return;const epoch=Store.sessionEpoch;
-  if(guildWarUI.epoch!==epoch){stopGuildWarUpdates();Object.assign(guildWarUI,{epoch,view:null,draft:[],dirty:false,busy:false,version:0,next:'',edition:'',filter:'all',report:null,read:null,failures:0,section:'entry',picker:null,activeSlot:0,benchRarity:'ALL',search:'',drag:null,pages:{history:1,board:1,matches:1}});}
+  if(guildWarUI.epoch!==epoch){stopGuildWarUpdates();Object.assign(guildWarUI,{epoch,view:null,lastViewSig:'',draft:[],dirty:false,busy:false,version:0,next:'',edition:'',filter:'all',report:null,read:null,failures:0,section:'entry',picker:null,activeSlot:0,benchRarity:'ALL',search:'',drag:null,pages:{history:1,board:1,matches:1}});}
   if(guildWarUI.busy)return;
   const query=guildWarQueryString();
   if(guildWarUI.read){const read=guildWarUI.read;read.force=read.force||force;if(read.query!==query||read.request!==guildWarUI.request){read.queued=true;guildWarUI.request++;}return read.promise;}
@@ -403,9 +445,9 @@ async function renderGuildWar(force=false){
   const read={epoch,query,request:++guildWarUI.request,queued:false,force};guildWarUI.read=read;
   const body=document.getElementById('guildwar-body');if(!guildWarUI.view)body.innerHTML='<div class="port-wait" role="status">正在读取公会战… <button onclick="navigateBackFromSubpage()">返回</button></div>';
   const current=()=>epoch===Store.sessionEpoch&&read.request===guildWarUI.request&&document.body.dataset.page==='page-guildwar'&&!document.hidden;
-  read.promise=(async()=>{try{const view=await Store.api(SITE.ep.guildwar+query,'GET');if(!current())return;guildWarUI.failures=0;Store.applyState(view);guildWarUI.view=view;for(const [k,p] of Object.entries(view.pages||{}))guildWarUI.pages[k]=p.number;if(!guildWarUI.edition&&view.edition)guildWarUI.edition=view.edition.id;if(!guildWarUI.dirty)resetGuildWarDraft(view);if(guildWarUI.report?.match.edition!==view.edition?.id)guildWarUI.report=null;if(!body.querySelector('dialog[open]')&&(read.force||!guildWarUI.dirty||!body.contains(document.activeElement)||!guildWarEditable()))paintGuildWar();guildWarTick();renderTopbar();}
+  read.promise=(async()=>{try{const view=await Store.api(SITE.ep.guildwar+query,'GET');if(!current())return;guildWarUI.failures=0;if(view.save)Store.applyState(view);guildWarUI.view=view;for(const [k,p] of Object.entries(view.pages||{}))guildWarUI.pages[k]=p.number;if(!guildWarUI.edition&&view.edition)guildWarUI.edition=view.edition.id;if(!guildWarUI.dirty)resetGuildWarDraft(view);if(guildWarUI.report?.match.edition!==view.edition?.id)guildWarUI.report=null;const nextSig=guildWarViewSig(view);const hasBody=body.childElementCount>0&&!body.querySelector('.port-wait');const changed=read.force||!hasBody||nextSig!==guildWarUI.lastViewSig;if(changed&&!body.querySelector('dialog[open]')&&(read.force||!guildWarUI.dirty||!body.contains(document.activeElement)||!guildWarEditable()))paintGuildWar();guildWarTick();renderTopbar();}
   catch(e){if(current()){guildWarUI.failures=Math.min(3,guildWarUI.failures+1);if(guildWarUI.failures===1)toast(e.message);if(!guildWarUI.view)body.innerHTML='<div class="port-wait" role="status">暂时无法读取公会战，正在等待重连。<button class="port-mini" onclick="renderGuildWar(true)">重试</button><button class="port-mini" onclick="navigateBackFromSubpage()">返回</button></div>';}}
-  finally{if(guildWarUI.read===read){guildWarUI.read=null;if(epoch===Store.sessionEpoch&&document.body.dataset.page==='page-guildwar'&&!document.hidden&&!guildWarUI.busy){if(read.queued)return renderGuildWar(read.force);clearTimeout(guildWarUI.timer);guildWarUI.timer=setTimeout(()=>renderGuildWar(),Math.min(30000,5000*2**guildWarUI.failures));}}}})();
+  finally{if(guildWarUI.read===read){guildWarUI.read=null;if(epoch===Store.sessionEpoch&&document.body.dataset.page==='page-guildwar'&&!document.hidden&&!guildWarUI.busy){if(read.queued)return renderGuildWar(read.force);clearTimeout(guildWarUI.timer);guildWarUI.timer=setTimeout(()=>renderGuildWar(),guildWarPollInterval());}}}})();
   return read.promise;
 }
 function guildWarTabKey(event){
@@ -467,7 +509,7 @@ window.addEventListener('online',()=>{if(document.body.dataset.page==='page-guil
 
 
 function guildWarFormationSlot(id, i, editable = false, own = editable) {
-  const g = GIRLS.find(entry => entry.id === id);
+  const g = guildWarGirlById(id);
   const locked = !guildWarEditable() || guildWarUI.busy;
   const row = `${i<3?'前排':'后排'} ${i%3+1}`;
   const actions = editable ? `data-gw-edit="${i}" role="button" tabindex="${locked?-1:0}" aria-label="${esc(g?.name || '空位')}，${row}" aria-pressed="${guildWarUI.activeSlot===i}" aria-disabled="${locked}" data-gw-slot="${i}" draggable="${Boolean(id && !locked)}"` : '';

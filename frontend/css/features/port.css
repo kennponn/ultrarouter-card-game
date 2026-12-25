@@ -370,7 +370,7 @@ body #modal-mask #modal-box:has(.port-guide)>h3 { display:block !important; posi
 #pages .port-view .log-vault .port-label { font-size:1.75em }
 /* Short screens and portrait use scrollable, single-column sections. */
 @media (max-aspect-ratio: 6/5) {
-  #app #pages .port-view.active { --port-font:clamp(8px,2.28vw,13px); overflow:auto; overscroll-behavior:contain; background-attachment:fixed }
+  #app #pages .port-view.active { --port-font:clamp(8px,2.28vw,13px); overflow-y:auto; overflow-x:hidden; overscroll-behavior:contain; -webkit-overflow-scrolling:touch; background-attachment:fixed }
   #pages .port-view :is(#guildwar-body,#captain-body,#festival-body) { position:relative; height:auto; width:100%; min-height:100%; padding:0 1.1em 2em; overflow:visible }
   #pages .port-view .sea-hud,#pages #page-guildwar .sea-hud { position:relative; inset:auto; height:6em; font-size:1.64em; padding-bottom:2.8em; justify-content:flex-start; margin-bottom:.8em }
   #pages .port-view .sea-hud strong { max-width:45%; padding:.67em .8em; min-width:7.5em }
@@ -414,6 +414,7 @@ body #modal-mask #modal-box:has(.port-guide)>h3 { display:block !important; posi
   #pages #page-guildwar .regatta-tabs { position:absolute; inset:auto 0 0; height:42%; width:100%; margin:0; font-size:.85em }
   #pages #page-guildwar .sea-hud .port-help { margin-left:1em }
   #pages #page-guildwar .regatta,#pages #page-guildwar .regatta>[role=tabpanel],#pages #page-guildwar .regatta-deck,#pages #page-guildwar .regatta-side,#pages #page-guildwar .regatta-period { position:relative; inset:auto; width:100%; height:auto; margin:0 }
+  #pages #page-guildwar :is(#gw-panel-rewards,#gw-panel-islands) { overflow:visible; overscroll-behavior:auto }
   #pages #page-guildwar .regatta-deck { height:60em; margin-top:5em; padding:1em 1.2em 0; grid-template-rows:51% 49% }
   #pages #page-guildwar .regatta-power { font-size:1.32em; flex-direction:column; align-items:flex-end; gap:.15em; line-height:1.55 }
   #pages #page-guildwar .regatta-deck:has(.regatta-power span + span) { margin-top:6em }

@@ -25,6 +25,7 @@ test('a single active event is visible without a toggle and account changes clos
   w.SAVE.captain.level=2;
   w.HarborAccess.sync();
   seven.hidden=false;
+  w.HarborAccess.groups();
   await new Promise(resolve=>setImmediate(resolve));
   assert.ok(!shelf.classList.contains('no-events') && shelf.classList.contains('single-row'));
   assert.equal(drawer.hidden,false);
@@ -33,6 +34,7 @@ test('a single active event is visible without a toggle and account changes clos
   assert.equal(drawer.hidden,true);
   assert.ok(!toggle.hasAttribute('data-unavailable'));
   drawer.hidden=false;
+  w.HarborAccess.groups();
   await new Promise(resolve=>setImmediate(resolve));
   assert.equal(toggle.getAttribute('aria-expanded'),'true');
   w.Store.sessionEpoch++;
@@ -51,6 +53,7 @@ test('Whale Market entrances unlock at captain level 90', async t=>{
   w.SAVE.captain.level=89;
   access.sync();
   doc.getElementById('app').append(caravan);
+  access.apply(caravan);
   await new Promise(resolve=>setImmediate(resolve));
   assert.equal(access.pageOpen('page-whale'),false);
   for (const entry of [home,directory,caravan]) assert.ok(entry.hasAttribute('data-unavailable'));
@@ -111,6 +114,7 @@ test('server thresholds also govern dynamic navigation, nested tools and account
   const box=doc.createElement('section');
   box.innerHTML='<button data-workshop-tab="sigil"></button><button data-feature="sigilRefine"></button><button data-bag-group="chips"></button>';
   doc.getElementById('app').append(box);
+  access.apply(box);
   await new Promise(resolve=>setImmediate(resolve));
   for(const level of [1,2,3,12,19,20,29,30,47,48,50,52,61,62,71,72,1]) {
     w.SAVE.captain.level=level;access.sync();

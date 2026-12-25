@@ -48,11 +48,15 @@ type GachaArenaLobby struct {
 }
 
 func closeGachaRoom(tx *gorm.DB, id, status string, deltas map[int]int) error {
+	return closeGachaRoomWithSettling(tx, id, status, false, deltas)
+}
+
+func closeGachaRoomWithSettling(tx *gorm.DB, id, status string, allowSettling bool, deltas map[int]int) error {
 	var room GachaArenaRoom
 	if err := tx.First(&room, "id = ?", id).Error; err != nil {
 		return err
 	}
-	if room.Status != "open" {
+	if room.Status != "open" && (!allowSettling || room.Status != "settling") {
 		return nil
 	}
 	var seats []GachaArenaSeat
@@ -61,7 +65,7 @@ func closeGachaRoom(tx *gorm.DB, id, status string, deltas map[int]int) error {
 	}
 	for i := range seats {
 		seat := &seats[i]
-		if seat.Status == "waiting" {
+		if seat.Status == "waiting" || (allowSettling && seat.Status == "settling") {
 			if err := refundGachaArenaSeat(tx, seat, status, deltas); err != nil {
 				return err
 			}
@@ -71,7 +75,7 @@ func closeGachaRoom(tx *gorm.DB, id, status string, deltas map[int]int) error {
 			}
 		}
 	}
-	return tx.Model(&room).Update("status", status).Error
+	return tx.Model(&room).Updates(map[string]any{"status": status, "match_id": ""}).Error
 }
 
 func gachaRoomView(tx *gorm.DB, userID int, room *GachaArenaRoom) (*GachaArenaRoomView, error) {
@@ -80,7 +84,7 @@ func gachaRoomView(tx *gorm.DB, userID int, room *GachaArenaRoom) (*GachaArenaRo
 	}
 	view := &GachaArenaRoomView{GachaArenaRoom: *room}
 	var seats []GachaArenaSeat
-	if err := tx.Where("room_id = ? AND status IN ?", room.ID, []string{"room", "waiting", "matched"}).Find(&seats).Error; err != nil {
+	if err := tx.Where("room_id = ? AND status IN ?", room.ID, []string{"room", "waiting", "settling", "matched"}).Find(&seats).Error; err != nil {
 		return nil, err
 	}
 	for _, seat := range seats {
@@ -106,7 +110,7 @@ func gachaRoomView(tx *gorm.DB, userID int, room *GachaArenaRoom) (*GachaArenaRo
 			view.GuestSquad = squad
 		}
 	}
-	if room.MatchID != "" {
+	if room.Status == "matched" && room.MatchID != "" {
 		var err error
 		view.Match, err = gachaArenaResult(tx, userID, room.MatchID)
 		if err != nil {
@@ -123,7 +127,9 @@ func applyGachaRoomAction(userID int, intent GachaActionIntent, now time.Time) (
 		return nil, err
 	}
 	result := &GachaActionResult{}
+	var plan *gachaArenaSettlingPlan
 	err = gachaArenaTransaction(func(tx *gorm.DB, deltas map[int]int) error {
+		plan = nil
 		player, state, err := loadGachaPlayer(tx, userID, now)
 		if err != nil {
 			return err
@@ -149,6 +155,9 @@ func applyGachaRoomAction(userID int, intent GachaActionIntent, now time.Time) (
 			if room.HostID != userID && room.GuestID != userID {
 				return ErrGachaIntent
 			}
+			if room.Status == "settling" {
+				return ErrGachaArenaWaiting
+			}
 			if err := closeGachaRoom(tx, room.ID, "cancelled", deltas); err != nil {
 				return err
 			}
@@ -161,7 +170,7 @@ func applyGachaRoomAction(userID int, intent GachaActionIntent, now time.Time) (
 			}
 			switch intent.Action {
 			case "room_create", "room_join":
-				if seat.Status == "waiting" || seat.Status == "room" {
+				if seat.Status == "waiting" || seat.Status == "room" || seat.Status == "settling" {
 					return ErrGachaArenaWaiting
 				}
 				power, err := GachaSquadPower(state)
@@ -243,13 +252,11 @@ func applyGachaRoomAction(userID int, intent GachaActionIntent, now time.Time) (
 					}
 				}
 				if other.Status == "waiting" {
-					if err := settleGachaArenaPair(tx, state, &seat, &other, now, deltas); err != nil {
+					plan, err = prepareGachaArenaSettling(tx, state, &seat, &other, &room, now)
+					if err != nil {
 						return err
 					}
-					room.Status, room.MatchID = "matched", seat.MatchID
-					if err := tx.Save(&room).Error; err != nil {
-						return err
-					}
+					return storeGachaPlayer(tx, player, state, now)
 				}
 			}
 		}
@@ -274,12 +281,25 @@ func applyGachaRoomAction(userID int, intent GachaActionIntent, now time.Time) (
 		result.Arena = result.Room.Match
 		return recordGachaAction(tx, userID, intent.RequestID, hash, result, now)
 	})
-	return result, err
+	if err != nil {
+		return nil, err
+	}
+	if plan != nil {
+		if err := finishGachaArenaSettling(plan, userID, intent.RequestID, hash, now, result); err != nil {
+			return nil, err
+		}
+	}
+	return result, nil
 }
 
 func GetGachaArenaRooms(userID int, now time.Time) (*GachaArenaLobby, error) {
 	if userID <= 0 {
 		return nil, ErrGachaIntent
+	}
+	if lobby, ok, err := getGachaArenaRoomsReadOnly(DB, userID, now); err != nil {
+		return nil, err
+	} else if ok {
+		return lobby, nil
 	}
 	lobby := &GachaArenaLobby{}
 	err := gachaArenaTransaction(func(tx *gorm.DB, deltas map[int]int) error {
@@ -306,6 +326,12 @@ func GetGachaArenaRooms(userID int, now time.Time) (*GachaArenaLobby, error) {
 					return err
 				}
 				room.Status = "expired"
+			} else if room.Status == "settling" && room.ExpireAt <= now.UnixMilli() {
+				if err := closeGachaRoomWithSettling(tx, room.ID, "expired", true, deltas); err != nil {
+					return err
+				}
+				room.Status = "expired"
+				room.MatchID = ""
 			}
 			var err error
 			lobby.Room, err = gachaRoomView(tx, userID, &room)
@@ -324,4 +350,47 @@ func GetGachaArenaRooms(userID int, now time.Time) (*GachaArenaLobby, error) {
 			Order("gacha_arena_rooms.created_at DESC").Limit(50).Find(&lobby.Rooms).Error
 	})
 	return lobby, err
+}
+
+func getGachaArenaRoomsReadOnly(db *gorm.DB, userID int, now time.Time) (*GachaArenaLobby, bool, error) {
+	lobby := &GachaArenaLobby{Rooms: []GachaArenaRoom{}}
+	var user User
+	if err := db.Select("id", "quota", "status").First(&user, userID).Error; err != nil {
+		return nil, false, err
+	}
+	if user.Status != common.UserStatusEnabled {
+		return nil, false, ErrGachaIntent
+	}
+	var seat GachaArenaSeat
+	if err := db.First(&seat, "user_id = ?", userID).Error; err != nil && !errors.Is(err, gorm.ErrRecordNotFound) {
+		return nil, false, err
+	}
+	lobby.Queued = seat.RoomID == "" && seat.Status == "waiting"
+	if seat.RoomID != "" {
+		var room GachaArenaRoom
+		if err := db.First(&room, "id = ?", seat.RoomID).Error; err != nil {
+			return nil, false, err
+		}
+		if room.Status == "open" && (room.ExpireAt <= now.UnixMilli() || !GachaArenaEnabled()) {
+			return nil, false, nil
+		}
+		if room.Status == "settling" && room.ExpireAt <= now.UnixMilli() {
+			return nil, false, nil
+		}
+		var err error
+		lobby.Room, err = gachaRoomView(db, userID, &room)
+		if err != nil {
+			return nil, false, err
+		}
+	}
+	lobby.Quota = user.Quota
+	if !GachaArenaEnabled() {
+		return lobby, true, nil
+	}
+	if err := db.Model(&GachaArenaRoom{}).Select("gacha_arena_rooms.*").Joins("JOIN users ON users.id = gacha_arena_rooms.host_id").
+		Where("gacha_arena_rooms.status = ? AND gacha_arena_rooms.guest_id = 0 AND gacha_arena_rooms.expire_at > ? AND users.status = ? AND users.deleted_at IS NULL", "open", now.UnixMilli(), common.UserStatusEnabled).
+		Order("gacha_arena_rooms.created_at DESC").Limit(50).Find(&lobby.Rooms).Error; err != nil {
+		return nil, false, err
+	}
+	return lobby, true, nil
 }

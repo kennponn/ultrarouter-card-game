@@ -16,9 +16,22 @@ function openHarborMail(tab = "inbox", selected = "") {
   nav("page-mail");
 }
 
+function harborMailGirlById(id) {
+  if (!id) return undefined;
+  if (typeof GIRLS_BY_ID !== "undefined") return GIRLS_BY_ID.get(id);
+  if (typeof GIRLS !== "undefined" && Array.isArray(GIRLS)) {
+    if (harborMailGirlById.src !== GIRLS) {
+      harborMailGirlById.src = GIRLS;
+      harborMailGirlById.map = new Map(GIRLS.map(girl => [girl.id, girl]));
+    }
+    return harborMailGirlById.map.get(id);
+  }
+  return undefined;
+}
+
 function harborMailName(id) {
   const known = {gold:"金币",stamina:"体力",token:"代币",multi:"双倍卡",permits:"招募券",marks:"契约印"};
-  if (id.startsWith("shard:")) return (GIRLS.find(girl => girl.id === id.slice(6))?.name || "伙伴")+"碎片";
+  if (id.startsWith("shard:")) return (harborMailGirlById(id.slice(6))?.name || "伙伴")+"碎片";
   return known[id] || Store.profile?.items?.items?.[id]?.name || MATS[id]?.name || id;
 }
 
@@ -147,6 +160,7 @@ function renderHarborMail() {
   body.querySelector("[data-mail-claim]")?.addEventListener("click", event => harborMailAction("mail_claim",{item_id:event.currentTarget.dataset.mailClaim}));
   body.querySelector("[data-mail-all]")?.addEventListener("click", () => harborMailAction("mail_all"));
   body.querySelector("[data-mail-clear]")?.addEventListener("click", () => harborMailAction("mail_delete_read"));
+  window.UI?.enhanceContainer?.(body);
   body.querySelector("[data-mail-sync]")?.addEventListener("click", () => harborMailAction("sync"));
   body.querySelector("[data-mail-code]")?.addEventListener("submit", event => {
     event.preventDefault();

@@ -84,8 +84,18 @@ func TestTowerFirstClearAndRankingRespectFloorThresholds(t *testing.T) {
 
 func TestTowerFinalRewardBudgetAndCurioChoiceShops(t *testing.T) {
 	for n, rank := range []int{1, 2, 3, 4, 11, 51, 101, 501} {
-		if got := towerReward(rank, 150)["limited_ticket"]; got != []int{10, 8, 6, 5, 4, 3, 2, 1}[n] {
-			t.Fatal("unexpected rank ticket budget", rank, got)
+		got := towerReward(rank, 150)
+		if got["limited_ticket"] != []int{10, 8, 6, 5, 4, 3, 2, 1}[n] {
+			t.Fatal("unexpected rank ticket budget", rank, got["limited_ticket"])
+		}
+		wantStones := []int{100, 30, 20, 15, 10, 4, 2, 1}[n]
+		for _, id := range []string{"gem_xp_3", "chip_xp_3", "curio_xp_3"} {
+			if got[id] != wantStones {
+				t.Fatal("unexpected rank stone budget", rank, id, got[id])
+			}
+		}
+		if got["gear_material_box"] != []int{150, 50, 30, 20, 10, 2, 1, 1}[n] {
+			t.Fatal("unexpected rank gear box budget", rank, got["gear_material_box"])
 		}
 	}
 	for _, item := range []struct {

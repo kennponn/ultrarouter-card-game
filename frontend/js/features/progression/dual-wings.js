@@ -29,13 +29,22 @@ function paintDualWings(){const node=document.getElementById('growth-dual');if(n
 function dualLocked(d){return d?.teams?.length===2&&d.phase<2;}
 function dualReady(d){return (d?.ready_at||0)<=Store.serverNow();}
 function dualQualified(id,rules){return !!id&&(SAVE.girls[id]?.level||0)>=rules.level&&(SAVE.girls[id]?.star||0)>=rules.stars;}
+function dualGirlById(id){
+  if(!id)return undefined;
+  if(typeof GIRLS_BY_ID!=='undefined')return GIRLS_BY_ID.get(id);
+  if(typeof GIRLS!=='undefined'&&Array.isArray(GIRLS)){
+    if(dualGirlById.src!==GIRLS){dualGirlById.src=GIRLS;dualGirlById.map=new Map(GIRLS.map(girl=>[girl.id,girl]));}
+    return dualGirlById.map.get(id);
+  }
+  return undefined;
+}
 function growthDualWingsMarkup(){
   rememberDualDraft();
   const d=dualContext(),tiers=Store.profile?.progression?.dual_tiers||[];
   if(!d||!tiers.length)return '';
   const owner=dualUI.owner=`dual-${Store.sessionEpoch}-${++dualViewSerial}`;
   const locked=d.teams?.length===2&&d.phase<2,ready=(d.ready_at||0)<=Store.serverNow(),enabled=Store.profile?.progression?.features?.dual!==false;
-  const names=ids=>ids.map(id=>esc(GIRLS.find(g=>g.id===id)?.name||id)).join('、');
+  const names=ids=>ids.map(id=>esc(dualGirlById(id)?.name||id)).join('、');
   const tier=tiers.find(t=>t.id===dualUI.tier)||tiers[0];
   const remaining=Math.max(0,Math.ceil(((d.ready_at||0)-Store.serverNow())/1000));
   const choices=d.candidates.map(m=>`<option value="${m}" ${m===dualUI.mechanic?'selected':''}>${dualNames[m]}</option>`).join('');

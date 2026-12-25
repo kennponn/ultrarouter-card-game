@@ -5,32 +5,145 @@
   "shard_slots": 4,
   "shard_amount": 5,
   "shard_limit": 4,
-  "shard_prices": {"B":500,"A":750,"R":1000,"S":1500,"SR":2500,"SSR":5000},
-  "coin_bands": [[50,10],[100,15],[150,20],[200,25],[300,35],[400,50],[500,70]],
-  "chest_pool": ["effort_stone","effort_advanced"],
-  "reinforcement_bands": [
-    {"min_floor":1,"tiers":[1]},
-    {"min_floor":75,"tiers":[1,2]},
-    {"min_floor":150,"tiers":[1,2,3]}
+  "shard_prices": {
+    "B": 500,
+    "A": 750,
+    "R": 1000,
+    "S": 1500,
+    "SR": 2500,
+    "SSR": 5000
+  },
+  "coin_bands": [
+    [50, 10],
+    [100, 15],
+    [150, 20],
+    [200, 25],
+    [300, 35],
+    [400, 50],
+    [500, 70]
   ],
-  "milestones": [50,100,150,200,250,300,350,400,450,500],
+  "chest_pool": ["effort_stone", "effort_advanced"],
+  "reinforcement_bands": [
+    { "min_floor": 1, "tiers": [1] },
+    { "min_floor": 75, "tiers": [1, 2] },
+    { "min_floor": 150, "tiers": [1, 2, 3] }
+  ],
+  "milestones": [50, 100, 150, 200, 250, 300, 350, 400, 450, 500],
   "rewards": [
-    {"max_rank":1,"tickets":10,"stones":300,"coins":6000,"rare":20},
-    {"max_rank":2,"tickets":8,"stones":220,"coins":4500,"rare":15},
-    {"max_rank":3,"tickets":6,"stones":170,"coins":3500,"rare":12},
-    {"max_rank":10,"tickets":5,"stones":120,"coins":2500,"rare":8},
-    {"max_rank":50,"tickets":4,"stones":90,"coins":1800,"rare":6},
-    {"max_rank":100,"tickets":3,"stones":60,"coins":1200,"rare":4},
-    {"max_rank":500,"tickets":2,"stones":40,"coins":800,"rare":2},
-    {"max_rank":0,"tickets":1,"stones":25,"coins":500,"rare":1}
+    {
+      "max_rank": 1,
+      "tickets": 10,
+      "stones": 100,
+      "boxes": 150,
+      "coins": 6000,
+      "rare": 20
+    },
+    {
+      "max_rank": 2,
+      "tickets": 8,
+      "stones": 30,
+      "boxes": 50,
+      "coins": 4500,
+      "rare": 15
+    },
+    {
+      "max_rank": 3,
+      "tickets": 6,
+      "stones": 20,
+      "boxes": 30,
+      "coins": 3500,
+      "rare": 12
+    },
+    {
+      "max_rank": 10,
+      "tickets": 5,
+      "stones": 15,
+      "boxes": 20,
+      "coins": 2500,
+      "rare": 8
+    },
+    {
+      "max_rank": 50,
+      "tickets": 4,
+      "stones": 10,
+      "boxes": 10,
+      "coins": 1800,
+      "rare": 6
+    },
+    {
+      "max_rank": 100,
+      "tickets": 3,
+      "stones": 4,
+      "boxes": 2,
+      "coins": 1200,
+      "rare": 4
+    },
+    {
+      "max_rank": 500,
+      "tickets": 2,
+      "stones": 2,
+      "boxes": 1,
+      "coins": 800,
+      "rare": 2
+    },
+    {
+      "max_rank": 0,
+      "tickets": 1,
+      "stones": 1,
+      "boxes": 1,
+      "coins": 500,
+      "rare": 1
+    }
   ],
   "offers": [
-    {"id":"tower_gem","resource":"gem_xp_3","amount":10,"price":500,"limit":30},
-    {"id":"tower_chip","resource":"chip_xp_3","amount":10,"price":500,"limit":30},
-    {"id":"tower_core","resource":"weapon_core","amount":5,"price":1500,"limit":10},
-    {"id":"tower_seal","resource":"break_seal","amount":10,"price":2000,"limit":10},
-    {"id":"tower_limited","resource":"limited_ticket","amount":1,"price":3000,"limit":5},
-    {"id":"tower_curio_orange","resource":"curio_choice_chest_orange","amount":1,"price":60000,"limit":1},
-    {"id":"tower_curio_red","resource":"curio_choice_chest_red","amount":1,"price":300000,"limit":1}
+    {
+      "id": "tower_gem",
+      "resource": "gem_xp_3",
+      "amount": 10,
+      "price": 500,
+      "limit": 30
+    },
+    {
+      "id": "tower_chip",
+      "resource": "chip_xp_3",
+      "amount": 10,
+      "price": 500,
+      "limit": 30
+    },
+    {
+      "id": "tower_core",
+      "resource": "weapon_core",
+      "amount": 5,
+      "price": 1500,
+      "limit": 10
+    },
+    {
+      "id": "tower_seal",
+      "resource": "break_seal",
+      "amount": 10,
+      "price": 2000,
+      "limit": 10
+    },
+    {
+      "id": "tower_limited",
+      "resource": "limited_ticket",
+      "amount": 1,
+      "price": 3000,
+      "limit": 5
+    },
+    {
+      "id": "tower_curio_orange",
+      "resource": "curio_choice_chest_orange",
+      "amount": 1,
+      "price": 60000,
+      "limit": 1
+    },
+    {
+      "id": "tower_curio_red",
+      "resource": "curio_choice_chest_red",
+      "amount": 1,
+      "price": 300000,
+      "limit": 1
+    }
   ]
 }

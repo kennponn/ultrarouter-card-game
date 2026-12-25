@@ -3094,7 +3094,7 @@ body:is([data-page="page-fleet"],[data-page="page-guildwar"]) #page-guildwar #gu
 body:is([data-page="page-fleet"],[data-page="page-guildwar"]) #page-guildwar #guildwar-report :is(p,small,h4,h5,summary) {color:inherit}
 body:is([data-page="page-fleet"],[data-page="page-guildwar"]) #page-guildwar #guildwar-report li {margin:8px 0}
 body:is([data-page="page-fleet"],[data-page="page-guildwar"]) :is(#page-fleet,#page-guildwar) .guildwar-stats {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-body:is([data-page="page-fleet"],[data-page="page-guildwar"]) :is(#page-fleet,#page-guildwar) :is(.war-slot-card,.bench-char-card) {touch-action:none}
+body:is([data-page="page-fleet"],[data-page="page-guildwar"]) :is(#page-fleet,#page-guildwar) :is(.war-slot-card,.bench-char-card) {touch-action:pan-y}
 body:is([data-page="page-fleet"],[data-page="page-guildwar"]) :is(#page-fleet,#page-guildwar) .formation-dragging {opacity:.45}
 body[data-page="page-fleet"] #page-fleet .fleet-war-task {
   display:flex; flex-wrap:wrap; align-items:center; gap:12px;

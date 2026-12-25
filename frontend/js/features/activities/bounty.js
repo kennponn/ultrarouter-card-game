@@ -60,7 +60,16 @@ function arenaImg(key, cls = "hud-art", alt = "") {
 }
 
 function bountyGirl(id) {
-  return GIRLS.find((g) => g.id === id) || null;
+  if (!id) return null;
+  if (typeof GIRLS_BY_ID !== "undefined") return GIRLS_BY_ID.get(id) || null;
+  if (typeof GIRLS !== "undefined" && Array.isArray(GIRLS)) {
+    if (bountyGirl.src !== GIRLS) {
+      bountyGirl.src = GIRLS;
+      bountyGirl.map = new Map(GIRLS.map(girl => [girl.id, girl]));
+    }
+    return bountyGirl.map.get(id) || null;
+  }
+  return null;
 }
 
 function bountyName(id) {
@@ -620,6 +629,7 @@ function bountyArenaBannerMarkup(v) {
         <span class="status-badge tone-${badge.tone}">${esc(badge.text)}</span>
         <span class="day-chip">${esc(v.day.day)} · 每日三队争霸</span>
         ${v.day.round ? `<span class="day-chip accent">当前第 ${v.day.round} 轮</span>` : ""}
+        <button type="button" class="rules-pill" data-bounty-refresh aria-label="刷新赛况">⟳ 刷新</button>
       </div>
       <p class="hero-countdown-line" data-bounty-countdown>${esc(bountyStatus(v))}</p>
       <div class="phase-stepper" aria-label="今日赛程阶段">
@@ -996,7 +1006,7 @@ function bountyWonMatch(match) {
 function bountyHistoryMarkup(history) {
   const list = history || [];
   if (!list.length) {
-    return '<div class="empty-stage-box">最近 30 天尚无已结束轮次战报，参与每日 20:00 赛事即可自动收录精彩回放！</div>';
+    return '<div class="empty-stage-box">最近 7 天尚无已结束轮次战报，参与每日 20:00 赛事即可自动收录精彩回放！</div>';
   }
   return list
     .map((m) => {
@@ -1055,7 +1065,7 @@ function bountyHistoryTabMarkup(v) {
         ${arenaImg("replay", "stage-title-icon")}
         <div>
           <h2>对决战报大厅</h2>
-          <p>收录最近 30 天全部轮次战绩，点击任意已进行局次即可进入实景动画回放</p>
+          <p>收录最近 7 天全部轮次战绩（超过 7 天自动清理），点击任意已进行局次即可进入实景动画回放</p>
         </div>
       </div>
       <div class="history-stats-pills">
@@ -1146,6 +1156,7 @@ function bountyOpenDialog(content) {
   const dialog = document.querySelector("#bounty-body .bounty-dialog");
   if (!dialog) return;
   dialog.innerHTML = content;
+  window.UI?.enhanceContainer?.(dialog);
   dialog.oncancel = () => { bountyUI.picker = null; bountyUI.confirmAction = null; };
   dialog.onclose = () => { if (!dialog.open && dialog.isConnected) { bountyUI.picker = null; bountyUI.confirmAction = null; } };
   if (!dialog.open) dialog.showModal();
@@ -1317,6 +1328,7 @@ function paintBounty() {
   body.onchange = bountyPickerFilter;
   body.oninput = bountyPickerFilter;
   bountyRosterFilter();
+  window.UI?.enhanceContainer?.(body);
 
   const newRoster = body.querySelector(".roster-grid");
   if (newRoster && prevRosterScroll) newRoster.scrollTop = prevRosterScroll;
@@ -1343,20 +1355,39 @@ function bountyTick() {
   if (
     bountyUI.epoch !== Store.sessionEpoch ||
     document.body.dataset.page !== "page-bounty" ||
+    document.hidden ||
     !bountyUI.view
   )
     return;
   const body = document.getElementById("bounty-body");
   const label = body?.querySelector("[data-bounty-countdown]");
-  if (label) label.textContent = bountyStatus(bountyUI.view);
+  const statusText = bountyStatus(bountyUI.view);
+  if (label && label.textContent !== statusText) label.textContent = statusText;
   if (!bountyEditable() || !bountyDraftCurrent()) {
     body
       ?.querySelectorAll(
         "[data-bounty-team],[data-bounty-edit],[data-bounty-swap],[data-bounty-save],[data-bounty-cancel],[data-bounty-auto],[data-bounty-rotate],[data-bounty-sort-team],[data-formation-reserve],[data-bounty-pick],[data-bounty-apply]",
       )
-      .forEach((el) => (el.disabled = true));
+      .forEach((el) => { if (!el.disabled) el.disabled = true; });
   }
-  bountyUI.clock = setTimeout(bountyTick, 500);
+  bountyUI.clock = setTimeout(bountyTick, 1000);
+}
+
+function bountyPollInterval(view = bountyUI.view) {
+  const now = Store.serverNow();
+  const status = view?.day?.status;
+  let base = 20000;
+  if (!view || status === "completed" || status === "settled") {
+    base = 30000;
+  } else if (
+    status === "locked" ||
+    now >= view.lock_at ||
+    now >= view.start ||
+    (status === "open" && now >= view.cutoff)
+  ) {
+    base = 8000;
+  }
+  return bountyUI.failures ? Math.min(60000, base * 2 ** bountyUI.failures) : base;
 }
 
 async function renderBounty(discardDraft = false) {
@@ -1405,7 +1436,7 @@ async function renderBounty(discardDraft = false) {
     try {
       const view = await Store.api(SITE.ep.bounty, "GET");
       if (!current()) return;
-      if (Store.applyState(view) === false) return;
+      if (view.save && Store.applyState(view) === false) return;
       bountyUI.failures = 0;
       const newDay = bountyUI.view?.day.day !== view.day.day;
       // Server time and save revisions advance on polls even while the bracket is unchanged.
@@ -1445,7 +1476,7 @@ async function renderBounty(discardDraft = false) {
           clearTimeout(bountyUI.timer);
           bountyUI.timer = setTimeout(
             renderBounty,
-            Math.min(30000, 5000 * 2 ** bountyUI.failures),
+            bountyPollInterval(),
           );
         }
       }
@@ -1512,8 +1543,9 @@ async function bountyClick(event) {
   }
   if (control.dataset.nav) return nav(control.dataset.nav);
   if (control.hasAttribute("data-bounty-back")) return navigateBackFromSubpage();
+  if (control.hasAttribute("data-bounty-refresh")) return renderBounty();
   if (control.hasAttribute('data-bounty-compare')) return previewBountyTeam(v, Number(control.dataset.bountyCompare));
-  if (control.hasAttribute("data-bounty-history")) return bountyOpenDialog(`${bountyDialogHeading("我的比赛记录", "最近 30 天")}<div class="modal-body match-list">${bountyHistoryMarkup(v.history)}</div>`);
+  if (control.hasAttribute("data-bounty-history")) return bountyOpenDialog(`${bountyDialogHeading("我的比赛记录", "最近 7 天")}<div class="modal-body match-list">${bountyHistoryMarkup(v.history)}</div>`);
   if (control.dataset.bountyShopFilter) { bountyUI.shopFilter = control.dataset.bountyShopFilter; paintBounty(); return; }
 
   if (control.dataset.bountyTab) {
@@ -1592,7 +1624,7 @@ async function bountyClick(event) {
       ${bountyDialogHeading("赏金竞技场 · 赛事规则", "三队博弈 · 每日自动赛程 · 离线无忧参赛")}
       <div class="modal-body rules-body">
         <div class="rule-card"><span>01</span><div><h3>报名与三队编排</h3><p>每日 19:30 截止报名并自动抽签，20:00 首轮开战。三队各 6 人，共 18 位互不重复的伙伴。培养或换装后，请在本轮锁阵前重新保存。</p></div></div>
-        <div class="rule-card"><span>02</span><div><h3>三局两胜 · 田忌赛马</h3><p>每轮按第 1/2/3 队顺序进行三局两胜对决，2:0 时第三局不进行。胜者自动抽签晋级下一轮直至决出冠军；人数为奇数时随机 1 位舰长轮空晋级。</p></div></div>
+        <div class="rule-card"><span>02</span><div><h3>三局两胜 · 田忌赛马</h3><p>每轮按第 1/2/3 队顺序进行三局两胜对决，2:0 时第三局不进行。单局达到 20 回合上限前未分胜负时，优先按全队剩余血量比例裁定胜负；战报默认保留最近 7 天，超期自动清理。</p></div></div>
         <div class="rule-card"><span>03</span><div><h3>赛前调阵与 30 秒锁阵</h3><p>每轮开战前 30 秒锁定当前阵容；锁阵前可查看对手三队配置并自由调换站位与队序。轮次间隔 ${Math.round((v.day.wait_seconds || 300) / 60)} 分钟，系统以最后成功保存的配置出战。</p></div></div>
         <div class="rule-card"><span>04</span><div><h3>段位赏金与商店刷新</h3><p>同轮淘汰者并列名次。当日比赛结束且到达 21:00 后通过邮件发放限定券、宝石抽卡券、芯片抽卡券与赏金币。赏金商店每周一 00:00 随机轮换 6 位伙伴的碎片，同时重置限购。</p></div></div>
       </div>
@@ -1715,10 +1747,10 @@ async function bountyClick(event) {
       const day = control.dataset.bountyDay;
       const round = control.dataset.bountyRound;
       const bout = control.dataset.bountyReplay;
-      const report = await Store.api(
-        `${SITE.ep.bountyReplay}?day=${encodeURIComponent(day)}&round=${round}&bout=${bout}`,
-        "GET",
-      );
+      const replayPath = `${SITE.ep.bountyReplay}?day=${encodeURIComponent(day)}&round=${round}&bout=${bout}`;
+      const report = await (typeof Store.fetchReplay === "function"
+        ? Store.fetchReplay(replayPath)
+        : Store.api(replayPath, "GET"));
       if (isCurrent()) {
         bountyCloseDialog();
         showActivityBattle(report, `bounty-${day}-${round}-${bout}`);

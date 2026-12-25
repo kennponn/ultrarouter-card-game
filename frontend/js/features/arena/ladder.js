@@ -1,9 +1,24 @@
 /* Ranked arena is an independent server-owned ladder; no E stake or local save. */
 let ladderData = null;
 let ladderSampledAt = 0;
+let lastLadderFetchAt = 0;
+let lastLadderEpoch = -1;
+let lastLadderMailSig = "";
+const LADDER_CACHE_TTL_MS = 15000;
 let ladderRecordFilter = "all";
 let ladderQuote = null;
 let ladderActionPending = false;
+
+function invalidateLadderCache() {
+  lastLadderFetchAt = 0;
+  lastLadderEpoch = -1;
+}
+
+function ladderMailSignature(data) {
+  return JSON.stringify((data?.mail || [])
+    .filter(item => item.delivered_at && !item.claimed)
+    .map(item => [item.day, item.kind, item.delivered_at]));
+}
 
 const ladderNow = () => ladderData ? ladderData.server_now + performance.now() - ladderSampledAt : Store.serverNow();
 const ladderTime = value => new Date(value).toLocaleString("zh-CN", {timeZone:"Asia/Shanghai", hour12:false});
@@ -48,33 +63,63 @@ function openLadderTicketShop() {
   openGameMarket("arena");
 }
 
-async function renderLadder() {
+async function renderLadder(force = false) {
   const epoch = Store.sessionEpoch, version = ++arenaQueueVersion;
   const tab = arenaTab;
   const current = () => Store.ready() && epoch === Store.sessionEpoch && version === arenaQueueVersion && document.body.dataset.page === "page-arena" && arenaTab === tab;
+  if (lastLadderEpoch !== epoch) {
+    lastLadderFetchAt = 0;
+    lastLadderMailSig = "";
+  }
+  const dayChanged = typeof Store.isDayChanged === "function" && Store.isDayChanged();
+  if (!force && ladderData && lastLadderEpoch === epoch && !dayChanged && Date.now() - lastLadderFetchAt < LADDER_CACHE_TTL_MS) {
+    paintLadderSummary(); renderTopbar(); paintLadder();
+    tickLadderClock();
+    return true;
+  }
   document.getElementById("arena-body").innerHTML = '<p class="social-empty" role="status">正在读取竞技排名与结算奖励…</p>';
   try {
     const data = await Store.api(SITE.ep.ladder, "GET");
     if (!current()) return;
-    // The ladder request may settle rewards and deliver mail. Read the resulting
-    // profile afterwards so the shared inbox badge includes that same delivery.
-    const profile = await Store.refresh();
-    if (!current()) return;
-    if (!profile) throw new Error("暂时无法同步游戏资料，请重试。");
+    const mailSig = ladderMailSignature(data);
+    const hasUndeliveredSync = mailSig !== "[]" && mailSig !== lastLadderMailSig;
+    if (hasUndeliveredSync) {
+      const profile = await Store.refresh();
+      if (!current()) return;
+      if (!profile) throw new Error("暂时无法同步游戏资料，请重试。");
+      lastLadderMailSig = mailSig;
+    } else if (mailSig === "[]") {
+      lastLadderMailSig = "";
+    }
     ladderData = data;
     ladderSampledAt = performance.now();
+    lastLadderFetchAt = Date.now();
+    lastLadderEpoch = epoch;
     paintLadderSummary(); renderTopbar(); paintLadder();
     tickLadderClock();
     return true;
   } catch (e) {
     if (!current()) return;
-    document.getElementById("arena-body").innerHTML = `<div class="social-empty"><p>${esc(e.message)}</p><button class="gbtn" onclick="renderArena()"><span>重新读取竞技场</span></button></div>`;
+    document.getElementById("arena-body").innerHTML = `<div class="social-empty"><p>${esc(e.message)}</p><button class="gbtn" onclick="renderArena(true)"><span>重新读取竞技场</span></button></div>`;
   }
+}
+
+function ladderGirlById(id) {
+  if (!id) return undefined;
+  if (typeof GIRLS_BY_ID !== 'undefined') return GIRLS_BY_ID.get(id);
+  if (typeof GIRLS !== 'undefined' && Array.isArray(GIRLS)) {
+    if (ladderGirlById.src !== GIRLS) {
+      ladderGirlById.src = GIRLS;
+      ladderGirlById.map = new Map(GIRLS.map(girl => [girl.id, girl]));
+    }
+    return ladderGirlById.map.get(id);
+  }
+  return undefined;
 }
 
 function paintLadderSummary() {
   const me = ladderData?.me, best = ladderBestRank();
-  const leader = GIRLS.find(g => g.id === (me?.squad?.[0]?.id || SAVE?.squad?.[0]));
+  const leader = ladderGirlById(me?.squad?.[0]?.id || SAVE?.squad?.[0]);
   document.getElementById('arena-summary').innerHTML = `
     <button class="duel-avatar" title="${esc(SITE_ACCOUNT?.name || '星霜旅人')} · 调整出战编队" onclick="openArenaFormation()">${leader ? `<img src="${leader.img}" alt="${esc(leader.name)}">` : '＋'}</button>
     <div>当前排名<b>${me ? `#${me.rank}` : ladderData ? '未报名' : '—'}</b></div>
@@ -93,7 +138,7 @@ function paintLadder() {
     <span><i class="duel-icon star"></i>今日免费 <b>${remaining} / ${limit}</b></span>
     <span>◷ 下次结算倒计时 <b data-ladder-time>—</b></span>
     ${remaining ? '' : `<button class="duel-pill" onclick="openLadderTicketShop()">挑战券 <b data-ladder-ticket-count>${attempt.tickets}</b> ＋</button>`}
-    <button class="duel-pill" onclick="renderArena()">⟳　${me ? '换一批' : '刷新'}</button></div>`;
+    <button class="duel-pill" onclick="renderArena(true)">⟳　${me ? '换一批' : '刷新'}</button></div>`;
   document.getElementById('arena-body').innerHTML = head + (!me ? `
     <section class="duel-paper ladder-welcome"><i class="duel-icon defend"></i><h3>加入星霜竞技场</h3>
       <p>报名后从榜尾开始挑战，当前编队将保存为防守阵容。</p>
@@ -130,7 +175,7 @@ function arenaPreviewAction(entry, ranked) {
   return entry.user_id === Store.authUserId ? 'openArenaFormation()' : `previewOpponent(${entry.user_id})`;
 }
 function arenaPlayerCard(entry, rank, ranked, challenge = false) {
-  const girl = GIRLS.find(g => g.id === entry.squad?.[0]?.id);
+  const girl = ladderGirlById(entry.squad?.[0]?.id);
   const state = challenge && ladderChallengeState();
   const name = esc(entry.name);
   return `<article class="duel-paper duel-card ${challenge ? 'ladder-opponent' : ''}">
@@ -161,7 +206,7 @@ function paintArenaBoard(board, ranked) {
     <nav class="duel-tabs">${arenaTabs([['ladder-board','⚔ 天梯排行'],['power','▥ 战力风云榜']])}</nav>
     <div class="duel-cards">${board.slice(0,3).map((entry,i) => arenaPlayerCard(entry, ranked ? entry.rank : i+1, ranked)).join('')}</div>
     <div class="duel-paper duel-board"><div><b>我的${ranked ? '天梯' : '战力'}排名 ${rank}</b>
-      <button class="duel-pill" aria-label="刷新榜单" onclick="renderArena()">⟳</button>
+      <button class="duel-pill" aria-label="刷新榜单" onclick="renderArena(true)">⟳</button>
       <button class="duel-pill" onclick="locateArenaRank()">⚑ 定位我的排名</button></div>
       <div class="duel-list">${rows.join('') || '暂时没有可展示的阵容。'}</div></div>`;
 }
@@ -272,6 +317,7 @@ async function ladderAction(action, fields = {}) {
   try {
     const result = await Store.mutate(action,fields);
     if (!result || epoch !== Store.sessionEpoch || !Store.ready()) return;
+    invalidateLadderCache();
     closeModal(true);
     renderTopbar();
     if (result.ladder) {
@@ -286,7 +332,7 @@ async function ladderAction(action, fields = {}) {
       const tier = ladderData?.best_rewards?.find(item => `best:${item.max_rank}` === fields.item_id);
       if (tier) { tier.claimed = true; tier.can_claim = false; }
     }
-    if (document.body.dataset.page === "page-arena" && arenaTab.startsWith("ladder")) await renderArena();
+    if (document.body.dataset.page === "page-arena" && arenaTab.startsWith("ladder")) await renderArena(true);
     if (epoch !== Store.sessionEpoch || !Store.ready()) return;
     if (action === "ladder_best_claim") toast((result.drops || []).join(" · ") || "历史名次奖励已直接到账");
     else if (action === "ladder_claim") toast("每日排名奖励已寄至邮箱");
@@ -331,7 +377,7 @@ function paintLadderRewards() {
   });
   const deliveries = mail.map(m => `<article class="ladder-mail"><b>${esc(m.day)} · 第 ${m.rank} 名</b>${ladderReward(m)}<span class="ladder-delivery-state">${m.claimed ? '已领取' : m.delivered_at ? '已寄至邮箱' : '待寄送 · 邮箱腾出空间后寄达'}</span></article>`);
   document.getElementById('arena-body').innerHTML = `<section class="duel-paper duel-prizes">
-    <header><i class="duel-icon star"></i>历史最高名次奖励 <small>历史最高 ${best ? `#${best}` : '—'}</small><button class="duel-pill" onclick="renderArena()">⟳　刷新</button></header>
+    <header><i class="duel-icon star"></i>历史最高名次奖励 <small>历史最高 ${best ? `#${best}` : '—'}</small><button class="duel-pill" onclick="renderArena(true)">⟳　刷新</button></header>
     <div class="ladder-best-tiers">${tiers.join('') || '暂无历史奖励'}</div>
     <div class="duel-delivery"><span>每日 21:00 排名奖励自动寄至邮箱</span><button class="duel-btn amber" onclick="openHarborMail()">✉　前往邮箱</button></div>
     <div class="duel-settlement">距离下次每日结算 <b data-ladder-time>—</b></div>
@@ -381,7 +427,8 @@ async function replayLadder(id) {
   if (!requireGame()) return;
   const epoch=Store.sessionEpoch;
   try {
-    const result=await Store.api(SITE.ep.ladderReplay+"?request_id="+encodeURIComponent(id),"GET");
+    const replayPath=SITE.ep.ladderReplay+"?request_id="+encodeURIComponent(id);
+    const result=await (typeof Store.fetchReplay==="function"?Store.fetchReplay(replayPath):Store.api(replayPath,"GET"));
     if (epoch===Store.sessionEpoch && Store.ready()) showArenaResult(result);
   } catch(e) { if (epoch===Store.sessionEpoch && Store.ready()) toast(e.message); }
 }

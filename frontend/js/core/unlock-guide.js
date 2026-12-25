@@ -142,6 +142,14 @@
     try { localStorage.setItem(storageKey(), JSON.stringify(record)); } catch (_) {}
   }
 
+  function activeGuide(rules) {
+    if (!record || !rules) return null;
+    const feature = record.queue.find(item => rules?.[item] && window.HarborAccess.feature(item) && available(item));
+    if (feature) return { feature, goal: null };
+    const goal = voyageGoal(rules);
+    return goal ? { feature: null, goal } : null;
+  }
+
   function sync() {
     const rules = Store.profile?.feature_levels;
     if (!Store.ready() || !rules || !Store.authUserId) return stop();
@@ -159,10 +167,12 @@
       record.level = level;
       save();
     }
-    if (record.queue.length || earlyVoyage(rules)) {
+    if (activeGuide(rules)) {
       watch();
       schedule();
-    } else if (panel) schedule();
+    } else {
+      clearView();
+    }
   }
 
   function earlyVoyage(rules) {
@@ -234,7 +244,11 @@
   function finish(key) {
     record.queue = record.queue.filter(item => item !== key);
     save();
-    panel.hidden = true;
+    if (!activeGuide(Store.profile?.feature_levels)) {
+      clearView();
+      return;
+    }
+    if (panel) panel.hidden = true;
     schedule();
   }
 
@@ -252,9 +266,9 @@
     frame = 0;
     if (!Store.ready() || account !== Store.authUserId) return stop();
     const rules = Store.profile?.feature_levels;
-    const feature = record.queue.find(item => rules?.[item] && window.HarborAccess.feature(item) && available(item));
-    const goal = feature ? null : voyageGoal(rules);
-    if (!feature && !goal) return clearView();
+    const current = activeGuide(rules);
+    if (!current) return clearView();
+    const { feature, goal } = current;
     const detail = goal && document.querySelector('#modal-mask:not(.hidden) [data-voy-detail]');
     const launch = detail && detail.dataset.voyDetail === goal.point.id ? detail.querySelector('[data-voy-start]') : null;
     if (paused(launch)) {
@@ -309,7 +323,11 @@
       }, () => {
         record.voyageSkipped = level;
         save();
-        panel.hidden = true;
+        if (!activeGuide(rules)) {
+          clearView();
+          return;
+        }
+        if (panel) panel.hidden = true;
         schedule();
       });
   }
@@ -334,5 +352,5 @@
     }, () => finish(key));
   }
 
-  window.UnlockGuide = {sync, stop};
+  window.UnlockGuide = {sync, stop, isObserving: () => Boolean(observer)};
 })();

@@ -76,6 +76,8 @@
     countdownTimer: 0,
     squadDraft: [],
     battle: null,
+    renderedDigest: "",
+    lastFetchedAt: 0,
   };
 
   function wbEsc(value) {
@@ -95,8 +97,19 @@
     return wbFmtNum(val);
   }
 
+  let wbGirlSource = null;
+  let wbGirlMap = new Map();
   function wbGirl(id) {
-    return (typeof GIRLS !== "undefined" && Array.isArray(GIRLS)) ? GIRLS.find(girl => girl.id === id) : null;
+    if (!id) return null;
+    if (typeof GIRLS_BY_ID !== "undefined") return GIRLS_BY_ID.get(id) || null;
+    if (typeof GIRLS !== "undefined" && Array.isArray(GIRLS)) {
+      if (wbGirlSource !== GIRLS) {
+        wbGirlSource = GIRLS;
+        wbGirlMap = new Map(GIRLS.map(girl => [girl.id, girl]));
+      }
+      return wbGirlMap.get(id) || null;
+    }
+    return null;
   }
 
   function wbGirlImg(id) {
@@ -159,10 +172,51 @@
     const claimable = view ? wbClaimableMilestones(view).length + (view.me?.can_claim_celebration ? 1 : 0) : 0;
     const remaining = view ? Math.max(0, (view.me?.max_attempts || 3) - (view.me?.attempts || 0)) : 0;
     const count = claimable > 0 ? claimable : (view && view.is_open_window ? remaining : 0);
+    const nextText = count > 0 ? String(count) : "";
+    const nextHidden = count <= 0;
     document.querySelectorAll("[data-world-boss-badge]").forEach(el => {
-      el.textContent = count > 0 ? String(count) : "";
-      el.hidden = count <= 0;
+      if (el.textContent !== nextText) el.textContent = nextText;
+      if (el.hidden !== nextHidden) el.hidden = nextHidden;
     });
+  }
+
+  function wbViewDigest(view) {
+    if (!view) return "";
+    const ranks = (view.leaderboard || view.top_ranks || view.ranks || view.rankings || []).map(row => [
+      row.rank,
+      row.user_id,
+      row.name,
+      row.total_damage,
+      row.best_damage,
+      row.share_pct,
+    ]);
+    return JSON.stringify([
+      view.level,
+      view.phase,
+      view.current_hp,
+      view.max_hp,
+      view.hp_percent,
+      view.is_open_window,
+      view.phantom_mode,
+      view.killed,
+      view.killer_name,
+      view.open_at,
+      view.close_at,
+      view.me?.attempts,
+      view.me?.max_attempts,
+      view.me?.total_damage,
+      view.me?.best_damage,
+      view.me?.can_claim_celebration,
+      view.me?.can_quick_chase,
+      view.me?.claimed_milestones,
+      wbCurrentSquad(),
+      ranks,
+    ]);
+  }
+
+  function stopWorldBossUpdates() {
+    clearTimeout(WB.countdownTimer);
+    WB.countdownTimer = 0;
   }
 
   async function refreshWorldBoss(silent = false) {
@@ -170,11 +224,16 @@
     const epoch = Store.sessionEpoch;
     const request = WB.loading = {};
     WB.error = '';
+    let shouldRender = true;
     try {
       const data = await Store.api(SITE.ep.worldBoss, 'GET');
       if (request !== WB.loading || epoch !== Store.sessionEpoch) return;
       if (!data?.me || !data.config) throw new Error('世界首领数据不完整');
+      const nextDigest = wbViewDigest(data);
+      const hasLobby = Boolean(document.querySelector('#worldboss-body .wb-lobby'));
+      shouldRender = !silent || !hasLobby || nextDigest !== WB.renderedDigest;
       WB.view = data;
+      WB.lastFetchedAt = Date.now();
     } catch (err) {
       if (request !== WB.loading || epoch !== Store.sessionEpoch) return;
       WB.error = err.message || '讨伐情报同步失败';
@@ -183,7 +242,10 @@
       if (request === WB.loading) {
         WB.loading = false;
         wbSyncBadges();
-        if (document.body.dataset.page === 'page-worldboss') renderWorldBoss();
+        if (document.body.dataset.page === 'page-worldboss') {
+          if (shouldRender) renderWorldBoss();
+          else if (WB.view && !document.hidden) wbStartCountdown();
+        }
       }
     }
   }
@@ -194,16 +256,28 @@
   }
 
   function wbStartCountdown() {
-    clearInterval(WB.countdownTimer);
+    stopWorldBossUpdates();
+    if (document.hidden || document.body.dataset.page !== 'page-worldboss' || !WB.view) return;
     let elapsed = 0;
-    WB.countdownTimer = setInterval(() => {
-      if (document.body.dataset.page !== 'page-worldboss' || !WB.view) return clearInterval(WB.countdownTimer);
+    const tick = () => {
+      if (document.hidden || document.body.dataset.page !== 'page-worldboss' || !WB.view) {
+        stopWorldBossUpdates();
+        return;
+      }
       const target = nextBoundary(WB.view);
       const clock = document.getElementById('wb-countdown-val');
-      if (clock) clock.textContent = wbFormatCountdown(target);
+      const formatted = wbFormatCountdown(target);
+      if (clock && clock.textContent !== formatted) clock.textContent = formatted;
       if (!WB.battle && !document.querySelector('#modal-mask:not(.hidden)') &&
-          (++elapsed >= 30 || (!WB.error && Store.serverNow() >= target))) refreshWorldBoss(true);
-    }, 1000);
+          (++elapsed >= 30 || (!WB.error && Store.serverNow() >= target))) {
+        elapsed = 0;
+        refreshWorldBoss(true);
+      }
+      if (!document.hidden && document.body.dataset.page === 'page-worldboss' && WB.view) {
+        WB.countdownTimer = setTimeout(tick, 1000);
+      }
+    };
+    WB.countdownTimer = setTimeout(tick, 1000);
   }
 
   const wbArt = name => `assets/ui/world-boss/${name}.webp`;
@@ -221,20 +295,96 @@
     const view = WB.view;
     const back = `<div class="wb-back"><button aria-label="返回" onclick="navigateBackFromSubpage()"><img src="${wbArt('back')}" alt=""></button>世界首领<button onclick="openWorldBossRulesModal()" aria-label="规则">?</button></div>`;
     if (!view) {
+      WB.renderedDigest = "";
+      WB.renderedStructure = "";
       container.innerHTML = `<div class="wb-lobby">${back}<div class="wb-wait">${WB.error ? `${wbEsc(WB.error)} <button class="wb-mini-btn" onclick="refreshWorldBoss()">重新同步</button>` : '正在读取讨伐情报…'}</div></div>`;
       return;
     }
+    const nextDigest = wbViewDigest(view);
     const me = view.me;
     const squad = wbCurrentSquad();
     const hp = Math.max(0, Math.min(100, Number(view.hp_percent)));
     const remaining = Math.max(0, me.max_attempts - me.attempts);
     const ready = view.is_open_window && remaining && squad.length;
     const rewards = wbClaimableMilestones(view).length;
+    const lobbyEl = container.querySelector('.wb-lobby');
+    const hasLobby = Boolean(lobbyEl && lobbyEl.querySelector('.wb-life'));
+    if (hasLobby && WB.renderedDigest === nextDigest) {
+      wbStartCountdown();
+      wbSyncBadges();
+      return;
+    }
+    const structureKey = JSON.stringify([
+      view.config?.boss?.name || '',
+      view.level,
+      squad.map(id => [id, SAVE?.girls?.[id]?.level || 0, SAVE?.girls?.[id]?.star || 0]),
+      wbSquadPower(squad),
+      Boolean(me.can_quick_chase && ready),
+    ]);
+    if (hasLobby && WB.renderedStructure === structureKey) {
+      WB.renderedDigest = nextDigest;
+      lobbyEl.classList.toggle('is-enraged', view.phase === 3);
+      const hpFill = lobbyEl.querySelector('.wb-hp-track i');
+      const hpWidth = `${hp}%`;
+      if (hpFill && hpFill.style.width !== hpWidth) hpFill.style.width = hpWidth;
+      const hpLabel = lobbyEl.querySelector('.wb-hp-track b');
+      const hpText = `${wbFmtNum(view.current_hp)} / ${wbFmtNum(view.max_hp)}　×${Math.ceil(hp)}`;
+      if (hpLabel && hpLabel.textContent !== hpText) hpLabel.textContent = hpText;
+      const phaseMarks = [100, 60, 20, 10];
+      lobbyEl.querySelectorAll('.wb-phase-line span').forEach((span, idx) => {
+        const lit = hp <= phaseMarks[idx];
+        if (span.classList.contains('lit') !== lit) span.classList.toggle('lit', lit);
+      });
+      const clockLabel = lobbyEl.querySelector('.wb-clock > span');
+      const expectedClockPrefix = view.is_open_window ? '讨伐剩余' : '距离开战';
+      if (clockLabel?.firstChild?.nodeType === 3 && clockLabel.firstChild.nodeValue !== expectedClockPrefix) {
+        clockLabel.firstChild.nodeValue = expectedClockPrefix;
+      }
+      const clockVal = document.getElementById('wb-countdown-val');
+      const formattedClock = wbFormatCountdown(nextBoundary(view));
+      if (clockVal && clockVal.textContent !== formattedClock) clockVal.textContent = formattedClock;
+      const topThree = lobbyEl.querySelector('.wb-top-three');
+      if (topThree) {
+        const nextTopHtml = (view.leaderboard || []).slice(0, 3).map(r => wbRank(r)).join('') || '<span>虚位以待<br>点击查看战功榜与赏格</span>';
+        if (topThree.dataset.topSig !== nextTopHtml) {
+          topThree.dataset.topSig = nextTopHtml;
+          topThree.innerHTML = nextTopHtml;
+        }
+      }
+      const msBtn = lobbyEl.querySelector('[data-wb-milestones-btn]');
+      if (msBtn) {
+        let sup = msBtn.querySelector('sup');
+        if (rewards > 0) {
+          if (!sup) { sup = document.createElement('sup'); msBtn.append(sup); }
+          if (sup.textContent !== String(rewards)) sup.textContent = String(rewards);
+        } else if (sup) {
+          sup.remove();
+        }
+      }
+      const fightBtn = lobbyEl.querySelector('.wb-fight');
+      if (fightBtn) {
+        const nextDisabled = !ready;
+        if (fightBtn.disabled !== nextDisabled) fightBtn.disabled = nextDisabled;
+        const fightText = view.phantom_mode ? '残影演武' : '出战讨伐';
+        if (fightBtn.firstChild?.nodeType === 3 && fightBtn.firstChild.nodeValue !== fightText) {
+          fightBtn.firstChild.nodeValue = fightText;
+        }
+        const small = fightBtn.querySelector('small');
+        const smallText = !squad.length ? '请先编队' : !view.is_open_window ? '未开放' : `(${remaining}/${me.max_attempts})`;
+        if (small && small.textContent !== smallText) small.textContent = smallText;
+      }
+      wbStartCountdown();
+      wbSyncBadges();
+      return;
+    }
+    WB.renderedDigest = nextDigest;
+    WB.renderedStructure = structureKey;
     const cards = Array.from({length:6}, (_,i) => {
       const id = squad[i], girl = wbGirl(id), own = SAVE.girls[id];
       if (!girl || !own) return '<span class="wb-squad-card">＋</span>';
       return `<span class="wb-squad-card"><img src="${wbEsc(wbGirlImg(id))}" alt="${wbEsc(girl.name)}"><small>${wbEsc(girl.rarity)}</small><b>Lv.${own.level}<br><em>${own.star > 6 ? '★ ×'+own.star : '★'.repeat(own.star)}</em></b></span>`;
     }).join('');
+    const topHtml = (view.leaderboard||[]).slice(0,3).map(r=>wbRank(r)).join('') || '<span>虚位以待<br>点击查看战功榜与赏格</span>';
     container.innerHTML = `<div class="wb-lobby ${view.phase === 3 ? 'is-enraged' : ''}">
       ${back}
       <div class="wb-life"><img src="${wbArt('dragon')}" alt=""><div>${wbEsc(view.config.boss.name)} <small>Lv.${view.level} 永劫灾厄</small></div>
@@ -245,7 +395,7 @@
       ${['left','core','right'].map((p,i)=>`<button class="wb-weakpoint" style="left:${[20,48,62][i]}%;top:${[32,42,58][i]}%" onclick="openWorldBossWeakpoint('${p}')" aria-label="${['蚀日星环','星骨核心','归墟钟骨'][i]}">✧</button>`).join('')}
       <aside class="wb-rank-panel wb-frame">
         <button data-wb-ranking-btn onclick="openWorldBossRankingModal()">✧　伤害排行榜　✧</button>
-        <button class="wb-top-three" onclick="openWorldBossRankingModal()">${(view.leaderboard||[]).slice(0,3).map(r=>wbRank(r)).join('') || '<span>虚位以待<br>点击查看战功榜与赏格</span>'}</button>
+        <button class="wb-top-three" onclick="openWorldBossRankingModal()">${topHtml}</button>
         <div class="wb-prizes">
           <button data-wb-milestones-btn onclick="openWorldBossRankingModal('milestones')"><img src="${wbArt('ranks')}" alt="">伤害奖励${rewards?`<sup>${rewards}</sup>`:''}</button>
           <button onclick="openWorldBossRankingModal('monument')"><img src="${wbArt('saber')}" alt="">击杀悬赏${me.can_claim_celebration?'<sup>!</sup>':''}</button>
@@ -258,6 +408,9 @@
         <button onclick="startWorldBossPractice()" ${squad.length?'':'disabled'}><img src="${wbArt('knight')}" alt="">战术模拟</button>
         <button onclick="openWorldBossSquadModal()"><img src="${wbArt('squad')}" alt="">编队</button></div>
       </div>`;
+    const topThreeEl = container.querySelector('.wb-top-three');
+    if (topThreeEl) topThreeEl.dataset.topSig = topHtml;
+    window.UI?.enhanceContainer?.(container);
     wbStartCountdown();
     wbSyncBadges();
   }
@@ -1049,13 +1202,27 @@
       </section>`;
   }
 
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) {
+      stopWorldBossUpdates();
+      return;
+    }
+    if (document.body.dataset.page === "page-worldboss" && WB.view) {
+      wbStartCountdown();
+      if (Date.now() - WB.lastFetchedAt >= 30000) refreshWorldBoss(true);
+    }
+  });
+
   window.resetWorldBoss = () => {
     WB.view = null;
     WB.loading = false;
+    WB.renderedDigest = "";
+    WB.lastFetchedAt = 0;
     if (WB.battle) closeWorldBossBattle();
-    clearInterval(WB.countdownTimer);
+    stopWorldBossUpdates();
     wbSyncBadges();
   };
+  window.stopWorldBossUpdates = stopWorldBossUpdates;
   window.renderWorldBoss = renderWorldBoss;
   window.refreshWorldBoss = refreshWorldBoss;
   window.openWorldBossWeakpoint = openWorldBossWeakpoint;

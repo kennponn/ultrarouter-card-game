@@ -287,10 +287,17 @@ func ApplyGachaAction(userID int, intent GachaActionIntent, now time.Time) (*Gac
 		return applyGachaQueueAction(userID, intent, now)
 	}
 	if strings.HasPrefix(intent.Action, "guild_") {
-		return applyGachaGuildAction(userID, intent, now)
+		res, err := applyGachaGuildAction(userID, intent, now)
+		if err == nil {
+			InvalidateGachaFleetCache()
+		}
+		return res, err
 	}
 	if strings.HasPrefix(intent.Action, "room_") {
 		return applyGachaRoomAction(userID, intent, now)
+	}
+	if intent.Action == "contract_preview" {
+		return applyGachaContractPreviewAction(userID, intent, now)
 	}
 	intent.RequestID = strings.ToLower(intent.RequestID)
 	hash, err := gachaIntentHash(intent)
@@ -300,8 +307,10 @@ func ApplyGachaAction(userID int, intent GachaActionIntent, now time.Time) (*Gac
 	result := &GachaActionResult{}
 	worldStarted := time.Now()
 	walletDelta := 0
+	powerChanged := false
 	err = gachaTransaction(func(tx *gorm.DB) error {
 		walletDelta = 0
+		powerChanged = false
 		if intent.Action == "dual_fight" {
 			// Freeze the ranking circle under the same gate as friend changes.
 			// Acquire it before the player row, matching all friend readers.
@@ -324,9 +333,11 @@ func ApplyGachaAction(userID int, intent GachaActionIntent, now time.Time) (*Gac
 			return ErrGachaCultivationLocked
 		}
 		goldBefore := state.Gold
+		powerBefore := player.Power
 		refundableBefore := whaleRefundable(state, intent)
 		investment := beginGachaCardSpend(state, intent)
 		sevenDaySnap := captureSevenDaySnap(state, intent)
+		markGachaPowerDirtyBeforeAction(state, intent)
 		switch intent.Action {
 		case "whale_start", "whale_sail", "whale_sell", "whale_abandon":
 			if err := applyWhale(state, intent, now); err != nil {
@@ -345,6 +356,9 @@ func ApplyGachaAction(userID int, intent GachaActionIntent, now time.Time) (*Gac
 				return err
 			}
 		case "online_claim":
+			if err := flushGachaPresenceForClaim(tx, player, now); err != nil {
+				return err
+			}
 			if err := claimOnlineReward(player, state, intent, result, now); err != nil {
 				return err
 			}
@@ -787,15 +801,26 @@ func ApplyGachaAction(userID int, intent GachaActionIntent, now time.Time) (*Gac
 		if err := recordGuildTrainingAction(state, intent.Action, now); err != nil {
 			return err
 		}
+		markGachaPowerDirtyForAction(state, intent)
 		if err := storeGachaPlayer(tx, player, state, now); err != nil {
 			return err
 		}
+		powerChanged = player.Power != powerBefore || state.LastPowerRecomputedCount() > 0
 		result.Save = state
 		result.Revision = player.Revision
 		return recordGachaAction(tx, userID, intent.RequestID, hash, result, now)
 	})
 	if err != nil {
 		return nil, err
+	}
+	if intent.Action == "progression_config" {
+		InvalidateGachaOptionsCache()
+	}
+	if isGachaWorldBossAction(intent.Action) {
+		InvalidateGachaWorldBossBoardCache()
+	}
+	if powerChanged || strings.HasPrefix(intent.Action, "arena_") {
+		InvalidateGachaSocialCache()
 	}
 	if walletDelta > 0 {
 		syncCreditUserQuotaCache(userID, walletDelta, "gacha voyage sweep")

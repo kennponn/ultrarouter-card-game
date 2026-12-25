@@ -123,6 +123,27 @@ async function interactions(page, viewport) {
     catch(error) { report.errors.push(`${viewport.width}/${label}: ${error.message}`); }
     finally { await page.evaluate(()=>{document.querySelectorAll('dialog[open]').forEach(d=>d.close());closeModal();closeGameDirectory();closeFleetRanking();hideItemTooltip();towerUI.mobilePrepOpen=false;document.querySelector('.tower-scene')?.classList.remove('is-prep-open');}); }
   };
+  await check('home-modal-text',async()=>{
+    await page.evaluate(()=>{
+      nav('page-home');
+      Store.profile.online={day:SAVE.daily.date,minutes:125,tiers:[{minutes:10,resources:{gold:50,mat_r:1}}]};
+      openOnlineRewards();
+    });
+    const readShadow = selector => page.locator(selector).evaluate(el=>getComputedStyle(el).textShadow);
+    for (const selector of ['#online-rewards > p:first-child b','.online-tier small','#online-rewards > p:last-child']) {
+      assert.equal(await readShadow(selector),'none',selector);
+    }
+    assert.notEqual(await readShadow('.harbor-reminders #home-online b'),'none');
+    assert.notEqual(await readShadow('.online-tier b'),'none');
+    await page.evaluate(()=>openRuleSheet('codex'));
+    assert.equal(await readShadow('.ui-rule-list li:first-child span'),'none');
+    await page.evaluate(()=>showModal('<h3>提示</h3><p>操作说明</p>'));
+    const [modal,base] = await page.locator('#modal-box .mb-scroll p').evaluate(el=>[el,document.body].map(node=>{
+      const {fontFamily,fontSize} = getComputedStyle(node);
+      return {fontFamily,fontSize};
+    }));
+    assert.deepEqual(modal,base,'generic modal text uses the base typography');
+  });
   await check('home-mascot-and-formation',async()=>{
     await page.evaluate(()=>{nav('page-home');document.getElementById('pages').scrollTop=0;});
     const before=await page.locator('#home-mascot-name').textContent();

@@ -20,6 +20,7 @@ type GachaTowerReward struct {
 	MaxRank int `json:"max_rank"`
 	Tickets int `json:"tickets"`
 	Stones  int `json:"stones"`
+	Boxes   int `json:"boxes"`
 	Coins   int `json:"coins"`
 	Rare    int `json:"rare"`
 }
@@ -67,6 +68,11 @@ var gachaTowerRules = func() GachaTowerRules {
 	for index, band := range rules.ReinforcementBands {
 		if band.MinFloor != []int{1, 75, 150}[index] || !slices.Equal(band.Tiers, []int{1, 2, 3}[:index+1]) {
 			panic("invalid tower reinforcement band")
+		}
+	}
+	for _, reward := range rules.Rewards {
+		if reward.Stones < 1 || reward.Boxes < 1 {
+			panic("invalid tower reward tier")
 		}
 	}
 	return rules
@@ -277,7 +283,7 @@ func towerReward(rank, floor int) map[string]int {
 	stoneTier := tiers[len(tiers)-1]
 	for _, r := range gachaTowerRules.Rewards {
 		if rank > 0 && (r.MaxRank == 0 || rank <= r.MaxRank) {
-			return map[string]int{"limited_ticket": r.Tickets, fmt.Sprintf("gem_xp_%d", stoneTier): r.Stones, fmt.Sprintf("chip_xp_%d", stoneTier): r.Stones, fmt.Sprintf("curio_xp_%d", stoneTier): r.Stones, "trial_coin": r.Coins, "weapon_core": r.Rare}
+			return map[string]int{"limited_ticket": r.Tickets, fmt.Sprintf("gem_xp_%d", stoneTier): r.Stones, fmt.Sprintf("chip_xp_%d", stoneTier): r.Stones, fmt.Sprintf("curio_xp_%d", stoneTier): r.Stones, "gear_material_box": r.Boxes, "trial_coin": r.Coins, "weapon_core": r.Rare}
 		}
 	}
 	return nil
@@ -577,18 +583,8 @@ func applyGachaTowerAction(userID int, in GachaActionIntent, now time.Time) (*Ga
 }
 func GetGachaTower(userID int, now time.Time) (*GachaTowerView, error) {
 	view := &GachaTowerView{Design: gachaTowerDesign, Board: []GachaTowerEntry{}, Rules: gachaTowerRules, ServerNow: now.UnixMilli(), NextSettlement: gachaLadderBoundary(now, 0).AddDate(0, 0, 1).UnixMilli()}
-	err := gachaTransaction(func(tx *gorm.DB) error {
+	buildView := func(tx *gorm.DB, p *GachaPlayer, s *GachaGameState) error {
 		view.Board, view.HistoryRewards, view.Rank, view.NextTrial = []GachaTowerEntry{}, nil, 0, nil
-		if err := settleGachaTower(tx, now); err != nil {
-			return err
-		}
-		p, s, err := loadGachaPlayer(tx, userID, now)
-		if err != nil {
-			return err
-		}
-		if err := syncGachaTower(s, now); err != nil {
-			return err
-		}
 		if err := tx.Where("cleared > ?", 0).Order("cleared DESC, reached_at ASC, user_id ASC").Limit(100).Find(&view.Board).Error; err != nil {
 			return err
 		}
@@ -607,11 +603,43 @@ func GetGachaTower(userID int, now time.Time) (*GachaTowerView, error) {
 			d := gachaTowerDesign.Floors[s.Tower.Cleared]
 			view.NextTrial = &d
 		}
+		view.Save, view.Revision = s, p.Revision
+		return nil
+	}
+
+	boundary := gachaLadderBoundary(now, 0)
+	var gate GachaCompetitionGate
+	gateErr := DB.Where("kind = ?", "tower").First(&gate).Error
+	if gateErr == nil && gate.Through >= boundary.UnixMilli() {
+		p, s, dirty, needsInit, err := loadGachaPlayerReadOnly(DB, userID, now)
+		if err != nil {
+			return nil, err
+		}
+		if !dirty && !needsInit && s.Tower != nil {
+			if err := buildView(DB, p, s); err != nil {
+				return nil, err
+			}
+			return view, nil
+		}
+	} else if gateErr != nil && !errors.Is(gateErr, gorm.ErrRecordNotFound) {
+		return nil, gateErr
+	}
+
+	err := gachaTransaction(func(tx *gorm.DB) error {
+		if err := settleGachaTower(tx, now); err != nil {
+			return err
+		}
+		p, s, err := loadGachaPlayer(tx, userID, now)
+		if err != nil {
+			return err
+		}
+		if err := syncGachaTower(s, now); err != nil {
+			return err
+		}
 		if err := storeGachaPlayer(tx, p, s, now); err != nil {
 			return err
 		}
-		view.Save, view.Revision = s, p.Revision
-		return nil
+		return buildView(tx, p, s)
 	})
 	if err != nil {
 		return nil, err

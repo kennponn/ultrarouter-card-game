@@ -72,7 +72,30 @@ test('saving invalidates an old read and fetches the confirmed friend state',asy
  const action=f.api.gameFriendAction('borrow',2,'c12');mutated({});await Promise.resolve();await Promise.resolve();
  replies[0]({...f.view,entries:[]});await Promise.resolve();await Promise.resolve();await Promise.resolve();
  assert.equal(applied.length,0,'pre-save read must not be applied');assert.equal(replies.length,2);
- replies[1]({...f.view,borrow_used:true});await Promise.all([old,action]);assert.equal(applied.length,1);assert.equal(applied[0].borrow_used,true);
+ replies[1]({...f.view,save:f.save,borrow_used:true});await Promise.all([old,action]);assert.equal(applied.length,1);assert.equal(applied[0].borrow_used,true);
+});
+test('opening friends default tab skips GET /social, loads recommendations on suggest tab with TTL, and tolerates missing save',async t=>{
+ const f=fixture(t);
+ const reads=[];
+ f.store.applyState=()=>{throw new Error('should not apply when save omitted');};
+ f.store.api=async url=>{
+  reads.push(url);
+  if(url==='/social')return {opponents:[{user_id:9,name:'星海旅人',squad:[{id:'c01'}]}]};
+  return f.view;
+ };
+ const dom=new JSDOM('<body><main></main></body>');t.after(()=>dom.window.close());
+ const ctx=vm.createContext({Store:f.store,SAVE:f.save,SITE:{ep:{friends:'/friends',dualFriends:'/dual',social:'/social'}},GIRLS:[{id:'c01',name:'剑士'},{id:'c12',name:'医师'}],document:dom.window.document,window:dom.window,showModal:s=>dom.window.document.querySelector('main').innerHTML=s,toast:()=>{},esc:s=>String(s)});
+ const api=vm.runInContext(fs.readFileSync('frontend/js/features/progression/friends.js','utf8')+';({openGameFriends})',ctx);
+ await api.openGameFriends();
+ assert.deepEqual(reads,['/friends']);
+ dom.window.document.querySelector('[data-friend-tab="suggest"]').click();
+ await new Promise(setImmediate);
+ assert.deepEqual(reads,['/friends','/social']);
+ assert.match(dom.window.document.body.textContent,/星海旅人/);
+ dom.window.document.querySelector('[data-friend-tab="list"]').click();
+ dom.window.document.querySelector('[data-friend-tab="suggest"]').click();
+ await new Promise(setImmediate);
+ assert.deepEqual(reads,['/friends','/social']);
 });
 test('new account controls stay busy when the old account mutation finishes',async t=>{
  const f=fixture(t);await f.api.openGameFriends();const replies=[];f.store.mutate=()=>new Promise(r=>replies.push(r));

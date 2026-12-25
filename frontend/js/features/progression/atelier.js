@@ -280,7 +280,7 @@ function atelierEmptySocket(tab, state) {
 }
 
 function atelierGrowthDossier(id, goal) {
-  const girl = GIRLS.find(entry => entry.id === id), own = SAVE.girls[id], rules = Store.profile.equipment;
+  const girl = GIRLS_BY_ID.get(id), own = SAVE.girls[id], rules = Store.profile.equipment;
   const stats = finalStats(id), milestones = typeof starMilestones === 'function' ? starMilestones(id) : [];
   const next = milestones.find(tier => !tier.active), bonds = typeof collectionBonds === 'function' ? collectionBonds(id) : [];
   const tabs = workshopTabKeys(), rank = Math.min(3,(own.awakening || 0)+1);

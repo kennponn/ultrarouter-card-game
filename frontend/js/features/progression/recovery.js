@@ -9,7 +9,7 @@ function recoveryTraits(item) {
     return [program, ...frequencies, ...modules].filter(Boolean).join(" · ");
   }
   if (item.curio) {
-    const bound = item.bound && GIRLS.find(card => card.id === item.bound)?.name;
+    const bound = item.bound && GIRLS_BY_ID.get(item.bound)?.name;
     const modules = item.modules.map(key => CURIO_STATS[key] || "待选模块");
     return [bound && `绑定 ${bound}`, ...modules].filter(Boolean).join(" · ");
   }

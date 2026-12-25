@@ -1,3 +1,15 @@
+function towerGirlById(id) {
+  if (!id) return undefined;
+  if (typeof GIRLS_BY_ID !== 'undefined') return GIRLS_BY_ID.get(id);
+  if (typeof GIRLS !== 'undefined' && Array.isArray(GIRLS)) {
+    if (towerGirlById.src !== GIRLS) {
+      towerGirlById.src = GIRLS;
+      towerGirlById.map = new Map(GIRLS.map(girl => [girl.id, girl]));
+    }
+    return towerGirlById.map.get(id);
+  }
+  return undefined;
+}
 const TOWER_ICONS = {
   history: 'assets/ui/module-replica/harbor/coffer.webp',
   loot: 'assets/ui/tower-v2/node-chest.webp',
@@ -135,7 +147,7 @@ function towerHistoryMarkup(view) {
 function towerRankMarkup(view) {
   const tiers = (view.rules.reinforcement_bands || []).filter(b => SAVE.tower.cleared >= b.min_floor).at(-1)?.tiers || [1], tier = tiers.at(-1);
   const rewards = view.rules.rewards || [], current = view.rank > 0 ? rewards.find(r => !r.max_rank || view.rank <= r.max_rank) : null;
-  const prizes = r => ({ limited_ticket: r.tickets, [`gem_xp_${tier}`]: r.stones, [`chip_xp_${tier}`]: r.stones, [`curio_xp_${tier}`]: r.stones, trial_coin: r.coins, weapon_core: r.rare });
+  const prizes = r => ({ limited_ticket: r.tickets, [`gem_xp_${tier}`]: r.stones, [`chip_xp_${tier}`]: r.stones, [`curio_xp_${tier}`]: r.stones, ...(r.boxes ? { gear_material_box: r.boxes } : {}), trial_coin: r.coins, weapon_core: r.rare });
   return `<div class="tower-rank-columns"><section class="tower-standings"><header class="tower-panel-summary">${towerArt('ranking', 'summary-ico')}<div><strong>${view.rank ? `当前第 ${view.rank} 名` : '尚未上榜'}</strong><p>每日 00:00（北京时间）<br>按本轮层数结算，奖励通过邮件发放</p></div></header><section class="tower-rank-current"><div class="rank-cur-head"><h4>当前名次预计结算奖励</h4><span class="rank-tier-chip">当前强化石档位：${['', '初级', '中级', '高级'][tier]}</span></div>${current ? towerLoot(prizes(current)) : '<p class="tower-panel-note">本轮通关至少 1 层后即可参与每日排名结算。</p>'}</section><h4>每日层数排行榜</h4><ol class="fleet-list tower-board-list">${view.board.map((e, i) => `<li class="fleet-row ${e.me ? 'is-me' : ''} ${i < 3 ? 'top-' + (i + 1) : ''}"><b class="rank-medal">${i + 1}</b><span class="rank-name">${esc(e.name)}${e.me ? '<em>我</em>' : ''}</span><strong class="rank-floor">${e.cleared} 层</strong></li>`).join('') || '<li>暂无通关记录</li>'}</ol></section><section class="tower-awards"><h4>名次奖励</h4><div class="tower-rank-rewards">${rewards.map((r, i) => {
     const low = i ? rewards[i - 1].max_rank + 1 : 1, label = !r.max_rank ? `第 ${low} 名及以后` : low === r.max_rank ? `第 ${low} 名` : `第 ${low}–${r.max_rank} 名`;
     return `<article class="tower-rank-tier ${r === current ? 'is-current' : ''}"><h5>${i<3?`<b>${i+1}</b>`:''}<span>${label}</span>${r === current ? '<small>当前档位</small>' : ''}</h5>${towerLoot(prizes(r))}</article>`;
@@ -150,7 +162,7 @@ function towerShopMarkup(view) {
   const offers = allOffers.filter(o => o.resource.startsWith('shard:') === shards);
   const balance = Number(SAVE.mats.trial_coin || 0);
   return `<header class="tower-panel-summary">${towerArt('shop', 'summary-ico')}<div><strong class="shop-balance-line">${towerArt('coin', 'inline-coin')}<span>${balance.toLocaleString('zh-CN')}</span><small>试炼币</small></strong><p>每周一 00:00（北京时间）轮换 4 位英雄碎片并重置全部限购</p></div></header><nav class="tower-shop-tabs" aria-label="试炼商品分类">${[['shards', `英雄碎片 (${shardCount})`], ['materials', `培养物资 (${matCount})`]].map(([id, label]) => `<button type="button" data-tower-shop-tab="${id}" aria-pressed="${towerUI.shopTab === id}">${label}</button>`).join('')}</nav>${shards ? '<p class="tower-panel-note">本周精选 4 位伙伴 · 每份含 5 枚碎片 · 每位限购 4 份</p>' : '<p class="tower-panel-note">培养物资与高阶奇物自选箱每周一补货，试炼币重置后永久保留。</p>'}<div class="tower-shop-grid">${offers.map(o => {
-    const girl = shards ? GIRLS.find(g => g.id === o.resource.slice(6)) : null, bought = t.bought[o.id] || 0, sold = bought >= o.limit, canAfford = balance >= o.price;
+    const girl = shards ? towerGirlById(o.resource.slice(6)) : null, bought = t.bought[o.id] || 0, sold = bought >= o.limit, canAfford = balance >= o.price;
     const pct = Math.min(100, Math.round((bought / Math.max(1, o.limit)) * 100));
     const btnLabel = sold ? '本周售罄' : `${o.price.toLocaleString('zh-CN')} 试炼币`;
     const max = Math.min(o.limit - bought, Math.floor(balance / o.price));
@@ -177,6 +189,7 @@ function towerOpenPanel(kind, { scrollTop } = {}) {
   const title = { history: '历史突破宝箱', ranking: '登塔排名与奖励', shop: '试炼商店' }[kind];
   dialog.innerHTML = `<header class="tower-panel-head"><div class="panel-head-title">${towerArt(kind, 'panel-head-ico')}<h3 id="tower-panel-title">${title}</h3></div><button type="button" data-tower-close aria-label="关闭${title}">✕</button></header><div class="tower-panel-scroll">${kind === 'history' ? towerHistoryMarkup(towerUI.view) : kind === 'ranking' ? towerRankMarkup(towerUI.view) : towerShopMarkup(towerUI.view)}</div>`;
   document.getElementById('tower-body').append(dialog); towerUI.panel = dialog;
+  window.UI?.enhanceContainer?.(dialog);
   dialog.addEventListener('close', () => { if (towerUI.panel === dialog) towerUI.panel = null; dialog.remove(); });
   dialog.onchange = event => {
     if (event.target.matches('[data-tower-quantity]')) towerUpdateQuantity(event.target);
@@ -248,7 +261,7 @@ function towerCommandDeckMarkup(view) {
     if (!id) {
       return `<button type="button" class="deck-hero-slot is-empty" ${!t.locked ? 'data-tower-edit' : 'disabled'} title="点击前往编队上阵"><span>+</span><small>${idx < 3 ? '前' : '后'}${idx + 1}</small></button>`;
     }
-    const g = GIRLS.find(x => x.id === id), own = girlsSnap[id];
+    const g = towerGirlById(id), own = girlsSnap[id];
     if (!g) return '';
     return `<div class="deck-hero-slot r-${esc(g.rarity)}" title="${esc(g.name)} Lv.${own?.level || 1}">
       <img src="${esc(g.img)}" alt="${esc(g.name)}" loading="lazy">
@@ -339,7 +352,7 @@ function towerCommandDeckMarkup(view) {
 function towerFoe(stage) {
   const id = stage?.team?.[0];
   if (/^m[0-9]+$/.test(id)) return `content/monsters/${id}/portrait.webp`;
-  return GIRLS.find(g=>g.id===id)?.img || TOWER_ICONS.record;
+  return towerGirlById(id)?.img || TOWER_ICONS.record;
 }
 
 function openTowerFormation() {
@@ -396,7 +409,7 @@ function towerMount() {
   towerScene.render({ progress: t.cleared, status: t.failed ? 'failed' : 'active' });
 }
 
-function towerResource(id) { return Store.profile?.items?.items?.[id]?.name || ({ gold: '金币', trial_coin: '试炼币', effort_stone: '普通努力值', effort_advanced: '高级努力值' })[id] || id; }
+function towerResource(id) { return Store.profile?.items?.items?.[id]?.name || ({ gold: '金币', trial_coin: '试炼币', effort_stone: '普通努力值', effort_advanced: '高级努力值', gear_material_box: '装备强化随机礼包' })[id] || id; }
 function towerRewardRulesMarkup(rules) {
   const bands = rules.reinforcement_bands || [];
   return `<p data-tower-reward-rules>${bands.map((band, index) => `${band.min_floor}–${bands[index + 1] ? bands[index + 1].min_floor - 1 : rules.floors} 层：${band.tiers.map(tier => ['', '初级', '中级', '高级'][tier]).join('、')}`).join('；')}万能芯片／宝石／奇物强化石。五层宝箱还可能出现普通努力值或高级努力值，首次突破奖励同时包含两种努力值。</p>`;
@@ -409,7 +422,7 @@ function towerMarkup(view) { return towerSceneMarkup(view); }
 function paintTower() {
   const body = document.getElementById('tower-body'), panel = towerUI.panel;
   const kind = panel?.isConnected && panel.open ? panel.dataset.kind : null, scrollTop = panel?.querySelector('.tower-panel-scroll')?.scrollTop;
-  towerUI.panel = null; body.innerHTML = towerMarkup(towerUI.view); body.onclick = towerClick; towerMount();
+  towerUI.panel = null; body.innerHTML = towerMarkup(towerUI.view); body.onclick = towerClick; towerMount(); window.UI?.enhanceContainer?.(body);
   if (kind) towerOpenPanel(kind, { scrollTop });
 }
 async function renderTower() {
@@ -424,7 +437,8 @@ async function renderTower() {
   try {
     const view = await Store.api(SITE.ep.tower, 'GET');
     if (epoch !== Store.sessionEpoch || request !== towerUI.request || document.body.dataset.page !== 'page-tower') return;
-    Store.applyState(view); towerUI.view = view; paintTower(); renderTopbar();
+    if (view.save) Store.applyState(view);
+    towerUI.view = view; paintTower(); renderTopbar();
   } catch (e) {
     if (epoch === Store.sessionEpoch && request === towerUI.request && document.body.dataset.page === 'page-tower') {
       if (towerUI.view) paintTower(); else body.innerHTML = '<div class="tower-loading">暂未取得试炼记录，请重新进入。</div>';
@@ -449,17 +463,24 @@ async function executeTowerAction(action, count, item) {
   const epoch = Store.sessionEpoch;
   towerUI.busy = true;
   document.querySelectorAll('#tower-body [data-tower-action],#tower-body [data-tower-confirm]').forEach(b => { b.disabled = true; });
+  let needsViewFetch = true;
   try {
     const result = await Store.mutate(action, fields);
     if (epoch !== Store.sessionEpoch || !Store.ready() || !result || document.body.dataset.page !== 'page-tower') return;
     if (result.activity_battle) { return showActivityBattle(result.activity_battle, result.save?.tower?.last_battle_id); }
     toast(result.drops?.join(' · ') || '试炼进度已更新');
+    if (towerUI.view && ['tower_shop', 'tower_claim', 'tower_chest'].includes(action)) {
+      needsViewFetch = false;
+    }
   } catch(error) {
     if(epoch===Store.sessionEpoch&&document.body.dataset.page==='page-tower')toast(error.message||'试炼操作未完成，请重试');
   } finally {
     if (epoch === Store.sessionEpoch) {
       towerUI.busy = false;
-      if (document.body.dataset.page === 'page-tower') await renderTower();
+      if (document.body.dataset.page === 'page-tower') {
+        if (needsViewFetch) await renderTower();
+        else { paintTower(); renderTopbar(); }
+      }
     }
   }
 }
@@ -554,5 +575,5 @@ function leaveActivityReplay(){
 }
 async function replayActivityBattle(id){
   const epoch=Store.sessionEpoch;
-  try{const receipt=await Store.api(SITE.ep.activityReplay+'?request_id='+encodeURIComponent(id),'GET');if(epoch===Store.sessionEpoch)showActivityBattle(receipt,id);}catch(e){toast(e.message);}
+  try{const replayPath=SITE.ep.activityReplay+'?request_id='+encodeURIComponent(id);const receipt=await (typeof Store.fetchReplay==='function'?Store.fetchReplay(replayPath):Store.api(replayPath,'GET'));if(epoch===Store.sessionEpoch)showActivityBattle(receipt,id);}catch(e){toast(e.message);}
 }

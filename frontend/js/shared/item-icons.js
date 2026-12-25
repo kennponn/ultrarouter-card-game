@@ -9,6 +9,18 @@ function itemCanonicalID(id) {
   id = String(id || '');
   return ({contract_mark:'marks',guild_coins:'guild_coin'})[id] || id.replace(/^shards:/,'shard:').replace(/^evidence:/,'');
 }
+function itemGirlById(id) {
+  if (!id) return null;
+  if (typeof GIRLS_BY_ID !== 'undefined') return GIRLS_BY_ID.get(id) || null;
+  if (typeof GIRLS !== 'undefined' && Array.isArray(GIRLS)) {
+    if (itemGirlById.src !== GIRLS) {
+      itemGirlById.src = GIRLS;
+      itemGirlById.map = new Map(GIRLS.map(girl => [girl.id, girl]));
+    }
+    return itemGirlById.map.get(id) || null;
+  }
+  return null;
+}
 function itemIDByName(name) {
   const text = String(name || '').trim();
   if (ITEM_NAME_ALIASES[text]) return ITEM_NAME_ALIASES[text];
@@ -29,7 +41,7 @@ function itemInfo(rawID, options = {}) {
   const item = {...(typeof MATS !== 'undefined' ? MATS[base] : {}),...ITEM_ICON_DATA.items[base],...profile.items?.items?.[base]};
   let quality = options.quality || identity?.quality || item.quality || 'white';
   let position = options.position || identity?.position || (/_(\d)$/.exec(base)?.[1] && item.icon === 'chip' ? Number(base.at(-1)) : 0);
-  const shard = id.startsWith('shard:') && (typeof GIRLS !== 'undefined' ? GIRLS.find(g => g.id === id.slice(6)) : null);
+  const shard = id.startsWith('shard:') ? itemGirlById(id.slice(6)) : null;
   if (shard) {
     name ||= `${shard.name}碎片`; quality = options.quality || ({B:'white',A:'green',R:'blue',S:'green',SR:'purple',SSR:'gold'})[shard.rarity] || 'white';
     extra.push(`用于合成、升星与角色觉醒 · ${shard.rarity}`,`持有 ${SAVE?.girls?.[shard.id]?.shards || 0}`);
@@ -49,7 +61,7 @@ function itemInfo(rawID, options = {}) {
     extra.push(...(template.effects || []).map(e => `${identity.grade >= e.tier && (template.seal !== 'wax' || identity.open) ? '已激活' : '未激活'}：${curioEffectText(e)}`));
     if (template.cost_kind) extra.push(`触发代价：${({hp:'生命',rage:'怒气',benefit_loss:'增益折损'})[template.cost_kind] || template.cost_kind} ${template.cost}${template.cost_kind==='rage'?'':'%'}`);
     extra.push(`${CURIO_SEALS[template.seal]}${template.seal === 'wax' ? identity.open ? ' · 已启封' : ' · 封存中' : ''}`);
-    if (identity.bound) extra.push(`已绑定：${GIRLS.find(g => g.id === identity.bound)?.name || identity.bound}`);
+    if (identity.bound) extra.push(`已绑定：${itemGirlById(identity.bound)?.name || identity.bound}`);
   } else if (identity && typeof refinementItem === 'function' && ['gem','chip'].includes(item.category)) {
     const refined = refinementItem(item.category === 'gem' ? 'gems' : 'chips',id);
     if (refined) {
@@ -119,12 +131,26 @@ function renderItemTopbar() {
       parent.querySelector(':scope > .ui-art,:scope > .res-ic-img')?.remove();
       if(icon)icon.remove();parent.insertAdjacentHTML('afterbegin',itemIcon(id));
     }
-    parent.dataset.itemTip=id;parent.dataset.itemDetail=parent.title || `${itemInfo(id).name} ${value.textContent}`;
-    parent.removeAttribute('title');
-    if(!parent.matches('button'))parent.tabIndex=0;
+    if(parent.dataset.itemTip!==id)parent.dataset.itemTip=id;
+    if(parent.title){
+      if(parent.dataset.itemDetail!==parent.title)parent.dataset.itemDetail=parent.title;
+      parent.removeAttribute('title');
+    } else if(!parent.dataset.itemDetail){
+      parent.dataset.itemDetail=`${itemInfo(id).name} ${value.textContent}`;
+    }
+    if(!parent.matches('button') && parent.tabIndex!==0)parent.tabIndex=0;
   }
-  const sub=document.getElementById('subpage-currency-label'),id=itemIDByName(sub?.textContent);
-  if(sub&&id){sub.innerHTML=itemIcon(id);sub.dataset.itemLabel=id;}
+  const sub=document.getElementById('subpage-currency-label');
+  if(sub){
+    const sourceName=sub.dataset.currencyName || sub.textContent;
+    const id=itemIDByName(sourceName);
+    if(id && (sub.dataset.itemLabel!==id || !sub.querySelector(':scope > .item-icon'))){
+      sub.innerHTML=itemIcon(id);
+      sub.dataset.itemLabel=id;
+    } else if(!id && sub.dataset.itemLabel){
+      delete sub.dataset.itemLabel;
+    }
+  }
 }
 
 /* One tooltip, delegated events, no inline handlers and no per-tile listeners. */
@@ -229,9 +255,12 @@ function decorateItemFrames(root) {
     if (frame.matches('.tr-grade-tag')) continue;
     const quality = frame.dataset.breakQuality;
     if (!ITEM_ICON_DATA.frames.includes(quality)) continue;
-    frame.classList.add('item-card-frame');
-    frame.style.setProperty('--break-frame',ITEM_QUALITY_COLORS[quality]);
-    frame.style.setProperty('--card-border-image',`url('${new URL(`assets/ui/items/frame-${quality}.webp`,document.baseURI).href}')`);
+    if (frame.dataset.itemFrameQuality !== quality) {
+      frame.dataset.itemFrameQuality = quality;
+      frame.classList.add('item-card-frame');
+      frame.style.setProperty('--break-frame',ITEM_QUALITY_COLORS[quality]);
+      frame.style.setProperty('--card-border-image',`url('${new URL(`assets/ui/items/frame-${quality}.webp`,document.baseURI).href}')`);
+    }
     let overlay = frame.querySelector(':scope > .item-card-border');
     if (!overlay) { overlay=document.createElement('span'); overlay.className='item-card-border'; overlay.setAttribute('aria-hidden','true'); frame.append(overlay); }
     // Star prestige and awakening are separate from breakthrough color.
@@ -247,6 +276,7 @@ function decorateItemFrames(root) {
   }
 }
 function enhanceItemUI(root = document.body) {
+  if (itemTooltipTarget && !itemTooltipTarget.isConnected) hideItemTooltip();
   if (!root?.querySelectorAll || root.closest?.('.item-tooltip')) return;
   const tiles = [...root.querySelectorAll(ITEM_TILE_SELECTOR)];
   if (root.matches?.(ITEM_TILE_SELECTOR)) tiles.unshift(root);
@@ -282,6 +312,8 @@ function compactItemText(root) {
   const regions=[...root.querySelectorAll(ITEM_TEXT_REGIONS)];if(root.matches?.(ITEM_TEXT_REGIONS))regions.unshift(root);
   for(const region of regions){
     if(region.closest('.item-tooltip,[data-item-compact],.item-token,.item-icon'))continue;
+    const rawText = region.textContent;
+    if(region.dataset.itemTextSig===rawText)continue;
     const walker=document.createTreeWalker(region,NodeFilter.SHOW_TEXT),nodes=[];
     while(walker.nextNode())nodes.push(walker.currentNode);
     for(const node of nodes){
@@ -296,6 +328,7 @@ function compactItemText(root) {
         template.innerHTML=itemToken(id,match[2]);fragment.append(template.content);offset=match.index+match[0].length;}
       fragment.append(text.slice(offset));node.replaceWith(fragment);
     }
+    region.dataset.itemTextSig=region.textContent;
   }
 }
 function initItemIcons() {
@@ -329,23 +362,10 @@ function initItemIcons() {
     if(target){ delete target.dataset.itemTouchInspect; event.preventDefault();event.stopImmediatePropagation(); }
   },true);
   window.addEventListener('resize',hideItemTooltip);
-  document.addEventListener('scroll',event => {if(!itemTooltip?.contains(event.target) && itemTooltipTarget)positionItemTooltip();},true);
-  const pending=new Set();let scheduled=false;
-  const observer=new MutationObserver(records => {
-    for(const record of records){
-      if(record.type==='attributes'){pending.add(record.target);continue;}
-      for(const node of record.addedNodes){
-        if(node.nodeType===1 && !node.closest('.item-tooltip') && !node.matches('.item-card-border,.item-card-states'))pending.add(node);
-        else if(node.nodeType===3 && record.target.nodeType===1 && record.target.matches(ITEM_TEXT_REGIONS))pending.add(record.target);
-      }
-    }
-    if(itemTooltipTarget && !itemTooltipTarget.isConnected)hideItemTooltip();
-    if(scheduled || !pending.size)return;scheduled=true;
-    queueMicrotask(()=>{scheduled=false;const nodes=[...pending];pending.clear();for(const node of nodes)if(node.isConnected && !nodes.some(parent=>parent!==node&&parent.contains(node)))enhanceItemUI(node);});
-  });
-  observer.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['data-break-quality','data-break-plus','data-card-stars','data-awakening']});
+  document.addEventListener('scroll',event => {if(!itemTooltip?.contains(event.target) && itemTooltipTarget)positionItemTooltip();},{capture:true,passive:true});
   enhanceItemUI();
 }
+window.ItemIcons = { enhance: enhanceItemUI, renderTopbar: renderItemTopbar, hideTooltip: hideItemTooltip, info: itemInfo, icon: itemIcon, token: itemToken };
 function itemTooltipAnchor(element) {
   if (element.closest?.('[data-no-item-tooltip]')) return null;
   if (typeof formationSourceSelector !== 'undefined' && element.closest?.(formationSourceSelector)) return null;

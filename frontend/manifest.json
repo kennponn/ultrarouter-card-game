@@ -78,6 +78,7 @@
     "frontend/js/core/image-cache.js",
     "frontend/js/core/viewport.js",
     "frontend/js/core/config.js",
+    "frontend/js/core/idb-cache.js",
     "frontend/js/core/store.js",
     "frontend/js/data/data.js",
     "frontend/js/data/migration.js",

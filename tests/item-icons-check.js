@@ -46,7 +46,7 @@ test('all static items resolve to generated assets and every card/artifact quali
 });
 test('material shelves show the use in a compact, escaped tooltip',async t=>{
   const f=await fixture(t);f.state.mats.forge_ore=123;
-  const body=f.doc.querySelector('#bag-body');body.innerHTML=f.api.atelierMaterialShelf('workshop');await f.flush();
+  const body=f.doc.querySelector('#bag-body');body.innerHTML=f.api.atelierMaterialShelf('workshop');f.api.enhanceItemUI(body);await f.flush();
   const tile=body.querySelector('[data-bag-material="forge_ore"]');
   assert.equal(tile.dataset.itemCompact,'true');assert.equal(tile.querySelector('.item-tile-count').textContent,'123');
   assert.ok(tile.querySelector('.at-item-notes.item-long-description'));
@@ -55,7 +55,7 @@ test('material shelves show the use in a compact, escaped tooltip',async t=>{
   f.doc.dispatchEvent(new f.dom.window.KeyboardEvent('keydown',{key:'Escape',bubbles:true}));assert.equal(tip.hidden,true);
   tile.dataset.itemName='<img src=x onerror=alert(1)>';tile.dataset.itemDetail='<script>bad()</script>';f.api.showItemTooltip(tile);
   assert.equal(tip.querySelector('script,img'),null);assert.match(tip.textContent,/<script>bad/);
-  tile.remove();await f.flush();assert.equal(tip.hidden,true,'removed targets close their tooltip');
+  tile.remove();f.api.enhanceItemUI(body);await f.flush();assert.equal(tip.hidden,true,'removed targets close their tooltip');
   assert.equal(f.errors.length,0);
 });
 test('dynamic gem/chip/curio icons retain actual level, quality and current effects',async t=>{
@@ -70,7 +70,7 @@ test('dynamic gem/chip/curio icons retain actual level, quality and current effe
     const key=f.api.curioKey({template:id,quality:'white',level:1,rank:1,xp:0,modules:[],candidates:[]});
     const info=f.api.itemInfo(key);assert.equal(info.sprite,'curio_'+id);assert.equal(info.name,template.name);assert.match(info.detail,/未激活/);
   }
-  f.state.gem_inventory[gemKey]=2;f.api.setTab('gems');f.doc.querySelector('#bag-body').innerHTML=f.api.workshopBagBody();await f.flush();
+  f.state.gem_inventory[gemKey]=2;f.api.setTab('gems');const bagBody=f.doc.querySelector('#bag-body');bagBody.innerHTML=f.api.workshopBagBody();f.api.enhanceItemUI(bagBody);await f.flush();
   const tile=[...f.doc.querySelectorAll('[data-bag-item]')].find(el=>el.dataset.bagItem===gemKey);assert.ok(tile);assert.equal(tile.dataset.itemCompact,'true');
   f.api.showItemTooltip(tile);assert.match(f.doc.querySelector('#item-hover-details').textContent,/150/);
   assert.equal(f.errors.length,0);
@@ -82,7 +82,7 @@ test('all ten breakthrough frames update in place, with independent star and awa
     own.training.grade=n;slot.innerHTML='<img alt="">';
     const template=f.doc.createElement('div');template.innerHTML=`<div ${f.api.trainingFrame(own)}></div>`;
     for(const attr of template.firstElementChild.attributes)slot.setAttribute(attr.name,attr.value);
-    await f.flush();
+    f.api.enhanceItemUI(slot);await f.flush();
     assert.equal(slot.querySelectorAll(':scope > .item-card-border').length,1);
     assert.ok(slot.style.getPropertyValue('--card-border-image').includes(`frame-${grade.id}.webp`));
     assert.equal(slot.querySelectorAll('.item-card-states img').length,2);
@@ -104,9 +104,9 @@ test('shop prices, mail quantities and actions survive compaction; focus and tou
 test('same-name currencies retain their identity and strengthening keeps equipment stats visible',async t=>{
   const f=await fixture(t),root=f.doc.createElement('div');f.doc.body.append(root);
   root.innerHTML='<section class="hero-workshop" data-tab="gems"><div class="ws-actions">重铸 · 星屑 20</div></section><div class="mat-line">星屑 10</div>';
-  await f.flush();assert.equal(root.querySelector('.ws-actions .item-icon').dataset.itemId,'gem_dust');assert.equal(root.querySelector('.mat-line .item-icon').dataset.itemId,'mat_ssr');
+  f.api.enhanceItemUI(root);await f.flush();assert.equal(root.querySelector('.ws-actions .item-icon').dataset.itemId,'gem_dust');assert.equal(root.querySelector('.mat-line .item-icon').dataset.itemId,'mat_ssr');
   root.insertAdjacentHTML('beforeend',`<section class="at-gear-info" data-no-item-tooltip><div class="at-object-title">${f.api.itemIcon('gear_weapon',{quality:'red'})}<div><h4>剑</h4></div></div><dl class="at-readout"><dt>当前攻击</dt><dd>+456</dd></dl><button>强化 ${f.api.itemToken('forge_ore',3)}</button></section>`);
-  await f.flush();assert.equal(root.querySelector('.at-readout').classList.contains('item-long-description'),false);
+  f.api.enhanceItemUI(root);await f.flush();assert.equal(root.querySelector('.at-readout').classList.contains('item-long-description'),false);
   const button=root.querySelector('.at-gear-info button');
   button.querySelector('.item-icon').dispatchEvent(new f.dom.window.Event('pointerover',{bubbles:true}));
   button.focus();

@@ -211,13 +211,16 @@ test('slow guild war reads coalesce refreshes and use only the latest queued fil
   f.api.guildWarUI.filter='guild';pending.push(f.api.renderGuildWar(true));f.api.guildWarUI.filter='mine';pending.push(f.api.renderGuildWar(true));
   assert.equal(f.reads.length,1);responses[0]({...f.view,next:{...f.view.next,id:'old-filter'}});await new Promise(setImmediate);
   assert.deepEqual(f.reads,['/war','/war?filter=mine']);assert.equal(f.api.guildWarUI.next,'2026-12-07');responses[1](f.view);await Promise.all(pending);
-  assert.equal(f.reads.length,2);assert.equal(f.delays.at(-1),5000);
+  assert.equal(f.reads.length,2);assert.equal(f.delays.at(-1),15000);
 });
 test('guild war repeated failures back off, preserve the page and recover online',async t=>{
   const f=fixture(t);f.api.guildWarUI.dirty=true;f.api.guildWarUI.draft=['c02'];const before=f.document.body.innerHTML;
-  f.store.api=async()=>{throw Error('offline');};for(const delay of [10000,20000,30000,30000]){await f.api.renderGuildWar();assert.equal(f.delays.at(-1),delay);}
+  f.store.api=async()=>{throw Error('offline');};for(const delay of [30000,60000,60000,60000]){await f.api.renderGuildWar();assert.equal(f.delays.at(-1),delay);}
   assert.equal(f.alerts.length,1);assert.equal(f.document.body.innerHTML,before);f.store.api=async url=>{f.reads.push(url);return f.view;};
-  f.document.defaultView.dispatchEvent(new f.document.defaultView.Event('online'));await new Promise(setImmediate);assert.equal(f.reads.length,1);assert.equal(f.delays.at(-1),5000);assert.equal(f.api.guildWarUI.draft[0],'c02');
+  f.document.defaultView.dispatchEvent(new f.document.defaultView.Event('online'));await new Promise(setImmediate);assert.equal(f.reads.length,1);assert.equal(f.delays.at(-1),15000);assert.equal(f.api.guildWarUI.draft[0],'c02');
+  f.view.matches=[{round:1,slot:0,status:'running',left_code:'A',right_code:'B'}];await f.api.renderGuildWar(true);assert.equal(f.delays.at(-1),8000);
+  f.view.matches=[];f.view.can_edit=false;await f.api.renderGuildWar(true);assert.equal(f.delays.at(-1),30000);
+  f.api.guildWarTick();assert.equal(f.delays.at(-1),1000);
 });
 test('guild war initial failure provides retry and background pages cannot start polling',async t=>{
   const f=fixture(t);f.api.guildWarUI.view=null;f.store.api=async()=>{throw Error('offline');};await f.api.renderGuildWar();assert.match(f.document.body.textContent,/等待重连.*重试/);

@@ -305,7 +305,7 @@ function selectCultivationSkill(line) {
 }
 
 function trainingSkillPanel(id) {
-  const rules = trainingRules()?.skill_pool, pool = SAVE.skill_pool, girl = GIRLS.find(entry => entry.id === id);
+  const rules = trainingRules()?.skill_pool, pool = SAVE.skill_pool, girl = GIRLS_BY_ID.get(id);
   if (!rules || !pool) return `<section class="tr-panel"><h4>技能加点</h4><p>当前服务端未开放技能点池。</p></section>`;
   const busy = trainingBusy(), skill = growthSkill(id);
   if (pool.points < rules.capacity) scheduleTrainingClock();

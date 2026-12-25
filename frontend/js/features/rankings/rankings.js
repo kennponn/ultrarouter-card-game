@@ -34,7 +34,7 @@ function fleetRankScore(board, value, view) {
 function fleetRankCards(entry) {
   if (!Array.isArray(entry.team) || typeof GIRLS === "undefined") return [];
   return entry.team.slice(0, 6).flatMap(card => {
-    const girl = GIRLS.find(girl => girl.id === card?.id);
+    const girl = GIRLS_BY_ID.get(card?.id);
     return girl ? [{ girl, level: card.level }] : [];
   });
 }

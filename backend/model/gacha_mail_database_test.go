@@ -222,7 +222,13 @@ func testGachaMailDatabase(t *testing.T, _ time.Time) {
 			rewards := paid.Save.Checkins[before.Daily.Date]
 			require.Equal(t, 1000*testGoldUnit, rewards["gold"])
 			require.Equal(t, 1, paid.Save.CheckinStreak)
-			for id, qty := range map[string]int{"stellar_core": 5, "gem_choice_chest_stellar": 5, "chip_choice_chest_origin": 5, "curio_choice_chest_apocalypse": 5, "gear_material_box": 50} {
+			for id, qty := range map[string]int{
+				"stellar_core": 15, "gem_choice_chest_stellar": 5, "chip_choice_chest_origin": 5, "curio_choice_chest_apocalypse": 5,
+				"gear_material_box": 150, "gem_xp_3": 100, "chip_xp_3": 100, "curio_xp_3": 100,
+				"season_ssr_choice": 10, "season_sr_choice": 20, "season_s_choice": 20,
+				"astral_treatise": 50,
+				"potential_xp_2": 30,
+			} {
 				if owned {
 					require.GreaterOrEqual(t, rewards[id], qty)
 				} else if id != "gear_material_box" {
@@ -233,11 +239,12 @@ func testGachaMailDatabase(t *testing.T, _ time.Time) {
 			randomCount := 0
 			for id, amount := range rewards {
 				switch id {
-				case "gold", "stellar_core", "gem_choice_chest_stellar", "chip_choice_chest_origin", "curio_choice_chest_apocalypse":
+				case "gold", "stellar_core", "gem_choice_chest_stellar", "chip_choice_chest_origin", "curio_choice_chest_apocalypse",
+				"gem_xp_3", "chip_xp_3", "curio_xp_3", "season_ssr_choice", "season_sr_choice", "season_s_choice", "astral_treatise", "potential_xp_2":
 					continue
 				case "gear_material_box":
 					if owned {
-						amount -= 50
+						amount -= 150
 						if amount == 0 {
 							continue
 						}
@@ -269,6 +276,19 @@ func testGachaMailDatabase(t *testing.T, _ time.Time) {
 			require.NoError(t, err)
 			require.Equal(t, 2, second.Save.CheckinStreak)
 			require.Equal(t, paid.Save.Gold+1025*testGoldUnit, second.Save.Gold)
+			if owned {
+				secondRewards := second.Save.Checkins[next.Daily.Date]
+				require.GreaterOrEqual(t, secondRewards["gear_material_box"], 153)
+				for id, qty := range map[string]int{
+					"gem_xp_3": 102, "chip_xp_3": 102, "curio_xp_3": 102, "stellar_core": 15,
+					"season_ssr_choice": 10, "season_sr_choice": 20, "season_s_choice": 20,
+					"astral_treatise": 51,
+					"potential_xp_2": 30,
+				} {
+					require.Equal(t, qty, secondRewards[id], id)
+					require.Equal(t, paid.Save.Mats[id]+qty, second.Save.Mats[id], id)
+				}
+			}
 			restored := gachaState(t, user, now.AddDate(1, 0, 0))
 			require.Zero(t, restored.CheckinStreak)
 			require.Equal(t, owned, model.HasStarPass(restored))

@@ -1,4 +1,6 @@
 let friendsUI={epoch:-1};
+let friendsSocialCache={epoch:-1,data:null,fetchedAt:0};
+const FRIENDS_SOCIAL_TTL_MS=30000;
 function friendContext(){
  if(friendsUI.epoch!==Store.sessionEpoch)friendsUI={epoch:Store.sessionEpoch,request:0,busy:false,view:null,board:null,read:null,queued:null,dialog:null,key:'',draft:{},error:''};
  return friendsUI;
@@ -28,7 +30,7 @@ function paintFriendsView(ctx){
   rememberFriendDraft(ctx);
   if(event.target===support){
    const preview=dialog.querySelector('.friend-support img');
-   const girl=GIRLS.find(g=>g.id===(support.value||SAVE.squad?.[0]));
+   const girl=friendGirlById(support.value||SAVE.squad?.[0]);
    if(preview&&girl?.img)preview.src=girl.img;
   }
  };
@@ -52,7 +54,7 @@ function paintFriendsView(ctx){
   }
   if(b.dataset.friendTab){
    rememberFriendDraft(ctx);ctx.tab=b.dataset.friendTab;paintFriendsView(ctx);
-   if(['list','suggest'].includes(ctx.tab)&&!ctx.suggestions)loadFriendCandidates(ctx);
+   if(ctx.tab==='suggest'&&!ctx.suggestions)loadFriendCandidates(ctx);
    return;
   }
   if(b.hasAttribute('data-friend-more')){
@@ -73,7 +75,17 @@ async function loadFriendCandidates(ctx){
  if(!friendViewCurrent(ctx,dialog))return;
  if(!SITE.ep.social){ctx.suggestions=[];paintFriendsView(ctx);return;}
  try{
-  const data=await Store.api(SITE.ep.social,'GET');
+  const epoch=Store.sessionEpoch;
+  const dayChanged=typeof Store.isDayChanged==='function'&&Store.isDayChanged();
+  let data;
+  if(typeof Store.cachedGet==='function'){
+   data=await Store.cachedGet('social',SITE.ep.social,FRIENDS_SOCIAL_TTL_MS);
+  }else if(friendsSocialCache.epoch===epoch&&friendsSocialCache.data&&!dayChanged&&Date.now()-friendsSocialCache.fetchedAt<FRIENDS_SOCIAL_TTL_MS){
+   data=friendsSocialCache.data;
+  }else{
+   data=await Store.api(SITE.ep.social,'GET');
+   if(epoch===Store.sessionEpoch)friendsSocialCache={epoch,data,fetchedAt:Date.now()};
+  }
   if(!friendViewCurrent(ctx,dialog))return;
   const seen=new Set([ctx.view.self,...ctx.view.entries.map(e=>e.id)]);
   const candidates=[...(data.opponents||[]),...(data.power_board||[]),...(data.arena_board||[])];
@@ -93,8 +105,17 @@ async function loadFriendCandidates(ctx){
  }
  rememberFriendDraft(ctx);paintFriendsView(ctx);
 }
+function friendGirlById(id) {
+ if(!id)return undefined;
+ if(typeof GIRLS_BY_ID!=='undefined')return GIRLS_BY_ID.get(id);
+ if(typeof GIRLS!=='undefined'&&Array.isArray(GIRLS)){
+  if(friendGirlById.src!==GIRLS){friendGirlById.src=GIRLS;friendGirlById.map=new Map(GIRLS.map(girl=>[girl.id,girl]));}
+  return friendGirlById.map.get(id);
+ }
+ return undefined;
+}
 function friendPortrait(id) {
- const girl=GIRLS.find(g=>g.id===id);
+ const girl=friendGirlById(id);
  const src=girl?.img||'assets/ui/module-replica/marina/compass.webp';
  return `<span class="friend-face"><img src="${esc(src)}" alt="" class="${girl?.img?'portrait':''}"></span>`;
 }
@@ -104,7 +125,7 @@ function friendPanel(key,title,items,tools='',empty='暂无记录') {
 }
 function friendsMarkup(v){
  const ctx=friendContext(), own=SAVE.friends||{},borrow=own.borrow||own.lease;
- const hero=id=>GIRLS.find(g=>g.id===id), names=id=>hero(id)?.name||id;
+ const hero=id=>friendGirlById(id), names=id=>hero(id)?.name||id;
  const tab=ctx.tab||'list', list=v.entries.filter(e=>e.accepted), pending=v.entries.filter(e=>!e.accepted);
  const button=(action,id,label,ready=true,girl='')=>`<button type="button" data-friend-action="${action}" data-friend-target="${id}" data-friend-girl="${esc(girl)}" ${ready&&!ctx.busy?'':'disabled'}>${esc(label)}</button>`;
  const tabButton=(key,label)=>`<button type="button" data-friend-tab="${key}" aria-pressed="${tab===key}">${label}</button>`;
@@ -144,7 +165,7 @@ function friendsMarkup(v){
    <select data-friend-support aria-label="我的助战角色"><option value="">不设置助战</option>${supportOptions}</select>
    ${button('support',0,'保存')}<button type="button" class="friend-help" data-friend-tab="${tab==='support'?'list':'support'}" aria-label="助战说明与头像框">?</button></header>
   <main>${borrow?`<div class="friend-loan">已选助战：${esc(names(borrow.girl_id))}（好友${borrow.friend_id}）${own.lease?' · 已锁定本份密约':' · 待手动开局锁定'}${button('borrow_cancel',0,'取消助战')}</div>`:''}
-   ${tab==='list'?cards+requests+suggestions:tab==='suggest'?suggestions:tab==='pending'?requests:rules}
+   ${tab==='list'?cards+requests+(ctx.suggestions?suggestions:''):tab==='suggest'?suggestions:tab==='pending'?requests:rules}
   </main></section>`;
 }
 function openGameFriends(){return openFriendsView('friends');}
@@ -163,10 +184,10 @@ function openFriendsView(key){
   try{
    const url=key==='friends'?SITE.ep.friends:SITE.ep.dualFriends+(key==='previous'?'?week=previous':'');
    const v=await Store.api(url,'GET');if(!current())return;
-   rememberFriendDraft(ctx);Store.applyState(v);ctx.error='';
+   rememberFriendDraft(ctx);if(v&&v.save)Store.applyState(v);ctx.error='';
    if(key==='friends')ctx.view=v;else ctx.board=v;
    paintFriendsView(ctx);
-   if(key==='friends'&&!ctx.suggestions&&['list','suggest'].includes(ctx.tab))loadFriendCandidates(ctx);
+   if(key==='friends'&&!ctx.suggestions&&ctx.tab==='suggest')loadFriendCandidates(ctx);
   }catch(e){if(current()){rememberFriendDraft(ctx);ctx.error=e.message||'读取失败';paintFriendsView(ctx);}}
   finally{
    if(ctx.read===read){ctx.read=null;const queued=ctx.queued;ctx.queued=null;if(queued&&friendViewCurrent(ctx)&&!ctx.busy)return openFriendsView(queued);}

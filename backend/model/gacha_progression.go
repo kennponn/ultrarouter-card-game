@@ -69,6 +69,10 @@ func validGachaProgressionConfig(c GachaProgressionConfig) bool {
 }
 
 func loadGachaProgressionConfig(tx *gorm.DB) (GachaProgressionConfig, error) {
+	return loadGachaProgressionConfigCached(tx)
+}
+
+func loadGachaProgressionConfigDB(tx *gorm.DB) (GachaProgressionConfig, error) {
 	c := DefaultGachaProgressionConfig()
 	var option Option
 	err := tx.Select("value").Where(&Option{Key: gachaProgressionOption}).First(&option).Error
@@ -144,16 +148,16 @@ type GachaAwakeningBranch struct {
 }
 
 type GachaProgressionView struct {
-	DualTiers       []GachaDualTier                   `json:"dual_tiers"`
-	MarkOffers      []GachaContractOffer              `json:"mark_offers"`
+	DualTiers       []GachaDualTier                   `json:"dual_tiers,omitempty"`
+	MarkOffers      []GachaContractOffer              `json:"mark_offers,omitempty"`
 	Features        map[string]bool                   `json:"features"`
 	SecondaryCosts  [3]int                            `json:"secondary_costs"`
 	Rules           GachaProgressionConfig            `json:"rules"`
-	Branches        map[string][]GachaAwakeningBranch `json:"branches"`
+	Branches        map[string][]GachaAwakeningBranch `json:"branches,omitempty"`
 	CanConfigure    bool                              `json:"can_configure"`
 	DailyBankDays   int                               `json:"daily_bank_days"`
 	WeeklyBankWeeks int                               `json:"weekly_bank_weeks"`
-	PowerWeights    map[string]float64                `json:"power_weights"`
+	PowerWeights    map[string]float64                `json:"power_weights,omitempty"`
 }
 
 var gachaAwakeningPowerWeights = map[string]float64{
@@ -443,6 +447,9 @@ func awardGachaExperience(state *GachaGameState, squad []string, amount int, dro
 		credited, err := trainGachaLevel(own, amount, limit)
 		if err != nil {
 			return err
+		}
+		if credited > 0 {
+			state.MarkGirlPowerDirty(id)
 		}
 		total += credited
 		entry := fmt.Sprintf("%s +%d", girl.Name, credited)

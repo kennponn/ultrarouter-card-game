@@ -31,7 +31,7 @@ function renderAlmanacBadge(){
   const ready=Store.ready()&&almanacReady();
   badge.hidden=!ready;
 }
-function pierGirl(id){return GIRLS.find(g=>g.id===id);}
+function pierGirl(id){return GIRLS_BY_ID.get(id);}
 function pierIcon(id){
   const {sprite,quality}=itemInfo(id);
   const art = id.endsWith('_xp_2')?'ice':id.includes('_choice_chest_')?({purple:'violet',red:'scarlet'})[quality]||'prism':'';
@@ -244,7 +244,7 @@ async function pierAccept(v,id,owned){
   if(v!==almanacView||!Store.ready())return;
   if(!result){
    if(Store.pendingAction)return;
-   closeModal();await Store.refresh();
+   closeModal();await Store.refresh({ force: true });
    if(v===almanacView&&Store.ready()){
     renderAlmanac();
     if(id===v.selected&&SAVE.mats.season_harbor_ssr&&owned!==!!SAVE.girls[id]?.star)pierConfirm(v);

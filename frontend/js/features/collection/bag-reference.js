@@ -189,7 +189,7 @@ function isUsableEntry(entry) {
   if (chest?.kind === 'shards') return canReceiveGameResources({[`shard:${chest.girl.id}`]:1});
   if (chest?.kind === 'cards') return chest.choices.some(id => {
     const own = SAVE.girls[id];
-    return !own?.star || canReceiveGameResources({[`shard:${id}`]:chest.duplicate_shards || RARITY[GIRLS.find(girl=>girl.id===id).rarity].shardToUnlock});
+    return !own?.star || canReceiveGameResources({[`shard:${id}`]:chest.duplicate_shards || RARITY[GIRLS_BY_ID.get(id).rarity].shardToUnlock});
   });
   if (chest?.kind === 'materials') return chest.choices.some(id => canReceiveGameResources({[id]:1}));
   if (chest?.kind === 'boxes') return chest.choices.some(id => canReceiveGameResources({[id]:1}));
@@ -237,7 +237,7 @@ function detailActions(entry) {
  }
  if(entry.sigil) {
   const holder=sigilHolder(entry.id),ready=growthBudget().refinement>0&&SAVE.gold>=GOLD_COSTS.sigilRefine&&(SAVE.mats.sigil_dust||0)>=10;
-  return `<button class="gbtn gbtn-primary" data-feature="sigilRefine" onclick="openSigilRefine('${id}')" ${ready?'':'disabled'}>定向一条属性 ${uiIcon('arrow')}</button><p data-feature="sigilRefine" class="action-note">剩余 ${growthBudget().refinement} 次 · ${formatCurrency(GOLD_COSTS.sigilRefine)}金币 + 10 粉尘</p>${holder?`<p class="equipped-note">${esc(GIRLS.find(g=>g.id===holder)?.name||holder)}已装备</p>`:`<button class="gbtn" onclick="confirmSigilSalvage('${id}')">分解 · 获得 ${SIGIL_DUST[entry.sigil.quality]} 粉尘</button>`}`;
+  return `<button class="gbtn gbtn-primary" data-feature="sigilRefine" onclick="openSigilRefine('${id}')" ${ready?'':'disabled'}>定向一条属性 ${uiIcon('arrow')}</button><p data-feature="sigilRefine" class="action-note">剩余 ${growthBudget().refinement} 次 · ${formatCurrency(GOLD_COSTS.sigilRefine)}金币 + 10 粉尘</p>${holder?`<p class="equipped-note">${esc(GIRLS_BY_ID.get(holder)?.name||holder)}已装备</p>`:`<button class="gbtn" onclick="confirmSigilSalvage('${id}')">分解 · 获得 ${SIGIL_DUST[entry.sigil.quality]} 粉尘</button>`}`;
  }
  if(entry.category==='equipment') return `<button type="button" class="gbtn gbtn-primary" data-bag-cultivate="${id}">前往装备与培养 ${uiIcon('arrow')}</button>${['gems','chips','curios'].includes(entry.group)?`<button type="button" class="gbtn" data-bag-draw="${entry.group}">前往召唤</button>`:''}`;
  if(entry.category==='shards') {
@@ -346,6 +346,8 @@ function updateBagContents() {
   if (badge) { badge.textContent = usableCount; badge.hidden = usableCount === 0; }
   document.getElementById("clear-search").hidden = !view.query;
   document.getElementById("active-filters").innerHTML = `${view.query ? `<button type="button" data-remove-filter="query">搜索：${esc(view.query)} ${uiIcon("close")}</button>` : ""}${view.quality !== "all" ? `<button type="button" data-remove-filter="quality">品质：${esc(ITEM_QUALITY_NAMES[view.quality])} ${uiIcon("close")}</button>` : ""}${view.onlyUsable ? `<button type="button" data-remove-filter="usable">仅看可使用 ${uiIcon("close")}</button>` : ""}`;
+  window.UI?.enhanceContainer?.(inventory);
+  window.UI?.enhanceContainer?.(document.getElementById("item-detail"));
 }
 
 function renderReferenceBag() {
@@ -445,7 +447,9 @@ function selectItem(id) {
  const entry=bagEntries().find(item=>item.id===id);if(!entry)return;
  view.selected=id;
  document.querySelectorAll('#page-bag [data-bag-item]').forEach(tile=>tile.setAttribute('aria-pressed',String(tile.dataset.bagItem===id)));
- document.getElementById('item-detail').innerHTML=detailMarkup(entry);
+ const detailEl = document.getElementById('item-detail');
+ detailEl.innerHTML=detailMarkup(entry);
+ window.UI?.enhanceContainer?.(detailEl);
  if(matchMedia('(max-width:900px)').matches){
   detailOpener={id,epoch:Store.sessionEpoch};
   showModal(`<h3 data-marina="bag-detail">物品详情</h3>${detailMarkup(entry)}`);

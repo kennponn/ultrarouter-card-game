@@ -262,4 +262,33 @@ func runGachaBountyMatrix(t *testing.T, now time.Time) {
 		require.NoError(t, model.DB.Model(&model.GachaCompetitionMail{}).Where("id = ?", "bounty:"+day).Count(&count).Error)
 		require.Equal(t, int64(8), count)
 	})
+	t.Run("bounty_prunes_older_than_seven_days_and_abnormal_records", func(t *testing.T) {
+		oldAt := base.AddDate(0, 0, 12)
+		oldDay := oldAt.Format("2006-01-02")
+		users, _ := bountyTestEnroll(t, 2, oldAt)
+		require.NoError(t, model.SettleGachaCompetitions(context.Background(), oldAt.Add(2*time.Hour)))
+
+		recentAt := oldAt.AddDate(0, 0, 8)
+		recentDay := recentAt.Format("2006-01-02")
+		bountyTestEnroll(t, 2, recentAt)
+		require.NoError(t, model.SettleGachaCompetitions(context.Background(), recentAt.Add(2*time.Hour)))
+
+		// Inject abnormal match and day rows to verify automatic cleanup.
+		abnormalDay := recentAt.AddDate(0, 0, -2).Format("2006-01-02")
+		require.NoError(t, model.DB.Create(&model.GachaBountyDay{Day: abnormalDay, Status: "broken", Round: 99, WaitSeconds: 0}).Error)
+		require.NoError(t, model.DB.Create(&model.GachaBountyMatch{Day: recentDay, Round: 9, LeftID: users[0], RightID: users[1], Status: "played", LeftScore: 1, RightScore: 1, LeftTeams: "[]", RightTeams: "[]", Reports: "[]"}).Error)
+
+		_, err := model.GetGachaBounty(users[0], recentAt.Add(3*time.Hour))
+		require.NoError(t, err)
+
+		var oldMatches, oldDays, abnormalDayCount, abnormalMatchCount int64
+		require.NoError(t, model.DB.Model(&model.GachaBountyMatch{}).Where("day = ?", oldDay).Count(&oldMatches).Error)
+		require.Zero(t, oldMatches)
+		require.NoError(t, model.DB.Model(&model.GachaBountyDay{}).Where("day = ?", oldDay).Count(&oldDays).Error)
+		require.Zero(t, oldDays)
+		require.NoError(t, model.DB.Model(&model.GachaBountyDay{}).Where("day = ?", abnormalDay).Count(&abnormalDayCount).Error)
+		require.Zero(t, abnormalDayCount)
+		require.NoError(t, model.DB.Model(&model.GachaBountyMatch{}).Where("day = ? AND round = ?", recentDay, 9).Count(&abnormalMatchCount).Error)
+		require.Zero(t, abnormalMatchCount)
+	})
 }

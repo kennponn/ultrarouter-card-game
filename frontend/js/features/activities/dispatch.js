@@ -12,6 +12,18 @@ function deskIcon(name) { return `<img class="desk-icon" src="assets/ui/module-r
 let dispatchPending = null;
 
 function dispatchRoom(view) { return Object.hasOwn(DISPATCH_ROOMS,view.dispatchRoom) ? view.dispatchRoom : "relic"; }
+function dispatchGirlById(id) {
+  if (!id) return undefined;
+  if (typeof GIRLS_BY_ID !== "undefined") return GIRLS_BY_ID.get(id);
+  if (typeof GIRLS !== "undefined" && Array.isArray(GIRLS)) {
+    if (dispatchGirlById.src !== GIRLS) {
+      dispatchGirlById.src = GIRLS;
+      dispatchGirlById.map = new Map(GIRLS.map(girl => [girl.id, girl]));
+    }
+    return dispatchGirlById.map.get(id);
+  }
+  return undefined;
+}
 function setDispatchRoom(id) {
   const view = dispatchView();
   if (view?.tab !== "dispatch" || !Object.hasOwn(DISPATCH_ROOMS,id)) return;
@@ -80,7 +92,7 @@ function dispatchLineupStatus(clauseID,leaderID,squad = dispatchSquad(),contract
   if (!squad?.length || squad[0] !== leaderID) return {code:"LEADER_NOT_FIRST",text:"请将签约角色放在航线编队第一位。"};
   const limit = contract?.id === clauseID && contract?.leader === leaderID && contract.affinity ? 3 : 2;
   if (clauseID === "courier" && squad.length > limit) return {code:"OVER_SIZE",text:`静默护送最多${limit}人，请移出多余的队员。`};
-  if (clauseID === "choir" && new Set(squad.map(id => GIRLS.find(girl => girl.id === id)?.elem).filter(Boolean)).size < 3) return {code:"ELEMENT_LT_3",text:"三色巡灯需要至少三种不同元素。"};
+  if (clauseID === "choir" && new Set(squad.map(id => dispatchGirlById(id)?.elem).filter(Boolean)).size < 3) return {code:"ELEMENT_LT_3",text:"三色巡灯需要至少三种不同元素。"};
   return {code:"ready",text:"当前编队符合出战条件；是否计数以本次服务器战报为准。"};
 }
 
@@ -127,7 +139,7 @@ function dispatchOrderMarkup(view) {
   const rules=Store.profile.dispatch.contracts_v2?.orders;
   if(!rules)return '';
   const day=dispatchToday(), book=SAVE.dispatch, order=day.order, level=dispatchContractLimits().level;
-  const name=id=>GIRLS.find(g=>g.id===id)?.name||id;
+  const name=id=>dispatchGirlById(id)?.name||id;
   const letters=Object.entries(book.letters||{}).map(([id,n])=>`<li>${esc(name(id))}：信函 ${n}/${rules.letters} · ${dispatchButton('contract_letter_claim',book.letter_claimed?.[id]?'本卡碎片已领取':`领取${rules.shards}本卡碎片`,n===rules.letters&&!book.letter_claimed?.[id]&&SAVE.girls[id]?.star>0,id)}</li>`).join('');
   const free=dispatchOrderFree(), candidates=GIRLS.filter(g=>SAVE.girls[g.id]?.star>0&&cardSources(g).includes('growth')).length;
   let body=level<rules.level?`信用 L${rules.level} 开放专属委托；L${rules.free_level} 每周可免费重抽一次。`:'暂无可签专属委托；需要拥有可通过成长途径获得碎片的角色。';
@@ -164,7 +176,7 @@ function dispatchPreviewMarkup(view,contract) {
   const sweep=Store.profile.dispatch.sweep_reports===true&&(stage.sweep_enabled ?? (stage.sweep_prize?.length>0));
   const receipt=view.contractPreviewResult, result=receipt?.context===dispatchPreviewContext()&&receipt.stage===stage.id&&receipt.mode===mode?receipt.result:null;
   const interval=value=>`${Math.floor(value.low*100)}%～${Math.ceil(value.high*100)}%`;
-  const diagnosis=result?.diagnosis?`<details open><summary>关卡功能诊断</summary><ul>${result.diagnosis.needs.map(n=>`<li>${esc(n.name)} · ${n.covered?'已有技能覆盖':'当前队伍缺少'}：${esc(n.reason)}</li>`).join('')}</ul><ul>${result.diagnosis.suggestions.map(s=>`<li>${esc(GIRLS.find(g=>g.id===s.girl_id)?.name||s.girl_id)} · ${esc(s.name)} ${s.rank}阶：可补充${s.needs.map(esc).join('、')}</li>`).join('')}</ul><p>按当前角色技能判断功能；装备效果、触发概率与敌方抗性仍以实战为准。建议不代表已解锁，可先在试剑台预演。</p></details>`:'';
+  const diagnosis=result?.diagnosis?`<details open><summary>关卡功能诊断</summary><ul>${result.diagnosis.needs.map(n=>`<li>${esc(n.name)} · ${n.covered?'已有技能覆盖':'当前队伍缺少'}：${esc(n.reason)}</li>`).join('')}</ul><ul>${result.diagnosis.suggestions.map(s=>`<li>${esc(dispatchGirlById(s.girl_id)?.name||s.girl_id)} · ${esc(s.name)} ${s.rank}阶：可补充${s.needs.map(esc).join('、')}</li>`).join('')}</ul><p>按当前角色技能判断功能；装备效果、触发概率与敌方抗性仍以实战为准。建议不代表已解锁，可先在试剑台预演。</p></details>`:'';
   const rows=result?.samples?`<p>单场基础条件达标 ${result.base.passed}/${result.samples} · 估计通过率区间 ${interval(result.base)}</p><ul>${(contract.terms||[]).map(t=>{
     const value=result.terms[t.id];return value?`<li>${esc(t.name)}：基础与该加码同时达标 ${value.passed}/${result.samples} · ${interval(value)}${t.passed<contract.progress?'；此前已有未达标场次，本合同不能再取得这条加码奖励':''}</li>`:'';
   }).join('')}</ul><p>基于 ${result.samples} 次随机模拟的 95% 区间，单场计数概率供参考，不保证下一场结果或整个合同完成；正式战斗重新模拟。</p>${diagnosis}`:diagnosis;
@@ -189,7 +201,7 @@ async function dispatchContractPreview() {
 }
 
 function dispatchContractPage(view,rules,contract) {
-  const heroName = id => GIRLS.find(girl => girl.id === id)?.name || id;
+  const heroName = id => dispatchGirlById(id)?.name || id;
   const sweeps = rules.sweep_reports === true ? "可扫荡的主线由服务器逐场核验，不凭历史三星加次数。" : "当前服务器未提供扫荡委托战报，请手动出战。";
   const previous = SAVE.dispatch?.previous_contract, previousDate = SAVE.dispatch?.previous_date;
   const previousRule = previous?.rule || rules.contracts.find(c=>c.id===previous?.id);
@@ -248,10 +260,10 @@ function dispatchInk(entry) {
 }
 function dispatchPair(view,desk) { return (view.deskPair?.every(id => desk.roster.includes(id)) ? view.deskPair : desk.roster.slice(0,2)).slice(); }
 function dispatchMirrorPage(view,rules,desk) {
-  const scene = rules.mirrors[desk.scene], pair = dispatchPair(view,desk), options = desk.roster.map(id => {const girl = GIRLS.find(member => member.id === id); return [id,`${girl?.name || id} · ${girl?.skills?.skill?.name || "借卡"}`];}), last = desk.last;
+  const scene = rules.mirrors[desk.scene], pair = dispatchPair(view,desk), options = desk.roster.map(id => {const girl = dispatchGirlById(id); return [id,`${girl?.name || id} · ${girl?.skills?.skill?.name || "借卡"}`];}), last = desk.last;
   return `<div class="dp-stamp">${esc(scene.name)} · ${desk.attempts}/3 次</div>${dispatchNote(`${esc(scene.rule)} 每日相同局势、同样的选择会得到相同战记。六张借卡统一三星 Lv.32，不占用你的角色、阵容或体力。`)}
   <div class="dp-selects">${pair.map((id,i)=>{
-    const girl=GIRLS.find(g=>g.id===id);
+    const girl=dispatchGirlById(id);
     return `<article class="dp-borrow duty-paper"><img src="${esc(girl?.img || '')}" alt=""><b>★★★</b><strong>${esc(girl?.name || id)} · ${esc(girl?.skills?.skill?.name || '借卡')}</strong><span>Lv.32</span>
       ${dispatchPicks(view,i===0?'first':'second',options,id,'⇄ 换人')}</article>`;
   }).join('')}${dispatchPicks(view,"tactic",[["ward","壁垒 · 先锋获得 25% 生命护盾"],["spark","引燃 · 先锋开场 +65 怒"],["rush","抢攻 · 两位借卡攻击 +15%，开场各耗 12.5% 生命"]],view.deskTactic || "ward","战前配令")}</div>

@@ -35,7 +35,7 @@ var gachaBattleScripts = func() []byte {
 }()
 
 // All modes share one worker limit and use a server-selected encounter adapter.
-var battleWorkerSlots = make(chan struct{}, 2)
+var battleWorkerSlots = make(chan struct{}, gachaBattleWorkerCount())
 
 const battleNodeBootstrap = `
 const fs = require('node:fs'), vm = require('node:vm');
@@ -68,6 +68,14 @@ func encodeGachaWorkerScripts(scripts []string) []byte {
 }
 
 func runGachaBattleWorker(mode string, request any) ([]byte, error) {
+	return runGachaBattleWorkerWithTimeout(mode, request, 25*time.Second)
+}
+
+func runGachaBattleWorkerWithTimeout(mode string, request any, timeout time.Duration) ([]byte, error) {
+	cfg := loadGachaBattlePoolConfig()
+	if timeout <= 0 {
+		timeout = cfg.Timeout
+	}
 	wait := time.NewTimer(time.Second)
 	defer wait.Stop()
 	select {
@@ -80,7 +88,14 @@ func runGachaBattleWorker(mode string, request any) ([]byte, error) {
 	if err != nil {
 		return nil, err
 	}
-	ctx, cancel := context.WithTimeout(context.Background(), 25*time.Second)
+	if cfg.Mode == "oneshot" {
+		return runGachaBattleWorkerOneshot(mode, body, timeout)
+	}
+	return getGachaBattlePool(cfg).run(mode, body, timeout, cfg)
+}
+
+func runGachaBattleWorkerOneshot(mode string, body []byte, timeout time.Duration) ([]byte, error) {
+	ctx, cancel := context.WithTimeout(context.Background(), timeout)
 	defer cancel()
 	cmd := exec.CommandContext(ctx, "node", "--v8-pool-size=1", "--max-old-space-size=256", "-e", battleNodeBootstrap, mode)
 	cmd.Stdin = io.MultiReader(strings.NewReader(`{"scripts":`), bytes.NewReader(gachaBattleScripts), strings.NewReader(`,"request":`), bytes.NewReader(body), strings.NewReader(`}`))
@@ -169,6 +184,10 @@ func (u *gachaCombatUnit) runtimeRow() (map[string]any, error) {
 }
 
 func (b *gachaCombat) run(starRound int) (*GachaBattleReport, error) {
+	return b.runWithTimeout(starRound, 25*time.Second)
+}
+
+func (b *gachaCombat) runWithTimeout(starRound int, timeout time.Duration) (*GachaBattleReport, error) {
 	// Every production mode uses the source rules, including original cards.
 	rows := make([][]map[string]any, len(b.waves)+1)
 	for i, team := range append([][]*gachaCombatUnit{b.allies}, b.waves...) {
@@ -194,7 +213,7 @@ func (b *gachaCombat) run(starRound int) (*GachaBattleReport, error) {
 		mechanics[key] = b.dualMechanicStrength(key)
 	}
 	request := map[string]any{"allies": rows[0], "waves": rows[1:], "seed": b.rng.Uint32(), "roundLimit": limit, "starRound": starRound, "pvp": b.pvp, "mechanics": mechanics, "dual": b.dual != nil, "guildAfflictions": b.guildAfflictions}
-	data, err := runGachaBattleWorker("native", request)
+	data, err := runGachaBattleWorkerWithTimeout("native", request, timeout)
 	if err != nil {
 		return nil, err
 	}
