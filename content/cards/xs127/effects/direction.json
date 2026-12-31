@@ -16,7 +16,32 @@
     "vignette": "#702619",
     "envTheme": "cool_ember"
   },
-  "skills": {
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png",
+    "assets/fx/custom/xs03-materials.webp",
+    "assets/battle/windup.webp",
+    "assets/battle/strike.webp",
+    "assets/battle/follow.webp"
+  ],
+  "status": "review",
+  "reconstructionBatch": "xs-fx-batch03",
+  "gesture": "后足蹬地，压肩向前冲刺，借贯穿转入上挑，衣摆晚于身体着地",
+  "materials": "焰龙首、鳞颈、焰舌、飞鳞",
+  "materialFile": "assets/fx/custom/xs03-materials.webp",
+  "atlas": "effects/xs03-atlas.json",
+  "environment": "#321323",
+  "exclusions": [
+    "圆球投掷、统一白闪、几何替图",
+    "描绘未发生的状态或伤害",
+    "遮挡名字、血条和跳字"
+  ],
+  "sourceFrames": [
+    "assets/fx/custom/xs03-plate.png",
+    "assets/fx/custom/xs03-figures.png"
+  ],
+  "previousSkills": {
     "skill": {
       "skillKey": "skill",
       "skillName": "息灯驰",
@@ -44,10 +69,495 @@
       "scope": "shared"
     }
   },
-  "assets": [
-    "assets/fx/custom/cast-seal.png",
-    "assets/fx/custom/skill-impact.png",
-    "assets/fx/custom/ult-impact.png"
-  ],
-  "status": "in_progress"
+  "skills": {
+    "normal": {
+      "skillKey": "normal",
+      "skillName": "靳飞灯·普攻",
+      "skillText": "造成 100% 物攻 物理伤害，获得 35 怒气。",
+      "declaredTarget": "常规单体",
+      "previewTarget": "enemy",
+      "events": "同 UID 同拍合并光效，保留每条结算。状态由公共池按快照维护",
+      "visualDirection": "短突近身，肩前焰舌向外斜挑，鳞火脱离向上",
+      "actionTrack": {
+        "cardId": "xs127",
+        "style": "wyrm",
+        "route": "cinder",
+        "normal": true,
+        "ultimate": false,
+        "releaseMs": 156,
+        "hitTimes": [
+          391
+        ],
+        "recoveryMs": 404,
+        "stride": 0.052,
+        "lift": 0.04,
+        "force": 0.42,
+        "mode": "simultaneous",
+        "direction": "短突近身，肩前焰舌向外斜挑，鳞火脱离向上",
+        "materialFile": "assets/fx/custom/xs03-materials.webp",
+        "ink": "#321323",
+        "poses": {
+          "windup": {
+            "file": "assets/battle/windup.webp",
+            "height": 0.8254,
+            "width": 0.62699,
+            "left": -0.33882,
+            "tip": [
+              0.2421,
+              -0.32428
+            ]
+          },
+          "strike": {
+            "file": "assets/battle/strike.webp",
+            "height": 0.87344,
+            "width": 0.83678,
+            "left": -0.38712,
+            "tip": [
+              0.37094,
+              -0.65562
+            ]
+          },
+          "follow": {
+            "file": "assets/battle/follow.webp",
+            "height": 0.96624,
+            "width": 0.59854,
+            "left": -0.34634,
+            "tip": [
+              0.21712,
+              -0.47773
+            ]
+          }
+        },
+        "cells": [
+          [
+            7,
+            7,
+            370,
+            282
+          ],
+          [
+            391,
+            7,
+            370,
+            211
+          ],
+          [
+            7,
+            391,
+            370,
+            344
+          ],
+          [
+            391,
+            391,
+            267,
+            370
+          ]
+        ],
+        "edges": [
+          [
+            0.8,
+            0.9858,
+            0.9892,
+            0.4681
+          ],
+          [
+            0.1243,
+            0.9763,
+            0.9892,
+            0.6919
+          ],
+          [
+            0.3027,
+            0.9884,
+            0.9892,
+            0.3692
+          ],
+          [
+            0.0449,
+            0.9811,
+            0.9663,
+            0.4068
+          ]
+        ],
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 156
+          },
+          {
+            "id": "hit-01",
+            "at": 391
+          },
+          {
+            "id": "recover-start",
+            "at": 481
+          },
+          {
+            "id": "recover-end",
+            "at": 795
+          }
+        ]
+      },
+      "durationMs": 795,
+      "hitTimes": [
+        391
+      ],
+      "flight": {
+        "motif": "wyrm",
+        "colors": [
+          "#ff6026",
+          "#ffd96b"
+        ],
+        "hitMode": "simultaneous",
+        "releaseMs": 156,
+        "recoverMs": 481,
+        "targetMode": "enemy",
+        "row": null,
+        "diagonal": false,
+        "support": false,
+        "subtitle": "短突近身，肩前焰舌向外斜挑，鳞火脱离向上",
+        "tuning": {
+          "chargeMs": 156,
+          "travelMs": 325,
+          "recoveryMs": 314,
+          "scale": 1,
+          "shake": 0,
+          "flash": 0.12,
+          "cutin": false,
+          "particleScale": 0.78
+        }
+      }
+    },
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "息灯驰",
+      "skillText": "各 170% 物攻火伤；无火态命中时主目标 -15 怒，有火态命中时自身回复 80% 特攻；随后按背灯衣切换姿态。 【因果重构】息灯驰抽怒并构筑飞灯焰甲盾（36%限伤），受击积攒因果筹码！",
+      "declaredTarget": "敌方一列",
+      "previewTarget": "column",
+      "events": "同 UID 同拍合并光效，保留每条结算。状态由公共池按快照维护",
+      "visualDirection": "沉肩疾驰，燃鳞沿列掠过，吐焰沿动线回钩",
+      "actionTrack": {
+        "cardId": "xs127",
+        "style": "wyrm",
+        "route": "rush",
+        "normal": false,
+        "ultimate": false,
+        "releaseMs": 219,
+        "hitTimes": [
+          566
+        ],
+        "recoveryMs": 517,
+        "stride": 0.098,
+        "lift": 0.072,
+        "force": 0.74,
+        "mode": "simultaneous",
+        "direction": "沉肩疾驰，燃鳞沿列掠过，吐焰沿动线回钩",
+        "materialFile": "assets/fx/custom/xs03-materials.webp",
+        "ink": "#321323",
+        "poses": {
+          "windup": {
+            "file": "assets/battle/windup.webp",
+            "height": 0.8254,
+            "width": 0.62699,
+            "left": -0.33882,
+            "tip": [
+              0.2421,
+              -0.32428
+            ]
+          },
+          "strike": {
+            "file": "assets/battle/strike.webp",
+            "height": 0.87344,
+            "width": 0.83678,
+            "left": -0.38712,
+            "tip": [
+              0.37094,
+              -0.65562
+            ]
+          },
+          "follow": {
+            "file": "assets/battle/follow.webp",
+            "height": 0.96624,
+            "width": 0.59854,
+            "left": -0.34634,
+            "tip": [
+              0.21712,
+              -0.47773
+            ]
+          }
+        },
+        "cells": [
+          [
+            7,
+            7,
+            370,
+            282
+          ],
+          [
+            391,
+            7,
+            370,
+            211
+          ],
+          [
+            7,
+            391,
+            370,
+            344
+          ],
+          [
+            391,
+            391,
+            267,
+            370
+          ]
+        ],
+        "edges": [
+          [
+            0.8,
+            0.9858,
+            0.9892,
+            0.4681
+          ],
+          [
+            0.1243,
+            0.9763,
+            0.9892,
+            0.6919
+          ],
+          [
+            0.3027,
+            0.9884,
+            0.9892,
+            0.3692
+          ],
+          [
+            0.0449,
+            0.9811,
+            0.9663,
+            0.4068
+          ]
+        ],
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 219
+          },
+          {
+            "id": "hit-01",
+            "at": 566
+          },
+          {
+            "id": "recover-start",
+            "at": 656
+          },
+          {
+            "id": "recover-end",
+            "at": 1083
+          }
+        ]
+      },
+      "durationMs": 1083,
+      "hitTimes": [
+        566
+      ],
+      "flight": {
+        "motif": "wyrm",
+        "colors": [
+          "#ff6026",
+          "#ffd96b"
+        ],
+        "hitMode": "simultaneous",
+        "releaseMs": 219,
+        "recoverMs": 656,
+        "targetMode": "column",
+        "row": null,
+        "diagonal": false,
+        "support": false,
+        "subtitle": "沉肩疾驰，燃鳞沿列掠过，吐焰沿动线回钩",
+        "tuning": {
+          "chargeMs": 219,
+          "travelMs": 437,
+          "recoveryMs": 427,
+          "scale": 1,
+          "shake": 0,
+          "flash": 0.12,
+          "cutin": false,
+          "particleScale": 0.78
+        }
+      }
+    },
+    "ultimate": {
+      "skillKey": "xs127-skill-2",
+      "skillName": "送焰龙",
+      "skillText": "各 280% 特攻火伤并灼烧 1 层；施放后背火熄灭，进入速度态。\n【灼烧数值】每层在目标行动开始造成施加者30%特攻的特殊周期伤害，持续2次目标行动；同一来源最多2层，逐层计时。使用施加时攻击快照，正常计算特防、减伤和护盾，不暴击、不回怒、不触发追加；引爆只提前结算剩余跳数，不重复保留原层。 【因果重构】送焰龙赤龙穿列反炸镜匣储存伤害与80%敌盾，触发因果清算！",
+      "declaredTarget": "敌方一列",
+      "previewTarget": "allEnemies",
+      "events": "同 UID 同拍合并光效，保留每条结算。状态由公共池按快照维护",
+      "visualDirection": "焰首弧线领跑，鳞颈按旧轨迹追身，龙吻越过目标上挑，焰舌沿实中位置翻卷",
+      "actionTrack": {
+        "cardId": "xs127",
+        "style": "wyrm",
+        "route": "dragon",
+        "normal": false,
+        "ultimate": true,
+        "releaseMs": 331,
+        "hitTimes": [
+          836
+        ],
+        "recoveryMs": 747,
+        "stride": 0.14,
+        "lift": 0.095,
+        "force": 1.03,
+        "mode": "simultaneous",
+        "direction": "焰首弧线领跑，鳞颈按旧轨迹追身，龙吻越过目标上挑，焰舌沿实中位置翻卷",
+        "materialFile": "assets/fx/custom/xs03-materials.webp",
+        "ink": "#321323",
+        "poses": {
+          "windup": {
+            "file": "assets/battle/windup.webp",
+            "height": 0.8254,
+            "width": 0.62699,
+            "left": -0.33882,
+            "tip": [
+              0.2421,
+              -0.32428
+            ]
+          },
+          "strike": {
+            "file": "assets/battle/strike.webp",
+            "height": 0.87344,
+            "width": 0.83678,
+            "left": -0.38712,
+            "tip": [
+              0.37094,
+              -0.65562
+            ]
+          },
+          "follow": {
+            "file": "assets/battle/follow.webp",
+            "height": 0.96624,
+            "width": 0.59854,
+            "left": -0.34634,
+            "tip": [
+              0.21712,
+              -0.47773
+            ]
+          }
+        },
+        "cells": [
+          [
+            7,
+            7,
+            370,
+            282
+          ],
+          [
+            391,
+            7,
+            370,
+            211
+          ],
+          [
+            7,
+            391,
+            370,
+            344
+          ],
+          [
+            391,
+            391,
+            267,
+            370
+          ]
+        ],
+        "edges": [
+          [
+            0.8,
+            0.9858,
+            0.9892,
+            0.4681
+          ],
+          [
+            0.1243,
+            0.9763,
+            0.9892,
+            0.6919
+          ],
+          [
+            0.3027,
+            0.9884,
+            0.9892,
+            0.3692
+          ],
+          [
+            0.0449,
+            0.9811,
+            0.9663,
+            0.4068
+          ]
+        ],
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 331
+          },
+          {
+            "id": "hit-01",
+            "at": 836
+          },
+          {
+            "id": "recover-start",
+            "at": 926
+          },
+          {
+            "id": "recover-end",
+            "at": 1583
+          }
+        ]
+      },
+      "durationMs": 1583,
+      "hitTimes": [
+        836
+      ],
+      "flight": {
+        "motif": "wyrm",
+        "colors": [
+          "#ff6026",
+          "#ffd96b"
+        ],
+        "hitMode": "simultaneous",
+        "releaseMs": 331,
+        "recoverMs": 926,
+        "targetMode": "allEnemies",
+        "row": null,
+        "diagonal": false,
+        "support": false,
+        "subtitle": "焰首弧线领跑，鳞颈按旧轨迹追身，龙吻越过目标上挑，焰舌沿实中位置翻卷",
+        "tuning": {
+          "chargeMs": 331,
+          "travelMs": 595,
+          "recoveryMs": 657,
+          "scale": 1,
+          "shake": 0,
+          "flash": 0.12,
+          "cutin": false,
+          "particleScale": 0.78
+        }
+      }
+    }
+  }
 }

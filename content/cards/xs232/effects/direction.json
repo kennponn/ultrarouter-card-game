@@ -49,5 +49,80 @@
     "assets/fx/custom/skill-impact.png",
     "assets/fx/custom/ult-impact.png"
   ],
-  "status": "in_progress"
+  "status": "in_progress",
+  "batch14": {
+    "group": "回归覆盖",
+    "cardId": "xs232",
+    "name": "岑汲泉",
+    "element": "water",
+    "role": "control",
+    "rarity": "SR",
+    "actions": [
+      {
+        "key": "normal",
+        "skillName": "岑汲泉·普攻",
+        "route": "drop",
+        "style": "xs232",
+        "direction": "水珠从掌心弹出，临落时拖成细梭。",
+        "releaseMs": 134,
+        "hitTimes": [
+          389
+        ],
+        "optionalFollow": false,
+        "baseDuration": 721,
+        "materialFile": "assets/fx/custom/xs14-atlas.webp",
+        "target": "enemy",
+        "statusOnly": false,
+        "support": false,
+        "rule": "常规单体",
+        "label": "常规单体"
+      },
+      {
+        "key": "skill",
+        "skillName": "汲一口",
+        "route": "drawWell",
+        "style": "xs232",
+        "direction": "掬掌下探，水线贴地滑出，抵住脚边才弯回掌心。",
+        "releaseMs": 266,
+        "hitTimes": [
+          706
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1220,
+        "materialFile": "assets/fx/custom/xs14-atlas.webp",
+        "target": "enemy",
+        "statusOnly": false,
+        "support": false,
+        "rule": "敌方同列1人",
+        "label": "敌方同列1人"
+      },
+      {
+        "key": "xs232-skill-2",
+        "skillName": "收余泉",
+        "route": "reverse",
+        "style": "xs232",
+        "direction": "地泉先向内塌陷，前后两口深井同时翻涌。瀑布失去重力似的倒卷进玉壶，飞沫却仍然落地。",
+        "releaseMs": 420,
+        "hitTimes": [
+          1113
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1922,
+        "materialFile": "assets/fx/custom/xs14-atlas.webp",
+        "target": "column",
+        "statusOnly": false,
+        "support": false,
+        "rule": "敌方同列",
+        "label": "敌方同列"
+      }
+    ],
+    "spoken": "百川，倒流！",
+    "material": "upwelling",
+    "palette": {
+      "primary": "#29bdfa",
+      "accent": "#abfff4",
+      "tone": "#092345",
+      "vignette": "#205270"
+    }
+  }
 }

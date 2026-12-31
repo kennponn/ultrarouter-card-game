@@ -16,7 +16,32 @@
     "vignette": "#4E377A",
     "envTheme": "thunder_storm"
   },
-  "skills": {
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png",
+    "assets/fx/custom/xs03-materials.webp",
+    "assets/battle/windup.webp",
+    "assets/battle/strike.webp",
+    "assets/battle/follow.webp"
+  ],
+  "status": "review",
+  "reconstructionBatch": "xs-fx-batch03",
+  "gesture": "屈膝拧肩后举拳，肘下压带动膝部卸力",
+  "materials": "主雷、雷云、焰衣、叉电",
+  "materialFile": "assets/fx/custom/xs03-materials.webp",
+  "atlas": "effects/xs03-atlas.json",
+  "environment": "#131339",
+  "exclusions": [
+    "圆球投掷、统一白闪、几何替图",
+    "描绘未发生的状态或伤害",
+    "遮挡名字、血条和跳字"
+  ],
+  "sourceFrames": [
+    "assets/fx/custom/xs03-plate.png",
+    "assets/fx/custom/xs03-figures.png"
+  ],
+  "previousSkills": {
     "skill": {
       "skillKey": "skill",
       "skillName": "隔岭雷",
@@ -43,10 +68,495 @@
       "scope": "shared"
     }
   },
-  "assets": [
-    "assets/fx/custom/cast-seal.png",
-    "assets/fx/custom/skill-impact.png",
-    "assets/fx/custom/ult-impact.png"
-  ],
-  "status": "in_progress"
+  "skills": {
+    "normal": {
+      "skillKey": "normal",
+      "skillName": "莫观岳·普攻",
+      "skillText": "造成 100% 物攻 物理伤害，获得 35 怒气。",
+      "declaredTarget": "常规单体",
+      "previewTarget": "enemy",
+      "events": "同 UID 同拍合并光效，保留每条结算。状态由公共池按快照维护",
+      "visualDirection": "一步贴近，拳沿引出短杈电，肘先撤回",
+      "actionTrack": {
+        "cardId": "xs136",
+        "style": "tempest",
+        "route": "jab",
+        "normal": true,
+        "ultimate": false,
+        "releaseMs": 178,
+        "hitTimes": [
+          398
+        ],
+        "recoveryMs": 397,
+        "stride": 0.052,
+        "lift": 0.04,
+        "force": 0.42,
+        "mode": "simultaneous",
+        "direction": "一步贴近，拳沿引出短杈电，肘先撤回",
+        "materialFile": "assets/fx/custom/xs03-materials.webp",
+        "ink": "#131339",
+        "poses": {
+          "windup": {
+            "file": "assets/battle/windup.webp",
+            "height": 0.82335,
+            "width": 0.50131,
+            "left": -0.25983,
+            "tip": [
+              0.17644,
+              -0.3156
+            ]
+          },
+          "strike": {
+            "file": "assets/battle/strike.webp",
+            "height": 0.96343,
+            "width": 0.48689,
+            "left": -0.27782,
+            "tip": [
+              0.13626,
+              -0.87909
+            ]
+          },
+          "follow": {
+            "file": "assets/battle/follow.webp",
+            "height": 0.82802,
+            "width": 0.50982,
+            "left": -0.26365,
+            "tip": [
+              0.21185,
+              -0.31409
+            ]
+          }
+        },
+        "cells": [
+          [
+            7,
+            7,
+            228,
+            370
+          ],
+          [
+            391,
+            7,
+            370,
+            344
+          ],
+          [
+            7,
+            391,
+            332,
+            370
+          ],
+          [
+            391,
+            391,
+            282,
+            370
+          ]
+        ],
+        "edges": [
+          [
+            0.5,
+            0.9892,
+            0.9825,
+            0.5419
+          ],
+          [
+            0.5865,
+            0.9651,
+            0.9865,
+            0.5872
+          ],
+          [
+            0.5663,
+            0.9892,
+            0.988,
+            0.8
+          ],
+          [
+            0.5887,
+            0.9865,
+            0.9858,
+            0.4554
+          ]
+        ],
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 178
+          },
+          {
+            "id": "hit-01",
+            "at": 398
+          },
+          {
+            "id": "recover-start",
+            "at": 488
+          },
+          {
+            "id": "recover-end",
+            "at": 795
+          }
+        ]
+      },
+      "durationMs": 795,
+      "hitTimes": [
+        398
+      ],
+      "flight": {
+        "motif": "tempest",
+        "colors": [
+          "#9076ff",
+          "#ffc365"
+        ],
+        "hitMode": "simultaneous",
+        "releaseMs": 178,
+        "recoverMs": 488,
+        "targetMode": "enemy",
+        "row": null,
+        "diagonal": false,
+        "support": false,
+        "subtitle": "一步贴近，拳沿引出短杈电，肘先撤回",
+        "tuning": {
+          "chargeMs": 178,
+          "travelMs": 310,
+          "recoveryMs": 307,
+          "scale": 1,
+          "shake": 0,
+          "flash": 0.12,
+          "cutin": false,
+          "particleScale": 0.78
+        }
+      }
+    },
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "隔岭雷",
+      "skillText": "260% 物攻，70% 概率眩晕 1 回合；本次受到的最终减伤 -20%。",
+      "declaredTarget": "当前生命最高敌人",
+      "previewTarget": "enemy",
+      "events": "同 UID 同拍合并光效，保留每条结算。状态由公共池按快照维护",
+      "visualDirection": "引云后下压，主雷从天顶向下劈至实际受击者，细杈在落点熄灭",
+      "actionTrack": {
+        "cardId": "xs136",
+        "style": "tempest",
+        "route": "bolt",
+        "normal": false,
+        "ultimate": false,
+        "releaseMs": 293,
+        "hitTimes": [
+          659
+        ],
+        "recoveryMs": 496,
+        "stride": 0.098,
+        "lift": 0.072,
+        "force": 0.74,
+        "mode": "simultaneous",
+        "direction": "引云后下压，主雷从天顶向下劈至实际受击者，细杈在落点熄灭",
+        "materialFile": "assets/fx/custom/xs03-materials.webp",
+        "ink": "#131339",
+        "poses": {
+          "windup": {
+            "file": "assets/battle/windup.webp",
+            "height": 0.82335,
+            "width": 0.50131,
+            "left": -0.25983,
+            "tip": [
+              0.17644,
+              -0.3156
+            ]
+          },
+          "strike": {
+            "file": "assets/battle/strike.webp",
+            "height": 0.96343,
+            "width": 0.48689,
+            "left": -0.27782,
+            "tip": [
+              0.13626,
+              -0.87909
+            ]
+          },
+          "follow": {
+            "file": "assets/battle/follow.webp",
+            "height": 0.82802,
+            "width": 0.50982,
+            "left": -0.26365,
+            "tip": [
+              0.21185,
+              -0.31409
+            ]
+          }
+        },
+        "cells": [
+          [
+            7,
+            7,
+            228,
+            370
+          ],
+          [
+            391,
+            7,
+            370,
+            344
+          ],
+          [
+            7,
+            391,
+            332,
+            370
+          ],
+          [
+            391,
+            391,
+            282,
+            370
+          ]
+        ],
+        "edges": [
+          [
+            0.5,
+            0.9892,
+            0.9825,
+            0.5419
+          ],
+          [
+            0.5865,
+            0.9651,
+            0.9865,
+            0.5872
+          ],
+          [
+            0.5663,
+            0.9892,
+            0.988,
+            0.8
+          ],
+          [
+            0.5887,
+            0.9865,
+            0.9858,
+            0.4554
+          ]
+        ],
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 293
+          },
+          {
+            "id": "hit-01",
+            "at": 659
+          },
+          {
+            "id": "recover-start",
+            "at": 749
+          },
+          {
+            "id": "recover-end",
+            "at": 1155
+          }
+        ]
+      },
+      "durationMs": 1155,
+      "hitTimes": [
+        659
+      ],
+      "flight": {
+        "motif": "tempest",
+        "colors": [
+          "#9076ff",
+          "#ffc365"
+        ],
+        "hitMode": "simultaneous",
+        "releaseMs": 293,
+        "recoverMs": 749,
+        "targetMode": "enemy",
+        "row": null,
+        "diagonal": false,
+        "support": false,
+        "subtitle": "引云后下压，主雷从天顶向下劈至实际受击者，细杈在落点熄灭",
+        "tuning": {
+          "chargeMs": 293,
+          "travelMs": 456,
+          "recoveryMs": 406,
+          "scale": 1,
+          "shake": 0,
+          "flash": 0.12,
+          "cutin": false,
+          "particleScale": 0.78
+        }
+      }
+    },
+    "ultimate": {
+      "skillKey": "xs136-skill-2",
+      "skillName": "两层热衣",
+      "skillText": "340% 特攻火伤，+2 层灼烧；随后自身速度 -10%（1 回合）。\n【灼烧数值】每层在目标行动开始造成施加者30%特攻的特殊周期伤害，持续2次目标行动；同一来源最多2层，逐层计时。使用施加时攻击快照，正常计算特防、减伤和护盾，不暴击、不回怒、不触发追加；引爆只提前结算剩余跳数，不重复保留原层。",
+      "declaredTarget": "敌方一列",
+      "previewTarget": "column",
+      "events": "同 UID 同拍合并光效，保留每条结算。状态由公共池按快照维护",
+      "visualDirection": "云底金光透出，紫雷沿列落下，触地后前后两层热焰错时卷起",
+      "actionTrack": {
+        "cardId": "xs136",
+        "style": "tempest",
+        "route": "squall",
+        "normal": false,
+        "ultimate": true,
+        "releaseMs": 374,
+        "hitTimes": [
+          819
+        ],
+        "recoveryMs": 689,
+        "stride": 0.14,
+        "lift": 0.095,
+        "force": 1.03,
+        "mode": "simultaneous",
+        "direction": "云底金光透出，紫雷沿列落下，触地后前后两层热焰错时卷起",
+        "materialFile": "assets/fx/custom/xs03-materials.webp",
+        "ink": "#131339",
+        "poses": {
+          "windup": {
+            "file": "assets/battle/windup.webp",
+            "height": 0.82335,
+            "width": 0.50131,
+            "left": -0.25983,
+            "tip": [
+              0.17644,
+              -0.3156
+            ]
+          },
+          "strike": {
+            "file": "assets/battle/strike.webp",
+            "height": 0.96343,
+            "width": 0.48689,
+            "left": -0.27782,
+            "tip": [
+              0.13626,
+              -0.87909
+            ]
+          },
+          "follow": {
+            "file": "assets/battle/follow.webp",
+            "height": 0.82802,
+            "width": 0.50982,
+            "left": -0.26365,
+            "tip": [
+              0.21185,
+              -0.31409
+            ]
+          }
+        },
+        "cells": [
+          [
+            7,
+            7,
+            228,
+            370
+          ],
+          [
+            391,
+            7,
+            370,
+            344
+          ],
+          [
+            7,
+            391,
+            332,
+            370
+          ],
+          [
+            391,
+            391,
+            282,
+            370
+          ]
+        ],
+        "edges": [
+          [
+            0.5,
+            0.9892,
+            0.9825,
+            0.5419
+          ],
+          [
+            0.5865,
+            0.9651,
+            0.9865,
+            0.5872
+          ],
+          [
+            0.5663,
+            0.9892,
+            0.988,
+            0.8
+          ],
+          [
+            0.5887,
+            0.9865,
+            0.9858,
+            0.4554
+          ]
+        ],
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 374
+          },
+          {
+            "id": "hit-01",
+            "at": 819
+          },
+          {
+            "id": "recover-start",
+            "at": 909
+          },
+          {
+            "id": "recover-end",
+            "at": 1508
+          }
+        ]
+      },
+      "durationMs": 1508,
+      "hitTimes": [
+        819
+      ],
+      "flight": {
+        "motif": "tempest",
+        "colors": [
+          "#9076ff",
+          "#ffc365"
+        ],
+        "hitMode": "simultaneous",
+        "releaseMs": 374,
+        "recoverMs": 909,
+        "targetMode": "column",
+        "row": null,
+        "diagonal": false,
+        "support": false,
+        "subtitle": "云底金光透出，紫雷沿列落下，触地后前后两层热焰错时卷起",
+        "tuning": {
+          "chargeMs": 374,
+          "travelMs": 535,
+          "recoveryMs": 599,
+          "scale": 1,
+          "shake": 0,
+          "flash": 0.12,
+          "cutin": false,
+          "particleScale": 0.78
+        }
+      }
+    }
+  }
 }

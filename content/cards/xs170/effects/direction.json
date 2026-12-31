@@ -49,5 +49,82 @@
     "assets/fx/custom/skill-impact.png",
     "assets/fx/custom/ult-impact.png"
   ],
-  "status": "in_progress"
+  "status": "in_progress",
+  "batch08": {
+    "group": "回归覆盖",
+    "cardId": "xs170",
+    "name": "尹如晤",
+    "element": "dark",
+    "role": "control",
+    "rarity": "SSR",
+    "actions": [
+      {
+        "key": "normal",
+        "skillName": "尹如晤·普攻",
+        "route": "slip",
+        "style": "violetSeal",
+        "direction": "拈起信角，横送纸锋。",
+        "releaseMs": 166,
+        "hitTimes": [
+          430
+        ],
+        "optionalFollow": false,
+        "baseDuration": 785,
+        "materialFile": "assets/fx/custom/xs08-atlas.webp",
+        "target": "enemy",
+        "rule": "one m100",
+        "label": "常规单体"
+      },
+      {
+        "key": "skill",
+        "skillName": "押声印",
+        "route": "press",
+        "style": "violetSeal",
+        "direction": "指尖下按，偏转紫印压住目标。",
+        "releaseMs": 293,
+        "hitTimes": [
+          710
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1203,
+        "materialFile": "assets/fx/custom/xs08-atlas.webp",
+        "target": "enemy",
+        "rule": "highAtk m180 stun65 drain25",
+        "label": "本轮确实受过「声」技能的敌方本体"
+      },
+      {
+        "key": "xs170-skill-2",
+        "skillName": "先消",
+        "route": "decree",
+        "style": "violetSeal",
+        "direction": "悬腕抽去声息，紫晶印面同时压实，金箔低飞。",
+        "releaseMs": 361,
+        "hitTimes": [
+          961
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1573,
+        "materialFile": "assets/fx/custom/xs08-atlas.webp",
+        "target": "allEnemies",
+        "rule": "all m190 stun60 drain25 strip",
+        "label": "仍持本人未启声印的敌方"
+      }
+    ],
+    "spoken": "到此，声消。",
+    "material": "wood",
+    "palette": {
+      "primary": "#9C5ED6",
+      "accent": "#FFD99E",
+      "tone": "#1D142E",
+      "vignette": "#3E2561"
+    }
+  },
+  "zenith08": {
+    "mode": "fxReview=08",
+    "config": "zenith08.json",
+    "art": "zenith-art.json",
+    "script": "fx/zenith08.js",
+    "prompts": "prompts.md",
+    "qa": "qa.md"
+  }
 }

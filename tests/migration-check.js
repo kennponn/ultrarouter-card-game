@@ -106,7 +106,16 @@ test('Lv105 onward has eight story stages, with six unique monsters and ranked d
   }
   assert.equal(ids.size,202);assert.equal(bosses,57);
   const h={};vm.runInNewContext(read('frontend/js/data/migration.js'),h);
-  assert.deepEqual(JSON.parse(JSON.stringify(h.MigrationCatalog)),catalog);
+  const display=JSON.parse(JSON.stringify(h.MigrationCatalog));
+  const {monsters,...book}=catalog;
+  const {monsters:visible,...browserBook}=display;
+  assert.deepEqual(browserBook,book);
+  assert.deepEqual(Object.keys(visible),Object.keys(monsters));
+  for(const [id,m] of Object.entries(monsters)){
+    const active=m.skills.find(s=>s.type==='主动') || m.skills.find(s=>s.type==='普攻');
+    const skills=active?[{name:active.name,type:active.type,description:active.description||active.text}]:[];
+    assert.deepEqual(visible[id],{id,name:m.name,portrait:m.portrait,rank:m.rank,mechanic:m.mechanic,skills});
+  }
 });
 test('every used portrait and skill sequence resolves without loading any image',()=>{
   const h={};h.window=h;vm.runInNewContext(read('frontend/js/data/monster-sequences.js'),h);

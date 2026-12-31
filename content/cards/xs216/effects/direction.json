@@ -49,5 +49,81 @@
     "assets/fx/custom/skill-impact.png",
     "assets/fx/custom/ult-impact.png"
   ],
-  "status": "in_progress"
+  "status": "in_progress",
+  "batch14": {
+    "group": "机制代表",
+    "cardId": "xs216",
+    "name": "蓝疫笺",
+    "element": "plant",
+    "role": "caster",
+    "rarity": "SR",
+    "actions": [
+      {
+        "key": "normal",
+        "skillName": "蓝疫笺·普攻",
+        "route": "fold",
+        "style": "xs216",
+        "direction": "折角削风，纸片掠过后才露出银边。",
+        "releaseMs": 127,
+        "hitTimes": [
+          378
+        ],
+        "optionalFollow": false,
+        "baseDuration": 691,
+        "materialFile": "assets/fx/custom/xs14-atlas.webp",
+        "target": "enemy",
+        "statusOnly": false,
+        "support": false,
+        "rule": "常规单体",
+        "label": "常规单体"
+      },
+      {
+        "key": "skill",
+        "skillName": "写疫笺",
+        "route": "script",
+        "style": "xs216",
+        "direction": "指腹一压，笺纸曲成薄刃，近身翻面，留下紫色折痕。",
+        "releaseMs": 248,
+        "hitTimes": [
+          665
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1126,
+        "materialFile": "assets/fx/custom/xs14-atlas.webp",
+        "target": "enemy",
+        "statusOnly": false,
+        "support": false,
+        "rule": "敌方1人",
+        "label": "敌方1人"
+      },
+      {
+        "key": "xs216-skill-2",
+        "skillName": "截传染",
+        "route": "sever",
+        "style": "xs216",
+        "direction": "整幅药笺逆风展开，纸脊横贯前排。三处折痕同时裂开，紫火沿纤维倒走，纸屑缓缓下沉。",
+        "releaseMs": 385,
+        "hitTimes": [
+          1030
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1758,
+        "materialFile": "assets/fx/custom/xs14-atlas.webp",
+        "target": "row",
+        "row": "front",
+        "statusOnly": false,
+        "support": false,
+        "rule": "敌方1排",
+        "label": "敌方1排"
+      }
+    ],
+    "spoken": "一纸，封喉！",
+    "material": "paperEmber",
+    "palette": {
+      "primary": "#53e49c",
+      "accent": "#dd8cff",
+      "tone": "#102434",
+      "vignette": "#21543C"
+    }
+  }
 }

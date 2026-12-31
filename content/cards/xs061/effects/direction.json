@@ -16,7 +16,32 @@
     "vignette": "#5E4022",
     "envTheme": "magnet_forge"
   },
-  "skills": {
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png",
+    "assets/fx/custom/xs03-materials.webp",
+    "assets/battle/windup.webp",
+    "assets/battle/strike.webp",
+    "assets/battle/follow.webp"
+  ],
+  "status": "review",
+  "reconstructionBatch": "xs-fx-batch03",
+  "gesture": "沉髋负重，拧腰举肩，肘随砸势落下，脚跟最后回位",
+  "materials": "山岩、青铜臂铠、断层、碎石",
+  "materialFile": "assets/fx/custom/xs03-materials.webp",
+  "atlas": "effects/xs03-atlas.json",
+  "environment": "#282329",
+  "exclusions": [
+    "圆球投掷、统一白闪、几何替图",
+    "描绘未发生的状态或伤害",
+    "遮挡名字、血条和跳字"
+  ],
+  "sourceFrames": [
+    "assets/fx/custom/xs03-plate.png",
+    "assets/fx/custom/xs03-figures.png"
+  ],
+  "previousSkills": {
     "skill": {
       "skillKey": "skill",
       "skillName": "冲肘问墙",
@@ -44,10 +69,495 @@
       "scope": "shared"
     }
   },
-  "assets": [
-    "assets/fx/custom/cast-seal.png",
-    "assets/fx/custom/skill-impact.png",
-    "assets/fx/custom/ult-impact.png"
-  ],
-  "status": "in_progress"
+  "skills": {
+    "normal": {
+      "skillKey": "normal",
+      "skillName": "廉载山·普攻",
+      "skillText": "造成 100% 物攻 物理伤害，获得 30 怒气。",
+      "declaredTarget": "常规单体",
+      "previewTarget": "enemy",
+      "events": "同 UID 同拍合并光效，保留每条结算。状态由公共池按快照维护",
+      "visualDirection": "俯身顶肩，青铜铠角横击，碎石沿地滑出",
+      "actionTrack": {
+        "cardId": "xs061",
+        "style": "peak",
+        "route": "ram",
+        "normal": true,
+        "ultimate": false,
+        "releaseMs": 183,
+        "hitTimes": [
+          435
+        ],
+        "recoveryMs": 391,
+        "stride": 0.052,
+        "lift": 0.04,
+        "force": 0.42,
+        "mode": "simultaneous",
+        "direction": "俯身顶肩，青铜铠角横击，碎石沿地滑出",
+        "materialFile": "assets/fx/custom/xs03-materials.webp",
+        "ink": "#282329",
+        "poses": {
+          "windup": {
+            "file": "assets/battle/windup.webp",
+            "height": 0.82846,
+            "width": 0.58895,
+            "left": -0.2599,
+            "tip": [
+              0.23758,
+              -0.31852
+            ]
+          },
+          "strike": {
+            "file": "assets/battle/strike.webp",
+            "height": 0.96458,
+            "width": 0.5844,
+            "left": -0.30821,
+            "tip": [
+              0.15628,
+              -0.40216
+            ]
+          },
+          "follow": {
+            "file": "assets/battle/follow.webp",
+            "height": 0.87263,
+            "width": 0.59128,
+            "left": -0.24399,
+            "tip": [
+              0.31609,
+              -0.45234
+            ]
+          }
+        },
+        "cells": [
+          [
+            7,
+            7,
+            353,
+            370
+          ],
+          [
+            391,
+            7,
+            335,
+            370
+          ],
+          [
+            7,
+            391,
+            370,
+            278
+          ],
+          [
+            391,
+            391,
+            363,
+            370
+          ]
+        ],
+        "edges": [
+          [
+            0.5127,
+            0.9892,
+            0.9887,
+            0.1865
+          ],
+          [
+            0.2657,
+            0.9865,
+            0.9881,
+            0.4027
+          ],
+          [
+            0.3973,
+            0.9784,
+            0.9892,
+            0.777
+          ],
+          [
+            0.0964,
+            0.9865,
+            0.9862,
+            0.2135
+          ]
+        ],
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 183
+          },
+          {
+            "id": "hit-01",
+            "at": 435
+          },
+          {
+            "id": "recover-start",
+            "at": 525
+          },
+          {
+            "id": "recover-end",
+            "at": 826
+          }
+        ]
+      },
+      "durationMs": 826,
+      "hitTimes": [
+        435
+      ],
+      "flight": {
+        "motif": "peak",
+        "colors": [
+          "#ff983b",
+          "#82e6d7"
+        ],
+        "hitMode": "simultaneous",
+        "releaseMs": 183,
+        "recoverMs": 525,
+        "targetMode": "enemy",
+        "row": null,
+        "diagonal": false,
+        "support": false,
+        "subtitle": "俯身顶肩，青铜铠角横击，碎石沿地滑出",
+        "tuning": {
+          "chargeMs": 183,
+          "travelMs": 342,
+          "recoveryMs": 301,
+          "scale": 1,
+          "shake": 0,
+          "flash": 0.12,
+          "cutin": false,
+          "particleScale": 0.78
+        }
+      }
+    },
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "冲肘问墙",
+      "skillText": "造成 190% 物攻；若目标有护盾，自身获得 1 层战意。 【破壁重构】冲肘问墙300%碎盾压制+35%破甲，击碎星墙瞬间触发「星壁崩塌」炸全场！",
+      "declaredTarget": "常规单体",
+      "previewTarget": "enemy",
+      "events": "同 UID 同拍合并光效，保留每条结算。状态由公共池按快照维护",
+      "visualDirection": "蹬地贴近，肘铠重压敌胸，岩层沿肘尖撬起",
+      "actionTrack": {
+        "cardId": "xs061",
+        "style": "peak",
+        "route": "elbow",
+        "normal": false,
+        "ultimate": false,
+        "releaseMs": 241,
+        "hitTimes": [
+          564
+        ],
+        "recoveryMs": 472,
+        "stride": 0.098,
+        "lift": 0.072,
+        "force": 0.74,
+        "mode": "simultaneous",
+        "direction": "蹬地贴近，肘铠重压敌胸，岩层沿肘尖撬起",
+        "materialFile": "assets/fx/custom/xs03-materials.webp",
+        "ink": "#282329",
+        "poses": {
+          "windup": {
+            "file": "assets/battle/windup.webp",
+            "height": 0.82846,
+            "width": 0.58895,
+            "left": -0.2599,
+            "tip": [
+              0.23758,
+              -0.31852
+            ]
+          },
+          "strike": {
+            "file": "assets/battle/strike.webp",
+            "height": 0.96458,
+            "width": 0.5844,
+            "left": -0.30821,
+            "tip": [
+              0.15628,
+              -0.40216
+            ]
+          },
+          "follow": {
+            "file": "assets/battle/follow.webp",
+            "height": 0.87263,
+            "width": 0.59128,
+            "left": -0.24399,
+            "tip": [
+              0.31609,
+              -0.45234
+            ]
+          }
+        },
+        "cells": [
+          [
+            7,
+            7,
+            353,
+            370
+          ],
+          [
+            391,
+            7,
+            335,
+            370
+          ],
+          [
+            7,
+            391,
+            370,
+            278
+          ],
+          [
+            391,
+            391,
+            363,
+            370
+          ]
+        ],
+        "edges": [
+          [
+            0.5127,
+            0.9892,
+            0.9887,
+            0.1865
+          ],
+          [
+            0.2657,
+            0.9865,
+            0.9881,
+            0.4027
+          ],
+          [
+            0.3973,
+            0.9784,
+            0.9892,
+            0.777
+          ],
+          [
+            0.0964,
+            0.9865,
+            0.9862,
+            0.2135
+          ]
+        ],
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 241
+          },
+          {
+            "id": "hit-01",
+            "at": 564
+          },
+          {
+            "id": "recover-start",
+            "at": 654
+          },
+          {
+            "id": "recover-end",
+            "at": 1036
+          }
+        ]
+      },
+      "durationMs": 1036,
+      "hitTimes": [
+        564
+      ],
+      "flight": {
+        "motif": "peak",
+        "colors": [
+          "#ff983b",
+          "#82e6d7"
+        ],
+        "hitMode": "simultaneous",
+        "releaseMs": 241,
+        "recoverMs": 654,
+        "targetMode": "enemy",
+        "row": null,
+        "diagonal": false,
+        "support": false,
+        "subtitle": "蹬地贴近，肘铠重压敌胸，岩层沿肘尖撬起",
+        "tuning": {
+          "chargeMs": 241,
+          "travelMs": 413,
+          "recoveryMs": 382,
+          "scale": 1,
+          "shake": 0,
+          "flash": 0.12,
+          "cutin": false,
+          "particleScale": 0.78
+        }
+      }
+    },
+    "ultimate": {
+      "skillKey": "xs061-skill-2",
+      "skillName": "投峰",
+      "skillText": "主目标受 280% 物攻，同列另一人受 100% 物攻；最高生命目标不因第一段掉血而改选。 【破壁重构】投峰重岳贯列崩碎敌盾并无视嘲讽直斩敌方最高攻！",
+      "declaredTarget": "当前生命最高敌人与同列另一人",
+      "previewTarget": "column",
+      "events": "同 UID 同拍合并光效，保留每条结算。状态由公共池按快照维护",
+      "visualDirection": "举峰抛向画外，主峰与次峰从上缘加速砸下，辉光沿断层滞后反照",
+      "actionTrack": {
+        "cardId": "xs061",
+        "style": "peak",
+        "route": "summit",
+        "normal": false,
+        "ultimate": true,
+        "releaseMs": 421,
+        "hitTimes": [
+          967
+        ],
+        "recoveryMs": 733,
+        "stride": 0.14,
+        "lift": 0.095,
+        "force": 1.03,
+        "mode": "simultaneous",
+        "direction": "举峰抛向画外，主峰与次峰从上缘加速砸下，辉光沿断层滞后反照",
+        "materialFile": "assets/fx/custom/xs03-materials.webp",
+        "ink": "#282329",
+        "poses": {
+          "windup": {
+            "file": "assets/battle/windup.webp",
+            "height": 0.82846,
+            "width": 0.58895,
+            "left": -0.2599,
+            "tip": [
+              0.23758,
+              -0.31852
+            ]
+          },
+          "strike": {
+            "file": "assets/battle/strike.webp",
+            "height": 0.96458,
+            "width": 0.5844,
+            "left": -0.30821,
+            "tip": [
+              0.15628,
+              -0.40216
+            ]
+          },
+          "follow": {
+            "file": "assets/battle/follow.webp",
+            "height": 0.87263,
+            "width": 0.59128,
+            "left": -0.24399,
+            "tip": [
+              0.31609,
+              -0.45234
+            ]
+          }
+        },
+        "cells": [
+          [
+            7,
+            7,
+            353,
+            370
+          ],
+          [
+            391,
+            7,
+            335,
+            370
+          ],
+          [
+            7,
+            391,
+            370,
+            278
+          ],
+          [
+            391,
+            391,
+            363,
+            370
+          ]
+        ],
+        "edges": [
+          [
+            0.5127,
+            0.9892,
+            0.9887,
+            0.1865
+          ],
+          [
+            0.2657,
+            0.9865,
+            0.9881,
+            0.4027
+          ],
+          [
+            0.3973,
+            0.9784,
+            0.9892,
+            0.777
+          ],
+          [
+            0.0964,
+            0.9865,
+            0.9862,
+            0.2135
+          ]
+        ],
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 421
+          },
+          {
+            "id": "hit-01",
+            "at": 967
+          },
+          {
+            "id": "recover-start",
+            "at": 1057
+          },
+          {
+            "id": "recover-end",
+            "at": 1700
+          }
+        ]
+      },
+      "durationMs": 1700,
+      "hitTimes": [
+        967
+      ],
+      "flight": {
+        "motif": "peak",
+        "colors": [
+          "#ff983b",
+          "#82e6d7"
+        ],
+        "hitMode": "simultaneous",
+        "releaseMs": 421,
+        "recoverMs": 1057,
+        "targetMode": "column",
+        "row": null,
+        "diagonal": false,
+        "support": false,
+        "subtitle": "举峰抛向画外，主峰与次峰从上缘加速砸下，辉光沿断层滞后反照",
+        "tuning": {
+          "chargeMs": 421,
+          "travelMs": 636,
+          "recoveryMs": 643,
+          "scale": 1,
+          "shake": 0,
+          "flash": 0.12,
+          "cutin": false,
+          "particleScale": 0.78
+        }
+      }
+    }
+  }
 }

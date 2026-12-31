@@ -201,8 +201,7 @@ function check(condition, label) { assert.ok(condition, label); checks++; consol
   check(G.save.squad.join() === "c08,c06,c01,c12", "switching back restores the first preset");
   await G.switchTeam(2);
   await G.toggleSquad("c01");
-  check(G.save.squad.join() === "c02", "a girl already fielding in another preset cannot join this preset");
-  check([...w.document.body.children].map(el => el.textContent).join("|").includes("已在队伍1"), "blocked cross-preset pick tells the player which preset holds her");
+  check(G.save.squad.join() === "c02,c01" && G.save.teams[0].includes("c01"), "each preset may use the same hero independently");
   await G.switchTeam(1);
   G.openGirl("c14");
   check(w.document.body.dataset.page === "page-codex", "unacquired hero details open in the codex");
@@ -289,12 +288,12 @@ function check(condition, label) { assert.ok(condition, label); checks++; consol
   G.nav("page-arena"); await tick();
   check(w.document.querySelector('[data-arena-tab="ladder"]').getAttribute("aria-pressed") === "true", "arena navigation opens the ladder");
   check(w.document.querySelector('#navbar #directory-toggle[aria-controls="game-directory"]') && w.document.querySelector('#game-directory [data-arena-mode="queue"]').textContent.includes("匹配对战"), "home voyage launcher retains an explicit matchmaking entrance");
-  const refresh = G.Store.refresh;
-  G.Store.refresh = async () => null;
-  await w.renderArena();
-  check(w.document.querySelector('#arena-body button').textContent.includes("重新读取"), "a current transient profile failure offers retry");
-  G.Store.refresh = refresh;
-  await w.renderArena();
+  const readArena = G.Store.api;
+  G.Store.api = async () => { throw new Error("temporary read failure"); };
+  await w.renderArena(true);
+  check(w.document.querySelector('#arena-body button').textContent.includes("重新读取"), "a transient ladder read failure offers retry");
+  G.Store.api = readArena;
+  await w.renderArena(true);
   check(!!w.document.querySelector('.ladder-welcome'), "retry restores the ladder");
   await w.ladderAction('ladder_join');
   check(w.document.querySelectorAll('.ladder-opponent').length === 1 && !w.document.querySelector('.ladder-opponent h4 img'), "server opponent is visible and its name is escaped");
@@ -335,16 +334,17 @@ function check(condition, label) { assert.ok(condition, label); checks++; consol
   check(cancel.queue_id === server.queue.id && !cancel.opponent_id, "cancel is bound to the current server queue ticket");
   check(w.document.querySelector(".arena-refunded").textContent.includes("5 E 已退回"), "cancel renders confirmed server refund");
   server.arenaResult = { id: "00000000-0000-4000-8000-000000000002", opponent_id: 9, name: '<img src=x onerror="bad()">', win: true, draw: false, stake_e: 5, delta_quota: 2500000, played_at: Date.now(), report: report(true) };
-  server.arenaResult.report.duration_ms=1; server.arenaResult.report.events=[];
+  server.arenaResult.report.duration_ms=1;
+  server.arenaResult.report.events=[{kind:"round",wave:0,round:1,order:["a0","e0"],units:[],targets:[],duration_ms:0}];
   server.save.arena={wins:1,played:1,history:[{...server.arenaResult,report:undefined}]};
   server.save.daily.arenaPlayed=1;
   server.queue={...server.queue,status:"matched",quota:7500000,match:server.arenaResult};
   await w.refreshArenaQueue();
-  await w.replayArena(server.arenaResult.id);
+  w.showArenaResult(server.arenaResult);
   check(w.document.getElementById("modal-box").textContent.includes("+5 E"), "results show server-settled E rather than points");
   check(!w.document.querySelector(".social-confirm h4 img"), "arena results escape opponent names");
   const finishCount = server.calls.filter(c => c.ep.endsWith("/finish")).length;
-  w.watchArenaResult(); await tick(); await tick();
+  await w.watchArenaResult(); await tick(); await tick();
   check(G.battle.arena && G.battle.settled, "arena replay completes without a dungeon settlement");
   check(server.calls.filter(c => c.ep.endsWith("/finish")).length === finishCount, "replay cannot debit another stake");
   w.leaveArenaReplay(); await tick();
@@ -352,6 +352,8 @@ function check(condition, label) { assert.ok(condition, label); checks++; consol
   check(w.document.querySelectorAll(".arena-history").length === 1, "arena history survives returned server state");
   await w.replayArena(server.arenaResult.id);
   check(server.calls.at(-1).ep.endsWith("/arena/replay"), "saved battle history reads the private replay endpoint");
+  await tick(); await tick();
+  w.leaveArenaReplay(); await tick();
 
   G.closeModal();
   server.roomQuota = 5000000;

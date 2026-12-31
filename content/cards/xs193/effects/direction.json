@@ -5,7 +5,7 @@
   "element": "thunder",
   "role": "caster",
   "batch": 3,
-  "mechanic": "阵位④/⑥导电链传 · 沿线引雷 / 跨街放电消电爆伤",
+  "mechanic": "单体 130% 特攻，阵位和同列条件满足才登记导电 / 同列各 180% 特攻，消耗导电，每层加 40%，冻结时不加成",
   "subPalette": {
     "key": "thunder_violet_gold",
     "label": "紫电鎏金",
@@ -22,12 +22,97 @@
       "skillText": "自身位于④或⑥时，对同列1名敌人造成130%特攻伤害，附1层导电；导电每人上限2层、持续2轮。其他格仅造成伤害，选敌遵守前排规则。",
       "mood": "fury",
       "branchTag": "skill-fury",
-      "visualDirection": "雷云暗压，紫电雷索沿战线奔涌而下劈中目标，在目标周身留下跃动鎏金电弧的导电印环",
-      "durationMs": 2400,
+      "visualDirection": "线圈导引分叉细雷，末端汇成电珠",
+      "durationMs": 2600,
       "hitTimes": [
+        1300
+      ],
+      "scope": "targets",
+      "visualMaterial": "ionized violet plasma, hammered gold wire, pearl corona",
+      "mechanicResult": "单体 130% 特攻，阵位和同列条件满足才登记导电",
+      "motif": "bolt",
+      "hitMode": "simultaneous",
+      "baseDuration": 2600,
+      "releaseMs": 710,
+      "recoverMs": 1480,
+      "sourcePrefix": "skill-xs02",
+      "oldDuration": 2400,
+      "oldHits": [
         1180
       ],
-      "scope": "targets"
+      "oldManifestDuration": 900,
+      "sampleTargets": [
+        "a0"
+      ],
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 710
+        },
+        {
+          "id": "hit-01",
+          "at": 1300
+        },
+        {
+          "id": "recover-start",
+          "at": 1480
+        },
+        {
+          "id": "recover-end",
+          "at": 2600
+        }
+      ],
+      "storyboard": [
+        "a folded jagged lightning filament between tiny gold conductor tips",
+        "线圈导引分叉细雷，末端汇成电珠",
+        "a violet fork discharge entering a single pearl corona with tiny sparks",
+        "主体碎解，余迹按材质离场，最后一帧退至透明"
+      ],
+      "sourceFrames": [
+        "assets/fx/custom/skill-xs02-cast.png",
+        "assets/fx/custom/skill-xs02-impact.png",
+        "assets/fx/custom/skill-xs02-recover.png",
+        "assets/fx/custom/skill-xs02-travel.png"
+      ],
+      "peakFrames": [
+        12
+      ],
+      "actionTrack": {
+        "source": "card-fx.json#skill/action",
+        "direction": "立杆试空，细先导线沿叉尖分枝，闭环放电",
+        "releaseMs": 181,
+        "hitTimes": [
+          516
+        ],
+        "durationMs": 1041,
+        "materialFile": "assets/fx/custom/xs02-materials.webp",
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 181
+          },
+          {
+            "id": "hit-01",
+            "at": 516
+          },
+          {
+            "id": "recover-start",
+            "at": 606
+          },
+          {
+            "id": "recover-end",
+            "at": 1041
+          }
+        ]
+      }
     },
     "ultimate": {
       "skillKey": "xs193-skill-2",
@@ -35,18 +120,169 @@
       "skillText": "对同列敌人各造成180%特攻伤害，先消耗各自全部导电，每层令该段倍率增加40%。冻结目标的导电可消耗，但不获得额外倍率。",
       "mood": "rage",
       "branchTag": "xs193-skill-2-rage",
-      "visualDirection": "苍穹裂开紫金电离风暴网，跨街高压雷龙沿导电链瞬间串联整列目标，爆出刺目白紫雷花与焦墨电痕",
-      "durationMs": 3500,
+      "visualDirection": "双极间竖向放电，金色细弧沿整列回跳",
+      "durationMs": 5000,
       "hitTimes": [
+        2422
+      ],
+      "scope": "shared",
+      "visualMaterial": "ionized violet plasma, hammered gold wire, pearl corona",
+      "mechanicResult": "同列各 180% 特攻，消耗导电，每层加 40%，冻结时不加成",
+      "motif": "bolt",
+      "hitMode": "simultaneous",
+      "baseDuration": 5000,
+      "releaseMs": 1220,
+      "recoverMs": 3022,
+      "sourcePrefix": "ult-xs02",
+      "oldDuration": 3500,
+      "oldHits": [
         1750
       ],
-      "scope": "shared"
+      "oldManifestDuration": 900,
+      "sampleTargets": [
+        "a3"
+      ],
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 1220
+        },
+        {
+          "id": "hit-01",
+          "at": 2422
+        },
+        {
+          "id": "recover-start",
+          "at": 3022
+        },
+        {
+          "id": "recover-end",
+          "at": 5000
+        }
+      ],
+      "storyboard": [
+        "two suspended opposing brass lightning rods bridged by a violet hairline",
+        "双极间竖向放电，金色细弧沿整列回跳",
+        "a spectacular zigzag violet-white lightning trunk between two gold conductor tips, fractal secondary bolts leaping outward",
+        "主体碎解，余迹按材质离场，最后一帧退至透明"
+      ],
+      "sourceFrames": [
+        "assets/fx/custom/ult-xs02-cast.png",
+        "assets/fx/custom/ult-xs02-impact.png",
+        "assets/fx/custom/ult-xs02-recover.png",
+        "assets/fx/custom/ult-xs02-travel.png"
+      ],
+      "peakFrames": [
+        31
+      ],
+      "actionTrack": {
+        "source": "card-fx.json#xs193-skill-2/action",
+        "direction": "双极点亮整列导线，铜环闭合，同列间电弧回跳",
+        "releaseMs": 208,
+        "hitTimes": [
+          673
+        ],
+        "durationMs": 1318,
+        "materialFile": "assets/fx/custom/xs02-materials.webp",
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 208
+          },
+          {
+            "id": "hit-01",
+            "at": 673
+          },
+          {
+            "id": "recover-start",
+            "at": 763
+          },
+          {
+            "id": "recover-end",
+            "at": 1318
+          }
+        ]
+      }
+    },
+    "normal": {
+      "skillKey": "normal",
+      "skillName": "闻电枝·普攻",
+      "visualDirection": "侧拨铜叉，单枝短电沿线跳出",
+      "hitTimes": [
+        414
+      ],
+      "releaseMs": 144,
+      "baseDuration": 766,
+      "actionTrack": {
+        "source": "card-fx.json#normal/action",
+        "direction": "侧拨铜叉，单枝短电沿线跳出",
+        "releaseMs": 144,
+        "hitTimes": [
+          414
+        ],
+        "durationMs": 766,
+        "materialFile": "assets/fx/custom/xs02-materials.webp",
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 144
+          },
+          {
+            "id": "hit-01",
+            "at": 414
+          },
+          {
+            "id": "recover-start",
+            "at": 504
+          },
+          {
+            "id": "recover-end",
+            "at": 766
+          }
+        ]
+      }
     }
   },
   "assets": [
-    "assets/fx/custom/cast-seal.png",
-    "assets/fx/custom/skill-impact.png",
-    "assets/fx/custom/ult-impact.png"
+    "assets/fx/custom/skill-xs02-cast.png",
+    "assets/fx/custom/skill-xs02-impact.png",
+    "assets/fx/custom/skill-xs02-recover.png",
+    "assets/fx/custom/skill-xs02-travel.png",
+    "assets/fx/custom/ult-xs02-cast.png",
+    "assets/fx/custom/ult-xs02-impact.png",
+    "assets/fx/custom/ult-xs02-recover.png",
+    "assets/fx/custom/ult-xs02-travel.png",
+    "assets/fx/custom/xs02-plate.png",
+    "assets/fx/custom/xs02-materials.webp",
+    "assets/battle/windup.webp",
+    "assets/battle/strike.webp",
+    "assets/battle/follow.webp"
   ],
-  "status": "in_progress"
+  "status": "review",
+  "reconstructionBatch": "xs-fx-batch02",
+  "forbidden": [
+    "人物及身体",
+    "敌人",
+    "战场",
+    "黑白底",
+    "文字和水印",
+    "边框和网格",
+    "遮挡信息条",
+    "伪造命中或永久状态"
+  ],
+  "sampleFps": 60,
+  "activePresentation": "action",
+  "fallbackPresentation": "sheet (skill / ultimate only)"
 }

@@ -94,5 +94,165 @@
         "y": 0.72
       }
     }
-  ]
+  ],
+  "batch13": {
+    "mode": "fxReview=13",
+    "script": "fx/batch13-action.js",
+    "art": {
+      "cells": [
+        [
+          6,
+          6,
+          372,
+          212
+        ],
+        [
+          390,
+          6,
+          325,
+          372
+        ],
+        [
+          774,
+          6,
+          372,
+          265
+        ],
+        [
+          6,
+          390,
+          138,
+          293
+        ],
+        [
+          390,
+          390,
+          372,
+          290
+        ],
+        [
+          774,
+          390,
+          372,
+          314
+        ],
+        [
+          6,
+          774,
+          372,
+          306
+        ]
+      ],
+      "poses": {
+        "windup": {
+          "file": "assets/fx/custom/xs13-windup.webp",
+          "width": 0.465798,
+          "height": 0.996743,
+          "left": -0.230228,
+          "tip": [
+            0.188339,
+            -0.327362
+          ],
+          "grip": [
+            0.138339,
+            -0.307362
+          ]
+        },
+        "strike": {
+          "file": "assets/fx/custom/xs13-strike.webp",
+          "width": 0.64658,
+          "height": 1.001629,
+          "left": -0.418779,
+          "tip": [
+            0.147997,
+            -0.79316
+          ],
+          "grip": [
+            0.097997,
+            -0.77316
+          ]
+        },
+        "follow": {
+          "file": "assets/fx/custom/xs13-follow.webp",
+          "width": 0.485342,
+          "height": 1,
+          "left": -0.230651,
+          "tip": [
+            0.205831,
+            -0.327362
+          ],
+          "grip": [
+            0.155831,
+            -0.307362
+          ]
+        }
+      },
+      "idle": "assets/fx/custom/xs13-idle.webp",
+      "tip": [
+        0.990591,
+        0.483491
+      ],
+      "materialFile": "assets/fx/custom/xs13-atlas.webp"
+    },
+    "actions": [
+      {
+        "key": "normal",
+        "skillName": "连芍·普攻",
+        "route": "hairpin",
+        "style": "xs181",
+        "direction": "抽簪侧挑，玉锋从袖底透出。",
+        "releaseMs": 137,
+        "hitTimes": [
+          389
+        ],
+        "optionalFollow": false,
+        "baseDuration": 733,
+        "materialFile": "assets/fx/custom/xs13-atlas.webp",
+        "target": "enemy",
+        "statusOnly": false,
+        "support": false,
+        "rule": "one m100",
+        "label": "常规单体"
+      },
+      {
+        "key": "skill",
+        "skillName": "借现壁",
+        "route": "tear",
+        "style": "xs181",
+        "direction": "玉簪托起一滴珠泪，落在伤者掌心，瓷面沿肩展开。",
+        "releaseMs": 259,
+        "hitTimes": [
+          692
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1207,
+        "materialFile": "assets/fx/custom/xs13-atlas.webp",
+        "target": "ally",
+        "statusOnly": false,
+        "support": true,
+        "rule": "patient heal160 shield140 wall",
+        "label": "一个已经有未用护壁的己方格"
+      },
+      {
+        "key": "xs181-skill-2",
+        "skillName": "递假面",
+        "route": "shelter",
+        "style": "xs181",
+        "direction": "六面白瓷从脚边侧转，琉璃如花瓣相接。珠泪叩到瓷面才碎，金色水纹向内收拢。",
+        "releaseMs": 405,
+        "hitTimes": [
+          1069
+        ],
+        "optionalFollow": false,
+        "voiceFile": "content/cards/xs181/assets/audio/xs13-ultimate.mp3",
+        "baseDuration": 1837,
+        "materialFile": "assets/fx/custom/xs13-atlas.webp",
+        "target": "team",
+        "statusOnly": false,
+        "support": true,
+        "rule": "team heal140 shield125 wall",
+        "label": "镜记中的现壁"
+      }
+    ]
+  }
 }

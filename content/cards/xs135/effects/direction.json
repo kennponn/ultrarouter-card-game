@@ -1,53 +1,451 @@
 {
   "cardId": "xs135",
-  "atlasId": "xs135",
   "name": "祝野杏",
-  "element": "fire",
-  "role": "caster",
-  "batch": 7,
-  "archetype": "焚毒爆裂（火+毒 · 裂盾融甲）",
-  "mechanic": "焚毒爆裂（火+毒 · 裂盾融甲） · 双灯摘烬",
-  "subPalette": {
-    "key": "r5_fire_apricot_lamp",
-    "label": "双灯摘烬",
-    "primary": "#FF6F3C",
-    "accent": "#FFF0B3",
-    "tone": "#301912",
-    "vignette": "#73321C",
-    "envTheme": "cool_ember"
+  "batch": "xs-fx-batch04",
+  "style": "apricotFire",
+  "palette": [
+    "#ff593e",
+    "#ffd681",
+    "#451128"
+  ],
+  "reviewNote": "小技能与必杀的训练目标依次为e0 e1 e2、e0 e1 e2 e3 e4 e5。以实时战报为准，保留原引擎的状态与护盾时限。",
+  "poses": {
+    "windup": {
+      "size": [
+        290,
+        648
+      ],
+      "mirrorX": 142.98,
+      "sole": [
+        29.19,
+        638.96
+      ],
+      "grip": [
+        195.13,
+        231.41
+      ],
+      "tip": [
+        204.61,
+        226.66
+      ]
+    },
+    "strike": {
+      "size": [
+        396,
+        648
+      ],
+      "mirrorX": 157.59,
+      "sole": [
+        41.49,
+        639.97
+      ],
+      "grip": [
+        365.6,
+        106.62
+      ],
+      "tip": [
+        381.72,
+        105.82
+      ]
+    },
+    "follow": {
+      "size": [
+        323,
+        648
+      ],
+      "mirrorX": 165.99,
+      "sole": [
+        54.84,
+        638.89
+      ],
+      "grip": [
+        290.25,
+        47.02
+      ],
+      "tip": [
+        297.2,
+        9.98
+      ]
+    }
   },
+  "sourceBoxes": [
+    [
+      29,
+      393,
+      571,
+      1294
+    ],
+    [
+      636,
+      425,
+      770,
+      1271
+    ],
+    [
+      1373,
+      378,
+      653,
+      1327
+    ]
+  ],
+  "sourceMaterial": {
+    "file": "assets/fx/custom/xs04-atlas.webp",
+    "cells": [
+      [
+        4,
+        4,
+        376,
+        275
+      ],
+      [
+        388,
+        4,
+        303,
+        376
+      ],
+      [
+        4,
+        388,
+        246,
+        376
+      ],
+      [
+        388,
+        388,
+        376,
+        348
+      ],
+      [
+        4,
+        772,
+        331,
+        120
+      ],
+      [
+        388,
+        772,
+        333,
+        120
+      ]
+    ],
+    "edges": [
+      [
+        0.30718,
+        0.98,
+        0.98537,
+        0.52
+      ],
+      [
+        0.56271,
+        0.98271,
+        0.97855,
+        0.32846
+      ],
+      [
+        0.52642,
+        0.98005,
+        0.97764,
+        0.50266
+      ],
+      [
+        0.66755,
+        0.97845,
+        0.98537,
+        0.47845
+      ],
+      [
+        0.58761,
+        0.82917,
+        0.91088,
+        0.49583
+      ],
+      [
+        0.64114,
+        0.80417,
+        0.91141,
+        0.42917
+      ]
+    ],
+    "anchors": [
+      [
+        0.98537,
+        0.52
+      ],
+      [
+        0.5,
+        0.49021
+      ],
+      [
+        0.52642,
+        0.98005
+      ],
+      [
+        0.5,
+        0.5
+      ],
+      [
+        0.91088,
+        0.49583
+      ],
+      [
+        0.5,
+        0.5
+      ]
+    ],
+    "sources": [
+      {
+        "file": "xs04-plate.png",
+        "box": [
+          65,
+          153,
+          914,
+          664
+        ],
+        "mirrored": false
+      },
+      {
+        "file": "xs04-plate.png",
+        "box": [
+          1151,
+          35,
+          756,
+          943
+        ],
+        "mirrored": false
+      },
+      {
+        "file": "xs04-plate.png",
+        "box": [
+          194,
+          1023,
+          643,
+          996
+        ],
+        "mirrored": false
+      },
+      {
+        "file": "xs04-plate.png",
+        "box": [
+          1147,
+          1131,
+          801,
+          739
+        ],
+        "mirrored": false
+      },
+      {
+        "file": "skill-impact.png",
+        "axis": [
+          18,
+          160,
+          183,
+          254
+        ],
+        "thickness": 66,
+        "basis": 340
+      },
+      {
+        "file": "ult-impact.png",
+        "axis": [
+          42,
+          271,
+          298,
+          269
+        ],
+        "thickness": 88,
+        "basis": 340
+      }
+    ]
+  },
+  "layers": [
+    "后层压暗和体积反照，宽面移到人物后方",
+    "前层仅保留运动刃口、接触亮面和精绘碎片"
+  ],
+  "avoid": [
+    "遮挡血条、状态与脸部",
+    "整人翻转放大",
+    "几何占位",
+    "全屏白闪",
+    "额外结算"
+  ],
   "skills": {
+    "normal": {
+      "skillKey": "normal",
+      "skillName": "祝野杏·普攻",
+      "skillText": "造成 100% 特攻 特殊伤害，获得 35 怒气。",
+      "variant": "default",
+      "target": "single",
+      "visualDirection": "肋下收拳，直拳前送，火舌越过拳锋。",
+      "hitTimes": [
+        378
+      ],
+      "durationMs": 717,
+      "scope": "targets",
+      "actionTrack": {
+        "route": "jab",
+        "sky": false,
+        "releaseMs": 150,
+        "hitMode": "simultaneous",
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 150
+          },
+          {
+            "id": "hit-01",
+            "at": 378
+          },
+          {
+            "id": "recover-start",
+            "at": 468
+          },
+          {
+            "id": "recover-end",
+            "at": 717
+          }
+        ],
+        "contactHeight": 0.48,
+        "actors": "支撑脚定位，局部腕角先行，随动姿态和衣摆延迟退净。",
+        "spatial": "每个有效 UID 独立定位，拦截不绘命中"
+      },
+      "trainingSample": [
+        {
+          "uid": "e0",
+          "damage": 299
+        }
+      ]
+    },
     "skill": {
       "skillKey": "skill",
       "skillName": "双灯拳·押火",
       "skillText": "各 140% 特攻，+1 层灼烧；已中毒者追 40% 特攻火伤，每目标一次。\n【中毒数值】每层在目标行动开始造成施加者20%特攻的特殊周期伤害，持续3次目标行动；同一来源最多3层，逐层计时。使用施加时攻击快照，正常计算特防、减伤和护盾，不暴击、不回怒、不触发追加；净化移除同来源全部层。\n【灼烧数值】每层在目标行动开始造成施加者30%特攻的特殊周期伤害，持续2次目标行动；同一来源最多2层，逐层计时。使用施加时攻击快照，正常计算特防、减伤和护盾，不暴击、不回怒、不触发追加；引爆只提前结算剩余跳数，不重复保留原层。 【焚毒重构】双灯押火铺开炽烈灼烧并蚀盾45%，与毒系联动即刻引爆。",
-      "mood": "fury",
-      "branchTag": "skill-fury",
-      "visualDirection": "双灯杏焰盘旋压火，烧灼敌方护盾并铺满炽热余烬",
-      "durationMs": 2440,
+      "variant": "default",
+      "target": "row",
+      "visualDirection": "肩先送出，双灯一高一低错开，拳焰沿前排贯穿，火瓣逆势上翻。",
       "hitTimes": [
-        1200
+        612
       ],
-      "scope": "targets"
+      "durationMs": 1111,
+      "scope": "targets",
+      "actionTrack": {
+        "route": "furnace",
+        "sky": false,
+        "releaseMs": 232,
+        "hitMode": "simultaneous",
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 232
+          },
+          {
+            "id": "hit-01",
+            "at": 612
+          },
+          {
+            "id": "recover-start",
+            "at": 702
+          },
+          {
+            "id": "recover-end",
+            "at": 1111
+          }
+        ],
+        "contactHeight": 0.47,
+        "actors": "支撑脚定位，局部腕角先行，随动姿态和衣摆延迟退净。",
+        "spatial": "每个有效 UID 独立定位，拦截不绘命中"
+      },
+      "trainingSample": [
+        {
+          "uid": "e0",
+          "damage": 419
+        },
+        {
+          "uid": "e1",
+          "damage": 1110
+        },
+        {
+          "uid": "e2",
+          "damage": 419
+        }
+      ]
     },
     "ultimate": {
       "skillKey": "xs135-skill-2",
       "skillName": "摘尽余烬",
       "skillText": "各 170% 特攻；消耗每名目标最多 2 层灼烧，立刻结算其剩余跳数。\n【灼烧数值】每层在目标行动开始造成施加者30%特攻的特殊周期伤害，持续2次目标行动；同一来源最多2层，逐层计时。使用施加时攻击快照，正常计算特防、减伤和护盾，不暴击、不回怒、不触发追加；引爆只提前结算剩余跳数，不重复保留原层。 【焚毒重构】摘尽余烬全屏焚天，碎裂85%护盾并引爆多层灼烧与「烈毒燃爆」终结敌阵。",
-      "mood": "rage",
-      "branchTag": "xs135-skill-2-rage",
-      "visualDirection": "双灯齐爆摘尽全场余烬，漫天炽白火羽引爆烈毒燃爆席卷敌阵",
-      "durationMs": 3560,
+      "variant": "default",
+      "target": "allEnemies",
+      "visualDirection": "拧腰翻掌，火穗从阵脚拔起，触发后焦红杏瓣从热焰中向上抽离。",
       "hitTimes": [
-        1840
+        876
       ],
-      "scope": "shared"
+      "durationMs": 1532,
+      "scope": "targets",
+      "actionTrack": {
+        "route": "pluck",
+        "sky": false,
+        "releaseMs": 341,
+        "hitMode": "simultaneous",
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 341
+          },
+          {
+            "id": "hit-01",
+            "at": 876
+          },
+          {
+            "id": "recover-start",
+            "at": 966
+          },
+          {
+            "id": "recover-end",
+            "at": 1532
+          }
+        ],
+        "contactHeight": 0.47,
+        "actors": "支撑脚定位，局部腕角先行，随动姿态和衣摆延迟退净。",
+        "spatial": "每个有效 UID 独立定位，拦截不绘命中"
+      },
+      "trainingSample": [
+        {
+          "uid": "e0",
+          "damage": 509
+        },
+        {
+          "uid": "e1",
+          "damage": 1348
+        },
+        {
+          "uid": "e2",
+          "damage": 509
+        },
+        {
+          "uid": "e3",
+          "damage": 509
+        },
+        {
+          "uid": "e4",
+          "damage": 509
+        },
+        {
+          "uid": "e5",
+          "damage": 509
+        }
+      ]
     }
-  },
-  "assets": [
-    "assets/fx/custom/cast-seal.png",
-    "assets/fx/custom/skill-impact.png",
-    "assets/fx/custom/ult-impact.png"
-  ],
-  "status": "in_progress"
+  }
 }

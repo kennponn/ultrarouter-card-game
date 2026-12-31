@@ -49,5 +49,83 @@
     "assets/fx/custom/skill-impact.png",
     "assets/fx/custom/ult-impact.png"
   ],
-  "status": "in_progress"
+  "status": "in_progress",
+  "batch13": {
+    "group": "重点演出",
+    "cardId": "xs174",
+    "name": "田画眉",
+    "element": "dark",
+    "role": "control",
+    "rarity": "SSR",
+    "actions": [
+      {
+        "key": "normal",
+        "skillName": "田画眉·普攻",
+        "route": "carmine",
+        "style": "xs174",
+        "direction": "笔锋点出一滴胭脂，落在视线边。",
+        "releaseMs": 135,
+        "hitTimes": [
+          381
+        ],
+        "optionalFollow": false,
+        "baseDuration": 716,
+        "materialFile": "assets/fx/custom/xs13-atlas.webp",
+        "target": "enemy",
+        "statusOnly": false,
+        "support": false,
+        "rule": "one m100",
+        "label": "常规单体"
+      },
+      {
+        "key": "skill",
+        "skillName": "借目色",
+        "route": "eyeline",
+        "style": "xs174",
+        "direction": "藏锋绕到眉梢，从眼前反向抹过，紫幕被带出一道豁口。",
+        "releaseMs": 259,
+        "hitTimes": [
+          681
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1170,
+        "materialFile": "assets/fx/custom/xs13-atlas.webp",
+        "target": "enemy",
+        "statusOnly": false,
+        "support": false,
+        "rule": "highAtk m165 confuse75 weaken",
+        "label": "一名尚未锁定下次目标的敌方"
+      },
+      {
+        "key": "xs174-skill-2",
+        "skillName": "蒙机关",
+        "route": "masque",
+        "style": "xs174",
+        "direction": "两扇戏幕自高处垂下。巨大的狐面由侧转正，六支画笔从面后同时点睛。墨幕上卷，漆皮仍在下落。",
+        "releaseMs": 402,
+        "hitTimes": [
+          1089
+        ],
+        "optionalFollow": false,
+        "voiceFile": "content/cards/xs174/assets/audio/xs13-ultimate.mp3",
+        "baseDuration": 1865,
+        "materialFile": "assets/fx/custom/xs13-atlas.webp",
+        "target": "allEnemies",
+        "statusOnly": false,
+        "support": false,
+        "rule": "all m185 confuse70 strip drain20",
+        "label": "一具已经在己方侧位的工作机关"
+      }
+    ],
+    "spoken": "借你一双眼！",
+    "recordedLine": "一纸，乱全场！",
+    "voiceFile": "content/cards/xs174/assets/audio/xs13-ultimate.mp3",
+    "material": "curtain",
+    "palette": {
+      "primary": "#ce60ec",
+      "accent": "#ff9f7a",
+      "tone": "#230e3e",
+      "vignette": "#3B285E"
+    }
+  }
 }

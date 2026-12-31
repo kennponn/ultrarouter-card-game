@@ -94,5 +94,167 @@
         "y": 0.72
       }
     }
-  ]
+  ],
+  "batch09": {
+    "mode": "fxReview=09",
+    "script": "fx/batch09-action.js",
+    "art": {
+      "cells": [
+        [
+          6,
+          6,
+          372,
+          370
+        ],
+        [
+          390,
+          6,
+          372,
+          206
+        ],
+        [
+          774,
+          6,
+          372,
+          298
+        ],
+        [
+          6,
+          390,
+          225,
+          326
+        ],
+        [
+          390,
+          390,
+          372,
+          260
+        ],
+        [
+          774,
+          390,
+          372,
+          292
+        ],
+        [
+          6,
+          774,
+          372,
+          332
+        ]
+      ],
+      "tip": [
+        0.987903,
+        0.147297
+      ],
+      "materialFile": "assets/fx/custom/xs09-atlas.webp",
+      "poses": {
+        "windup": {
+          "file": "assets/fx/custom/xs09-windup.webp",
+          "width": 0.538571,
+          "height": 0.927024,
+          "left": -0.213571,
+          "tip": [
+            0.255357,
+            -0.755238
+          ],
+          "grip": [
+            0.205357,
+            -0.735238
+          ]
+        },
+        "strike": {
+          "file": "assets/fx/custom/xs09-strike.webp",
+          "width": 0.560238,
+          "height": 1.04,
+          "left": -0.357562,
+          "tip": [
+            0.088152,
+            -0.371429
+          ],
+          "grip": [
+            0.038152,
+            -0.351429
+          ]
+        },
+        "follow": {
+          "file": "assets/fx/custom/xs09-follow.webp",
+          "width": 0.563333,
+          "height": 0.849643,
+          "left": -0.35521,
+          "tip": [
+            0.172529,
+            -0.609762
+          ],
+          "grip": [
+            0.122529,
+            -0.589762
+          ]
+        }
+      },
+      "idle": "assets/fx/custom/xs09-idle.webp"
+    },
+    "actions": [
+      {
+        "key": "normal",
+        "skillName": "濮鳃娘·普攻",
+        "route": "tooth",
+        "style": "xs093",
+        "direction": "利齿从水线下翻起，斜挑一点盐沫。",
+        "releaseMs": 137,
+        "hitTimes": [
+          399
+        ],
+        "optionalFollow": false,
+        "baseDuration": 747,
+        "materialFile": "assets/fx/custom/xs09-atlas.webp",
+        "target": "enemy",
+        "diagonal": false,
+        "statusOnly": false,
+        "support": false,
+        "rule": "one p100",
+        "label": "常规单体"
+      },
+      {
+        "key": "skill",
+        "skillName": "涌齿",
+        "route": "surge",
+        "style": "xs093",
+        "direction": "一道涌浪把齿刃送高，浪头过顶后才翻落。",
+        "releaseMs": 249,
+        "hitTimes": [
+          642
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1143,
+        "materialFile": "assets/fx/custom/xs09-atlas.webp",
+        "target": "enemy",
+        "diagonal": false,
+        "statusOnly": false,
+        "support": false,
+        "rule": "highHp p190",
+        "label": "当前生命最高敌人"
+      },
+      {
+        "key": "xs093-skill-2",
+        "skillName": "顺潮追",
+        "route": "redTide",
+        "style": "xs093",
+        "direction": "潮水先从脚下退尽，海颚一上一下夹住同一人。浪脊追过齿尖，绯沫迟落。",
+        "releaseMs": 378,
+        "hitTimes": [
+          1012
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1700,
+        "materialFile": "assets/fx/custom/xs09-atlas.webp",
+        "target": "enemy",
+        "diagonal": false,
+        "statusOnly": false,
+        "support": false,
+        "rule": "one p300",
+        "label": "常规单体"
+      }
+    ]
+  }
 }

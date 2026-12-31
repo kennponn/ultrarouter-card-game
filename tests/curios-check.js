@@ -9,7 +9,7 @@ function setup(t){
   const profile=Object.fromEntries(['cultivation','equipment','artifact_grades','gems','curios','items'].map(k=>[k,JSON.parse(fs.readFileSync(`backend/model/catalogs/gacha_${k}.json`,'utf8'))]));
   const save={girls:{c01:{star:6,level:60,carry:'old_carry',carry_xp:726}},squad:['c01'],curio_inventory:{},gem_inventory:{},chip_inventory:{},mats:{curio_stub:10000},token:10000},calls=[],confirmations=[];
   dom.window.Store={profile,sessionEpoch:1,ready:()=>true,mutate:async(action,fields)=>{calls.push([action,plain(fields)]);return null;}};
-  dom.window.confirm=msg=>{confirmations.push(msg);return true;};
+  dom.window.workshopConfirm=msg=>{confirmations.push(msg);return true;};
   dom.window.eval(['data','atelier','workshop','gems','curios','reform'].map(n=>fs.readFileSync(scriptPath(n),'utf8')).join('\n;')+`\nfunction esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}function toast(){};window.api={curioKey,curioIdentity,curioBonuses,curioWorkshopPanel,curioAction,curioRankCost,artifactFeedOptions,artifactRankSelection,openArtifactRankPicker,closeArtifactRankPicker,workshopTabKeys,setup(s,v){SAVE=s;workshopView=v}};`);
   const api=dom.window.api,view={id:'c01',tab:'curios',slot:1,epoch:1};api.setup(save,view);
   const key=(template='01',quality='white',extra={})=>{const grade=profile.curios.qualities.findIndex(q=>q.id===quality),directed=profile.curios.templates[template].directed,modules=Object.keys(profile.curios.conversion).filter(k=>!directed.includes(k)).slice(0,Math.max(0,profile.curios.qualities[grade].lines-2));return api.curioKey({template,quality,level:1,rank:1,xp:0,modules,candidates:[],...extra});};

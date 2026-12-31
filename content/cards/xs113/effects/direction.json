@@ -21,33 +21,136 @@
       "skillKey": "skill",
       "skillName": "紫咬",
       "skillText": "各 140% 特攻；目标同时有中毒与灼烧时，各消耗 1 层并追 100% 特攻。\n【中毒数值】每层在目标行动开始造成施加者20%特攻的特殊周期伤害，持续3次目标行动；同一来源最多3层，逐层计时。使用施加时攻击快照，正常计算特防、减伤和护盾，不暴击、不回怒、不触发追加；净化移除同来源全部层。\n【灼烧数值】每层在目标行动开始造成施加者30%特攻的特殊周期伤害，持续2次目标行动；同一来源最多2层，逐层计时。使用施加时攻击快照，正常计算特防、减伤和护盾，不暴击、不回怒、不触发追加；引爆只提前结算剩余跳数，不重复保留原层。",
-      "mood": "fury",
-      "visualDirection": "紫毒幽火交错咬合，毒液与火层瞬间反应迸出紫绿剧毒爆环",
-      "durationMs": 3500,
+      "ruleTarget": "敌方一列",
+      "visualDirection": "毒蔓潜行再从下颌反咬，满足毒火条件才回口追咬。",
+      "durationMs": 1194,
       "hitTimes": [
-        1200,
-        1800,
-        2400
+        575,
+        772
       ],
-      "scope": "targets"
+      "scope": "targets",
+      "actionTrack": {
+        "route": "venom",
+        "mode": "perTarget",
+        "targetMode": "column",
+        "releaseMs": 218,
+        "recoveryMs": 422,
+        "optionalFollow": true,
+        "contactHeight": 0.36,
+        "reference": "龙焰葬送",
+        "practiceSeed": 2,
+        "practiceTargets": [
+          {
+            "uid": "e0",
+            "damage": 419
+          },
+          {
+            "uid": "e3",
+            "damage": 1110,
+            "crit": true
+          }
+        ],
+        "events": "按真实 UID 和段号取首触，受阻不绘制。治疗、护盾及状态独立结算，空间同拍去重。"
+      }
     },
     "ultimate": {
       "skillKey": "xs113-skill-2",
       "skillName": "空座",
       "skillText": "各 180% 特攻并沉默 1 回合；潮湿者伤害 -20%；被沉默目标每有一种持续伤害，-8 怒。",
-      "mood": "rage",
-      "visualDirection": "幽紫空座幻境覆压全场，毒绿符咒漫天落下沉默敌阵并按持续伤害种类抽干敌怒",
-      "durationMs": 3700,
+      "ruleTarget": "敌方前排",
+      "visualDirection": "扬手落幕，紫萼尖端从屏外垂下，穿入前排后反卷，脚下的齿列随之合拢。同人沉默与伤害共用一处咬痕。",
+      "durationMs": 1396,
       "hitTimes": [
-        2029
+        813
       ],
-      "scope": "shared"
+      "scope": "targets",
+      "actionTrack": {
+        "route": "curtain",
+        "mode": "simultaneous",
+        "targetMode": "row",
+        "releaseMs": 282,
+        "recoveryMs": 583,
+        "optionalFollow": false,
+        "contactHeight": 0.35,
+        "reference": "第十三声钟",
+        "practiceSeed": 2,
+        "practiceTargets": [
+          {
+            "uid": "e0",
+            "damage": 539
+          },
+          {
+            "uid": "e0",
+            "status": "silenceT"
+          },
+          {
+            "uid": "e1",
+            "damage": 1428,
+            "crit": true
+          },
+          {
+            "uid": "e1",
+            "status": "silenceT"
+          },
+          {
+            "uid": "e2",
+            "damage": 539
+          },
+          {
+            "uid": "e2",
+            "status": "silenceT"
+          }
+        ],
+        "events": "按真实 UID 和段号取首触，受阻不绘制。治疗、护盾及状态独立结算，空间同拍去重。"
+      }
+    },
+    "normal": {
+      "skillKey": "normal",
+      "skillName": "郗无烛·普攻",
+      "skillText": "造成 100% 特攻 特殊伤害，获得 35 怒气。",
+      "ruleTarget": "常规单体",
+      "visualDirection": "袖口抽出细钩，回卷成叶。",
+      "durationMs": 671,
+      "hitTimes": [
+        369
+      ],
+      "scope": "targets",
+      "actionTrack": {
+        "route": "barb",
+        "mode": "simultaneous",
+        "targetMode": "enemy",
+        "releaseMs": 122,
+        "recoveryMs": 302,
+        "optionalFollow": false,
+        "contactHeight": 0.46,
+        "reference": "龙焰葬送",
+        "practiceSeed": 2,
+        "practiceTargets": [
+          {
+            "uid": "e0",
+            "damage": 299
+          }
+        ],
+        "events": "按真实 UID 和段号取首触，受阻不绘制。治疗、护盾及状态独立结算，空间同拍去重。"
+      }
     }
   },
   "assets": [
     "assets/fx/custom/cast-seal.png",
     "assets/fx/custom/skill-impact.png",
-    "assets/fx/custom/ult-impact.png"
+    "assets/fx/custom/ult-impact.png",
+    "assets/fx/custom/xs06-plate.png",
+    "assets/fx/custom/xs06-figures.png",
+    "assets/fx/custom/xs06-materials.webp"
   ],
-  "status": "in_progress"
+  "status": "review",
+  "visualRevision": "xs06",
+  "palette": [
+    "#2d103f",
+    "#be64fa",
+    "#cbffce"
+  ],
+  "concept": "戏棚的帘幕被雾吞没，倒悬花萼封声，仍留前排面部的空隙。",
+  "anchors": "xs06-atlas.json 记录相对脚底的姿态、握点与尖端估计。落物取格零下缘，横向取格一右缘，破口贴地，碎屑以中心为轴。阵位左右镜像。",
+  "avoid": "无光球、几何占位、全屏闪白、假目标和伤害。人物及 UI 前保留负空间。"
 }

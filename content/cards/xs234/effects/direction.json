@@ -49,5 +49,149 @@
     "assets/fx/custom/skill-impact.png",
     "assets/fx/custom/ult-impact.png"
   ],
-  "status": "in_progress"
+  "status": "in_progress",
+  "batch16": {
+    "title": "XS 第十六批 · 万象惊蛰",
+    "palette": {
+      "primary": "#45da95",
+      "accent": "#fffaa8",
+      "tone": "#103033",
+      "vignette": "#205938"
+    },
+    "element": "plant",
+    "role": "support",
+    "rarity": "S",
+    "source": "assets/fx/custom/xs16-poses.png",
+    "material": "assets/fx/custom/xs16-plate.png",
+    "prompt": "xs16-prompts.md",
+    "voice": "content/cards/xs234/assets/audio/xs16-ultimate.mp3",
+    "staging": "右向标准直立，脚底居中，敌方整组水平镜像。接触只随实际战报。禁止添加光球、整屏白闪和虚构伤害。",
+    "actions": [
+      {
+        "key": "normal",
+        "skillName": "鹿三桩·普攻",
+        "route": "antler",
+        "direction": "翻掌弹出鹿角枝，细杈在尖端之后摆回。",
+        "targetMode": "enemy",
+        "releaseMs": 153,
+        "hitTimes": [
+          411
+        ],
+        "baseDuration": 754,
+        "observed": [
+          {
+            "count": 6,
+            "targets": [
+              "e1"
+            ]
+          },
+          {
+            "count": 3,
+            "targets": [
+              "e1"
+            ]
+          },
+          {
+            "count": 1,
+            "targets": [
+              "e0"
+            ]
+          }
+        ],
+        "description": "对一名敌人造成100%特攻伤害，获得30怒气。"
+      },
+      {
+        "key": "skill",
+        "skillName": "一列一桩",
+        "route": "totem",
+        "direction": "双手抱桩，木纹从土里旋出，鹿角分叉。图腾由阵法管理，光影先退。",
+        "targetMode": "self",
+        "releaseMs": 310,
+        "hitTimes": [
+          808
+        ],
+        "baseDuration": 1398,
+        "observed": [
+          {
+            "count": 6,
+            "targets": []
+          },
+          {
+            "count": 3,
+            "targets": []
+          },
+          {
+            "count": 1,
+            "targets": []
+          }
+        ],
+        "description": "本人⑤时立或更换该列图腾，选红、蓝、绿，持续3轮；红使该列直接伤害+15%，蓝使直接减伤+15%，绿每轮末回复该列最大生命6%。每列1座，全队最多3座；图腾是可选中的格附属物，不占侧翼，生命为本人最大生命20%。 定向拆桩使用1次常规普攻，按攻击者普攻倍率、攻击类型和暴击结算，图腾无防御；仍受敌方嘲讽限制。只伤图腾及分担者，不向人物附加命中标记，也不产生人物受击协作。范围技能仍可伤其覆盖列的图腾。 【磁狱重构】一列一桩竖起三色图腾增伤减伤回血，并令全阵进入「磁极地牢」36%单次限伤！"
+      },
+      {
+        "key": "xs234-skill-2",
+        "skillName": "万象图腾",
+        "route": "grove",
+        "direction": "从黑土深处传来木节拔长的声响，白鹿探出云冠。巨角挑起枝蔓，沿同伴脚下的根须同时开花。",
+        "targetMode": "team",
+        "releaseMs": 483,
+        "hitTimes": [
+          1270
+        ],
+        "baseDuration": 2206,
+        "observed": [
+          {
+            "count": 6,
+            "targets": [
+              "a0",
+              "a1",
+              "a2",
+              "a3",
+              "a4",
+              "a5",
+              "a0",
+              "a1",
+              "a2",
+              "a3",
+              "a4",
+              "a5"
+            ]
+          },
+          {
+            "count": 3,
+            "targets": [
+              "a0",
+              "a1",
+              "a2",
+              "a3",
+              "a4",
+              "a5",
+              "a0",
+              "a1",
+              "a2",
+              "a3",
+              "a4",
+              "a5"
+            ]
+          },
+          {
+            "count": 1,
+            "targets": [
+              "a0",
+              "a1",
+              "a2",
+              "a3",
+              "a4",
+              "a5",
+              "a0",
+              "a1",
+              "a2",
+              "a3",
+              "a4",
+              "a5"
+            ]
+          }
+        ]
+      }
+    ]
+  }
 }

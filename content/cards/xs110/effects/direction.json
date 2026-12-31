@@ -49,5 +49,83 @@
     "assets/fx/custom/skill-impact.png",
     "assets/fx/custom/ult-impact.png"
   ],
-  "status": "in_progress"
+  "status": "in_progress",
+  "batch09": {
+    "group": "机制代表",
+    "cardId": "xs110",
+    "name": "沈空袖",
+    "element": "dark",
+    "role": "sniper",
+    "rarity": "A",
+    "actions": [
+      {
+        "key": "normal",
+        "skillName": "沈空袖·普攻",
+        "route": "whisper",
+        "style": "xs110",
+        "direction": "纸羽贴袖而出，轻触即折。",
+        "releaseMs": 158,
+        "hitTimes": [
+          421
+        ],
+        "optionalFollow": false,
+        "baseDuration": 776,
+        "materialFile": "assets/fx/custom/xs09-atlas.webp",
+        "target": "enemy",
+        "diagonal": false,
+        "statusOnly": false,
+        "support": false,
+        "rule": "one p100",
+        "label": "常规单体"
+      },
+      {
+        "key": "skill",
+        "skillName": "袖响",
+        "route": "fold",
+        "style": "xs110",
+        "direction": "拂袖放出影偶，纸翼两次折返后划过对角。",
+        "releaseMs": 274,
+        "hitTimes": [
+          681
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1188,
+        "materialFile": "assets/fx/custom/xs09-atlas.webp",
+        "target": "enemy",
+        "diagonal": true,
+        "statusOnly": false,
+        "support": false,
+        "rule": "diag p175 hide",
+        "label": "固定对角"
+      },
+      {
+        "key": "xs110-skill-2",
+        "skillName": "暗响再发",
+        "route": "silentCourt",
+        "style": "xs110",
+        "direction": "暗幕从对角身后揭开，纸鸟反向掠出，红绳一紧，幕布复合。",
+        "releaseMs": 395,
+        "hitTimes": [
+          1048
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1766,
+        "materialFile": "assets/fx/custom/xs09-atlas.webp",
+        "target": "enemy",
+        "diagonal": true,
+        "statusOnly": false,
+        "support": false,
+        "rule": "diag strip p240",
+        "label": "固定对角"
+      }
+    ],
+    "spoken": "袖里，借声！",
+    "material": "felt",
+    "palette": {
+      "primary": "#7863C9",
+      "accent": "#99FFB8",
+      "tone": "#17142B",
+      "vignette": "#2F2659"
+    }
+  }
 }

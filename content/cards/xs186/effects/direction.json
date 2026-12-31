@@ -49,5 +49,83 @@
     "assets/fx/custom/skill-impact.png",
     "assets/fx/custom/ult-impact.png"
   ],
-  "status": "in_progress"
+  "status": "in_progress",
+  "batch10": {
+    "group": "重点演出",
+    "cardId": "xs186",
+    "name": "梁木棉",
+    "element": "earth",
+    "role": "tank",
+    "rarity": "SSR",
+    "actions": [
+      {
+        "key": "normal",
+        "skillName": "梁木棉·普攻",
+        "route": "scree",
+        "style": "xs186",
+        "direction": "肩送石棱，沿抛物线下砸，石屑在脚边跳动。",
+        "releaseMs": 157,
+        "hitTimes": [
+          437
+        ],
+        "optionalFollow": false,
+        "baseDuration": 789,
+        "materialFile": "assets/fx/custom/xs10-atlas.webp",
+        "target": "enemy",
+        "diagonal": false,
+        "statusOnly": false,
+        "support": false,
+        "rule": "one p100",
+        "label": "常规单体"
+      },
+      {
+        "key": "skill",
+        "skillName": "选前坡",
+        "route": "fault",
+        "style": "xs186",
+        "direction": "短促跺地，前坡一侧先陷，三道岩刃从相反方向抬起。",
+        "releaseMs": 264,
+        "hitTimes": [
+          715
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1227,
+        "materialFile": "assets/fx/custom/xs10-atlas.webp",
+        "target": "row",
+        "diagonal": false,
+        "statusOnly": false,
+        "support": false,
+        "rule": "front p165 armor",
+        "label": "己方一处前排岩格"
+      },
+      {
+        "key": "xs186-skill-2",
+        "skillName": "压一场",
+        "route": "mountain",
+        "style": "xs186",
+        "direction": "六方巨岩秤砣遮住天光，越坠越快，落地后沉入地层回跳半寸，岩粉横卷，碎石二次落地。",
+        "releaseMs": 438,
+        "hitTimes": [
+          1170
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1976,
+        "materialFile": "assets/fx/custom/xs10-atlas.webp",
+        "target": "allEnemies",
+        "diagonal": false,
+        "statusOnly": false,
+        "support": false,
+        "rule": "all p195 stun55 strip",
+        "label": "短钉所在的前排格"
+      }
+    ],
+    "spoken": "山河，落！",
+    "material": "talus",
+    "palette": {
+      "primary": "#E0884C",
+      "accent": "#FFF0C7",
+      "tone": "#2B1B14",
+      "vignette": "#613824"
+    }
+  }
 }

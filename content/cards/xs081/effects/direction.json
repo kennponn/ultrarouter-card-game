@@ -49,5 +49,83 @@
     "assets/fx/custom/skill-impact.png",
     "assets/fx/custom/ult-impact.png"
   ],
-  "status": "in_progress"
+  "status": "in_progress",
+  "batch09": {
+    "group": "机制代表",
+    "cardId": "xs081",
+    "name": "安沧稚",
+    "element": "earth",
+    "role": "control",
+    "rarity": "SR",
+    "actions": [
+      {
+        "key": "normal",
+        "skillName": "安沧稚·普攻",
+        "route": "borrow",
+        "style": "xs081",
+        "direction": "蘸起一粒时砂，笔锋点过靶心。",
+        "releaseMs": 151,
+        "hitTimes": [
+          407
+        ],
+        "optionalFollow": false,
+        "baseDuration": 755,
+        "materialFile": "assets/fx/custom/xs09-atlas.webp",
+        "target": "enemy",
+        "diagonal": false,
+        "statusOnly": false,
+        "support": false,
+        "rule": "one m100",
+        "label": "常规单体"
+      },
+      {
+        "key": "skill",
+        "skillName": "试年",
+        "route": "rewind",
+        "style": "xs081",
+        "direction": "金砂沿倒转的笔迹升起，全队纸页向内翻合成盾。",
+        "releaseMs": 267,
+        "hitTimes": [
+          692
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1184,
+        "materialFile": "assets/fx/custom/xs09-atlas.webp",
+        "target": "team",
+        "diagonal": false,
+        "statusOnly": false,
+        "support": true,
+        "rule": "team shield110 inspire",
+        "label": "自身与同列友方"
+      },
+      {
+        "key": "xs081-skill-2",
+        "skillName": "熟手",
+        "route": "mimic",
+        "style": "xs081",
+        "direction": "六支年针同时悬停，纸影倒卷半寸，下一瞬急坠，在落处翻开旧页。",
+        "releaseMs": 386,
+        "hitTimes": [
+          1064
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1768,
+        "materialFile": "assets/fx/custom/xs09-atlas.webp",
+        "target": "allEnemies",
+        "diagonal": false,
+        "statusOnly": false,
+        "support": false,
+        "rule": "all m195 slow weaken",
+        "label": "自身"
+      }
+    ],
+    "spoken": "借我一拍！",
+    "material": "escapement",
+    "palette": {
+      "primary": "#CFA058",
+      "accent": "#FFF2C7",
+      "tone": "#261E14",
+      "vignette": "#544024"
+    }
+  }
 }

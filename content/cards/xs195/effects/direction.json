@@ -49,5 +49,80 @@
     "assets/fx/custom/skill-impact.png",
     "assets/fx/custom/ult-impact.png"
   ],
-  "status": "in_progress"
+  "status": "in_progress",
+  "batch14": {
+    "group": "机制代表",
+    "cardId": "xs195",
+    "name": "严血誓",
+    "element": "earth",
+    "role": "tank",
+    "rarity": "SR",
+    "actions": [
+      {
+        "key": "normal",
+        "skillName": "严血誓·普攻",
+        "route": "heel",
+        "style": "xs195",
+        "direction": "脚跟碾地，掌根把一枚棱石推到对手腹前。",
+        "releaseMs": 159,
+        "hitTimes": [
+          408
+        ],
+        "optionalFollow": false,
+        "baseDuration": 778,
+        "materialFile": "assets/fx/custom/xs14-atlas.webp",
+        "target": "enemy",
+        "statusOnly": false,
+        "support": false,
+        "rule": "常规单体",
+        "label": "常规单体"
+      },
+      {
+        "key": "skill",
+        "skillName": "掌心立誓",
+        "route": "vow",
+        "style": "xs195",
+        "direction": "左拳抵心，右掌震开。掌心赤纹与敌前的石楔在同一刻亮起，自己付出的生命单独跳字。",
+        "releaseMs": 290,
+        "hitTimes": [
+          748
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1287,
+        "materialFile": "assets/fx/custom/xs14-atlas.webp",
+        "target": "enemy",
+        "statusOnly": false,
+        "support": false,
+        "rule": "自身与同列敌人",
+        "label": "自身与同列敌人"
+      },
+      {
+        "key": "xs195-skill-2",
+        "skillName": "还契",
+        "route": "return",
+        "style": "xs195",
+        "direction": "两扇玄岩从肋下升起，矿脉的血色逆着裂纹流回胸口。胸甲合拢，指尖才松开。",
+        "releaseMs": 388,
+        "hitTimes": [
+          1007
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1769,
+        "materialFile": "assets/fx/custom/xs14-atlas.webp",
+        "target": "self",
+        "statusOnly": false,
+        "support": true,
+        "rule": "自身",
+        "label": "自身"
+      }
+    ],
+    "spoken": "血契，归心！",
+    "material": "oathStone",
+    "palette": {
+      "primary": "#fd5243",
+      "accent": "#ffdfa0",
+      "tone": "#321d27",
+      "vignette": "#5C2F22"
+    }
+  }
 }

@@ -94,5 +94,167 @@
         "y": 0.72
       }
     }
-  ]
+  ],
+  "batch09": {
+    "mode": "fxReview=09",
+    "script": "fx/batch09-action.js",
+    "art": {
+      "cells": [
+        [
+          6,
+          6,
+          372,
+          136
+        ],
+        [
+          390,
+          6,
+          372,
+          267
+        ],
+        [
+          774,
+          6,
+          372,
+          253
+        ],
+        [
+          6,
+          390,
+          242,
+          372
+        ],
+        [
+          390,
+          390,
+          372,
+          214
+        ],
+        [
+          774,
+          390,
+          372,
+          262
+        ],
+        [
+          6,
+          774,
+          372,
+          364
+        ]
+      ],
+      "tip": [
+        0.990591,
+        0.408088
+      ],
+      "materialFile": "assets/fx/custom/xs09-atlas.webp",
+      "poses": {
+        "windup": {
+          "file": "assets/fx/custom/xs09-windup.webp",
+          "width": 0.44693,
+          "height": 1.034325,
+          "left": -0.2038,
+          "tip": [
+            0.173608,
+            -0.53206
+          ],
+          "grip": [
+            0.123608,
+            -0.51206
+          ]
+        },
+        "strike": {
+          "file": "assets/fx/custom/xs09-strike.webp",
+          "width": 0.441255,
+          "height": 1.035744,
+          "left": -0.181042,
+          "tip": [
+            0.167989,
+            -0.760491
+          ],
+          "grip": [
+            0.117989,
+            -0.740491
+          ]
+        },
+        "follow": {
+          "file": "assets/fx/custom/xs09-follow.webp",
+          "width": 0.417135,
+          "height": 1.04,
+          "left": -0.19018,
+          "tip": [
+            0.146082,
+            -0.85839
+          ],
+          "grip": [
+            0.096082,
+            -0.83839
+          ]
+        }
+      },
+      "idle": "assets/fx/custom/xs09-idle.webp"
+    },
+    "actions": [
+      {
+        "key": "normal",
+        "skillName": "安沧稚·普攻",
+        "route": "borrow",
+        "style": "xs081",
+        "direction": "蘸起一粒时砂，笔锋点过靶心。",
+        "releaseMs": 151,
+        "hitTimes": [
+          407
+        ],
+        "optionalFollow": false,
+        "baseDuration": 755,
+        "materialFile": "assets/fx/custom/xs09-atlas.webp",
+        "target": "enemy",
+        "diagonal": false,
+        "statusOnly": false,
+        "support": false,
+        "rule": "one m100",
+        "label": "常规单体"
+      },
+      {
+        "key": "skill",
+        "skillName": "试年",
+        "route": "rewind",
+        "style": "xs081",
+        "direction": "金砂沿倒转的笔迹升起，全队纸页向内翻合成盾。",
+        "releaseMs": 267,
+        "hitTimes": [
+          692
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1184,
+        "materialFile": "assets/fx/custom/xs09-atlas.webp",
+        "target": "team",
+        "diagonal": false,
+        "statusOnly": false,
+        "support": true,
+        "rule": "team shield110 inspire",
+        "label": "自身与同列友方"
+      },
+      {
+        "key": "xs081-skill-2",
+        "skillName": "熟手",
+        "route": "mimic",
+        "style": "xs081",
+        "direction": "六支年针同时悬停，纸影倒卷半寸，下一瞬急坠，在落处翻开旧页。",
+        "releaseMs": 386,
+        "hitTimes": [
+          1064
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1768,
+        "materialFile": "assets/fx/custom/xs09-atlas.webp",
+        "target": "allEnemies",
+        "diagonal": false,
+        "statusOnly": false,
+        "support": false,
+        "rule": "all m195 slow weaken",
+        "label": "自身"
+      }
+    ]
+  }
 }

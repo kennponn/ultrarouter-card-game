@@ -49,5 +49,123 @@
     "assets/fx/custom/skill-impact.png",
     "assets/fx/custom/ult-impact.png"
   ],
-  "status": "in_progress"
+  "status": "in_progress",
+  "batch16": {
+    "title": "XS 第十六批 · 万象惊蛰",
+    "palette": {
+      "primary": "#925cee",
+      "accent": "#38eee3",
+      "tone": "#0a0a23",
+      "vignette": "#331A66"
+    },
+    "element": "dark",
+    "role": "support",
+    "rarity": "S",
+    "source": "assets/fx/custom/xs16-poses.png",
+    "material": "assets/fx/custom/xs16-plate.png",
+    "prompt": "xs16-prompts.md",
+    "voice": "content/cards/xs236/assets/audio/xs16-ultimate.mp3",
+    "staging": "右向标准直立，脚底居中，敌方整组水平镜像。接触只随实际战报。禁止添加光球、整屏白闪和虚构伤害。",
+    "actions": [
+      {
+        "key": "normal",
+        "skillName": "顾烟筒·普攻",
+        "route": "fang",
+        "direction": "烟牙绕过袖角，贴着对手肩头骤收。",
+        "targetMode": "enemy",
+        "releaseMs": 139,
+        "hitTimes": [
+          382
+        ],
+        "baseDuration": 729,
+        "observed": [
+          {
+            "count": 6,
+            "targets": [
+              "e1"
+            ]
+          },
+          {
+            "count": 3,
+            "targets": [
+              "e1"
+            ]
+          },
+          {
+            "count": 1,
+            "targets": [
+              "e0"
+            ]
+          }
+        ],
+        "description": "对一名敌人造成100%特攻伤害，获得30怒气。"
+      },
+      {
+        "key": "skill",
+        "skillName": "雾留后街",
+        "route": "mist",
+        "direction": "袖口落低，冷雾沿地势倒灌，仅留下天气登记。",
+        "targetMode": "self",
+        "releaseMs": 274,
+        "hitTimes": [
+          706
+        ],
+        "baseDuration": 1238,
+        "observed": [
+          {
+            "count": 6,
+            "targets": []
+          },
+          {
+            "count": 3,
+            "targets": []
+          },
+          {
+            "count": 1,
+            "targets": []
+          }
+        ],
+        "description": "本人⑤时登记迷雾2轮；己方④⑤⑥不能成为新猎印、瞄准、封声签或拓印指定观察的目标，已存在记录不清除，普通单体攻击仍可选中。迷雾会覆盖其他天候。 【终焉重构】终焉雾神！雾留后街展开永夜黑雾：敌方护盾获取永久-60%、我方34%单次限伤+全员首死维度留命！"
+      },
+      {
+        "key": "xs236-skill-2",
+        "skillName": "永夜烟笼·维度吞噬",
+        "route": "eclipse",
+        "direction": "星屑先向同一方向倾斜，巨鲲衔夜浮出。两股烟浪随吸气卷入鲸口，敌阵各处的光一起熄下，尾鳞继续沉落。",
+        "targetMode": "allEnemies",
+        "releaseMs": 530,
+        "hitTimes": [
+          1384
+        ],
+        "baseDuration": 2332,
+        "observed": [
+          {
+            "count": 6,
+            "targets": [
+              "e0",
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5"
+            ]
+          },
+          {
+            "count": 3,
+            "targets": [
+              "e0",
+              "e1",
+              "e2"
+            ]
+          },
+          {
+            "count": 1,
+            "targets": [
+              "e0"
+            ]
+          }
+        ]
+      }
+    ]
+  }
 }

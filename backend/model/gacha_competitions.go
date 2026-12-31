@@ -27,8 +27,8 @@ type GachaCompetitionMail struct {
 	Body            string        `gorm:"type:text"`
 	Resources       GachaDocument `gorm:"not null"`
 	Rank            int
-	SettledAt       int64         `gorm:"index:idx_gacha_comp_mail_pending,priority:3"`
-	DeliveredAt     int64         `gorm:"not null;default:0;index:idx_gacha_comp_mail_pending,priority:2"`
+	SettledAt       int64 `gorm:"index:idx_gacha_comp_mail_pending,priority:3"`
+	DeliveredAt     int64 `gorm:"not null;default:0;index:idx_gacha_comp_mail_pending,priority:2"`
 	GoldUnitVersion int   `gorm:"not null;default:0"`
 }
 
@@ -118,18 +118,19 @@ func SettleGachaCompetitions(ctx context.Context, now time.Time) error {
 	// Each mode owns a separate gate and outbox. Commit them independently so
 	// a failed bounty round cannot roll back tower mail or block later retries.
 	var failures []error
-	for _, job := range []struct {
-		name string
-		run  func(*gorm.DB, time.Time) error
-	}{{"tower", settleGachaTower}, {"bounty", settleGachaBounty}} {
-		if err := ctx.Err(); err != nil {
-			return errors.Join(append(failures, err)...)
-		}
-		if err := gachaTransaction(func(tx *gorm.DB) error {
-			return job.run(tx.WithContext(ctx), now)
-		}); err != nil {
-			failures = append(failures, fmt.Errorf("%s settlement: %w", job.name, err))
-		}
+	if err := ctx.Err(); err != nil {
+		return err
+	}
+	if err := gachaTransaction(func(tx *gorm.DB) error {
+		return settleGachaTower(tx.WithContext(ctx), now)
+	}); err != nil {
+		failures = append(failures, fmt.Errorf("tower settlement: %w", err))
+	}
+	if err := gachaBountyTransactionWithContext(ctx, now, nil); err != nil {
+		failures = append(failures, fmt.Errorf("bounty settlement: %w", err))
+	}
+	if err := settleGuildSuccession(ctx, now); err != nil {
+		failures = append(failures, fmt.Errorf("guild succession: %w", err))
 	}
 	return errors.Join(failures...)
 }
@@ -144,7 +145,7 @@ func GetGachaActivityReplayIfModified(userID int, requestID, ifNoneMatch string)
 		return nil, "", false, ErrGachaIntent
 	}
 	normID := strings.ToLower(requestID)
-	etag := fmt.Sprintf(`"activity-replay-%d-%s"`, userID, normID)
+	etag := fmt.Sprintf(`"activity-replay-v4-%d-%s"`, userID, normID)
 	if ifNoneMatch != "" && gachaETagMatches(ifNoneMatch, etag) {
 		var action struct{ RequestID string }
 		if err := DB.Model(&GachaAction{}).Select("request_id").Where("user_id = ? AND request_id = ? AND result LIKE ?", userID, normID, `%"activity_battle"%`).Take(&action).Error; err == nil {

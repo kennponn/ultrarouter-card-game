@@ -65,7 +65,7 @@ function openSummonChoice(selected) {
   showModal(`<h3 data-marina="sr-choice">SR 卡自选箱</h3><section class="sr-choice">
     <strong><img src="assets/ui/items/summon_sr_choice.webp" alt="持有">${boxes.toLocaleString('zh-CN')}</strong>
     <div class="summon-choices">${girls.map(g=>`<button type="button" onclick="openSummonChoice('${esc(g.id)}')" aria-pressed="${g===girl}"><img src="${esc(g.img)}" alt=""><b>${esc(g.name)}</b><i>${esc(g.rarity)}</i></button>`).join('')}</div>
-    <p aria-live="polite">${SAVE.girls?.[girl.id]?.star?'已拥有，转为碎片 ×'+girl.dupGain:'获得 '+esc(girl.name)+' 整卡 ×1'}</p>
+    <p aria-live="polite">${SAVE.girls?.[girl.id]?.star?'已拥有，转为碎片 ×'+RARITY[girl.rarity].shardToUnlock:'获得 '+esc(girl.name)+' 整卡 ×1'}</p>
     <div class="modal-btns"><button class="gbtn" onclick="closeModal()">关闭</button><button class="gbtn gbtn-primary" onclick="confirmSummonChoice('${esc(girl.id)}')" ${boxes?'':'disabled'}>${boxes?'选择伙伴':'暂无宝箱'}</button></div></section>`);
   if(selected)document.querySelector('.summon-choices [aria-pressed=true]')?.focus({preventScroll:true});
 }
@@ -77,7 +77,7 @@ function confirmSummonChoice(id) {
   showModal(`<h3 data-marina="sr-confirm">选择${esc(girl.name)}？</h3><section class="sr-confirm">
     <img class="sr-portrait" src="${esc(girl.img)}" alt="">
     <div class="sr-conversion"><span><img src="assets/ui/items/summon_sr_choice.webp" alt="">SR 自选箱<br>×1</span><strong>➜</strong>
-      <span><img src="${esc(girl.img)}" alt="">${esc(girl.name)}${owned?'碎片':'整卡'}<br>×${owned?girl.dupGain:1}</span></div>
+      <span><img src="${esc(girl.img)}" alt="">${esc(girl.name)}${owned?'碎片':'整卡'}<br>×${owned?RARITY[girl.rarity].shardToUnlock:1}</span></div>
     <div class="modal-btns"><button class="gbtn" onclick="openSummonChoice('${esc(id)}')">重新选择</button><button class="gbtn gbtn-primary" onclick="receiveSummonChoice('${esc(id)}')">确认领取</button></div></section>`);
 }
 function receiveSummonChoice(id) {

@@ -94,5 +94,165 @@
         "y": 0.72
       }
     }
-  ]
+  ],
+  "batch08": {
+    "mode": "fxReview=08&legacy08=1",
+    "script": "fx/batch08-action.js",
+    "art": {
+      "cells": [
+        [
+          6,
+          6,
+          372,
+          275
+        ],
+        [
+          390,
+          6,
+          372,
+          346
+        ],
+        [
+          774,
+          6,
+          372,
+          332
+        ],
+        [
+          6,
+          390,
+          323,
+          337
+        ],
+        [
+          390,
+          390,
+          372,
+          224
+        ],
+        [
+          774,
+          390,
+          372,
+          312
+        ],
+        [
+          6,
+          774,
+          372,
+          305
+        ]
+      ],
+      "tip": [
+        0.990591,
+        0.421818
+      ],
+      "materialFile": "assets/fx/custom/xs08-atlas.webp",
+      "poses": {
+        "windup": {
+          "file": "assets/fx/custom/xs08-windup.webp",
+          "width": 0.615211,
+          "height": 1.04,
+          "left": -0.339245,
+          "tip": [
+            0.249926,
+            -0.353177
+          ],
+          "grip": [
+            0.199926,
+            -0.333177
+          ]
+        },
+        "strike": {
+          "file": "assets/fx/custom/xs08-strike.webp",
+          "width": 0.532207,
+          "height": 1.002567,
+          "left": -0.196672,
+          "tip": [
+            0.309494,
+            -0.338529
+          ],
+          "grip": [
+            0.259494,
+            -0.318529
+          ]
+        },
+        "follow": {
+          "file": "assets/fx/custom/xs08-follow.webp",
+          "width": 0.541972,
+          "height": 0.971643,
+          "left": -0.314637,
+          "tip": [
+            0.207805,
+            -0.325509
+          ],
+          "grip": [
+            0.157805,
+            -0.305509
+          ]
+        }
+      }
+    },
+    "actions": [
+      {
+        "key": "normal",
+        "skillName": "郎小站·普攻",
+        "route": "pin",
+        "style": "railSwitch",
+        "direction": "手臂一扳，铁销贴地弹出。",
+        "releaseMs": 143,
+        "hitTimes": [
+          402
+        ],
+        "optionalFollow": false,
+        "baseDuration": 738,
+        "materialFile": "assets/fx/custom/xs08-atlas.webp",
+        "target": "enemy",
+        "rule": "one p100",
+        "label": "常规单体"
+      },
+      {
+        "key": "skill",
+        "skillName": "报岔",
+        "route": "fork",
+        "style": "railSwitch",
+        "direction": "道岔交错，蓝电咬住同列。",
+        "releaseMs": 248,
+        "hitTimes": [
+          623
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1142,
+        "materialFile": "assets/fx/custom/xs08-atlas.webp",
+        "target": "column",
+        "rule": "col p170 shock armor",
+        "label": "一名敌方本体与其相邻的空格"
+      },
+      {
+        "key": "xs154-skill-2",
+        "skillName": "翻列",
+        "route": "uprail",
+        "style": "railSwitch",
+        "direction": "先压低轨面，再从目标脚边翻起枕木和电光。",
+        "releaseMs": 360,
+        "hitTimes": [
+          932
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1573,
+        "materialFile": "assets/fx/custom/xs08-atlas.webp",
+        "target": "allEnemies",
+        "rule": "all p195 shock strip stun55",
+        "label": "已听铃且未入岔的敌方"
+      }
+    ]
+  },
+  "zenith08": {
+    "mode": "fxReview=08",
+    "config": "zenith08.json",
+    "art": "zenith-art.json",
+    "script": "fx/zenith08.js",
+    "prompts": "prompts.md",
+    "qa": "qa.md"
+  }
 }

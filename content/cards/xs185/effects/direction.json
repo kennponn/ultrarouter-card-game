@@ -49,5 +49,83 @@
     "assets/fx/custom/skill-impact.png",
     "assets/fx/custom/ult-impact.png"
   ],
-  "status": "in_progress"
+  "status": "in_progress",
+  "batch13": {
+    "group": "机制代表",
+    "cardId": "xs185",
+    "name": "游佩桐",
+    "element": "plant",
+    "role": "tank",
+    "rarity": "SSR",
+    "actions": [
+      {
+        "key": "normal",
+        "skillName": "游佩桐·普攻",
+        "route": "shuttle",
+        "style": "xs185",
+        "direction": "翻掌推梭，乌木沿水面破浪。",
+        "releaseMs": 151,
+        "hitTimes": [
+          411
+        ],
+        "optionalFollow": false,
+        "baseDuration": 748,
+        "materialFile": "assets/fx/custom/xs13-atlas.webp",
+        "target": "enemy",
+        "statusOnly": false,
+        "support": false,
+        "rule": "one p100",
+        "label": "常规单体"
+      },
+      {
+        "key": "skill",
+        "skillName": "认在座",
+        "route": "tenon",
+        "style": "xs185",
+        "direction": "前掌将榫头打入甲缝，后手一拧，木纹张裂。",
+        "releaseMs": 256,
+        "hitTimes": [
+          658
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1156,
+        "materialFile": "assets/fx/custom/xs13-atlas.webp",
+        "target": "enemy",
+        "statusOnly": false,
+        "support": false,
+        "rule": "highAtk p185 strip armor",
+        "label": "自己所在格和一个相邻友方格"
+      },
+      {
+        "key": "xs185-skill-2",
+        "skillName": "付退座",
+        "route": "uproot",
+        "style": "xs185",
+        "direction": "沉船的龙骨被古根托起，木梭沿水下潜进敌阵，树根扭绞破浪，桐叶与碎板向两侧翻飞。",
+        "releaseMs": 380,
+        "hitTimes": [
+          1029
+        ],
+        "optionalFollow": false,
+        "voiceFile": "content/cards/xs185/assets/audio/xs13-ultimate.mp3",
+        "baseDuration": 1775,
+        "materialFile": "assets/fx/custom/xs13-atlas.webp",
+        "target": "allEnemies",
+        "statusOnly": false,
+        "support": false,
+        "rule": "all p190 strip weaken",
+        "label": "预记的相邻受托位"
+      }
+    ],
+    "spoken": "落木，归舟！",
+    "recordedLine": "百川，渡海！",
+    "voiceFile": "content/cards/xs185/assets/audio/xs13-ultimate.mp3",
+    "material": "bough",
+    "palette": {
+      "primary": "#5de398",
+      "accent": "#ffcc6c",
+      "tone": "#11332f",
+      "vignette": "#255438"
+    }
+  }
 }

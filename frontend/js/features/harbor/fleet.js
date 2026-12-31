@@ -7,6 +7,8 @@ const fleetTabs = {
   directory: "招募航录"
 };
 const fleetScreen = { tab: "directory", epoch: -1, request: 0, pages: [0], next: 0, raidStage: 0, raidOwner: "", busy: false, shopQty: {}, memberFilter: "all", memberSort: "role", memberQuery: "" };
+let fleetDirectoryRead = null;
+let fleetCheckingEpoch = null;
 
 // Guild war renders its own navigation, including during background guild updates.
 function renderGuildChrome() {
@@ -22,13 +24,13 @@ function renderGuildChrome() {
   if (!shell) {
     shell = document.createElement("div");
     shell.className = "guild-harbor-shell";
-    shell.innerHTML = '<div class="harbor-scene-bg" aria-hidden="true"><div class="harbor-scene-art"></div><div class="harbor-scene-glow"></div><div class="harbor-scene-vignette"></div></div><header class="guild-topbar" aria-label="母港状态栏"></header><div class="guild-stage-layout"><nav class="guild-dock" aria-label="公会建筑导航"></nav><div class="guild-viewport"></div></div>';
+    shell.innerHTML = '<header class="guild-topbar" aria-label="母港状态栏"></header><nav class="guild-dock" aria-label="公会建筑导航"></nav><div class="guild-viewport"></div>';
     content.before(shell);
     shell.querySelector(".guild-viewport").append(content);
     shell.querySelector(".guild-dock").onclick = event => {
       const button = event.target.closest("[data-guild-target]");
       if (!button || button.disabled) return;
-      if(fleetScreen.busy || (typeof guildWarUI !== "undefined" && guildWarUI.busy)) return;
+      if(fleetScreen.busy || fleetCheckingEpoch === Store.sessionEpoch || (typeof guildWarUI !== "undefined" && guildWarUI.busy)) return;
       const target = button.dataset.guildTarget;
       if (target === "war") return nav("page-guildwar");
       if (!Object.hasOwn(fleetTabs, target)) return;
@@ -57,86 +59,56 @@ function renderGuildChrome() {
   const topbar = shell.querySelector(".guild-topbar");
   const dock = shell.querySelector(".guild-dock");
 
-  const onlineCount = guild ? (guild.members || []).filter(m => m.online).length : 0;
-  const totalCount = guild ? (guild.members || []).length : 0;
-  const xpPct = guild ? Math.min(100, Math.round(100 * (guild.xp || 0) / Math.max(1, guild.next_xp || guild.xp || 1))) : 0;
-
-  topbar.innerHTML = `
-    <div class="topbar-brand"><button type="button" class="guild-harbor-back sf-btn sf-btn-ghost" onclick="nav('page-home')" aria-label="返回主页">‹</button>
-      <div class="topbar-crest">
-        <img src="assets/guild-v2/emblem-crest.webp" alt="" width="40" height="40">
+  const guest = !guild;
+  shell.classList.toggle("is-guest", guest);
+  shell.dataset.tab = current;
+  const title = guest ? (SAVE.guild_request ? "入会申请" : "加入公会") : fleetTabs[current];
+  const chromeKey = JSON.stringify([title, SAVE.stamina, guild?.coins, counts.total, fleetScreen.busy]);
+  if (topbar.dataset.state !== chromeKey) {
+    topbar.dataset.state = chromeKey;
+    topbar.innerHTML = `
+      <button type="button" class="guild-harbor-back" onclick="nav('page-home')" aria-label="返回主页">‹</button>
+      <strong>${title}</strong>
+      <button type="button" data-chrome-help aria-label="公会驻地说明">?</button>
+      <div class="topbar-wallets">
+        ${guest ? '<button type="button" data-chrome-war>群岛公会战</button>' : `
+          <span><img src="assets/ui/items/stamina.webp" alt="体力" width="24" height="24">${fleetNumber(SAVE.stamina)}</span>
+          <span class="is-gold"><img src="assets/ui/items/guild_coin.webp" alt="公会币" width="24" height="24">${fleetNumber(guild.coins)}</span>
+          ${counts.total ? `<button type="button" class="sf-btn sf-btn-gold" data-chrome-claim-all ${fleetScreen.busy ? "disabled" : ""}>一键领取 ${counts.total}</button>` : ""}`}
       </div>
-      <div class="topbar-identity">
-        <div class="topbar-title-row">
-          <strong>${guild ? esc(guild.name) : "星霜夜港"}</strong>
-          ${guild
-            ? `<span class="sf-lv-pill">Lv.${guild.level || 1}</span><span class="sf-online-pill"><i></i>${onlineCount}/${totalCount} 在港</span>`
-            : `<span class="sf-lv-pill is-guest">旅人模式</span>`}
-        </div>
-        ${guild
-          ? `<div class="topbar-xp-row" title="母港经验 ${fleetNumber(guild.xp)} / ${fleetNumber(guild.next_xp || guild.xp)}">
-               <span class="topbar-sub">母港成长 ${fleetNumber(guild.xp)}/${fleetNumber(guild.next_xp || guild.xp)}</span>
-               <span class="topbar-xp-track"><i style="width:${xpPct}%"></i></span>
-             </div>`
-          : `<span class="topbar-sub">星海为途，寻一处母港与同伴共赴远航</span>`}
-      </div>
-    </div>
-
-    <div class="topbar-controls">
-
-      <div class="topbar-wallets"><button type="button" class="sf-btn sf-btn-ghost" data-chrome-refresh aria-label="刷新公会">↻</button>
-        <div class="wallet-chip" title="当前体力（用于共建与协力讨伐）">
-          <img src="assets/ui/items/stamina.webp" alt="" width="24" height="24">
-          <div><small>体力</small><b>${fleetNumber(SAVE?.stamina || 0)}</b></div>
-        </div>
-        ${guild ? `
-          <div class="wallet-chip is-gold" title="我的个人公会币">
-            <img src="assets/guild-v2/icon-guild-coin.webp" alt="" width="26" height="26">
-            <div><small>公会币</small><b>${fleetNumber(guild.coins)}</b></div>
-          </div>` : ""}
-        ${counts.total > 0 ? `
-          <button type="button" class="topbar-claim-btn" data-chrome-claim-all ${fleetScreen.busy ? "disabled" : ""} title="一键领取所有已达成福利">
-            <span class="claim-spark">✦</span>
-            <span>一键领奖</span>
-            <b>${counts.total}</b>
-          </button>` : ""}
-      </div>
-    </div>
-  `;
-
-  topbar.onclick = event => {
-    if (event.target.closest("[data-chrome-refresh]")) return fleetLoad(true);
-    if (event.target.closest("[data-chrome-claim-all]")) {
-      fleetClaimAllFromChrome();
-    }
+      <button type="button" data-chrome-refresh aria-label="刷新公会">↻</button>`;
+    topbar.onclick = event => {
+      if (event.target.closest("[data-chrome-help]")) return openRuleSheet("fleet", event.target);
+      if (event.target.closest("[data-chrome-war]")) return nav("page-guildwar");
+      if (fleetScreen.busy) return;
+      if (event.target.closest("[data-chrome-refresh]")) return fleetLoad(true);
+      if (fleetCheckingEpoch !== Store.sessionEpoch && event.target.closest("[data-chrome-claim-all]")) return fleetClaimAllFromChrome();
+    };
+  }
+  dock.hidden = guest;
+  if (guest) return;
+  const badges = {
+    crew: counts.crew + Number(counts.supplyReady), growth: counts.growth, raid: counts.raid || raidLeft,
+    members: fleetCanReview(guild) ? guild.applicants?.length : 0, war: warBadge
   };
-
-  const dockItems = [
-    { key: "crew", label: "总览大厅", icon: "assets/guild-v2/icon-hall.webp", badge: counts.crew + (counts.supplyReady ? 1 : 0), tone: counts.crew ? "gold" : "cyan" },
-    { key: "growth", label: "每日成长", icon: "assets/guild-v2/icon-quest.webp", badge: counts.growth, tone: "gold" },
-    { key: "raid", label: "协力讨伐", icon: "assets/guild-v2/icon-raid.webp", badge: counts.raid || raidLeft, tone: counts.raid ? "gold" : "cyan" },
-    { key: "shop", label: "补给商店", icon: "assets/guild-v2/icon-shop.webp", badge: 0, tone: "cyan" },
-    { key: "members", label: "船员名册", icon: "assets/guild-v2/icon-crew.webp", badge: guild?.can_review ? guild.applicants?.length || 0 : 0, tone: "cyan" },
-    { key: "directory", label: "招募航录", icon: "assets/guild-v2/icon-directory.webp", badge: 0, tone: "cyan" },
-    { key: "war", label: "群岛公会战", icon: "assets/guild-v2/icon-war.webp", badge: warBadge, tone: "gold", accent: true }
-  ];
-
-  dock.innerHTML = dockItems.map(item => `
-    <button type="button"
-      class="guild-dock-button ${item.accent ? "is-war" : ""}"
-      data-guild-target="${item.key}" ${item.key === "war" ? "" : `data-fleet-tab="${item.key}"`}
-      aria-controls="${item.key === "war" ? "page-guildwar" : "page-fleet"}"
-      ${current === item.key ? 'aria-current="page"' : ""}>
-      <span class="dock-icon-wrap">
-        <img src="${item.icon}" alt="" width="40" height="40">
-        ${item.badge > 0 ? `<em class="dock-badge tone-${item.tone}">${item.badge > 9 ? "9+" : item.badge}</em>` : ""}
-      </span>
-      <span class="dock-label">${item.label}</span>
-    </button>
-  `).join("");
-
+  // Keep the same controls, keyboard focus and scroll position across refreshes.
+  if (!dock.childElementCount) {
+    dock.innerHTML = Object.entries({...fleetTabs, war: "群岛公会战"}).map(([key, label], index) => `
+      <button type="button" class="guild-dock-button" data-guild-target="${key}"
+        ${key === "war" ? "" : `data-fleet-tab="${key}"`} aria-controls="${key === "war" ? "page-guildwar" : "page-fleet"}">
+        <span class="dock-icon-wrap" style="--tab:${index}"><em class="dock-badge" hidden></em></span>
+        <span>${label}</span>
+      </button>`).join("");
+  }
+  for (const button of dock.children) {
+    const key = button.dataset.guildTarget;
+    if (key === current) button.setAttribute("aria-current", "page");
+    else button.removeAttribute("aria-current");
+    const badge = button.querySelector(".dock-badge");
+    badge.hidden = !badges[key];
+    if (!badge.hidden) badge.textContent = badges[key] > 9 ? "9+" : badges[key];
+  }
 }
-
 
 function fleetNumber(value) {
   return (Number.isSafeInteger(value) && value >= 0 ? value : Number(value) || 0).toLocaleString("zh-CN");
@@ -149,80 +121,33 @@ function fleetButton(label, command, value = "", disabled = false, variant = "")
 
 function fleetEnrollment() {
   const pending = SAVE.guild_request;
-  if (pending) return `<section class="sf-card guild-admission"><div class="admission-row"><div><h3>入会申请 · 等待审核</h3><p class="sf-desc">${esc(pending.name)} · ${esc(pending.code)}　撤回后可申请其他公会。</p></div><div class="fleet-actions">${fleetButton('刷新状态','refresh')}${fleetButton('撤回申请','withdraw',pending.id,false,'ghost')}</div></div></section>`;
-  return `
-    <div class="enroll-grid">
-      <section class="sf-card enroll-card">
-        <header class="sf-card-head">
-          <div>
-            <span class="sf-kicker">INVITATION CODE</span>
-            <h3>持邀请码加入公会</h3>
-          </div>
-        </header>
-        <p class="sf-desc">输入 8 位邀请码。默认自动入会，开启手动审批的公会需等待审核。</p>
-        <form class="sf-form" data-fleet-form="join">
-          <div class="sf-input-row">
-            <input name="code" class="sf-input" placeholder="如 A0B0C007" minlength="8" maxlength="8" pattern="[a-fA-F0-9]{8}" autocapitalize="characters" required>
-            <button class="sf-btn sf-btn-gold" type="submit">加入公会</button>
-          </div>
-        </form>
-      </section>
-
-      <section class="sf-card enroll-card">
-        <header class="sf-card-head">
-          <div>
-            <span class="sf-kicker">FOUND A GUILD</span>
-            <h3>创立全新星港公会</h3>
-          </div>
-        </header>
-        <p class="sf-desc">以你之名升起灯塔，招募志同道合的船员共同开拓星海。</p>
-        <form class="sf-form" data-fleet-form="create">
-          <div class="sf-input-row">
-            <input name="name" class="sf-input" placeholder="输入 2–12 字公会名称" minlength="2" maxlength="12" required>
-            <button class="sf-btn sf-btn-cyan" type="submit">成立公会</button>
-          </div>
-          <label class="sf-check">
-            <input name="listed" type="checkbox" checked>
-            <span>公开招募并展示在星港航录</span>
-          </label>
-        </form>
-      </section>
-    </div>
-  `;
+  if (pending) return `<section class="guild-admission pending-letter">
+    <h2>入会申请 · 等待审核</h2>
+    <strong>${esc(pending.name)}</strong>
+    <p>邀请码　<b>${esc(pending.code)}</b></p>
+    <p>撤回后可申请其他公会。</p>
+    ${fleetButton("刷新状态", "refresh", "", false, "gold")}
+    ${fleetButton("撤回申请", "withdraw", pending.id, false, "ghost")}
+  </section>`;
+  return `<form class="invite-code" data-fleet-form="join">
+    <input name="code" aria-label="邀请码" placeholder="输入 8 位邀请码" minlength="8" maxlength="8" pattern="[a-fA-F0-9]{8}" autocapitalize="characters" required>
+    <button class="sf-btn sf-btn-gold" type="submit">加入公会</button>
+  </form>`;
 }
 
 function fleetNoGuild() {
-  return `
-    <section class="hero-stage no-guild-hero" style="--hero-art:url('${esc(new window.URL('assets/guild-v2/banner-crew-hall.webp', document.baseURI).href)}')">
-      <div class="hero-overlay"></div>
-      <div class="hero-content">
-        <div class="hero-left">
-          <span class="sf-kicker">STARFROST HARBOR · SAIL TOGETHER</span>
-          <h2>让每一次远航，都有归港的灯火</h2>
-          <p class="hero-lead">加入公会即可每日收获公会币、与伙伴合击十阶深海首领、兑换稀有培养物资，并在每周一的群岛争夺战中赢得 168 小时资源岛权益。</p>
-          <div class="welcome-pillars">
-            <article>
-              <img src="assets/guild-v2/icon-raid.webp" alt="">
-              <div><b>十阶深海讨伐</b><small>公会升级逐阶解锁，首通重赏直入仓库</small></div>
-            </article>
-            <article>
-              <img src="assets/guild-v2/icon-shop.webp" alt="">
-              <div><b>每日三轮补给</b><small>星屑、觉醒棱芯、召唤券按需批量兑换</small></div>
-            </article>
-            <article>
-              <img src="assets/guild-v2/icon-war.webp" alt="">
-              <div><b>群岛星海争霸</b><small>六人独立编队残血接力，赢取 168 小时资源岛产出</small></div>
-            </article>
-          </div>
-          <div class="hero-actions">
-            ${fleetButton("浏览公开招募航录", "tab", "directory", false, "gold")}
-          </div>
-        </div>
-      </div>
-    </section>
-    ${fleetEnrollment()}
-  `;
+  return `<section class="no-guild-hero" style="--hero-art:url('${esc(new window.URL('assets/guild-v2/banner-crew-hall.webp', document.baseURI).href)}')">
+    ${SAVE.guild_request ? "" : `<details class="create-guild">
+      <summary class="sf-btn sf-btn-cyan">创建公会</summary>
+      <form data-fleet-form="create">
+        <input name="name" aria-label="公会名称" placeholder="输入 2–12 字公会名称" minlength="2" maxlength="12" required>
+        <label><input name="listed" type="checkbox" checked> 公开招募并展示在招募航录</label>
+        <button type="submit" class="sf-btn sf-btn-gold">成立公会</button>
+      </form>
+    </details>`}
+  </section>`;
 }
+
 function fleetRoleName(role) {
   return ({ leader: "会长", deputy: "副会长", elder: "长老", member: "船员" })[role] || "船员";
 }
@@ -231,6 +156,7 @@ function fleetResourceName(id) {
     token: "代币",
     gold: "金币",
     guild_coin: "公会币",
+    guild_xp: "公会经验",
     mat_sr: "元素结晶",
     mat_ssr: "星屑",
     forge_ore: "星锻矿",
@@ -248,9 +174,9 @@ function fleetResourceName(id) {
 function fleetPrizeIcon(id, sizeClass = "") {
   const item = fleetItemMeta(id);
   const quality = item.quality || "white";
-  const src = id === "guild_coin"
-    ? "assets/guild-v2/icon-guild-coin.webp"
-    : `assets/ui/items/${item.sprite || "chest"}.webp`;
+  const src = id === "guild_xp" ? "assets/guild-day/crest.webp"
+    : id === "guild_coin" ? "assets/ui/items/guild_coin.webp"
+    : `assets/ui/items/${esc(item.sprite || (id === "training_ink" ? "training_ink" : "chest"))}.webp`;
   const tip = [item.name || fleetResourceName(id), item.use, item.effect].filter(Boolean).join(" · ");
   return `<span class="guild-reward-icon q-${esc(quality)} ${sizeClass}" role="img" aria-label="${esc(item.name || fleetResourceName(id))}" title="${esc(tip)}" style="--item-frame:url('assets/ui/items/frame-${esc(quality)}.webp')"><img src="${src}" alt="" loading="lazy"></span>`;
 }
@@ -263,7 +189,7 @@ function fleetPrizes(resources, coins = 0) {
 function fleetWarTask(war) {
   if (!war?.edition) return "";
   return `<section class="sf-card fleet-war-task">
-    <img class="head-art-icon" src="assets/guild-v2/icon-war.webp" alt="">
+    <i class="dock-icon-wrap" style="--tab:6"></i>
     <div>
       <h3>公会战报名 · ${war.registered ? "已报名" : "待报名"}${war.registered && war.power > 0 ? ' · 战力 ' + fleetNumber(war.power) : ''}</h3>
       <p class="sf-desc">${esc(war.edition)} 20:00 截止 · ${war.rewarded
@@ -289,7 +215,7 @@ function fleetGuildTree(guild) {
     </div>
     ${tree.unlocked ? `<div class="guild-tree-options">
       <div class="guild-tree-balance">
-        <strong>${tree.watered ? "✓ 今日已浇灌" : "选择浇灌方式"}</strong>
+        <strong>${tree.watered ? "✓ 今日已浇灌" : "每日任选一档"}</strong>
         <span>持有金币 ${fleetNumber(SAVE.gold)}</span>
       </div>
       <div class="guild-tree-tiers">${tree.tiers.map(tier => `
@@ -308,36 +234,13 @@ function fleetGrowth(guild) {
   if (!guild) return fleetNoGuild();
   const activity = guild.activity;
   if (!activity) return `<section class="sf-card"><p class="sf-empty-note">成长任务正在同步，请稍后刷新。</p></section>`;
-  const counts = fleetCountClaimables(guild);
-  const taskIcons = {
-    checkin: "assets/guild-v2/icon-hall.webp",
-    sortie: "assets/guild-v2/icon-supply-chart-reference.webp",
-    training: "assets/guild-v2/icon-quest.webp",
-    arena: "assets/guild-v2/icon-war.webp"
-  };
-
+  const taskIcons = {checkin:0, sortie:1, training:2, arena:3};
   return `
-    <section class="subpage-banner growth-banner">
-      <div class="subpage-banner-left">
-        <span class="sf-kicker">DAILY & WEEKLY COMMISSION · ${esc(activity.day)}</span>
-        <h2>每日成长与全会周目标</h2>
-        <p>每日零点刷新个人委派，全会周目标达标即可共享养成物资；本周个人贡献 <b>${fleetNumber(activity.contribution)}</b>。</p>
-      </div>
-      <div class="subpage-banner-right">
-        ${counts.total > 0
-          ? `<button type="button" class="sf-btn sf-btn-gold sf-btn-lg" data-fleet-act="claimAll">✦ 一键收妥全部奖励 (${counts.total})</button>`
-          : `<span class="sf-status-pill is-done">✓ 当前可领奖励已全部收妥</span>`}
-      </div>
-    </section>
-
-    ${fleetWarTask(activity.war)}
-    <section class="sf-card">
+    <div class="growth-layout">
+    <section class="sf-card task-book">
       <header class="sf-card-head">
-        <div>
-          <span class="sf-kicker">DAILY DUTIES</span>
-          <h3>每日协力委派</h3>
-        </div>
-        <span class="sf-muted-pill">北京时间 00:00 更新 · 换会不重置</span>
+        <h3>每日协力委派</h3>
+        <span>${esc(activity.day)} · 零点刷新</span>
       </header>
       <div class="daily-quest-grid">
         ${activity.tasks.map(task => {
@@ -346,7 +249,7 @@ function fleetGrowth(guild) {
           return `
             <article class="quest-card state-${state}">
               <div class="quest-head">
-                <img class="quest-icon" src="${taskIcons[task.id] || "assets/guild-v2/icon-quest.webp"}" alt="">
+                <i class="quest-icon" style="--task:${taskIcons[task.id] ?? 0}"></i>
                 <div class="quest-title">
                   <h4>${esc(task.name)}</h4>
                   <small>${esc(task.goal)}</small>
@@ -355,7 +258,7 @@ function fleetGrowth(guild) {
               </div>
               <div class="sf-bar ${state === "ready" ? "is-gold" : "is-cyan"}"><i style="width:${pct}%"></i></div>
               <div class="quest-rewards">
-                <span class="loot-chip"><img src="assets/guild-v2/icon-guild-coin.webp" alt="">+${task.coins}</span>
+                <span class="loot-chip"><img src="assets/ui/items/guild_coin.webp" alt="">+${task.coins}</span>
                 <span class="loot-chip is-xp">母港经验 +${task.xp}</span>
               </div>
               ${fleetButton(
@@ -371,11 +274,11 @@ function fleetGrowth(guild) {
       </div>
     </section>
 
-    ${fleetGuildTree(guild)}
+
     <section class="sf-card">
       <header class="sf-card-head">
         <div>
-          <span class="sf-kicker">WEEKLY ALLIANCE GOALS · ${esc(activity.week)}</span>
+          <span class="sf-kicker">${esc(activity.week)} · 本周个人贡献 ${fleetNumber(activity.contribution)}</span>
           <h3>全会协力周目标</h3>
         </div>
         <span class="sf-muted-pill">全会达标自动加经验 · 参与成员皆可领奖</span>
@@ -410,6 +313,9 @@ function fleetGrowth(guild) {
       </div>
     </section>
 
+    ${fleetGuildTree(guild)}
+    </div>
+    ${fleetWarTask(activity.war)}
     <section class="sf-card compact-rules-strip">
       <div class="rules-strip-items">
         ${(activity.sources || []).map(s => `
@@ -439,7 +345,8 @@ function fleetFilterMembers(filter) {
   const query = fleetScreen.memberQuery || "";
   const sort = fleetScreen.memberSort || "role";
   const rows = [...root.querySelectorAll("[data-member-row]")];
-  const get = row => guild.members.find(m => m.user_id === Number(row.dataset.memberRow));
+  const members = new Map(guild.members.map(member => [String(member.user_id), member]));
+  const get = row => members.get(row.dataset.memberRow);
   const roles = { leader: 0, deputy: 1, elder: 2, member: 3 };
 
   rows.sort((a, b) => {
@@ -451,13 +358,14 @@ function fleetFilterMembers(filter) {
     return (roles[x.role] ?? 3) - (roles[y.role] ?? 3) || (y.power || 0) - (x.power || 0);
   });
 
-  let visible = 0;
+  let visible = 0, next = root.firstElementChild;
   for (const row of rows) {
     const m = get(row);
     const hide = !m || !m.name.toLowerCase().includes(query) || (selected === "online" && !m.online);
     row.hidden = hide;
     if (!hide) visible++;
-    root.append(row);
+    if (row !== next) root.insertBefore(row, next);
+    else next = row.nextElementSibling;
   }
   document.querySelectorAll("[data-member-filter]").forEach(b => {
     b.setAttribute("aria-pressed", String(b.dataset.memberFilter === selected));
@@ -470,7 +378,17 @@ function fleetManageMember(id) {
   const guild=Store.profile?.guild,member=guild?.members.find(m=>m.user_id===id);
   if(!member||!guild.can_assign&&!member.can_kick)return;
   const epoch=Store.sessionEpoch,code=guild.code;
-  showModal(`<h3>管理成员</h3><section class="guild-manage-panel"><p>${esc(member.name)} · ${esc(fleetRoleName(member.role))}</p><div class="guild-role-controls">${guild.can_assign&&id!==guild.leader_id?['deputy','elder','member'].map(role=>fleetButton(role==='member'?'设为成员':'任命'+fleetRoleName(role),'role',`${id}:${role}`,member.role===role)).join(''):''}</div>${member.can_kick?fleetButton('移出公会','kick',String(id)):''}<button type="button" class="sf-btn sf-btn-cyan" onclick="closeModal()">完成</button></section>`);
+  showModal(`<h3 class="guild-sheet-title">职位任免</h3>
+    <section class="guild-manage-panel">
+      <h2>${esc(member.name)} <small>${Number.isFinite(member.level) ? `Lv.${member.level}` : ""}</small></h2>
+      <p>${esc(fleetRoleName(member.role))}　战力 ${Number.isFinite(member.power) ? fleetNumber(member.power) : "—"}</p>
+      <div class="guild-role-controls">${guild.can_assign && id !== guild.leader_id
+        ? ["deputy","elder","member"].map(role => fleetButton(
+          member.role === role ? `${fleetRoleName(role)} · 当前` : role === "member" ? "设为成员" : "任命"+fleetRoleName(role),
+          "role", `${id}:${role}`, member.role === role)).join("") : ""}</div>
+      <div class="fleet-actions">${member.can_kick ? fleetButton("移出公会","kick",String(id),false,"danger-ghost") : ""}
+        <button type="button" class="sf-btn sf-btn-gold" onclick="closeModal()">完成</button></div>
+    </section>`);
   document.querySelector('.guild-manage-panel').onclick=async event=>{
     if(epoch!==Store.sessionEpoch||Store.profile?.guild?.code!==code)return;
     const act=event.target.closest('[data-fleet-act]')?.dataset.fleetAct;
@@ -487,214 +405,54 @@ function fleetCrew(guild) {
   const online = members.filter(m => m.online);
   const harbor = guild.harbor;
   const counts = fleetCountClaimables(guild);
-  const raidLeft = Math.max(0, (guild.attempt_limit || 2) - (guild.attempts_today || 0));
-  const unlockedRaids = (guild.raid_stages || []).filter(s => s.unlocked).length;
-  const xpPct = Math.min(100, Math.round(100 * (guild.xp || 0) / Math.max(1, guild.next_xp || guild.xp || 1)));
-  const warView = typeof guildWarUI !== "undefined" && guildWarUI.epoch === Store.sessionEpoch ? guildWarUI.view : null;
-  const warEntries = warView?.guild?.code === guild.code ? warView.entries.length : null;
-  const supplyIcons = {
-    charts: "assets/guild-v2/icon-supply-chart-reference.webp",
-    lamps: "assets/guild-v2/icon-supply-lighthouse.webp",
-    supplies: "assets/guild-v2/icon-supply-cargo.webp"
-  };
-
+  const xpPct = Math.min(100, 100 * (guild.xp || 0) / Math.max(1, guild.next_xp || guild.xp || 1));
+  const icons = {charts:0, timber:1, lamps:2};
   return `
-    <section class="hero-stage hall-hero" style="--hero-art:url('${esc(new window.URL('assets/guild-v2/banner-crew-hall.webp', document.baseURI).href)}')">
-      <div class="hero-overlay"></div>
-      <div class="hall-hero-inner">
-        <div class="hall-hero-left">
-          <div class="hall-emblem-badge">
-            <img src="assets/guild-v2/emblem-crest.webp" alt="">
-            <span>Lv.${level}</span>
-          </div>
-          <div class="hall-title-block">
-            <div class="hall-meta-chips">
-              <span class="sf-kicker">STARFROST HARBOR</span>
-              <button type="button" class="code-copy-chip" data-fleet-act="copy" data-value="${esc(guild.code)}" title="点击复制邀请码">
-                邀请码 <b>${esc(guild.code)}</b> ⧉
-              </button>
-              <span class="role-chip role-${esc(guild.role || "member")}">${esc(fleetRoleName(guild.role))}</span>
-            </div>
-            <h1>${esc(guild.name)}</h1>
-            <p class="hall-motto">星海为途，同伴为岸 · 当前 ${members.length}/${guild.member_limit || 30} 名船员，${online.length} 人在港</p>
-            <div class="hall-xp-box">
-              <div class="hall-xp-labels">
-                <span>母港建设度 <b>Lv.${level}${guild.next_xp ? ` → Lv.${level + 1}` : " · 满级"}</b></span>
-                <span><b>${fleetNumber(guild.xp)}</b> / ${fleetNumber(guild.next_xp || guild.xp)}</span>
-              </div>
-              <div class="sf-bar is-gold"><i style="width:${xpPct}%"></i></div>
-              <div class="hall-xp-foot">
-                <small>${guild.next_xp ? `再获 ${fleetNumber(Math.max(0, guild.next_xp - guild.xp))} 经验解锁下一阶副本与 +5 船员席位` : "母港已满级，全部十阶讨伐开放"}</small>
-                <button type="button" class="sf-link-btn" data-fleet-act="roadmap">查看 Lv.1–10 路线 ↗</button>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="hall-hero-right">
-          ${counts.total > 0 ? `
-            <button type="button" class="hero-claim-banner" data-fleet-act="claimAll">
-              <span class="hero-claim-glow"></span>
-              <img src="assets/guild-v2/icon-chest-closed.webp" alt="">
-              <div>
-                <small>待收港务福利</small>
-                <strong>一键收妥 ${counts.total} 项奖励</strong>
-              </div>
-              <em>领取 →</em>
-            </button>
-          ` : `
-            <div class="hero-claim-done">
-              <span>✦</span>
-              <div><strong>今日可领福利已全部收妥</strong><small>继续推进讨伐或前往商店兑换物资</small></div>
-            </div>
-          `}
-
-          <div class="hero-portals">
-            <button type="button" class="portal-tile is-war" data-nav="page-guildwar">
-              <img src="assets/guild-v2/icon-war.webp" alt="">
-              <div>
-                <small>周一 20:00 开战</small>
-                <strong>群岛公会战</strong>
-                <em>${warEntries === null ? "进入战备大厅" : `已集结 ${warEntries} 支小队`}</em>
-              </div>
-              <span class="portal-arrow">→</span>
-            </button>
-            <button type="button" class="portal-tile is-raid" data-fleet-act="tab" data-value="raid">
-              <img src="assets/guild-v2/icon-raid.webp" alt="">
-              <div>
-                <small>十阶深海首领</small>
-                <strong>协力讨伐</strong>
-                <em>剩 ${raidLeft}/${guild.attempt_limit || 2} 次 · 开 ${unlockedRaids} 关</em>
-              </div>
-              <span class="portal-arrow">→</span>
-            </button>
-          </div>
-        </div>
+    <section class="hall-hero">
+      <div class="hall-emblem-badge"><img width="150" height="150" src="assets/guild-day/crest.webp" alt=""><b>Lv.${level}</b></div>
+      <div class="hall-title-block">
+        <h1>${esc(guild.name)}</h1>
+        <p>船员 ${members.length}/${guild.member_limit || 30}　${online.length} 人在港 · ${esc(fleetRoleName(guild.role))}</p>
+        <div class="hall-xp"><div class="sf-bar"><i style="width:${xpPct}%"></i></div>
+          <b>${fleetNumber(guild.xp)} / ${fleetNumber(guild.next_xp || guild.xp)}${guild.next_xp ? "" : " · 满级"}</b></div>
+        <div class="fleet-actions">${fleetButton("成长路线 ›", "roadmap")}
+          ${fleetButton(`邀请码 ${guild.code} ⧉`, "copy", guild.code, false, "ghost")}</div>
       </div>
+      <button class="sf-btn sf-btn-gold hall-claim" type="button" data-fleet-act="claimAll" ${!counts.total || fleetScreen.busy ? "disabled" : ""}>
+        <img width="78" height="78" src="assets/guild-day/chest.webp" alt="">
+        <span>${counts.total ? `一键领取<br>${counts.total} 项奖励` : "已全部领取"}</span>
+      </button>
     </section>
-
-    <div class="bento-two-col">
-      <div class="bento-main">
-        ${harbor ? `
-          <section class="sf-card harbor-build-card">
-            <header class="sf-card-head">
-              <div>
-                <span class="sf-kicker">HARBOR CO-CONSTRUCTION</span>
-                <h3>母港共建 · 三工位交付</h3>
-              </div>
-              <span class="sf-status-pill ${harbor.supplied ? "is-done" : "is-ready"}">
-                ${harbor.supplied ? "✓ 今日已交付" : "今日任选 1 项 · 经验+40 公会币+35"}
-              </span>
-            </header>
-
-            <div class="supply-lane-grid">
-              ${harbor.lines.map((line, index) => {
-                const pct = Math.min(100, Math.round(100 * line.done / Math.max(1, harbor.line_limit)));
-                return `
-                  <article class="supply-lane-card ${line.eligible ? "is-ready" : "is-done"}">
-                    <div class="supply-lane-top">
-                      <img src="${supplyIcons[line.id] || "assets/guild-v2/icon-supply-cargo.webp"}" alt="" class="supply-lane-art">
-                      <span class="supply-slot-tag">工位 0${index + 1}</span>
-                    </div>
-                    <h4>${esc(line.name)}</h4>
-                    <div class="supply-progress-meta">
-                      <span>周进度</span>
-                      <b>${fleetNumber(line.done)} / ${fleetNumber(harbor.line_limit)}</b>
-                    </div>
-                    <div class="sf-bar is-cyan"><i style="width:${pct}%"></i></div>
-                    <div class="supply-cost-row">
-                      <small>消耗：<b>${esc(line.cost)}</b></small>
-                    </div>
-                    ${fleetButton(
-                      harbor.supplied ? "今日已完成" : `交付 · ${line.cost}`,
-                      "supply",
-                      line.id,
-                      !line.eligible,
-                      line.eligible ? "cyan" : "muted"
-                    )}
-                  </article>
-                `;
-              }).join("")}
-            </div>
-
-            <div class="milestone-block">
-              <div class="milestone-head">
-                <div>
-                  <h4>共建里程宝箱</h4>
-                  <small>三工位同时达标即解锁，本周已交付 ${fleetNumber(harbor.my_cargo)} 次可直接领取</small>
-                </div>
-                <span class="milestone-min-pill">当前最低工位 ${Math.min(...harbor.lines.map(l => l.done))} 份</span>
-              </div>
-              <div class="milestone-grid" role="group" aria-label="共建里程宝箱">
-                ${(harbor.beacons || []).map(fleetBeaconCard).join("")}
-              </div>
-            </div>
-          </section>
-        ` : ""}
-
-        <div class="quick-strip-grid">
-          <button type="button" class="quick-strip-card" data-fleet-act="tab" data-value="growth">
-            <img src="assets/guild-v2/icon-quest.webp" alt="">
-            <div>
-              <strong>每日成长${guild.activity?.tree ? "与公会树" : "与周目标"}</strong>
-              <small>${counts.growth > 0 ? `有 ${counts.growth} 项任务奖励可领取` : "查看每日签到与全会协力进度"}</small>
-            </div>
-            <span>前往 →</span>
-          </button>
-          <button type="button" class="quick-strip-card" data-fleet-act="tab" data-value="shop">
-            <img src="assets/guild-v2/icon-shop.webp" alt="">
-            <div>
-              <strong>星港军需补给商店</strong>
-              <small>持有 ${fleetNumber(guild.coins)} 公会币 · 每日三轮补货</small>
-            </div>
-            <span>前往 →</span>
-          </button>
+    <div class="hall-grid">
+      ${harbor ? `<section class="sf-card harbor-build-card">
+        <header class="sf-card-head"><h3>母港共建</h3><span>${harbor.supplied ? "✓ 今日已交付" : "每日任选一项"}</span></header>
+        <div class="supply-lane-grid">
+          ${harbor.lines.map((line,index) => `
+            <article class="supply-lane-card">
+              <h4>${esc(line.name)}</h4>
+              <div class="supply-lane-art" style="--lane:${icons[line.id] ?? index}"></div>
+              <p>周进度　${fleetNumber(line.done)} / ${fleetNumber(harbor.line_limit)}</p>
+              ${fleetButton(harbor.supplied ? "今日已完成" : `交付 · ${line.cost}`, "supply", line.id, !line.eligible || harbor.supplied, "cyan")}
+            </article>`).join("")}
         </div>
-      </div>
-
-      <aside class="bento-side">
+      </section>` : ""}
+      <aside class="hall-side">
         ${fleetNotice(guild)}
-
-        <section class="sf-card online-crew-card">
-          <header class="sf-card-head">
-            <div>
-              <span class="sf-kicker">AT THE PIER</span>
-              <h3>此刻在港伙伴</h3>
-            </div>
-            <span class="sf-online-pill"><i></i>${online.length} 人在线</span>
-          </header>
-          <div class="mini-crew-list">
-            ${online.slice(0, 5).map(m => `
-              <div class="mini-crew-row">
-                <div class="crew-avatar-ring is-online">
-                  <img src="${esc(fleetMemberAvatar(m))}" alt="">
-                </div>
-                <div class="mini-crew-info">
-                  <strong>${esc(m.name)}${m.user_id === Store.profile.user_id ? ' <em class="me-tag">我</em>' : ""}</strong>
-                  <small>${esc(fleetRoleName(m.role))} · ${esc(fleetPresenceLabel(m, guild.server_now))}</small>
-                </div>
-                <span class="role-chip role-${esc(m.role || "member")}">${esc(fleetRoleName(m.role))}</span>
-              </div>
-            `).join("") || `<p class="sf-empty-note">伙伴们正在外海巡航，稍后归港。</p>`}
-          </div>
-          <button type="button" class="sf-btn sf-btn-ghost sf-btn-full" data-fleet-act="tab" data-value="members">
-            查看全部 ${members.length} 名船员名册 →
-          </button>
-        </section>
-
-        <section class="sf-card invite-mini-card">
-          <span class="sf-kicker">RECRUITMENT</span>
-          <h3>为新伙伴留一座灯塔</h3>
-          <p class="sf-desc">当前状态：<b>${guild.listed ? "公开招募中" : "仅凭邀请码加入"}</b></p>
-          <div class="invite-mini-actions">
-            ${fleetButton(`复制 ${guild.code}`, "copy", guild.code, false, "gold")}
-            ${guild.can_manage ? fleetButton(guild.listed ? "暂停公开" : "开启公开", "listing", guild.listed ? "off" : "on", false, "ghost") : fleetButton("招募航录", "tab", "directory", false, "ghost")}
-          </div>
-        </section>
+        <button type="button" class="sf-btn sf-btn-gold hall-war" data-nav="page-guildwar">
+          <i class="dock-icon-wrap" style="--tab:6"></i> 群岛公会战　›
+        </button>
       </aside>
     </div>
-  `;
+    ${harbor?.beacons?.length ? `<section class="sf-card milestone-block">
+      <header class="sf-card-head"><h3>共建里程宝箱</h3><small>三工位同时达标 · 本周个人交付 ${fleetNumber(harbor.my_cargo)} 次</small></header>
+      <div class="milestone-grid">${harbor.beacons.map(fleetBeaconCard).join("")}</div>
+    </section>` : ""}
+    <section class="sf-card online-crew-card">
+      <header class="sf-card-head"><h3>此刻在港 · ${online.length}</h3>${fleetButton("查看全部船员 ›","tab","members")}</header>
+      <div class="mini-crew-list">${online.slice(0,5).map(m => `<span><img loading="lazy" src="${esc(fleetMemberAvatar(m))}" alt="">${esc(m.name)}</span>`).join("")}</div>
+    </section>`;
 }
+
 function fleetSelectedRaid(guild) {
   const owner = `${Store.sessionEpoch}:${guild.code || guild.leader_id}`;
   if (fleetScreen.raidOwner !== owner) { fleetScreen.raidOwner=owner; fleetScreen.raidStage=0; }
@@ -726,8 +484,6 @@ function fleetRaid(guild) {
   const totalDmg = ranking.reduce((n, e) => n + e.damage, 0);
   const hpPct = Math.max(0, Math.min(100, (100 * active.hp) / Math.max(1, active.max_hp)));
   const dealtPct = (100 - hpPct).toFixed(1);
-  const backdrop = fleetRaidStageBackdrop(active.stage);
-
   const btnLabel = active.cleared
     ? "本周已讨伐通关"
     : !active.unlocked
@@ -741,57 +497,41 @@ function fleetRaid(guild) {
             : "单次讨伐 · 10 体力";
 
   return `
-    <section class="hero-stage raid-boss-stage" data-guild-raid-focus="${active.stage}" style="--hero-art:url('${backdrop}')">
-      <div class="raid-stage-scrim"></div>
-      <div class="raid-stage-inner">
-        <div class="raid-stage-top">
-          <div class="raid-stage-badges">
-            <span class="sf-stage-tag">第 ${String(active.required_level).padStart(2, "0")} 阶讨伐</span>
-            <span class="sf-lv-pill">公会 Lv.${active.required_level} 开放</span>
-            <span class="sf-muted-pill">${esc(guild.boss_week)} · 周一 00:00 重置</span>
-            ${fleetRaidAfflictions(active)}
-          </div>
-          <div class="raid-crystals" title="今日剩余挑战次数">
-            <span>今日讨伐晶体</span>
-            <div class="crystal-dots">
-              ${Array.from({ length: limit }, (_, i) => `<i class="${i < remaining ? "is-lit" : "is-spent"}">✦</i>`).join("")}
-            </div>
-            <b>${remaining} / ${limit}</b>
-          </div>
+    <section class="raid-boss-stage" data-guild-raid-focus="${active.stage}">
+      <div class="raid-info">
+        <h2>${esc(active.name)} <small>Lv.${active.required_level}</small></h2>
+        <p class="raid-stage-badges">${esc(guild.boss_week)} · 周一 00:00 重置　${fleetRaidAfflictions(active)}</p>
+        <div class="boss-hp-panel">
+          <div class="sf-bar is-crimson"><i style="width:${hpPct.toFixed(2)}%"></i></div>
+          <b>${fleetNumber(active.hp)} / ${fleetNumber(active.max_hp)}</b>
         </div>
-
-        <div class="raid-boss-center">
-          <div class="raid-boss-headline">
-            <h2>${esc(active.name)}</h2>
-            <p>${esc(active.description || "全体船员协力削减首领生命，自动战斗 20 回合，本周伤害持续保留。")}</p>
-          </div>
-
-          <div class="boss-hp-panel">
-            <div class="boss-hp-meta">
-              <span class="boss-hp-label">首领剩余生命</span>
-              <strong class="boss-hp-numbers">${fleetNumber(active.hp)} <small>/ ${fleetNumber(active.max_hp)}</small></strong>
-              <span class="boss-hp-pct">已削减 ${dealtPct}%</span>
-            </div>
-            <div class="boss-hp-track">
-              <div class="boss-hp-fill" style="width:${hpPct.toFixed(2)}%"></div>
-            </div>
-          </div>
+        <p>${esc(active.description || "全员共同削减首领生命，本周伤害持续保留。")}</p>
+        <details><summary>已削减 ${dealtPct}%　·　讨伐详情</summary>
+          <p>我的本周伤害 ${fleetNumber(guild.my_damage)} · ${mine?.rank ? `第 ${mine.rank} 名` : "未上榜"} · ${ranking.length} 人参战</p>
+          <p>单次参战收益　${Store.profile?.market?.guild ? `公会币 ${fleetNumber(Store.profile.market.guild.raid)}、公会经验 ${fleetNumber(Store.profile.market.guild.raid_xp)}、研训墨 ${fleetNumber(Store.profile.market.guild.raid_ink)}` : "以讨伐结算为准"}</p>
+        </details>
+      </div>
+      <div class="raid-cta-group">
+        <b>今日剩余 ${remaining} / ${limit} 次</b>
+        ${fleetButton(btnLabel, "attack", String(active.stage), !canAttack, "gold")}
+        ${canSweep ? fleetButton(`连战剩余 ${remaining} 次`, "sweep", String(active.stage), false, "cyan") : ""}
+      </div>
+    </section>
+    <div class="raid-lower-grid">
+      <section class="sf-card raid-catalog-panel">
+        <header class="sf-card-head"><h3>十阶深海首领</h3><span>已开放 ${stages.filter(e => e.unlocked).length} / ${stages.length} 关</span></header>
+        <div class="raid-stage-grid">
+          ${stages.map(e => {
+            const isActive = e.stage === active.stage;
+            const label = e.can_claim ? "首通可领" : e.cleared ? "已通关" : e.unlocked ? e.name : `Lv.${e.required_level} 解锁`;
+            return `<button type="button" data-guild-raid-stage="${e.stage}" data-fleet-act="raidSelect"
+              data-value="${e.stage}" class="raid-stage-card ${!e.unlocked ? "is-locked" : ""}"
+              aria-pressed="${isActive}" aria-label="${esc(e.name)} · ${esc(label)}" title="${esc(e.name)} · ${fleetNumber(e.hp)} / ${fleetNumber(e.max_hp)}">
+              <b>${String(e.required_level).padStart(2, "0")}</b>
+              <i style="--stage:${e.required_level - 1}"></i><span>${esc(label)}</span>
+            </button>`;
+          }).join("")}
         </div>
-
-        <div class="raid-stage-bottom">
-          <div class="raid-kpi-strip">
-            <div><small>我的本周伤害</small><b>${fleetNumber(guild.my_damage || 0)}</b></div>
-            <div><small>本首领排名</small><b>${mine?.rank ? `第 ${mine.rank} 名` : "未上榜"}</b></div>
-            <div><small>参战船员</small><b>${ranking.length} 人</b></div>
-            <div><small>单次参战收益</small><b>${Store.profile?.market?.guild ? `公会币 ${fleetNumber(Store.profile.market.guild.raid)}、公会经验 ${fleetNumber(Store.profile.market.guild.raid_xp)}、研训墨 ${fleetNumber(Store.profile.market.guild.raid_ink)}` : "以讨伐结算为准"}</b></div>
-          </div>
-
-          <div class="raid-cta-group">
-            ${fleetButton(btnLabel, "attack", String(active.stage), !canAttack, canAttack ? "gold" : "muted")}
-            ${canSweep ? `<button type="button" class="sf-btn sf-btn-cyan" data-fleet-act="sweep" data-value="${active.stage}">⚡ 连战剩余 ${remaining} 次</button>` : ""}
-          </div>
-        </div>
-
         <div class="raid-firstclear-bar">
           <div class="firstclear-left">
             <span class="sf-kicker">FIRST CLEAR BOUNTY</span>
@@ -799,58 +539,19 @@ function fleetRaid(guild) {
           </div>
           ${fleetPrizes(active.resources || active.rewards, active.coins)}
           ${fleetButton(
-            active.claimed ? "✓ 本周已领" : active.can_claim ? "✦ 领取首通赏金" : !active.participated ? "参战通关可领" : "等待击破",
+            active.claimed ? "✓ 本周已领" : active.can_claim ? "领取首通奖励" : !active.participated ? "参战通关可领" : "等待击破",
             "bossClaim",
             String(active.stage),
             !active.can_claim,
             active.can_claim ? "gold" : "ghost"
           )}
         </div>
-      </div>
-    </section>
-
-    <div class="raid-lower-grid">
-      <section class="sf-card raid-catalog-panel">
-        <header class="sf-card-head">
-          <div>
-            <span class="sf-kicker">TEN-TIER EXPEDITION</span>
-            <h3>十阶深海首领星图</h3>
-          </div>
-          <span class="sf-muted-pill">已开放 ${stages.filter(e => e.unlocked).length} / ${stages.length} 关 · 点击卡片切换</span>
-        </header>
-        <div class="raid-stage-grid">
-          ${stages.map(e => {
-            const pct = Math.max(0, Math.min(100, Math.round(100 * e.hp / Math.max(1, e.max_hp))));
-            const isActive = e.stage === active.stage;
-            const thumb = fleetRaidStageBackdrop(e.stage);
-            return `
-              <button type="button"
-                data-guild-raid-stage="${e.stage}"
-                data-fleet-act="raidSelect"
-                data-value="${e.stage}"
-                class="raid-stage-card ${isActive ? "is-active" : ""} ${!e.unlocked ? "is-locked" : ""} ${e.cleared ? "is-cleared" : ""}"
-                style="--stage-thumb:url('${thumb}')">
-                <div class="raid-card-bg"></div>
-                <div class="raid-card-content">
-                  <div class="raid-card-top">
-                    <span class="raid-card-num">${String(e.required_level).padStart(2, "0")}</span>
-                    <span class="raid-card-state">${e.can_claim ? "✦ 首通奖励待领取" : e.cleared ? "已通关" : e.unlocked ? (isActive ? "当前选定" : "可讨伐") : `Lv.${e.required_level} 解锁`}</span>
-                  </div>
-                  <h4>${esc(e.name)}</h4>
-                  <div class="sf-bar is-crimson"><i style="width:${pct}%"></i></div>
-                  <small>${fleetNumber(e.hp)} / ${fleetNumber(e.max_hp)}</small>
-                </div>
-              </button>
-            `;
-          }).join("")}
-        </div>
       </section>
-
       <aside class="sf-card raid-rank-panel guild-damage-board" data-guild-raid-rank="${active.stage}">
         <header class="sf-card-head">
           <div>
             <span class="sf-kicker">DAMAGE LEADERBOARD</span>
-            <h3>${esc(active.name)} · 伤害榜</h3>
+            <h3>本周伤害榜 · ${esc(active.name)}</h3>
           </div>
           <span class="sf-muted-pill">总伤害 ${fleetNumber(totalDmg)}</span>
         </header>
@@ -863,7 +564,7 @@ function fleetRaid(guild) {
               <li class="damage-rank-row rank-pos-${n + 1} ${e.user_id === Store.profile.user_id ? "is-mine" : ""}">
                 <span class="rank-medal">${e.rank || n + 1}</span>
                 <div class="crew-avatar-ring is-sm">
-                  <img src="${esc(fleetMemberAvatar(e))}" alt="">
+                  <img src="${esc(fleetMemberAvatar(e))}" alt="" loading="lazy" decoding="async">
                 </div>
                 <div class="rank-detail">
                   <div class="rank-name-row">
@@ -884,86 +585,50 @@ function fleetRaid(guild) {
     </div>
   `;
 }
+function fleetShopControls(guild, item) {
+  const affordable = Math.floor(guild.coins / Math.max(1, item.cost));
+  const maxBuy = Math.max(1, Math.min(item.remaining, affordable));
+  const qty = Math.max(1, Math.min(fleetScreen.shopQty[item.id] || 1, item.remaining || 1));
+  const total = item.cost * qty;
+  const soldOut = item.remaining <= 0;
+  const canBuy = item.unlocked && item.can_buy && !soldOut && guild.coins >= total;
+  const reason = !item.unlocked ? `Lv.${item.level} 解锁` : soldOut ? "本期已售罄"
+    : guild.coins < total ? `公会币不足 (${fleetNumber(total)})` : "";
+  return `<div class="qty-stepper" aria-label="兑换份数">
+      <button type="button" aria-label="减少份数" data-fleet-act="shopQty" data-value="${esc(item.id)}:-1" ${qty <= 1 ? "disabled" : ""}>−</button>
+      <span>${qty} 份</span>
+      <button type="button" aria-label="增加份数" data-fleet-act="shopQty" data-value="${esc(item.id)}:+1" ${qty >= item.remaining ? "disabled" : ""}>+</button>
+      <button type="button" aria-label="最大可兑换份数" data-fleet-act="shopQtyMax" data-value="${esc(item.id)}:${maxBuy}" ${soldOut || affordable < 1 ? "disabled" : ""}>MAX</button>
+    </div>
+    <button type="button" class="sf-btn sf-btn-gold shop-buy-btn" data-fleet-act="shop" data-value="${esc(item.id)}" ${canBuy ? "" : "disabled"}>
+      ${reason || `<img src="assets/ui/items/guild_coin.webp" alt="公会币"> ${fleetNumber(total)}　兑换 ×${item.amount * qty}`}
+    </button>`;
+}
+
 function fleetShop(guild) {
   if (!guild) return fleetNoGuild();
-  const items = guild.shop || [];
-  return `
-    <section class="hero-stage shop-hero" style="--hero-art:url('assets/guild-v2/banner-shop.webp')">
-      <div class="hero-overlay"></div>
-      <div class="shop-hero-inner">
-        <div>
-          <span class="sf-kicker">HARBOR QUARTERMASTER · 每日三轮补给</span>
-          <h2>星港军需补给站</h2>
-          <p>用每日协力与首领讨伐积累的公会币兑换核心养成材料。支持一键批量兑换，物资直入个人仓库，换会不重置限购。</p>
-        </div>
-        <div class="shop-wallet-showcase">
-          <img src="assets/guild-v2/icon-guild-coin.webp" alt="">
-          <div>
-            <small>可用公会币</small>
-            <strong>${fleetNumber(guild.coins)}</strong>
-          </div>
-        </div>
-      </div>
+  const goods = ["token","forge_ore","mat_sr","mat_ssr","training_manual","training_ink","break_seal","weapon_core"];
+  return `<section class="shop-hero">
+      <h2>星港补给商店</h2>
+      <strong><img src="assets/ui/items/guild_coin.webp" alt="">公会币　${fleetNumber(guild.coins)}</strong>
+      <p>补货时间　09:00 / 14:00 / 21:00</p>
     </section>
-
     <section class="shop-shelf-grid">
-      ${items.map(item => {
+      ${(guild.shop || []).map(item => {
+        const icon = goods.indexOf(item.resource);
         const meta = fleetItemMeta(item.resource);
-        const quality = meta.quality || "blue";
-        const maxAfford = Math.floor(guild.coins / Math.max(1, item.cost));
-        const maxBuy = Math.max(1, Math.min(item.remaining || 0, Math.max(1, maxAfford)));
-        const savedQty = Number(fleetScreen.shopQty[item.id]) || 1;
-        const qty = item.remaining > 0 ? Math.max(1, Math.min(savedQty, item.remaining)) : 1;
-        fleetScreen.shopQty[item.id] = qty;
-        const totalCost = item.cost * qty;
-        const soldOut = item.remaining <= 0;
-        const canBuy = Boolean(item.unlocked && item.can_buy && !soldOut && guild.coins >= totalCost);
-
-        return `
-          <article class="sf-card shop-item-card q-${esc(quality)} ${soldOut ? "is-soldout" : ""}">
-            <div class="shop-item-head">
-              <span class="shop-lv-tag">公会 Lv.${item.level}</span>
-              <span class="shop-stock-pill ${soldOut ? "is-empty" : ""}">本期剩 ${item.remaining}/${item.limit}</span>
-            </div>
-
-            <div class="shop-item-body">
-              <div class="shop-icon-pedestal">
-                ${fleetPrizeIcon(item.resource, "is-lg")}
-                <span class="shop-bundle-tag">×${item.amount}</span>
-              </div>
-              <div class="shop-item-info">
-                <h4>${esc(item.name)}</h4>
-                <p class="shop-item-use">${esc(meta.use || `每份含 ${fleetResourceName(item.resource)} ×${item.amount}`)}</p>
-              </div>
-            </div>
-
-            <div class="shop-buy-panel">
-              <div class="qty-stepper" aria-label="兑换份数">
-                <button type="button" class="qty-btn" data-fleet-act="shopQty" data-value="${esc(item.id)}:-1" ${soldOut || qty <= 1 ? "disabled" : ""}>−</button>
-                <span class="qty-val">${qty} 份</span>
-                <button type="button" class="qty-btn" data-fleet-act="shopQty" data-value="${esc(item.id)}:+1" ${soldOut || qty >= item.remaining ? "disabled" : ""}>+</button>
-                <button type="button" class="qty-max" data-fleet-act="shopQtyMax" data-value="${esc(item.id)}:${maxBuy}" ${soldOut || maxAfford < 1 ? "disabled" : ""}>MAX</button>
-              </div>
-              <button type="button"
-                class="sf-btn ${canBuy ? "sf-btn-gold" : "sf-btn-muted"} shop-buy-btn"
-                data-fleet-act="shop"
-                data-value="${esc(item.id)}"
-                ${canBuy ? "" : "disabled"}>
-                ${!item.unlocked
-                  ? `Lv.${item.level} 解锁`
-                  : soldOut
-                    ? "本期已售罄"
-                    : guild.coins < totalCost
-                      ? `公会币不足 (${fleetNumber(totalCost)})`
-                      : `<img src="assets/guild-v2/icon-guild-coin.webp" alt=""> 兑换 ×${item.amount * qty} · ${fleetNumber(totalCost)}`}
-              </button>
-            </div>
-          </article>
-        `;
+        return `<article class="sf-card shop-item-card" title="${esc(meta.use || item.name)}">
+          <h4>${esc(item.name)}</h4>
+          <div class="shop-item-body">
+            ${icon < 0 ? fleetPrizeIcon(item.resource) : `<i class="shop-art" style="--col:${icon%4};--row:${Math.floor(icon/4)}"></i>`}
+            <div><small>Lv.${item.level} · 本期剩 ${item.remaining}/${item.limit}</small><strong>×${fleetNumber(item.amount)}</strong></div>
+          </div>
+          <div class="shop-buy-panel">${fleetShopControls(guild, item)}</div>
+        </article>`;
       }).join("")}
-    </section>
-  `;
+    </section>`;
 }
+
 function fleetPresenceLabel(member, now) {
   if(member.online) return '在线';
   if(!Number.isFinite(member.last_seen_at) || member.last_seen_at<=0 || !Number.isFinite(now)) return '暂无记录';
@@ -978,12 +643,12 @@ function fleetNotice(guild) {
   const updated = n?.updated_at
     ? new Intl.DateTimeFormat("zh-CN", { timeZone: "Asia/Shanghai", dateStyle: "short", timeStyle: "short" }).format(n.updated_at)
     : "";
-  const isLong = (n?.text || "").length > 68;
+  const isLong = (n?.text || "").length > 68 || (n?.text || "").split("\n").length > 6;
   return `
     <section class="sf-card notice-plaque guild-notice">
       <header class="sf-card-head">
         <div class="head-with-art">
-          <img class="head-art-icon" src="assets/guild-v2/icon-notice.webp" alt="">
+          <i class="dock-icon-wrap" style="--tab:7"></i>
           <div>
             <span class="sf-kicker">HARBOR BULLETIN</span>
             <h3>港务公告</h3>
@@ -1009,13 +674,14 @@ async function refreshFleetPresence() {
   if (!previousGuild && guild) { fleetScreen.tab='crew'; return fleetLoad(); }
   if(!guild)return fleetLoad();
   const nodes=[...document.querySelectorAll('[data-member-presence]')];
+  const members = new Map(guild.members.map(m => [String(m.user_id), m]));
   const admissionChanged = previousGuild.role !== guild.role || previousGuild.manual_approval !== guild.manual_approval ||
     JSON.stringify(previousGuild.applicants) !== JSON.stringify(guild.applicants);
-  if(nodes.length && (admissionChanged || nodes.length!==guild.members.length || nodes.some(node=>!guild.members.some(m=>String(m.user_id)===node.dataset.memberPresence)))) {
+  if(nodes.length && (admissionChanged || nodes.length!==guild.members.length || nodes.some(node=>!members.has(node.dataset.memberPresence)))) {
     const pane=document.getElementById('fleet-pane'), viewport=pane.closest('.guild-viewport')||pane, scroll=viewport.scrollTop;
-    pane.innerHTML=fleetMembers(guild);fleetFilterMembers();viewport.scrollTop=scroll;
+    pane.innerHTML=fleetMembers(guild);viewport.scrollTop=scroll;
   } else for(const node of nodes) {
-    const member=guild.members.find(m=>String(m.user_id)===node.dataset.memberPresence);
+    const member=members.get(node.dataset.memberPresence);
     if(member) {
       node.textContent=fleetPresenceLabel(member,guild.server_now);
       node.classList.toggle('is-online', !!member.online);
@@ -1030,9 +696,13 @@ async function refreshFleetPresence() {
       }
     }
   }
-  if(nodes.length) fleetFilterMembers();
+  if(nodes.length) {
+    fleetFilterMembers();
+    const online = guild.members.filter(m => m.online).length;
+    document.querySelectorAll("[data-crew-online]").forEach(node => {node.textContent = online;});
+  }
   const notice=document.querySelector('#fleet-pane .guild-notice');
-  if(notice && !notice.querySelector('[aria-expanded="true"]'))notice.outerHTML=fleetNotice(guild);
+  if(notice && JSON.stringify(previousGuild.notice) !== JSON.stringify(guild.notice) && !notice.querySelector('[aria-expanded="true"]'))notice.outerHTML=fleetNotice(guild);
   renderGuildChrome();
 }
 function openGuildNotice() {
@@ -1041,14 +711,14 @@ function openGuildNotice() {
   const epoch=Store.sessionEpoch, code=guild.code;
   let version=guild.notice?.version||0, original=guild.notice?.text||'', busy=false;
   const dialog=document.createElement('dialog');dialog.id='guild-notice-editor';dialog.className='guild-notice-editor guild-dialog';dialog.setAttribute('aria-labelledby','guild-editor-heading');
-  dialog.innerHTML='<form><header class="sf-dialog-head"><div><span class="sf-kicker">A LETTER TO THE CREW</span><h2 id="guild-editor-heading">编辑公会公告</h2></div></header><p class="sf-desc">将活动安排与想说的话，留给每一位归港的伙伴。</p><label class="sf-field-label" for="guild-notice-input">公告内容</label><textarea class="sf-textarea" id="guild-notice-input" rows="8" aria-describedby="guild-notice-count"></textarea><p id="guild-notice-count"></p><p data-notice-status role="status"></p><section data-notice-conflict hidden><h4>最新公告</h4><p class="guild-notice-text"></p><button type="button" class="sf-btn sf-btn-cyan" data-notice-review>已查看，继续提交我的草稿</button></section><div class="fleet-actions"><button type="button" class="sf-btn sf-btn-cyan" data-notice-clear>清空公告</button><button type="button" class="sf-btn sf-btn-cyan" data-notice-cancel>取消</button><button class="sf-btn sf-btn-cyan" type="submit">保存</button></div></form>';
+  dialog.innerHTML='<form><button type="button" class="editor-close" aria-label="关闭">×</button><header class="sf-dialog-head"><div><h2 id="guild-editor-heading">编辑公会公告</h2></div></header><label class="sf-field-label" for="guild-notice-input">公告内容</label><textarea class="sf-textarea" id="guild-notice-input" rows="8" aria-describedby="guild-notice-count"></textarea><p id="guild-notice-count"></p><p data-notice-status role="status"></p><section data-notice-conflict hidden><h4>最新公告</h4><p class="guild-notice-text"></p><button type="button" class="sf-btn sf-btn-cyan" data-notice-review>已查看，继续提交我的草稿</button></section><div class="fleet-actions"><button type="button" class="sf-btn sf-btn-cyan" data-notice-clear>清空公告</button><button type="button" class="sf-btn sf-btn-cyan" data-notice-cancel>取消</button><button class="sf-btn sf-btn-gold" type="submit">保存公告</button></div></form>';
   (document.getElementById('page-fleet')||document.body).append(dialog);
   const text=dialog.querySelector('textarea'), count=dialog.querySelector('#guild-notice-count'), status=dialog.querySelector('[data-notice-status]'), conflict=dialog.querySelector('[data-notice-conflict]'), save=dialog.querySelector('[type=submit]');
   text.value=original;
-  function updateCount(){const n=Array.from(text.value).length;count.textContent=`${n} / 500 个字符（按 Unicode 码点计数）`;save.disabled=busy||n>500||!text.value.trim()||!conflict.hidden;}
+  function updateCount(){const n=Array.from(text.value).length;count.textContent=`${n} / 500`;save.disabled=busy||n>500||!text.value.trim()||!conflict.hidden;}
   function close(){if(busy)return;if(text.value!==original&&!window.confirm('公告尚未保存，确定放弃修改？'))return;dialog.close();dialog.remove();}
   dialog.addEventListener('cancel',event=>{event.preventDefault();close();});
-  dialog.querySelector('[data-notice-cancel]').onclick=close;text.oninput=updateCount;
+  dialog.querySelector('.editor-close').onclick=close;dialog.querySelector('[data-notice-cancel]').onclick=close;text.oninput=updateCount;
   async function submit(clear=false) {
     if(busy||epoch!==Store.sessionEpoch||!Store.ready()||code!==Store.profile?.guild?.code)return;
     if(!fleetCanReview(Store.profile.guild)){status.textContent='你的公会职务已变更，暂时无法编辑公告';return;}
@@ -1093,12 +763,12 @@ function fleetAdmission(guild) {
   const manual = guild.manual_approval, pending = guild.applicants || [];
   const full = guild.members.length >= guild.member_limit;
   return `<section class="sf-card guild-admission">
-    <div class="admission-row"><div><span class="sf-kicker">入会审批 · ${esc(fleetRoleName(guild.role))}</span>
+    <div class="admission-row"><div><strong>入会审批 · ${esc(fleetRoleName(guild.role))}</strong>
       <h3>${manual ? '手动审批' : '自动审批'}${pending.length ? ` · ${pending.length} 人待审核` : ''}</h3>
       <p class="sf-desc">${manual ? '招募航录和邀请码均需会长、副会长或长老审核。' : '新申请自动入会。切换前提交的申请仍由管理成员审核。'}</p></div>
       <div class="fleet-actions">${fleetButton('刷新','refresh','',false,'ghost')}${leader ? fleetButton(manual ? '切换为自动审批' : '切换为手动审批','approval',manual ? 'auto' : 'manual',false,'cyan') : ''}</div>
     </div>
-    ${pending.map(a=>`<div class="admission-row applicant"><strong>${esc(a.name)}</strong><div class="fleet-actions">${fleetButton('拒绝','decline',a.id,false,'ghost')}${fleetButton(full ? '已满员' : '同意','approve',a.id,full,'gold')}</div></div>`).join('')}
+    ${pending.map(a=>`<div class="admission-row applicant"><img src="${esc(fleetMemberAvatar(a))}" alt="" loading="lazy"><strong>${esc(a.name)}</strong><div class="fleet-actions">${fleetButton('拒绝','decline',a.id,false,'ghost')}${fleetButton(full ? '已满员' : '同意','approve',a.id,full,'gold')}</div></div>`).join('')}
   </section>`;
 }
 
@@ -1119,25 +789,25 @@ function fleetMembers(guild) {
   return `
     <section class="subpage-banner members-banner">
       <div class="subpage-banner-left">
-        <span class="sf-kicker">CREW ROSTER · ${esc(guild.name)}</span>
-        <h2>同航船员名册 <span class="banner-count">${members.length} / ${guild.member_limit || 30}</span></h2>
+        <h2>${esc(guild.name)} <span class="banner-count">${members.length} / ${guild.member_limit || 30}</span></h2>
         <div class="roster-cap-bar">
           <div class="sf-bar is-cyan"><i style="width:${occPct}%"></i></div>
-          <small>${onlineCount} 位伙伴此刻在港 · 副会长限 2 位、长老限 4 位</small>
+          <small><span data-crew-online>${onlineCount}</span> 位伙伴此刻在港 · 副会长限 2 位、长老限 4 位</small>
         </div>
       </div>
       <div class="subpage-banner-right">
         ${fleetButton(`复制邀请码 ${guild.code}`, "copy", guild.code, false, "gold")}
-        ${guild.can_manage ? fleetButton(guild.listed ? "招募中 · 点击关闭" : "已关闭 · 开启招募", "listing", guild.listed ? "off" : "on", false, "ghost") : ""}
+        ${guild.can_manage ? fleetButton(guild.listed ? "暂停招募" : "开启招募", "listing", guild.listed ? "off" : "on", false, "ghost") : ""}
         <button type="button" class="sf-btn sf-btn-danger-ghost" data-fleet-act="confirmLeave" ${leader && members.length > 1 ? 'title="会长需先移交或仅剩 1 人时方可退出"' : ""}>退出公会</button>
       </div>
     </section>
 
+    <p class="sf-desc">服务器每天北京时间 00:00 检查。会长超过 72 小时未上线时，综合公会战阵容战力和赏金竞技场历史成绩，由得分最高的长老自动接任。夺冠次数、近期夺冠和连冠都会提高得分。</p>
     ${fleetAdmission(guild)}
     <section class="roster-toolbar">
       <div class="roster-filter-pills" role="group" aria-label="成员筛选">
         <button type="button" class="filter-pill" onclick="fleetFilterMembers('all')" data-member-filter="all" aria-pressed="${fleetScreen.memberFilter !== "online"}">全部船员 ${members.length}</button>
-        <button type="button" class="filter-pill" onclick="fleetFilterMembers('online')" data-member-filter="online" aria-pressed="${fleetScreen.memberFilter === "online"}">此刻在线 ${onlineCount}</button>
+        <button type="button" class="filter-pill" onclick="fleetFilterMembers('online')" data-member-filter="online" aria-pressed="${fleetScreen.memberFilter === "online"}">此刻在线 <span data-crew-online>${onlineCount}</span></button>
       </div>
       <div class="roster-search-sort">
         <input type="search" id="member-search" class="sf-input is-sm" aria-label="搜索船员名称" placeholder="搜索船员昵称…" value="${esc(fleetScreen.memberQuery)}" oninput="fleetFilterMembers()">
@@ -1158,7 +828,7 @@ function fleetMembers(guild) {
           <article class="sf-card crew-member-card role-border-${esc(m.role || "member")} ${isMe ? "is-me" : ""}" role="listitem" data-member-row="${m.user_id}">
             <div class="crew-card-avatar">
               <div class="crew-avatar-ring is-lg ${m.online ? "is-online" : "is-offline"}">
-                <img src="${esc(fleetMemberAvatar(m))}" alt="">
+                <img src="${esc(fleetMemberAvatar(m))}" alt="" loading="lazy" decoding="async">
               </div>
               <span class="presence-dot-label ${m.online ? "is-online" : ""}" data-member-presence="${m.user_id}">${esc(fleetPresenceLabel(m, guild.server_now))}</span>
             </div>
@@ -1183,71 +853,56 @@ function fleetMembers(guild) {
 }
 function fleetBoardMarkup(view) {
   const guild = Store.profile?.guild;
-  const isMember = Boolean(guild);
-  const cards = (view.entries || []).map(entry => {
+  const pending = !guild && SAVE.guild_request;
+  const cards = (view.entries || []).map((entry,index) => {
     const limit = entry.member_limit || view.member_limit || 30;
-    const occPct = Math.min(100, Math.round(100 * entry.members / Math.max(1, limit)));
-    const canJoin = !isMember && !SAVE.guild_request && entry.members < limit && /^[0-9A-F]{8}$/.test(entry.code || "");
-    return `
-      <article class="sf-card directory-guild-card ${entry.mine ? "is-mine" : ""}">
-        <div class="dir-crest">
-          <img src="assets/guild-v2/emblem-crest.webp" alt="">
-          <span>Lv.${fleetNumber(entry.guild_level || entry.level || 1)}</span>
-        </div>
-        <div class="dir-info">
-          <div class="dir-title-row">
-            <h4>${esc(entry.name)}</h4>
-            ${entry.mine ? `<span class="sf-lv-pill">我的母港</span>` : `<span class="sf-muted-pill">港口号 ${esc(entry.code)}</span>`}
-          </div>
-          <p class="sf-desc">${esc(entry.description || "星海为途，同伴为岸。欢迎热爱讨伐与群岛公会战的船员加入。")}</p>
-          <div class="dir-metrics">
-            <span>船员 <b>${fleetNumber(entry.members)}/${fleetNumber(limit)}</b></span>
-            <span>航绩 <b>${fleetNumber(entry.value)}</b></span>
-          </div>
-          <div class="sf-bar is-cyan is-thin"><i style="width:${occPct}%"></i></div>
-        </div>
-        <div class="dir-action">
-          ${canJoin
-            ? fleetButton(entry.manual_approval ? "申请登港" : "直接加入", "recruit", entry.code, false, "gold")
-            : entry.mine && guild
-              ? fleetButton("分享邀请码", "copy", guild.code, false, "cyan")
-              : `<span class="sf-status-pill is-done">${SAVE.guild_request?.code===entry.code?'等待审核':entry.manual_approval?'手动审批':'自动审批'}</span>`}
-        </div>
-      </article>
-    `;
+    const canJoin = !guild && !pending && entry.members < limit && /^[0-9A-F]{8}$/.test(entry.code || "");
+    return `<article class="directory-guild-card ${entry.mine ? "is-mine" : ""}">
+      <i class="dir-crest" style="--badge:${index%4}"></i>
+      <div><h4>${esc(entry.name)}</h4>${entry.mine ? "<small>我的母港</small>" : ""}
+        ${entry.description ? `<small>${esc(entry.description)}</small>` : ""}</div>
+      <span>${fleetNumber(entry.members)}/${fleetNumber(limit)}</span>
+      ${guild ? `<b>${fleetNumber(entry.value)}</b>` : canJoin
+        ? fleetButton(entry.manual_approval ? "申请加入" : "直接加入", "recruit", entry.code, false, "gold")
+        : `<span>${pending ? "已锁定" : "暂不可加入"}</span>`}
+    </article>`;
   }).join("");
-
-  return `
-    ${!isMember ? fleetNoGuild() : `
-      <section class="subpage-banner directory-banner">
-        <div class="subpage-banner-left">
-          <span class="sf-kicker">STARFROST PORT DIRECTORY</span>
-          <h2>星港公开招募航录</h2>
-          <p>一览星霜海域正在招贤纳士的活跃公会，你也可以随时切换本会的公开招募状态。</p>
-        </div>
-        <div class="subpage-banner-right">
-          ${fleetButton(`复制本会代码 ${guild.code}`, "copy", guild.code, false, "gold")}
-          ${guild.can_manage ? fleetButton(guild.listed ? "关闭公开招募" : "开启公开招募", "listing", guild.listed ? "off" : "on", false, "ghost") : ""}
-        </div>
-      </section>
-    `}
-    <section class="sf-card">
-      <header class="sf-card-head">
-        <div>
-          <span class="sf-kicker">OPEN HARBORS</span>
-          <h3>公开招募中的公会 (${view.entries.length})</h3>
-        </div>
-        <span class="sf-muted-pill">按航绩推荐 · 未满员</span>
-      </header>
+  return `<div class="directory-layout ${pending ? "is-pending" : ""}">
+    ${!guild ? fleetNoGuild() : `<section class="recruit-flag">
+      <div class="sf-card">
+        <h2>${esc(guild.name)}</h2>
+        <strong>${guild.listed ? "公开招募中" : "仅凭邀请码加入"}</strong>
+        <p>邀请码　<b>${esc(guild.code)}</b></p>
+        ${fleetButton("复制邀请码", "copy", guild.code, false, "gold")}
+        ${guild.can_manage ? fleetButton(guild.listed ? "关闭公开招募" : "开启公开招募", "listing", guild.listed ? "off" : "on") : ""}
+      </div>
+    </section>`}
+    <section class="directory-paper sf-card">
+      ${guild ? '<header class="directory-columns"><h3>公会名</h3><b>人数</b><b>航绩</b></header>'
+        : `${pending ? "" : '<h2>加入公会</h2>'}${fleetEnrollment()}${pending ? "" : "<h3>公开招募</h3>"}`}
       <div class="directory-grid">
-        ${cards || `<p class="sf-empty-note">暂无公开招募中的公会，可持邀请码加入或亲自创立新港。</p>`}
-      </div><footer class="directory-pager"><span>第 ${fleetScreen.pages.length} 页</span>${fleetButton("‹ 上一页", "previous", "", fleetScreen.pages.length < 2)}${fleetButton("下一页 ›", "next", "", !view.next)}</footer>
+        ${cards || '<p class="sf-empty-note">暂无公开招募中的公会。</p>'}
+      </div>
+      <footer class="directory-pager">${fleetButton("‹ 上一页", "previous", "", fleetScreen.pages.length < 2)}
+        <span>第 ${fleetScreen.pages.length} 页</span>${fleetButton("下一页 ›", "next", "", !view.next)}</footer>
     </section>
-  `;
+  </div>`;
 }
 
 function fleetCurrent(request, epoch) {
   return request === fleetScreen.request && Store.sessionEpoch === epoch && Store.ready() && document.body.dataset.page === "page-fleet";
+}
+
+function fleetReadDirectory(after) {
+  const epoch = Store.sessionEpoch, revision = Store.revision;
+  if (fleetDirectoryRead && fleetDirectoryRead.epoch === epoch && fleetDirectoryRead.after === after &&
+      fleetDirectoryRead.revision === revision) return fleetDirectoryRead.promise;
+  const read = { epoch, after, revision };
+  read.promise = Store.api(`${SITE.ep.fleet}?board=directory&after=${after}`, "GET").finally(() => {
+    if (fleetDirectoryRead === read) fleetDirectoryRead = null;
+  });
+  fleetDirectoryRead = read;
+  return read.promise;
 }
 
 async function fleetLoad(syncProfile = false) {
@@ -1258,29 +913,54 @@ async function fleetLoad(syncProfile = false) {
   document.querySelectorAll("#fleet-body [data-fleet-tab]").forEach(button => button.setAttribute("aria-pressed", String(button.dataset.fleetTab === tab)));
   const viewport = pane.closest(".guild-viewport") || pane;
   const sameTab = pane.dataset.loadedTab === tab;
-  const prior = sameTab ? pane.innerHTML : "", scroll = sameTab ? viewport.scrollTop : 0;
+  const prior = sameTab && pane.hasChildNodes(), scroll = sameTab ? viewport.scrollTop : 0;
   if (!sameTab) viewport.scrollTop = 0;
-  if (!prior) pane.innerHTML = '<p class="fleet-empty" role="status">正在读取港务记录…</p>';
+  if (!prior) { delete pane.dataset.loadedTab; pane.innerHTML = '<p class="fleet-empty" role="status">正在读取港务记录…</p>'; }
   try {
-    const shouldSync = syncProfile === true ||
+    const shouldSync = syncProfile === true || fleetCheckingEpoch === epoch ||
       (syncProfile === "stale" && tab !== "directory") ||
       (tab !== "directory" && !Store.profile?.guild);
     if (shouldSync) {
-      const refreshed = syncProfile === "stale" && typeof Store.refreshIfStale === "function"
-        ? await Store.refreshIfStale(30000)
-        : await Store.refresh();
-      if (!refreshed) throw new Error("暂未取得最新公会记录");
+      const pending = syncProfile === "stale" && typeof Store.refreshIfStale === "function"
+        ? Store.refreshIfStale(30000)
+        : Store.refresh();
+      // Only preview the read-only hall of an already confirmed account.
+      // Forms, the member list and all grants wait for the server.
+      const guild = Store.profile?.guild, save = SAVE;
+      const checking = syncProfile === "stale" && guild && Store.ready() && Store.profilePromise;
+      if (checking) fleetCheckingEpoch = epoch;
+      const preview = checking && !prior && tab === "crew" && !Store.isDayChanged?.();
+      if (preview) {
+        pane.inert = true;
+        pane.setAttribute("aria-busy", "true");
+        pane.innerHTML = fleetCrew(guild) + '<p class="fleet-empty" role="status" data-fleet-sync>正在同步公会记录…</p>';
+      }
+      const refreshed = await pending;
       if (!fleetCurrent(request, epoch)) return;
+      if (!refreshed) throw new Error("暂未取得最新公会记录");
+      fleetCheckingEpoch = null;
+      pane.inert = false;
+      pane.removeAttribute("aria-busy");
       renderTopbar();
       renderGuildChrome();
+      if (preview && guild === Store.profile?.guild && save === SAVE) {
+        pane.querySelector("[data-fleet-sync]")?.remove();
+        pane.dataset.loadedTab = tab;
+        window.UI?.enhanceContainer?.(pane);
+        return;
+      }
       if (tab === 'directory' && Store.profile?.guild && pane.querySelector('[data-fleet-act="withdraw"]')) {
         fleetScreen.tab = 'crew';
         return fleetLoad(false);
       }
     }
+    if (tab !== "directory" && !Store.profile?.guild) {
+      fleetScreen.tab = "directory";
+      fleetScreen.pages = [0];
+      return fleetLoad();
+    }
     if (tab !== "directory") { pane.innerHTML = ({crew:fleetCrew,growth:fleetGrowth,raid:fleetRaid,shop:fleetShop,members:fleetMembers})[tab](Store.profile?.guild); pane.dataset.loadedTab=tab; window.UI?.enhanceContainer?.(pane); if(tab === "members") fleetFilterMembers(); viewport.scrollTop=scroll; return; }
-    const after = tab === "directory" ? fleetScreen.pages.at(-1) : 0;
-    const data = await Store.api(`${SITE.ep.fleet}?board=${tab}&after=${after}`, "GET");
+    const data = await fleetReadDirectory(fleetScreen.pages.at(-1));
     if (!fleetCurrent(request, epoch)) return;
     if (data?.board !== tab || !Array.isArray(data.entries)) throw new Error("榜单记录暂不可用");
     fleetScreen.next = data.next || 0;
@@ -1288,7 +968,9 @@ async function fleetLoad(syncProfile = false) {
     pane.dataset.loadedTab=tab; window.UI?.enhanceContainer?.(pane); viewport.scrollTop=scroll;
   } catch (error) {
     if (fleetCurrent(request, epoch)) {
-      if(prior){pane.innerHTML=prior;viewport.scrollTop=scroll;toast(error.message);}
+      pane.inert = false;
+      pane.removeAttribute("aria-busy");
+      if(prior){viewport.scrollTop=scroll;toast(error.message);}
       else pane.innerHTML = `<div class="fleet-empty"><p>${esc(error.message)}</p>${fleetButton("重新读取", "refresh")}</div>`;
     }
   }
@@ -1296,7 +978,7 @@ async function fleetLoad(syncProfile = false) {
 
 async function fleetMutate(action, fields, message) {
   const epoch = Store.sessionEpoch, request = fleetScreen.request;
-  if (!Store.ready() || fleetScreen.busy || fleetScreen.mutationEpoch === epoch) return;
+  if (!Store.ready() || fleetCheckingEpoch === epoch || fleetScreen.busy || fleetScreen.mutationEpoch === epoch) return;
   fleetScreen.mutationEpoch = epoch;
   try {
     const result = await Store.mutate(action, fields);
@@ -1307,9 +989,12 @@ async function fleetMutate(action, fields, message) {
     }
     renderTopbar();
     toast((result.drops || []).join(" · ") || message);
-    if (action === "guild_attack" && result.guild_battle?.report) {
-      const receipt = result.guild_battle;
-      return await resumeBattle({ id: "guild-" + Date.now(), stage: "guild_raid", guild_battle: receipt, result: receipt.report, ready_at: Store.serverNow() + receipt.report.duration_ms }, false);
+    if (action === "guild_attack" && result.guild_battle) {
+      if (!result.guild_battle.report?.events?.length) {
+        await fleetLoad(result.guild === undefined);
+        if (epoch !== Store.sessionEpoch || document.body.dataset.page !== "page-fleet") return;
+      }
+      return await showGuildBattle(result.guild_battle);
     }
     await fleetLoad(result.guild === undefined);
   } finally { if (fleetScreen.mutationEpoch === epoch) fleetScreen.mutationEpoch = null; }
@@ -1318,7 +1003,7 @@ async function fleetMutate(action, fields, message) {
 // The production API accepts one intent per request. Batch controls consume only
 // confirmed receipts and stop when the account, guild, page or eligibility changes.
 async function fleetRunBatch(nextIntent, limit, message, summarize) {
-  if (!Store.ready() || fleetScreen.busy || fleetScreen.mutationEpoch === Store.sessionEpoch) return;
+  if (!Store.ready() || fleetCheckingEpoch === Store.sessionEpoch || fleetScreen.busy || fleetScreen.mutationEpoch === Store.sessionEpoch) return;
   const epoch = Store.sessionEpoch, code = Store.profile?.guild?.code;
   const page = document.body.dataset.page;
   if (!code || !["page-fleet", "page-guildwar"].includes(page)) return;
@@ -1333,7 +1018,7 @@ async function fleetRunBatch(nextIntent, limit, message, summarize) {
     for (let index = 0; index < limit && current(); index++) {
       const intent = nextIntent(Store.profile.guild, index);
       if (!intent) break;
-      const receipt = await Store.mutate(intent.action, intent.fields);
+      const receipt = await Store.mutate(intent.action, intent.fields, intent.options);
       if (!current() || !receipt) break;
       receipts.push(receipt);
     }
@@ -1405,23 +1090,26 @@ function fleetSweep(stageId) {
   return fleetRunBatch(g => {
     const stage = g.raid_stages?.find(item => item.stage === stageId);
     if (!stage || !fleetRaidCanAttack(g, stage)) return;
-    return {action:"guild_attack", fields:{count:stageId}};
+    return {action:"guild_attack", fields:{count:stageId}, options:{guildStatsOnly:true}};
   }, limit, "连续讨伐完成", receipts => {
     const battles = receipts.map(r => r.guild_battle).filter(Boolean);
     if (!battles.length) return;
     showGuildRaidResult({...battles.at(-1), runs:battles.length,
       damage:battles.reduce((sum,b) => sum + (Number(b.damage) || 0), 0),
-      drops:receipts.flatMap(r => r.drops || r.guild_battle?.drops || [])});
+      drops:receipts.flatMap(r => r.drops || r.guild_battle?.drops || [])}, null, battles);
   });
+}
+function showGuildBattle(receipt) {
+  const report = receipt.report;
+  if (!report?.events?.length) return showGuildRaidResult(receipt);
+  return resumeBattle({ id: "guild-" + Date.now(), stage: "guild_raid", guild_battle: receipt,
+    result: report, ready_at: Store.serverNow() + report.duration_ms }, false);
 }
 function finishGuildReplay(battle) {
   if (!battleCurrent(battle) || !battle.guildBattle) return;
   battle.settled = true; battleRunning = false;
   renderBattleControls(battle, "协力挑战已结算");
-  const receipt = battle.guildBattle;
-  showBattleScroll(battle, {title:receipt.cleared ? "阶段首领已击败" : "协力挑战完成", win:receipt.cleared, seal:receipt.cleared ? "胜" : "战",
-    details:`<p>本次伤害 ${fleetNumber(receipt.damage)} · 首领生命 ${fleetNumber(receipt.boss_hp)} / ${fleetNumber(receipt.boss_max_hp)}</p>`,
-    drops:receipt.drops, actions:'<button type="button" onclick="leaveGuildReplay()">返回公会副本</button>'});
+  showGuildRaidResult(battle.guildBattle, battle);
 }
 function leaveGuildReplay() {
   if (!BAT?.guildBattle) return;
@@ -1436,6 +1124,7 @@ function fleetClick(event) {
   const button = event.target.closest("button");
   if (!button || button.disabled || fleetScreen.busy) return;
   const command = button.dataset.fleetAct, value = button.dataset.value || "";
+  if (fleetCheckingEpoch === Store.sessionEpoch && command !== "refresh") return;
   if(button.dataset.nav)return nav(button.dataset.nav);
   const tab = button.dataset.fleetTab || (command === "tab" && value);
   if (tab && Object.hasOwn(fleetTabs, tab)) {
@@ -1446,18 +1135,21 @@ function fleetClick(event) {
     case "roadmap": return openGuildRoadmap();
     case "confirmLeave": return confirmFleetLeave();
     case "sweep": return fleetSweep(Number(value));
-    case "shopQty": {
-      const [id, delta] = value.split(":");
-      const offer = Store.profile?.guild?.shop?.find(o => o.id === id);
-      if (!offer) return;
-      const next = Math.max(1, Math.min(offer.remaining || 1, (fleetScreen.shopQty[id] || 1) + Number(delta)));
-      fleetScreen.shopQty[id] = next;
-      return fleetLoad();
-    }
+    case "shopQty":
     case "shopQtyMax": {
-      const [id, maxVal] = value.split(":");
-      fleetScreen.shopQty[id] = Math.max(1, Number(maxVal) || 1);
-      return fleetLoad();
+      const [id, valuePart] = value.split(":");
+      const guild = Store.profile?.guild, offer = guild?.shop?.find(o => o.id === id);
+      if (!offer?.remaining) return;
+      const qty = command === "shopQtyMax" ? Math.floor(guild.coins / Math.max(1, offer.cost))
+        : (fleetScreen.shopQty[id] || 1) + Number(valuePart);
+      fleetScreen.shopQty[id] = Math.max(1, Math.min(offer.remaining, qty));
+      const controls = button.closest(".shop-buy-panel");
+      if (controls) {
+        const index = [...controls.querySelectorAll("button")].indexOf(button);
+        controls.innerHTML = fleetShopControls(guild, offer);
+        controls.querySelectorAll("button")[index]?.focus({preventScroll:true});
+      }
+      return;
     }
 
     case "noticeExpand": {
@@ -1538,7 +1230,7 @@ function confirmFleetKick(id) {
   const member = Store.profile?.guild?.members?.find(entry=>entry.user_id === id);
   if (!member?.can_kick || !Store.ready() || document.body.dataset.page !== "page-fleet") return;
   const epoch=Store.sessionEpoch, code=Store.profile.guild.code;
-  showModal(`<h3>移出公会成员</h3><p>确定将 <b>${esc(member.name)}</b>（${esc(fleetRoleName(member.role))} · ID ${id}）移出公会？</p><p class="fleet-note">对方的公会币和已获得物资保留，移出后不再属于本会。</p><div class="modal-btns"><button class="sf-btn sf-btn-cyan" data-fleet-kick-cancel>取消</button><button class="sf-btn sf-btn-danger" data-fleet-kick-confirm>确认移出</button></div>`);
+  showModal(`<h3 class="guild-sheet-title">移出公会成员</h3><p>确定将 <b>${esc(member.name)}</b>（${esc(fleetRoleName(member.role))} · ID ${id}）移出公会？</p><p class="fleet-note">对方的公会币和已获得物资保留，移出后不再属于本会。</p><div class="modal-btns"><button class="sf-btn sf-btn-cyan" data-fleet-kick-cancel>取消</button><button class="sf-btn sf-btn-danger" data-fleet-kick-confirm>确认移出</button></div>`);
   document.querySelector('[data-fleet-kick-cancel]').onclick=()=>closeModal();
   const confirm=document.querySelector('[data-fleet-kick-confirm]');
   confirm.onclick=async()=>{
@@ -1572,7 +1264,6 @@ function renderFleet() {
     fleetScreen.pages = [0];
     Object.assign(fleetScreen, {shopQty:{},memberFilter:"all",memberQuery:"",memberSort:"role",busy:false});
   }
-  renderGuildChrome();
   const root = document.getElementById("fleet-body");
   root.innerHTML = `<div id="fleet-pane" class="harbor-canvas"></div>`;
   root.onclick = fleetClick;
@@ -1622,28 +1313,12 @@ function fleetWarBadgeCount() {
   return 0;
 }
 
-function fleetRaidStageBackdrop(stageNum) {
-  const map = {
-    1: "assets/guild-v2/banner-raid-boss.webp",
-    2: "assets/d05-tide.webp",
-    3: "assets/d02-sky.webp",
-    4: "assets/d06-observatory.webp",
-    5: "assets/d01-volcano.webp",
-    6: "content/bosses/abyss-lord/assets/portrait.webp",
-    7: "assets/d03-ice.webp",
-    8: "assets/d04-forest.webp",
-    9: "content/bosses/abyss-lord/assets/portrait.webp",
-    10: "assets/guild-v2/banner-raid-boss.webp"
-  };
-  return map[stageNum] || "assets/guild-v2/banner-raid-boss.webp";
-}
-
 function fleetBeaconCard(beacon) {
   const state = beacon.claimed ? "claimed" : beacon.eligible ? "ready" : "locked";
   const tier = Math.max(1, Math.min(3, beacon.tier));
   const art = beacon.claimed
     ? `assets/gen/ui-box-${tier}-open.webp`
-    : "assets/guild-v2/icon-chest-closed.webp";
+    : "assets/guild-day/chest.webp";
   return `
     <button type="button"
       class="milestone-chest-card state-${state}"
@@ -1652,7 +1327,7 @@ function fleetBeaconCard(beacon) {
       ${beacon.eligible && !beacon.claimed ? "" : "disabled"}>
       <span class="chest-goal-pill">三工位各 ${beacon.goal} 份</span>
       <span class="chest-art-stage">
-        <img src="${art}" alt="" width="76" height="76">
+        <img src="${art}" alt="" width="76" height="76" loading="lazy">
       </span>
       <strong class="chest-title">${esc(beacon.name)}</strong>
       <div class="chest-loot-line">
@@ -1669,8 +1344,8 @@ function openGuildRoadmap() {
   if (!guild) return;
   const currentLv = guild.level || 1;
   showModal(`
-    <h3>母港成长路线 · Lv.1–10</h3>
-    <p class="modal-lead">母港每升 1 级增加 5 个船员席位，并永久开放一阶全新深海首领副本。已有等级不会因成员减少而下降。</p>
+    <h3 class="guild-sheet-title">母港成长路线</h3>
+    <p class="modal-lead">每升 1 级，船员上限 +5，解锁新首领</p>
     <div class="roadmap-grid">
       ${Array.from({ length: 10 }, (_, idx) => {
         const lv = idx + 1;
@@ -1678,7 +1353,8 @@ function openGuildRoadmap() {
         const reached = lv <= currentLv;
         return `
           <div class="roadmap-node ${reached ? "is-reached" : ""} ${lv === currentLv ? "is-current" : ""}">
-            <span class="roadmap-lv">Lv.${lv}</span>
+            <i style="--island:${idx%5}"></i>
+            <span class="roadmap-lv">${lv < currentLv ? "✓ " : lv === currentLv ? "⚑ " : ""}Lv.${lv}</span>
             <div>
               <strong>${stage ? esc(stage.name) : `开放第 ${lv} 阶副本`}</strong>
               <small>船员上限 ${10 + idx * 5} 人${lv === 3 ? " · 公会树浇灌" : ""} · ${reached ? "已解锁" : "待升级"}</small>
@@ -1688,7 +1364,8 @@ function openGuildRoadmap() {
       }).join("")}
     </div>
     <div class="modal-btns">
-      <button type="button" class="sf-btn sf-btn-gold" onclick="closeModal()">知晓了</button>
+      <strong>当前母港　Lv.${currentLv} · 船员上限 ${guild.member_limit || (5 + currentLv * 5)} 人</strong>
+      <button type="button" class="sf-btn sf-btn-gold" onclick="closeModal()">知道了</button>
     </div>
   `);
 }
@@ -1700,13 +1377,13 @@ function confirmFleetLeave() {
   const leader = Store.profile.user_id === guild.leader_id;
   const blocked = leader && (guild.members?.length || 0) > 1;
   showModal(`
-    <h3>退出当前公会</h3>
+    <h3 class="guild-sheet-title">退出当前公会</h3>\n    <section class="guild-farewell">
     <p class="modal-lead">${blocked ? "你当前是会长，且公会仍有其他船员，暂不可直接退出。" : `确定离开「${esc(guild.name)}」？`}</p>
     <p class="sf-desc">退会后公会树加成失效，今日浇灌次数、挑战次数、公会币、已领福利与商店限购记录保留。</p>
     <div class="modal-btns">
       <button type="button" class="sf-btn sf-btn-ghost" onclick="closeModal()">再想想</button>
       <button type="button" class="sf-btn sf-btn-danger" data-confirm-leave-go ${blocked ? "disabled" : ""}>确认退出</button>
-    </div>
+    </div></section>
   `);
   const goBtn = document.querySelector("[data-confirm-leave-go]");
   if (goBtn && !blocked) {
@@ -1719,29 +1396,29 @@ function confirmFleetLeave() {
   }
 }
 
-function showGuildRaidResult(receipt) {
+function showGuildRaidResult(receipt, battle = null, runs = [receipt]) {
   const hpPct = Math.max(0, Math.min(100, Math.round(100 * receipt.boss_hp / Math.max(1, receipt.boss_max_hp))));
+  const rewards = typeof rewardReceiptItems === "function" ? rewardReceiptItems({drops:receipt.drops}) : [];
   showModal(`
-    <h3>${receipt.cleared ? "✦ 阶段首领已击破" : receipt.runs > 1 ? `⚡ 连战 ${receipt.runs} 次讨伐战果` : "⚔ 协力讨伐战果"}</h3>
+    <h3 class="guild-sheet-title">${receipt.cleared ? "阶段首领已击破" : runs.length > 1 ? `连战 ${runs.length} 次讨伐战果` : "协力讨伐战果"}</h3>
     <section class="raid-receipt-panel">
-      <div class="receipt-damage-hero">
-        <small>${esc(receipt.stage_name)}</small>
-        <strong>${fleetNumber(receipt.damage)}</strong>
-        <span>本次累计有效伤害</span>
-      </div>
-      <div class="receipt-hp-box">
-        <div class="receipt-hp-head">
-          <span>首领剩余生命</span>
-          <b>${fleetNumber(receipt.boss_hp)} / ${fleetNumber(receipt.boss_max_hp)}</b>
-        </div>
-        <div class="sf-bar is-crimson"><i style="width:${hpPct}%"></i></div>
-      </div>
-      <ul class="drop-list">
-        ${(receipt.drops || []).map(line => `<li>✦ ${esc(line)}</li>`).join("")}
-      </ul>
+      <p>本次有效伤害</p>
+      <strong>${fleetNumber(receipt.damage)}</strong>
+      <h4>${esc(receipt.stage_name)}</h4>
+      <div class="sf-bar is-crimson"><i style="width:${hpPct}%"></i></div>
+      <b>${fleetNumber(receipt.boss_hp)} / ${fleetNumber(receipt.boss_max_hp)}</b>
+      <ul class="raid-rewards">${rewards.map(reward => `<li>${fleetPrizeIcon(reward.id)}${esc(reward.name)} +${fleetNumber(reward.count)}</li>`).join("")}</ul>
+      ${receipt.cleared ? "<p>参战成员可领取本周首通奖励</p>" : ""}
+      ${runs.map((run, i) => run.report?.stats ? battleStatsMarkup(run.report, false, undefined,
+        runs.length > 1 ? `第 ${i + 1} 场 · 有效伤害 ${fleetNumber(run.damage)} · ` : "") : "").join("")}
+      <details ${rewards.length ? "" : "open"}><summary>战果明细</summary>
+        ${battle ? `<p>存活 ${battle.allies.filter(u => u.alive).length} / ${battle.allies.length} · ${battle.report.rounds ?? battle.rounds ?? 0} 回合 · 波次 ${battle.waveIdx + 1}/${battle.waves.length}</p>
+          <div class="mini-crew-list">${battle.allies.map(u => `<span><img src="${esc(unitAsset(u.girl?.img || u.img))}" alt="">${esc(u.name)}　${fleetNumber(u.hp)}/${fleetNumber(u.maxHp)}</span>`).join("")}</div>` : ""}
+        ${(receipt.drops || []).map(line => `<p>${esc(line)}</p>`).join("")}
+      </details>
       <div class="modal-btns">
-        <button type="button" class="sf-btn sf-btn-gold" onclick="closeModal()">返回深海战场</button>
+        ${battle ? '<button type="button" class="sf-btn" onclick="closeModal()">查看战场</button><button type="button" class="sf-btn" onclick="replaySettledBattle()">战斗回放</button>' : ""}
+        <button type="button" class="sf-btn sf-btn-gold" onclick="${battle ? "leaveGuildReplay()" : "closeModal()"}">返回深海讨伐</button>
       </div>
-    </section>
-  `);
+    </section>`);
 }

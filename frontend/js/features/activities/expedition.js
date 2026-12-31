@@ -125,7 +125,7 @@ const Expedition = (() => {
       <div class="ex-team-stats">${summary(mode)}</div>
       <div class="ex-resonance">${cards || `<p class="ex-sheet">${squadBondLabels(ids)[0]}<br>四种元素齐备触发四象协奏</p>`}</div>
       <p class="ex-caption">✦　羁绊加成计入战斗与战力　✦</p>
-      <footer class="ex-actions">${button(art('cultivation/archive')+'战报与公会令',"nav('page-guildwar')")}${button(art('cultivation/stats')+'成长中心',"nav('page-growth')",'gold')}</footer>`;
+      <footer class="ex-actions">${button(art('cultivation/archive')+'战果与公会令',"nav('page-guildwar')")}${button(art('cultivation/stats')+'成长中心',"nav('page-growth')",'gold')}</footer>`;
   }
   function draw() {
     if (!active()) return;
@@ -179,7 +179,7 @@ const Expedition = (() => {
     if (!data || epoch !== Store.sessionEpoch || !Store.ready()) return;
     renderTopbar(); draw();
   }
-  return {open,back,homePage,choose,start,refresh};
+  return {open,back,homePage,choose,start,refresh,entry};
 })();
 function startModeRun(id) { return Expedition.start(id); }
 function chooseExpeditionRoute(route) { return Expedition.choose(route); }

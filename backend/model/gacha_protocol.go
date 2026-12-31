@@ -75,21 +75,24 @@ type GachaShardDecomposition struct {
 	Amount int    `json:"quantity,omitempty"`
 }
 type GachaRunResult struct {
-	ID         string                 `json:"id"`
-	Stage      string                 `json:"stage"`
-	ReadyAt    int64                  `json:"ready_at"`
-	ExpireAt   int64                  `json:"expire_at"`
-	Result     *GachaBattleReport     `json:"result"`
-	Save       *GachaGameState        `json:"save,omitempty"`
-	Revision   int64                  `json:"revision"`
-	BaseRevision *int64               `json:"base_revision,omitempty"`
-	ETag         string               `json:"etag,omitempty"`
-	FullSave     *bool                `json:"full_save,omitempty"`
-	Patch        map[string]any       `json:"patch,omitempty"`
-	Deleted      *GachaStateDeleted   `json:"deleted,omitempty"`
-	ReceiptSlim  bool                 `json:"receipt_slim,omitempty"`
-	Scene      *GachaRunScene         `json:"scene,omitempty"`
-	Difficulty *GachaIssuedDifficulty `json:"difficulty,omitempty"`
+	// Persisted with start receipts. Older receipts default to protected health bars.
+	OwnSquadOnly bool `json:"own_squad_only,omitempty"`
+
+	ID           string                 `json:"id"`
+	Stage        string                 `json:"stage"`
+	ReadyAt      int64                  `json:"ready_at"`
+	ExpireAt     int64                  `json:"expire_at"`
+	Result       *GachaBattleReport     `json:"result"`
+	Save         *GachaGameState        `json:"save,omitempty"`
+	Revision     int64                  `json:"revision"`
+	BaseRevision *int64                 `json:"base_revision,omitempty"`
+	ETag         string                 `json:"etag,omitempty"`
+	FullSave     *bool                  `json:"full_save,omitempty"`
+	Patch        map[string]any         `json:"patch,omitempty"`
+	Deleted      *GachaStateDeleted     `json:"deleted,omitempty"`
+	ReceiptSlim  bool                   `json:"receipt_slim,omitempty"`
+	Scene        *GachaRunScene         `json:"scene,omitempty"`
+	Difficulty   *GachaIssuedDifficulty `json:"difficulty,omitempty"`
 }
 type GachaRunScene struct {
 	Name      string `json:"name"`

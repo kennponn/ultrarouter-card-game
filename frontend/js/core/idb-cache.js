@@ -7,7 +7,7 @@
  * ===================================================== */
 (function (root) {
   const DB_NAME = "starfrost-cache";
-  const DB_VERSION = 1;
+  const DB_VERSION = 3;
   const MAX_REPLAYS = 100;
   const IDB_TIMEOUT_MS = 1500;
 
@@ -71,6 +71,11 @@
       }
       req.onupgradeneeded = () => {
         const db = req.result;
+        // Earlier snapshots can contain unscaled health for a borrowed leader.
+        // Retain versioned static catalogs only.
+        for (const name of [STORE_REPLAYS, STORE_SNAPSHOTS]) {
+          if (db.objectStoreNames.contains(name)) db.deleteObjectStore(name);
+        }
         if (!db.objectStoreNames.contains(STORE_CATALOGS)) {
           db.createObjectStore(STORE_CATALOGS, { keyPath: "version" });
         }
@@ -142,6 +147,20 @@
     const overflow = entries.length - MAX_REPLAYS;
     for (let index = 0; index < overflow; index++) {
       memReplays.delete(entries[index][0]);
+    }
+  }
+
+  // Only inspect keys during login. A slow or failed probe must not evict or
+  // trigger a speculative download of a possibly cached catalog.
+  async function hasStaticCatalog() {
+    if (memCatalogs.size) return true;
+    const db = await openDB();
+    if (!db) return false;
+    try {
+      const store = db.transaction(STORE_CATALOGS, "readonly").objectStore(STORE_CATALOGS);
+      return (await withTimeout(reqToPromise(store.getAllKeys()))).length > 0;
+    } catch (_) {
+      return true;
     }
   }
 
@@ -464,6 +483,7 @@
     MAX_REPLAYS,
     REPLAY_MAX_AGE_MS,
     SNAPSHOT_MAX_AGE_MS,
+    hasStaticCatalog,
     getStaticCatalog,
     putStaticCatalog,
     getReplay,

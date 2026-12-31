@@ -4,49 +4,480 @@
   "entries": [
     {
       "name": "游缺页",
+      "skillKey": "normal",
+      "skillName": "游缺页·普攻",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "action",
+      "slug": "xs124-normal-xs05",
+      "palette": {
+        "primary": "#ad91ff",
+        "accent": "#e1eaff",
+        "tone": "#29163e",
+        "vignette": "#29163e"
+      },
+      "baseDuration": 731,
+      "hitTimes": [
+        387
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "layer": "both",
+      "blend": "normal",
+      "sizeFactor": 0.65,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.49
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 153
+        },
+        {
+          "id": "hit-01",
+          "at": 387
+        },
+        {
+          "id": "recover-start",
+          "at": 477
+        },
+        {
+          "id": "recover-end",
+          "at": 731
+        }
+      ],
+      "reconstructionBatch": "xs-fx-batch05",
+      "sourceFrames": [
+        "assets/fx/custom/xs05-plate.png",
+        "assets/fx/custom/xs05-figures.png"
+      ],
+      "action": {
+        "cardId": "xs124",
+        "style": "folio",
+        "route": "dart",
+        "normal": true,
+        "ultimate": false,
+        "releaseMs": 153,
+        "hitTimes": [
+          387
+        ],
+        "recoveryMs": 344,
+        "stride": 0.0358,
+        "lift": 0.015,
+        "force": 0.43,
+        "mode": "simultaneous",
+        "sky": false,
+        "sound": "thorn",
+        "approach": "cast",
+        "motion": {
+          "contact": 0.51,
+          "arc": 0.22,
+          "ink": "#29163e",
+          "shake": false
+        },
+        "direction": "指尖横抹，弯月沿纸口飞出。",
+        "materialFile": "assets/fx/custom/xs05-materials.webp",
+        "ink": "#29163e",
+        "poses": {
+          "windup": {
+            "file": "assets/battle/windup.webp",
+            "height": 0.95621,
+            "width": 0.48261,
+            "left": -0.24319,
+            "tip": [
+              0.21113,
+              -0.37107
+            ],
+            "sole": [
+              0.04884,
+              -0.0059
+            ],
+            "grip": [
+              0.12229,
+              -0.47251
+            ]
+          },
+          "strike": {
+            "file": "assets/battle/strike.webp",
+            "height": 0.9555,
+            "width": 0.50149,
+            "left": -0.26403,
+            "tip": [
+              0.20358,
+              -0.36477
+            ],
+            "sole": [
+              0.07871,
+              -0.0059
+            ],
+            "grip": [
+              0.11264,
+              -0.4725
+            ]
+          },
+          "follow": {
+            "file": "assets/battle/follow.webp",
+            "height": 0.96329,
+            "width": 0.46101,
+            "left": -0.24368,
+            "tip": [
+              0.189,
+              -0.37321
+            ],
+            "sole": [
+              0.05748,
+              -0.00595
+            ],
+            "grip": [
+              0.10015,
+              -0.46975
+            ]
+          }
+        },
+        "cells": [
+          [
+            7,
+            7,
+            336,
+            370
+          ],
+          [
+            391,
+            7,
+            370,
+            266
+          ],
+          [
+            7,
+            391,
+            370,
+            338
+          ],
+          [
+            391,
+            391,
+            253,
+            192
+          ]
+        ],
+        "edges": [
+          [
+            0.494,
+            0.9892,
+            0.9881,
+            0.6108
+          ],
+          [
+            0.1,
+            0.985,
+            0.9892,
+            0.1955
+          ],
+          [
+            0.0811,
+            0.9882,
+            0.9892,
+            0.4615
+          ],
+          [
+            0.6937,
+            0.9531,
+            0.9644,
+            0.7344
+          ]
+        ],
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 153
+          },
+          {
+            "id": "hit-01",
+            "at": 387
+          },
+          {
+            "id": "recover-start",
+            "at": 477
+          },
+          {
+            "id": "recover-end",
+            "at": 731
+          }
+        ]
+      },
+      "flight": {
+        "motif": "folio",
+        "colors": [
+          "#ad91ff",
+          "#e1eaff"
+        ],
+        "hitMode": "simultaneous",
+        "releaseMs": 153,
+        "recoverMs": 477,
+        "targetMode": "single",
+        "row": null,
+        "diagonal": false,
+        "support": false,
+        "subtitle": "指尖横抹，弯月沿纸口飞出。",
+        "tuning": {
+          "chargeMs": 153,
+          "travelMs": 324,
+          "recoveryMs": 254,
+          "scale": 1,
+          "shake": 0,
+          "flash": 0,
+          "cutin": false,
+          "particleScale": 0.78
+        }
+      }
+    },
+    {
+      "name": "游缺页",
       "skillKey": "skill",
       "skillName": "月影剪",
       "variant": "default",
       "defaultVariant": true,
-      "mode": "sheet",
-      "slug": "xs124-skill-default",
-      "file": "assets/fx/sequence-v2/skill-batch09.png",
-      "columns": 6,
-      "rows": 4,
-      "frames": 24,
-      "mood": "fury",
-      "subPalette": "r5_dark_missing_page",
+      "mode": "action",
+      "slug": "xs124-skill-xs05",
       "palette": {
-        "primary": "#6E72CC",
-        "accent": "#FFE6B0",
-        "tone": "#151733",
-        "vignette": "#2B2F66"
+        "primary": "#ad91ff",
+        "accent": "#e1eaff",
+        "tone": "#29163e",
+        "vignette": "#29163e"
       },
-      "env": {
-        "theme": "starfield",
-        "tone": "#151733",
-        "vignette": "#2B2F66",
-        "rim": "#9A9EF0",
-        "accent": "#FFE6B0",
-        "intensity": 0.85,
-        "motes": 24,
-        "groundPool": true,
-        "shatterOnUlt": false,
-        "hitStopOnUlt": false
-      },
-      "baseDuration": 2420,
+      "baseDuration": 1085,
       "hitTimes": [
-        1200
+        596
       ],
       "playbackRate": 1,
       "scope": "targets",
-      "sizeFactor": 0.72,
       "layer": "both",
       "blend": "normal",
+      "sizeFactor": 0.91,
       "anchor": {
         "x": 0.5,
-        "y": 0.72
-      }
+        "y": 0.52
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 235
+        },
+        {
+          "id": "hit-01",
+          "at": 596
+        },
+        {
+          "id": "recover-start",
+          "at": 686
+        },
+        {
+          "id": "recover-end",
+          "at": 1085
+        }
+      ],
+      "reconstructionBatch": "xs-fx-batch05",
+      "sourceFrames": [
+        "assets/fx/custom/xs05-plate.png",
+        "assets/fx/custom/xs05-figures.png"
+      ],
+      "action": {
+        "cardId": "xs124",
+        "style": "folio",
+        "route": "turn",
+        "normal": false,
+        "ultimate": false,
+        "releaseMs": 235,
+        "hitTimes": [
+          596
+        ],
+        "recoveryMs": 489,
+        "stride": 0.055,
+        "lift": 0.015,
+        "force": 0.61,
+        "mode": "simultaneous",
+        "sky": false,
+        "sound": "mirror",
+        "approach": "cast",
+        "motion": {
+          "contact": 0.48,
+          "arc": 0.42,
+          "ink": "#29163e",
+          "shake": false
+        },
+        "direction": "侧腕翻页，薄月在斜切中转动，切口向下合起。",
+        "materialFile": "assets/fx/custom/xs05-materials.webp",
+        "ink": "#29163e",
+        "poses": {
+          "windup": {
+            "file": "assets/battle/windup.webp",
+            "height": 0.95621,
+            "width": 0.48261,
+            "left": -0.24319,
+            "tip": [
+              0.21113,
+              -0.37107
+            ],
+            "sole": [
+              0.04884,
+              -0.0059
+            ],
+            "grip": [
+              0.12229,
+              -0.47251
+            ]
+          },
+          "strike": {
+            "file": "assets/battle/strike.webp",
+            "height": 0.9555,
+            "width": 0.50149,
+            "left": -0.26403,
+            "tip": [
+              0.20358,
+              -0.36477
+            ],
+            "sole": [
+              0.07871,
+              -0.0059
+            ],
+            "grip": [
+              0.11264,
+              -0.4725
+            ]
+          },
+          "follow": {
+            "file": "assets/battle/follow.webp",
+            "height": 0.96329,
+            "width": 0.46101,
+            "left": -0.24368,
+            "tip": [
+              0.189,
+              -0.37321
+            ],
+            "sole": [
+              0.05748,
+              -0.00595
+            ],
+            "grip": [
+              0.10015,
+              -0.46975
+            ]
+          }
+        },
+        "cells": [
+          [
+            7,
+            7,
+            336,
+            370
+          ],
+          [
+            391,
+            7,
+            370,
+            266
+          ],
+          [
+            7,
+            391,
+            370,
+            338
+          ],
+          [
+            391,
+            391,
+            253,
+            192
+          ]
+        ],
+        "edges": [
+          [
+            0.494,
+            0.9892,
+            0.9881,
+            0.6108
+          ],
+          [
+            0.1,
+            0.985,
+            0.9892,
+            0.1955
+          ],
+          [
+            0.0811,
+            0.9882,
+            0.9892,
+            0.4615
+          ],
+          [
+            0.6937,
+            0.9531,
+            0.9644,
+            0.7344
+          ]
+        ],
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 235
+          },
+          {
+            "id": "hit-01",
+            "at": 596
+          },
+          {
+            "id": "recover-start",
+            "at": 686
+          },
+          {
+            "id": "recover-end",
+            "at": 1085
+          }
+        ]
+      },
+      "flight": {
+        "motif": "folio",
+        "colors": [
+          "#ad91ff",
+          "#e1eaff"
+        ],
+        "hitMode": "simultaneous",
+        "releaseMs": 235,
+        "recoverMs": 686,
+        "targetMode": "single",
+        "row": null,
+        "diagonal": false,
+        "support": false,
+        "subtitle": "侧腕翻页，薄月在斜切中转动，切口向下合起。",
+        "tuning": {
+          "chargeMs": 235,
+          "travelMs": 451,
+          "recoveryMs": 399,
+          "scale": 1,
+          "shake": 0,
+          "flash": 0,
+          "cutin": false,
+          "particleScale": 0.78
+        }
+      },
+      "legacyFile": "assets/fx/sequence-v2/skill-batch09.png"
     },
     {
       "name": "游缺页",
@@ -54,45 +485,283 @@
       "skillName": "错后一页",
       "variant": "default",
       "defaultVariant": true,
-      "mode": "sheet",
-      "slug": "xs124-ult-default",
-      "file": "assets/fx/sequence-v2/xs124-skill-2-batch09.png",
-      "columns": 8,
-      "rows": 8,
-      "frames": 64,
-      "mood": "rage",
-      "subPalette": "r5_dark_missing_page",
+      "mode": "action",
+      "slug": "xs124-ultimate-xs05",
       "palette": {
-        "primary": "#6E72CC",
-        "accent": "#FFE6B0",
-        "tone": "#151733",
-        "vignette": "#2B2F66"
+        "primary": "#ad91ff",
+        "accent": "#e1eaff",
+        "tone": "#29163e",
+        "vignette": "#29163e"
       },
-      "env": {
-        "theme": "starfield",
-        "tone": "#151733",
-        "vignette": "#2B2F66",
-        "rim": "#9A9EF0",
-        "accent": "#FFE6B0",
-        "intensity": 1.12,
-        "motes": 38,
-        "groundPool": true,
-        "shatterOnUlt": true,
-        "hitStopOnUlt": true
-      },
-      "baseDuration": 3520,
+      "baseDuration": 1457,
       "hitTimes": [
-        1800
+        806
       ],
       "playbackRate": 1,
-      "scope": "shared",
-      "sizeFactor": 0.58,
+      "scope": "targets",
       "layer": "both",
       "blend": "normal",
+      "sizeFactor": 1.14,
       "anchor": {
         "x": 0.5,
-        "y": 0.72
-      }
+        "y": 0.5
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 337
+        },
+        {
+          "id": "hit-01",
+          "at": 806
+        },
+        {
+          "id": "recover-start",
+          "at": 896
+        },
+        {
+          "id": "recover-end",
+          "at": 1457
+        }
+      ],
+      "reconstructionBatch": "xs-fx-batch05",
+      "sourceFrames": [
+        "assets/fx/custom/xs05-plate.png",
+        "assets/fx/custom/xs05-figures.png"
+      ],
+      "action": {
+        "cardId": "xs124",
+        "style": "folio",
+        "route": "fold",
+        "normal": false,
+        "ultimate": true,
+        "releaseMs": 337,
+        "hitTimes": [
+          806
+        ],
+        "recoveryMs": 651,
+        "stride": 0.055,
+        "lift": 0.015,
+        "force": 0.79,
+        "mode": "simultaneous",
+        "sky": false,
+        "sound": "mirror",
+        "approach": "cast",
+        "motion": {
+          "contact": 0.5,
+          "arc": 0.68,
+          "ink": "#29163e",
+          "shake": false
+        },
+        "direction": "掌面压下一页，纸面侧翻露出月刃，越过对手后断为纸屑。",
+        "materialFile": "assets/fx/custom/xs05-materials.webp",
+        "ink": "#29163e",
+        "poses": {
+          "windup": {
+            "file": "assets/battle/windup.webp",
+            "height": 0.95621,
+            "width": 0.48261,
+            "left": -0.24319,
+            "tip": [
+              0.21113,
+              -0.37107
+            ],
+            "sole": [
+              0.04884,
+              -0.0059
+            ],
+            "grip": [
+              0.12229,
+              -0.47251
+            ]
+          },
+          "strike": {
+            "file": "assets/battle/strike.webp",
+            "height": 0.9555,
+            "width": 0.50149,
+            "left": -0.26403,
+            "tip": [
+              0.20358,
+              -0.36477
+            ],
+            "sole": [
+              0.07871,
+              -0.0059
+            ],
+            "grip": [
+              0.11264,
+              -0.4725
+            ]
+          },
+          "follow": {
+            "file": "assets/battle/follow.webp",
+            "height": 0.96329,
+            "width": 0.46101,
+            "left": -0.24368,
+            "tip": [
+              0.189,
+              -0.37321
+            ],
+            "sole": [
+              0.05748,
+              -0.00595
+            ],
+            "grip": [
+              0.10015,
+              -0.46975
+            ]
+          }
+        },
+        "cells": [
+          [
+            7,
+            7,
+            336,
+            370
+          ],
+          [
+            391,
+            7,
+            370,
+            266
+          ],
+          [
+            7,
+            391,
+            370,
+            338
+          ],
+          [
+            391,
+            391,
+            253,
+            192
+          ]
+        ],
+        "edges": [
+          [
+            0.494,
+            0.9892,
+            0.9881,
+            0.6108
+          ],
+          [
+            0.1,
+            0.985,
+            0.9892,
+            0.1955
+          ],
+          [
+            0.0811,
+            0.9882,
+            0.9892,
+            0.4615
+          ],
+          [
+            0.6937,
+            0.9531,
+            0.9644,
+            0.7344
+          ]
+        ],
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 337
+          },
+          {
+            "id": "hit-01",
+            "at": 806
+          },
+          {
+            "id": "recover-start",
+            "at": 896
+          },
+          {
+            "id": "recover-end",
+            "at": 1457
+          }
+        ]
+      },
+      "flight": {
+        "motif": "folio",
+        "colors": [
+          "#ad91ff",
+          "#e1eaff"
+        ],
+        "hitMode": "simultaneous",
+        "releaseMs": 337,
+        "recoverMs": 896,
+        "targetMode": "single",
+        "row": null,
+        "diagonal": false,
+        "support": false,
+        "subtitle": "掌面压下一页，纸面侧翻露出月刃，越过对手后断为纸屑。",
+        "tuning": {
+          "chargeMs": 337,
+          "travelMs": 559,
+          "recoveryMs": 561,
+          "scale": 1,
+          "shake": 0,
+          "flash": 0,
+          "cutin": false,
+          "particleScale": 0.78
+        }
+      },
+      "legacyFile": "assets/fx/sequence-v2/xs124-skill-2-batch09.png"
     }
-  ]
+  ],
+  "forge05": {
+    "palette": [
+      "#aa89fc",
+      "#ffd461",
+      "#180e38"
+    ],
+    "pull": 0.032,
+    "tilt": -0.044,
+    "slot": 5,
+    "job": "战术推演AI",
+    "look": "乌黑长发一侧绾成扇，额心镶金色机械竖瞳，半透明紫金折页头冠，黑紫机能制服、白色肩甲，手腕展开薄金色可折叠全息屏",
+    "materials": [
+      "横向向右的紫金色棱镜数据刀片",
+      "两扇向内折合的黑曜石全息折屏，金色电路线细如叶脉",
+      "悬于黑色晶片矩阵之间的巨大机械金色竖眼，有镜头光圈数十片精密叶片",
+      "稀疏飞散的紫罗兰色微芯片与金色薄片"
+    ],
+    "normal": {
+      "route": "bit",
+      "sourceType": "hand",
+      "releaseMs": 171,
+      "hitMs": 392,
+      "recoveryMs": 315,
+      "count": 1,
+      "direction": "指尖送出一枚短棱镜"
+    },
+    "skill": {
+      "route": "sample",
+      "sourceType": "environment",
+      "releaseMs": 298,
+      "hitMs": 645,
+      "recoveryMs": 409,
+      "count": 1,
+      "direction": "镜头转焦，折屏从目标两侧读入"
+    },
+    "ultimate": {
+      "route": "oracle",
+      "sourceType": "environment",
+      "releaseMs": 489,
+      "hitMs": 936,
+      "recoveryMs": 607,
+      "count": 1,
+      "direction": "竖瞳压缩视野，折屏裁去未发生的分支"
+    }
+  }
 }

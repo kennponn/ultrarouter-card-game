@@ -3,7 +3,6 @@ package model
 import (
 	_ "embed"
 	"encoding/binary"
-	"errors"
 	"fmt"
 	"math"
 
@@ -225,24 +224,9 @@ func simulateMigration(state *GachaGameState, stage GachaStage, seed [4]byte) (*
 	if err != nil {
 		return nil, err
 	}
-	native := make([]any, 0, len(units))
-	equipment := map[string]any{}
-	for _, u := range units {
-		own := state.Girls[u.GirlID]
-		if own == nil {
-			return nil, ErrGachaTeam
-		}
-		row, err := towerEquipment(own)
-		if err != nil {
-			return nil, err
-		}
-		nativeRow, err := u.runtimeRow()
-		if err != nil {
-			return nil, err
-		}
-		row["starGrowth"] = nativeRow["starGrowth"]
-		equipment[fmt.Sprint(u.Slot)] = row
-		native = append(native, nativeRow)
+	native, equipment, err := battleRosterRows(units)
+	if err != nil {
+		return nil, err
 	}
 	environment := "daylight"
 	for _, c := range gachaMigration.Chapters {
@@ -289,13 +273,9 @@ func simulateMigration(state *GachaGameState, stage GachaStage, seed [4]byte) (*
 		enemies = append(enemies, map[string]any{"unit": u, "star": star, "normalTraining": float64(stage.EnemyLv*gachaTraining.SkillPool.NormalBPS) * f.A / 10000, "rageTraining": float64(stage.EnemyLv*gachaTraining.SkillPool.RageBPS) * f.A / 10000})
 	}
 	request := map[string]any{"team": state.Squad, "nativeUnits": native, "enemies": enemies, "equipment": map[string]any{"ally": equipment}, "environment": environment, "starRound": stage.StarRound, "seed": binary.LittleEndian.Uint32(seed[:])}
-	data, err := runGachaBattleWorker("migration", request)
+	report, err := runEncounterReport("migration", request, len(units))
 	if err != nil {
 		return nil, err
-	}
-	var report GachaBattleReport
-	if common.Unmarshal(data, &report) != nil || report.Version != 2 || report.Rounds < 1 || report.Rounds > 30 || len(report.Allies) != len(units) || len(report.Waves) != 1 || len(report.Waves[0]) != 6 || len(report.Events) == 0 || report.Win && report.TimedOut {
-		return nil, errors.New("invalid campaign combat report")
 	}
 	// Reward passives retain their existing server-side settlement semantics.
 	final := report.Events[len(report.Events)-1].Units
@@ -311,5 +291,5 @@ func simulateMigration(state *GachaGameState, stage GachaStage, seed [4]byte) (*
 			}
 		}
 	}
-	return &report, nil
+	return report, nil
 }

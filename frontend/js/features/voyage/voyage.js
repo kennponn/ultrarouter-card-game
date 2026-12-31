@@ -59,6 +59,7 @@ function voyageSession() {
 }
 
 function openVoyage(port, stageId) {
+  if (window.HarborAccess?.stageOpen?.(stageId) === false) return;
   if (!requireGame() || !Object.hasOwn(VOYAGE_PORTS, port)) return;
   if(window.HarborAccess?.feature(port === "rifts" ? "sigil" : port) === false) return;
   if (stageId) closeModal();
@@ -159,7 +160,7 @@ function voyageContext() {
   const view = voyageSession(), book = Store.profile?.voyage;
   if (!book?.chapters?.length || !book.stages || !book.resources?.length) return null;
   const chapter = book.chapters[view.chapter] || book.chapters[0];
-  if (view.port === "resources") return { view, book, chapter, ids: [...new Set([...book.resources,...voyageDailyGroups().flatMap(group=>group.stages)])], title: "群岛补给线", caption: "定向物资 · 同类各档共用次数", chests: [], region: 2 };
+  if (view.port === "resources") return { view, book, chapter, ids: [...new Set([...book.resources.filter(id => window.HarborAccess?.stageOpen?.(id) !== false),...voyageDailyGroups().flatMap(group=>group.stages)])], title: "群岛补给线", caption: "定向物资 · 同类各档共用次数", chests: [], region: 2 };
   if (view.port === "rifts") {
     const rift = CHAPTERS[4 + view.rift];
     return { view, book, chapter, ids: rift.stages, title: rift.name, caption: "灵印打捞 · 六系守门人", chests: [], region: 3 };
@@ -187,6 +188,10 @@ function voyageChart(context) {
 function voyageDailyGroups() {
   const book = Store.profile?.voyage;
   if (!book) return [];
+  return rawVoyageGroups(book).filter(group => window.HarborAccess?.stageOpen?.(group.id,group.kind) !== false);
+}
+
+function rawVoyageGroups(book) {
   if (Array.isArray(book.daily_groups) && book.daily_groups.length) return book.daily_groups;
   // Older servers keep their actual stages; the browser never invents playable tiers.
   return [...(book.resources||[]).map(id=>({id,name:voyageStage(id)?.name||id,kind:'resources',stages:[id]})),
@@ -234,6 +239,7 @@ function voyageTierMenu(view, group, index) {
 }
 
 function voyageResourceMenu({view}) {
+  if (view.resourceMenu === 'rifts' && window.HarborAccess?.feature('sigil') === false) view.resourceMenu = 'daily';
   const depth = view.resourceMenu || 'root', groups = voyageDailyGroups();
   const group = groups.find(g => g.id === view.resourceGroup);
   if (depth === 'tiers' && group) return voyageTierMenu(view, group, groups.indexOf(group));
@@ -435,7 +441,7 @@ function voyageSweepCredit(point) {
   const profile = Store.profile, rules = profile?.captain_rules;
   const tasks = rules?.tasks?.filter(task => task.points > 0 && (task.id === 'voyage' || point.kind === 'resources' && task.id === 'supplies')) || [];
   const patrol = tasks.length && rules.chests?.length ? `每次扫荡计入每日任务${tasks.map(task => `「${esc(task.name)}」`).join('、')}。` : '';
-  const contract = point.kind === "resources" ? "资源航线不计限期委托。" : profile?.dispatch?.sweep_reports === true ? "已签主线委托时，服务器按当前编队逐场验战报；符合条款才计数，不凭历史三星计数。" : "当前服务器未提供扫荡委托战报，请手动出战。";
+  const contract = point.kind === "resources" ? "资源航线不计限期委托。" : profile?.dispatch?.sweep_reports === true ? "已签主线委托时，服务器按当前编队逐场核验战斗结果；符合条款才计数，不凭历史三星计数。" : "当前服务器未提供扫荡委托战果，请手动出战。";
   return contract + patrol;
 }
 
@@ -584,6 +590,7 @@ function voyageEncounter(point) {
 }
 
 function voyageDetail(id) {
+  if (window.HarborAccess?.stageOpen?.(id) === false) return;
   const point = voyageStage(id), context = voyageContext();
   if (!point || !context?.ids.includes(id)) return;
   const left = voyageRemaining(point), best = voyageTotal([id]), date = SAVE.daily.date;

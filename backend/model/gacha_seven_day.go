@@ -1023,7 +1023,7 @@ func applySevenDay(s *GachaGameState, in GachaActionIntent, out *GachaActionResu
 
 	switch in.Action {
 	case "seven_day_track":
-		if *in.Count > unlocked || !sevenDayThemeOpen(s, *in.Count) {
+		if *in.Count > unlocked {
 			return ErrGachaCultivationLocked
 		}
 		sd.Tracks[strconv.Itoa(*in.Count)] = *in.Choice
@@ -1048,7 +1048,7 @@ func applySevenDay(s *GachaGameState, in GachaActionIntent, out *GachaActionResu
 		found := false
 		ready := false
 		for _, day := range gachaSevenDayRules.Days {
-			open := day.Day <= unlocked && sevenDayThemeOpen(s, day.Day)
+			open := day.Day <= unlocked
 			if day.FocusTrack.ID == id {
 				found = true
 				ready = open && sevenDayTrackDone(sd, day.FocusTrack)
@@ -1121,7 +1121,7 @@ func applySevenDay(s *GachaGameState, in GachaActionIntent, out *GachaActionResu
 		if in.Count != nil {
 			filterDay = *in.Count
 		}
-		if filterDay > unlocked || (filterDay > 0 && !sevenDayThemeOpen(s, filterDay)) {
+		if filterDay > unlocked {
 			return ErrGachaCultivationLocked
 		}
 		loot := map[string]int{}
@@ -1139,7 +1139,7 @@ func applySevenDay(s *GachaGameState, in GachaActionIntent, out *GachaActionResu
 			if milestonesOnly {
 				break
 			}
-			if day.Day > unlocked || !sevenDayThemeOpen(s, day.Day) || (filterDay > 0 && day.Day != filterDay) {
+			if day.Day > unlocked || (filterDay > 0 && day.Day != filterDay) {
 				continue
 			}
 			focusDone := sevenDayTrackDone(sd, day.FocusTrack)
@@ -1219,7 +1219,7 @@ func applySevenDay(s *GachaGameState, in GachaActionIntent, out *GachaActionResu
 		if supply == nil {
 			return ErrGachaIntent
 		}
-		if supplyDay > unlocked || !sevenDayThemeOpen(s, supplyDay) || !captainCanUse(s, sevenDaySupplyFeatures[id]) {
+		if supplyDay > unlocked {
 			return ErrGachaCultivationLocked
 		}
 		if sd.Supplies[id] >= supply.Limit {
@@ -1238,7 +1238,7 @@ func applySevenDay(s *GachaGameState, in GachaActionIntent, out *GachaActionResu
 
 	case "seven_day_trial":
 		dayNum := *in.Count
-		if dayNum > unlocked || !sevenDayThemeOpen(s, dayNum) {
+		if dayNum > unlocked {
 			return ErrGachaCultivationLocked
 		}
 		if len(s.Squad) == 0 {

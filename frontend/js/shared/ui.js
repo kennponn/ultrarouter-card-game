@@ -73,7 +73,7 @@ const SUBPAGE_META = {
   "page-fleet": { title: "公会驻地", kicker: "星霜公会署", parent: "page-home", rule: "fleet", currency: () => ["公会贡献", formatCurrency(SAVE?.mats?.guild_coin ?? 0)] },
   "page-mail": { title: "邮箱与兑换码", kicker: "星霜邮务署", parent: "page-home", rule: "mail", currency: () => ["代币", formatCurrency(SAVE?.token ?? 0)] },
   "page-modes": { title: "远征与协作", kicker: "每周轮换首领", parent: "page-stage", rule: "modes", currency: () => ["远征币", formatCurrency(SAVE?.mats?.expedition_coin ?? 0)] },
-  "page-growth": { title: "成长与契约中心", kicker: "契约 · 觉醒 · 试炼", parent: "page-cultivation", rule: "growth", currency: () => ["契约印", formatCurrency(SAVE?.progression?.marks ?? 0)] },
+  "page-growth": { title: "成长与契约中心", kicker: "契约 · 培养 · 试炼", parent: "page-cultivation", rule: "growth", currency: () => ["契约印", formatCurrency(SAVE?.progression?.marks ?? 0)] },
   "page-bag": { title: "物资背包", kicker: "后勤整备仓", parent: "page-captain", rule: "bag", currency: () => ["金币", formatCurrency(SAVE?.gold ?? 0)] },
   "page-cases": { title: "异闻调查", kicker: "星霜调查局", parent: "page-stage", rule: "cases", currency: () => ["代币", formatCurrency(SAVE?.token ?? 0)] },
   "page-worldboss": { title: "葬星讨伐", kicker: "全服协作世界首领", parent: "page-home", rule: "worldboss", currency: () => ["星耀秘核", formatCurrency(SAVE?.mats?.stellar_core ?? 0)] },
@@ -159,7 +159,6 @@ function nav(pageId, cultivationId) {
   if (pageId === "page-cultivation" && document.querySelector("#modal-box .hero-workshop")) {
     document.getElementById("modal-box").replaceChildren();
   }
-  cancelSquadDrag();
   if (typeof cancelFormationDrag === 'function') cancelFormationDrag();
   if (pageId !== "page-codex" && typeof closeCodexDialogs === "function") {
     closeCodexDialogs(false);
@@ -439,13 +438,44 @@ async function retryGameAction() {
     return;
   }
   const pendingIntent = Store.pendingAction?.body;
+  const epoch = Store.sessionEpoch, owner = Store.authUserId;
   const result = await Store.retryPendingAction();
+  if (epoch !== Store.sessionEpoch || owner !== Store.authUserId || !Store.ready()) return;
   if (!result) {
     if (!Store.pendingAction && document.querySelector('#modal-mask:not(.hidden) [data-pending-action]')) closeModal();
     return;
   }
   if (typeof restoreAstralReceipt === "function") restoreAstralReceipt(pendingIntent, result);
   closeModal();
+  if (pendingIntent?.action === 'world_pull' && typeof showWorldPull === 'function') {
+    const state = currentWorldPool();
+    state.busy = true;
+    try {
+      paintWorldIfVisible(state);
+      await showWorldPull(state, result);
+    } finally {
+      state.busy = false;
+    }
+    if (state !== currentWorldPool() || !Store.ready()) return;
+    if (worldPoolVisible()) await refreshWorldPool();
+    if (state !== currentWorldPool() || !Store.ready()) return;
+    renderTopbar();
+    return toast("原操作已由数据库确认");
+  }
+  if (pendingIntent?.action === 'gacha' && standardPoolVisible() && !battleRunning) {
+    const state = currentStandardSummon();
+    state.busy = state.revealing = true;
+    try {
+      renderGacha();
+      await revealSummonSSRs(state.results, () => state === currentStandardSummon() && standardPoolVisible());
+    } finally {
+      state.busy = state.revealing = false;
+    }
+    if (state !== currentStandardSummon() || !Store.ready() || !standardPoolVisible()) return;
+    renderTopbar();
+    renderGacha();
+    return toast("原操作已由数据库确认");
+  }
   if (battleRunning) renderTopbar();
   else nav(document.body.dataset.page || "page-home");
   if (result.room) { pickArenaTab("rooms"); }
@@ -458,10 +488,7 @@ async function retryGameAction() {
     lastArenaResult = result.ladder; lastArenaEpoch = Store.sessionEpoch;
     watchArenaResult();
   }
-  if (result.guild_battle?.report && !battleRunning) {
-    const receipt = result.guild_battle;
-    resumeBattle({id:"guild-retry-"+Date.now(),stage:"guild_raid",guild_battle:receipt,result:receipt.report,ready_at:Store.serverNow()+receipt.report.duration_ms});
-  }
+  if (result.guild_battle && !battleRunning) showGuildBattle(result.guild_battle);
   toast("原操作已由数据库确认");
 }
 
@@ -522,10 +549,10 @@ const PAGE_RULES = {
   bounty: { title: "赏金竞技场说明", summary: "三支队伍三局两胜制每日淘汰赛事。", items: ["北京时间每日 19:30 报名截止，20:00 首轮自动开战；三队各 6 人，18 名角色不得重复。", "每轮开战前 30 秒锁定角色、站位与队序。三局两胜，2:0 时不打第三局；败者淘汰，同轮淘汰者并列名次。", "比赛结束且到达 21:00 后以邮件发奖，第 1 名奖励 1000 赏金币。赏金商店每周一 00:00 重置限购；自选箱在背包开启。"] },
   guildwar: { title: "公会战与资源岛说明", summary: "每周全名次排名赛，参赛成员获得独立资源岛权益。", items: ["北京时间每周一 20:00 截止报名并自动开战。每名成员保存一支最多 6 人的队伍，培养或换装后需重新保存。", "同场公会对战残血接力，阵亡成员退出；新的公会对战恢复全员。胜者争夺高名次，败者继续争夺较低名次。", "第 1 名每名有效参赛成员每日产出 30000 金币、高级强化石各 24、装备强化随机礼包 24、高级努力值 12、高级潜能石 16；第 2–4 名按排名奖励表分档，第 5 名起等差递减至末名为第 4 名的 50%，仅一家参赛也按冠军发放。", "权益从周一 20:00 累计 168 小时，到期未领收益保留。退出或换会不影响已锁定权益，悬停、聚焦或轻触岛屿可查看名字与日产量。"] },
   festival: { title: "港口活动说明", summary: "周期庆典日历、每日集章与限时港口委托。", items: ["完成当日庆典指定目标即可盖章领奖，累计集章数可开启阶段大奖。", "部分常驻特色委托（如异闻调查、强者世界）也可由此快速进入。"] },
-  fleet: { title: "公会驻地说明", summary: "与伙伴共建母港，协力讨伐首领，参加每周公会战。", items: ["加入公会后可捐献、参与协力副本及公会战。公会成长会开放更多副本，已开放副本保留。", "协力副本每日共用挑战次数，伤害由成员共同累计；每周一 00:00 重置。剩余次数与阶段奖励可在副本页查看。", "个人公会币用于公会商店兑换，每日北京时间 09:00、14:00、21:00 自动补货。", "公会战需要单独编队并报名，每周一 20:00 自动开战；排名决定个人资源岛产出。成员与职位页可查看成员和管理权限。"] },
+  fleet: { title: "公会驻地说明", summary: "与伙伴共建母港，协力讨伐首领，参加每周公会战。", items: ["每天任选一项交付，升级母港并解锁新首领。已开放的副本永久保留。", "协力副本每日共用挑战次数，伤害由成员共同累计；每周一 00:00 重置。剩余次数与阶段奖励可在副本页查看。", "个人公会币用于公会商店兑换，每日北京时间 09:00、14:00、21:00 自动补货。", "公会战需要单独编队并报名，每周一 20:00 自动开战；排名决定个人资源岛产出。成员与职位页可查看成员和管理权限。"] },
   mail: { title: "邮箱与兑换码说明", summary: "查收竞技结算、维护补给信件，或输入礼包兑换码。", items: ["带附件的信件点击领取后直接入库，已读无附件信件可统一清理。", "在兑换码分页输入有效口令即可实时核验并发放奖励。"] },
   modes: { title: "远征与协作说明", summary: "每周轮换首领讨伐、航线抉择与队伍搭配。", items: ["根据每周首领特性选择路线增益与角色羁绊，挑战更高伤害评级。", "完成周常目标可获取远征币与契约成长资源。"] },
-  growth: { title: "成长与契约中心说明", summary: "汇聚经验训练、招募券契约簿、技能觉醒与双队试炼。", items: ["完成日常、周常与七宿契约可稳定获取角色招募券与契约印。", "伙伴达到指定等级后可在此开启技能觉醒与双队试炼挑战。", "伙伴达到 12 星后可在培养页点亮星辉、突破星枢核。首次投入碎片即锁定路线，需整卡重生才能改选。"] },
+  growth: { title: "成长与契约中心说明", summary: "汇聚经验训练、招募券契约簿、契约印兑换与双队试炼。", items: ["完成日常、周常与七宿契约可稳定获取角色招募券与契约印。", "契约印可兑换角色碎片与外观。", "伙伴达到 12 星后可在培养页点亮星辉、突破星枢核。首次投入碎片即锁定路线，需整卡重生才能改选。"] },
   bag: { title: "物资背包说明", summary: "集中检视货币、突破材料、角色碎片及宝石/芯片/奇物库存。", items: ["点击材料或圣物可查看详细词条属性、持有数量与用途。角色装备与培养请在伙伴页面操作。", "缺少突破材料时可通过获取途径一键直达对应掉落关卡。"] },
   cases: { title: "异闻调查说明", summary: "独立于单卡养成的港口推理解密与线索收集玩法。", items: ["每日可开启调查卷宗，搜集证物并推演真相结局以赢取代币与培养物资。"] },
   worldboss: { title: "葬星讨伐说明", summary: "全服共享 100 层星髓血条的每日限时协作讨伐，采用世界首领专属独立战斗面板与服务端权威 20 回合演算。", items: ["每日 08:00 开启讨伐、23:00 停止入场、23:05 按累计伤害榜单通过邮箱发放排名奖励。", "每日 3 次免费讨伐（手打 1 次后解锁极速追击），无限次免费演练不消耗次数；击破双翼与星骨韧性可触发 BREAK 易伤。", "击杀首领可获终结斩杀大奖，斩杀前 60 秒内完成挑战的指挥官获曙光协击奖，全服可领星海凯旋礼并在残影模式继续冲榜。"] },
@@ -543,6 +570,16 @@ function openRuleSheet(ruleKey = "default", opener = document.activeElement) {
   if (!requireGame()) return;
   const spec = PAGE_RULES[ruleKey] || PAGE_RULES.default;
 
+  if (ruleKey === "fleet") {
+    const chapters = ["母港共建", "协力讨伐", "补给商店", "群岛公会战"];
+    showModal(`<h3 class="guild-sheet-title">${esc(spec.title)}</h3>
+      <ol class="guild-guide">${spec.items.map((line, idx) => `
+        <li><h4><b>0${idx+1}</b> ${chapters[idx]}</h4><p>${esc(line)}</p></li>`).join("")}</ol>
+      <div class="modal-btns"><button type="button" class="sf-btn sf-btn-gold" onclick="closeModal()">知道了</button></div>`);
+    const close = document.querySelector("#modal-box .mb-close");
+    close?.addEventListener("click", () => opener?.focus?.({preventScroll:true}), {once:true});
+    return;
+  }
   if (ruleKey === 'adventure' || ruleKey === 'tower') {
     const isTower = ruleKey === 'tower';
     const map = isTower ? `<div class="guide-spire"><b>塔顶<br>500层</b><b>5层</b><b>1层</b></div>
@@ -1160,7 +1197,7 @@ function openGachaRatesModal(opener = document.activeElement) {
       ['permits',`${GACHA.pitySSR} 抽必出 SSR，出金重置`,`招募券累计最多 ${GACHA.pitySSR} 抽必出 SSR 整卡，抽到 SSR 后重新计数。`],
       ['shard','十连至少一位 SR 及以上',`每次招募券十连消耗 ${formatCurrency(GACHA.cost10)} 金币和 10 张招募券，至少获得 1 名 SR 或以上伙伴。`],
     ];
-    rules.push(['marks','重复转化','已有伙伴会按照该伙伴的规则转为专属碎片或留存副本。']);
+    rules.push(['marks','重复转化',`重复伙伴自动转为合成一张整卡所需的专属碎片。B、A、R、S 各 ${RARITY.S.shardToUnlock} 枚，SR ${RARITY.SR.shardToUnlock} 枚，SSR ${RARITY.SSR.shardToUnlock} 枚。`]);
     sheet.innerHTML = `<nav class="pool-tabs" aria-label="召唤方式">
       <button type="button" data-pool="tickets" aria-pressed="${!gold}"><img src="assets/ui/module-replica/marina/compass.webp" alt="">招募券召唤</button>
       <button type="button" data-pool="gold" aria-pressed="${gold}"><img src="assets/ui/items/gold.webp" alt="">金币十连<span class="treasury-sr">　${goldSummonRates()}。不出 SR 和 SSR</span></button></nav>
@@ -1267,7 +1304,7 @@ function renderGacha() {
   renderStandardSummonResults();
 
   const pct = n => (n * 100).toFixed(1) + "%";
-  const hist = (SAVE.history || []).slice(0, 8);
+  const hist = summon.revealing ? [] : (SAVE.history || []).slice(0, 8);
   document.getElementById("gacha-extra").innerHTML = `
     ${typeof summonChestShelf === "function" ? summonChestShelf() : ""}
     <div class="gx-bar">
@@ -1303,8 +1340,10 @@ async function doGacha(times, choice) {
     state.revealing = true;
     renderGacha();
     const shown = typeof playCardSummonAnimation === "function" ? await playCardSummonAnimation() : true;
-    if (shown && state === currentStandardSummon() && Store.ready() && standardPoolVisible()) {
-      toast(state.results.some(r => r.g.rarity === "SSR") ? "出金了！" : "召唤完成");
+    if (state === currentStandardSummon() && Store.ready() && standardPoolVisible()) {
+      if (state.results.some(r => r.g.rarity === "SSR")) {
+        await revealSummonSSRs(state.results, () => state === currentStandardSummon() && standardPoolVisible());
+      } else if (shown) toast("召唤完成");
     }
   } finally {
     state.busy = false;
@@ -1367,12 +1406,31 @@ function collectionAlbumMarkup() {
     return `<button type="button" class="collection-partner" onclick="openCodex('${id}','bonds')"><img src="${girl.img}" alt="" loading="lazy"><span><b>${esc(girl.name)}</b><small>羁绊 ${bonds.filter(bond => bond.percent).length}/${bonds.length}</small></span></button>`;
   }).join("")}</div></details>`;
 }
+// Pure slot editor shared by single teams, cross-team drafts, taps and drag/drop.
+// Keep gaps in drafts. Only compact at the boundary of an ordered-list protocol.
+function editFormationSlots(teams, teamIndex, slotIndex, id) {
+  const width = 6;
+  if (!Array.isArray(teams) || teams.some(row => !Array.isArray(row) || row.length > width) ||
+      !Number.isInteger(teamIndex) || !teams[teamIndex] || typeof id !== "string" ||
+      !Number.isInteger(slotIndex) || slotIndex < 0 || slotIndex >= width) return null;
+  const next = teams.map(row => Array.from({length:width}, (_, slot) => row[slot] || ""));
+  if (id) {
+    const from = next.find(row => row.includes(id));
+    if (from) from[from.indexOf(id)] = next[teamIndex][slotIndex];
+  }
+  next[teamIndex][slotIndex] = id;
+  return next;
+}
+
 const SQUAD_LIMIT = 6;
+function editSingleSquad(ids, slot, id, save) {
+  const next = editFormationSlots([ids], 0, slot, id);
+  if (next) return save(next[0].filter(Boolean));
+}
+
 let squadSelectedId = null;
 let squadSelectionEpoch = null;
 let squadMutation = null;
-let squadDrag = null;
-let squadClickBlockedUntil = 0;
 function squadTeams() {
   const hasPresets = Array.isArray(SAVE.teams) && SAVE.teams.length === 4;
   const t = hasPresets ? SAVE.teams.map(x => Array.isArray(x) ? x : []) : [];
@@ -1385,6 +1443,57 @@ function teamIndex() {
   const n = Number(SAVE.team_on);
   return Number.isSafeInteger(n) && n >= 1 && n <= 4 ? n : 1;
 }
+// Applying a home preset copies ordered IDs. The destination still owns its
+// validation, save or draft flow, including locked and multi-party rules.
+function chooseHomeSquad(apply) {
+  const epoch = Store.sessionEpoch, page = document.body.dataset.page;
+  const teams = squadTeams().map(team => [...team]);
+  const first = teams[teamIndex()-1]?.length ? teamIndex()-1 : teams.findIndex(t => t.length);
+  if (first < 0) return toast("主页还没有编队，请先上阵伙伴");
+  const dialog = document.createElement("dialog");
+  dialog.className = "home-squad-picker";
+  dialog.setAttribute("aria-label", "选择主页编队");
+  dialog.innerHTML = `<form method="dialog"><h3>应用主页编队</h3>
+    <p>按原站位复制到当前队伍，之后可单独调整。</p>
+    ${teams.map((ids,i) => `<label><input type="radio" name="preset" value="${i}" ${first === i ? "checked" : ""} ${ids.length ? "" : "disabled"}>
+      <b>队伍 ${i+1}${i===teamIndex()-1?" · 当前":""}</b>
+      <span>${ids.map(id=>esc(GIRLS_BY_ID.get(id)?.name || id)).join("、") || "空队伍"}</span></label>`).join("")}
+    <footer><button type="button">取消</button><button type="submit">应用编队</button></footer></form>`;
+  document.body.append(dialog);
+  dialog.onclose = () => dialog.remove();
+  dialog.querySelector('button[type="button"]').onclick = () => dialog.close();
+  dialog.querySelector('form').onsubmit = event => {
+    event.preventDefault();
+    const slot = Number(dialog.querySelector('input:checked')?.value);
+    dialog.close();
+    if (epoch !== Store.sessionEpoch || page !== document.body.dataset.page || !Store.ready()) return;
+    const ids = teams[slot];
+    if (!ids?.length || ids.join() !== squadTeams()[slot]?.join() || ids.some(id => !SAVE.girls[id]?.star)) {
+      return toast("主页阵容已变化，请重新选择");
+    }
+    return apply(ids);
+  };
+  dialog.showModal();
+}
+
+function applyHomeSplitTeam(kind, team) {
+  const root = document.querySelector(`[data-formation-selects="${kind}"]`);
+  chooseHomeSquad(ids => {
+    if (!root?.isConnected) return;
+    const cells = [...root.querySelectorAll("select")];
+    const selected = cells.slice(team*6, team*6+6);
+    if (selected.length !== 6 || selected.some(cell=>cell.disabled)) return;
+    if (ids.some((id,i)=>![...selected[i].options].some(o=>o.value===id))) return toast("部分伙伴未达到本档出战条件，请调整阵容");
+    cells.forEach((cell,i) => {
+      if (Math.floor(i/6) === team) cell.value = ids[i%6] || "";
+      else if (ids.includes(cell.value)) cell.value = "";
+    });
+    if (kind === "dual") rememberDualDraft();
+    else updateGrowthTeams();
+    refreshFormationSelects(root);
+  });
+}
+
 function renderTeamTabs() {
   const bar = document.getElementById("team-tabs");
   if (!bar) return;
@@ -1448,11 +1557,39 @@ function showCrewBonds(expanded) {
   sheet.querySelector('button').focus({preventScroll:true});
 }
 
+function renderSquadSelection() {
+  const selection = document.getElementById("squad-selection");
+  if (selection) {
+    const index = SAVE.squad.indexOf(squadSelectedId), girl = GIRLS_BY_ID.get(squadSelectedId);
+    selection.innerHTML = girl ? `<div><img src="${girl.img}" alt=""><b>${index < 3 ? '前排' : '后排'} ${index+1} · ${esc(girl.name)}</b>　⇌　点队友换位，点伙伴替换</div>
+      <button type="button" onclick="selectSquadSlot(${index})">× 取消选位</button>` : "拖动队员换位，拖回列表可下阵";
+  }
+}
+
+function patchSquadSelection() {
+  const picking = !!squadSelectedId;
+  document.getElementById("page-squad")?.classList.toggle("is-picking", picking);
+  document.querySelectorAll("#squad-slots .squad-pick").forEach(button => {
+    const selected = button.dataset.squadId === squadSelectedId;
+    button.setAttribute("aria-pressed", String(selected));
+    button.closest(".team-slot").classList.toggle("slot-selected", selected);
+  });
+  const title = document.getElementById("owned-title");
+  title.textContent = picking ? "选择替换伙伴" : title.dataset.rosterTitle;
+  // Only the active cards change affordance. The reserve list stays mounted.
+  document.querySelectorAll("#owned-list .in-team .quick-toggle").forEach(button => {
+    const {name} = GIRLS_BY_ID.get(button.closest(".card").dataset.id);
+    button.setAttribute("aria-label", (picking ? "换位 " : "移出队伍 ") + name);
+    button.textContent = picking ? "⇌" : "−";
+  });
+  renderSquadSelection();
+}
+
 function renderSquad() {
   if (!requireGame()) return;
   if (document.querySelector('#squad-filter-sheet:not([hidden])')) toggleSquadFilters(false);
   renderTeamTabs();
-  cancelSquadDrag();
+  window.FormationDrag?.cancel();
   if (squadSelectionEpoch !== Store.sessionEpoch) {
     squadSelectedId = null;
     squadSelectionEpoch = Store.sessionEpoch;
@@ -1486,18 +1623,12 @@ function renderSquad() {
       <img src="${g.img}" loading="lazy" draggable="false" alt="">
       <div class="tn-name">${g.name}</div>
       <div class="tn-sub"><span>Lv${own.level} · ${own.star}星</span>${typeof trainingGradeTag === "function" ? trainingGradeTag(own) : ""}</div>
-      </button>${typeof growthSecondarySelector === "function" ? growthSecondarySelector(id) : ""}<button type="button" class="ts-x" onclick="unslot(${i})" aria-label="移出${esc(g.name)}">×</button>
+      </button><button type="button" class="ts-x" onclick="unslot(${i})" aria-label="移出${esc(g.name)}">×</button>
     </div>`;
   }).join("");
-  if (typeof formationContext !== "function") bindSquadDrag(slots);
   setSquadBusy(squadMutation?.epoch === Store.sessionEpoch);
   document.getElementById("team-count").textContent = SAVE.squad.length + "/" + SQUAD_LIMIT;
-  const selection = document.getElementById("squad-selection");
-  if (selection) {
-    const index = SAVE.squad.indexOf(squadSelectedId), girl = GIRLS_BY_ID.get(squadSelectedId);
-    selection.innerHTML = girl ? `<div><img src="${girl.img}" alt=""><b>${index < 3 ? '前排' : '后排'} ${index+1} · ${esc(girl.name)}</b>　⇌　点队友换位，点伙伴替换</div>
-      <button type="button" onclick="selectSquadSlot(${index})">× 取消选位</button>` : "拖动队员换位，拖回列表可下阵";
-  }
+  renderSquadSelection();
   document.getElementById("team-power").textContent = "战力 " + (SAVE.squad.length && Number.isSafeInteger(SAVE.power) ? SAVE.power : power).toLocaleString();
   const n = SAVE.squad.length || 1;
   document.getElementById("team-stats").innerHTML = `
@@ -1552,48 +1683,45 @@ function renderSquadRoster() {
     return order.indexOf(a.rarity) - order.indexOf(b.rarity) || SAVE.girls[b.id].level - SAVE.girls[a.id].level;
   });
   updateSquadFilters(fState,matches.length,owned.length);
-  document.getElementById("owned-title").textContent = squadSelectedId ? "选择替换伙伴" :
-    `伙伴 ${matches.length}/${GIRLS.length}`;
-  const teams = squadTeams();
-  document.getElementById("owned-list").innerHTML = matches.map((g,index) => {
+  const title = document.getElementById("owned-title");
+  title.dataset.rosterTitle = `伙伴 ${matches.length}/${GIRLS.length}`;
+  title.textContent = squadSelectedId ? "选择替换伙伴" : title.dataset.rosterTitle;
+  const list = document.getElementById("owned-list");
+  list.innerHTML = matches.map((g,index) => {
     const id = g.id;
     const own = SAVE.girls[id];
     const slot = SAVE.squad.indexOf(id);          // -1 = 未上阵
     const inSquad = slot >= 0;
-    // 同一名少女只能属于一支队伍：其他预设里已上阵时标出来源队伍
-    const owner = inSquad ? 0 : teams.findIndex((list, i) => i !== teamIndex() - 1 && list.includes(id)) + 1;
-    const elsewhere = !inSquad && owner > 0;
+    const power = formatCurrency(powerOf(id));
     const roleLabel = (typeof CODEX_ROLES === 'object' && CODEX_ROLES[g.role]) || g.role;
-    return `<div class="card r-${g.rarity} ${inSquad ? "in-team" : ""}${elsewhere ? " in-other-team" : ""}" data-id="${id}" draggable="true" ${typeof trainingFrame === "function" ? trainingFrame(own) : ""} data-prestige-card="${own.star >= 12 ? "crown" : own.star >= 9 ? "crimson" : own.star >= 6 ? "gold" : ""}">
+    return `<div class="card r-${g.rarity} ${inSquad ? "in-team" : ""}" data-id="${id}" draggable="true" ${typeof trainingFrame === "function" ? trainingFrame(own) : ""} data-prestige-card="${own.star >= 12 ? "crown" : own.star >= 9 ? "crimson" : own.star >= 6 ? "gold" : ""}">
       <img src="${g.img}" alt="" loading="${index<15?"eager":"lazy"}">${crewElement(g)}
       ${inSquad ? `<span class="team-flag" title="出战 ${slot + 1}">✓</span>` : ""}
-      ${elsewhere ? `<span class="team-flag team-flag-other">队伍${owner}</span>` : ""}
-      <span class="shard-n">${ELEM[g.elem]?.name || ""}·${roleLabel} · 战力 ${formatCurrency(powerOf(id))}</span>
+      <span class="shard-n">${ELEM[g.elem]?.name || ""}·${roleLabel} · 战力 ${power}</span>
       ${typeof atelierCrest === "function" ? atelierCrest(own.star) : ""}
       <div class="name"><span hidden>${esc(g.name)} ${typeof trainingGradeTag === "function" ? trainingGradeTag(own) : ""}</span><i>Lv${own.level} · ${own.star}星${roleAwakeningLabel(g.id, own)}</i></div>
-      <button type="button" class="quick-toggle" aria-label="${squadSelectedId ? (inSquad ? "换位" : "替换") : inSquad ? "移出队伍" : "加入队伍"} ${esc(g.name)}" ${elsewhere || squadMutation?.epoch === Store.sessionEpoch ? "disabled" : ""} title="${esc(g.name)} · ${roleLabel} · 战力 ${formatCurrency(powerOf(id))}">${inSquad ? squadSelectedId ? "⇌" : "−" : "+"}</button>
+      <button type="button" class="quick-toggle" aria-label="${inSquad ? (squadSelectedId ? "换位" : "移出队伍") : "上阵或替换"} ${esc(g.name)}" ${squadMutation?.epoch === Store.sessionEpoch ? "disabled" : ""} title="${esc(g.name)} · ${roleLabel} · 战力 ${power}">${inSquad ? squadSelectedId ? "⇌" : "−" : "+"}</button>
     </div>`;
   }).join("") || '<p class="squad-empty">没有符合筛选条件的伙伴，可清空筛选条件或前往伙伴图鉴查看。</p>';
 
-  document.querySelectorAll("#owned-list .card").forEach(card => {
-    card.addEventListener("click", () => {
-      if (card.querySelector(".quick-toggle").disabled) return;
-      const id = card.dataset.id, selected = SAVE.squad.indexOf(squadSelectedId);
-      if (selected < 0) return toggleSquad(id);
-      if (SAVE.squad.includes(id)) return selectSquadSlot(SAVE.squad.indexOf(id));
-      const next = [...SAVE.squad];
-      next[selected] = id;
-      return persistSquad(next);
-    });
-  });
-  UI.enhanceContainer(document.getElementById("owned-list"));
+  // The list itself survives filtering and squad refreshes.
+  list.onclick = onSquadRosterClick;
+  UI.enhanceContainer(list);
+}
+function onSquadRosterClick(event) {
+  const card = event.target.closest(".card[data-id]");
+  if (!card || card.querySelector(".quick-toggle")?.disabled) return;
+  const id = card.dataset.id, selected = squadSelectionEpoch === Store.sessionEpoch ? SAVE.squad.indexOf(squadSelectedId) : -1;
+  if (selected < 0) return toggleSquad(id);
+  if (SAVE.squad.includes(id)) return selectSquadSlot(SAVE.squad.indexOf(id));
+  return editSingleSquad(SAVE.squad, selected, id, persistSquad);
 }
 function setSquadBusy(busy) {
   const slots = document.getElementById("squad-slots");
   if (!slots) return;
   slots.setAttribute("aria-busy", String(busy));
   slots.querySelectorAll("button").forEach(button => { button.disabled = busy; });
-  document.querySelectorAll("#team-tabs button, .team-quick-btns button, #owned-list .card:not(.in-other-team) .quick-toggle").forEach(button => { button.disabled = busy; });
+  document.querySelectorAll("#team-tabs button, .team-quick-btns button, #owned-list .card .quick-toggle").forEach(button => { button.disabled = busy; });
 }
 async function persistSquad(squad, epoch = Store.sessionEpoch) {
   if (!requireGame() || epoch !== Store.sessionEpoch || squadMutation?.epoch === epoch) return false;
@@ -1605,7 +1733,8 @@ async function persistSquad(squad, epoch = Store.sessionEpoch) {
     const result = await Store.mutate("squad", {squad});
     if (!result || epoch !== Store.sessionEpoch || !Store.ready()) return false;
     squadSelectedId = null;
-    renderSquad(); renderTopbar();
+    if (document.body.dataset.page === "page-squad") renderSquad();
+    renderTopbar();
     return true;
   } finally {
     if (squadMutation === mutation) { squadMutation = null; setSquadBusy(false); }
@@ -1613,126 +1742,16 @@ async function persistSquad(squad, epoch = Store.sessionEpoch) {
 }
 async function moveSquadCard(id, target, epoch = Store.sessionEpoch, original = SAVE.squad.join(",")) {
   if (!requireGame() || epoch !== Store.sessionEpoch || original !== SAVE.squad.join(",") || !Number.isInteger(target) || target < 0 || target >= SQUAD_LIMIT) return;
-  const squad = [...SAVE.squad], from = squad.indexOf(id);
-  if (from < 0 || from === target) return;
-  if (target < squad.length) [squad[from], squad[target]] = [squad[target], squad[from]];
-  else { squad.splice(from, 1); squad.push(id); }
-  await persistSquad(squad, epoch);
-}
-function cancelSquadDrag() {
-  const drag = squadDrag;
-  squadDrag = null;
-  if (drag?.active) squadClickBlockedUntil = performance.now() + 400;
-  drag?.ghost?.remove();
-  document.querySelectorAll("#squad-slots .slot-dragging, #squad-slots .slot-drop-target").forEach(slot => slot.classList.remove("slot-dragging", "slot-drop-target"));
-  if (drag?.pointerId != null) {
-    try { if (drag.button.hasPointerCapture?.(drag.pointerId)) drag.button.releasePointerCapture(drag.pointerId); } catch (_) {}
-  }
-}
-function validSquadDrag() {
-  return squadDrag && Store.ready() && squadDrag.epoch === Store.sessionEpoch && squadDrag.original === SAVE.squad.join(",") && document.body.dataset.page === "page-squad" && squadMutation?.epoch !== Store.sessionEpoch;
-}
-function squadDropTarget(element) {
-  const slot = element?.closest?.("#squad-slots [data-squad-slot]");
-  return slot && Number.isInteger(Number(slot.dataset.squadSlot)) ? slot : null;
-}
-function markSquadDrop(slot) {
-  document.querySelectorAll("#squad-slots .slot-drop-target").forEach(item => item.classList.remove("slot-drop-target"));
-  if (slot && slot !== squadDrag?.button.parentElement) slot.classList.add("slot-drop-target");
-}
-function bindSquadDrag(slots) {
-  if (slots.dataset.dragBound) return;
-  slots.dataset.dragBound = "true";
-  const start = (button, kind, event) => {
-    if (!button || button.disabled || !Store.ready() || squadMutation?.epoch === Store.sessionEpoch || !SAVE.squad.includes(button.dataset.squadId)) return false;
-    cancelSquadDrag();
-    squadDrag = {kind, button, id:button.dataset.squadId, epoch:Store.sessionEpoch, original:SAVE.squad.join(","), active:kind === "native", x:event.clientX, y:event.clientY};
-    return true;
-  };
-  slots.addEventListener("click", event => {
-    if (performance.now() >= squadClickBlockedUntil) return;
-    event.preventDefault(); event.stopImmediatePropagation();
-  }, true);
-  slots.addEventListener("dragstart", event => {
-    if (!start(event.target.closest(".squad-pick"), "native", event)) { event.preventDefault(); return; }
-    squadDrag.button.parentElement.classList.add("slot-dragging");
-    if (event.dataTransfer) { event.dataTransfer.effectAllowed = "move"; event.dataTransfer.setData("text/plain", squadDrag.id); }
-  });
-  slots.addEventListener("dragover", event => {
-    if (!validSquadDrag() || squadDrag.kind !== "native") return;
-    const target = squadDropTarget(event.target);
-    if (!target) return;
-    event.preventDefault();
-    if (event.dataTransfer) event.dataTransfer.dropEffect = "move";
-    markSquadDrop(target);
-  });
-  slots.addEventListener("dragleave", event => { if (!slots.contains(event.relatedTarget)) markSquadDrop(null); });
-  slots.addEventListener("drop", event => {
-    if (!validSquadDrag() || squadDrag.kind !== "native") { cancelSquadDrag(); return; }
-    event.preventDefault();
-    const drag = squadDrag, target = squadDropTarget(event.target);
-    cancelSquadDrag();
-    if (target) void moveSquadCard(drag.id, Number(target.dataset.squadSlot), drag.epoch, drag.original);
-  });
-  slots.addEventListener("dragend", cancelSquadDrag);
-  slots.addEventListener("pointerdown", event => {
-    if (!["touch", "pen"].includes(event.pointerType) || event.isPrimary === false || event.button !== 0) return;
-    if (!start(event.target.closest(".squad-pick"), "pointer", event)) return;
-    squadDrag.pointerId = event.pointerId;
-  });
-  document.addEventListener("pointermove", event => {
-    if (squadDrag?.kind !== "pointer" || squadDrag.pointerId !== event.pointerId) return;
-    if (!validSquadDrag()) { cancelSquadDrag(); return; }
-    const drag = squadDrag;
-    if (!drag.active) {
-      const dx = Math.abs(event.clientX-drag.x), dy = Math.abs(event.clientY-drag.y);
-      if (Math.hypot(dx,dy) < 8) return;
-      if (dy > dx) { cancelSquadDrag(); return; }
-    }
-    if (!drag.active) {
-      drag.active = true;
-      try { drag.button.setPointerCapture?.(event.pointerId); } catch (_) {}
-      const source = drag.button.parentElement, rect = source.getBoundingClientRect();
-      drag.offsetX = drag.x-rect.left; drag.offsetY = drag.y-rect.top;
-      drag.ghost = source.cloneNode(true);
-      drag.ghost.classList.add("squad-drag-ghost");
-      drag.ghost.setAttribute("aria-hidden", "true");
-      drag.ghost.querySelectorAll("button").forEach(button => { button.disabled = true; button.removeAttribute("onclick"); button.draggable = false; });
-      drag.ghost.style.width = rect.width + "px"; drag.ghost.style.height = rect.height + "px";
-      document.body.append(drag.ghost);
-      source.classList.add("slot-dragging");
-    }
-    event.preventDefault();
-    drag.ghost.style.left = (event.clientX-drag.offsetX) + "px";
-    drag.ghost.style.top = (event.clientY-drag.offsetY) + "px";
-    markSquadDrop(squadDropTarget(document.elementFromPoint(event.clientX,event.clientY)));
-  }, {passive:false});
-  document.addEventListener("pointerup", event => {
-    if (squadDrag?.kind !== "pointer" || squadDrag.pointerId !== event.pointerId) return;
-    const drag = squadDrag, valid = validSquadDrag();
-    const target = valid && drag.active ? squadDropTarget(document.elementFromPoint(event.clientX,event.clientY)) : null;
-    if (drag.active) event.preventDefault();
-    cancelSquadDrag();
-    if (target) void moveSquadCard(drag.id, Number(target.dataset.squadSlot), drag.epoch, drag.original);
-  });
-  document.addEventListener("pointercancel", event => { if (squadDrag?.pointerId === event.pointerId) cancelSquadDrag(); });
-  slots.addEventListener("lostpointercapture", event => { if (squadDrag?.pointerId === event.pointerId) cancelSquadDrag(); });
-  document.addEventListener("keydown", event => { if (event.key === "Escape") cancelSquadDrag(); });
-  window.addEventListener("blur", cancelSquadDrag);
+  if (!SAVE.squad.includes(id) || SAVE.squad[target] === id) return;
+  return editSingleSquad(SAVE.squad, target, id, squad => persistSquad(squad, epoch));
 }
 async function toggleSquad(id) {
   if (!requireGame()) return;
   if (!SAVE.girls[id] || SAVE.girls[id].star <= 0) return toast("该少女尚未解锁");
-  let squad;
-  if (SAVE.squad.includes(id)) squad = SAVE.squad.filter(x => x !== id);
-  else {
-    const cur = teamIndex() - 1;
-    const owner = squadTeams().findIndex((list, i) => i !== cur && list.includes(id));
-    if (owner >= 0) return toast(`该少女已在队伍${owner + 1}，请先到那支队伍把她移出`);
-    if (SAVE.squad.length >= SQUAD_LIMIT) return toast("最多上阵 6 人，先移出一名");
-    squad = [...SAVE.squad, id];
-  }
-  await persistSquad(squad);
+  const current = SAVE.squad.indexOf(id);
+  if (current >= 0) return unslot(current);
+  if (SAVE.squad.length >= SQUAD_LIMIT) return toast("最多上阵 6 人，先移出一名");
+  return editSingleSquad(SAVE.squad, SAVE.squad.length, id, persistSquad);
 }
 async function selectSquadSlot(index) {
   if (!requireGame() || squadMutation?.epoch === Store.sessionEpoch || !Number.isInteger(index) || index < 0 || index >= SQUAD_LIMIT) return;
@@ -1748,12 +1767,11 @@ async function selectSquadSlot(index) {
   else {
     return moveSquadCard(squadSelectedId, index);
   }
-  renderSquad(); renderTopbar();
+  patchSquadSelection();
 }
 async function unslot(i) {
   if (!requireGame()) return;
-  const squad = SAVE.squad.filter((_, index) => index !== i);
-  await persistSquad(squad);
+  return editSingleSquad(SAVE.squad, i, "", persistSquad);
 }
 
 function shardReserve(g, own) {
@@ -2010,18 +2028,18 @@ async function removeSigil(girlId) {
   renderTopbar();
   if (document.body.dataset.page === "page-squad") renderSquad();
 }
-function confirmSigilSalvage(id) {
+async function confirmSigilSalvage(id) {
   if (!requireGame()) return;
   const sigil = ownedSigils().find(s => s.id === id);
   if (!sigil || sigilHolder(id)) return;
-  if (!window.confirm(`确认分解 ${sigilName(sigil)}？可获得 ${SIGIL_DUST[sigil.quality]} 灵印粉尘。`)) return;
+  if (!await window.workshopConfirm(`确认分解 ${sigilName(sigil)}？可获得 ${SIGIL_DUST[sigil.quality]} 灵印粉尘。`)) return;
   salvageSigils(id);
 }
-function confirmLowSigilSalvage() {
+async function confirmLowSigilSalvage() {
   if (!requireGame()) return;
   const amount = ownedSigils().filter(s => s.quality === 1 && !sigilHolder(s.id)).length;
   if (!amount) return toast("没有可分解的未装备普通灵印");
-  if (!window.confirm(`确认分解 ${amount} 枚未装备普通灵印？可获得 ${amount * 2} 灵印粉尘。`)) return;
+  if (!await window.workshopConfirm(`确认分解 ${amount} 枚未装备普通灵印？可获得 ${amount * 2} 灵印粉尘。`)) return;
   salvageSigils();
 }
 async function salvageSigils(id) {
@@ -2153,7 +2171,7 @@ function cultivationOptions(id) {
   const mat = MAT_BY_RARITY[girl.rarity], matCount = SAVE.mats[mat] || 0;
   const options = [
     { action: "weapon_upgrade", label: level < levelCosts.length ? `强化至 +${level + 1}` : "专武已满级", detail: level < levelCosts.length ? `星锻矿 ${ore}/${levelCosts[level]}` : `强化 +${level}`, ready: level < levelCosts.length && ore >= levelCosts[level] },
-    { action: "weapon_awaken", label: awake < rules.weapon_cores.length ? `专武觉醒 ${awake + 1} 阶` : "专武觉醒已满", detail: awake < rules.weapon_cores.length ? `觉醒棱芯 ${cores}/${rules.weapon_cores[awake]} · 专武 +${rules.weapon_level_gates[awake]} · 技能觉醒 ${rules.weapon_awakening_gates[awake]} 阶` : `${awake} 阶`, ready: awake < rules.weapon_cores.length && cores >= rules.weapon_cores[awake] && level >= rules.weapon_level_gates[awake] && (own.awakening || 0) >= rules.weapon_awakening_gates[awake] },
+    { action: "weapon_awaken", label: awake < rules.weapon_cores.length ? `专武觉醒 ${awake + 1} 阶` : "专武觉醒已满", detail: awake < rules.weapon_cores.length ? `觉醒棱芯 ${cores}/${rules.weapon_cores[awake]} · 专武 +${rules.weapon_level_gates[awake]}` : `${awake} 阶`, ready: awake < rules.weapon_cores.length && cores >= rules.weapon_cores[awake] && level >= rules.weapon_level_gates[awake] },
     { action: "potential_unlock", label: potential < rules.potential_stars.length ? `解锁潜能 ${potential + 1}` : "潜能已全开", detail: potential < rules.potential_stars.length ? `${rules.potential_stars[potential]} 星 · ${MATS[mat].name} ${matCount}/${rules.potential_mats[potential]}` : `${potential} 个节点`, ready: potential < rules.potential_stars.length && own.star >= rules.potential_stars[potential] && matCount >= rules.potential_mats[potential] },
     { action: "use_manual", label: own.level < cardLevelLimit() ? "研读手记" : "已达卡级上限", detail: `持有 ${manuals} 份 · 每份 ${rules.manual_xp} 经验`, ready: own.level < cardLevelLimit() && manuals > 0 },
   ];
@@ -2165,6 +2183,9 @@ function cultivationOptions(id) {
   if(typeof reformUI === "function" && reformUI()) for(const option of options) {
     const costs=option.action === "weapon_awaken" ? {awakening_alloy:20*(awake+1),awakening_prism:10*(awake+1)} : option.action === "weapon_engrave" ? {rune_matrix:5} : {};
     for(const [key,n] of Object.entries(costs)) {option.detail+=` · ${atelierItem(key)?.name || key} ${SAVE.mats[key] || 0}/${n}`;option.ready=option.ready && (SAVE.mats[key] || 0)>=n;}
+  }
+  for (const option of options) {
+    if (globalThis.HarborAccess?.actionOpen?.(option.action) === false) option.ready = false;
   }
   return options;
 }
@@ -2327,7 +2348,6 @@ function openGirl(id) {
     ${gemSocketMarkup(id, own, matKey)}
     ${sigilEquipmentMarkup(id, own)}
     ${roleAwakeningMarkup(id, own)}
-    ${typeof awakeningDetailMarkup === "function" ? awakeningDetailMarkup(id, own) : ""}
     <div class="modal-btns">
       <button class="gbtn gbtn-sm" onclick="levelUp('${id}')" ${own.level >= cardLevelLimit() ? "disabled" : ""}>
         <span>经验培养</span><span class="sub">${Store.profile?.training?.experience ? "选择材料 · 一键升级" : "副本或固定经验训练"}</span></button>
@@ -2820,8 +2840,14 @@ function renderArena(force = false) {
   }
   return loadSocial("page-arena", paintArena, force);
 }
+function arenaSquadIds() { return SAVE.mode_squads?.arena || SAVE.squad || []; }
+function arenaSquadPower() {
+  const ids = arenaSquadIds();
+  if (ids.join() === SAVE.squad.join()) return SAVE.power || 0;
+  return ids.reduce((n, id) => n + (Number(SAVE.card_power?.[id]?.total) || 0), 0);
+}
 function arenaOwnSquad() {
-  return SAVE.squad.flatMap(id => SAVE.girls[id] ? [{ id, ...SAVE.girls[id] }] : []);
+  return arenaSquadIds().flatMap(id => SAVE.girls[id] ? [{ id, ...SAVE.girls[id] }] : []);
 }
 function paintArenaSummary() {
   const header = document.getElementById('arena-header');
@@ -2835,11 +2861,11 @@ function openArenaFormation() {
   const epoch = Store.sessionEpoch;
   showModal(`<div class="stage-launch is-preparing"><div data-stage-prep>
     ${stagePreparationHTML('arena','演武竞技场','onclick="closeModal()"')}
-    <p class="duel-save-hint">调整会保存至当前出战编队，确认后更新防守</p></div>
+    <p class="duel-save-hint">仅保存至竞技场，确认后更新排名防守</p></div>
     <button type="button" class="sea-btn" data-stage-confirm>更新防守</button></div>`);
   document.querySelector('#modal-box [data-stage-confirm]').onclick = async () => {
     if (modeSquadUI.busy || Store.mutationBusy || epoch !== Store.sessionEpoch) return;
-    if (!SAVE.squad.length) return toast('请先上阵至少一名伙伴');
+    if (!arenaSquadIds().length) return toast('请先上阵至少一名伙伴');
     closeModal();
     if (arenaTab !== 'ladder' || !ladderData) {
       arenaTab = 'ladder';
@@ -2925,7 +2951,7 @@ function paintArenaHistory() {
     const id = /^[0-9a-f-]{36}$/i.test(m.id) ? m.id : '';
     return `<article class="arena-history"><strong>${m.win ? '胜利' : m.draw ? '平局' : '惜败'}</strong>
       <div>${esc(m.name)} · ${m.stake_e} E<small>${esc(ladderTime(m.played_at))} 北京时间</small></div>
-      <b>${arenaDelta(m.delta_quota)}</b><button class="duel-btn" ${id ? '' : 'disabled'} onclick="replayArena('${id}')">看战报</button></article>`;
+      <b>${arenaDelta(m.delta_quota)}</b><button class="duel-btn" ${id ? '' : 'disabled'} onclick="replayArena('${id}')">看回放</button></article>`;
   });
   document.getElementById('arena-body').innerHTML = arenaRecords({ranked:false,
     filters:[['all','全部'],['win','胜利'],['loss','惜败'],['draw','平局']], current:arenaHistoryFilter, rows,
@@ -2935,7 +2961,7 @@ function previewOpponent(id) {
   if (!requireGame()) return;
   const entry = socialData?.power_board?.find(x => x.user_id === id);
   if (!entry || id === Store.authUserId) return;
-  const power = SAVE.power || 0;
+  const power = arenaSquadPower();
   const compatible = power > 0 && Math.max(power, entry.power) * 5 <= Math.min(power, entry.power) * 6;
   showDuelDialog({
     kind: "duel-compare", title: "阵容对照", body: `${duelComparison({...entry, label:'对方最高战力编队', caption:'编队战力'}, currentArenaTeam('我的当前编队','编队战力'))}
@@ -2947,7 +2973,7 @@ function previewOpponent(id) {
 function showArenaRules() {
   if (!requireGame()) return;
   if (arenaTab.startsWith("ladder")) { showLadderRules(); return; }
-  showModal(`<h3>竞技场规则</h3><div class="arena-rules"><section><h4>01 · 选择对战方式</h4><p>随机匹配优先选择同金额、战力最接近的玩家；也可创建或加入公开房间，双方分别准备后开战。战力差不能超过较低方的 20%，等待不会放宽范围。</p></section><section><h4>02 · 出战阵容与次数</h4><p>随机匹配按入队时、房间按进入时保存阵容。两种模式合计每天最多 5 场，北京时间零点刷新。双方自动战斗，60 回合未分胜负判平局。</p></section><section><h4>03 · 余额与退出</h4><p>每场选择 1～5 E：胜利增加本场金额，失败扣除本场金额，平局退回预留余额。入队或确认房间准备时预留；创建和加入房间不扣款。</p><p>随机匹配等待最多 2 分钟，房间最多保留 5 分钟。开战前取消或超时会退款。离开页面不会立即取消排队或准备，仍可能开战。</p></section><section><h4>04 · 排行与战报</h4><p>战力榜按每位玩家已保存编队中的最高常驻战力排列，展示前 50 名及对应阵容。排名不代表胜负，也不发放排名奖励。最近 10 场战报可重复观看，回放不再次扣款。</p></section></div><div class="modal-btns"><button class="gbtn gbtn-sm" onclick="closeModal()"><span>知道了</span></button></div>`);
+  showModal(`<h3>竞技场规则</h3><div class="arena-rules"><section><h4>01 · 选择对战方式</h4><p>随机匹配优先选择同金额、战力最接近的玩家；也可创建或加入公开房间，双方分别准备后开战。战力差不能超过较低方的 20%，等待不会放宽范围。</p></section><section><h4>02 · 出战阵容与次数</h4><p>随机匹配按入队时、房间按进入时保存阵容。两种模式合计每天最多 5 场，北京时间零点刷新。双方自动战斗，60 回合未分胜负判平局。</p></section><section><h4>03 · 余额与退出</h4><p>每场选择 1～5 E：胜利增加本场金额，失败扣除本场金额，平局退回预留余额。入队或确认房间准备时预留；创建和加入房间不扣款。</p><p>随机匹配等待最多 2 分钟，房间最多保留 5 分钟。开战前取消或超时会退款。离开页面不会立即取消排队或准备，仍可能开战。</p></section><section><h4>04 · 排行与统计</h4><p>战力榜按每位玩家已保存编队中的最高常驻战力排列，展示前 50 名及对应阵容。排名不代表胜负，也不发放排名奖励。最近 10 场可查看双方战斗统计。</p></section></div><div class="modal-btns"><button class="gbtn gbtn-sm" onclick="closeModal()"><span>知道了</span></button></div>`);
 }
 function arenaDelta(quota) {
   const value = Number(quota) || 0;
@@ -2969,17 +2995,17 @@ function paintArenaQueue() {
   const match = arenaQueue.match;
   const remaining = Math.max(0,5 - (SAVE.daily.arenaPlayed || 0));
   const limit = remaining === 0;
-  const blocked = !socialData?.arena_enabled || !SAVE.squad.length || limit || available < arenaStake;
+  const blocked = !socialData?.arena_enabled || !arenaSquadIds().length || limit || available < arenaStake;
   const seconds = Math.min(120, Math.max(0, Math.ceil((arenaQueue.expire_at - Store.serverNow()) / 1000)));
-  const leader = !waiting && GIRLS_BY_ID.get(SAVE.squad[0]);
-  document.getElementById("arena-body").innerHTML = `<div class="arena-duel-banner"><div class="arena-duel-team">${leader ? `<img src="${leader.img}" alt="${leader.name}">` : '<span class="arena-emblem" aria-hidden="true">✦</span>'}<div><p class="social-kicker">${waiting ? "本场阵容已锁定" : "我的出战编队"}</p><h3>${esc(SITE_ACCOUNT?.name || "星霜旅人")}</h3><p>战力 <b>${(waiting ? arenaQueue.power : SAVE.power || 0).toLocaleString()}</b></p><span>${waiting ? "以入队时保存的阵容出战" : `${SAVE.squad.length} 位少女 · 准备交锋`}</span></div></div><span class="arena-versus" aria-hidden="true">VS</span><div class="arena-duel-target"><span class="arena-target-emblem" aria-hidden="true">◇</span><b>${waiting ? "寻找势均力敌的对手" : "下一位对手，静待相逢"}</b><span>同金额 · 战力差 ≤ 20%</span></div></div><div class="arena-queue">
+  const leader = !waiting && GIRLS_BY_ID.get(arenaSquadIds()[0]);
+  document.getElementById("arena-body").innerHTML = `<div class="arena-duel-banner"><div class="arena-duel-team">${leader ? `<img src="${leader.img}" alt="${leader.name}">` : '<span class="arena-emblem" aria-hidden="true">✦</span>'}<div><p class="social-kicker">${waiting ? "本场阵容已锁定" : "我的出战编队"}</p><h3>${esc(SITE_ACCOUNT?.name || "星霜旅人")}</h3><p>战力 <b>${(waiting ? arenaQueue.power : arenaSquadPower()).toLocaleString()}</b></p><span>${waiting ? "以入队时保存的阵容出战" : `${arenaSquadIds().length} 位少女 · 准备交锋`}</span></div></div><span class="arena-versus" aria-hidden="true">VS</span><div class="arena-duel-target"><span class="arena-target-emblem" aria-hidden="true">◇</span><b>${waiting ? "寻找势均力敌的对手" : "下一位对手，静待相逢"}</b><span>同金额 · 战力差 ≤ 20%</span></div></div><div class="arena-queue">
     <div class="arena-queue-head"><div><p class="social-kicker">双方自愿 · 同金额匹配 · 今日剩余 ${remaining} / 5</p><h3>${waiting ? "正在等待对手" : "选择本场匹配金额"}</h3></div><div class="arena-available"><span>可用站点余额</span><b>${available.toFixed(4)} E</b></div></div>
     ${waiting ? `<div class="arena-wait" role="status"><strong>已预留 ${arenaQueue.stake_e} E</strong><p>${seconds > 0 ? `最多再等待 ${seconds} 秒` : "正在确认超时退款…"} · 使用入队时保存的阵容</p><p>入队战力 <b>${arenaQueue.power.toLocaleString()}</b> · 对手范围 <b>${arenaQueue.min_power.toLocaleString()}～${arenaQueue.max_power.toLocaleString()}</b></p><p>匹配成功后立即结算。取消需在匹配成功前生效。</p><button class="gbtn gbtn-primary" onclick="cancelArenaQueue()"><span>取消匹配并退款</span></button></div>` : `
     <div class="arena-stakes" role="group" aria-label="本场匹配金额">${[1,2,3,4,5].map(n => `<button type="button" aria-pressed="${arenaStake === n}" class="${arenaStake === n ? "selected" : ""}" onclick="setArenaStake(${n})"><b>${n}</b><span>E</span></button>`).join("")}</div>
     <div class="arena-terms"><p>本场获胜 <b>+${arenaStake} E</b> · 失败 <b>−${arenaStake} E</b> · 平局 <b>0 E</b></p><p>入队先预留 ${arenaStake} E；取消或 2 分钟未匹配成功，全额退回。预留金额暂不能用于站点消费。</p><p>离开页面不会立即退队，剩余等待时间内仍可匹配；不想继续请先取消。</p></div>
     ${arenaQueue.status === "cancelled" || arenaQueue.status === "expired" ? `<p class="arena-refunded" role="status">${arenaQueue.status === "expired" ? "匹配已超时" : "已取消匹配"}，${arenaQueue.stake_e} E 已退回站点余额。</p>` : ""}
-    ${match ? `<div class="arena-last"><span>上场${match.win ? "胜利" : match.draw ? "平局" : "惜败"} · ${arenaDelta(match.delta_quota)}</span><button type="button" class="social-refresh" onclick="replayArena('${esc(match.id)}')">查看结果与战报</button></div>` : ""}
-    <button class="gbtn gbtn-primary arena-join" ${blocked ? "disabled" : ""} onclick="confirmArenaQueue()"><span>${!socialData?.arena_enabled ? "匹配暂未开放" : limit ? "今日匹配次数已用完" : !SAVE.squad.length ? "请先编队" : available < arenaStake ? "可用余额不足" : `加入 ${arenaStake} E 匹配`}</span></button>`}
+    ${match ? `<div class="arena-last"><span>上场${match.win ? "胜利" : match.draw ? "平局" : "惜败"} · ${arenaDelta(match.delta_quota)}</span><button type="button" class="social-refresh" onclick="replayArena('${esc(match.id)}')">战斗回放</button></div>` : ""}
+    <button class="gbtn gbtn-primary arena-join" ${blocked ? "disabled" : ""} onclick="confirmArenaQueue()"><span>${!socialData?.arena_enabled ? "匹配暂未开放" : limit ? "今日匹配次数已用完" : !arenaSquadIds().length ? "请先编队" : available < arenaStake ? "可用余额不足" : `加入 ${arenaStake} E 匹配`}</span></button>`}
     <p class="social-note">仅从同金额且尚未过期的队列中配对，不会攻击未排队的玩家。使用服务器保存的阵容自动对战，60 回合未分胜负为平局；站点余额结算不受关闭页面影响。</p>
   </div>`;
 }
@@ -3052,7 +3078,7 @@ function setArenaRoomFilter(filter) {
   paintArenaRooms();
 }
 function arenaRoomCompatible(room) {
-  const power = SAVE.power || 0;
+  const power = arenaSquadPower();
   return power > 0 && Math.max(power, room.host_power) * 5 <= Math.min(power, room.host_power) * 6;
 }
 function arenaRoomCards(blocked) {
@@ -3084,14 +3110,14 @@ function paintArenaRooms() {
   const active = own?.status === "open";
   const body = document.getElementById("arena-body");
   const remaining = Math.max(0, 5 - (SAVE.daily.arenaPlayed || 0));
-  const signature = JSON.stringify([arenaLobby, roomStake, remaining, socialData?.arena_enabled, arenaRoomFilter, SAVE.power]);
+  const signature = JSON.stringify([arenaLobby, roomStake, remaining, socialData?.arena_enabled, arenaRoomFilter, arenaSquadPower(), arenaSquadIds()]);
   if (body.querySelector(".room-lobby") && body.dataset.roomSignature === signature) {
     const timer = body.querySelector("[data-room-time]");
     if (timer) timer.textContent = Math.max(0, Math.ceil((own.expire_at - Store.serverNow()) / 1000));
     return;
   }
   body.dataset.roomSignature = signature;
-  const blocked = !socialData?.arena_enabled || remaining === 0 || arenaLobby.queued || !SAVE.squad.length;
+  const blocked = !socialData?.arena_enabled || remaining === 0 || arenaLobby.queued || !arenaSquadIds().length;
   let content;
   if (active) {
     const host = own.host_id === Store.authUserId;
@@ -3101,7 +3127,7 @@ function paintArenaRooms() {
       ${own.guest_id && own.host_squad?.length && own.guest_squad?.length ? '<button type="button" class="social-refresh" onclick="previewRoomTeams()">阵容对照</button>' : ''}
       <span><b data-room-time>${Math.max(0, Math.ceil((own.expire_at - Store.serverNow()) / 1000))}</b> 秒后关闭</span></div><div class="room-members">${members.map(m => `<article><span>${m[3]}</span><h4>${esc(m[0])}</h4><p>战力 ${m[1] ? m[1].toLocaleString() : "—"}</p><strong>${m[2] ? `已准备 · 已预留 ${own.stake_e} E` : "未准备 · 未扣款"}</strong></article>`).join("")}</div><p>阵容按进入房间时锁定。胜利 +${own.stake_e} E，失败 −${own.stake_e} E。任一方在开战前退出，房间关闭，已预留金额全额退回。</p><div class="modal-btns"><button class="gbtn" onclick="roomAction('room_leave','${esc(own.id)}')"><span>退出房间</span><span class="sub">开战前退出退款</span></button><button class="gbtn gbtn-primary" ${ready || !own.guest_id ? "disabled" : ""} onclick="confirmRoomReady()"><span>${ready ? "已准备，等待对方" : !own.guest_id ? "等待第二位玩家" : "准备对战"}</span><span class="sub">${ready ? `已预留 ${own.stake_e} E` : `确认后预留 ${own.stake_e} E`}</span></button></div></div>`;
   } else {
-    content = `${own?.status === "cancelled" || own?.status === "expired" ? '<p class="arena-refunded">房间已关闭，双方已预留的金额均已退回。</p>' : ""}${own?.match ? `<div class="arena-last"><span>上场对战 ${arenaDelta(own.match.delta_quota)}</span><button class="social-refresh" onclick="replayArena('${esc(own.match.id)}')">查看战报</button></div>` : ""}<div class="room-create"><h3>创建公开房间</h3><div class="arena-stakes" role="group" aria-label="房间对战金额">${[1,2,3,4,5].map(n => `<button type="button" aria-pressed="${roomStake === n}" class="${roomStake === n ? "selected" : ""}" onclick="setRoomStake(${n})"><b>${n}</b><span>E</span></button>`).join("")}</div><button class="gbtn gbtn-primary" ${blocked ? "disabled" : ""} onclick="createArenaRoom()"><span>${arenaLobby.queued ? "请先取消随机匹配" : !socialData?.arena_enabled ? "对战暂未开放" : !remaining ? "今日对战次数已用完" : !SAVE.squad.length ? "请先编队" : "创建 " + roomStake + " E 房间"}</span><span class="sub">创建和加入均不扣款</span></button></div><div class="arena-list-head"><h3>寻找对手 <small>· ${arenaLobby.rooms.length} 个房间</small></h3><button class="social-refresh" onclick="refreshArenaRooms()">刷新大厅</button></div><div class="arena-filters" role="group" aria-label="房间筛选">${[["all", "全部房间"], ["compatible", "战力相近"]].map(([key, label]) => `<button type="button" class="social-refresh" aria-pressed="${arenaRoomFilter === key}" onclick="setArenaRoomFilter('${key}')">${label}</button>`).join("")}</div><div class="room-list arena-opponents">${arenaRoomCards(blocked)}</div>`;
+    content = `${own?.status === "cancelled" || own?.status === "expired" ? '<p class="arena-refunded">房间已关闭，双方已预留的金额均已退回。</p>' : ""}${own?.match ? `<div class="arena-last"><span>上场对战 ${arenaDelta(own.match.delta_quota)}</span><button class="social-refresh" onclick="replayArena('${esc(own.match.id)}')">战斗回放</button></div>` : ""}<div class="room-create"><h3>创建公开房间</h3><div class="arena-stakes" role="group" aria-label="房间对战金额">${[1,2,3,4,5].map(n => `<button type="button" aria-pressed="${roomStake === n}" class="${roomStake === n ? "selected" : ""}" onclick="setRoomStake(${n})"><b>${n}</b><span>E</span></button>`).join("")}</div><button class="gbtn gbtn-primary" ${blocked ? "disabled" : ""} onclick="createArenaRoom()"><span>${arenaLobby.queued ? "请先取消随机匹配" : !socialData?.arena_enabled ? "对战暂未开放" : !remaining ? "今日对战次数已用完" : !arenaSquadIds().length ? "请先编队" : "创建 " + roomStake + " E 房间"}</span><span class="sub">创建和加入均不扣款</span></button></div><div class="arena-list-head"><h3>寻找对手 <small>· ${arenaLobby.rooms.length} 个房间</small></h3><button class="social-refresh" onclick="refreshArenaRooms()">刷新大厅</button></div><div class="arena-filters" role="group" aria-label="房间筛选">${[["all", "全部房间"], ["compatible", "战力相近"]].map(([key, label]) => `<button type="button" class="social-refresh" aria-pressed="${arenaRoomFilter === key}" onclick="setArenaRoomFilter('${key}')">${label}</button>`).join("")}</div><div class="room-list arena-opponents">${arenaRoomCards(blocked)}</div>`;
   }
   body.innerHTML = `<div class="room-lobby"><div class="social-wallet"><span>可用余额 <b>${currencyAmount(quotaToE(arenaLobby.quota), " E")}</b></span><span>今日剩余 ${remaining} / 5 场</span></div>${content}<p class="social-note">直接选择房间加入，无需房间码。战力差不超过较低方的20%；仅双方准备后对战。房间5分钟后自动关闭并退款，离开页面不会取消已确认的准备。</p></div>`;
 }
@@ -3160,10 +3186,11 @@ async function roomAction(action, id, stake) {
 }
 
 function showArenaReceipt(result, title, details, actions) {
+  const sides = result.ladder ? ["进攻方", "防守方"] : ["我方", "敌方"];
   if (typeof BAT !== "undefined" && BAT?.settled && BAT.arena === result && battleCurrent(BAT)) {
-    showBattleScroll(BAT, {title, win:result.win, draw:result.draw, details, actions});
+    showBattleScroll(BAT, {title, win:result.win, draw:result.draw, details, actions, sides});
   } else {
-    showModal(`<h3>${esc(title)}</h3>${details}<div class="modal-btns">${actions}</div>`);
+    showModal(`<h3>${esc(title)}</h3>${details}${result.report?.stats ? battleStatsMarkup(result.report, false, sides) : ""}<div class="modal-btns">${result.report?.events?.length || result.id ? '<button type="button" onclick="watchArenaResult()">战斗回放</button>' : ''}${actions}</div>`);
   }
 }
 function showArenaResult(result) {
@@ -3172,24 +3199,31 @@ function showArenaResult(result) {
   lastArenaEpoch = Store.sessionEpoch;
   if (result.ladder) { showLadderResult(result); return; }
   showArenaReceipt(result, `${result.win ? "对战胜利" : result.draw ? "对战平局" : "对战结束"}`,
-    `<div class="social-confirm"><h4>${esc(result.name)}</h4>${arenaReportCompareButton(result)}<p>${result.win ? "你的队伍获胜，对方预留的余额已转入" : result.draw ? "60 回合未分胜负，双方预留金额已退回" : "对方队伍获胜，本场预留余额已转给对方"}</p><div class="arena-award">${arenaDelta(result.delta_quota)}<span>站点余额变动</span></div><p>本场金额 ${result.stake_e} E · ${result.report.rounds} 回合<br>余额已结算，重看战报不会再次扣款</p></div>`,
-    `<button class="gbtn gbtn-sm" onclick="leaveArenaReplay()"><span>返回竞技场</span></button><button class="gbtn gbtn-sm gbtn-primary" onclick="watchArenaResult()"><span>观看战报</span></button>`);
+    `<div class="social-confirm"><h4>${esc(result.name)}</h4>${arenaReportCompareButton(result)}<p>${result.win ? "你的队伍获胜，对方预留的余额已转入" : result.draw ? "60 回合未分胜负，双方预留金额已退回" : "对方队伍获胜，本场预留余额已转给对方"}</p><div class="arena-award">${arenaDelta(result.delta_quota)}<span>站点余额变动</span></div><p>本场金额 ${result.stake_e} E · ${result.report.rounds} 回合<br>余额已结算，回放不会再次扣款</p></div>`,
+    `<button class="gbtn gbtn-sm" onclick="leaveArenaReplay()"><span>返回竞技场</span></button>`);
 }
 async function replayArena(id) {
   if (!requireGame()) return;
+  const epoch = Store.sessionEpoch, origin = document.body.dataset.page;
   try {
     const replayPath = SITE.ep.arenaReplay + "?request_id=" + encodeURIComponent(id);
     const result = await (typeof Store.fetchReplay === "function" ? Store.fetchReplay(replayPath) : Store.api(replayPath, "GET"));
-    showArenaResult(result);
-  } catch (e) { if (Store.ready()) toast(e.message); }
+    if (epoch === Store.sessionEpoch && Store.ready() && origin === document.body.dataset.page) playArenaResult(result);
+  } catch (e) { if (epoch === Store.sessionEpoch && Store.ready()) toast(e.message); }
 }
 function watchArenaResult() {
   if (!requireGame() || lastArenaEpoch !== Store.sessionEpoch || !lastArenaResult) return;
-  if (BAT?.arena) { BAT.abort = true; BAT = null; battleRunning = false; }
-  if (battleRunning) return toast("请先结束当前副本");
+  const result = lastArenaResult;
+  if (!result.report?.events?.length && result.id) return result.ladder ? replayLadder(result.id) : replayArena(result.id);
+  return playArenaResult(result);
+}
+function playArenaResult(arena) {
+  if (battleRunning) return toast("请先结束当前战斗");
+  if (!arena.report?.events?.length) return arena.report?.stats ? showBattleStats(arena, true) : toast("本场暂无回放");
+  lastArenaResult = arena;
+  lastArenaEpoch = Store.sessionEpoch;
   closeModal(true);
-  const arena = lastArenaResult;
-  resumeBattle({ id: arena.id, arena, result: arena.report, ready_at: Store.serverNow() + arena.report.duration_ms });
+  return resumeBattle({ id: arena.id, arena, result: arena.report, ready_at: Store.serverNow() + arena.report.duration_ms });
 }
 function leaveArenaReplay() {
   const ranked = lastArenaResult?.ladder;

@@ -186,6 +186,7 @@ test("ladder sub-tab switching hits 15s cache with 0 requests; manual refresh in
     clearTimeout: () => {},
     arenaTab: "ladder",
     arenaQueueVersion: 0,
+    arenaSquadPower: () => 5000, arenaSquadIds: () => ["c01"],
     arenaPollTimer: 0,
     SAVE: makeSave(),
     SITE_ACCOUNT: { name: "旅人" },
@@ -228,6 +229,7 @@ test("tower shop/claim/chest mutations skip redundant GET /tower while tower_res
   const dom = new JSDOM('<body data-page="page-tower"><div id="tower-body"></div></body>');
   t.after(() => dom.window.close());
   let towerReads = 0;
+  const writes = [];
   const view = {
     save: makeSave(),
     revision: 1,
@@ -254,7 +256,10 @@ test("tower shop/claim/chest mutations skip redundant GET /tower while tower_res
       profile: { items: { items: {} } },
       applyState: () => true,
       api: async () => { towerReads++; return view; },
-      mutate: async () => ({ save: makeSave(), revision: 2, drops: ["金币 ×100"] }),
+      mutate: async action => {
+        writes.push(action);
+        return { save: makeSave(), revision: 2, drops: ["金币 ×100"] };
+      },
     },
   });
   vm.runInContext(read("frontend/js/features/activities/tower.js"), ctx);
@@ -264,8 +269,13 @@ test("tower shop/claim/chest mutations skip redundant GET /tower while tower_res
   await ctx.executeTowerAction("tower_shop", 1, "o1");
   await ctx.executeTowerAction("tower_claim", 50);
   await ctx.executeTowerAction("tower_chest", 50);
+  assert.deepEqual(writes, ["tower_shop", "tower_claim", "tower_chest"]);
   assert.equal(towerReads, 1, "tower_shop/tower_claim/tower_chest do not trigger extra GET /tower");
-  await ctx.executeTowerAction("tower_reset", 1);
+  await ctx.executeTowerAction("tower_reset", ctx.SAVE.tower.cleared + 1);
+  assert.equal(writes.includes("tower_reset"), false, "stale reset stays local");
+  assert.equal(towerReads, 1);
+  await ctx.executeTowerAction("tower_reset", ctx.SAVE.tower.cleared);
+  assert.equal(writes.filter(action => action === "tower_reset").length, 1);
   assert.equal(towerReads, 2, "tower_reset refreshes tower view");
 });
 
@@ -317,6 +327,39 @@ test("world boss pauses polling when hidden and skips DOM rebuild when digest is
   await ctx.window.refreshWorldBoss(true);
   assert.equal(reads, 2);
   assert.equal(dom.window.document.querySelector("#worldboss-body .wb-lobby"), lobbyNode, "unchanged digest skips redraw");
+
+  const requests = [];
+  let dayChanged = false;
+  ctx.Store.revision = 7;
+  ctx.Store.isDayChanged = () => dayChanged;
+  ctx.Store.apiWithMeta = async (path, method, body, headers) => {
+    assert.equal(path, "/world-boss?omit_save=1");
+    assert.equal(method, "GET");
+    requests.push(headers?.["If-None-Match"] || "");
+    if (headers) return {status:304, data:null};
+    return {status:200, data:{...view,revision:ctx.Store.revision}, etag:'W/"boss"'};
+  };
+  await ctx.window.refreshWorldBoss(true);
+  const life = dom.window.document.querySelector(".wb-life");
+  await ctx.window.refreshWorldBoss(true);
+  assert.equal(dom.window.document.querySelector(".wb-life"), life);
+  ctx.Store.revision++;
+  await ctx.window.refreshWorldBoss(true);
+  dayChanged = true;
+  await ctx.window.refreshWorldBoss(true);
+  dayChanged = false;
+  ctx.Store.sessionEpoch++;
+  await ctx.window.refreshWorldBoss(true);
+  ctx.window.resetWorldBoss();
+  await ctx.window.refreshWorldBoss(true);
+  assert.deepEqual(requests, ["", 'W/"boss"', "", "", "", ""]);
+
+  // A response based on the old revision cannot confirm the new view.
+  const inFlight = ctx.window.refreshWorldBoss(true);
+  ctx.Store.revision++;
+  await inFlight;
+  assert.deepEqual(requests.slice(6), ['W/"boss"', ""]);
+  assert.ok(dom.window.document.querySelector(".wb-life"));
 
   // Hiding tab stops countdown timer and prevents polling
   Object.defineProperty(dom.window.document, "hidden", { value: true, configurable: true });

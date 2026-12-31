@@ -21,33 +21,123 @@
       "skillKey": "skill",
       "skillName": "三叩开息",
       "skillText": "175% 物攻火伤；驱散护盾后 +20%；命中后留煤灰 2 回合（目标受火系伤害 +15%）。 【焚毒重构】星墙天敌！精准剥除目标至多85%护盾并烙下「煤灰灼烧」，接毒即刻触发全屏「烈毒燃爆」。",
-      "mood": "fury",
-      "branchTag": "skill-fury",
-      "visualDirection": "炽红炭火三叩轰碎星墙护盾外壳，洒下滚烫煤灰灼烧印记",
-      "durationMs": 2460,
+      "ruleTarget": "敌方一列",
+      "visualDirection": "握火向前递出，三枚钉错开宽度并在同一拍触壳。",
+      "durationMs": 1085,
       "hitTimes": [
-        1240
+        605
       ],
-      "scope": "targets"
+      "scope": "targets",
+      "actionTrack": {
+        "route": "stoke",
+        "mode": "simultaneous",
+        "targetMode": "column",
+        "releaseMs": 236,
+        "recoveryMs": 480,
+        "optionalFollow": false,
+        "contactHeight": 0.4,
+        "reference": "龙焰葬送",
+        "practiceSeed": 2,
+        "practiceTargets": [
+          {
+            "uid": "e0",
+            "damage": 504
+          },
+          {
+            "uid": "e3",
+            "damage": 1336,
+            "crit": true
+          }
+        ],
+        "events": "按真实 UID 和段号取首触，受阻不绘制。治疗、护盾及状态独立结算，空间同拍去重。"
+      }
     },
     "ultimate": {
       "skillKey": "xs043-skill-2",
       "skillName": "抱壳化火",
       "skillText": "各 230% 物攻；攻击前移除一名主目标的数值护盾。 【焚毒重构】粉碎主目标及敌阵85%护盾并附加高阶灼烧，按粉碎盾量引发毁灭性「烈毒燃爆」融化敌方防线。",
-      "mood": "rage",
-      "branchTag": "xs043-skill-2-rage",
-      "visualDirection": "地心煤窑轰然爆壳，炽橙熔浆携炭黑墨焰吞没敌方防线引爆烈毒燃爆",
-      "durationMs": 3520,
+      "ruleTarget": "敌方前排",
+      "visualDirection": "双臂抱壳上送，熔壳各自从天顶砸进前排，外黑内金，炭块回弹，余烬向上。",
+      "durationMs": 1501,
       "hitTimes": [
-        1840
+        893
       ],
-      "scope": "shared"
+      "scope": "targets",
+      "actionTrack": {
+        "route": "furnace",
+        "mode": "simultaneous",
+        "targetMode": "row",
+        "releaseMs": 296,
+        "recoveryMs": 608,
+        "optionalFollow": false,
+        "contactHeight": 0.13,
+        "reference": "第十三声钟",
+        "practiceSeed": 2,
+        "practiceTargets": [
+          {
+            "uid": "e0",
+            "damage": 663
+          },
+          {
+            "uid": "e1",
+            "damage": 1756,
+            "crit": true
+          },
+          {
+            "uid": "e2",
+            "damage": 663
+          }
+        ],
+        "events": "按真实 UID 和段号取首触，受阻不绘制。治疗、护盾及状态独立结算，空间同拍去重。"
+      }
+    },
+    "normal": {
+      "skillKey": "normal",
+      "skillName": "傅煤心·普攻",
+      "skillText": "造成 100% 物攻 物理伤害，获得 35 怒气。",
+      "ruleTarget": "常规单体",
+      "visualDirection": "屈肘击出一枚烧红的钉，钉尾脱灰。",
+      "durationMs": 686,
+      "hitTimes": [
+        377
+      ],
+      "scope": "targets",
+      "actionTrack": {
+        "route": "nail",
+        "mode": "simultaneous",
+        "targetMode": "enemy",
+        "releaseMs": 132,
+        "recoveryMs": 309,
+        "optionalFollow": false,
+        "contactHeight": 0.46,
+        "reference": "龙焰葬送",
+        "practiceSeed": 2,
+        "practiceTargets": [
+          {
+            "uid": "e0",
+            "damage": 288
+          }
+        ],
+        "events": "按真实 UID 和段号取首触，受阻不绘制。治疗、护盾及状态独立结算，空间同拍去重。"
+      }
     }
   },
   "assets": [
     "assets/fx/custom/cast-seal.png",
     "assets/fx/custom/skill-impact.png",
-    "assets/fx/custom/ult-impact.png"
+    "assets/fx/custom/ult-impact.png",
+    "assets/fx/custom/xs06-plate.png",
+    "assets/fx/custom/xs06-figures.png",
+    "assets/fx/custom/xs06-materials.webp"
   ],
-  "status": "in_progress"
+  "status": "review",
+  "visualRevision": "xs06",
+  "palette": [
+    "#420f1a",
+    "#ff4e22",
+    "#ffea99"
+  ],
+  "concept": "炉火藏进船钉，黑壳压碎后才见金色的内焰。",
+  "anchors": "xs06-atlas.json 记录相对脚底的姿态、握点与尖端估计。落物取格零下缘，横向取格一右缘，破口贴地，碎屑以中心为轴。阵位左右镜像。",
+  "avoid": "无光球、几何占位、全屏闪白、假目标和伤害。人物及 UI 前保留负空间。"
 }

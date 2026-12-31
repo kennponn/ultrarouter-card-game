@@ -96,7 +96,7 @@ function worldPanelMarkup(state, view, hero, busy) {
     content = `<div class="sw-rule-list"><section><img src="assets/ui/items/ticket.webp" alt=""><div><h4>召唤与积分</h4><p>每抽消耗 1 张限定券，获得 1 积分。</p></div></section>
       <section><img src="assets/ui/module-replica/port/cup.webp" alt=""><div><h4>排名奖励</h4><p>满 ${minimum} 分上榜，前 20 名获得奖励。</p></div></section>
       <section><img src="assets/ui/module-replica/port/chest-5.webp" alt=""><div><h4>限定券来源</h4><p>每日任务积分箱、竞技场排名和本活动积分箱。</p></div></section></div>
-      <button type="button" class="sea-btn sw-known" data-world-action="close-panel">知道了</button><details><summary>查看概率详情</summary><p>北京时间每周一 00:00 至周五 24:00 开放召唤，周末休息。本期主角从公布的名单中选取。</p><h4>召唤与积分</h4><p>每抽消耗 1 张限定券，获得 1 积分。每抽 ${view.shard_percent}% 获得 1 枚本期限定碎片，其余结果为${odds}。每次只获得上述一种结果，限定角色不直接出整卡；不计入常驻保底。</p><p>同卡碎片集齐 ${RARITY.SSR.shardToUnlock} 枚后，可在图鉴主动合成。重复整卡保留在角色工坊，可自行分解。</p><h4>排名奖励</h4><p>积分超过 ${minimum-1} 分（达到 ${minimum} 分）才有上榜资格，结算时全服前 20 名获得本期英雄碎片。同分先达到者优先，再同分按玩家编号；最终奖励以结算名次为准。已结算往期保留原排名领奖资格。个人积分宝箱不受上榜门槛影响，50 分宝箱仍可领取。</p><h4>普通整卡名单</h4><p>${names}</p></details>`;
+      <button type="button" class="sea-btn sw-known" data-world-action="close-panel">知道了</button><details><summary>查看概率详情</summary><p>北京时间每周一 00:00 至周五 24:00 开放召唤，周末休息。本期主角从公布的名单中选取。</p><h4>召唤与积分</h4><p>每抽消耗 1 张限定券，获得 1 积分。每抽 ${view.shard_percent}% 获得 1 枚本期限定碎片，其余结果为${odds}。每次只获得上述一种结果，限定角色不直接出整卡；不计入常驻保底。</p><p>同卡碎片集齐 ${RARITY.SSR.shardToUnlock} 枚后，可在图鉴主动合成。重复整卡自动转为合成该伙伴所需的专属碎片。</p><h4>排名奖励</h4><p>积分超过 ${minimum-1} 分（达到 ${minimum} 分）才有上榜资格，结算时全服前 20 名获得本期英雄碎片。同分先达到者优先，再同分按玩家编号；最终奖励以结算名次为准。已结算往期保留原排名领奖资格。个人积分宝箱不受上榜门槛影响，50 分宝箱仍可领取。</p><h4>普通整卡名单</h4><p>${names}</p></details>`;
     const rotation = (view.rotation || []).map(id => worldGirlById(id)).filter(Boolean);
     if (rotation.length) content += `<h4>轮换卡池</h4><p data-world-rotation>${rotation.map(girl => esc(girl.name)).join(" → ")}</p><p>仅轮换此名单内的角色；已经开启的赛季继续使用原定英雄。</p>`;
     const next = worldGirlById(view.next_hero);
@@ -204,6 +204,15 @@ setInterval(() => {
   }
 }, 1000);
 
+async function showWorldPull(state, receipt) {
+  state.drops = receipt.drops || [];
+  state.readAt = 0;
+  if (!worldPoolVisible() || typeof playCardSummonAnimation !== "function") return;
+  await playCardSummonAnimation();
+  const cards = (receipt.results || []).map(r => ({g:GIRLS_BY_ID.get(r.girl_id), dup:r.dup, shards:r.shards}));
+  await revealSummonSSRs(cards, () => state === currentWorldPool() && worldPoolVisible());
+}
+
 async function worldPoolClick(event) {
   const button = event.target.closest?.("button[data-world-action]");
   if (!button || button.disabled || !worldPoolVisible()) return;
@@ -233,9 +242,10 @@ async function worldPoolClick(event) {
     const fields = {item_id: button.dataset.week};
     if (button.dataset.count !== undefined) fields.count = Number(button.dataset.count);
     const receipt = await Store.mutate(action, fields);
-    if (state !== currentWorldPool() || !Store.ready()) return;
-    if (receipt && action === "world_pull" && worldPoolVisible() && typeof playCardSummonAnimation === "function") playCardSummonAnimation();
-    if (receipt) { state.drops = receipt.drops || []; renderTopbar(); }
+    if (!receipt || state !== currentWorldPool() || !Store.ready()) return;
+    if (action === "world_pull") await showWorldPull(state, receipt);
+    else state.drops = receipt.drops || [];
+    if (state === currentWorldPool() && Store.ready()) renderTopbar();
   } finally {
     state.busy = false;
     state.readAt = 0;

@@ -49,5 +49,82 @@
     "assets/fx/custom/skill-impact.png",
     "assets/fx/custom/ult-impact.png"
   ],
-  "status": "in_progress"
+  "status": "in_progress",
+  "batch08": {
+    "group": "回归覆盖",
+    "cardId": "xs058",
+    "name": "邝烛跑",
+    "element": "fire",
+    "role": "sniper",
+    "rarity": "S",
+    "actions": [
+      {
+        "key": "normal",
+        "skillName": "邝烛跑·普攻",
+        "route": "quill",
+        "style": "sunCourier",
+        "direction": "蹬地送出火翎。",
+        "releaseMs": 122,
+        "hitTimes": [
+          356
+        ],
+        "optionalFollow": false,
+        "baseDuration": 660,
+        "materialFile": "assets/fx/custom/xs08-atlas.webp",
+        "target": "enemy",
+        "rule": "one p100",
+        "label": "常规单体"
+      },
+      {
+        "key": "skill",
+        "skillName": "燃脉急送",
+        "route": "rush",
+        "style": "sunCourier",
+        "direction": "斜跨突进，梭尖出手后反撩。",
+        "releaseMs": 206,
+        "hitTimes": [
+          551
+        ],
+        "optionalFollow": false,
+        "baseDuration": 974,
+        "materialFile": "assets/fx/custom/xs08-atlas.webp",
+        "target": "enemy",
+        "rule": "diag p180 cost8",
+        "label": "固定对角"
+      },
+      {
+        "key": "xs058-skill-2",
+        "skillName": "黎明冲障",
+        "route": "meteor",
+        "style": "sunCourier",
+        "direction": "低身疾跑，赤梭自斜上方俯冲，贯穿后尾焰迟到。",
+        "releaseMs": 277,
+        "hitTimes": [
+          836
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1412,
+        "materialFile": "assets/fx/custom/xs08-atlas.webp",
+        "target": "enemy",
+        "rule": "diag p300 cost20",
+        "label": "固定对角及同排邻格"
+      }
+    ],
+    "spoken": "天亮了！",
+    "material": "flame",
+    "palette": {
+      "primary": "#F55139",
+      "accent": "#FFF0A8",
+      "tone": "#2E1412",
+      "vignette": "#6E231B"
+    }
+  },
+  "zenith08": {
+    "mode": "fxReview=08",
+    "config": "zenith08.json",
+    "art": "zenith-art.json",
+    "script": "fx/zenith08.js",
+    "prompts": "prompts.md",
+    "qa": "qa.md"
+  }
 }

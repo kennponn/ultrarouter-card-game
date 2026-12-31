@@ -21,33 +21,139 @@
       "skillKey": "skill",
       "skillName": "前列铜波",
       "skillText": "敌前排各 150% 特攻；我方前排各移除 1 个减益，获得免控 1 回合和 8% 温磬最大生命的护盾。 【沧雷重构】铜波水幕浸湿敌方前排与最高攻，同时为伤重队友翠绿回血、授水幕盾并全队回怒！",
-      "mood": "calm",
-      "branchTag": "skill-calm",
-      "visualDirection": "青铜水波荡开潮湿水环浸润敌阵，暖翠回息同步为我方回血充怒",
-      "durationMs": 2400,
+      "ruleTarget": "敌前排及我方前排",
+      "visualDirection": "掌根平推，三道浪腹低掠前排，浪沫回拨。",
+      "durationMs": 1184,
       "hitTimes": [
-        1180
+        653
       ],
-      "scope": "targets"
+      "scope": "targets",
+      "actionTrack": {
+        "route": "wake",
+        "mode": "simultaneous",
+        "targetMode": "row",
+        "releaseMs": 254,
+        "recoveryMs": 531,
+        "optionalFollow": false,
+        "contactHeight": 0.31,
+        "reference": "龙焰葬送",
+        "practiceSeed": 2,
+        "practiceTargets": [
+          {
+            "uid": "e0",
+            "damage": 543
+          },
+          {
+            "uid": "e1",
+            "damage": 1368,
+            "crit": true
+          },
+          {
+            "uid": "e2",
+            "damage": 543
+          }
+        ],
+        "events": "按真实 UID 和段号取首触，受阻不绘制。治疗、护盾及状态独立结算，空间同拍去重。"
+      }
     },
     "ultimate": {
       "skillKey": "xs048-skill-2",
       "skillName": "吞钟现身",
       "skillText": "200% 特攻，并将我方怒气低于 25 者补到 25；全队获得「钟鸣」：下一次受到的直接伤害 -10%。 【沧雷重构】吞钟沧浪横扫全场铺潮湿叠寒、触发「沧雷超导」，并为全队大额回血充能。",
-      "mood": "normal",
-      "branchTag": "xs048-skill-2-normal",
-      "visualDirection": "巨型琉璃水钟现身共鸣，碧波荡碎敌盾并联动沧雷超导润泽全队",
-      "durationMs": 3460,
+      "ruleTarget": "敌方全体",
+      "visualDirection": "抬颏引钟，六个有效位置各自从上沿坠下铜钟，钟唇排水，舌锤错向外摆。",
+      "durationMs": 1707,
       "hitTimes": [
-        1760
+        953
       ],
-      "scope": "shared"
+      "scope": "targets",
+      "actionTrack": {
+        "route": "toll",
+        "mode": "simultaneous",
+        "targetMode": "allEnemies",
+        "releaseMs": 403,
+        "recoveryMs": 754,
+        "optionalFollow": false,
+        "contactHeight": 0.36,
+        "reference": "第十三声钟",
+        "practiceSeed": 2,
+        "practiceTargets": [
+          {
+            "uid": "e0",
+            "damage": 724
+          },
+          {
+            "uid": "e1",
+            "damage": 1825,
+            "crit": true
+          },
+          {
+            "uid": "e2",
+            "damage": 724
+          },
+          {
+            "uid": "e3",
+            "damage": 724
+          },
+          {
+            "uid": "e4",
+            "damage": 724
+          },
+          {
+            "uid": "e5",
+            "damage": 724
+          }
+        ],
+        "events": "按真实 UID 和段号取首触，受阻不绘制。治疗、护盾及状态独立结算，空间同拍去重。"
+      }
+    },
+    "normal": {
+      "skillKey": "normal",
+      "skillName": "温磬·普攻",
+      "skillText": "造成 100% 特攻 特殊伤害，获得 35 怒气。",
+      "ruleTarget": "常规单体",
+      "visualDirection": "侧肘发力，掌沿卷起一折铜浪。",
+      "durationMs": 764,
+      "hitTimes": [
+        415
+      ],
+      "scope": "targets",
+      "actionTrack": {
+        "route": "press",
+        "mode": "simultaneous",
+        "targetMode": "single",
+        "releaseMs": 161,
+        "recoveryMs": 349,
+        "optionalFollow": false,
+        "contactHeight": 0.47,
+        "reference": "龙焰葬送",
+        "practiceSeed": 2,
+        "practiceTargets": [
+          {
+            "uid": "e0",
+            "damage": 362
+          }
+        ],
+        "events": "按真实 UID 和段号取首触，受阻不绘制。治疗、护盾及状态独立结算，空间同拍去重。"
+      }
     }
   },
   "assets": [
     "assets/fx/custom/cast-seal.png",
     "assets/fx/custom/skill-impact.png",
-    "assets/fx/custom/ult-impact.png"
+    "assets/fx/custom/ult-impact.png",
+    "assets/fx/custom/xs05-plate.png",
+    "assets/fx/custom/xs05-figures.png",
+    "assets/fx/custom/xs05-materials.webp"
   ],
-  "status": "in_progress"
+  "status": "review",
+  "visualRevision": "xs05",
+  "palette": [
+    "#072d41",
+    "#1ce1c6",
+    "#ffe49b"
+  ],
+  "concept": "锈铜的暗面与碧潮互相反照。掌根前击，肘部先收，宽钟口落到身后。",
+  "anchors": "xs05-atlas.json 记录相对脚底的姿态、握点与尖端估计。落物取格零下缘，横向取格一右缘，破口贴地，碎屑以中心为轴。阵位左右镜像。",
+  "avoid": "无光球、几何占位、全屏闪白、假目标和伤害。人物及 UI 前保留负空间。"
 }

@@ -15,6 +15,7 @@
     "frontend/css/features/calendar.css",
     "frontend/css/features/battle-motion.css",
     "frontend/css/features/battle-status-vfx.css",
+    "frontend/css/features/battle-actions.css",
     "frontend/css/features/battle-menu.css",
     "frontend/css/features/battle.css",
     "frontend/css/features/world.css",
@@ -72,7 +73,8 @@
     "frontend/css/features/expedition-sea.css",
     "frontend/css/features/treasury.css",
     "frontend/css/features/world-boss.css",
-    "frontend/css/layout/aurora.css"
+    "frontend/css/layout/aurora.css",
+    "frontend/css/features/workshop-gallery.css"
   ],
   "scripts": [
     "frontend/js/core/image-cache.js",
@@ -99,7 +101,7 @@
     "frontend/js/features/economy/market.js",
     "frontend/js/features/arena/ladder.js",
     "frontend/js/features/progression/progression.js",
-    "frontend/js/features/progression/awakening-preview.js",
+    "frontend/js/features/progression/contract-shop.js",
     "frontend/js/features/progression/dual-wings.js",
     "frontend/js/features/progression/friends.js",
     "frontend/js/features/progression/gems.js",
@@ -117,6 +119,8 @@
     "frontend/js/features/progression/workshop.js",
     "frontend/js/features/activities/harbor-duty.js",
     "frontend/js/features/battle/monster-motion.js",
+    "frontend/js/features/battle/fx/monster-effects.js",
+    "frontend/js/features/battle/fx/lineup.js",
     "frontend/js/features/battle/fx/skills.js",
     "frontend/js/features/battle/fx/joinery-design.js",
     "frontend/js/features/battle/fx/atlas-designs.js",
@@ -124,11 +128,14 @@
     "frontend/js/features/battle/fx/eleven-asset-plans.js",
     "frontend/js/features/battle/fx/model.js",
     "frontend/js/features/battle/fx/card-fx-overrides.js",
+    "frontend/js/features/battle/fx/choreography.js",
     "frontend/js/features/battle/fx/sequence-effects.js",
+    "frontend/js/features/battle/fx/actions.js",
     "frontend/js/features/battle/fx/spell-canvas.js",
     "frontend/js/features/battle/fx/layers.js",
     "frontend/js/features/battle/battle-sfx.js",
     "frontend/js/features/battle/battle-vfx.js",
+    "frontend/js/features/battle/bell-effects.js",
     "frontend/js/features/battle/battle-motion.js",
     "frontend/js/features/battle/status-vfx.js",
     "frontend/js/features/battle/fx/dream-textures.js",
@@ -163,6 +170,7 @@
     "frontend/js/features/progression/gold-draw.js",
     "frontend/js/shared/formation-drag.js",
     "frontend/js/features/progression/workshop-overlays.js",
+    "frontend/js/features/progression/workshop-gallery.js",
     "frontend/js/features/collection/bag-reference.js",
     "frontend/js/features/progression/summon-reference.js",
     "frontend/js/features/battle/world-boss-vfx.js",
@@ -171,6 +179,7 @@
     "frontend/js/core/unlock-guide.js",
     "frontend/js/core/main.js"
   ],
+  "lazy": ["frontend/js/data/atlas-stories.json"],
   "workers": [
     "game-images-sw.js"
   ]

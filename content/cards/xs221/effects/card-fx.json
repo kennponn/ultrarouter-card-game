@@ -94,5 +94,603 @@
         "y": 0.72
       }
     }
-  ]
+  ],
+  "batch16": {
+    "preset": "xs-fx-batch16",
+    "runtime": "fx/batch16-action.js",
+    "entries": [
+      {
+        "cardId": "xs221",
+        "skillKey": "normal",
+        "skillName": "卫对衡·普攻",
+        "name": "卫对衡",
+        "palette": {
+          "primary": "#ff5035",
+          "accent": "#fff1bc",
+          "tone": "#291828",
+          "vignette": "#2C486B"
+        },
+        "variant": "default",
+        "defaultVariant": true,
+        "mode": "action",
+        "slug": "xs221-jab",
+        "hitTimes": [
+          341
+        ],
+        "baseDuration": 672,
+        "action": {
+          "cells": [
+            [
+              6,
+              6,
+              372,
+              202
+            ],
+            [
+              390,
+              6,
+              372,
+              233
+            ],
+            [
+              774,
+              6,
+              372,
+              239
+            ],
+            [
+              6,
+              390,
+              372,
+              246
+            ],
+            [
+              390,
+              390,
+              372,
+              201
+            ],
+            [
+              774,
+              390,
+              372,
+              248
+            ],
+            [
+              6,
+              774,
+              372,
+              298
+            ]
+          ],
+          "poses": {
+            "windup": {
+              "file": "assets/fx/custom/xs16-windup.webp",
+              "width": 0.748387,
+              "height": 0.948387,
+              "left": -0.581839,
+              "tip": [
+                0.100419,
+                -0.63871
+              ],
+              "grip": [
+                0.050419,
+                -0.61871
+              ]
+            },
+            "strike": {
+              "file": "assets/fx/custom/xs16-strike.webp",
+              "width": 0.85,
+              "height": 0.953226,
+              "left": -0.670339,
+              "tip": [
+                0.026435,
+                -0.317742
+              ],
+              "grip": [
+                -0.023565,
+                -0.297742
+              ]
+            },
+            "follow": {
+              "file": "assets/fx/custom/xs16-follow.webp",
+              "width": 0.812903,
+              "height": 0.96129,
+              "left": -0.649806,
+              "tip": [
+                -0.025613,
+                -0.309677
+              ],
+              "grip": [
+                -0.075613,
+                -0.289677
+              ]
+            }
+          },
+          "idle": "assets/fx/custom/xs16-idle.webp",
+          "tip": [
+            0.990591,
+            0.462871
+          ],
+          "materialFile": "assets/fx/custom/xs16-atlas.webp",
+          "style": "xs221",
+          "cardId": "xs221",
+          "normal": true,
+          "ultimate": false,
+          "route": "jab",
+          "releaseMs": 119,
+          "hitTimes": [
+            341
+          ],
+          "recoveryMs": 331,
+          "mode": "simultaneous",
+          "sky": false,
+          "approach": "step",
+          "stride": 0.104,
+          "pull": 0.184,
+          "tilt": 0.101,
+          "lift": 0.027,
+          "support": false,
+          "direction": "含胸短进，前拳只探半寸，拳锋回抽得比手肘快。",
+          "sound": "xs221",
+          "line": "正面，接招！",
+          "optionalFollow": false,
+          "statusOnly": false,
+          "mixed": false,
+          "force": 0.52,
+          "motion": {
+            "arc": 0.01,
+            "contact": 0.46,
+            "ink": "#291828",
+            "shake": false
+          }
+        },
+        "legacyFile": "assets/fx/sequence-v2/skill-batch12.png",
+        "scope": "targets",
+        "layer": "both",
+        "playbackRate": 1,
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 119
+          },
+          {
+            "id": "hit-01",
+            "at": 341
+          },
+          {
+            "id": "recover-start",
+            "at": 431
+          },
+          {
+            "id": "recover-end",
+            "at": 672
+          }
+        ],
+        "flight": {
+          "motif": "xs221",
+          "colors": [
+            "#ff5035",
+            "#fff1bc"
+          ],
+          "releaseMs": 119,
+          "recoverMs": 431,
+          "hitMode": "simultaneous",
+          "targetMode": "enemy",
+          "targetCount": 1,
+          "support": false,
+          "subtitle": "含胸短进，前拳只探半寸，拳锋回抽得比手肘快。",
+          "tuning": {
+            "chargeMs": 119,
+            "travelMs": 312,
+            "recoveryMs": 241,
+            "shake": 0,
+            "flash": 0,
+            "scale": 1,
+            "cutin": false,
+            "particleScale": 0.8
+          }
+        }
+      },
+      {
+        "cardId": "xs221",
+        "skillKey": "skill",
+        "skillName": "同列请战",
+        "name": "卫对衡",
+        "palette": {
+          "primary": "#ff5035",
+          "accent": "#fff1bc",
+          "tone": "#291828",
+          "vignette": "#2C486B"
+        },
+        "variant": "default",
+        "defaultVariant": true,
+        "mode": "action",
+        "slug": "xs221-duel",
+        "hitTimes": [
+          615
+        ],
+        "baseDuration": 1108,
+        "action": {
+          "cells": [
+            [
+              6,
+              6,
+              372,
+              202
+            ],
+            [
+              390,
+              6,
+              372,
+              233
+            ],
+            [
+              774,
+              6,
+              372,
+              239
+            ],
+            [
+              6,
+              390,
+              372,
+              246
+            ],
+            [
+              390,
+              390,
+              372,
+              201
+            ],
+            [
+              774,
+              390,
+              372,
+              248
+            ],
+            [
+              6,
+              774,
+              372,
+              298
+            ]
+          ],
+          "poses": {
+            "windup": {
+              "file": "assets/fx/custom/xs16-windup.webp",
+              "width": 0.748387,
+              "height": 0.948387,
+              "left": -0.581839,
+              "tip": [
+                0.100419,
+                -0.63871
+              ],
+              "grip": [
+                0.050419,
+                -0.61871
+              ]
+            },
+            "strike": {
+              "file": "assets/fx/custom/xs16-strike.webp",
+              "width": 0.85,
+              "height": 0.953226,
+              "left": -0.670339,
+              "tip": [
+                0.026435,
+                -0.317742
+              ],
+              "grip": [
+                -0.023565,
+                -0.297742
+              ]
+            },
+            "follow": {
+              "file": "assets/fx/custom/xs16-follow.webp",
+              "width": 0.812903,
+              "height": 0.96129,
+              "left": -0.649806,
+              "tip": [
+                -0.025613,
+                -0.309677
+              ],
+              "grip": [
+                -0.075613,
+                -0.289677
+              ]
+            }
+          },
+          "idle": "assets/fx/custom/xs16-idle.webp",
+          "tip": [
+            0.990591,
+            0.462871
+          ],
+          "materialFile": "assets/fx/custom/xs16-atlas.webp",
+          "style": "xs221",
+          "cardId": "xs221",
+          "normal": false,
+          "ultimate": false,
+          "route": "duel",
+          "releaseMs": 253,
+          "hitTimes": [
+            615
+          ],
+          "recoveryMs": 493,
+          "mode": "simultaneous",
+          "sky": false,
+          "approach": "step",
+          "stride": 0.104,
+          "pull": 0.184,
+          "tilt": 0.101,
+          "lift": 0.027,
+          "support": false,
+          "direction": "脚尖探路，跟步压住中门，转髋送一记靠，护臂向外封住退路。",
+          "sound": "xs221",
+          "line": "正面，接招！",
+          "optionalFollow": false,
+          "statusOnly": false,
+          "mixed": false,
+          "force": 0.79,
+          "motion": {
+            "arc": -0.11,
+            "contact": 0.46,
+            "ink": "#291828",
+            "shake": false
+          }
+        },
+        "legacyFile": "assets/fx/sequence-v2/skill-batch12.png",
+        "scope": "targets",
+        "layer": "both",
+        "playbackRate": 1,
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 253
+          },
+          {
+            "id": "hit-01",
+            "at": 615
+          },
+          {
+            "id": "recover-start",
+            "at": 705
+          },
+          {
+            "id": "recover-end",
+            "at": 1108
+          }
+        ],
+        "flight": {
+          "motif": "xs221",
+          "colors": [
+            "#ff5035",
+            "#fff1bc"
+          ],
+          "releaseMs": 253,
+          "recoverMs": 705,
+          "hitMode": "simultaneous",
+          "targetMode": "enemy",
+          "targetCount": 1,
+          "support": false,
+          "subtitle": "脚尖探路，跟步压住中门，转髋送一记靠，护臂向外封住退路。",
+          "tuning": {
+            "chargeMs": 253,
+            "travelMs": 452,
+            "recoveryMs": 403,
+            "shake": 0,
+            "flash": 0,
+            "scale": 1,
+            "cutin": false,
+            "particleScale": 0.8
+          }
+        }
+      },
+      {
+        "cardId": "xs221",
+        "skillKey": "xs221-skill-2",
+        "skillName": "明面一击",
+        "name": "卫对衡",
+        "palette": {
+          "primary": "#ff5035",
+          "accent": "#fff1bc",
+          "tone": "#291828",
+          "vignette": "#2C486B"
+        },
+        "variant": "default",
+        "defaultVariant": true,
+        "mode": "action",
+        "slug": "xs221-elbow",
+        "hitTimes": [
+          1042
+        ],
+        "baseDuration": 1811,
+        "action": {
+          "cells": [
+            [
+              6,
+              6,
+              372,
+              202
+            ],
+            [
+              390,
+              6,
+              372,
+              233
+            ],
+            [
+              774,
+              6,
+              372,
+              239
+            ],
+            [
+              6,
+              390,
+              372,
+              246
+            ],
+            [
+              390,
+              390,
+              372,
+              201
+            ],
+            [
+              774,
+              390,
+              372,
+              248
+            ],
+            [
+              6,
+              774,
+              372,
+              298
+            ]
+          ],
+          "poses": {
+            "windup": {
+              "file": "assets/fx/custom/xs16-windup.webp",
+              "width": 0.748387,
+              "height": 0.948387,
+              "left": -0.581839,
+              "tip": [
+                0.100419,
+                -0.63871
+              ],
+              "grip": [
+                0.050419,
+                -0.61871
+              ]
+            },
+            "strike": {
+              "file": "assets/fx/custom/xs16-strike.webp",
+              "width": 0.85,
+              "height": 0.953226,
+              "left": -0.670339,
+              "tip": [
+                0.026435,
+                -0.317742
+              ],
+              "grip": [
+                -0.023565,
+                -0.297742
+              ]
+            },
+            "follow": {
+              "file": "assets/fx/custom/xs16-follow.webp",
+              "width": 0.812903,
+              "height": 0.96129,
+              "left": -0.649806,
+              "tip": [
+                -0.025613,
+                -0.309677
+              ],
+              "grip": [
+                -0.075613,
+                -0.289677
+              ]
+            }
+          },
+          "idle": "assets/fx/custom/xs16-idle.webp",
+          "tip": [
+            0.990591,
+            0.462871
+          ],
+          "materialFile": "assets/fx/custom/xs16-atlas.webp",
+          "style": "xs221",
+          "cardId": "xs221",
+          "normal": false,
+          "ultimate": true,
+          "route": "elbow",
+          "releaseMs": 448,
+          "hitTimes": [
+            1042
+          ],
+          "recoveryMs": 769,
+          "mode": "simultaneous",
+          "sky": false,
+          "approach": "step",
+          "stride": 0.104,
+          "pull": 0.184,
+          "tilt": 0.101,
+          "lift": 0.027,
+          "support": false,
+          "direction": "后足碾地，拧胯合肩，贴身顶肘。白虎从脊背奔出，拳劲穿甲后，迟一步的铁片顺冲力翻飞。",
+          "sound": "xs221",
+          "line": "正面，接招！",
+          "optionalFollow": false,
+          "statusOnly": false,
+          "mixed": false,
+          "voiceFile": "content/cards/xs221/assets/audio/xs16-ultimate.mp3",
+          "force": 1.02,
+          "motion": {
+            "arc": 0.02,
+            "contact": 0.46,
+            "ink": "#291828",
+            "shake": true
+          }
+        },
+        "legacyFile": "assets/fx/sequence-v2/xs221-skill-2-batch12.png",
+        "scope": "targets",
+        "layer": "both",
+        "playbackRate": 1,
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 448
+          },
+          {
+            "id": "hit-01",
+            "at": 1042
+          },
+          {
+            "id": "recover-start",
+            "at": 1132
+          },
+          {
+            "id": "recover-end",
+            "at": 1811
+          }
+        ],
+        "flight": {
+          "motif": "xs221",
+          "colors": [
+            "#ff5035",
+            "#fff1bc"
+          ],
+          "releaseMs": 448,
+          "recoverMs": 1132,
+          "hitMode": "simultaneous",
+          "targetMode": "enemy",
+          "targetCount": 1,
+          "support": false,
+          "subtitle": "后足碾地，拧胯合肩，贴身顶肘。白虎从脊背奔出，拳劲穿甲后，迟一步的铁片顺冲力翻飞。",
+          "tuning": {
+            "chargeMs": 448,
+            "travelMs": 684,
+            "recoveryMs": 679,
+            "shake": 0,
+            "flash": 0,
+            "scale": 1,
+            "cutin": false,
+            "particleScale": 0.8
+          }
+        }
+      }
+    ]
+  }
 }

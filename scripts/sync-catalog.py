@@ -1,6 +1,7 @@
 """Compile card-owned data into the browser display catalog and Go embedded catalog."""
 from pathlib import Path
 import argparse
+import hashlib
 import json
 import re
 import sys
@@ -152,6 +153,39 @@ def replace_block(source, name, value):
     return result
 
 
+# Synchronous battle, workshop and training code needs the complete skill
+# descriptors. Character prose is read only from the codex's story tab.
+ATLAS_INDEX = ('id', 'number', 'name', 'title', 'rarity', 'role', 'roleLabel',
+               'element', 'elementLabel', 'color', 'group', 'faction', 'origin',
+               'address', 'skills', 'basic', 'highStars', 'counter', 'designNote',
+               'implementationNote', 'storyLinks')
+STORY_FIELDS = ('biography', 'appearance', 'event', 'abilities', 'stats', 'statNote')
+
+
+def browser_cards(cards):
+    index, stories = [], {}
+    for card in cards:
+        identity = card['id']
+        atlas = card.get('atlas')
+        if not isinstance(atlas, dict) or identity in stories:
+            fail('Missing or duplicate atlas: '+identity)
+        summary = {key: atlas[key] for key in ATLAS_INDEX if key in atlas}
+        summary['abilities'] = [{'name': item['name']} for item in atlas.get('abilities', [])]
+        # Art production metadata and prior design revisions are not UI inputs.
+        entry = {k: v for k, v in card.items() if k not in (
+            'art', 'round5Overhaul', 'round6Overhaul', 'round7Overhaul')}
+        index.append({**entry, 'atlas': summary})
+        stories[identity] = {key: atlas[key] for key in STORY_FIELDS if key in atlas}
+    def compact(data):
+        return json.dumps(data, ensure_ascii=False, separators=(',', ':'), allow_nan=False)
+    version = hashlib.sha256(compact(stories).encode('utf-8')).hexdigest()[:16]
+    payload = compact({'version': version, 'cards': stories})+'\n'
+    block = ('// BEGIN GENERATED GIRLS — run python scripts/sync-catalog.py\n'
+             'const GIRLS = [\n'+',\n'.join(compact(card) for card in index)+'\n];\n'
+             'const CODEX_STORY_VERSION = "'+version+'";\n// END GENERATED GIRLS')
+    return block, payload
+
+
 def outputs(root=ROOT):
     groups, aliases = load_units(root)
     girls = [unit for unit in groups['cards'] if unit.get('availability') != 'preview']
@@ -170,7 +204,11 @@ def outputs(root=ROOT):
         stage['tokenRange'] = [max(1, stage['cost'] * rate // 100) for rate in curve['token_per_100_stamina']]
     source_path = root/'frontend/js/data/data.js'
     source = source_path.read_text(encoding='utf-8')
-    source = replace_block(source, 'GIRLS', girls)
+    index, stories = browser_cards(girls)
+    source, count = re.subn(r'// BEGIN GENERATED GIRLS[^\n]*\n.*?// END GENERATED GIRLS',
+                            lambda _: index, source, count=1, flags=re.S)
+    if count != 1:
+        fail('Missing browser card index block')
     if '// BEGIN GENERATED CODEX_PREVIEWS' not in source:
         source = source.replace('// END GENERATED GIRLS', '// END GENERATED GIRLS\n\n'+generated_block('CODEX_PREVIEWS', previews))
     else:
@@ -185,7 +223,7 @@ def outputs(root=ROOT):
         source = source.replace('// END GENERATED ENEMY_TPL', '// END GENERATED ENEMY_TPL\n\n'+alias_block+
             '\n\n// Resolve persisted battle-report image paths after the card folder migration.\n'
             'function unitAsset(src) { return UNIT_ASSET_ALIASES[src] || src; }')
-    result = {catalog_path: encode(catalog)+'\n', source_path: source}
+    result = {catalog_path: encode(catalog)+'\n', source_path: source, source_path.with_name('atlas-stories.json'): stories}
     cultivation_path = root/'backend/model/catalogs/gacha_cultivation.json'
     routes = {girl['id']: star_route(girl, catalog['RARITY']) for girl in girls}
     compact = '{\n' + ',\n'.join(f'      "{key}": '+json.dumps(steps, separators=(',', ':')) for key, steps in routes.items()) + '\n    }'
@@ -228,10 +266,10 @@ def main():
     args = parser.parse_args()
     changed = []
     for path, content in outputs().items():
-        if path.read_text(encoding='utf-8') != content:
+        if not path.is_file() or path.read_text(encoding='utf-8') != content:
             changed.append(path.relative_to(ROOT).as_posix())
             if not args.check:
-                newline = '\r\n' if b'\r\n' in path.read_bytes() else '\n'
+                newline = '\r\n' if path.is_file() and b'\r\n' in path.read_bytes() else '\n'
                 path.write_text(content, encoding='utf-8', newline=newline)
     if args.check and changed:
         print('Catalog is out of date: '+', '.join(changed), file=sys.stderr)

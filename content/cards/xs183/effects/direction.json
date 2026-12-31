@@ -49,5 +49,82 @@
     "assets/fx/custom/skill-impact.png",
     "assets/fx/custom/ult-impact.png"
   ],
-  "status": "in_progress"
+  "status": "in_progress",
+  "batch12": {
+    "group": "回归覆盖",
+    "cardId": "xs183",
+    "name": "卓素枕",
+    "element": "dark",
+    "role": "support",
+    "rarity": "SR",
+    "actions": [
+      {
+        "key": "normal",
+        "skillName": "卓素枕·普攻",
+        "route": "down",
+        "style": "xs183",
+        "direction": "绒羽先沉后浮，尾梗扫过目标。",
+        "releaseMs": 162,
+        "hitTimes": [
+          432
+        ],
+        "optionalFollow": false,
+        "baseDuration": 804,
+        "materialFile": "assets/fx/custom/xs12-atlas.webp",
+        "target": "enemy",
+        "statusOnly": false,
+        "support": false,
+        "rule": "one m100",
+        "label": "常规单体"
+      },
+      {
+        "key": "skill",
+        "skillName": "找梦脚",
+        "route": "dream",
+        "style": "xs183",
+        "direction": "指尖在暗处拨开一线月光，软枕从斜上滑入，触身压扁，回弹时带走微光。",
+        "releaseMs": 274,
+        "hitTimes": [
+          708
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1209,
+        "materialFile": "assets/fx/custom/xs12-atlas.webp",
+        "target": "enemy",
+        "statusOnly": false,
+        "support": false,
+        "rule": "highAtk m170 drain20",
+        "label": "一名已有梦源的敌方本体"
+      },
+      {
+        "key": "xs183-skill-2",
+        "skillName": "熬过更点",
+        "route": "lullaby",
+        "style": "xs183",
+        "direction": "月轮升出层云，夜绸逐层落在同伴肩头。枕面承接下落的星光，羽绒随一次悠长的呼吸浮起。",
+        "releaseMs": 416,
+        "hitTimes": [
+          1086
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1883,
+        "materialFile": "assets/fx/custom/xs12-atlas.webp",
+        "target": "team",
+        "statusOnly": false,
+        "support": true,
+        "rule": "team heal155 shield110 inspire",
+        "label": "守护期间仍未醒的梦者"
+      }
+    ],
+    "spoken": "夜长，且安眠。",
+    "material": "pillow",
+    "palette": {
+      "primary": "#8aa8ff",
+      "accent": "#ffdc90",
+      "tone": "#101b40",
+      "vignette": "#2F2C61"
+    },
+    "voiceFile": "content/cards/xs183/assets/audio/xs12-ultimate.mp3",
+    "voiceSha256": "dc0eec8cc9a21abe1914f06d4012ab093a921a7b64b11ccc2820bc264e3259bc"
+  }
 }

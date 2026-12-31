@@ -94,5 +94,617 @@
         "y": 0.72
       }
     }
-  ]
+  ],
+  "batch17": {
+    "preset": "xs-fx-batch17",
+    "runtime": "fx/batch17-action.js",
+    "paint": "fx/batch17-draw.js",
+    "entries": [
+      {
+        "cardId": "xs164",
+        "skillKey": "normal",
+        "skillName": "梅小甑·普攻",
+        "name": "梅小甑",
+        "palette": {
+          "primary": "#ff8535",
+          "accent": "#ffeb87",
+          "tone": "#351b34",
+          "vignette": "#663B1E"
+        },
+        "variant": "default",
+        "defaultVariant": true,
+        "mode": "action",
+        "slug": "xs164-ember",
+        "hitTimes": [
+          412
+        ],
+        "baseDuration": 743,
+        "action": {
+          "cells": [
+            [
+              6,
+              6,
+              372,
+              318
+            ],
+            [
+              390,
+              6,
+              372,
+              321
+            ],
+            [
+              774,
+              6,
+              372,
+              338
+            ],
+            [
+              6,
+              390,
+              372,
+              309
+            ],
+            [
+              390,
+              390,
+              372,
+              259
+            ],
+            [
+              774,
+              390,
+              343,
+              370
+            ],
+            [
+              6,
+              774,
+              372,
+              252
+            ]
+          ],
+          "poses": {
+            "windup": {
+              "file": "assets/fx/custom/xs17-windup.webp",
+              "width": 0.786214,
+              "height": 0.997003,
+              "left": -0.412358,
+              "tip": [
+                0.137093,
+                -0.805195
+              ],
+              "grip": [
+                0.087093,
+                -0.785195
+              ]
+            },
+            "strike": {
+              "file": "assets/fx/custom/xs17-strike.webp",
+              "width": 0.571429,
+              "height": 1.002997,
+              "left": -0.335684,
+              "tip": [
+                0.193786,
+                -0.354645
+              ],
+              "grip": [
+                0.143786,
+                -0.334645
+              ]
+            },
+            "follow": {
+              "file": "assets/fx/custom/xs17-follow.webp",
+              "width": 0.858142,
+              "height": 1.004995,
+              "left": -0.504845,
+              "tip": [
+                0.322328,
+                -0.677323
+              ],
+              "grip": [
+                0.272328,
+                -0.657323
+              ]
+            }
+          },
+          "idle": "assets/fx/custom/xs17-idle.webp",
+          "tip": [
+            0.985215,
+            0.069182
+          ],
+          "materialFile": "assets/fx/custom/xs17-atlas.webp",
+          "style": "xs164",
+          "cardId": "xs164",
+          "normal": true,
+          "ultimate": false,
+          "route": "ember",
+          "releaseMs": 152,
+          "hitTimes": [
+            412
+          ],
+          "recoveryMs": 331,
+          "mode": "simultaneous",
+          "sourceType": "hand",
+          "sourceAnchor": "出手姿态的器尖",
+          "hitAnchor": "胸腰",
+          "hitMs": 412,
+          "endMs": 743,
+          "sky": false,
+          "approach": "cast",
+          "stride": 0.086,
+          "pull": 0.088,
+          "tilt": -0.058,
+          "lift": 0.074,
+          "support": false,
+          "direction": "炭签从指间弹出，红芯在接触前才亮。",
+          "sound": "xs164",
+          "line": "小心烫手，披上它！",
+          "statusOnly": false,
+          "keepReducedStances": true,
+          "force": 0.52,
+          "motion": {
+            "arc": 0.39,
+            "contact": 0.45,
+            "ink": "#351b34",
+            "shake": false
+          }
+        },
+        "scope": "targets",
+        "layer": "both",
+        "playbackRate": 1,
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 152
+          },
+          {
+            "id": "hit-01",
+            "at": 412
+          },
+          {
+            "id": "recover-start",
+            "at": 502
+          },
+          {
+            "id": "recover-end",
+            "at": 743
+          }
+        ],
+        "flight": {
+          "motif": "xs164",
+          "colors": [
+            "#ff8535",
+            "#ffeb87"
+          ],
+          "releaseMs": 152,
+          "recoverMs": 502,
+          "hitMode": "simultaneous",
+          "targetMode": "enemy",
+          "targetCount": 1,
+          "support": false,
+          "subtitle": "炭签从指间弹出，红芯在接触前才亮。",
+          "tuning": {
+            "chargeMs": 152,
+            "travelMs": 350,
+            "recoveryMs": 241,
+            "shake": 0,
+            "flash": 0,
+            "scale": 1,
+            "cutin": false,
+            "particleScale": 0.8
+          }
+        }
+      },
+      {
+        "cardId": "xs164",
+        "skillKey": "skill",
+        "skillName": "留眼火",
+        "name": "梅小甑",
+        "palette": {
+          "primary": "#ff8535",
+          "accent": "#ffeb87",
+          "tone": "#351b34",
+          "vignette": "#663B1E"
+        },
+        "variant": "default",
+        "defaultVariant": true,
+        "mode": "action",
+        "slug": "xs164-hearth",
+        "hitTimes": [
+          758
+        ],
+        "baseDuration": 1264,
+        "action": {
+          "cells": [
+            [
+              6,
+              6,
+              372,
+              318
+            ],
+            [
+              390,
+              6,
+              372,
+              321
+            ],
+            [
+              774,
+              6,
+              372,
+              338
+            ],
+            [
+              6,
+              390,
+              372,
+              309
+            ],
+            [
+              390,
+              390,
+              372,
+              259
+            ],
+            [
+              774,
+              390,
+              343,
+              370
+            ],
+            [
+              6,
+              774,
+              372,
+              252
+            ]
+          ],
+          "poses": {
+            "windup": {
+              "file": "assets/fx/custom/xs17-windup.webp",
+              "width": 0.786214,
+              "height": 0.997003,
+              "left": -0.412358,
+              "tip": [
+                0.137093,
+                -0.805195
+              ],
+              "grip": [
+                0.087093,
+                -0.785195
+              ]
+            },
+            "strike": {
+              "file": "assets/fx/custom/xs17-strike.webp",
+              "width": 0.571429,
+              "height": 1.002997,
+              "left": -0.335684,
+              "tip": [
+                0.193786,
+                -0.354645
+              ],
+              "grip": [
+                0.143786,
+                -0.334645
+              ]
+            },
+            "follow": {
+              "file": "assets/fx/custom/xs17-follow.webp",
+              "width": 0.858142,
+              "height": 1.004995,
+              "left": -0.504845,
+              "tip": [
+                0.322328,
+                -0.677323
+              ],
+              "grip": [
+                0.272328,
+                -0.657323
+              ]
+            }
+          },
+          "idle": "assets/fx/custom/xs17-idle.webp",
+          "tip": [
+            0.985215,
+            0.069182
+          ],
+          "materialFile": "assets/fx/custom/xs17-atlas.webp",
+          "style": "xs164",
+          "cardId": "xs164",
+          "normal": false,
+          "ultimate": false,
+          "route": "hearth",
+          "releaseMs": 291,
+          "hitTimes": [
+            758
+          ],
+          "recoveryMs": 506,
+          "mode": "simultaneous",
+          "sourceType": "mark",
+          "sourceAnchor": "仍在燃烧的余烬",
+          "hitAnchor": "下沿",
+          "hitMs": 758,
+          "endMs": 1264,
+          "sky": false,
+          "approach": "cast",
+          "stride": 0.044,
+          "pull": 0.088,
+          "tilt": -0.058,
+          "lift": 0.074,
+          "support": false,
+          "direction": "收走目标身上尚燃的余烬，烧红的炭壳脱落，炉口余温渐暗。",
+          "sound": "xs164",
+          "line": "小心烫手，披上它！",
+          "statusOnly": true,
+          "register": "formation17",
+          "keepReducedStances": true,
+          "force": 0,
+          "motion": {
+            "arc": 0.54,
+            "contact": 0.34,
+            "ink": "#351b34",
+            "shake": false
+          }
+        },
+        "legacyFile": "assets/fx/sequence-v2/skill-batch04.png",
+        "scope": "targets",
+        "layer": "both",
+        "playbackRate": 1,
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 291
+          },
+          {
+            "id": "hit-01",
+            "at": 758
+          },
+          {
+            "id": "recover-start",
+            "at": 848
+          },
+          {
+            "id": "recover-end",
+            "at": 1264
+          }
+        ],
+        "flight": {
+          "motif": "xs164",
+          "colors": [
+            "#ff8535",
+            "#ffeb87"
+          ],
+          "releaseMs": 291,
+          "recoverMs": 848,
+          "hitMode": "simultaneous",
+          "targetMode": "enemy",
+          "targetCount": 1,
+          "support": false,
+          "subtitle": "收走目标身上尚燃的余烬，烧红的炭壳脱落，炉口余温渐暗。",
+          "tuning": {
+            "chargeMs": 291,
+            "travelMs": 557,
+            "recoveryMs": 416,
+            "shake": 0,
+            "flash": 0,
+            "scale": 1,
+            "cutin": false,
+            "particleScale": 0.8
+          }
+        }
+      },
+      {
+        "cardId": "xs164",
+        "skillKey": "xs164-skill-2",
+        "skillName": "披肩",
+        "name": "梅小甑",
+        "palette": {
+          "primary": "#ff8535",
+          "accent": "#ffeb87",
+          "tone": "#351b34",
+          "vignette": "#663B1E"
+        },
+        "variant": "default",
+        "defaultVariant": true,
+        "mode": "action",
+        "slug": "xs164-shoulder",
+        "hitTimes": [
+          1260
+        ],
+        "baseDuration": 2166,
+        "action": {
+          "cells": [
+            [
+              6,
+              6,
+              372,
+              318
+            ],
+            [
+              390,
+              6,
+              372,
+              321
+            ],
+            [
+              774,
+              6,
+              372,
+              338
+            ],
+            [
+              6,
+              390,
+              372,
+              309
+            ],
+            [
+              390,
+              390,
+              372,
+              259
+            ],
+            [
+              774,
+              390,
+              343,
+              370
+            ],
+            [
+              6,
+              774,
+              372,
+              252
+            ]
+          ],
+          "poses": {
+            "windup": {
+              "file": "assets/fx/custom/xs17-windup.webp",
+              "width": 0.786214,
+              "height": 0.997003,
+              "left": -0.412358,
+              "tip": [
+                0.137093,
+                -0.805195
+              ],
+              "grip": [
+                0.087093,
+                -0.785195
+              ]
+            },
+            "strike": {
+              "file": "assets/fx/custom/xs17-strike.webp",
+              "width": 0.571429,
+              "height": 1.002997,
+              "left": -0.335684,
+              "tip": [
+                0.193786,
+                -0.354645
+              ],
+              "grip": [
+                0.143786,
+                -0.334645
+              ]
+            },
+            "follow": {
+              "file": "assets/fx/custom/xs17-follow.webp",
+              "width": 0.858142,
+              "height": 1.004995,
+              "left": -0.504845,
+              "tip": [
+                0.322328,
+                -0.677323
+              ],
+              "grip": [
+                0.272328,
+                -0.657323
+              ]
+            }
+          },
+          "idle": "assets/fx/custom/xs17-idle.webp",
+          "tip": [
+            0.985215,
+            0.069182
+          ],
+          "materialFile": "assets/fx/custom/xs17-atlas.webp",
+          "style": "xs164",
+          "cardId": "xs164",
+          "normal": false,
+          "ultimate": true,
+          "route": "shoulder",
+          "releaseMs": 491,
+          "hitTimes": [
+            1260
+          ],
+          "recoveryMs": 906,
+          "mode": "simultaneous",
+          "sourceType": "mantle",
+          "sourceAnchor": "受护者两肩外侧",
+          "hitAnchor": "胸腰",
+          "hitMs": 1260,
+          "endMs": 2166,
+          "sky": false,
+          "approach": "cast",
+          "stride": 0.044,
+          "pull": 0.088,
+          "tilt": -0.058,
+          "lift": 0.074,
+          "support": true,
+          "direction": "受护者肩外的凤羽先分张后扣合，亮边从锁骨滑向两侧。",
+          "sound": "xs164",
+          "line": "小心烫手，披上它！",
+          "voiceFile": "content/cards/xs164/assets/audio/xs17-ultimate.mp3",
+          "statusOnly": false,
+          "register": "formation17",
+          "keepReducedStances": true,
+          "force": 0,
+          "motion": {
+            "arc": 0.63,
+            "contact": 0.57,
+            "ink": "#351b34",
+            "shake": true
+          }
+        },
+        "legacyFile": "assets/fx/sequence-v2/xs164-skill-2-batch04.png",
+        "scope": "targets",
+        "layer": "both",
+        "playbackRate": 1,
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 491
+          },
+          {
+            "id": "hit-01",
+            "at": 1260
+          },
+          {
+            "id": "recover-start",
+            "at": 1350
+          },
+          {
+            "id": "recover-end",
+            "at": 2166
+          }
+        ],
+        "flight": {
+          "motif": "xs164",
+          "colors": [
+            "#ff8535",
+            "#ffeb87"
+          ],
+          "releaseMs": 491,
+          "recoverMs": 1350,
+          "hitMode": "simultaneous",
+          "targetMode": "ally",
+          "targetCount": 1,
+          "support": true,
+          "subtitle": "受护者肩外的凤羽先分张后扣合，亮边从锁骨滑向两侧。",
+          "tuning": {
+            "chargeMs": 491,
+            "travelMs": 859,
+            "recoveryMs": 816,
+            "shake": 0,
+            "flash": 0,
+            "scale": 1,
+            "cutin": false,
+            "particleScale": 0.8
+          }
+        }
+      }
+    ]
+  }
 }

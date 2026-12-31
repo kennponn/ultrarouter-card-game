@@ -49,5 +49,83 @@
     "assets/fx/custom/skill-impact.png",
     "assets/fx/custom/ult-impact.png"
   ],
-  "status": "in_progress"
+  "status": "in_progress",
+  "batch10": {
+    "group": "回归覆盖",
+    "cardId": "xs172",
+    "name": "贝锦鲤",
+    "element": "water",
+    "role": "assault",
+    "rarity": "SR",
+    "actions": [
+      {
+        "key": "normal",
+        "skillName": "贝锦鲤·普攻",
+        "route": "scale",
+        "style": "xs172",
+        "direction": "湿鳞贴水擦过，薄边回闪。",
+        "releaseMs": 136,
+        "hitTimes": [
+          362
+        ],
+        "optionalFollow": false,
+        "baseDuration": 693,
+        "materialFile": "assets/fx/custom/xs10-atlas.webp",
+        "target": "enemy",
+        "diagonal": false,
+        "statusOnly": false,
+        "support": false,
+        "rule": "one p100",
+        "label": "常规单体"
+      },
+      {
+        "key": "skill",
+        "skillName": "看活扣",
+        "route": "knot",
+        "style": "xs172",
+        "direction": "鱼线越过肩头，兜回腕侧，活扣吃紧才带起浪花。",
+        "releaseMs": 238,
+        "hitTimes": [
+          662
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1165,
+        "materialFile": "assets/fx/custom/xs10-atlas.webp",
+        "target": "enemy",
+        "diagonal": false,
+        "statusOnly": false,
+        "support": false,
+        "rule": "highAtk p175 bleed",
+        "label": "一名确有束缚或活线牵住的敌方本体"
+      },
+      {
+        "key": "xs172-skill-2",
+        "skillName": "着红",
+        "route": "koi",
+        "style": "xs172",
+        "direction": "绯鲤沉入暗潮，潜游贴底后甩尾跃向一列，金线瞬间拽直，浪头沿背鳍翻过。",
+        "releaseMs": 372,
+        "hitTimes": [
+          998
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1691,
+        "materialFile": "assets/fx/custom/xs10-atlas.webp",
+        "target": "column",
+        "diagonal": false,
+        "statusOnly": false,
+        "support": false,
+        "rule": "col p225 bleed pierce25",
+        "label": "原活扣仍在的敌方"
+      }
+    ],
+    "spoken": "潮回，收网！",
+    "material": "net",
+    "palette": {
+      "primary": "#E64964",
+      "accent": "#7AE3FF",
+      "tone": "#241426",
+      "vignette": "#541E36"
+    }
+  }
 }

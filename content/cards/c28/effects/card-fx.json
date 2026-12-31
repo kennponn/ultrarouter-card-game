@@ -1,0 +1,31 @@
+{
+  "cardId": "c28",
+  "entries": [],
+  "review22": {
+    "palette": [
+      "#518cff",
+      "#cafaff",
+      "#100f42"
+    ],
+    "pull": 0.037,
+    "tilt": -0.049,
+    "normal": {
+      "route": "nacre",
+      "sourceType": "hand",
+      "releaseMs": 231,
+      "hitMs": 537,
+      "recoveryMs": 438,
+      "contact": 0.54,
+      "direction": "埙口吐出一道细水线，珠尖渐亮，入水后一串细泡沿原光路升起。"
+    },
+    "skill": {
+      "route": "sounding",
+      "sourceType": "environment",
+      "releaseMs": 1080,
+      "hitMs": 2730,
+      "recoveryMs": 2090,
+      "contact": 0.34,
+      "direction": "队伍身后先升起一串深海气泡，庞大的鲸腹从暗处越过。贝母自深水托住每个落点，碎银沿鳍后的尾流上浮。"
+    }
+  }
+}

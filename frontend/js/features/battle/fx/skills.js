@@ -4,7 +4,7 @@
   // Keep combat keys stable; additional design skills use their card-package IDs.
   function list(card) {
     if (!card) return [];
-    if (!card.imported && card.combatStatus === 'configured' && card.statProfile!=='atlas-initial') {
+    if (!card.imported && card.combatStatus === 'configured' && !card.job10 && !card.job09 && !card.job25 && !card.job24 && !card.job23 && !card.job12 && !card.job08 && !card.job07 && !card.job06 && !card.job05 && !card.job20 && card.statProfile!=='atlas-initial') {
       return ['normal', 'skill'].filter(key => card.skills?.[key]).map(key => ({
         ...card.skills[key], key, type: key === 'normal' ? '普攻' : '主动技'
       }));

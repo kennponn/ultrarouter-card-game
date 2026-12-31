@@ -94,5 +94,605 @@
         "y": 0.72
       }
     }
-  ]
+  ],
+  "batch16": {
+    "preset": "xs-fx-batch16",
+    "runtime": "fx/batch16-action.js",
+    "entries": [
+      {
+        "cardId": "xs206",
+        "skillKey": "normal",
+        "skillName": "白开鼓·普攻",
+        "name": "白开鼓",
+        "palette": {
+          "primary": "#ed6138",
+          "accent": "#ffe4a3",
+          "tone": "#251529",
+          "vignette": "#453173"
+        },
+        "variant": "default",
+        "defaultVariant": true,
+        "mode": "action",
+        "slug": "xs206-mallet",
+        "hitTimes": [
+          356
+        ],
+        "baseDuration": 702,
+        "action": {
+          "cells": [
+            [
+              6,
+              6,
+              372,
+              201
+            ],
+            [
+              390,
+              6,
+              372,
+              352
+            ],
+            [
+              774,
+              6,
+              372,
+              352
+            ],
+            [
+              6,
+              390,
+              372,
+              316
+            ],
+            [
+              390,
+              390,
+              372,
+              226
+            ],
+            [
+              774,
+              390,
+              372,
+              289
+            ],
+            [
+              6,
+              774,
+              372,
+              310
+            ]
+          ],
+          "poses": {
+            "windup": {
+              "file": "assets/fx/custom/xs16-windup.webp",
+              "width": 0.63355,
+              "height": 0.993485,
+              "left": -0.468355,
+              "tip": [
+                0.003958,
+                -0.321661
+              ],
+              "grip": [
+                -0.046042,
+                -0.301661
+              ]
+            },
+            "strike": {
+              "file": "assets/fx/custom/xs16-strike.webp",
+              "width": 0.745928,
+              "height": 0.941368,
+              "left": -0.565277,
+              "tip": [
+                0.074788,
+                -0.394137
+              ],
+              "grip": [
+                0.024788,
+                -0.374137
+              ]
+            },
+            "follow": {
+              "file": "assets/fx/custom/xs16-follow.webp",
+              "width": 0.571661,
+              "height": 0.965798,
+              "left": -0.418713,
+              "tip": [
+                0.104088,
+                -0.311075
+              ],
+              "grip": [
+                0.054088,
+                -0.291075
+              ]
+            }
+          },
+          "idle": "assets/fx/custom/xs16-idle.webp",
+          "tip": [
+            0.990591,
+            0.21393
+          ],
+          "materialFile": "assets/fx/custom/xs16-atlas.webp",
+          "style": "xs206",
+          "cardId": "xs206",
+          "normal": true,
+          "ultimate": false,
+          "route": "mallet",
+          "releaseMs": 135,
+          "hitTimes": [
+            356
+          ],
+          "recoveryMs": 346,
+          "mode": "simultaneous",
+          "sky": false,
+          "approach": "cast",
+          "stride": 0.032,
+          "pull": 0.105,
+          "tilt": 0.079,
+          "lift": 0.041,
+          "support": false,
+          "direction": "手腕一抖，鼓槌沉头敲下，槌尾反弹。",
+          "sound": "xs206",
+          "line": "擂鼓，起梁！",
+          "optionalFollow": false,
+          "statusOnly": false,
+          "mixed": false,
+          "force": 0.52,
+          "motion": {
+            "arc": 0.13,
+            "contact": 0.46,
+            "ink": "#251529",
+            "shake": false
+          }
+        },
+        "legacyFile": "assets/fx/sequence-v2/skill-batch15.png",
+        "scope": "targets",
+        "layer": "both",
+        "playbackRate": 1,
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 135
+          },
+          {
+            "id": "hit-01",
+            "at": 356
+          },
+          {
+            "id": "recover-start",
+            "at": 446
+          },
+          {
+            "id": "recover-end",
+            "at": 702
+          }
+        ],
+        "flight": {
+          "motif": "xs206",
+          "colors": [
+            "#ed6138",
+            "#ffe4a3"
+          ],
+          "releaseMs": 135,
+          "recoverMs": 446,
+          "hitMode": "simultaneous",
+          "targetMode": "enemy",
+          "targetCount": 1,
+          "support": false,
+          "subtitle": "手腕一抖，鼓槌沉头敲下，槌尾反弹。",
+          "tuning": {
+            "chargeMs": 135,
+            "travelMs": 311,
+            "recoveryMs": 256,
+            "shake": 0,
+            "flash": 0,
+            "scale": 1,
+            "cutin": false,
+            "particleScale": 0.8
+          }
+        }
+      },
+      {
+        "cardId": "xs206",
+        "skillKey": "skill",
+        "skillName": "开四拍",
+        "name": "白开鼓",
+        "palette": {
+          "primary": "#ed6138",
+          "accent": "#ffe4a3",
+          "tone": "#251529",
+          "vignette": "#453173"
+        },
+        "variant": "default",
+        "defaultVariant": true,
+        "mode": "action",
+        "slug": "xs206-count",
+        "hitTimes": [
+          723
+        ],
+        "baseDuration": 1269,
+        "action": {
+          "cells": [
+            [
+              6,
+              6,
+              372,
+              201
+            ],
+            [
+              390,
+              6,
+              372,
+              352
+            ],
+            [
+              774,
+              6,
+              372,
+              352
+            ],
+            [
+              6,
+              390,
+              372,
+              316
+            ],
+            [
+              390,
+              390,
+              372,
+              226
+            ],
+            [
+              774,
+              390,
+              372,
+              289
+            ],
+            [
+              6,
+              774,
+              372,
+              310
+            ]
+          ],
+          "poses": {
+            "windup": {
+              "file": "assets/fx/custom/xs16-windup.webp",
+              "width": 0.63355,
+              "height": 0.993485,
+              "left": -0.468355,
+              "tip": [
+                0.003958,
+                -0.321661
+              ],
+              "grip": [
+                -0.046042,
+                -0.301661
+              ]
+            },
+            "strike": {
+              "file": "assets/fx/custom/xs16-strike.webp",
+              "width": 0.745928,
+              "height": 0.941368,
+              "left": -0.565277,
+              "tip": [
+                0.074788,
+                -0.394137
+              ],
+              "grip": [
+                0.024788,
+                -0.374137
+              ]
+            },
+            "follow": {
+              "file": "assets/fx/custom/xs16-follow.webp",
+              "width": 0.571661,
+              "height": 0.965798,
+              "left": -0.418713,
+              "tip": [
+                0.104088,
+                -0.311075
+              ],
+              "grip": [
+                0.054088,
+                -0.291075
+              ]
+            }
+          },
+          "idle": "assets/fx/custom/xs16-idle.webp",
+          "tip": [
+            0.990591,
+            0.21393
+          ],
+          "materialFile": "assets/fx/custom/xs16-atlas.webp",
+          "style": "xs206",
+          "cardId": "xs206",
+          "normal": false,
+          "ultimate": false,
+          "route": "count",
+          "releaseMs": 296,
+          "hitTimes": [
+            723
+          ],
+          "recoveryMs": 546,
+          "mode": "simultaneous",
+          "sky": false,
+          "approach": "cast",
+          "stride": 0.032,
+          "pull": 0.105,
+          "tilt": 0.079,
+          "lift": 0.041,
+          "support": true,
+          "direction": "悬腕听四拍，鼓面先凹再绷，红绸随最后一次抬腕扬起。拍序只由阵法登记。",
+          "sound": "xs206",
+          "line": "擂鼓，起梁！",
+          "optionalFollow": false,
+          "statusOnly": true,
+          "register": "formation16",
+          "mixed": false,
+          "force": 0,
+          "motion": {
+            "arc": 0.15,
+            "contact": 0.36,
+            "ink": "#251529",
+            "shake": false
+          }
+        },
+        "legacyFile": "assets/fx/sequence-v2/skill-batch15.png",
+        "scope": "targets",
+        "layer": "both",
+        "playbackRate": 1,
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 296
+          },
+          {
+            "id": "hit-01",
+            "at": 723
+          },
+          {
+            "id": "recover-start",
+            "at": 813
+          },
+          {
+            "id": "recover-end",
+            "at": 1269
+          }
+        ],
+        "flight": {
+          "motif": "xs206",
+          "colors": [
+            "#ed6138",
+            "#ffe4a3"
+          ],
+          "releaseMs": 296,
+          "recoverMs": 813,
+          "hitMode": "simultaneous",
+          "targetMode": "self",
+          "targetCount": 1,
+          "support": true,
+          "subtitle": "悬腕听四拍，鼓面先凹再绷，红绸随最后一次抬腕扬起。拍序只由阵法登记。",
+          "tuning": {
+            "chargeMs": 296,
+            "travelMs": 517,
+            "recoveryMs": 456,
+            "shake": 0,
+            "flash": 0,
+            "scale": 1,
+            "cutin": false,
+            "particleScale": 0.8
+          }
+        }
+      },
+      {
+        "cardId": "xs206",
+        "skillKey": "xs206-skill-2",
+        "skillName": "抬梁声",
+        "name": "白开鼓",
+        "palette": {
+          "primary": "#ed6138",
+          "accent": "#ffe4a3",
+          "tone": "#251529",
+          "vignette": "#453173"
+        },
+        "variant": "default",
+        "defaultVariant": true,
+        "mode": "action",
+        "slug": "xs206-beam",
+        "hitTimes": [
+          1145
+        ],
+        "baseDuration": 1961,
+        "action": {
+          "cells": [
+            [
+              6,
+              6,
+              372,
+              201
+            ],
+            [
+              390,
+              6,
+              372,
+              352
+            ],
+            [
+              774,
+              6,
+              372,
+              352
+            ],
+            [
+              6,
+              390,
+              372,
+              316
+            ],
+            [
+              390,
+              390,
+              372,
+              226
+            ],
+            [
+              774,
+              390,
+              372,
+              289
+            ],
+            [
+              6,
+              774,
+              372,
+              310
+            ]
+          ],
+          "poses": {
+            "windup": {
+              "file": "assets/fx/custom/xs16-windup.webp",
+              "width": 0.63355,
+              "height": 0.993485,
+              "left": -0.468355,
+              "tip": [
+                0.003958,
+                -0.321661
+              ],
+              "grip": [
+                -0.046042,
+                -0.301661
+              ]
+            },
+            "strike": {
+              "file": "assets/fx/custom/xs16-strike.webp",
+              "width": 0.745928,
+              "height": 0.941368,
+              "left": -0.565277,
+              "tip": [
+                0.074788,
+                -0.394137
+              ],
+              "grip": [
+                0.024788,
+                -0.374137
+              ]
+            },
+            "follow": {
+              "file": "assets/fx/custom/xs16-follow.webp",
+              "width": 0.571661,
+              "height": 0.965798,
+              "left": -0.418713,
+              "tip": [
+                0.104088,
+                -0.311075
+              ],
+              "grip": [
+                0.054088,
+                -0.291075
+              ]
+            }
+          },
+          "idle": "assets/fx/custom/xs16-idle.webp",
+          "tip": [
+            0.990591,
+            0.21393
+          ],
+          "materialFile": "assets/fx/custom/xs16-atlas.webp",
+          "style": "xs206",
+          "cardId": "xs206",
+          "normal": false,
+          "ultimate": true,
+          "route": "beam",
+          "releaseMs": 467,
+          "hitTimes": [
+            1145
+          ],
+          "recoveryMs": 816,
+          "mode": "simultaneous",
+          "sky": false,
+          "approach": "cast",
+          "stride": 0.032,
+          "pull": 0.105,
+          "tilt": 0.079,
+          "lift": 0.041,
+          "support": true,
+          "direction": "两腕沉落，战鼓将一线尘土震起，斗拱把长梁从前排脚下托住，三处余震把红绸抛向梁顶。",
+          "sound": "xs206",
+          "line": "擂鼓，起梁！",
+          "optionalFollow": false,
+          "statusOnly": false,
+          "mixed": false,
+          "voiceFile": "content/cards/xs206/assets/audio/xs16-ultimate.mp3",
+          "force": 0,
+          "motion": {
+            "arc": -0.34,
+            "contact": 0.24,
+            "ink": "#251529",
+            "shake": false
+          }
+        },
+        "legacyFile": "assets/fx/sequence-v2/xs206-skill-2-batch15.png",
+        "scope": "targets",
+        "layer": "both",
+        "playbackRate": 1,
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 467
+          },
+          {
+            "id": "hit-01",
+            "at": 1145
+          },
+          {
+            "id": "recover-start",
+            "at": 1235
+          },
+          {
+            "id": "recover-end",
+            "at": 1961
+          }
+        ],
+        "flight": {
+          "motif": "xs206",
+          "colors": [
+            "#ed6138",
+            "#ffe4a3"
+          ],
+          "releaseMs": 467,
+          "recoverMs": 1235,
+          "hitMode": "simultaneous",
+          "targetMode": "row",
+          "targetCount": 3,
+          "row": "front",
+          "support": true,
+          "subtitle": "两腕沉落，战鼓将一线尘土震起，斗拱把长梁从前排脚下托住，三处余震把红绸抛向梁顶。",
+          "tuning": {
+            "chargeMs": 467,
+            "travelMs": 768,
+            "recoveryMs": 726,
+            "shake": 0,
+            "flash": 0,
+            "scale": 1,
+            "cutin": false,
+            "particleScale": 0.8
+          }
+        }
+      }
+    ]
+  }
 }

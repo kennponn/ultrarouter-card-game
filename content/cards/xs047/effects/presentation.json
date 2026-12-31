@@ -5,14 +5,13 @@
   "skills": {
     "normal": {
       "style": "beam",
-      "label": "乐斜明·普攻",
-      "subtitle": "折束巡光 · 一式起落",
       "colors": [
         "#d8b48f",
         "#f9efdc"
       ],
+      "label": "乐斜明·普攻",
+      "subtitle": "折束巡光 · 一式起落",
       "tuning": {
-        "cutin": false,
         "chargeMs": 300,
         "travelMs": 410,
         "recoveryMs": 550,
@@ -20,7 +19,8 @@
         "particleScale": 0.65,
         "lunge": 0.7,
         "shake": 0.28,
-        "flash": 0.28
+        "flash": 0.28,
+        "cutin": false
       },
       "layers": [
         {
@@ -187,22 +187,22 @@
     },
     "skill": {
       "style": "room",
-      "label": "先灯一步",
-      "subtitle": "门隙折影 · 引势成形",
       "colors": [
-        "#a2b4e0",
-        "#e6eff8"
+        "#E5BC63",
+        "#FFF7D6"
       ],
+      "label": "先灯一步",
+      "subtitle": "悬灯收束，三束斜光先后穿过同一落点",
       "tuning": {
-        "cutin": false,
-        "chargeMs": 680,
-        "travelMs": 650,
-        "recoveryMs": 1000,
+        "chargeMs": 650,
+        "travelMs": 450,
+        "recoveryMs": 720,
         "scale": 1,
-        "particleScale": 1,
+        "particleScale": 0.7,
         "lunge": 0.7,
-        "shake": 0.52,
-        "flash": 0.42
+        "shake": 0.43,
+        "flash": 0.22,
+        "cutin": false
       },
       "layers": [
         {
@@ -385,22 +385,22 @@
     },
     "xs047-skill-2": {
       "style": "beam",
-      "label": "八束巡席",
-      "subtitle": "折束巡光 · 蓄势展开",
       "colors": [
-        "#d8b48f",
-        "#f9efdc"
+        "#E5BC63",
+        "#FFF7D6"
       ],
+      "label": "八束巡席",
+      "subtitle": "八盏灯瓣依次点亮，按战报逐束落向锁定席位",
       "tuning": {
-        "cutin": true,
-        "chargeMs": 1100,
-        "travelMs": 850,
-        "recoveryMs": 1300,
-        "scale": 1.22,
-        "particleScale": 1.35,
+        "chargeMs": 1120,
+        "travelMs": 960,
+        "recoveryMs": 1620,
+        "scale": 1,
+        "particleScale": 0.95,
         "lunge": 0.7,
-        "shake": 0.85,
-        "flash": 0.62
+        "shake": 0.78,
+        "flash": 0.34,
+        "cutin": true
       },
       "layers": [
         {
@@ -615,14 +615,14 @@
     },
     "xs047-skill-3": {
       "style": "impact",
-      "label": "薄光替身",
-      "subtitle": "",
       "colors": [
         "#b39bdc",
         "#fff4db"
       ],
+      "label": "薄光替身",
+      "subtitle": "",
+      "layers": [],
       "tuning": {
-        "cutin": false,
         "chargeMs": 450,
         "travelMs": 270,
         "recoveryMs": 180,
@@ -630,20 +630,20 @@
         "particleScale": 1,
         "lunge": 1,
         "shake": 0.65,
-        "flash": 0.85
-      },
-      "layers": []
+        "flash": 0.85,
+        "cutin": false
+      }
     },
     "xs047-skill-4": {
       "style": "impact",
-      "label": "暗席报幕",
-      "subtitle": "",
       "colors": [
         "#b39bdc",
         "#fff4db"
       ],
+      "label": "暗席报幕",
+      "subtitle": "",
+      "layers": [],
       "tuning": {
-        "cutin": false,
         "chargeMs": 450,
         "travelMs": 270,
         "recoveryMs": 180,
@@ -651,9 +651,9 @@
         "particleScale": 1,
         "lunge": 1,
         "shake": 0.65,
-        "flash": 0.85
-      },
-      "layers": []
+        "flash": 0.85,
+        "cutin": false
+      }
     }
   }
 }

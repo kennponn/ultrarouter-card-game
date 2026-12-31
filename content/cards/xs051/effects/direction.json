@@ -16,7 +16,32 @@
     "vignette": "#342861",
     "envTheme": "abyss"
   },
-  "skills": {
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png",
+    "assets/fx/custom/xs03-materials.webp",
+    "assets/battle/windup.webp",
+    "assets/battle/strike.webp",
+    "assets/battle/follow.webp"
+  ],
+  "status": "review",
+  "reconstructionBatch": "xs-fx-batch03",
+  "gesture": "双袖交叠压胸后侧展，披风跟开，退腕合袖",
+  "materials": "鸦翼、空盔、裂帛、黑羽",
+  "materialFile": "assets/fx/custom/xs03-materials.webp",
+  "atlas": "effects/xs03-atlas.json",
+  "environment": "#190f31",
+  "exclusions": [
+    "圆球投掷、统一白闪、几何替图",
+    "描绘未发生的状态或伤害",
+    "遮挡名字、血条和跳字"
+  ],
+  "sourceFrames": [
+    "assets/fx/custom/xs03-plate.png",
+    "assets/fx/custom/xs03-figures.png"
+  ],
+  "previousSkills": {
     "skill": {
       "skillKey": "skill",
       "skillName": "空席起影",
@@ -44,10 +69,495 @@
       "scope": "shared"
     }
   },
-  "assets": [
-    "assets/fx/custom/cast-seal.png",
-    "assets/fx/custom/skill-impact.png",
-    "assets/fx/custom/ult-impact.png"
-  ],
-  "status": "in_progress"
+  "skills": {
+    "normal": {
+      "skillKey": "normal",
+      "skillName": "燕差池·普攻",
+      "skillText": "造成 100% 特攻 特殊伤害，获得 35 怒气。",
+      "declaredTarget": "常规单体",
+      "previewTarget": "enemy",
+      "events": "同 UID 同拍合并光效，保留每条结算。状态由公共池按快照维护",
+      "visualDirection": "袖缝放出一片黑羽，羽尖侧切，斜向飘落",
+      "actionTrack": {
+        "cardId": "xs051",
+        "style": "rook",
+        "route": "quill",
+        "normal": true,
+        "ultimate": false,
+        "releaseMs": 153,
+        "hitTimes": [
+          366
+        ],
+        "recoveryMs": 387,
+        "stride": 0.052,
+        "lift": 0.04,
+        "force": 0.42,
+        "mode": "simultaneous",
+        "direction": "袖缝放出一片黑羽，羽尖侧切，斜向飘落",
+        "materialFile": "assets/fx/custom/xs03-materials.webp",
+        "ink": "#190f31",
+        "poses": {
+          "windup": {
+            "file": "assets/battle/windup.webp",
+            "height": 0.95544,
+            "width": 0.42923,
+            "left": -0.26295,
+            "tip": [
+              0.14484,
+              -0.40073
+            ]
+          },
+          "strike": {
+            "file": "assets/battle/strike.webp",
+            "height": 0.96474,
+            "width": 0.58474,
+            "left": -0.33883,
+            "tip": [
+              0.22088,
+              -0.53216
+            ]
+          },
+          "follow": {
+            "file": "assets/battle/follow.webp",
+            "height": 0.96402,
+            "width": 0.41168,
+            "left": -0.25169,
+            "tip": [
+              0.13921,
+              -0.40714
+            ]
+          }
+        },
+        "cells": [
+          [
+            7,
+            7,
+            370,
+            197
+          ],
+          [
+            391,
+            7,
+            356,
+            370
+          ],
+          [
+            7,
+            391,
+            299,
+            370
+          ],
+          [
+            391,
+            391,
+            366,
+            370
+          ]
+        ],
+        "edges": [
+          [
+            0.0919,
+            0.9797,
+            0.9892,
+            0.2487
+          ],
+          [
+            0.5787,
+            0.9892,
+            0.9888,
+            0.6932
+          ],
+          [
+            0.3645,
+            0.9892,
+            0.9866,
+            0.7946
+          ],
+          [
+            0.0246,
+            0.9865,
+            0.9836,
+            0.0324
+          ]
+        ],
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 153
+          },
+          {
+            "id": "hit-01",
+            "at": 366
+          },
+          {
+            "id": "recover-start",
+            "at": 456
+          },
+          {
+            "id": "recover-end",
+            "at": 753
+          }
+        ]
+      },
+      "durationMs": 753,
+      "hitTimes": [
+        366
+      ],
+      "flight": {
+        "motif": "rook",
+        "colors": [
+          "#ad74ff",
+          "#f0bfff"
+        ],
+        "hitMode": "simultaneous",
+        "releaseMs": 153,
+        "recoverMs": 456,
+        "targetMode": "enemy",
+        "row": null,
+        "diagonal": false,
+        "support": false,
+        "subtitle": "袖缝放出一片黑羽，羽尖侧切，斜向飘落",
+        "tuning": {
+          "chargeMs": 153,
+          "travelMs": 303,
+          "recoveryMs": 297,
+          "scale": 1,
+          "shake": 0,
+          "flash": 0.12,
+          "cutin": false,
+          "particleScale": 0.78
+        }
+      }
+    },
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "空席起影",
+      "skillText": "召唤影兵 3 回合，继承 25% 最大生命、60% 物攻，每轮末以 80% 打敌前排最低生命者；影兵消失时，对敌方最低生命者造成 30% 特攻。 【星工重构】空席起影召唤影兵并激活「星工天网」火网无视嘲讽点杀最高攻！",
+      "declaredTarget": "侧翼召唤",
+      "previewTarget": "row",
+      "events": "同 UID 同拍合并光效，保留每条结算。状态由公共池按快照维护",
+      "visualDirection": "侧翼空盔从衣影中升起，羽刃分袭实际前排，盔甲散成烟帛",
+      "actionTrack": {
+        "cardId": "xs051",
+        "style": "rook",
+        "route": "wake",
+        "normal": false,
+        "ultimate": false,
+        "releaseMs": 271,
+        "hitTimes": [
+          638
+        ],
+        "recoveryMs": 548,
+        "stride": 0.098,
+        "lift": 0.072,
+        "force": 0.74,
+        "mode": "simultaneous",
+        "direction": "侧翼空盔从衣影中升起，羽刃分袭实际前排，盔甲散成烟帛",
+        "materialFile": "assets/fx/custom/xs03-materials.webp",
+        "ink": "#190f31",
+        "poses": {
+          "windup": {
+            "file": "assets/battle/windup.webp",
+            "height": 0.95544,
+            "width": 0.42923,
+            "left": -0.26295,
+            "tip": [
+              0.14484,
+              -0.40073
+            ]
+          },
+          "strike": {
+            "file": "assets/battle/strike.webp",
+            "height": 0.96474,
+            "width": 0.58474,
+            "left": -0.33883,
+            "tip": [
+              0.22088,
+              -0.53216
+            ]
+          },
+          "follow": {
+            "file": "assets/battle/follow.webp",
+            "height": 0.96402,
+            "width": 0.41168,
+            "left": -0.25169,
+            "tip": [
+              0.13921,
+              -0.40714
+            ]
+          }
+        },
+        "cells": [
+          [
+            7,
+            7,
+            370,
+            197
+          ],
+          [
+            391,
+            7,
+            356,
+            370
+          ],
+          [
+            7,
+            391,
+            299,
+            370
+          ],
+          [
+            391,
+            391,
+            366,
+            370
+          ]
+        ],
+        "edges": [
+          [
+            0.0919,
+            0.9797,
+            0.9892,
+            0.2487
+          ],
+          [
+            0.5787,
+            0.9892,
+            0.9888,
+            0.6932
+          ],
+          [
+            0.3645,
+            0.9892,
+            0.9866,
+            0.7946
+          ],
+          [
+            0.0246,
+            0.9865,
+            0.9836,
+            0.0324
+          ]
+        ],
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 271
+          },
+          {
+            "id": "hit-01",
+            "at": 638
+          },
+          {
+            "id": "recover-start",
+            "at": 728
+          },
+          {
+            "id": "recover-end",
+            "at": 1186
+          }
+        ]
+      },
+      "durationMs": 1186,
+      "hitTimes": [
+        638
+      ],
+      "flight": {
+        "motif": "rook",
+        "colors": [
+          "#ad74ff",
+          "#f0bfff"
+        ],
+        "hitMode": "simultaneous",
+        "releaseMs": 271,
+        "recoverMs": 728,
+        "targetMode": "row",
+        "row": "front",
+        "diagonal": false,
+        "support": false,
+        "subtitle": "侧翼空盔从衣影中升起，羽刃分袭实际前排，盔甲散成烟帛",
+        "tuning": {
+          "chargeMs": 271,
+          "travelMs": 457,
+          "recoveryMs": 458,
+          "scale": 1,
+          "shake": 0,
+          "flash": 0.12,
+          "cutin": false,
+          "particleScale": 0.78
+        }
+      }
+    },
+    "ultimate": {
+      "skillKey": "xs051-skill-2",
+      "skillName": "合影压台",
+      "skillText": "消耗最多 2 只己方影兵，每只 +1 层战意；全体 150% 物攻，每只被消耗的影兵追 60%。 【星工重构】合影压台万影齐射碎盾65%穿盾真伤，星墙与极限核瞬间蒸发！",
+      "declaredTarget": "自身及敌方全体",
+      "previewTarget": "allEnemies",
+      "events": "同 UID 同拍合并光效，保留每条结算。状态由公共池按快照维护",
+      "visualDirection": "空盔在两翼张开，层羽反扣合袭，落羽慢于裂帛",
+      "actionTrack": {
+        "cardId": "xs051",
+        "style": "rook",
+        "route": "wings",
+        "normal": false,
+        "ultimate": true,
+        "releaseMs": 350,
+        "hitTimes": [
+          823
+        ],
+        "recoveryMs": 672,
+        "stride": 0.14,
+        "lift": 0.095,
+        "force": 1.03,
+        "mode": "simultaneous",
+        "direction": "空盔在两翼张开，层羽反扣合袭，落羽慢于裂帛",
+        "materialFile": "assets/fx/custom/xs03-materials.webp",
+        "ink": "#190f31",
+        "poses": {
+          "windup": {
+            "file": "assets/battle/windup.webp",
+            "height": 0.95544,
+            "width": 0.42923,
+            "left": -0.26295,
+            "tip": [
+              0.14484,
+              -0.40073
+            ]
+          },
+          "strike": {
+            "file": "assets/battle/strike.webp",
+            "height": 0.96474,
+            "width": 0.58474,
+            "left": -0.33883,
+            "tip": [
+              0.22088,
+              -0.53216
+            ]
+          },
+          "follow": {
+            "file": "assets/battle/follow.webp",
+            "height": 0.96402,
+            "width": 0.41168,
+            "left": -0.25169,
+            "tip": [
+              0.13921,
+              -0.40714
+            ]
+          }
+        },
+        "cells": [
+          [
+            7,
+            7,
+            370,
+            197
+          ],
+          [
+            391,
+            7,
+            356,
+            370
+          ],
+          [
+            7,
+            391,
+            299,
+            370
+          ],
+          [
+            391,
+            391,
+            366,
+            370
+          ]
+        ],
+        "edges": [
+          [
+            0.0919,
+            0.9797,
+            0.9892,
+            0.2487
+          ],
+          [
+            0.5787,
+            0.9892,
+            0.9888,
+            0.6932
+          ],
+          [
+            0.3645,
+            0.9892,
+            0.9866,
+            0.7946
+          ],
+          [
+            0.0246,
+            0.9865,
+            0.9836,
+            0.0324
+          ]
+        ],
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 350
+          },
+          {
+            "id": "hit-01",
+            "at": 823
+          },
+          {
+            "id": "recover-start",
+            "at": 913
+          },
+          {
+            "id": "recover-end",
+            "at": 1495
+          }
+        ]
+      },
+      "durationMs": 1495,
+      "hitTimes": [
+        823
+      ],
+      "flight": {
+        "motif": "rook",
+        "colors": [
+          "#ad74ff",
+          "#f0bfff"
+        ],
+        "hitMode": "simultaneous",
+        "releaseMs": 350,
+        "recoverMs": 913,
+        "targetMode": "allEnemies",
+        "row": null,
+        "diagonal": false,
+        "support": false,
+        "subtitle": "空盔在两翼张开，层羽反扣合袭，落羽慢于裂帛",
+        "tuning": {
+          "chargeMs": 350,
+          "travelMs": 563,
+          "recoveryMs": 582,
+          "scale": 1,
+          "shake": 0,
+          "flash": 0.12,
+          "cutin": false,
+          "particleScale": 0.78
+        }
+      }
+    }
+  }
 }

@@ -49,5 +49,82 @@
     "assets/fx/custom/skill-impact.png",
     "assets/fx/custom/ult-impact.png"
   ],
-  "status": "in_progress"
+  "status": "in_progress",
+  "batch08": {
+    "group": "回归覆盖",
+    "cardId": "xs073",
+    "name": "韩熨山",
+    "element": "steel",
+    "role": "tank",
+    "rarity": "SR",
+    "actions": [
+      {
+        "key": "normal",
+        "skillName": "韩熨山·普攻",
+        "route": "knock",
+        "style": "bellClamp",
+        "direction": "沉肩，肘甲短撞。",
+        "releaseMs": 137,
+        "hitTimes": [
+          375
+        ],
+        "optionalFollow": false,
+        "baseDuration": 742,
+        "materialFile": "assets/fx/custom/xs08-atlas.webp",
+        "target": "enemy",
+        "rule": "one p100",
+        "label": "常规单体"
+      },
+      {
+        "key": "skill",
+        "skillName": "白肘碎壳",
+        "route": "elbow",
+        "style": "bellClamp",
+        "direction": "弓步顶肘，震碎钟壳。",
+        "releaseMs": 235,
+        "hitTimes": [
+          574
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1057,
+        "materialFile": "assets/fx/custom/xs08-atlas.webp",
+        "target": "enemy",
+        "rule": "one strip p210",
+        "label": "常规单体"
+      },
+      {
+        "key": "xs073-skill-2",
+        "skillName": "哑片",
+        "route": "mute",
+        "style": "bellClamp",
+        "direction": "两侧钟钳对扣，在同列各自止住，链扣坠地。",
+        "releaseMs": 319,
+        "hitTimes": [
+          842
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1444,
+        "materialFile": "assets/fx/custom/xs08-atlas.webp",
+        "target": "column",
+        "rule": "col p220 bind65 echo",
+        "label": "敌方一列"
+      }
+    ],
+    "spoken": "给我，静！",
+    "material": "iron",
+    "palette": {
+      "primary": "#7EA3C9",
+      "accent": "#FFE08A",
+      "tone": "#172330",
+      "vignette": "#2E455E"
+    }
+  },
+  "zenith08": {
+    "mode": "fxReview=08",
+    "config": "zenith08.json",
+    "art": "zenith-art.json",
+    "script": "fx/zenith08.js",
+    "prompts": "prompts.md",
+    "qa": "qa.md"
+  }
 }

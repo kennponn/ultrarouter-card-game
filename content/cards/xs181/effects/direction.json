@@ -49,5 +49,83 @@
     "assets/fx/custom/skill-impact.png",
     "assets/fx/custom/ult-impact.png"
   ],
-  "status": "in_progress"
+  "status": "in_progress",
+  "batch13": {
+    "group": "机制代表",
+    "cardId": "xs181",
+    "name": "连芍",
+    "element": "dark",
+    "role": "support",
+    "rarity": "SSR",
+    "actions": [
+      {
+        "key": "normal",
+        "skillName": "连芍·普攻",
+        "route": "hairpin",
+        "style": "xs181",
+        "direction": "抽簪侧挑，玉锋从袖底透出。",
+        "releaseMs": 137,
+        "hitTimes": [
+          389
+        ],
+        "optionalFollow": false,
+        "baseDuration": 733,
+        "materialFile": "assets/fx/custom/xs13-atlas.webp",
+        "target": "enemy",
+        "statusOnly": false,
+        "support": false,
+        "rule": "one m100",
+        "label": "常规单体"
+      },
+      {
+        "key": "skill",
+        "skillName": "借现壁",
+        "route": "tear",
+        "style": "xs181",
+        "direction": "玉簪托起一滴珠泪，落在伤者掌心，瓷面沿肩展开。",
+        "releaseMs": 259,
+        "hitTimes": [
+          692
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1207,
+        "materialFile": "assets/fx/custom/xs13-atlas.webp",
+        "target": "ally",
+        "statusOnly": false,
+        "support": true,
+        "rule": "patient heal160 shield140 wall",
+        "label": "一个已经有未用护壁的己方格"
+      },
+      {
+        "key": "xs181-skill-2",
+        "skillName": "递假面",
+        "route": "shelter",
+        "style": "xs181",
+        "direction": "六面白瓷从脚边侧转，琉璃如花瓣相接。珠泪叩到瓷面才碎，金色水纹向内收拢。",
+        "releaseMs": 405,
+        "hitTimes": [
+          1069
+        ],
+        "optionalFollow": false,
+        "voiceFile": "content/cards/xs181/assets/audio/xs13-ultimate.mp3",
+        "baseDuration": 1837,
+        "materialFile": "assets/fx/custom/xs13-atlas.webp",
+        "target": "team",
+        "statusOnly": false,
+        "support": true,
+        "rule": "team heal140 shield125 wall",
+        "label": "镜记中的现壁"
+      }
+    ],
+    "spoken": "这一面，我来！",
+    "recordedLine": "随我，回春！",
+    "voiceFile": "content/cards/xs181/assets/audio/xs13-ultimate.mp3",
+    "material": "mask",
+    "palette": {
+      "primary": "#6ee6f6",
+      "accent": "#ffe9a9",
+      "tone": "#132a42",
+      "vignette": "#40275E"
+    }
+  }
 }

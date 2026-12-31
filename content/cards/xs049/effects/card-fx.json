@@ -8,12 +8,10 @@
       "skillName": "压侧一线",
       "variant": "plain",
       "defaultVariant": true,
-      "mode": "sheet",
+      "mode": "choreography",
       "slug": "xs049-skill-plain",
-      "file": "assets/fx/sequence-v2/skill-batch03.png",
-      "columns": 6,
-      "rows": 4,
-      "frames": 24,
+      "file": "assets/fx/custom/strike28.webp",
+      "frames": 78,
       "mood": "normal",
       "subPalette": "earth_meteor_amber",
       "palette": {
@@ -22,31 +20,59 @@
         "tone": "#232B52",
         "vignette": "#384B8C"
       },
-      "env": {
-        "theme": "starfield",
-        "tone": "#232B52",
-        "vignette": "#384B8C",
-        "rim": "#E7B96B",
-        "accent": "#FFF1C9",
-        "intensity": 0.85,
-        "motes": 24,
-        "groundPool": true,
-        "shatterOnUlt": false,
-        "hitStopOnUlt": false
-      },
-      "baseDuration": 2500,
+      "baseDuration": 1300,
       "hitTimes": [
-        1250
+        770
       ],
       "playbackRate": 1,
-      "scope": "targets",
-      "sizeFactor": 0.72,
-      "layer": "both",
-      "blend": "normal",
-      "anchor": {
-        "x": 0.5,
-        "y": 0.72
-      }
+      "timeScale": 1,
+      "choreography": {
+        "kind": "strike28",
+        "gesture": "storm"
+      },
+      "flight": {
+        "releaseMs": 277,
+        "recoverMs": 880,
+        "hitMode": "perTarget",
+        "targetMode": "column",
+        "support": false,
+        "row": "front",
+        "diagonal": false,
+        "targetCount": 2,
+        "colors": [
+          "#D8A657",
+          "#FFF1C9"
+        ],
+        "subtitle": "横锤牵索压住一列",
+        "sound": "cast",
+        "tuning": {
+          "chargeMs": 277,
+          "travelMs": 603,
+          "recoveryMs": 420
+        }
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 277
+        },
+        {
+          "id": "hit-01",
+          "at": 770
+        },
+        {
+          "id": "recover-start",
+          "at": 880
+        },
+        {
+          "id": "recover-end",
+          "at": 1300
+        }
+      ]
     },
     {
       "name": "莫垂星",
@@ -54,12 +80,10 @@
       "skillName": "压侧一线",
       "variant": "weighted",
       "defaultVariant": false,
-      "mode": "sheet",
+      "mode": "choreography",
       "slug": "xs049-skill-weighted",
-      "file": "assets/fx/sequence-v2/skill-batch03.png",
-      "columns": 6,
-      "rows": 4,
-      "frames": 24,
+      "file": "assets/fx/custom/strike28.webp",
+      "frames": 78,
       "mood": "normal",
       "subPalette": "earth_meteor_amber",
       "palette": {
@@ -68,31 +92,59 @@
         "tone": "#232B52",
         "vignette": "#384B8C"
       },
-      "env": {
-        "theme": "starfield",
-        "tone": "#232B52",
-        "vignette": "#384B8C",
-        "rim": "#E7B96B",
-        "accent": "#FFF1C9",
-        "intensity": 0.85,
-        "motes": 24,
-        "groundPool": true,
-        "shatterOnUlt": false,
-        "hitStopOnUlt": false
-      },
-      "baseDuration": 2500,
+      "baseDuration": 1300,
       "hitTimes": [
-        1250
+        770
       ],
       "playbackRate": 1,
-      "scope": "targets",
-      "sizeFactor": 0.72,
-      "layer": "both",
-      "blend": "normal",
-      "anchor": {
-        "x": 0.5,
-        "y": 0.72
-      }
+      "timeScale": 1,
+      "choreography": {
+        "kind": "strike28",
+        "gesture": "storm"
+      },
+      "flight": {
+        "releaseMs": 277,
+        "recoverMs": 880,
+        "hitMode": "perTarget",
+        "targetMode": "column",
+        "support": false,
+        "row": "front",
+        "diagonal": false,
+        "targetCount": 2,
+        "colors": [
+          "#D8A657",
+          "#FFF1C9"
+        ],
+        "subtitle": "横锤牵索压住一列",
+        "sound": "cast",
+        "tuning": {
+          "chargeMs": 277,
+          "travelMs": 603,
+          "recoveryMs": 420
+        }
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 277
+        },
+        {
+          "id": "hit-01",
+          "at": 770
+        },
+        {
+          "id": "recover-start",
+          "at": 880
+        },
+        {
+          "id": "recover-end",
+          "at": 1300
+        }
+      ]
     },
     {
       "name": "莫垂星",
@@ -100,12 +152,10 @@
       "skillName": "压侧一线",
       "variant": "default",
       "defaultVariant": false,
-      "mode": "sheet",
+      "mode": "choreography",
       "slug": "xs049-skill-default",
-      "file": "assets/fx/sequence-v2/skill-batch03.png",
-      "columns": 6,
-      "rows": 4,
-      "frames": 24,
+      "file": "assets/fx/custom/strike28.webp",
+      "frames": 78,
       "mood": "normal",
       "subPalette": "earth_meteor_amber",
       "palette": {
@@ -114,31 +164,59 @@
         "tone": "#232B52",
         "vignette": "#384B8C"
       },
-      "env": {
-        "theme": "starfield",
-        "tone": "#232B52",
-        "vignette": "#384B8C",
-        "rim": "#E7B96B",
-        "accent": "#FFF1C9",
-        "intensity": 0.85,
-        "motes": 24,
-        "groundPool": true,
-        "shatterOnUlt": false,
-        "hitStopOnUlt": false
-      },
-      "baseDuration": 2500,
+      "baseDuration": 1300,
       "hitTimes": [
-        1250
+        770
       ],
       "playbackRate": 1,
-      "scope": "targets",
-      "sizeFactor": 0.72,
-      "layer": "both",
-      "blend": "normal",
-      "anchor": {
-        "x": 0.5,
-        "y": 0.72
-      }
+      "timeScale": 1,
+      "choreography": {
+        "kind": "strike28",
+        "gesture": "storm"
+      },
+      "flight": {
+        "releaseMs": 277,
+        "recoverMs": 880,
+        "hitMode": "perTarget",
+        "targetMode": "column",
+        "support": false,
+        "row": "front",
+        "diagonal": false,
+        "targetCount": 2,
+        "colors": [
+          "#D8A657",
+          "#FFF1C9"
+        ],
+        "subtitle": "横锤牵索压住一列",
+        "sound": "cast",
+        "tuning": {
+          "chargeMs": 277,
+          "travelMs": 603,
+          "recoveryMs": 420
+        }
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 277
+        },
+        {
+          "id": "hit-01",
+          "at": 770
+        },
+        {
+          "id": "recover-start",
+          "at": 880
+        },
+        {
+          "id": "recover-end",
+          "at": 1300
+        }
+      ]
     },
     {
       "name": "莫垂星",
@@ -146,12 +224,10 @@
       "skillName": "收穹落石",
       "variant": "meteor",
       "defaultVariant": true,
-      "mode": "sheet",
+      "mode": "choreography",
       "slug": "xs049-ult-meteor",
-      "file": "assets/fx/sequence-v2/xs049-skill-2-batch03.png",
-      "columns": 8,
-      "rows": 8,
-      "frames": 64,
+      "file": "assets/fx/custom/strike28.webp",
+      "frames": 130,
       "mood": "rage",
       "subPalette": "earth_meteor_amber",
       "palette": {
@@ -160,31 +236,59 @@
         "tone": "#232B52",
         "vignette": "#384B8C"
       },
-      "env": {
-        "theme": "starfield",
-        "tone": "#232B52",
-        "vignette": "#384B8C",
-        "rim": "#E7B96B",
-        "accent": "#FFF1C9",
-        "intensity": 1.12,
-        "motes": 38,
-        "groundPool": true,
-        "shatterOnUlt": true,
-        "hitStopOnUlt": true
-      },
-      "baseDuration": 4000,
+      "baseDuration": 2160,
       "hitTimes": [
-        2100
+        1530
       ],
       "playbackRate": 1,
-      "scope": "shared",
-      "sizeFactor": 0.56,
-      "layer": "both",
-      "blend": "normal",
-      "anchor": {
-        "x": 0.5,
-        "y": 0.72
-      }
+      "timeScale": 1,
+      "choreography": {
+        "kind": "strike28",
+        "gesture": "storm"
+      },
+      "flight": {
+        "releaseMs": 643,
+        "recoverMs": 1640,
+        "hitMode": "perTarget",
+        "targetMode": "allEnemies",
+        "support": false,
+        "row": "front",
+        "diagonal": false,
+        "targetCount": 6,
+        "colors": [
+          "#D8A657",
+          "#FFF1C9"
+        ],
+        "subtitle": "陨铁先升后坠",
+        "sound": "cast",
+        "tuning": {
+          "chargeMs": 643,
+          "travelMs": 997,
+          "recoveryMs": 520
+        }
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 643
+        },
+        {
+          "id": "hit-01",
+          "at": 1530
+        },
+        {
+          "id": "recover-start",
+          "at": 1640
+        },
+        {
+          "id": "recover-end",
+          "at": 2160
+        }
+      ]
     },
     {
       "name": "莫垂星",
@@ -192,12 +296,10 @@
       "skillName": "收穹落石",
       "variant": "window",
       "defaultVariant": false,
-      "mode": "sheet",
+      "mode": "choreography",
       "slug": "xs049-ult-window",
-      "file": "assets/fx/sequence-v2/xs049-skill-2-batch03.png",
-      "columns": 8,
-      "rows": 8,
-      "frames": 64,
+      "file": "assets/fx/custom/strike28.webp",
+      "frames": 130,
       "mood": "rage",
       "subPalette": "earth_meteor_amber",
       "palette": {
@@ -206,31 +308,59 @@
         "tone": "#232B52",
         "vignette": "#384B8C"
       },
-      "env": {
-        "theme": "starfield",
-        "tone": "#232B52",
-        "vignette": "#384B8C",
-        "rim": "#E7B96B",
-        "accent": "#FFF1C9",
-        "intensity": 1.12,
-        "motes": 38,
-        "groundPool": true,
-        "shatterOnUlt": true,
-        "hitStopOnUlt": true
-      },
-      "baseDuration": 4000,
+      "baseDuration": 2160,
       "hitTimes": [
-        2100
+        1530
       ],
       "playbackRate": 1,
-      "scope": "shared",
-      "sizeFactor": 0.56,
-      "layer": "both",
-      "blend": "normal",
-      "anchor": {
-        "x": 0.5,
-        "y": 0.72
-      }
+      "timeScale": 1,
+      "choreography": {
+        "kind": "strike28",
+        "gesture": "storm"
+      },
+      "flight": {
+        "releaseMs": 643,
+        "recoverMs": 1640,
+        "hitMode": "perTarget",
+        "targetMode": "allEnemies",
+        "support": false,
+        "row": "front",
+        "diagonal": false,
+        "targetCount": 6,
+        "colors": [
+          "#D8A657",
+          "#FFF1C9"
+        ],
+        "subtitle": "陨铁先升后坠",
+        "sound": "cast",
+        "tuning": {
+          "chargeMs": 643,
+          "travelMs": 997,
+          "recoveryMs": 520
+        }
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 643
+        },
+        {
+          "id": "hit-01",
+          "at": 1530
+        },
+        {
+          "id": "recover-start",
+          "at": 1640
+        },
+        {
+          "id": "recover-end",
+          "at": 2160
+        }
+      ]
     },
     {
       "name": "莫垂星",
@@ -238,12 +368,10 @@
       "skillName": "收穹落石",
       "variant": "default",
       "defaultVariant": false,
-      "mode": "sheet",
+      "mode": "choreography",
       "slug": "xs049-ult-default",
-      "file": "assets/fx/sequence-v2/xs049-skill-2-batch03.png",
-      "columns": 8,
-      "rows": 8,
-      "frames": 64,
+      "file": "assets/fx/custom/strike28.webp",
+      "frames": 130,
       "mood": "rage",
       "subPalette": "earth_meteor_amber",
       "palette": {
@@ -252,31 +380,59 @@
         "tone": "#232B52",
         "vignette": "#384B8C"
       },
-      "env": {
-        "theme": "starfield",
-        "tone": "#232B52",
-        "vignette": "#384B8C",
-        "rim": "#E7B96B",
-        "accent": "#FFF1C9",
-        "intensity": 1.12,
-        "motes": 38,
-        "groundPool": true,
-        "shatterOnUlt": true,
-        "hitStopOnUlt": true
-      },
-      "baseDuration": 4000,
+      "baseDuration": 2160,
       "hitTimes": [
-        2100
+        1530
       ],
       "playbackRate": 1,
-      "scope": "shared",
-      "sizeFactor": 0.56,
-      "layer": "both",
-      "blend": "normal",
-      "anchor": {
-        "x": 0.5,
-        "y": 0.72
-      }
+      "timeScale": 1,
+      "choreography": {
+        "kind": "strike28",
+        "gesture": "storm"
+      },
+      "flight": {
+        "releaseMs": 643,
+        "recoverMs": 1640,
+        "hitMode": "perTarget",
+        "targetMode": "allEnemies",
+        "support": false,
+        "row": "front",
+        "diagonal": false,
+        "targetCount": 6,
+        "colors": [
+          "#D8A657",
+          "#FFF1C9"
+        ],
+        "subtitle": "陨铁先升后坠",
+        "sound": "cast",
+        "tuning": {
+          "chargeMs": 643,
+          "travelMs": 997,
+          "recoveryMs": 520
+        }
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 643
+        },
+        {
+          "id": "hit-01",
+          "at": 1530
+        },
+        {
+          "id": "recover-start",
+          "at": 1640
+        },
+        {
+          "id": "recover-end",
+          "at": 2160
+        }
+      ]
     }
   ]
 }

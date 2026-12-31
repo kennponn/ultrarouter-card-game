@@ -94,5 +94,164 @@
         "y": 0.72
       }
     }
-  ]
+  ],
+  "batch14": {
+    "mode": "fxReview=14",
+    "script": "fx/batch14-action.js",
+    "art": {
+      "cells": [
+        [
+          6,
+          6,
+          372,
+          199
+        ],
+        [
+          390,
+          6,
+          353,
+          372
+        ],
+        [
+          774,
+          6,
+          371,
+          372
+        ],
+        [
+          6,
+          390,
+          372,
+          338
+        ],
+        [
+          390,
+          390,
+          372,
+          272
+        ],
+        [
+          774,
+          390,
+          372,
+          306
+        ],
+        [
+          6,
+          774,
+          372,
+          350
+        ]
+      ],
+      "poses": {
+        "windup": {
+          "file": "assets/fx/custom/xs14-windup.webp",
+          "width": 0.601626,
+          "height": 1.022358,
+          "left": -0.28748,
+          "tip": [
+            0.19626,
+            -0.445122
+          ],
+          "grip": [
+            0.14626,
+            -0.425122
+          ]
+        },
+        "strike": {
+          "file": "assets/fx/custom/xs14-strike.webp",
+          "width": 0.768293,
+          "height": 1.028455,
+          "left": -0.319146,
+          "tip": [
+            0.410528,
+            -0.808943
+          ],
+          "grip": [
+            0.360528,
+            -0.788943
+          ]
+        },
+        "follow": {
+          "file": "assets/fx/custom/xs14-follow.webp",
+          "width": 0.597561,
+          "height": 1.006098,
+          "left": -0.357114,
+          "tip": [
+            0.193699,
+            -0.427846
+          ],
+          "grip": [
+            0.143699,
+            -0.407846
+          ]
+        }
+      },
+      "idle": "assets/fx/custom/xs14-idle.webp",
+      "tip": [
+        0.990591,
+        0.223618
+      ],
+      "materialFile": "assets/fx/custom/xs14-atlas.webp"
+    },
+    "actions": [
+      {
+        "key": "normal",
+        "skillName": "苏晴伞·普攻",
+        "route": "ferrule",
+        "style": "xs253",
+        "direction": "一送伞尖，伞绸卷起细小雨珠。",
+        "releaseMs": 132,
+        "hitTimes": [
+          379
+        ],
+        "optionalFollow": false,
+        "baseDuration": 700,
+        "materialFile": "assets/fx/custom/xs14-atlas.webp",
+        "target": "enemy",
+        "statusOnly": false,
+        "support": false,
+        "rule": "常规单体",
+        "label": "常规单体"
+      },
+      {
+        "key": "skill",
+        "skillName": "一日晴",
+        "route": "clear",
+        "style": "xs253",
+        "direction": "挑开伞面，一束晴光从伞骨之间斜落，雨滴从下缘滑走。",
+        "releaseMs": 266,
+        "hitTimes": [
+          727
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1218,
+        "materialFile": "assets/fx/custom/xs14-atlas.webp",
+        "target": "ally",
+        "statusOnly": false,
+        "support": true,
+        "rule": "全场天候",
+        "label": "全场天候"
+      },
+      {
+        "key": "xs253-skill-2",
+        "skillName": "万里无云·破壁晴穹",
+        "route": "fulgur",
+        "style": "xs253",
+        "direction": "伞骨撑开，积雨云从中间裂出一道白昼。先导电弧由高处垂下，六道主雷同拍贯地，低处云墙随后翻起。",
+        "releaseMs": 434,
+        "hitTimes": [
+          1156
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1975,
+        "materialFile": "assets/fx/custom/xs14-atlas.webp",
+        "target": "allEnemies",
+        "statusOnly": false,
+        "support": false,
+        "rule": "敌方全体/己方全阵",
+        "label": "敌方全体/己方全阵"
+      }
+    ]
+  }
 }

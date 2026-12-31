@@ -16,7 +16,32 @@
     "vignette": "#36465C",
     "envTheme": "chrono_sand"
   },
-  "skills": {
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png",
+    "assets/fx/custom/xs03-materials.webp",
+    "assets/battle/windup.webp",
+    "assets/battle/strike.webp",
+    "assets/battle/follow.webp"
+  ],
+  "status": "review",
+  "reconstructionBatch": "xs-fx-batch03",
+  "gesture": "后足绷弦，肩带肘外展，指尖短促拨出，余指回勾",
+  "materials": "骨音刃、琴桥、断弦、拨片",
+  "materialFile": "assets/fx/custom/xs03-materials.webp",
+  "atlas": "effects/xs03-atlas.json",
+  "environment": "#131836",
+  "exclusions": [
+    "圆球投掷、统一白闪、几何替图",
+    "描绘未发生的状态或伤害",
+    "遮挡名字、血条和跳字"
+  ],
+  "sourceFrames": [
+    "assets/fx/custom/xs03-plate.png",
+    "assets/fx/custom/xs03-pluck.png"
+  ],
+  "previousSkills": {
     "skill": {
       "skillKey": "skill",
       "skillName": "骨弦",
@@ -44,10 +69,507 @@
       "scope": "shared"
     }
   },
-  "assets": [
-    "assets/fx/custom/cast-seal.png",
-    "assets/fx/custom/skill-impact.png",
-    "assets/fx/custom/ult-impact.png"
-  ],
-  "status": "in_progress"
+  "skills": {
+    "normal": {
+      "skillKey": "normal",
+      "skillName": "厉闻笙·普攻",
+      "skillText": "造成 100% 特攻 特殊伤害，获得 30 怒气。",
+      "declaredTarget": "常规单体",
+      "previewTarget": "row",
+      "events": "同 UID 同拍合并光效，保留每条结算。状态由公共池按快照维护",
+      "visualDirection": "指尖弹拨，薄音刃掠过实际前排，玉拨顺弦回弹",
+      "actionTrack": {
+        "cardId": "xs120",
+        "style": "chord",
+        "route": "pluck",
+        "normal": true,
+        "ultimate": false,
+        "releaseMs": 148,
+        "hitTimes": [
+          341
+        ],
+        "recoveryMs": 362,
+        "stride": 0.052,
+        "lift": 0.04,
+        "force": 0.42,
+        "mode": "simultaneous",
+        "direction": "指尖弹拨，薄音刃掠过实际前排，玉拨顺弦回弹",
+        "materialFile": "assets/fx/custom/xs03-materials.webp",
+        "ink": "#131836",
+        "poses": {
+          "windup": {
+            "file": "assets/battle/windup.webp",
+            "height": 0.9634,
+            "width": 0.48802,
+            "left": -0.26616,
+            "tip": [
+              0.19939,
+              -0.43852
+            ]
+          },
+          "strike": {
+            "file": "assets/battle/strike.webp",
+            "height": 0.96111,
+            "width": 0.57586,
+            "left": -0.26401,
+            "tip": [
+              0.20453,
+              -0.41147
+            ]
+          },
+          "follow": {
+            "file": "assets/battle/follow.webp",
+            "height": 0.96035,
+            "width": 0.46696,
+            "left": -0.24093,
+            "tip": [
+              0.20057,
+              -0.39344
+            ]
+          }
+        },
+        "cells": [
+          [
+            7,
+            7,
+            370,
+            56
+          ],
+          [
+            391,
+            7,
+            317,
+            370
+          ],
+          [
+            7,
+            391,
+            344,
+            370
+          ],
+          [
+            391,
+            391,
+            370,
+            314
+          ]
+        ],
+        "edges": [
+          [
+            0.2311,
+            0.9286,
+            0.9892,
+            0.4464
+          ],
+          [
+            0.4574,
+            0.9892,
+            0.9874,
+            0.3676
+          ],
+          [
+            0.0291,
+            0.9892,
+            0.9884,
+            0.1838
+          ],
+          [
+            0.9703,
+            0.9841,
+            0.9865,
+            0.9713
+          ]
+        ],
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 148
+          },
+          {
+            "id": "hit-01",
+            "at": 341
+          },
+          {
+            "id": "recover-start",
+            "at": 431
+          },
+          {
+            "id": "recover-end",
+            "at": 703
+          }
+        ]
+      },
+      "durationMs": 703,
+      "hitTimes": [
+        341
+      ],
+      "flight": {
+        "motif": "chord",
+        "colors": [
+          "#81daff",
+          "#ffe4bd"
+        ],
+        "hitMode": "simultaneous",
+        "releaseMs": 148,
+        "recoverMs": 431,
+        "targetMode": "row",
+        "row": "front",
+        "diagonal": false,
+        "support": false,
+        "subtitle": "指尖弹拨，薄音刃掠过实际前排，玉拨顺弦回弹",
+        "tuning": {
+          "chargeMs": 148,
+          "travelMs": 283,
+          "recoveryMs": 272,
+          "scale": 1,
+          "shake": 0,
+          "flash": 0.12,
+          "cutin": false,
+          "particleScale": 0.78
+        }
+      }
+    },
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "骨弦",
+      "skillText": "各造成 140% 特攻；65% 概率沉默 1 回合。 【控锁重构】骨弦高频沉默后排并叠破甲扣怒，随时触发全屏「断拍处决」。",
+      "declaredTarget": "敌方后排",
+      "previewTarget": "back",
+      "events": "同 UID 同拍合并光效，保留每条结算。状态由公共池按快照维护",
+      "visualDirection": "琴桥侧转，象牙刃切入后排，断丝反卷",
+      "actionTrack": {
+        "cardId": "xs120",
+        "style": "chord",
+        "route": "slice",
+        "normal": false,
+        "ultimate": false,
+        "releaseMs": 219,
+        "hitTimes": [
+          550
+        ],
+        "recoveryMs": 491,
+        "stride": 0.098,
+        "lift": 0.072,
+        "force": 0.74,
+        "mode": "simultaneous",
+        "direction": "琴桥侧转，象牙刃切入后排，断丝反卷",
+        "materialFile": "assets/fx/custom/xs03-materials.webp",
+        "ink": "#131836",
+        "poses": {
+          "windup": {
+            "file": "assets/battle/windup.webp",
+            "height": 0.9634,
+            "width": 0.48802,
+            "left": -0.26616,
+            "tip": [
+              0.19939,
+              -0.43852
+            ]
+          },
+          "strike": {
+            "file": "assets/battle/strike.webp",
+            "height": 0.96111,
+            "width": 0.57586,
+            "left": -0.26401,
+            "tip": [
+              0.20453,
+              -0.41147
+            ]
+          },
+          "follow": {
+            "file": "assets/battle/follow.webp",
+            "height": 0.96035,
+            "width": 0.46696,
+            "left": -0.24093,
+            "tip": [
+              0.20057,
+              -0.39344
+            ]
+          }
+        },
+        "cells": [
+          [
+            7,
+            7,
+            370,
+            56
+          ],
+          [
+            391,
+            7,
+            317,
+            370
+          ],
+          [
+            7,
+            391,
+            344,
+            370
+          ],
+          [
+            391,
+            391,
+            370,
+            314
+          ]
+        ],
+        "edges": [
+          [
+            0.2311,
+            0.9286,
+            0.9892,
+            0.4464
+          ],
+          [
+            0.4574,
+            0.9892,
+            0.9874,
+            0.3676
+          ],
+          [
+            0.0291,
+            0.9892,
+            0.9884,
+            0.1838
+          ],
+          [
+            0.9703,
+            0.9841,
+            0.9865,
+            0.9713
+          ]
+        ],
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 219
+          },
+          {
+            "id": "hit-01",
+            "at": 550
+          },
+          {
+            "id": "recover-start",
+            "at": 640
+          },
+          {
+            "id": "recover-end",
+            "at": 1041
+          }
+        ]
+      },
+      "durationMs": 1041,
+      "hitTimes": [
+        550
+      ],
+      "flight": {
+        "motif": "chord",
+        "colors": [
+          "#81daff",
+          "#ffe4bd"
+        ],
+        "hitMode": "simultaneous",
+        "releaseMs": 219,
+        "recoverMs": 640,
+        "targetMode": "row",
+        "row": "back",
+        "diagonal": false,
+        "support": false,
+        "subtitle": "琴桥侧转，象牙刃切入后排，断丝反卷",
+        "tuning": {
+          "chargeMs": 219,
+          "travelMs": 421,
+          "recoveryMs": 401,
+          "scale": 1,
+          "shake": 0,
+          "flash": 0.12,
+          "cutin": false,
+          "particleScale": 0.78
+        }
+      }
+    },
+    "ultimate": {
+      "skillKey": "xs120-skill-2",
+      "skillName": "声痕爆",
+      "skillText": "造成3段各55%特攻：第一段减怒5，第二段添加声痕，第三段引爆声痕追加40%特攻；一次无效拦整首乐章。 【控锁重构】声痕爆全体三段震荡+剥盾65%并引爆「断拍处决」，收割受控敌阵！",
+      "declaredTarget": "敌方全体",
+      "previewTarget": "allEnemies",
+      "events": "按实中 UID 单独数段，拦截拍占位但不显示成功接触",
+      "visualDirection": "先平截，反拨第二拍，终拍崩开骨弦，各人按自己的段号计数",
+      "actionTrack": {
+        "cardId": "xs120",
+        "style": "chord",
+        "route": "chords",
+        "normal": false,
+        "ultimate": true,
+        "releaseMs": 294,
+        "hitTimes": [
+          690,
+          919,
+          1184
+        ],
+        "recoveryMs": 594,
+        "stride": 0.14,
+        "lift": 0.095,
+        "force": 1.03,
+        "mode": "perTarget",
+        "direction": "先平截，反拨第二拍，终拍崩开骨弦，各人按自己的段号计数",
+        "materialFile": "assets/fx/custom/xs03-materials.webp",
+        "ink": "#131836",
+        "poses": {
+          "windup": {
+            "file": "assets/battle/windup.webp",
+            "height": 0.9634,
+            "width": 0.48802,
+            "left": -0.26616,
+            "tip": [
+              0.19939,
+              -0.43852
+            ]
+          },
+          "strike": {
+            "file": "assets/battle/strike.webp",
+            "height": 0.96111,
+            "width": 0.57586,
+            "left": -0.26401,
+            "tip": [
+              0.20453,
+              -0.41147
+            ]
+          },
+          "follow": {
+            "file": "assets/battle/follow.webp",
+            "height": 0.96035,
+            "width": 0.46696,
+            "left": -0.24093,
+            "tip": [
+              0.20057,
+              -0.39344
+            ]
+          }
+        },
+        "cells": [
+          [
+            7,
+            7,
+            370,
+            56
+          ],
+          [
+            391,
+            7,
+            317,
+            370
+          ],
+          [
+            7,
+            391,
+            344,
+            370
+          ],
+          [
+            391,
+            391,
+            370,
+            314
+          ]
+        ],
+        "edges": [
+          [
+            0.2311,
+            0.9286,
+            0.9892,
+            0.4464
+          ],
+          [
+            0.4574,
+            0.9892,
+            0.9874,
+            0.3676
+          ],
+          [
+            0.0291,
+            0.9892,
+            0.9884,
+            0.1838
+          ],
+          [
+            0.9703,
+            0.9841,
+            0.9865,
+            0.9713
+          ]
+        ],
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 294
+          },
+          {
+            "id": "hit-01",
+            "at": 690
+          },
+          {
+            "id": "hit-02",
+            "at": 919
+          },
+          {
+            "id": "hit-03",
+            "at": 1184
+          },
+          {
+            "id": "recover-start",
+            "at": 1274
+          },
+          {
+            "id": "recover-end",
+            "at": 1778
+          }
+        ]
+      },
+      "durationMs": 1778,
+      "hitTimes": [
+        690,
+        919,
+        1184
+      ],
+      "flight": {
+        "motif": "chord",
+        "colors": [
+          "#81daff",
+          "#ffe4bd"
+        ],
+        "hitMode": "perTarget",
+        "releaseMs": 294,
+        "recoverMs": 1274,
+        "targetMode": "allEnemies",
+        "row": null,
+        "diagonal": false,
+        "support": false,
+        "subtitle": "先平截，反拨第二拍，终拍崩开骨弦，各人按自己的段号计数",
+        "tuning": {
+          "chargeMs": 294,
+          "travelMs": 980,
+          "recoveryMs": 504,
+          "scale": 1,
+          "shake": 0,
+          "flash": 0.12,
+          "cutin": false,
+          "particleScale": 0.78
+        }
+      }
+    }
+  }
 }

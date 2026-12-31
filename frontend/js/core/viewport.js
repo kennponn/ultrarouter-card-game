@@ -69,6 +69,9 @@
 
   function gesture(event) {
     const target = event.target instanceof Element ? event.target : null;
+    // On the cultivation page, hiding the fullscreen toolbar moves every
+    // action under the finger. Wait for the trusted click to fix its target.
+    if (document.body?.dataset?.page === 'page-cultivation' && event.type !== 'click') return;
     if (target?.closest('#landscape-fullscreen')) requested = true;
     else if (target?.closest('input, textarea, select, [contenteditable="true"]')) return;
     // Run inside the trusted gesture, before a game handler can consume activation

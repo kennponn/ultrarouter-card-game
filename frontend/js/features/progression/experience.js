@@ -74,6 +74,7 @@ function openUpgradePicker() {
     refreshUpgradePreview();
   };
   dialog.querySelector("[data-upgrade-submit]").onclick = confirmUpgradeFeed;
+  if (typeof galleryBookPicker === "function" && document.querySelector("#page-cultivation.active")) galleryBookPicker(dialog,girl,rules);
   if (typeof dialog.showModal === "function") dialog.showModal(); else dialog.setAttribute("open","");
   refreshUpgradePreview();
 }
@@ -143,6 +144,7 @@ function refreshUpgradePreview() {
   Object.assign(dialog.querySelector('[data-feed-gain]').style,{left:`${current}%`,width:`${gain}%`});
   const summary = quote ? Object.entries(quote.spent).map(([id,count]) => `${atelierItem(id).name} ×${count}`).join("、") : "";
   dialog.querySelector("[data-feed-preview]").textContent = quote?.experience ? `预计 Lv.${own.level} → Lv.${quote.level} · 实得 ${quote.experience.toLocaleString()} 经验；将消耗 ${summary}` : selected ? "请选择至少一本经验材料。" : "用量须为库存范围内的整数。";
+  if (dialog.classList.contains("gallery-books")) galleryBookUpdate(dialog,quote,pending);
   dialog.querySelector("[data-upgrade-submit]").disabled = !quote?.experience || pending;
 }
 

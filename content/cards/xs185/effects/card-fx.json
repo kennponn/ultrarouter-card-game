@@ -94,5 +94,165 @@
         "y": 0.72
       }
     }
-  ]
+  ],
+  "batch13": {
+    "mode": "fxReview=13",
+    "script": "fx/batch13-action.js",
+    "art": {
+      "cells": [
+        [
+          6,
+          6,
+          372,
+          251
+        ],
+        [
+          390,
+          6,
+          372,
+          351
+        ],
+        [
+          774,
+          6,
+          372,
+          309
+        ],
+        [
+          6,
+          390,
+          372,
+          342
+        ],
+        [
+          390,
+          390,
+          372,
+          237
+        ],
+        [
+          774,
+          390,
+          372,
+          318
+        ],
+        [
+          6,
+          774,
+          372,
+          335
+        ]
+      ],
+      "poses": {
+        "windup": {
+          "file": "assets/fx/custom/xs13-windup.webp",
+          "width": 0.840323,
+          "height": 0.922581,
+          "left": -0.691952,
+          "tip": [
+            0.040306,
+            -0.721774
+          ],
+          "grip": [
+            -0.009694,
+            -0.701774
+          ]
+        },
+        "strike": {
+          "file": "assets/fx/custom/xs13-strike.webp",
+          "width": 0.858065,
+          "height": 0.930645,
+          "left": -0.619484,
+          "tip": [
+            0.111161,
+            -0.754839
+          ],
+          "grip": [
+            0.061161,
+            -0.734839
+          ]
+        },
+        "follow": {
+          "file": "assets/fx/custom/xs13-follow.webp",
+          "width": 0.587097,
+          "height": 0.953226,
+          "left": -0.449613,
+          "tip": [
+            0.089097,
+            -0.333871
+          ],
+          "grip": [
+            0.039097,
+            -0.313871
+          ]
+        }
+      },
+      "idle": "assets/fx/custom/xs13-idle.webp",
+      "tip": [
+        0.990591,
+        0.017928
+      ],
+      "materialFile": "assets/fx/custom/xs13-atlas.webp"
+    },
+    "actions": [
+      {
+        "key": "normal",
+        "skillName": "游佩桐·普攻",
+        "route": "shuttle",
+        "style": "xs185",
+        "direction": "翻掌推梭，乌木沿水面破浪。",
+        "releaseMs": 151,
+        "hitTimes": [
+          411
+        ],
+        "optionalFollow": false,
+        "baseDuration": 748,
+        "materialFile": "assets/fx/custom/xs13-atlas.webp",
+        "target": "enemy",
+        "statusOnly": false,
+        "support": false,
+        "rule": "one p100",
+        "label": "常规单体"
+      },
+      {
+        "key": "skill",
+        "skillName": "认在座",
+        "route": "tenon",
+        "style": "xs185",
+        "direction": "前掌将榫头打入甲缝，后手一拧，木纹张裂。",
+        "releaseMs": 256,
+        "hitTimes": [
+          658
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1156,
+        "materialFile": "assets/fx/custom/xs13-atlas.webp",
+        "target": "enemy",
+        "statusOnly": false,
+        "support": false,
+        "rule": "highAtk p185 strip armor",
+        "label": "自己所在格和一个相邻友方格"
+      },
+      {
+        "key": "xs185-skill-2",
+        "skillName": "付退座",
+        "route": "uproot",
+        "style": "xs185",
+        "direction": "沉船的龙骨被古根托起，木梭沿水下潜进敌阵，树根扭绞破浪，桐叶与碎板向两侧翻飞。",
+        "releaseMs": 380,
+        "hitTimes": [
+          1029
+        ],
+        "optionalFollow": false,
+        "voiceFile": "content/cards/xs185/assets/audio/xs13-ultimate.mp3",
+        "baseDuration": 1775,
+        "materialFile": "assets/fx/custom/xs13-atlas.webp",
+        "target": "allEnemies",
+        "statusOnly": false,
+        "support": false,
+        "rule": "all p190 strip weaken",
+        "label": "预记的相邻受托位"
+      }
+    ]
+  }
 }

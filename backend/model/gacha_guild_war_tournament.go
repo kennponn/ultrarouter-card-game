@@ -3,6 +3,7 @@ package model
 import (
 	"context"
 	"errors"
+	"fmt"
 	"math/big"
 	"math/rand/v2"
 	"slices"
@@ -537,11 +538,10 @@ func executeGuildWarWavePlan(ctx context.Context, plan *guildWarWavePlan) (*guil
 		bout *GachaCompetitionBout
 		lh   map[string]GachaAdventureHealth
 		rh   map[string]GachaAdventureHealth
-		err  error
 	}
 	outcomes := make([]pairOutcome, len(plan.pairs))
-	runCtx, cancel := context.WithCancel(ctx)
-	defer cancel()
+	runCtx, cancel := context.WithCancelCause(ctx)
+	defer cancel(nil)
 	sem := make(chan struct{}, guildWarWaveConcurrency())
 	var wg sync.WaitGroup
 	for idx := range plan.pairs {
@@ -551,32 +551,33 @@ func executeGuildWarWavePlan(ctx context.Context, plan *guildWarWavePlan) (*guil
 			select {
 			case sem <- struct{}{}:
 			case <-runCtx.Done():
-				outcomes[i].err = runCtx.Err()
 				return
 			}
 			defer func() { <-sem }()
-			if err := runCtx.Err(); err != nil {
-				outcomes[i].err = err
-				return
-			}
 			task := plan.pairs[i]
 			left := &plan.checkpoint.Left[task.leftIdx]
 			right := &plan.checkpoint.Right[task.rightIdx]
-			pairRNG := rand.New(rand.NewPCG(task.seed[0], task.seed[1]))
-			bout, lh, rh, err := gachaGuildWarFightFn(&left.Team, &right.Team, task.leftHP, task.rightHP, pairRNG)
-			if err != nil {
-				outcomes[i].err = err
-				cancel()
+			// Busy means the worker never accepted this fight. Allow just
+			// this pair one more admission attempt with the exact same seed.
+			for attempt := 0; runCtx.Err() == nil; attempt++ {
+				pairRNG := rand.New(rand.NewPCG(task.seed[0], task.seed[1]))
+				bout, lh, rh, err := gachaGuildWarFightFn(&left.Team, &right.Team, task.leftHP, task.rightHP, pairRNG)
+				if attempt == 0 && errors.Is(err, ErrGachaBattleBusy) {
+					continue
+				}
+				if err != nil {
+					cancel(fmt.Errorf("edition=%s round=%d slot=%d wave=%d pair=%d: %w",
+						plan.edition.ID, plan.match.Round, plan.match.Slot, plan.nextWave, task.pair, err))
+					return
+				}
+				outcomes[i] = pairOutcome{bout: bout, lh: lh, rh: rh}
 				return
 			}
-			outcomes[i] = pairOutcome{bout: bout, lh: lh, rh: rh}
 		}(idx)
 	}
 	wg.Wait()
-	for _, out := range outcomes {
-		if out.err != nil {
-			return nil, out.err
-		}
+	if err := context.Cause(runCtx); err != nil {
+		return nil, err
 	}
 	c := &plan.checkpoint
 	bouts := make([]GachaGuildWarBout, 0, len(plan.pairs))
@@ -825,7 +826,6 @@ func SettleGachaGuildWars(ctx context.Context, now time.Time) error {
 		return err
 	}
 	var plan *guildWarWavePlan
-	settledEdition := false
 	err = gachaTransaction(func(tx *gorm.DB) error {
 		plan = nil
 		tx = tx.WithContext(ctx)
@@ -841,17 +841,11 @@ func SettleGachaGuildWars(ctx context.Context, now time.Time) error {
 			return err
 		}
 		plan, err = advanceGuildWarOrPlanWave(tx, &e, now)
-		if err == nil && plan == nil && e.Status == "settled" {
-			settledEdition = true
-		}
 		return err
 	})
+	// The independent hourly purge owns retention. A maintenance failure
+	// must never turn a committed settlement into a failed worker tick.
 	if err != nil || plan == nil {
-		if err == nil && settledEdition {
-			if _, purgeErr := purgeExpiredGachaGuildWarReplaysAsOf(DB.WithContext(ctx), GachaGuildWarReplayRetentionEditions, 500, now); purgeErr != nil {
-				return purgeErr
-			}
-		}
 		return err
 	}
 	computed, err := executeGuildWarWavePlan(ctx, plan)

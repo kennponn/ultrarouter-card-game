@@ -48,7 +48,7 @@ function updateCarryFusionQuote(){
 async function fuseCarryObjects(){
   const view=currentWorkshop(),selection=carryFusionSelection();
   if(!selection?.ready||carryPending?.epoch===Store.sessionEpoch)return;
-  if(!window.confirm(`消耗${Object.entries(selection.materials).map(([id,n])=>`${carryName(id)} ×${n}`).join('、')}与 ${selection.tier.gold} 金币，获得更高品质藏具。确认合成？`))return;
+  if(!await window.workshopConfirm(`消耗${Object.entries(selection.materials).map(([id,n])=>`${carryName(id)} ×${n}`).join('、')}与 ${selection.tier.gold} 金币，获得更高品质藏具。确认合成？`))return;
   const pending={epoch:view.epoch},before={...SAVE.carry_inventory};carryPending=pending;updateCarryFusionQuote();
   try{
     const result=await Store.mutate('carry_fuse',{choice:selection.quality,materials:selection.materials});

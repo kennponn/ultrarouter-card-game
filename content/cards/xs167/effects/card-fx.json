@@ -94,5 +94,165 @@
         "y": 0.72
       }
     }
-  ]
+  ],
+  "batch11": {
+    "mode": "fxReview=11",
+    "script": "fx/batch11-action.js",
+    "art": {
+      "cells": [
+        [
+          6,
+          6,
+          372,
+          175
+        ],
+        [
+          390,
+          6,
+          372,
+          285
+        ],
+        [
+          774,
+          6,
+          372,
+          254
+        ],
+        [
+          6,
+          390,
+          331,
+          319
+        ],
+        [
+          390,
+          390,
+          372,
+          314
+        ],
+        [
+          774,
+          390,
+          372,
+          339
+        ],
+        [
+          6,
+          774,
+          372,
+          364
+        ]
+      ],
+      "poses": {
+        "windup": {
+          "file": "assets/fx/custom/xs11-windup.webp",
+          "width": 0.516535,
+          "height": 1.020965,
+          "left": -0.303929,
+          "tip": [
+            0.150058,
+            -0.67997
+          ],
+          "grip": [
+            0.100058,
+            -0.65997
+          ]
+        },
+        "strike": {
+          "file": "assets/fx/custom/xs11-strike.webp",
+          "width": 0.655758,
+          "height": 0.978593,
+          "left": -0.512732,
+          "tip": [
+            0.056264,
+            -0.766732
+          ],
+          "grip": [
+            0.006264,
+            -0.746732
+          ]
+        },
+        "follow": {
+          "file": "assets/fx/custom/xs11-follow.webp",
+          "width": 0.615404,
+          "height": 1.012894,
+          "left": -0.327586,
+          "tip": [
+            0.205091,
+            -0.817175
+          ],
+          "grip": [
+            0.155091,
+            -0.797175
+          ]
+        }
+      },
+      "idle": "assets/fx/custom/xs11-idle.webp",
+      "tip": [
+        0.990591,
+        0.48
+      ],
+      "materialFile": "assets/fx/custom/xs11-atlas.webp"
+    },
+    "actions": [
+      {
+        "key": "normal",
+        "skillName": "井阿缃·普攻",
+        "route": "flake",
+        "style": "xs167",
+        "direction": "一片青釉从两指间弹出，断面翻亮。",
+        "releaseMs": 146,
+        "hitTimes": [
+          393
+        ],
+        "optionalFollow": false,
+        "baseDuration": 738,
+        "materialFile": "assets/fx/custom/xs11-atlas.webp",
+        "target": "enemy",
+        "statusOnly": false,
+        "support": false,
+        "rule": "one m100",
+        "label": "常规单体"
+      },
+      {
+        "key": "skill",
+        "skillName": "试片",
+        "route": "kiln",
+        "style": "xs167",
+        "direction": "陶锋破土划过前排，胎土碎落后露出釉下的金线。",
+        "releaseMs": 244,
+        "hitTimes": [
+          658
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1129,
+        "materialFile": "assets/fx/custom/xs11-atlas.webp",
+        "target": "row",
+        "row": "front",
+        "statusOnly": false,
+        "support": false,
+        "rule": "front m170 armor strip",
+        "label": "一名敌方本体"
+      },
+      {
+        "key": "xs167-skill-2",
+        "skillName": "攒纹",
+        "route": "craze",
+        "style": "xs167",
+        "direction": "青釉从六双脚下拱起，内外层冷缩不一。整面同时开片，金色裂口在碎釉间渐次冷却。",
+        "releaseMs": 369,
+        "hitTimes": [
+          1003
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1710,
+        "materialFile": "assets/fx/custom/xs11-atlas.webp",
+        "target": "allEnemies",
+        "statusOnly": false,
+        "support": false,
+        "rule": "all m200 pierce30 armor",
+        "label": "一名仍有硬釉的敌方"
+      }
+    ]
+  }
 }

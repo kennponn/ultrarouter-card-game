@@ -22,31 +22,336 @@
       "skillName": "对榫换位",
       "skillText": "【共用费用】消耗1亮榫点，冷却2次行动；无点数时本技能不可用，自动模式按正常优先级改用必杀或普攻。出手前选择一种对榫，不能同时获得两组收益。\n【救援】交换生命比例最低与当前生命最高的两名不同友方格号，前者恢复270%特攻，并净化1个减益，优先硬控制、混乱、重伤；只有一名友方时只治疗净化。已锁定的攻击不改目标，捆绑者不能被交换但仍可接受治疗。\n【切开】对敌方当前攻击最高者造成160%特攻，植入1枚脉冲，倒计时为其接下来2次行动开始；每次在周期伤害后减1，归零时爆破。每人最多2枚、每名解弦川最多4枚，超限只造成切开伤害，不刷新旧脉冲。\n【自动选择】有友方被硬控／混乱，或生命比例不高于65%时救援，否则切开；并列均取最小格号。",
       "mood": "calm",
-      "visualDirection": "靛蓝星光榫卯丝弦连结友方，流金亮榫清脆扣合完成换位救援与净化",
-      "durationMs": 3300,
+      "visualDirection": "切开向前穿榫，救援牵住实际换位双方",
+      "durationMs": 2200,
       "hitTimes": [
-        1300,
-        2000
+        840,
+        1540
       ],
-      "scope": "shared"
+      "scope": "shared",
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 240
+        },
+        {
+          "id": "hit-01",
+          "at": 840
+        },
+        {
+          "id": "hit-02",
+          "at": 1540
+        },
+        {
+          "id": "recover-end",
+          "at": 2200
+        }
+      ],
+      "baseDuration": 2200,
+      "mechanicResult": "【共用费用】消耗1亮榫点，冷却2次行动；无点数时本技能不可用，自动模式按正常优先级改用必杀或普攻。出手前选择一种对榫，不能同时获得两组收益。\n【救援】交换生命比例最低与当前生命最高的两名不同友方格号，前者恢复270%特攻，并净化1个减益，优先硬控制、混乱、重伤；只有一名友方时只治疗净化。已锁定的攻击不改目标，捆绑者不能被交换但仍可接受治疗。\n【切开】对敌方当前攻击最高者造成160%特攻，植入1枚脉冲，倒计时为其接下来2次行动开始；每次在周期伤害后减1，归零时爆破。每人最多2枚、每名解弦川最多4枚，超限只造成切开伤害，不刷新旧脉冲。\n【自动选择】有友方被硬控／混乱，或生命比例不高于65%时救援，否则切开；并列均取最小格号。",
+      "visualMaterial": "joinery",
+      "palette": {
+        "primary": "#8B7CFF",
+        "accent": "#FFF7D6",
+        "highlight": "#FFF7D6"
+      },
+      "forbidden": [
+        "character",
+        "enemy",
+        "battlefield",
+        "floor scene",
+        "text",
+        "numbers",
+        "logo",
+        "watermark",
+        "opaque background",
+        "border",
+        "grid lines"
+      ],
+      "sourceFrames": [
+        "assets/fx/custom/recon02-subject.png",
+        "assets/fx/custom/recon03-detail.png",
+        "assets/fx/custom/recon04-materials.webp",
+        "assets/fx/custom/recon04-ready.webp",
+        "assets/fx/custom/recon04-strike.webp"
+      ],
+      "choreography": {
+        "revision": 3,
+        "kind": "joinery",
+        "design": "切开向前穿榫，救援牵住实际换位双方",
+        "support": false,
+        "detailFile": "assets/fx/custom/recon03-detail.png",
+        "materialFile": "assets/fx/custom/recon04-materials.webp",
+        "poses": {
+          "ready": "assets/fx/custom/recon04-ready.webp",
+          "strike": "assets/fx/custom/recon04-strike.webp"
+        }
+      }
     },
     "ultimate": {
       "skillKey": "xs039-skill-2",
       "skillName": "空壳留震·三榫共鸣",
       "skillText": "【穿刺】消耗100怒气，对常规主目标所在列各造成210%特攻，无视25%特防；主目标已有捆绑或重压时只对其追加40%特攻。伤害与追加共同受一次技能无效阻挡。\n【展开领域】出手前可再支付2亮榫点，建立持续2个大回合的三榫弦场；从本次施放所在回合计时，在第2个回合结束时消失。同名领域只刷新，不叠加，不返还点数；无点数仍可仅使用穿刺。自动模式默认保留1点供衣角榫印，故只有3点时开启领域。\n【领域的代价】领域中解弦川的伤害减免降低10个百分点，最低为0；普通护盾仍有效。解弦川被异能压制或阵亡时领域立即结束；硬控制不删除领域，但会阻止他行动后的调度。领域不延长硬控制，不增加额外行动。",
       "mood": "rage",
-      "visualDirection": "三榫星穹弦场拔地展开，璀璨靛金共振琴弦化作穿防光柱贯列齐鸣留震",
-      "durationMs": 3100,
+      "visualDirection": "穿刺沿线贯入，弦场撑开三榫，收弦时保留站位",
+      "durationMs": 1550,
       "hitTimes": [
-        1395
+        675
       ],
-      "scope": "shared"
+      "scope": "shared",
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 280
+        },
+        {
+          "id": "hit-01",
+          "at": 675
+        },
+        {
+          "id": "recover-end",
+          "at": 1550
+        }
+      ],
+      "baseDuration": 1550,
+      "mechanicResult": "【穿刺】消耗100怒气，对常规主目标所在列各造成210%特攻，无视25%特防；主目标已有捆绑或重压时只对其追加40%特攻。伤害与追加共同受一次技能无效阻挡。\n【展开领域】出手前可再支付2亮榫点，建立持续2个大回合的三榫弦场；从本次施放所在回合计时，在第2个回合结束时消失。同名领域只刷新，不叠加，不返还点数；无点数仍可仅使用穿刺。自动模式默认保留1点供衣角榫印，故只有3点时开启领域。\n【领域的代价】领域中解弦川的伤害减免降低10个百分点，最低为0；普通护盾仍有效。解弦川被异能压制或阵亡时领域立即结束；硬控制不删除领域，但会阻止他行动后的调度。领域不延长硬控制，不增加额外行动。",
+      "visualMaterial": "joinery",
+      "palette": {
+        "primary": "#8B7CFF",
+        "accent": "#FFF7D6",
+        "highlight": "#FFF7D6"
+      },
+      "forbidden": [
+        "character",
+        "enemy",
+        "battlefield",
+        "floor scene",
+        "text",
+        "numbers",
+        "logo",
+        "watermark",
+        "opaque background",
+        "border",
+        "grid lines"
+      ],
+      "sourceFrames": [
+        "assets/fx/custom/recon02-subject.png",
+        "assets/fx/custom/recon02-ultimate.png",
+        "assets/fx/custom/recon03-detail.png",
+        "assets/fx/custom/recon04-materials.webp",
+        "assets/fx/custom/recon04-ready.webp",
+        "assets/fx/custom/recon04-strike.webp"
+      ],
+      "choreography": {
+        "revision": 3,
+        "kind": "joinery",
+        "design": "穿刺沿线贯入，弦场撑开三榫，收弦时保留站位",
+        "support": false,
+        "detailFile": "assets/fx/custom/recon03-detail.png",
+        "materialFile": "assets/fx/custom/recon04-materials.webp",
+        "poses": {
+          "ready": "assets/fx/custom/recon04-ready.webp",
+          "strike": "assets/fx/custom/recon04-strike.webp"
+        }
+      }
     }
   },
   "assets": [
     "assets/fx/custom/cast-seal.png",
     "assets/fx/custom/skill-impact.png",
-    "assets/fx/custom/ult-impact.png"
+    "assets/fx/custom/skill-recon01-cast.png",
+    "assets/fx/custom/skill-recon01-impact.png",
+    "assets/fx/custom/skill-recon01.gif",
+    "assets/fx/custom/ult-impact.png",
+    "assets/fx/custom/ult-recon01-cast.png",
+    "assets/fx/custom/ult-recon01-impact.png",
+    "assets/fx/custom/xs039-skill-2-recon01.gif",
+    "assets/fx/sequence-v2/skill-recon01.png",
+    "assets/fx/sequence-v2/xs039-skill-2-recon01.png",
+    "assets/fx/custom/recon02-subject.png",
+    "assets/fx/custom/recon03-detail.png",
+    "assets/fx/custom/recon02-ultimate.png",
+    "assets/fx/custom/recon04-materials.webp",
+    "assets/fx/custom/recon04-ready.webp",
+    "assets/fx/custom/recon04-strike.webp"
   ],
-  "status": "in_progress"
+  "status": "review",
+  "reconstructionBatch": "xs-fx-batch01-recon02",
+  "selectionGroup": "机制代表",
+  "selectionReason": "复核切开、救援、穿刺与弦场四种分支。",
+  "batchStatus": "review",
+  "prohibitedElements": [
+    "character",
+    "enemy",
+    "battlefield",
+    "floor scene",
+    "text",
+    "numbers",
+    "logo",
+    "watermark",
+    "opaque background",
+    "border",
+    "grid lines"
+  ],
+  "visualSpec": {
+    "material": "translucent star dust and orbit thread",
+    "primary": "#8B7CFF",
+    "accent": "#FFF7D6",
+    "highlight": "#FFF7D6",
+    "environmentTheme": "constellation support field",
+    "transparentMargin": "minimum 10% on all sides",
+    "centerClearance": "keep caster and combat UI readable"
+  },
+  "reuseNote": "沿用第二版主材质、兼容标识和初版回放。第三版增加独立透明部件，按实际目标分别绘制角色前后景。",
+  "mechanicBreakdown": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "对榫换位",
+      "targetType": "切开取敌方攻击最高者，救援取受援者及实际换位同伴",
+      "result": "【共用费用】消耗1亮榫点，冷却2次行动；无点数时本技能不可用，自动模式按正常优先级改用必杀或普攻。出手前选择一种对榫，不能同时获得两组收益。\n【救援】交换生命比例最低与当前生命最高的两名不同友方格号，前者恢复270%特攻，并净化1个减益，优先硬控制、混乱、重伤；只有一名友方时只治疗净化。已锁定的攻击不改目标，捆绑者不能被交换但仍可接受治疗。\n【切开】对敌方当前攻击最高者造成160%特攻，植入1枚脉冲，倒计时为其接下来2次行动开始；每次在周期伤害后减1，归零时爆破。每人最多2枚、每名解弦川最多4枚，超限只造成切开伤害，不刷新旧脉冲。\n【自动选择】有友方被硬控／混乱，或生命比例不高于65%时救援，否则切开；并列均取最小格号。",
+      "hitEvents": [
+        {
+          "id": "hit-01",
+          "at": 840,
+          "visualPeak": "切开命中或救援换位与治疗"
+        },
+        {
+          "id": "hit-02",
+          "at": 1540,
+          "visualPeak": "仅同一目标有第二条记录时使用，双人换位不触发第二击",
+          "conditional": true
+        }
+      ],
+      "statusResult": "切开只作用于敌方记录，救援以 swapped 决定换位，受绑或仅一人时仍可原地治疗。",
+      "hitMode": "perTarget",
+      "variants": [
+        {
+          "variant": "rescue",
+          "targetMode": "ally",
+          "support": true,
+          "hitTimes": [
+            1300,
+            2000
+          ]
+        },
+        {
+          "variant": "cut",
+          "targetMode": "enemy",
+          "support": false,
+          "hitTimes": [
+            1300,
+            2000
+          ]
+        }
+      ]
+    },
+    "ultimate": {
+      "skillKey": "xs039-skill-2",
+      "skillName": "空壳留震·三榫共鸣",
+      "targetType": "主目标所在列",
+      "result": "【穿刺】消耗100怒气，对常规主目标所在列各造成210%特攻，无视25%特防；主目标已有捆绑或重压时只对其追加40%特攻。伤害与追加共同受一次技能无效阻挡。\n【展开领域】出手前可再支付2亮榫点，建立持续2个大回合的三榫弦场；从本次施放所在回合计时，在第2个回合结束时消失。同名领域只刷新，不叠加，不返还点数；无点数仍可仅使用穿刺。自动模式默认保留1点供衣角榫印，故只有3点时开启领域。\n【领域的代价】领域中解弦川的伤害减免降低10个百分点，最低为0；普通护盾仍有效。解弦川被异能压制或阵亡时领域立即结束；硬控制不删除领域，但会阻止他行动后的调度。领域不延长硬控制，不增加额外行动。",
+      "hitEvents": [
+        {
+          "id": "hit-01",
+          "at": 675,
+          "visualPeak": "穿刺沿线贯入，弦场撑开三榫，收弦时保留站位"
+        }
+      ],
+      "statusResult": "穿刺命中同列实际目标，弦场另绘三角弦阵，留震与领域调度按后续事件执行。",
+      "hitMode": "perTarget",
+      "variants": [
+        {
+          "variant": "pierce",
+          "targetMode": "column",
+          "support": false,
+          "hitTimes": [
+            1395
+          ]
+        },
+        {
+          "variant": "field",
+          "targetMode": "column",
+          "support": false,
+          "hitTimes": [
+            1395
+          ]
+        }
+      ]
+    }
+  },
+  "runtimeLayer": "both",
+  "visualRevision": 3,
+  "visualDesign": "切开向前穿榫，救援牵住实际换位双方。穿刺沿线贯入，弦场撑开三榫，收弦时保留站位。",
+  "forbiddenMainComposition": [
+    "统一圆环主体",
+    "圆环整体飞到目标",
+    "同一图案换色替代动作",
+    "修改战斗数值"
+  ],
+  "recon05": {
+    "motions": [
+      {
+        "skillKey": "normal",
+        "variant": "default",
+        "releaseMs": 190,
+        "hitTimes": [
+          512
+        ],
+        "baseDuration": 1030,
+        "direction": "牵弦，短榫直刺"
+      },
+      {
+        "skillKey": "skill",
+        "variant": "rescue",
+        "releaseMs": 240,
+        "hitTimes": [
+          840,
+          1540
+        ],
+        "baseDuration": 2200,
+        "direction": "牵弦换位，护持双方，不加击退"
+      },
+      {
+        "skillKey": "skill",
+        "variant": "cut",
+        "releaseMs": 240,
+        "hitTimes": [
+          840,
+          1540
+        ],
+        "baseDuration": 2200,
+        "direction": "向前切榫，缺少追击时不补第二次接触"
+      },
+      {
+        "skillKey": "xs039-skill-2",
+        "variant": "pierce",
+        "releaseMs": 280,
+        "hitTimes": [
+          675
+        ],
+        "baseDuration": 1550,
+        "direction": "榫尖贯入后沿原方向卸力"
+      },
+      {
+        "skillKey": "xs039-skill-2",
+        "variant": "field",
+        "releaseMs": 280,
+        "hitTimes": [
+          675
+        ],
+        "baseDuration": 1550,
+        "direction": "撑开三榫，弦面牵向战报目标"
+      }
+    ],
+    "resources": "复用本卡第二版主体、第三版细节与第四版材质及双姿态。",
+    "timing": "按实际 UID 和段次接触，拦截不画实击。收势并入回位，不改变战斗结算。"
+  }
 }

@@ -162,6 +162,8 @@ func (s *GachaGameState) rosterPowerVersion() int {
 		return gachaPrePrimaryVersion
 	case s.previousEquipmentGrowth:
 		return gachaPrimaryGrowthVersion
+	case s.previousRankGrowth:
+		return gachaEquipmentGrowthVersion
 	default:
 		return gachaPowerVersion
 	}
@@ -229,12 +231,14 @@ func (d *GachaAdventureDefense) state() *GachaGameState {
 	s.Daily.GuildTreeBP = d.GuildTreeBP
 	s.previousTalent = d.PowerVersion < gachaRoleAwakeningVersion
 	s.previousEquipmentGrowth = d.PowerVersion < gachaEquipmentGrowthVersion
-	if s.previousEquipmentGrowth {
+	s.previousRankGrowth = d.PowerVersion < gachaPowerVersion
+	if s.previousRankGrowth {
 		s.Girls = maps.Clone(d.Girls)
 		for id, girl := range d.Girls {
 			if girl != nil {
 				card := *girl
-				card.previousEquipmentGrowth = true
+				card.previousEquipmentGrowth = s.previousEquipmentGrowth
+				card.previousRankGrowth = true
 				card.Gems = slices.Clone(girl.Gems)
 				card.Chips = slices.Clone(girl.Chips)
 				s.Girls[id] = &card
@@ -579,7 +583,7 @@ func fightAdventure(state *GachaGameState, d *GachaAdventureDay, defense *GachaG
 	for _, u := range enemies {
 		report.Waves[0] = append(report.Waves[0], u.GachaBattleUnit)
 	}
-	battle := gachaCombat{allies: allies, waves: [][]*gachaCombatUnit{enemies}, rng: rng, formula: gachaCatalog.Formula, report: report, pvp: true}
+	battle := gachaCombat{allies: allies, waves: [][]*gachaCombatUnit{enemies}, rng: rng, formula: gachaCatalog.Formula, report: report, pvp: true, logOnly: true}
 	if _, err := battle.run(60); err != nil {
 		return nil, err
 	}

@@ -94,5 +94,164 @@
         "y": 0.72
       }
     }
-  ]
+  ],
+  "batch12": {
+    "mode": "fxReview=12",
+    "script": "fx/batch12-action.js",
+    "art": {
+      "cells": [
+        [
+          6,
+          6,
+          372,
+          310
+        ],
+        [
+          390,
+          6,
+          372,
+          166
+        ],
+        [
+          774,
+          6,
+          372,
+          333
+        ],
+        [
+          6,
+          390,
+          372,
+          369
+        ],
+        [
+          390,
+          390,
+          372,
+          292
+        ],
+        [
+          774,
+          390,
+          372,
+          279
+        ],
+        [
+          6,
+          774,
+          370,
+          372
+        ]
+      ],
+      "poses": {
+        "windup": {
+          "file": "assets/fx/custom/xs12-windup.webp",
+          "width": 0.314022,
+          "height": 1.013987,
+          "left": -0.129377,
+          "tip": [
+            0.129944,
+            -0.726302
+          ],
+          "grip": [
+            0.079944,
+            -0.706302
+          ]
+        },
+        "strike": {
+          "file": "assets/fx/custom/xs12-strike.webp",
+          "width": 0.678693,
+          "height": 1.017026,
+          "left": -0.528327,
+          "tip": [
+            0.047043,
+            -0.344411
+          ],
+          "grip": [
+            -0.002957,
+            -0.324411
+          ]
+        },
+        "follow": {
+          "file": "assets/fx/custom/xs12-follow.webp",
+          "width": 0.296801,
+          "height": 1.010948,
+          "left": -0.128344,
+          "tip": [
+            0.151237,
+            -0.591577
+          ],
+          "grip": [
+            0.101237,
+            -0.571577
+          ]
+        }
+      },
+      "idle": "assets/fx/custom/xs12-idle.webp",
+      "tip": [
+        0.99328,
+        0.746774
+      ],
+      "materialFile": "assets/fx/custom/xs12-atlas.webp"
+    },
+    "actions": [
+      {
+        "key": "normal",
+        "skillName": "巴月琴·普攻",
+        "route": "chime",
+        "style": "xs148",
+        "direction": "屈指弹玉，薄片飞旋，寒光翻面。",
+        "releaseMs": 137,
+        "hitTimes": [
+          380
+        ],
+        "optionalFollow": false,
+        "baseDuration": 694,
+        "materialFile": "assets/fx/custom/xs12-atlas.webp",
+        "target": "enemy",
+        "statusOnly": false,
+        "support": false,
+        "rule": "one m100",
+        "label": "常规单体"
+      },
+      {
+        "key": "skill",
+        "skillName": "扶杯",
+        "route": "cup",
+        "style": "xs148",
+        "direction": "掌托杯底，杯沿回旋倒转，细弦越过杯口弹向一人。",
+        "releaseMs": 258,
+        "hitTimes": [
+          662
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1118,
+        "materialFile": "assets/fx/custom/xs12-atlas.webp",
+        "target": "enemy",
+        "statusOnly": false,
+        "support": false,
+        "rule": "highAtk m175 armor",
+        "label": "一名留有回响的敌方"
+      },
+      {
+        "key": "xs148-skill-2",
+        "skillName": "收梢",
+        "route": "coda",
+        "style": "xs148",
+        "direction": "挑弦，万檐铜铃向外荡开。盏中星河骤倾，六道琴弦被拨弯，齐齐切过阵中。余弦仍震，玉屑下坠。",
+        "releaseMs": 417,
+        "hitTimes": [
+          1108
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1886,
+        "materialFile": "assets/fx/custom/xs12-atlas.webp",
+        "target": "allEnemies",
+        "statusOnly": false,
+        "support": false,
+        "rule": "all m195 pierce25 strip",
+        "label": "已扶杯的目标"
+      }
+    ]
+  }
 }

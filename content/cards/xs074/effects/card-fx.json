@@ -4,49 +4,480 @@
   "entries": [
     {
       "name": "郎旦虎",
+      "skillKey": "normal",
+      "skillName": "郎旦虎·普攻",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "action",
+      "slug": "xs074-normal-xs05",
+      "palette": {
+        "primary": "#67ceff",
+        "accent": "#ffdd71",
+        "tone": "#102c64",
+        "vignette": "#102c64"
+      },
+      "baseDuration": 708,
+      "hitTimes": [
+        372
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "layer": "both",
+      "blend": "normal",
+      "sizeFactor": 0.65,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.54
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 137
+        },
+        {
+          "id": "hit-01",
+          "at": 372
+        },
+        {
+          "id": "recover-start",
+          "at": 462
+        },
+        {
+          "id": "recover-end",
+          "at": 708
+        }
+      ],
+      "reconstructionBatch": "xs-fx-batch05",
+      "sourceFrames": [
+        "assets/fx/custom/xs05-plate.png",
+        "assets/fx/custom/xs05-figures.png"
+      ],
+      "action": {
+        "cardId": "xs074",
+        "style": "tigress",
+        "route": "tiger",
+        "normal": true,
+        "ultimate": false,
+        "releaseMs": 137,
+        "hitTimes": [
+          372
+        ],
+        "recoveryMs": 336,
+        "stride": 0.0461,
+        "lift": 0.086,
+        "force": 0.57,
+        "mode": "simultaneous",
+        "sky": false,
+        "sound": "steel",
+        "approach": "step",
+        "motion": {
+          "contact": 0.46,
+          "arc": 0.14,
+          "ink": "#102c64",
+          "shake": false
+        },
+        "direction": "屈膝扑出，虎吻咬入，颊边散出冰屑。",
+        "materialFile": "assets/fx/custom/xs05-materials.webp",
+        "ink": "#102c64",
+        "poses": {
+          "windup": {
+            "file": "assets/battle/windup.webp",
+            "height": 0.77111,
+            "width": 0.75517,
+            "left": -0.316,
+            "tip": [
+              0.20812,
+              -0.3098
+            ],
+            "sole": [
+              0.09049,
+              -0.00476
+            ],
+            "grip": [
+              0.13734,
+              -0.43042
+            ]
+          },
+          "strike": {
+            "file": "assets/battle/strike.webp",
+            "height": 0.9649,
+            "width": 0.71768,
+            "left": -0.4568,
+            "tip": [
+              0.20708,
+              -0.85926
+            ],
+            "sole": [
+              -0.05011,
+              -0.00596
+            ],
+            "grip": [
+              0.15225,
+              -0.58812
+            ]
+          },
+          "follow": {
+            "file": "assets/battle/follow.webp",
+            "height": 0.84076,
+            "width": 0.72612,
+            "left": -0.36897,
+            "tip": [
+              0.21938,
+              -0.32219
+            ],
+            "sole": [
+              -0.23519,
+              -0.00519
+            ],
+            "grip": [
+              0.13664,
+              -0.44879
+            ]
+          }
+        },
+        "cells": [
+          [
+            7,
+            7,
+            236,
+            370
+          ],
+          [
+            391,
+            7,
+            370,
+            334
+          ],
+          [
+            7,
+            391,
+            370,
+            308
+          ],
+          [
+            391,
+            391,
+            338,
+            370
+          ]
+        ],
+        "edges": [
+          [
+            0.5254,
+            0.9892,
+            0.9788,
+            0.6203
+          ],
+          [
+            0.8703,
+            0.988,
+            0.9892,
+            0.3832
+          ],
+          [
+            0.6054,
+            0.987,
+            0.9892,
+            0.8377
+          ],
+          [
+            0.0325,
+            0.9865,
+            0.9852,
+            0.0568
+          ]
+        ],
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 137
+          },
+          {
+            "id": "hit-01",
+            "at": 372
+          },
+          {
+            "id": "recover-start",
+            "at": 462
+          },
+          {
+            "id": "recover-end",
+            "at": 708
+          }
+        ]
+      },
+      "flight": {
+        "motif": "tigress",
+        "colors": [
+          "#67ceff",
+          "#ffdd71"
+        ],
+        "hitMode": "simultaneous",
+        "releaseMs": 137,
+        "recoverMs": 462,
+        "targetMode": "single",
+        "row": null,
+        "diagonal": false,
+        "support": false,
+        "subtitle": "屈膝扑出，虎吻咬入，颊边散出冰屑。",
+        "tuning": {
+          "chargeMs": 137,
+          "travelMs": 325,
+          "recoveryMs": 246,
+          "scale": 1,
+          "shake": 0,
+          "flash": 0,
+          "cutin": false,
+          "particleScale": 0.78
+        }
+      }
+    },
+    {
+      "name": "郎旦虎",
       "skillKey": "skill",
       "skillName": "踏仓霜",
       "variant": "default",
       "defaultVariant": true,
-      "mode": "sheet",
-      "slug": "xs074-skill-default",
-      "file": "assets/fx/sequence-v2/skill-batch04.png",
-      "columns": 6,
-      "rows": 4,
-      "frames": 24,
-      "mood": "fury",
-      "subPalette": "ice_thunder_tiger",
+      "mode": "action",
+      "slug": "xs074-skill-xs05",
       "palette": {
-        "primary": "#66B4FF",
-        "accent": "#FFE47A",
-        "tone": "#192247",
-        "vignette": "#323F80"
+        "primary": "#67ceff",
+        "accent": "#ffdd71",
+        "tone": "#102c64",
+        "vignette": "#102c64"
       },
-      "env": {
-        "theme": "thunder_storm",
-        "tone": "#192247",
-        "vignette": "#323F80",
-        "rim": "#99CCFF",
-        "accent": "#FFE47A",
-        "intensity": 0.85,
-        "motes": 24,
-        "groundPool": true,
-        "shatterOnUlt": false,
-        "hitStopOnUlt": false
-      },
-      "baseDuration": 2420,
+      "baseDuration": 1090,
       "hitTimes": [
-        1160
+        575
       ],
       "playbackRate": 1,
       "scope": "targets",
-      "sizeFactor": 0.72,
       "layer": "both",
       "blend": "normal",
+      "sizeFactor": 0.91,
       "anchor": {
         "x": 0.5,
-        "y": 0.72
-      }
+        "y": 0.64
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 214
+        },
+        {
+          "id": "hit-01",
+          "at": 575
+        },
+        {
+          "id": "recover-start",
+          "at": 665
+        },
+        {
+          "id": "recover-end",
+          "at": 1090
+        }
+      ],
+      "reconstructionBatch": "xs-fx-batch05",
+      "sourceFrames": [
+        "assets/fx/custom/xs05-plate.png",
+        "assets/fx/custom/xs05-figures.png"
+      ],
+      "action": {
+        "cardId": "xs074",
+        "style": "tigress",
+        "route": "tiger",
+        "normal": false,
+        "ultimate": false,
+        "releaseMs": 214,
+        "hitTimes": [
+          575
+        ],
+        "recoveryMs": 515,
+        "stride": 0.071,
+        "lift": 0.086,
+        "force": 0.87,
+        "mode": "simultaneous",
+        "sky": false,
+        "sound": "tempest",
+        "approach": "step",
+        "motion": {
+          "contact": 0.36,
+          "arc": 0.39,
+          "ink": "#102c64",
+          "shake": false
+        },
+        "direction": "提膝向前踏落。虎首分路逐一咬合，寒晶从脚底迸出。",
+        "materialFile": "assets/fx/custom/xs05-materials.webp",
+        "ink": "#102c64",
+        "poses": {
+          "windup": {
+            "file": "assets/battle/windup.webp",
+            "height": 0.77111,
+            "width": 0.75517,
+            "left": -0.316,
+            "tip": [
+              0.20812,
+              -0.3098
+            ],
+            "sole": [
+              0.09049,
+              -0.00476
+            ],
+            "grip": [
+              0.13734,
+              -0.43042
+            ]
+          },
+          "strike": {
+            "file": "assets/battle/strike.webp",
+            "height": 0.9649,
+            "width": 0.71768,
+            "left": -0.4568,
+            "tip": [
+              0.20708,
+              -0.85926
+            ],
+            "sole": [
+              -0.05011,
+              -0.00596
+            ],
+            "grip": [
+              0.15225,
+              -0.58812
+            ]
+          },
+          "follow": {
+            "file": "assets/battle/follow.webp",
+            "height": 0.84076,
+            "width": 0.72612,
+            "left": -0.36897,
+            "tip": [
+              0.21938,
+              -0.32219
+            ],
+            "sole": [
+              -0.23519,
+              -0.00519
+            ],
+            "grip": [
+              0.13664,
+              -0.44879
+            ]
+          }
+        },
+        "cells": [
+          [
+            7,
+            7,
+            236,
+            370
+          ],
+          [
+            391,
+            7,
+            370,
+            334
+          ],
+          [
+            7,
+            391,
+            370,
+            308
+          ],
+          [
+            391,
+            391,
+            338,
+            370
+          ]
+        ],
+        "edges": [
+          [
+            0.5254,
+            0.9892,
+            0.9788,
+            0.6203
+          ],
+          [
+            0.8703,
+            0.988,
+            0.9892,
+            0.3832
+          ],
+          [
+            0.6054,
+            0.987,
+            0.9892,
+            0.8377
+          ],
+          [
+            0.0325,
+            0.9865,
+            0.9852,
+            0.0568
+          ]
+        ],
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 214
+          },
+          {
+            "id": "hit-01",
+            "at": 575
+          },
+          {
+            "id": "recover-start",
+            "at": 665
+          },
+          {
+            "id": "recover-end",
+            "at": 1090
+          }
+        ]
+      },
+      "flight": {
+        "motif": "tigress",
+        "colors": [
+          "#67ceff",
+          "#ffdd71"
+        ],
+        "hitMode": "simultaneous",
+        "releaseMs": 214,
+        "recoverMs": 665,
+        "targetMode": "column",
+        "row": null,
+        "diagonal": false,
+        "support": false,
+        "subtitle": "提膝向前踏落。虎首分路逐一咬合，寒晶从脚底迸出。",
+        "tuning": {
+          "chargeMs": 214,
+          "travelMs": 451,
+          "recoveryMs": 425,
+          "scale": 1,
+          "shake": 0,
+          "flash": 0,
+          "cutin": false,
+          "particleScale": 0.78
+        }
+      },
+      "legacyFile": "assets/fx/sequence-v2/skill-batch04.png"
     },
     {
       "name": "郎旦虎",
@@ -54,45 +485,294 @@
       "skillName": "第二雷",
       "variant": "default",
       "defaultVariant": true,
-      "mode": "sheet",
-      "slug": "xs074-ult-default",
-      "file": "assets/fx/sequence-v2/xs074-skill-2-batch04.png",
-      "columns": 8,
-      "rows": 8,
-      "frames": 64,
-      "mood": "rage",
-      "subPalette": "ice_thunder_tiger",
+      "mode": "action",
+      "slug": "xs074-ultimate-xs05",
       "palette": {
-        "primary": "#66B4FF",
-        "accent": "#FFE47A",
-        "tone": "#192247",
-        "vignette": "#323F80"
+        "primary": "#67ceff",
+        "accent": "#ffdd71",
+        "tone": "#102c64",
+        "vignette": "#102c64"
       },
-      "env": {
-        "theme": "thunder_storm",
-        "tone": "#192247",
-        "vignette": "#323F80",
-        "rim": "#99CCFF",
-        "accent": "#FFE47A",
-        "intensity": 1.12,
-        "motes": 38,
-        "groundPool": true,
-        "shatterOnUlt": true,
-        "hitStopOnUlt": true
-      },
-      "baseDuration": 3450,
+      "baseDuration": 1691,
       "hitTimes": [
-        1780
+        814,
+        1008
       ],
       "playbackRate": 1,
-      "scope": "shared",
-      "sizeFactor": 0.56,
+      "scope": "targets",
       "layer": "both",
       "blend": "normal",
+      "sizeFactor": 1.14,
       "anchor": {
         "x": 0.5,
-        "y": 0.72
-      }
+        "y": 0.63
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 331
+        },
+        {
+          "id": "hit-01",
+          "at": 814
+        },
+        {
+          "id": "hit-02",
+          "at": 1008
+        },
+        {
+          "id": "recover-start",
+          "at": 1098
+        },
+        {
+          "id": "recover-end",
+          "at": 1691
+        }
+      ],
+      "reconstructionBatch": "xs-fx-batch05",
+      "sourceFrames": [
+        "assets/fx/custom/xs05-plate.png",
+        "assets/fx/custom/xs05-figures.png"
+      ],
+      "action": {
+        "cardId": "xs074",
+        "style": "tigress",
+        "route": "second",
+        "normal": false,
+        "ultimate": true,
+        "releaseMs": 331,
+        "hitTimes": [
+          814,
+          1008
+        ],
+        "recoveryMs": 683,
+        "stride": 0.071,
+        "lift": 0.086,
+        "force": 1.04,
+        "mode": "perTarget",
+        "sky": true,
+        "sound": "tempest",
+        "approach": "cast",
+        "motion": {
+          "contact": 0.37,
+          "arc": 0,
+          "ink": "#102c64",
+          "shake": true
+        },
+        "direction": "举膝压下，霜虎低扑，金雷从天顶压到冰根。只在真实追击时补第二次放电。",
+        "materialFile": "assets/fx/custom/xs05-materials.webp",
+        "ink": "#102c64",
+        "poses": {
+          "windup": {
+            "file": "assets/battle/windup.webp",
+            "height": 0.77111,
+            "width": 0.75517,
+            "left": -0.316,
+            "tip": [
+              0.20812,
+              -0.3098
+            ],
+            "sole": [
+              0.09049,
+              -0.00476
+            ],
+            "grip": [
+              0.13734,
+              -0.43042
+            ]
+          },
+          "strike": {
+            "file": "assets/battle/strike.webp",
+            "height": 0.9649,
+            "width": 0.71768,
+            "left": -0.4568,
+            "tip": [
+              0.20708,
+              -0.85926
+            ],
+            "sole": [
+              -0.05011,
+              -0.00596
+            ],
+            "grip": [
+              0.15225,
+              -0.58812
+            ]
+          },
+          "follow": {
+            "file": "assets/battle/follow.webp",
+            "height": 0.84076,
+            "width": 0.72612,
+            "left": -0.36897,
+            "tip": [
+              0.21938,
+              -0.32219
+            ],
+            "sole": [
+              -0.23519,
+              -0.00519
+            ],
+            "grip": [
+              0.13664,
+              -0.44879
+            ]
+          }
+        },
+        "cells": [
+          [
+            7,
+            7,
+            236,
+            370
+          ],
+          [
+            391,
+            7,
+            370,
+            334
+          ],
+          [
+            7,
+            391,
+            370,
+            308
+          ],
+          [
+            391,
+            391,
+            338,
+            370
+          ]
+        ],
+        "edges": [
+          [
+            0.5254,
+            0.9892,
+            0.9788,
+            0.6203
+          ],
+          [
+            0.8703,
+            0.988,
+            0.9892,
+            0.3832
+          ],
+          [
+            0.6054,
+            0.987,
+            0.9892,
+            0.8377
+          ],
+          [
+            0.0325,
+            0.9865,
+            0.9852,
+            0.0568
+          ]
+        ],
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 331
+          },
+          {
+            "id": "hit-01",
+            "at": 814
+          },
+          {
+            "id": "hit-02",
+            "at": 1008
+          },
+          {
+            "id": "recover-start",
+            "at": 1098
+          },
+          {
+            "id": "recover-end",
+            "at": 1691
+          }
+        ],
+        "optionalFollow": true
+      },
+      "flight": {
+        "motif": "tigress",
+        "colors": [
+          "#67ceff",
+          "#ffdd71"
+        ],
+        "hitMode": "perTarget",
+        "releaseMs": 331,
+        "recoverMs": 1098,
+        "targetMode": "column",
+        "row": null,
+        "diagonal": false,
+        "support": false,
+        "subtitle": "举膝压下，霜虎低扑，金雷从天顶压到冰根。只在真实追击时补第二次放电。",
+        "tuning": {
+          "chargeMs": 331,
+          "travelMs": 767,
+          "recoveryMs": 593,
+          "scale": 1,
+          "shake": 0,
+          "flash": 0,
+          "cutin": false,
+          "particleScale": 0.78
+        }
+      },
+      "legacyFile": "assets/fx/sequence-v2/xs074-skill-2-batch04.png"
     }
-  ]
+  ],
+  "forge05": {
+    "palette": [
+      "#49ceff",
+      "#fff9e4",
+      "#0b2444"
+    ],
+    "pull": 0.093,
+    "tilt": -0.093,
+    "slot": 1,
+    "job": "霜锚重卫",
+    "look": "银白长发低束、厚灰狼毛领和深海蓝重甲，船锚造型的巨大冰晶铁槌，冷青色护胫",
+    "materials": [
+      "横向的正向冰锚重槌，槌首在右",
+      "厚冰层受压向两侧崩开的晶脊",
+      "一整面顶端崩断的浮冰山与搁浅的巨大锈锚链，蓝黑深海岩层",
+      "一簇飞溅的碎冰混着黑铁链节"
+    ],
+    "normal": {
+      "route": "anchor",
+      "sourceType": "melee",
+      "releaseMs": 191,
+      "hitMs": 425,
+      "recoveryMs": 304,
+      "count": 1,
+      "direction": "短柄前顶，锚齿压住肩线"
+    },
+    "skill": {
+      "route": "keel",
+      "sourceType": "melee",
+      "releaseMs": 318,
+      "hitMs": 659,
+      "recoveryMs": 456,
+      "count": 1,
+      "direction": "沉髋挥锚，冰碴先贴地后反弹"
+    },
+    "ultimate": {
+      "route": "floe",
+      "sourceType": "ground",
+      "releaseMs": 484,
+      "hitMs": 1018,
+      "recoveryMs": 676,
+      "count": 3,
+      "direction": "锚链拖沉浮冰，整条冰缝沿前排拱起"
+    }
+  }
 }

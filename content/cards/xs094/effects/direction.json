@@ -6,7 +6,7 @@
   "role": "assault",
   "batch": 15,
   "archetype": "雷音共振（雷电+多段回响 · 天爆穿盾）",
-  "mechanic": "雷音共振（雷电+多段回响 · 天爆穿盾） · 一拍六落",
+  "mechanic": "单体六段各 30% 物攻 / 每名列目标六段各 35% 物攻，同列共享暴击判定",
   "subPalette": {
     "key": "r6_steel_six_strikes",
     "label": "一拍六落",
@@ -23,12 +23,163 @@
       "skillText": "造成 6 段各 30% 物攻；不会逐段触发反击与回怒。 【雷音重构】A卡六连战神！一拍六落高频六段狂斩瞬间叠爆「雷音天爆」剥盾70%！",
       "mood": "fury",
       "branchTag": "skill-fury",
-      "visualDirection": "一拍六落六段高频狂斩疯狂叠加雷音，A卡战神瞬间点爆天爆",
-      "durationMs": 2400,
+      "visualDirection": "六道短刃左右换向，拍尾留金属颤线",
+      "durationMs": 3000,
       "hitTimes": [
+        1150,
+        1300,
+        1450,
+        1600,
+        1750,
+        1900
+      ],
+      "scope": "targets",
+      "visualMaterial": "blued spring steel, brushed silver bevels, citron sparks",
+      "mechanicResult": "单体六段各 30% 物攻",
+      "motif": "steel",
+      "hitMode": "perTarget",
+      "baseDuration": 3000,
+      "releaseMs": 650,
+      "recoverMs": 2080,
+      "sourcePrefix": "skill-xs02",
+      "oldDuration": 2400,
+      "oldHits": [
         1180
       ],
-      "scope": "targets"
+      "oldManifestDuration": 2610,
+      "sampleTargets": [
+        "e0",
+        "e0",
+        "e0",
+        "e0",
+        "e0",
+        "e0"
+      ],
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 650
+        },
+        {
+          "id": "hit-01",
+          "at": 1150
+        },
+        {
+          "id": "hit-02",
+          "at": 1300
+        },
+        {
+          "id": "hit-03",
+          "at": 1450
+        },
+        {
+          "id": "hit-04",
+          "at": 1600
+        },
+        {
+          "id": "hit-05",
+          "at": 1750
+        },
+        {
+          "id": "hit-06",
+          "at": 1900
+        },
+        {
+          "id": "recover-start",
+          "at": 2080
+        },
+        {
+          "id": "recover-end",
+          "at": 3000
+        }
+      ],
+      "storyboard": [
+        "a compressed spring of six silver knife edges stacked like folded feathers",
+        "六道短刃左右换向，拍尾留金属颤线",
+        "a long diagonal razor crescent with a fine blue afteredge, a spray of hot gold filings",
+        "主体碎解，余迹按材质离场，最后一帧退至透明"
+      ],
+      "sourceFrames": [
+        "assets/fx/custom/skill-xs02-cast.png",
+        "assets/fx/custom/skill-xs02-impact.png",
+        "assets/fx/custom/skill-xs02-hit-1.png",
+        "assets/fx/custom/skill-xs02-hit-2.png",
+        "assets/fx/custom/skill-xs02-hit-3.png",
+        "assets/fx/custom/skill-xs02-hit-4.png",
+        "assets/fx/custom/skill-xs02-hit-5.png",
+        "assets/fx/custom/skill-xs02-hit-6.png",
+        "assets/fx/custom/skill-xs02-recover.png",
+        "assets/fx/custom/skill-xs02-travel.png"
+      ],
+      "peakFrames": [
+        9,
+        10,
+        12,
+        13,
+        14,
+        15
+      ],
+      "actionTrack": {
+        "source": "card-fx.json#skill/action",
+        "direction": "沉肩蹬地，近身六袖递刀，沿同一缺口切入，末刃压实后撤步",
+        "releaseMs": 181,
+        "hitTimes": [
+          561,
+          691,
+          821,
+          961,
+          1101,
+          1291
+        ],
+        "durationMs": 1876,
+        "materialFile": "assets/fx/custom/xs02-materials.webp",
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 181
+          },
+          {
+            "id": "hit-01",
+            "at": 561
+          },
+          {
+            "id": "hit-02",
+            "at": 691
+          },
+          {
+            "id": "hit-03",
+            "at": 821
+          },
+          {
+            "id": "hit-04",
+            "at": 961
+          },
+          {
+            "id": "hit-05",
+            "at": 1101
+          },
+          {
+            "id": "hit-06",
+            "at": 1291
+          },
+          {
+            "id": "recover-start",
+            "at": 1381
+          },
+          {
+            "id": "recover-end",
+            "at": 1876
+          }
+        ]
+      }
     },
     "ultimate": {
       "skillKey": "xs094-skill-2",
@@ -36,18 +187,253 @@
       "skillText": "各受 6 段 35% 物攻，六段共享一次暴击判定；不可刷六次受击怒气。 【雷音重构】三封门六连穿盾音爆直贯星墙与主C，A卡打出SSR级毁灭爆发！",
       "mood": "rage",
       "branchTag": "xs094-skill-2-rage",
-      "visualDirection": "三封门六连穿盾音爆贯通敌阵，碎盾70%直轰星墙与极限主C",
-      "durationMs": 3520,
+      "visualDirection": "三重门刃逐对合拢，前后同列六拍齐落",
+      "durationMs": 5120,
       "hitTimes": [
+        2240,
+        2400,
+        2560,
+        2720,
+        2880,
+        3040
+      ],
+      "scope": "shared",
+      "visualMaterial": "blued spring steel, brushed silver bevels, citron sparks",
+      "mechanicResult": "每名列目标六段各 35% 物攻，同列共享暴击判定",
+      "motif": "steel",
+      "hitMode": "perTarget",
+      "baseDuration": 5120,
+      "releaseMs": 1220,
+      "recoverMs": 3340,
+      "sourcePrefix": "ult-xs02",
+      "oldDuration": 3520,
+      "oldHits": [
         1800
       ],
-      "scope": "shared"
+      "oldManifestDuration": 3550,
+      "sampleTargets": [
+        "e0",
+        "e0",
+        "e0",
+        "e0",
+        "e0",
+        "e0",
+        "e3",
+        "e3",
+        "e3",
+        "e3",
+        "e3",
+        "e3"
+      ],
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 1220
+        },
+        {
+          "id": "hit-01",
+          "at": 2240
+        },
+        {
+          "id": "hit-02",
+          "at": 2400
+        },
+        {
+          "id": "hit-03",
+          "at": 2560
+        },
+        {
+          "id": "hit-04",
+          "at": 2720
+        },
+        {
+          "id": "hit-05",
+          "at": 2880
+        },
+        {
+          "id": "hit-06",
+          "at": 3040
+        },
+        {
+          "id": "recover-start",
+          "at": 3340
+        },
+        {
+          "id": "recover-end",
+          "at": 5120
+        }
+      ],
+      "storyboard": [
+        "three offset rectangular open steel arches drawing to one thin vanishing line",
+        "三重门刃逐对合拢，前后同列六拍齐落",
+        "six broad silver guillotine crescents scissoring in three opposed pairs, intense cyan edge and a single seam of molten gold",
+        "主体碎解，余迹按材质离场，最后一帧退至透明"
+      ],
+      "sourceFrames": [
+        "assets/fx/custom/ult-xs02-cast.png",
+        "assets/fx/custom/ult-xs02-impact.png",
+        "assets/fx/custom/ult-xs02-hit-1.png",
+        "assets/fx/custom/ult-xs02-hit-2.png",
+        "assets/fx/custom/ult-xs02-hit-3.png",
+        "assets/fx/custom/ult-xs02-hit-4.png",
+        "assets/fx/custom/ult-xs02-hit-5.png",
+        "assets/fx/custom/ult-xs02-hit-6.png",
+        "assets/fx/custom/ult-xs02-recover.png",
+        "assets/fx/custom/ult-xs02-travel.png"
+      ],
+      "peakFrames": [
+        28,
+        30,
+        32,
+        34,
+        36,
+        38
+      ],
+      "actionTrack": {
+        "source": "card-fx.json#xs094-skill-2/action",
+        "direction": "侧跃入列，六袖成三组交叉封切，每拍贯通同列真实目标",
+        "releaseMs": 221,
+        "hitTimes": [
+          666,
+          821,
+          1031,
+          1186,
+          1416,
+          1636
+        ],
+        "durationMs": 2371,
+        "materialFile": "assets/fx/custom/xs02-materials.webp",
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 221
+          },
+          {
+            "id": "hit-01",
+            "at": 666
+          },
+          {
+            "id": "hit-02",
+            "at": 821
+          },
+          {
+            "id": "hit-03",
+            "at": 1031
+          },
+          {
+            "id": "hit-04",
+            "at": 1186
+          },
+          {
+            "id": "hit-05",
+            "at": 1416
+          },
+          {
+            "id": "hit-06",
+            "at": 1636
+          },
+          {
+            "id": "recover-start",
+            "at": 1726
+          },
+          {
+            "id": "recover-end",
+            "at": 2371
+          }
+        ]
+      }
+    },
+    "normal": {
+      "skillKey": "normal",
+      "skillName": "燕勒青·普攻",
+      "visualDirection": "俯身突进，单袖反挑后撤",
+      "hitTimes": [
+        435
+      ],
+      "releaseMs": 147,
+      "baseDuration": 787,
+      "actionTrack": {
+        "source": "card-fx.json#normal/action",
+        "direction": "俯身突进，单袖反挑后撤",
+        "releaseMs": 147,
+        "hitTimes": [
+          435
+        ],
+        "durationMs": 787,
+        "materialFile": "assets/fx/custom/xs02-materials.webp",
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 147
+          },
+          {
+            "id": "hit-01",
+            "at": 435
+          },
+          {
+            "id": "recover-start",
+            "at": 525
+          },
+          {
+            "id": "recover-end",
+            "at": 787
+          }
+        ]
+      }
     }
   },
   "assets": [
-    "assets/fx/custom/cast-seal.png",
-    "assets/fx/custom/skill-impact.png",
-    "assets/fx/custom/ult-impact.png"
+    "assets/fx/custom/skill-xs02-cast.png",
+    "assets/fx/custom/skill-xs02-impact.png",
+    "assets/fx/custom/skill-xs02-hit-1.png",
+    "assets/fx/custom/skill-xs02-hit-2.png",
+    "assets/fx/custom/skill-xs02-hit-3.png",
+    "assets/fx/custom/skill-xs02-hit-4.png",
+    "assets/fx/custom/skill-xs02-hit-5.png",
+    "assets/fx/custom/skill-xs02-hit-6.png",
+    "assets/fx/custom/skill-xs02-recover.png",
+    "assets/fx/custom/skill-xs02-travel.png",
+    "assets/fx/custom/ult-xs02-cast.png",
+    "assets/fx/custom/ult-xs02-impact.png",
+    "assets/fx/custom/ult-xs02-hit-1.png",
+    "assets/fx/custom/ult-xs02-hit-2.png",
+    "assets/fx/custom/ult-xs02-hit-3.png",
+    "assets/fx/custom/ult-xs02-hit-4.png",
+    "assets/fx/custom/ult-xs02-hit-5.png",
+    "assets/fx/custom/ult-xs02-hit-6.png",
+    "assets/fx/custom/ult-xs02-recover.png",
+    "assets/fx/custom/ult-xs02-travel.png",
+    "assets/fx/custom/xs02-plate.png",
+    "assets/fx/custom/xs02-materials.webp",
+    "assets/battle/windup.webp",
+    "assets/battle/strike.webp",
+    "assets/battle/follow.webp"
   ],
-  "status": "in_progress"
+  "status": "review",
+  "reconstructionBatch": "xs-fx-batch02",
+  "forbidden": [
+    "人物及身体",
+    "敌人",
+    "战场",
+    "黑白底",
+    "文字和水印",
+    "边框和网格",
+    "遮挡信息条",
+    "伪造命中或永久状态"
+  ],
+  "sampleFps": 60,
+  "activePresentation": "action",
+  "fallbackPresentation": "sheet (skill / ultimate only)"
 }

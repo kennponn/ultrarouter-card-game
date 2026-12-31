@@ -49,5 +49,80 @@
     "assets/fx/custom/skill-impact.png",
     "assets/fx/custom/ult-impact.png"
   ],
-  "status": "in_progress"
+  "status": "in_progress",
+  "batch14": {
+    "group": "重点演出",
+    "cardId": "xs260",
+    "name": "高倒钩",
+    "element": "steel",
+    "role": "caster",
+    "rarity": "SR",
+    "actions": [
+      {
+        "key": "normal",
+        "skillName": "高倒钩·普攻",
+        "route": "talon",
+        "style": "xs260",
+        "direction": "甩腕送出爪头，尾链滞后一截。",
+        "releaseMs": 151,
+        "hitTimes": [
+          407
+        ],
+        "optionalFollow": false,
+        "baseDuration": 762,
+        "materialFile": "assets/fx/custom/xs14-atlas.webp",
+        "target": "enemy",
+        "statusOnly": false,
+        "support": false,
+        "rule": "常规单体",
+        "label": "常规单体"
+      },
+      {
+        "key": "skill",
+        "skillName": "钩到前排",
+        "route": "haul",
+        "style": "xs260",
+        "direction": "钩索越过前排后下沉，手肘一收，铁爪回勾，绳腹一寸寸绷直。",
+        "releaseMs": 280,
+        "hitTimes": [
+          733
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1272,
+        "materialFile": "assets/fx/custom/xs14-atlas.webp",
+        "target": "enemy",
+        "statusOnly": false,
+        "support": false,
+        "rule": "敌方本人同列的前后排",
+        "label": "敌方本人同列的前后排"
+      },
+      {
+        "key": "xs260-skill-2",
+        "skillName": "拦回索",
+        "route": "brake",
+        "style": "xs260",
+        "direction": "绞盘飞转，钢索贴地扫出大弧。三爪从外向内扣死，棘轮制动，余链打在地上又弹起。",
+        "releaseMs": 417,
+        "hitTimes": [
+          1102
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1892,
+        "materialFile": "assets/fx/custom/xs14-atlas.webp",
+        "target": "enemy",
+        "statusOnly": false,
+        "support": false,
+        "rule": "被本人本轮钩到前排的人",
+        "label": "被本人本轮钩到前排的人"
+      }
+    ],
+    "spoken": "锁住，别动！",
+    "material": "talon",
+    "palette": {
+      "primary": "#65c6ec",
+      "accent": "#ff853a",
+      "tone": "#0d1c32",
+      "vignette": "#333C57"
+    }
+  }
 }

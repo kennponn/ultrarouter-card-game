@@ -5,51 +5,494 @@
   "entries": [
     {
       "name": "郗无烛",
+      "skillKey": "normal",
+      "skillName": "郗无烛·普攻",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "action",
+      "slug": "xs113-normal-xs06",
+      "palette": {
+        "primary": "#be64fa",
+        "accent": "#cbffce",
+        "tone": "#2d103f",
+        "vignette": "#2d103f"
+      },
+      "baseDuration": 671,
+      "hitTimes": [
+        369
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "layer": "both",
+      "blend": "normal",
+      "sizeFactor": 0.65,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.54
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 122
+        },
+        {
+          "id": "hit-01",
+          "at": 369
+        },
+        {
+          "id": "recover-start",
+          "at": 459
+        },
+        {
+          "id": "recover-end",
+          "at": 671
+        }
+      ],
+      "reconstructionBatch": "xs-fx-batch06",
+      "sourceFrames": [
+        "assets/fx/custom/xs06-plate.png",
+        "assets/fx/custom/xs06-figures.png"
+      ],
+      "action": {
+        "cardId": "xs113",
+        "style": "nightbloom",
+        "route": "barb",
+        "normal": true,
+        "ultimate": false,
+        "releaseMs": 122,
+        "hitTimes": [
+          369
+        ],
+        "recoveryMs": 302,
+        "stride": 0.0325,
+        "lift": 0.023,
+        "force": 0.64,
+        "mode": "simultaneous",
+        "sky": false,
+        "sound": "thorn",
+        "approach": "cast",
+        "motion": {
+          "contact": 0.46,
+          "arc": 0.23,
+          "ink": "#2d103f",
+          "shake": false
+        },
+        "direction": "袖口抽出细钩，回卷成叶。",
+        "materialFile": "assets/fx/custom/xs06-materials.webp",
+        "ink": "#2d103f",
+        "poses": {
+          "windup": {
+            "file": "assets/battle/windup.webp",
+            "height": 0.94205,
+            "width": 0.39062,
+            "left": -0.21143,
+            "tip": [
+              0.15569,
+              -0.59199
+            ],
+            "sole": [
+              -0.13044,
+              -0.00582
+            ],
+            "grip": [
+              0.11653,
+              -0.53135
+            ]
+          },
+          "strike": {
+            "file": "assets/battle/strike.webp",
+            "height": 0.96315,
+            "width": 0.47931,
+            "left": -0.26224,
+            "tip": [
+              0.19218,
+              -0.38872
+            ],
+            "sole": [
+              0.02732,
+              -0.00595
+            ],
+            "grip": [
+              0.12838,
+              -0.50684
+            ]
+          },
+          "follow": {
+            "file": "assets/battle/follow.webp",
+            "height": 0.94781,
+            "width": 0.3989,
+            "left": -0.23169,
+            "tip": [
+              0.1481,
+              -0.65834
+            ],
+            "sole": [
+              0.03187,
+              -0.00585
+            ],
+            "grip": [
+              0.10641,
+              -0.53012
+            ]
+          }
+        },
+        "cells": [
+          [
+            1,
+            1,
+            166,
+            382
+          ],
+          [
+            385,
+            1,
+            382,
+            334
+          ],
+          [
+            1,
+            385,
+            371,
+            382
+          ],
+          [
+            385,
+            385,
+            161,
+            382
+          ]
+        ],
+        "edges": [
+          [
+            0.5,
+            0.9738,
+            0.9398,
+            0.6099
+          ],
+          [
+            0.3089,
+            0.9701,
+            0.9738,
+            0.3802
+          ],
+          [
+            0.4205,
+            0.9738,
+            0.8922,
+            0.322
+          ],
+          [
+            0.5155,
+            0.9712,
+            0.9379,
+            0.2304
+          ]
+        ],
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 122
+          },
+          {
+            "id": "hit-01",
+            "at": 369
+          },
+          {
+            "id": "recover-start",
+            "at": 459
+          },
+          {
+            "id": "recover-end",
+            "at": 671
+          }
+        ]
+      },
+      "flight": {
+        "motif": "nightbloom",
+        "colors": [
+          "#be64fa",
+          "#cbffce"
+        ],
+        "hitMode": "simultaneous",
+        "releaseMs": 122,
+        "recoverMs": 459,
+        "targetMode": "enemy",
+        "row": null,
+        "diagonal": false,
+        "targetCount": 1,
+        "support": false,
+        "subtitle": "袖口抽出细钩，回卷成叶。",
+        "tuning": {
+          "chargeMs": 122,
+          "travelMs": 337,
+          "recoveryMs": 212,
+          "scale": 1,
+          "shake": 0,
+          "flash": 0,
+          "cutin": false,
+          "particleScale": 0.78
+        }
+      }
+    },
+    {
+      "name": "郗无烛",
       "skillKey": "skill",
       "skillName": "紫咬",
       "variant": "default",
       "defaultVariant": true,
-      "mode": "sheet",
-      "slug": "xs113-skill-default",
-      "file": "assets/fx/sequence-v2/skill-batch02.png",
-      "columns": 6,
-      "rows": 4,
-      "frames": 24,
-      "mood": "fury",
-      "subPalette": "b02_xs113_venom_empty",
+      "mode": "action",
+      "slug": "xs113-skill-xs06",
       "palette": {
-        "primary": "#9A63E6",
-        "accent": "#72F09C",
-        "tone": "#19212E",
-        "vignette": "#372859"
+        "primary": "#be64fa",
+        "accent": "#cbffce",
+        "tone": "#2d103f",
+        "vignette": "#2d103f"
       },
-      "env": {
-        "theme": "abyss",
-        "tone": "#19212E",
-        "vignette": "#372859",
-        "rim": "#BC91FA",
-        "accent": "#72F09C",
-        "intensity": 0.85,
-        "motes": 24,
-        "groundPool": true,
-        "shatterOnUlt": false,
-        "hitStopOnUlt": false
-      },
-      "baseDuration": 3500,
+      "baseDuration": 1194,
       "hitTimes": [
-        1200,
-        1800,
-        2400
+        575,
+        772
       ],
       "playbackRate": 1,
       "scope": "targets",
-      "sizeFactor": 0.72,
       "layer": "both",
       "blend": "normal",
+      "sizeFactor": 0.91,
       "anchor": {
         "x": 0.5,
-        "y": 0.72
-      }
+        "y": 0.64
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 218
+        },
+        {
+          "id": "hit-01",
+          "at": 575
+        },
+        {
+          "id": "hit-02",
+          "at": 772
+        },
+        {
+          "id": "recover-start",
+          "at": 862
+        },
+        {
+          "id": "recover-end",
+          "at": 1194
+        }
+      ],
+      "reconstructionBatch": "xs-fx-batch06",
+      "sourceFrames": [
+        "assets/fx/custom/xs06-plate.png",
+        "assets/fx/custom/xs06-figures.png"
+      ],
+      "action": {
+        "cardId": "xs113",
+        "style": "nightbloom",
+        "route": "venom",
+        "normal": false,
+        "ultimate": false,
+        "releaseMs": 218,
+        "hitTimes": [
+          575,
+          772
+        ],
+        "recoveryMs": 422,
+        "stride": 0.05,
+        "lift": 0.023,
+        "force": 0.89,
+        "mode": "perTarget",
+        "sky": false,
+        "sound": "briar",
+        "approach": "cast",
+        "motion": {
+          "contact": 0.36,
+          "arc": -0.36,
+          "ink": "#2d103f",
+          "shake": false
+        },
+        "direction": "毒蔓潜行再从下颌反咬，满足毒火条件才回口追咬。",
+        "materialFile": "assets/fx/custom/xs06-materials.webp",
+        "ink": "#2d103f",
+        "poses": {
+          "windup": {
+            "file": "assets/battle/windup.webp",
+            "height": 0.94205,
+            "width": 0.39062,
+            "left": -0.21143,
+            "tip": [
+              0.15569,
+              -0.59199
+            ],
+            "sole": [
+              -0.13044,
+              -0.00582
+            ],
+            "grip": [
+              0.11653,
+              -0.53135
+            ]
+          },
+          "strike": {
+            "file": "assets/battle/strike.webp",
+            "height": 0.96315,
+            "width": 0.47931,
+            "left": -0.26224,
+            "tip": [
+              0.19218,
+              -0.38872
+            ],
+            "sole": [
+              0.02732,
+              -0.00595
+            ],
+            "grip": [
+              0.12838,
+              -0.50684
+            ]
+          },
+          "follow": {
+            "file": "assets/battle/follow.webp",
+            "height": 0.94781,
+            "width": 0.3989,
+            "left": -0.23169,
+            "tip": [
+              0.1481,
+              -0.65834
+            ],
+            "sole": [
+              0.03187,
+              -0.00585
+            ],
+            "grip": [
+              0.10641,
+              -0.53012
+            ]
+          }
+        },
+        "cells": [
+          [
+            1,
+            1,
+            166,
+            382
+          ],
+          [
+            385,
+            1,
+            382,
+            334
+          ],
+          [
+            1,
+            385,
+            371,
+            382
+          ],
+          [
+            385,
+            385,
+            161,
+            382
+          ]
+        ],
+        "edges": [
+          [
+            0.5,
+            0.9738,
+            0.9398,
+            0.6099
+          ],
+          [
+            0.3089,
+            0.9701,
+            0.9738,
+            0.3802
+          ],
+          [
+            0.4205,
+            0.9738,
+            0.8922,
+            0.322
+          ],
+          [
+            0.5155,
+            0.9712,
+            0.9379,
+            0.2304
+          ]
+        ],
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 218
+          },
+          {
+            "id": "hit-01",
+            "at": 575
+          },
+          {
+            "id": "hit-02",
+            "at": 772
+          },
+          {
+            "id": "recover-start",
+            "at": 862
+          },
+          {
+            "id": "recover-end",
+            "at": 1194
+          }
+        ],
+        "optionalFollow": true,
+        "primaryFollow": false
+      },
+      "flight": {
+        "motif": "nightbloom",
+        "colors": [
+          "#be64fa",
+          "#cbffce"
+        ],
+        "hitMode": "perTarget",
+        "releaseMs": 218,
+        "recoverMs": 862,
+        "targetMode": "column",
+        "row": null,
+        "diagonal": false,
+        "targetCount": 1,
+        "support": false,
+        "subtitle": "毒蔓潜行再从下颌反咬，满足毒火条件才回口追咬。",
+        "tuning": {
+          "chargeMs": 218,
+          "travelMs": 644,
+          "recoveryMs": 332,
+          "scale": 1,
+          "shake": 0,
+          "flash": 0,
+          "cutin": false,
+          "particleScale": 0.78
+        }
+      },
+      "legacyFile": "assets/fx/sequence-v2/skill-batch02.png"
     },
     {
       "name": "郗无烛",
@@ -57,45 +500,239 @@
       "skillName": "空座",
       "variant": "default",
       "defaultVariant": true,
-      "mode": "sheet",
-      "slug": "xs113-ult-default",
-      "file": "assets/fx/sequence-v2/xs113-skill-2-batch02.png",
-      "columns": 8,
-      "rows": 8,
-      "frames": 64,
-      "mood": "rage",
-      "subPalette": "b02_xs113_venom_empty",
+      "mode": "action",
+      "slug": "xs113-ultimate-xs06",
       "palette": {
-        "primary": "#9A63E6",
-        "accent": "#72F09C",
-        "tone": "#19212E",
-        "vignette": "#372859"
+        "primary": "#be64fa",
+        "accent": "#cbffce",
+        "tone": "#2d103f",
+        "vignette": "#2d103f"
       },
-      "env": {
-        "theme": "abyss",
-        "tone": "#19212E",
-        "vignette": "#372859",
-        "rim": "#BC91FA",
-        "accent": "#72F09C",
-        "intensity": 1.12,
-        "motes": 38,
-        "groundPool": true,
-        "shatterOnUlt": true,
-        "hitStopOnUlt": true
-      },
-      "baseDuration": 3700,
+      "baseDuration": 1396,
       "hitTimes": [
-        2029
+        813
       ],
       "playbackRate": 1,
-      "scope": "shared",
-      "sizeFactor": 0.56,
+      "scope": "targets",
       "layer": "both",
       "blend": "normal",
+      "sizeFactor": 1.14,
       "anchor": {
         "x": 0.5,
-        "y": 0.72
-      }
+        "y": 0.65
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 282
+        },
+        {
+          "id": "hit-01",
+          "at": 813
+        },
+        {
+          "id": "recover-start",
+          "at": 903
+        },
+        {
+          "id": "recover-end",
+          "at": 1396
+        }
+      ],
+      "reconstructionBatch": "xs-fx-batch06",
+      "sourceFrames": [
+        "assets/fx/custom/xs06-plate.png",
+        "assets/fx/custom/xs06-figures.png"
+      ],
+      "action": {
+        "cardId": "xs113",
+        "style": "nightbloom",
+        "route": "curtain",
+        "normal": false,
+        "ultimate": true,
+        "releaseMs": 282,
+        "hitTimes": [
+          813
+        ],
+        "recoveryMs": 583,
+        "stride": 0.05,
+        "lift": 0.023,
+        "force": 1.03,
+        "mode": "simultaneous",
+        "sky": true,
+        "sound": "briar",
+        "approach": "cast",
+        "motion": {
+          "contact": 0.35,
+          "arc": 0.1,
+          "ink": "#2d103f",
+          "shake": false
+        },
+        "direction": "扬手落幕，紫萼尖端从屏外垂下，穿入前排后反卷，脚下的齿列随之合拢。同人沉默与伤害共用一处咬痕。",
+        "materialFile": "assets/fx/custom/xs06-materials.webp",
+        "ink": "#2d103f",
+        "poses": {
+          "windup": {
+            "file": "assets/battle/windup.webp",
+            "height": 0.94205,
+            "width": 0.39062,
+            "left": -0.21143,
+            "tip": [
+              0.15569,
+              -0.59199
+            ],
+            "sole": [
+              -0.13044,
+              -0.00582
+            ],
+            "grip": [
+              0.11653,
+              -0.53135
+            ]
+          },
+          "strike": {
+            "file": "assets/battle/strike.webp",
+            "height": 0.96315,
+            "width": 0.47931,
+            "left": -0.26224,
+            "tip": [
+              0.19218,
+              -0.38872
+            ],
+            "sole": [
+              0.02732,
+              -0.00595
+            ],
+            "grip": [
+              0.12838,
+              -0.50684
+            ]
+          },
+          "follow": {
+            "file": "assets/battle/follow.webp",
+            "height": 0.94781,
+            "width": 0.3989,
+            "left": -0.23169,
+            "tip": [
+              0.1481,
+              -0.65834
+            ],
+            "sole": [
+              0.03187,
+              -0.00585
+            ],
+            "grip": [
+              0.10641,
+              -0.53012
+            ]
+          }
+        },
+        "cells": [
+          [
+            1,
+            1,
+            166,
+            382
+          ],
+          [
+            385,
+            1,
+            382,
+            334
+          ],
+          [
+            1,
+            385,
+            371,
+            382
+          ],
+          [
+            385,
+            385,
+            161,
+            382
+          ]
+        ],
+        "edges": [
+          [
+            0.5,
+            0.9738,
+            0.9398,
+            0.6099
+          ],
+          [
+            0.3089,
+            0.9701,
+            0.9738,
+            0.3802
+          ],
+          [
+            0.4205,
+            0.9738,
+            0.8922,
+            0.322
+          ],
+          [
+            0.5155,
+            0.9712,
+            0.9379,
+            0.2304
+          ]
+        ],
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 282
+          },
+          {
+            "id": "hit-01",
+            "at": 813
+          },
+          {
+            "id": "recover-start",
+            "at": 903
+          },
+          {
+            "id": "recover-end",
+            "at": 1396
+          }
+        ]
+      },
+      "flight": {
+        "motif": "nightbloom",
+        "colors": [
+          "#be64fa",
+          "#cbffce"
+        ],
+        "hitMode": "simultaneous",
+        "releaseMs": 282,
+        "recoverMs": 903,
+        "targetMode": "row",
+        "row": "front",
+        "diagonal": false,
+        "targetCount": 1,
+        "support": false,
+        "subtitle": "扬手落幕，紫萼尖端从屏外垂下，穿入前排后反卷，脚下的齿列随之合拢。同人沉默与伤害共用一处咬痕。",
+        "tuning": {
+          "chargeMs": 282,
+          "travelMs": 621,
+          "recoveryMs": 493,
+          "scale": 1,
+          "shake": 0,
+          "flash": 0,
+          "cutin": false,
+          "particleScale": 0.78
+        }
+      },
+      "legacyFile": "assets/fx/sequence-v2/xs113-skill-2-batch02.png"
     }
   ]
 }

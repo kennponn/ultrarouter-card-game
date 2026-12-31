@@ -94,5 +94,167 @@
         "y": 0.72
       }
     }
-  ]
+  ],
+  "batch09": {
+    "mode": "fxReview=09",
+    "script": "fx/batch09-action.js",
+    "art": {
+      "cells": [
+        [
+          6,
+          6,
+          372,
+          205
+        ],
+        [
+          390,
+          6,
+          372,
+          95
+        ],
+        [
+          774,
+          6,
+          372,
+          308
+        ],
+        [
+          6,
+          390,
+          284,
+          266
+        ],
+        [
+          390,
+          390,
+          372,
+          178
+        ],
+        [
+          774,
+          390,
+          372,
+          366
+        ],
+        [
+          6,
+          774,
+          372,
+          316
+        ]
+      ],
+      "tip": [
+        0.987903,
+        0.404878
+      ],
+      "materialFile": "assets/fx/custom/xs09-atlas.webp",
+      "poses": {
+        "windup": {
+          "file": "assets/fx/custom/xs09-windup.webp",
+          "width": 0.604791,
+          "height": 0.897431,
+          "left": -0.259445,
+          "tip": [
+            0.273311,
+            -0.328658
+          ],
+          "grip": [
+            0.223311,
+            -0.308658
+          ]
+        },
+        "strike": {
+          "file": "assets/fx/custom/xs09-strike.webp",
+          "width": 0.525253,
+          "height": 0.946955,
+          "left": -0.256143,
+          "tip": [
+            0.232072,
+            -0.466724
+          ],
+          "grip": [
+            0.182072,
+            -0.446724
+          ]
+        },
+        "follow": {
+          "file": "assets/fx/custom/xs09-follow.webp",
+          "width": 0.447215,
+          "height": 1.04,
+          "left": -0.164719,
+          "tip": [
+            0.24948,
+            -0.418701
+          ],
+          "grip": [
+            0.19948,
+            -0.398701
+          ]
+        }
+      },
+      "idle": "assets/fx/custom/xs09-idle.webp"
+    },
+    "actions": [
+      {
+        "key": "normal",
+        "skillName": "孟凫青·普攻",
+        "route": "skin",
+        "style": "xs178",
+        "direction": "薄冰擦过，冰屑在背光处变蓝。",
+        "releaseMs": 148,
+        "hitTimes": [
+          413
+        ],
+        "optionalFollow": false,
+        "baseDuration": 767,
+        "materialFile": "assets/fx/custom/xs09-atlas.webp",
+        "target": "enemy",
+        "diagonal": false,
+        "statusOnly": false,
+        "support": false,
+        "rule": "one m100",
+        "label": "常规单体"
+      },
+      {
+        "key": "skill",
+        "skillName": "认水皮",
+        "route": "frostStep",
+        "style": "xs178",
+        "direction": "水膜从脚下爬上衣摆，只留下潮湿，不震退。",
+        "releaseMs": 263,
+        "hitTimes": [
+          689
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1180,
+        "materialFile": "assets/fx/custom/xs09-atlas.webp",
+        "target": "enemy",
+        "diagonal": false,
+        "statusOnly": true,
+        "support": false,
+        "rule": "one wet",
+        "label": "一名可直接触及的敌方本体"
+      },
+      {
+        "key": "xs178-skill-2",
+        "skillName": "凝痕",
+        "route": "iceMirror",
+        "style": "xs178",
+        "direction": "霜线沿潮湿处向上生长，薄膜先结晶，棱面依次翻出冷光。",
+        "releaseMs": 382,
+        "hitTimes": [
+          1026
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1730,
+        "materialFile": "assets/fx/custom/xs09-atlas.webp",
+        "target": "enemy",
+        "diagonal": false,
+        "statusOnly": true,
+        "support": false,
+        "rule": "wet freezeWet",
+        "label": "一名当前仍潮湿的敌方"
+      }
+    ]
+  }
 }

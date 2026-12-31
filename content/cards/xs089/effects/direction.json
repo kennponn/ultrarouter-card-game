@@ -49,5 +49,82 @@
     "assets/fx/custom/skill-impact.png",
     "assets/fx/custom/ult-impact.png"
   ],
-  "status": "in_progress"
+  "status": "in_progress",
+  "batch08": {
+    "group": "重点演出",
+    "cardId": "xs089",
+    "name": "勒天应",
+    "element": "fire",
+    "role": "assault",
+    "rarity": "B",
+    "actions": [
+      {
+        "key": "normal",
+        "skillName": "勒天应·普攻",
+        "route": "notch",
+        "style": "kilnAxe",
+        "direction": "斧腕内收，横咬。",
+        "releaseMs": 141,
+        "hitTimes": [
+          394
+        ],
+        "optionalFollow": false,
+        "baseDuration": 748,
+        "materialFile": "assets/fx/custom/xs08-atlas.webp",
+        "target": "enemy",
+        "rule": "one p100",
+        "label": "常规单体"
+      },
+      {
+        "key": "skill",
+        "skillName": "晨斧",
+        "route": "cleave",
+        "style": "kilnAxe",
+        "direction": "抡臂劈开前排，铁屑沿刃背抛出。",
+        "releaseMs": 251,
+        "hitTimes": [
+          660
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1135,
+        "materialFile": "assets/fx/custom/xs08-atlas.webp",
+        "target": "row",
+        "rule": "front p175 armor",
+        "label": "常规单体"
+      },
+      {
+        "key": "xs089-skill-2",
+        "skillName": "破壳纹",
+        "route": "fault",
+        "style": "kilnAxe",
+        "direction": "高举炉斧，斧刃逐处分开暗壳，余火沿裂面反照。",
+        "releaseMs": 354,
+        "hitTimes": [
+          979
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1634,
+        "materialFile": "assets/fx/custom/xs08-atlas.webp",
+        "target": "allEnemies",
+        "rule": "all p205 bleed strip",
+        "label": "自身"
+      }
+    ],
+    "spoken": "一斧，开山！",
+    "material": "iron",
+    "palette": {
+      "primary": "#F05A3C",
+      "accent": "#FFE499",
+      "tone": "#2E1614",
+      "vignette": "#6E261E"
+    }
+  },
+  "zenith08": {
+    "mode": "fxReview=08",
+    "config": "zenith08.json",
+    "art": "zenith-art.json",
+    "script": "fx/zenith08.js",
+    "prompts": "prompts.md",
+    "qa": "qa.md"
+  }
 }

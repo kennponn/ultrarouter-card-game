@@ -23,12 +23,70 @@
       "skillText": "各造成 120% 特攻 雷系伤害，70% 概率感电 2 回合。 【沧雷重构】杖顶雷云直覆后排挂感电，目标带潮湿/寒意时即刻激发无视嘲讽的「沧雷超导链电」！",
       "mood": "fury",
       "branchTag": "skill-fury",
-      "visualDirection": "杖顶青瓷雷云飘落敌方后排，洒下高频感电电弧并削弱敌防",
-      "durationMs": 2440,
+      "visualDirection": "举杖引云，从可见上沿之外引落青雷",
+      "durationMs": 1350,
       "hitTimes": [
-        1220
+        680
       ],
-      "scope": "targets"
+      "scope": "targets",
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 240
+        },
+        {
+          "id": "hit-01",
+          "at": 680
+        },
+        {
+          "id": "recover-end",
+          "at": 1350
+        }
+      ],
+      "baseDuration": 1350,
+      "mechanicResult": "各造成 120% 特攻 雷系伤害，70% 概率感电 2 回合。 【沧雷重构】杖顶雷云直覆后排挂感电，目标带潮湿/寒意时即刻激发无视嘲讽的「沧雷超导链电」！",
+      "visualMaterial": "storm",
+      "palette": {
+        "primary": "#8E9CFF",
+        "accent": "#F4F7FF",
+        "highlight": "#F4F7FF"
+      },
+      "forbidden": [
+        "character",
+        "enemy",
+        "battlefield",
+        "floor scene",
+        "text",
+        "numbers",
+        "logo",
+        "watermark",
+        "opaque background",
+        "border",
+        "grid lines"
+      ],
+      "sourceFrames": [
+        "assets/fx/custom/recon02-subject.png",
+        "assets/fx/custom/recon03-detail.png",
+        "assets/fx/custom/recon04-materials.webp",
+        "assets/fx/custom/recon04-ready.webp",
+        "assets/fx/custom/recon04-strike.webp"
+      ],
+      "choreography": {
+        "revision": 3,
+        "kind": "storm",
+        "design": "举杖引云，从可见上沿之外引落青雷",
+        "support": false,
+        "detailFile": "assets/fx/custom/recon03-detail.png",
+        "materialFile": "assets/fx/custom/recon04-materials.webp",
+        "poses": {
+          "ready": "assets/fx/custom/recon04-ready.webp",
+          "strike": "assets/fx/custom/recon04-strike.webp"
+        }
+      }
     },
     "ultimate": {
       "skillKey": "xs031-skill-2",
@@ -36,18 +94,195 @@
       "skillText": "各造成 180% 特攻 雷伤；消耗目标感电标记后再打一次 60% 特攻，不触发传导；没有感电时仅第一段。 【沧雷重构】九霄雷弧循湿追踪，引爆全场感电与「沧雷超导」，剥盾55%+抽怒22并麻痹敌方极限主核！",
       "mood": "rage",
       "branchTag": "xs031-skill-2-rage",
-      "visualDirection": "九霄苍雷循湿追踪，高压超导链电无视星墙直贯敌方极限主C并麻痹抽怒",
-      "durationMs": 3560,
+      "visualDirection": "依站位由远及近开叉，雷尖同拍触胸，后排沿实际目标接电入地",
+      "durationMs": 1670,
       "hitTimes": [
-        1840
+        920
       ],
-      "scope": "shared"
+      "scope": "shared",
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 280
+        },
+        {
+          "id": "hit-01",
+          "at": 920
+        },
+        {
+          "id": "recover-end",
+          "at": 1670
+        }
+      ],
+      "baseDuration": 1670,
+      "mechanicResult": "各造成 180% 特攻 雷伤；消耗目标感电标记后再打一次 60% 特攻，不触发传导；没有感电时仅第一段。 【沧雷重构】九霄雷弧循湿追踪，引爆全场感电与「沧雷超导」，剥盾55%+抽怒22并麻痹敌方极限主核！",
+      "visualMaterial": "storm",
+      "palette": {
+        "primary": "#8E9CFF",
+        "accent": "#F4F7FF",
+        "highlight": "#F4F7FF"
+      },
+      "forbidden": [
+        "character",
+        "enemy",
+        "battlefield",
+        "floor scene",
+        "text",
+        "numbers",
+        "logo",
+        "watermark",
+        "opaque background",
+        "border",
+        "grid lines"
+      ],
+      "sourceFrames": [
+        "assets/fx/custom/recon02-subject.png",
+        "assets/fx/custom/recon02-ultimate.png",
+        "assets/fx/custom/recon03-detail.png",
+        "assets/fx/custom/recon04-materials.webp",
+        "assets/fx/custom/recon04-ready.webp",
+        "assets/fx/custom/recon04-strike.webp"
+      ],
+      "choreography": {
+        "revision": 3,
+        "kind": "storm",
+        "design": "依站位由远及近开叉，雷尖同拍触胸，后排沿实际目标接电入地",
+        "support": false,
+        "detailFile": "assets/fx/custom/recon03-detail.png",
+        "materialFile": "assets/fx/custom/recon04-materials.webp",
+        "poses": {
+          "ready": "assets/fx/custom/recon04-ready.webp",
+          "strike": "assets/fx/custom/recon04-strike.webp"
+        }
+      }
     }
   },
   "assets": [
     "assets/fx/custom/cast-seal.png",
     "assets/fx/custom/skill-impact.png",
-    "assets/fx/custom/ult-impact.png"
+    "assets/fx/custom/skill-recon01-cast.png",
+    "assets/fx/custom/skill-recon01-impact.png",
+    "assets/fx/custom/skill-recon01.gif",
+    "assets/fx/custom/ult-impact.png",
+    "assets/fx/custom/ult-recon01-cast.png",
+    "assets/fx/custom/ult-recon01-impact.png",
+    "assets/fx/custom/xs031-skill-2-recon01.gif",
+    "assets/fx/sequence-v2/skill-recon01.png",
+    "assets/fx/sequence-v2/xs031-skill-2-recon01.png",
+    "assets/fx/custom/recon02-subject.png",
+    "assets/fx/custom/recon03-detail.png",
+    "assets/fx/custom/recon02-ultimate.png",
+    "assets/fx/custom/recon04-materials.webp",
+    "assets/fx/custom/recon04-ready.webp",
+    "assets/fx/custom/recon04-strike.webp"
   ],
-  "status": "in_progress"
+  "status": "review",
+  "reconstructionBatch": "xs-fx-batch01-recon02",
+  "selectionGroup": "机制代表",
+  "selectionReason": "复核后排雷云与跨目标链电。",
+  "batchStatus": "review",
+  "prohibitedElements": [
+    "character",
+    "enemy",
+    "battlefield",
+    "floor scene",
+    "text",
+    "numbers",
+    "logo",
+    "watermark",
+    "opaque background",
+    "border",
+    "grid lines"
+  ],
+  "visualSpec": {
+    "material": "branching electric arc and charged mist",
+    "primary": "#8E9CFF",
+    "accent": "#F4F7FF",
+    "highlight": "#F4F7FF",
+    "environmentTheme": "storm grid",
+    "transparentMargin": "minimum 10% on all sides",
+    "centerClearance": "keep caster and combat UI readable"
+  },
+  "reuseNote": "沿用第二版主材质、兼容标识和初版回放。第三版增加独立透明部件，按实际目标分别绘制角色前后景。",
+  "mechanicBreakdown": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "杖顶养云",
+      "targetType": "敌方后排",
+      "result": "各造成 120% 特攻 雷系伤害，70% 概率感电 2 回合。 【沧雷重构】杖顶雷云直覆后排挂感电，目标带潮湿/寒意时即刻激发无视嘲讽的「沧雷超导链电」！",
+      "hitEvents": [
+        {
+          "id": "hit-01",
+          "at": 680,
+          "visualPeak": "举杖引云，从可见上沿之外引落青雷"
+        }
+      ],
+      "statusResult": "感电与超导以实际状态或独立事件为准。",
+      "hitMode": "perTarget"
+    },
+    "ultimate": {
+      "skillKey": "xs031-skill-2",
+      "skillName": "雷循足迹",
+      "targetType": "敌方后排",
+      "result": "各造成 180% 特攻 雷伤；消耗目标感电标记后再打一次 60% 特攻，不触发传导；没有感电时仅第一段。 【沧雷重构】九霄雷弧循湿追踪，引爆全场感电与「沧雷超导」，剥盾55%+抽怒22并麻痹敌方极限主核！",
+      "hitEvents": [
+        {
+          "id": "hit-01",
+          "at": 920,
+          "visualPeak": "依站位由远及近开叉，雷尖同拍触胸，后排沿实际目标接电入地"
+        }
+      ],
+      "statusResult": "感电消耗与链电按战报显示，无记录时不补第二次命中。",
+      "hitMode": "perTarget"
+    }
+  },
+  "runtimeLayer": "both",
+  "visualRevision": 3,
+  "visualDesign": "举杖引云，从可见上沿之外引落青雷。依站位由远及近开叉，雷尖同拍触胸，后排沿实际目标接电入地。",
+  "forbiddenMainComposition": [
+    "统一圆环主体",
+    "圆环整体飞到目标",
+    "同一图案换色替代动作",
+    "修改战斗数值"
+  ],
+  "recon05": {
+    "motions": [
+      {
+        "skillKey": "normal",
+        "variant": "default",
+        "releaseMs": 195,
+        "hitTimes": [
+          545
+        ],
+        "baseDuration": 1060,
+        "direction": "杖尖引下一道雷"
+      },
+      {
+        "skillKey": "skill",
+        "variant": "default",
+        "releaseMs": 240,
+        "hitTimes": [
+          680
+        ],
+        "baseDuration": 1350,
+        "direction": "举杖引云，从可见上沿之外引落青雷"
+      },
+      {
+        "skillKey": "xs031-skill-2",
+        "variant": "default",
+        "releaseMs": 280,
+        "hitTimes": [
+          920
+        ],
+        "baseDuration": 1670,
+        "direction": "依站位由远及近开叉，雷尖同拍触胸，后排沿实际目标接电入地"
+      }
+    ],
+    "resources": "复用本卡第二版主体、第三版细节与第四版材质及双姿态。",
+    "timing": "按实际 UID 和段次接触，拦截不画实击。收势并入回位，不改变战斗结算。"
+  }
 }

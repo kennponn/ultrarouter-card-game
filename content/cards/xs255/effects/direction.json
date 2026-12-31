@@ -49,5 +49,80 @@
     "assets/fx/custom/skill-impact.png",
     "assets/fx/custom/ult-impact.png"
   ],
-  "status": "in_progress"
+  "status": "in_progress",
+  "batch14": {
+    "group": "回归覆盖",
+    "cardId": "xs255",
+    "name": "裘止甘",
+    "element": "plant",
+    "role": "caster",
+    "rarity": "SR",
+    "actions": [
+      {
+        "key": "normal",
+        "skillName": "裘止甘·普攻",
+        "route": "thorn",
+        "style": "xs255",
+        "direction": "手背一掸，红尖硬刺贴地挑起。",
+        "releaseMs": 143,
+        "hitTimes": [
+          401
+        ],
+        "optionalFollow": false,
+        "baseDuration": 732,
+        "materialFile": "assets/fx/custom/xs14-atlas.webp",
+        "target": "enemy",
+        "statusOnly": false,
+        "support": false,
+        "rule": "常规单体",
+        "label": "常规单体"
+      },
+      {
+        "key": "skill",
+        "skillName": "止甘",
+        "route": "bitter",
+        "style": "xs255",
+        "direction": "五指并紧，荆蔓从足边反绞，浆果破开留下苦汁。",
+        "releaseMs": 262,
+        "hitTimes": [
+          672
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1140,
+        "materialFile": "assets/fx/custom/xs14-atlas.webp",
+        "target": "enemy",
+        "statusOnly": false,
+        "support": false,
+        "rule": "敌方1人",
+        "label": "敌方1人"
+      },
+      {
+        "key": "xs255-skill-2",
+        "skillName": "截回甘",
+        "route": "maw",
+        "style": "xs255",
+        "direction": "战线下传来折枝声，巨大的捕食花仰面张开。棘牙从脚下合拢，赤色汁液飞溅，叶尖仍在抽动。",
+        "releaseMs": 398,
+        "hitTimes": [
+          1104
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1887,
+        "materialFile": "assets/fx/custom/xs14-atlas.webp",
+        "target": "allEnemies",
+        "statusOnly": false,
+        "support": false,
+        "rule": "敌方全体",
+        "label": "敌方全体"
+      }
+    ],
+    "spoken": "断了你的生路！",
+    "material": "thornJaw",
+    "palette": {
+      "primary": "#c3365b",
+      "accent": "#dbf785",
+      "tone": "#241026",
+      "vignette": "#225233"
+    }
+  }
 }

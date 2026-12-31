@@ -8,45 +8,205 @@
       "skillName": "釉入旧火",
       "variant": "default",
       "defaultVariant": true,
-      "mode": "sheet",
-      "slug": "xs046-skill-default",
-      "file": "assets/fx/sequence-v2/skill-batch04.png",
-      "columns": 6,
-      "rows": 4,
-      "frames": 24,
-      "mood": "fury",
-      "subPalette": "fire_kiln_crimson",
+      "mode": "action",
+      "slug": "xs046-skill-xs03",
       "palette": {
-        "primary": "#E8473C",
-        "accent": "#FFD599",
-        "tone": "#2E1418",
-        "vignette": "#6B1C24"
+        "primary": "#ff5636",
+        "accent": "#ffd483",
+        "tone": "#350e1d",
+        "vignette": "#350e1d"
       },
-      "env": {
-        "theme": "cool_ember",
-        "tone": "#2E1418",
-        "vignette": "#6B1C24",
-        "rim": "#FF7666",
-        "accent": "#FFD599",
-        "intensity": 0.85,
-        "motes": 24,
-        "groundPool": true,
-        "shatterOnUlt": false,
-        "hitStopOnUlt": false
-      },
-      "baseDuration": 2560,
+      "baseDuration": 1091,
       "hitTimes": [
-        1320
+        613
       ],
       "playbackRate": 1,
       "scope": "targets",
-      "sizeFactor": 0.72,
       "layer": "both",
       "blend": "normal",
+      "sizeFactor": 0.87,
       "anchor": {
         "x": 0.5,
-        "y": 0.72
-      }
+        "y": 0.5
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 248
+        },
+        {
+          "id": "hit-01",
+          "at": 613
+        },
+        {
+          "id": "recover-start",
+          "at": 703
+        },
+        {
+          "id": "recover-end",
+          "at": 1091
+        }
+      ],
+      "reconstructionBatch": "xs-fx-batch03",
+      "sourceFrames": [
+        "assets/fx/custom/xs03-plate.png",
+        "assets/fx/custom/xs03-figures.png"
+      ],
+      "action": {
+        "cardId": "xs046",
+        "style": "glaze",
+        "route": "pour",
+        "normal": false,
+        "ultimate": false,
+        "releaseMs": 248,
+        "hitTimes": [
+          613
+        ],
+        "recoveryMs": 478,
+        "stride": 0.098,
+        "lift": 0.072,
+        "force": 0.74,
+        "mode": "simultaneous",
+        "direction": "破窑偏转，熔釉划陡弧，打在目标胸下后淌落",
+        "materialFile": "assets/fx/custom/xs03-materials.webp",
+        "ink": "#350e1d",
+        "poses": {
+          "windup": {
+            "file": "assets/battle/windup.webp",
+            "height": 0.85179,
+            "width": 0.47009,
+            "left": -0.25385,
+            "tip": [
+              0.15932,
+              -0.32449
+            ]
+          },
+          "strike": {
+            "file": "assets/battle/strike.webp",
+            "height": 0.96344,
+            "width": 0.52545,
+            "left": -0.31509,
+            "tip": [
+              0.15583,
+              -0.92587
+            ]
+          },
+          "follow": {
+            "file": "assets/battle/follow.webp",
+            "height": 0.83227,
+            "width": 0.50224,
+            "left": -0.25234,
+            "tip": [
+              0.17653,
+              -0.35522
+            ]
+          }
+        },
+        "cells": [
+          [
+            7,
+            7,
+            94,
+            370
+          ],
+          [
+            391,
+            7,
+            370,
+            331
+          ],
+          [
+            7,
+            391,
+            370,
+            285
+          ],
+          [
+            391,
+            391,
+            291,
+            370
+          ]
+        ],
+        "edges": [
+          [
+            0.5745,
+            0.9892,
+            0.9574,
+            0.2189
+          ],
+          [
+            0.9081,
+            0.9879,
+            0.9892,
+            0.9003
+          ],
+          [
+            0.5351,
+            0.986,
+            0.9892,
+            0.393
+          ],
+          [
+            0.11,
+            0.9865,
+            0.9828,
+            0.4703
+          ]
+        ],
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 248
+          },
+          {
+            "id": "hit-01",
+            "at": 613
+          },
+          {
+            "id": "recover-start",
+            "at": 703
+          },
+          {
+            "id": "recover-end",
+            "at": 1091
+          }
+        ]
+      },
+      "flight": {
+        "motif": "glaze",
+        "colors": [
+          "#ff5636",
+          "#ffd483"
+        ],
+        "hitMode": "simultaneous",
+        "releaseMs": 248,
+        "recoverMs": 703,
+        "targetMode": "enemy",
+        "row": null,
+        "diagonal": false,
+        "support": false,
+        "subtitle": "破窑偏转，熔釉划陡弧，打在目标胸下后淌落",
+        "tuning": {
+          "chargeMs": 248,
+          "travelMs": 455,
+          "recoveryMs": 388,
+          "scale": 1,
+          "shake": 0,
+          "flash": 0.12,
+          "cutin": false,
+          "particleScale": 0.78
+        }
+      },
+      "legacyFile": "assets/fx/sequence-v2/skill-batch04.png"
     },
     {
       "name": "戚流釉",
@@ -54,44 +214,409 @@
       "skillName": "红雨追裂",
       "variant": "default",
       "defaultVariant": true,
-      "mode": "sheet",
-      "slug": "xs046-ult-default",
-      "file": "assets/fx/sequence-v2/xs046-skill-2-batch04.png",
-      "columns": 8,
-      "rows": 8,
-      "frames": 64,
-      "mood": "rage",
-      "subPalette": "fire_kiln_crimson",
+      "mode": "action",
+      "slug": "xs046-ultimate-xs03",
       "palette": {
-        "primary": "#E8473C",
-        "accent": "#FFD599",
-        "tone": "#2E1418",
-        "vignette": "#6B1C24"
+        "primary": "#ff5636",
+        "accent": "#ffd483",
+        "tone": "#350e1d",
+        "vignette": "#350e1d"
       },
-      "env": {
-        "theme": "cool_ember",
-        "tone": "#2E1418",
-        "vignette": "#6B1C24",
-        "rim": "#FF7666",
-        "accent": "#FFD599",
-        "intensity": 1.12,
-        "motes": 38,
-        "groundPool": true,
-        "shatterOnUlt": true,
-        "hitStopOnUlt": true
-      },
-      "baseDuration": 3450,
+      "baseDuration": 1625,
       "hitTimes": [
-        1780
+        912
       ],
       "playbackRate": 1,
-      "scope": "shared",
-      "sizeFactor": 0.56,
+      "scope": "targets",
       "layer": "both",
       "blend": "normal",
+      "sizeFactor": 1,
       "anchor": {
         "x": 0.5,
-        "y": 0.72
+        "y": 0.5
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 392
+        },
+        {
+          "id": "hit-01",
+          "at": 912
+        },
+        {
+          "id": "recover-start",
+          "at": 1002
+        },
+        {
+          "id": "recover-end",
+          "at": 1625
+        }
+      ],
+      "reconstructionBatch": "xs-fx-batch03",
+      "sourceFrames": [
+        "assets/fx/custom/xs03-plate.png",
+        "assets/fx/custom/xs03-figures.png"
+      ],
+      "action": {
+        "cardId": "xs046",
+        "style": "glaze",
+        "route": "rain",
+        "normal": false,
+        "ultimate": true,
+        "releaseMs": 392,
+        "hitTimes": [
+          912
+        ],
+        "recoveryMs": 713,
+        "stride": 0.14,
+        "lift": 0.095,
+        "force": 1.03,
+        "mode": "simultaneous",
+        "direction": "抬掌引雨，金尖从画外依次入镜，同拍贯下，红瓷浪冠从碎口挑起",
+        "materialFile": "assets/fx/custom/xs03-materials.webp",
+        "ink": "#350e1d",
+        "poses": {
+          "windup": {
+            "file": "assets/battle/windup.webp",
+            "height": 0.85179,
+            "width": 0.47009,
+            "left": -0.25385,
+            "tip": [
+              0.15932,
+              -0.32449
+            ]
+          },
+          "strike": {
+            "file": "assets/battle/strike.webp",
+            "height": 0.96344,
+            "width": 0.52545,
+            "left": -0.31509,
+            "tip": [
+              0.15583,
+              -0.92587
+            ]
+          },
+          "follow": {
+            "file": "assets/battle/follow.webp",
+            "height": 0.83227,
+            "width": 0.50224,
+            "left": -0.25234,
+            "tip": [
+              0.17653,
+              -0.35522
+            ]
+          }
+        },
+        "cells": [
+          [
+            7,
+            7,
+            94,
+            370
+          ],
+          [
+            391,
+            7,
+            370,
+            331
+          ],
+          [
+            7,
+            391,
+            370,
+            285
+          ],
+          [
+            391,
+            391,
+            291,
+            370
+          ]
+        ],
+        "edges": [
+          [
+            0.5745,
+            0.9892,
+            0.9574,
+            0.2189
+          ],
+          [
+            0.9081,
+            0.9879,
+            0.9892,
+            0.9003
+          ],
+          [
+            0.5351,
+            0.986,
+            0.9892,
+            0.393
+          ],
+          [
+            0.11,
+            0.9865,
+            0.9828,
+            0.4703
+          ]
+        ],
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 392
+          },
+          {
+            "id": "hit-01",
+            "at": 912
+          },
+          {
+            "id": "recover-start",
+            "at": 1002
+          },
+          {
+            "id": "recover-end",
+            "at": 1625
+          }
+        ]
+      },
+      "flight": {
+        "motif": "glaze",
+        "colors": [
+          "#ff5636",
+          "#ffd483"
+        ],
+        "hitMode": "simultaneous",
+        "releaseMs": 392,
+        "recoverMs": 1002,
+        "targetMode": "allEnemies",
+        "row": null,
+        "diagonal": false,
+        "support": false,
+        "subtitle": "抬掌引雨，金尖从画外依次入镜，同拍贯下，红瓷浪冠从碎口挑起",
+        "tuning": {
+          "chargeMs": 392,
+          "travelMs": 610,
+          "recoveryMs": 623,
+          "scale": 1,
+          "shake": 0,
+          "flash": 0.12,
+          "cutin": false,
+          "particleScale": 0.78
+        }
+      },
+      "legacyFile": "assets/fx/sequence-v2/xs046-skill-2-batch04.png"
+    },
+    {
+      "name": "戚流釉",
+      "skillKey": "normal",
+      "skillName": "戚流釉·普攻",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "action",
+      "slug": "xs046-normal-xs03",
+      "palette": {
+        "primary": "#ff5636",
+        "accent": "#ffd483",
+        "tone": "#350e1d",
+        "vignette": "#350e1d"
+      },
+      "baseDuration": 737,
+      "hitTimes": [
+        372
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "layer": "both",
+      "blend": "normal",
+      "sizeFactor": 0.64,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 166
+        },
+        {
+          "id": "hit-01",
+          "at": 372
+        },
+        {
+          "id": "recover-start",
+          "at": 462
+        },
+        {
+          "id": "recover-end",
+          "at": 737
+        }
+      ],
+      "reconstructionBatch": "xs-fx-batch03",
+      "sourceFrames": [
+        "assets/fx/custom/xs03-plate.png",
+        "assets/fx/custom/xs03-figures.png"
+      ],
+      "action": {
+        "cardId": "xs046",
+        "style": "glaze",
+        "route": "flick",
+        "normal": true,
+        "ultimate": false,
+        "releaseMs": 166,
+        "hitTimes": [
+          372
+        ],
+        "recoveryMs": 365,
+        "stride": 0.052,
+        "lift": 0.04,
+        "force": 0.42,
+        "mode": "simultaneous",
+        "direction": "掌侧弹出单枚碎瓷，擦破后沿切向抛落",
+        "materialFile": "assets/fx/custom/xs03-materials.webp",
+        "ink": "#350e1d",
+        "poses": {
+          "windup": {
+            "file": "assets/battle/windup.webp",
+            "height": 0.85179,
+            "width": 0.47009,
+            "left": -0.25385,
+            "tip": [
+              0.15932,
+              -0.32449
+            ]
+          },
+          "strike": {
+            "file": "assets/battle/strike.webp",
+            "height": 0.96344,
+            "width": 0.52545,
+            "left": -0.31509,
+            "tip": [
+              0.15583,
+              -0.92587
+            ]
+          },
+          "follow": {
+            "file": "assets/battle/follow.webp",
+            "height": 0.83227,
+            "width": 0.50224,
+            "left": -0.25234,
+            "tip": [
+              0.17653,
+              -0.35522
+            ]
+          }
+        },
+        "cells": [
+          [
+            7,
+            7,
+            94,
+            370
+          ],
+          [
+            391,
+            7,
+            370,
+            331
+          ],
+          [
+            7,
+            391,
+            370,
+            285
+          ],
+          [
+            391,
+            391,
+            291,
+            370
+          ]
+        ],
+        "edges": [
+          [
+            0.5745,
+            0.9892,
+            0.9574,
+            0.2189
+          ],
+          [
+            0.9081,
+            0.9879,
+            0.9892,
+            0.9003
+          ],
+          [
+            0.5351,
+            0.986,
+            0.9892,
+            0.393
+          ],
+          [
+            0.11,
+            0.9865,
+            0.9828,
+            0.4703
+          ]
+        ],
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 166
+          },
+          {
+            "id": "hit-01",
+            "at": 372
+          },
+          {
+            "id": "recover-start",
+            "at": 462
+          },
+          {
+            "id": "recover-end",
+            "at": 737
+          }
+        ]
+      },
+      "flight": {
+        "motif": "glaze",
+        "colors": [
+          "#ff5636",
+          "#ffd483"
+        ],
+        "hitMode": "simultaneous",
+        "releaseMs": 166,
+        "recoverMs": 462,
+        "targetMode": "enemy",
+        "row": null,
+        "diagonal": false,
+        "support": false,
+        "subtitle": "掌侧弹出单枚碎瓷，擦破后沿切向抛落",
+        "tuning": {
+          "chargeMs": 166,
+          "travelMs": 296,
+          "recoveryMs": 275,
+          "scale": 1,
+          "shake": 0,
+          "flash": 0.12,
+          "cutin": false,
+          "particleScale": 0.78
+        }
       }
     }
   ]

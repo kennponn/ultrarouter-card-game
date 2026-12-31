@@ -40,6 +40,66 @@ function setup(context, guild = null, hash = "") {
   return { window, document, store, reads, calls, click, notices };
 }
 
+test("stale guild hall paints immediately but actions wait for reconfirmation, including after a failed read", async context => {
+  const guild = { name: "旧港", code: "0000000E", members: [], harbor: {
+    lines: [{ id: "charts", name: "海图", eligible: true }], beacons: [],
+  } };
+  const { window, document, store, calls, click } = setup(context, guild);
+  let finish;
+  store.refreshIfStale = () => store.profilePromise = new Promise(resolve => { finish = resolve; });
+  const pending = window.renderFleet();
+  const pane = document.getElementById("fleet-pane");
+  assert.equal(pane.querySelector("h1").textContent, "旧港");
+  assert.equal(pane.inert, true);
+  await click('[data-fleet-act="supply"]');
+  assert.deepEqual(calls, []);
+  finish(null);
+  await pending;
+  assert.equal(pane.inert, false);
+  assert.equal(pane.querySelector("h1"), null);
+  store.profile = { user_id: 14, guild: { ...guild, name: "新港" } };
+  await click('[data-fleet-act="refresh"]');
+  assert.equal(pane.querySelector("h1").textContent, "新港");
+  await click('[data-fleet-act="supply"]');
+  assert.deepEqual(calls, [["guild_supply", { item_id: "charts" }]]);
+});
+
+test("guild hall 304 retains the preview nodes and an account change invalidates the old read", async context => {
+  const { window, document, store } = setup(context, { name: "第一港", code: "0000000A", members: [] });
+  const replies = [];
+  store.refreshIfStale = () => store.profilePromise = new Promise(resolve => replies.push(resolve));
+  const first = window.renderFleet();
+  const title = document.querySelector(".hall-title-block h1");
+  replies.shift()(store.profile);
+  await first;
+  assert.equal(document.querySelector(".hall-title-block h1"), title);
+  assert.equal(document.getElementById("fleet-pane").inert, false);
+  const old = window.renderFleet(), oldProfile = store.profile;
+  store.sessionEpoch++;
+  store.profile = { user_id: 15, guild: { name: "第二港", code: "0000000B", members: [] } };
+  const current = window.renderFleet();
+  replies[0](oldProfile);
+  await old;
+  assert.equal(document.getElementById("fleet-pane").inert, true);
+  replies[1](store.profile);
+  await current;
+  assert.equal(document.querySelector(".hall-title-block h1").textContent, "第二港");
+});
+
+test("simultaneous directory reads share only the same account, revision and cursor", async context => {
+  const { window, store, reads } = setup(context);
+  await Promise.all([window.renderFleet(), window.renderFleet()]);
+  assert.deepEqual(reads, [["directory", 0]]);
+  const old = window.renderFleet();
+  store.sessionEpoch++;
+  await Promise.all([old, window.renderFleet()]);
+  assert.equal(reads.length, 3);
+  const before = window.renderFleet();
+  store.revision = 2;
+  await Promise.all([before, window.renderFleet()]);
+  assert.equal(reads.length, 5);
+});
+
 test('pending applicants can withdraw the original request and cannot apply twice',async context=>{
   const {window,document,calls,click}=setup(context);
   window.SAVE.guild_request={id:'pending',code:'00000002',name:'晨光公会'};
@@ -144,8 +204,12 @@ test("standalone demo uses only original local portraits, five boards, focusable
   for (const medal of [1,2,3]) assert.equal(hall.querySelector(`[data-medal="${medal}"]`).textContent, String(medal));
   assert.equal(hall.querySelectorAll('[data-rank-row="0"] .rank-faces img').length, 4);
   for (const image of hall.querySelectorAll("img")) {
-    assert.match(image.getAttribute("src"), /^content\/cards\/c\d\d\/assets\/portrait\.webp$/i);
-    assert.ok(fs.existsSync(path.join(__dirname, "..", image.getAttribute("src"))));
+    const src = image.getAttribute("src");
+    assert.match(src, /^content\/cards\/c\d\d\/assets\/(?:[\w-]+\/)*[\w-]+\.webp$/);
+    const card = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "content/cards", src.split("/")[2], "card.json"), "utf8"));
+    assert.equal(src, card.img);
+    if (image.closest(".rank-faces")) assert.equal(image.alt, card.name);
+    assert.ok(fs.existsSync(path.join(__dirname, "..", src)));
   }
   assert.match(hall.querySelector(".rank-standing").textContent, /蓝檐回声/);
   await click('[data-rank-row="1"]');
@@ -240,7 +304,7 @@ test("guild challenge starts server replay after confirmation and deduplicates r
   await click('[data-fleet-act="attack"]');
   assert.equal(posts, 1);
   assert.equal(started.length, 0);
-  const receipt = { stage: 1, stage_name: "守卫", damage: 50, report: { duration_ms: 1000, events: [] } };
+  const receipt = { stage: 1, stage_name: "守卫", damage: 50, report: { duration_ms: 1000, events: [{kind:"wave",wave:0,duration_ms:1000}] } };
   release({ guild_battle: receipt, drops: [] });
   await waiting;
   assert.equal(started.length, 1);
@@ -249,6 +313,23 @@ test("guild challenge starts server replay after confirmation and deduplicates r
   assert.equal(started[0][0].ready_at, 6000);
   assert.equal(started[0][1], false);
   assert.equal(document.querySelectorAll(".raid-stage-card").length, 4);
+});
+
+test("a confirmed guild raid without animation frames keeps the settlement and its stats", async context => {
+  const guild = upgradedGuild();
+  const { window, document, store, click } = setup(context, guild);
+  window.eval(fs.readFileSync(path.join(__dirname, "../frontend/js/features/battle/battle.js"), "utf8"));
+  window.resumeBattle = () => assert.fail("must not start an empty replay");
+  await window.renderFleet();
+  await click('[data-fleet-tab="raid"]');
+  store.mutate = async () => ({guild, guild_battle:{stage:1, stage_name:"守卫", damage:77, boss_hp:100, boss_max_hp:200,
+    report:{events:[], stats:{cards:[[{name:"甲",damage:77}],[{name:"乙",taken:77}]]}}}});
+  await click('[data-fleet-act="attack"]');
+  const panel = document.querySelector(".raid-receipt-panel");
+  assert.equal(panel.querySelector(":scope > strong").textContent, "77");
+  assert.equal(panel.querySelector('[onclick*="replaySettledBattle"]'), null);
+  window.toggleBattleStats(panel.querySelector(".battle-stats-switch > button"));
+  assert.equal(panel.querySelector(".bt-damage output").textContent, "77");
 });
 
 test("players choose any unlocked raid using its stable ID and the selected raid keeps its own ranking", async context => {
@@ -316,4 +397,80 @@ test("a guild battle response from an old account cannot start playback", async 
   release({ guild_battle: { report: { duration_ms: 1000 } } });
   await waiting;
   assert.equal(started, 0);
+});
+
+test("shop quantity edits keep the other offer and navigation intact until server confirmation", async context => {
+  const guild = upgradedGuild();
+  guild.shop.push({...guild.shop[0], id:"ore", resource:"forge_ore", name:"星锻矿箱"});
+  const {window, document, click, calls} = setup(context, guild);
+  await window.renderFleet();
+  const dock = document.querySelector('[data-guild-target="shop"]');
+  await click('[data-fleet-tab="shop"]');
+  const otherOffer = document.querySelector('[data-fleet-act="shop"][data-value="ore"]');
+  await click('[data-fleet-act="shopQty"][data-value="tokens:+1"]');
+  assert.equal(document.querySelector('[data-guild-target="shop"]'), dock);
+  assert.equal(document.querySelector('[data-fleet-act="shop"][data-value="ore"]'), otherOffer);
+  assert.match(document.querySelector('[data-fleet-act="shop"][data-value="tokens"]').textContent, /160.*80/);
+  assert.equal(calls.length, 0);
+  await click('[data-fleet-act="shop"][data-value="tokens"]');
+  assert.deepEqual(calls, [["guild_shop", {item_id:"tokens", count:2}]]);
+  assert.equal(guild.coins, 160);
+});
+
+test("member search only changes visibility for an unchanged order", async context => {
+  const {window, document, click} = setup(context, upgradedGuild());
+  await window.renderFleet();
+  await click('[data-fleet-tab="members"]');
+  const members = document.getElementById("guild-members");
+  const observer = new window.MutationObserver(() => {});
+  observer.observe(members, {childList:true});
+  document.getElementById("member-search").value="会长";
+  window.fleetFilterMembers();
+  assert.equal(observer.takeRecords().length, 0);
+  assert.equal(members.querySelectorAll("article:not([hidden])").length, 1);
+  observer.disconnect();
+});
+
+test("the recruitment board keeps the member's own harbor distinct without join controls", async context => {
+  const {window, document} = setup(context, upgradedGuild());
+  document.getElementById("fleet-body").innerHTML = window.fleetBoardMarkup({
+    entries:[{mine:true,name:"<i>母港</i>",members:3,member_limit:10,code:"0000000E",value:42}]
+  });
+  const row = document.querySelector(".directory-guild-card.is-mine");
+  assert.match(row.textContent, /<i>母港<\/i>我的母港/);
+  assert.equal(document.querySelector('[data-fleet-form],[data-fleet-act="recruit"]'), null);
+  assert.ok(document.querySelector('[data-fleet-act="listing"]'));
+});
+
+test("guild sweep keeps allied totals in settlement order", async context => {
+  const guild = upgradedGuild();
+  const { window, store, document } = setup(context, guild);
+  const combat = fs.readFileSync(path.join(__dirname, "../frontend/js/features/battle/battle.js"), "utf8");
+  window.eval(combat + "\nwindow.battleStatsMarkup = battleStatsMarkup; window.toggleBattleStats = toggleBattleStats;");
+  await window.renderFleet();
+  const battles = [120, 80].map((damage,i) => ({
+    stage:1, stage_name:"守卫", damage, boss_hp:i ? 700 : 780, boss_max_hp:24000,
+    report:{stats:{cards:[[{name:"甲",damage:damage+10}],[{name:"守卫",damage:i+1}]]}}
+  }));
+  let count = 0;
+  store.mutate = async (action, fields, options) => {
+    assert.equal(action, "guild_attack");
+    assert.equal(fields.count, 1);
+    assert.equal(options.guildStatsOnly, true);
+    return {guild, guild_battle:battles[count++]};
+  };
+  await window.fleetSweep(1);
+  const panel = document.querySelector(".raid-receipt-panel");
+  assert.equal(count, 2);
+  assert.equal(panel.querySelector(":scope > strong").textContent, "200");
+  const buttons = [...panel.querySelectorAll(".battle-stats-switch > button")];
+  assert.equal(buttons.length, 2);
+  buttons.forEach(b => {window.toggleBattleStats(b);window.toggleBattleStats(b);});
+  assert.deepEqual([...panel.querySelectorAll(".battle-totals summary")].map(e=>e.textContent),
+    ["第 1 场 · 有效伤害 120 · 我方战斗统计","第 2 场 · 有效伤害 80 · 我方战斗统计"]);
+  assert.deepEqual([...panel.querySelectorAll(".bt-damage output")].map(e=>e.textContent),["130","90"]);
+  window.showGuildRaidResult(battles[0]);
+  window.toggleBattleStats(document.querySelector(".battle-stats-switch > button"));
+  assert.equal(document.querySelectorAll(".battle-totals").length, 1);
+  assert.equal(document.querySelector(".battle-totals summary").textContent, "我方战斗统计");
 });

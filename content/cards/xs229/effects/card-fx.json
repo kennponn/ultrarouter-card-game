@@ -94,5 +94,605 @@
         "y": 0.72
       }
     }
-  ]
+  ],
+  "batch16": {
+    "preset": "xs-fx-batch16",
+    "runtime": "fx/batch16-action.js",
+    "entries": [
+      {
+        "cardId": "xs229",
+        "skillKey": "normal",
+        "skillName": "闻西渡·普攻",
+        "name": "闻西渡",
+        "palette": {
+          "primary": "#2099f2",
+          "accent": "#92fff8",
+          "tone": "#0e2045",
+          "vignette": "#204F6B"
+        },
+        "variant": "default",
+        "defaultVariant": true,
+        "mode": "action",
+        "slug": "xs229-skiff",
+        "hitTimes": [
+          384
+        ],
+        "baseDuration": 721,
+        "action": {
+          "cells": [
+            [
+              6,
+              6,
+              372,
+              250
+            ],
+            [
+              390,
+              6,
+              372,
+              324
+            ],
+            [
+              774,
+              6,
+              372,
+              294
+            ],
+            [
+              6,
+              390,
+              372,
+              256
+            ],
+            [
+              390,
+              390,
+              372,
+              292
+            ],
+            [
+              774,
+              390,
+              372,
+              297
+            ],
+            [
+              6,
+              774,
+              372,
+              311
+            ]
+          ],
+          "poses": {
+            "windup": {
+              "file": "assets/fx/custom/xs16-windup.webp",
+              "width": 1.045455,
+              "height": 0.973776,
+              "left": -0.608741,
+              "tip": [
+                0.324825,
+                -0.522727
+              ],
+              "grip": [
+                0.274825,
+                -0.502727
+              ]
+            },
+            "strike": {
+              "file": "assets/fx/custom/xs16-strike.webp",
+              "width": 0.991259,
+              "height": 1.04021,
+              "left": -0.555122,
+              "tip": [
+                0.39243,
+                -0.795455
+              ],
+              "grip": [
+                0.34243,
+                -0.775455
+              ]
+            },
+            "follow": {
+              "file": "assets/fx/custom/xs16-follow.webp",
+              "width": 0.928322,
+              "height": 0.882867,
+              "left": -0.672745,
+              "tip": [
+                0.191136,
+                -0.615385
+              ],
+              "grip": [
+                0.141136,
+                -0.595385
+              ]
+            }
+          },
+          "idle": "assets/fx/custom/xs16-idle.webp",
+          "tip": [
+            0.99328,
+            0.406
+          ],
+          "materialFile": "assets/fx/custom/xs16-atlas.webp",
+          "style": "xs229",
+          "cardId": "xs229",
+          "normal": true,
+          "ultimate": false,
+          "route": "skiff",
+          "releaseMs": 133,
+          "hitTimes": [
+            384
+          ],
+          "recoveryMs": 337,
+          "mode": "simultaneous",
+          "sky": false,
+          "approach": "cast",
+          "stride": 0.032,
+          "pull": 0.12,
+          "tilt": -0.081,
+          "lift": 0.084,
+          "support": false,
+          "direction": "指尖挑起飞舟，舟底贴水打了个漂。",
+          "sound": "xs229",
+          "line": "长风，渡海！",
+          "optionalFollow": false,
+          "statusOnly": false,
+          "mixed": false,
+          "force": 0.52,
+          "motion": {
+            "arc": -0.18,
+            "contact": 0.46,
+            "ink": "#0e2045",
+            "shake": false
+          }
+        },
+        "legacyFile": "assets/fx/sequence-v2/skill-batch16.png",
+        "scope": "targets",
+        "layer": "both",
+        "playbackRate": 1,
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 133
+          },
+          {
+            "id": "hit-01",
+            "at": 384
+          },
+          {
+            "id": "recover-start",
+            "at": 474
+          },
+          {
+            "id": "recover-end",
+            "at": 721
+          }
+        ],
+        "flight": {
+          "motif": "xs229",
+          "colors": [
+            "#2099f2",
+            "#92fff8"
+          ],
+          "releaseMs": 133,
+          "recoverMs": 474,
+          "hitMode": "simultaneous",
+          "targetMode": "enemy",
+          "targetCount": 1,
+          "support": false,
+          "subtitle": "指尖挑起飞舟，舟底贴水打了个漂。",
+          "tuning": {
+            "chargeMs": 133,
+            "travelMs": 341,
+            "recoveryMs": 247,
+            "shake": 0,
+            "flash": 0,
+            "scale": 1,
+            "cutin": false,
+            "particleScale": 0.8
+          }
+        }
+      },
+      {
+        "cardId": "xs229",
+        "skillKey": "skill",
+        "skillName": "择风",
+        "name": "闻西渡",
+        "palette": {
+          "primary": "#2099f2",
+          "accent": "#92fff8",
+          "tone": "#0e2045",
+          "vignette": "#204F6B"
+        },
+        "variant": "default",
+        "defaultVariant": true,
+        "mode": "action",
+        "slug": "xs229-wind",
+        "hitTimes": [
+          721
+        ],
+        "baseDuration": 1256,
+        "action": {
+          "cells": [
+            [
+              6,
+              6,
+              372,
+              250
+            ],
+            [
+              390,
+              6,
+              372,
+              324
+            ],
+            [
+              774,
+              6,
+              372,
+              294
+            ],
+            [
+              6,
+              390,
+              372,
+              256
+            ],
+            [
+              390,
+              390,
+              372,
+              292
+            ],
+            [
+              774,
+              390,
+              372,
+              297
+            ],
+            [
+              6,
+              774,
+              372,
+              311
+            ]
+          ],
+          "poses": {
+            "windup": {
+              "file": "assets/fx/custom/xs16-windup.webp",
+              "width": 1.045455,
+              "height": 0.973776,
+              "left": -0.608741,
+              "tip": [
+                0.324825,
+                -0.522727
+              ],
+              "grip": [
+                0.274825,
+                -0.502727
+              ]
+            },
+            "strike": {
+              "file": "assets/fx/custom/xs16-strike.webp",
+              "width": 0.991259,
+              "height": 1.04021,
+              "left": -0.555122,
+              "tip": [
+                0.39243,
+                -0.795455
+              ],
+              "grip": [
+                0.34243,
+                -0.775455
+              ]
+            },
+            "follow": {
+              "file": "assets/fx/custom/xs16-follow.webp",
+              "width": 0.928322,
+              "height": 0.882867,
+              "left": -0.672745,
+              "tip": [
+                0.191136,
+                -0.615385
+              ],
+              "grip": [
+                0.141136,
+                -0.595385
+              ]
+            }
+          },
+          "idle": "assets/fx/custom/xs16-idle.webp",
+          "tip": [
+            0.99328,
+            0.406
+          ],
+          "materialFile": "assets/fx/custom/xs16-atlas.webp",
+          "style": "xs229",
+          "cardId": "xs229",
+          "normal": false,
+          "ultimate": false,
+          "route": "wind",
+          "releaseMs": 280,
+          "hitTimes": [
+            721
+          ],
+          "recoveryMs": 535,
+          "mode": "simultaneous",
+          "sky": false,
+          "approach": "cast",
+          "stride": 0.032,
+          "pull": 0.12,
+          "tilt": -0.081,
+          "lift": 0.084,
+          "support": true,
+          "direction": "掌风牵住帆脚，帆腹从松垂变成饱满。风势沿阵线退去，未到推移时刻。",
+          "sound": "xs229",
+          "line": "长风，渡海！",
+          "optionalFollow": false,
+          "statusOnly": true,
+          "register": "formation16",
+          "mixed": false,
+          "force": 0,
+          "motion": {
+            "arc": 0.48,
+            "contact": 0.36,
+            "ink": "#0e2045",
+            "shake": false
+          }
+        },
+        "legacyFile": "assets/fx/sequence-v2/skill-batch16.png",
+        "scope": "targets",
+        "layer": "both",
+        "playbackRate": 1,
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 280
+          },
+          {
+            "id": "hit-01",
+            "at": 721
+          },
+          {
+            "id": "recover-start",
+            "at": 811
+          },
+          {
+            "id": "recover-end",
+            "at": 1256
+          }
+        ],
+        "flight": {
+          "motif": "xs229",
+          "colors": [
+            "#2099f2",
+            "#92fff8"
+          ],
+          "releaseMs": 280,
+          "recoverMs": 811,
+          "hitMode": "simultaneous",
+          "targetMode": "self",
+          "targetCount": 1,
+          "support": true,
+          "subtitle": "掌风牵住帆脚，帆腹从松垂变成饱满。风势沿阵线退去，未到推移时刻。",
+          "tuning": {
+            "chargeMs": 280,
+            "travelMs": 531,
+            "recoveryMs": 445,
+            "shake": 0,
+            "flash": 0,
+            "scale": 1,
+            "cutin": false,
+            "particleScale": 0.8
+          }
+        }
+      },
+      {
+        "cardId": "xs229",
+        "skillKey": "xs229-skill-2",
+        "skillName": "过风口",
+        "name": "闻西渡",
+        "palette": {
+          "primary": "#2099f2",
+          "accent": "#92fff8",
+          "tone": "#0e2045",
+          "vignette": "#204F6B"
+        },
+        "variant": "default",
+        "defaultVariant": true,
+        "mode": "action",
+        "slug": "xs229-crossing",
+        "hitTimes": [
+          1217
+        ],
+        "baseDuration": 2103,
+        "action": {
+          "cells": [
+            [
+              6,
+              6,
+              372,
+              250
+            ],
+            [
+              390,
+              6,
+              372,
+              324
+            ],
+            [
+              774,
+              6,
+              372,
+              294
+            ],
+            [
+              6,
+              390,
+              372,
+              256
+            ],
+            [
+              390,
+              390,
+              372,
+              292
+            ],
+            [
+              774,
+              390,
+              372,
+              297
+            ],
+            [
+              6,
+              774,
+              372,
+              311
+            ]
+          ],
+          "poses": {
+            "windup": {
+              "file": "assets/fx/custom/xs16-windup.webp",
+              "width": 1.045455,
+              "height": 0.973776,
+              "left": -0.608741,
+              "tip": [
+                0.324825,
+                -0.522727
+              ],
+              "grip": [
+                0.274825,
+                -0.502727
+              ]
+            },
+            "strike": {
+              "file": "assets/fx/custom/xs16-strike.webp",
+              "width": 0.991259,
+              "height": 1.04021,
+              "left": -0.555122,
+              "tip": [
+                0.39243,
+                -0.795455
+              ],
+              "grip": [
+                0.34243,
+                -0.775455
+              ]
+            },
+            "follow": {
+              "file": "assets/fx/custom/xs16-follow.webp",
+              "width": 0.928322,
+              "height": 0.882867,
+              "left": -0.672745,
+              "tip": [
+                0.191136,
+                -0.615385
+              ],
+              "grip": [
+                0.141136,
+                -0.595385
+              ]
+            }
+          },
+          "idle": "assets/fx/custom/xs16-idle.webp",
+          "tip": [
+            0.99328,
+            0.406
+          ],
+          "materialFile": "assets/fx/custom/xs16-atlas.webp",
+          "style": "xs229",
+          "cardId": "xs229",
+          "normal": false,
+          "ultimate": true,
+          "route": "crossing",
+          "releaseMs": 441,
+          "hitTimes": [
+            1217
+          ],
+          "recoveryMs": 886,
+          "mode": "simultaneous",
+          "sky": false,
+          "approach": "cast",
+          "stride": 0.032,
+          "pull": 0.12,
+          "tilt": -0.081,
+          "lift": 0.084,
+          "support": false,
+          "direction": "远处先露出一截桅杆。大帆吃满长风，船艏切断浪脊，同一排水线齐断，白羽却逆风翻回。",
+          "sound": "xs229",
+          "line": "长风，渡海！",
+          "optionalFollow": false,
+          "statusOnly": false,
+          "mixed": false,
+          "voiceFile": "content/cards/xs229/assets/audio/xs16-ultimate.mp3",
+          "force": 1.02,
+          "motion": {
+            "arc": 0.36,
+            "contact": 0.46,
+            "ink": "#0e2045",
+            "shake": false
+          }
+        },
+        "legacyFile": "assets/fx/sequence-v2/xs229-skill-2-batch16.png",
+        "scope": "targets",
+        "layer": "both",
+        "playbackRate": 1,
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 441
+          },
+          {
+            "id": "hit-01",
+            "at": 1217
+          },
+          {
+            "id": "recover-start",
+            "at": 1307
+          },
+          {
+            "id": "recover-end",
+            "at": 2103
+          }
+        ],
+        "flight": {
+          "motif": "xs229",
+          "colors": [
+            "#2099f2",
+            "#92fff8"
+          ],
+          "releaseMs": 441,
+          "recoverMs": 1307,
+          "hitMode": "simultaneous",
+          "targetMode": "row",
+          "targetCount": 3,
+          "row": "front",
+          "support": false,
+          "subtitle": "远处先露出一截桅杆。大帆吃满长风，船艏切断浪脊，同一排水线齐断，白羽却逆风翻回。",
+          "tuning": {
+            "chargeMs": 441,
+            "travelMs": 866,
+            "recoveryMs": 796,
+            "shake": 0,
+            "flash": 0,
+            "scale": 1,
+            "cutin": false,
+            "particleScale": 0.8
+          }
+        }
+      }
+    ]
+  }
 }

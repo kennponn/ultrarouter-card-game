@@ -51,13 +51,14 @@
   & .summon-character-grid .card :is(.shard-n,.name,.tag) { font-size:1.1em; line-height:1.2; padding:.15em; white-space:nowrap }
   & .summon-character-grid .card .name { bottom:0; color:white; text-shadow:0 1px 2px #152437; background:#0e263bdf }
   & .summon-character-grid .card .shard-n { bottom:1.42em; color:#213549; background:#fff8e6e8 }
-  & .gacha-btns { inset:84% 1% 1% 45%; grid-template-columns:repeat(2,1fr); gap:.6em; z-index:2 }
+  & .gacha-btns { inset:82% 1% 2% 45%; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.35em; z-index:2 }
   & .gacha-btns button.gbtn { background:var(--book-blue) center/100% 100% no-repeat; font:900 2.15em/1.2 var(--sea-serif); color:white; text-shadow:0 .08em .14em #132d49; border:none; box-shadow:none; margin:0; padding:0; min-height:0; height:100%; gap:.16em; letter-spacing:0; opacity:1 }
   & .gacha-btns #btn-gacha-10 { background-image:var(--book-gold); text-shadow:0 .07em .17em #9b4b13 }
   & .gacha-btns button.gbtn .sub { color:inherit; font:700 .68em/1.15 var(--sea-serif); margin:0 }
   & .gacha-btns button.gbtn::before, & .gacha-btns button.gbtn::after { content:none }
-  & .gacha-btns #btn-gacha-gold { position:absolute; inset:auto 2.4% 101% auto; height:26%; width:auto; padding:0 1em; font-size:1.34em; background:#164769d9; border-radius:1em; display:flex; flex-direction:row; gap:1em; border:1px solid #f6d69a }
-  & #btn-gacha-gold .sub { font-size:.94em }
+  & .gacha-btns button.gbtn { min-width:0; font-size:clamp(13px,1.92em,26px); line-height:1.15; text-indent:0 }
+  & .gacha-btns button.gbtn .sub { font-size:clamp(10px,.61em,16px); padding-inline:.6em; text-align:center; text-wrap:balance; white-space:normal }
+  & .gacha-btns #btn-gacha-gold { grid-column:auto; position:relative; inset:auto; width:100%; height:88%; align-self:center; flex-direction:column; gap:.24em; color:#fff2b9; background:linear-gradient(#197e85,#0f4b64); border-radius:.62em; border:2px solid #ffd57a; box-shadow:inset 0 0 0 2px #18505a, inset 0 0 0 3px #eac48480,0 .13em .3em #031e42a6 }
   & .gacha-btns .gbtn:disabled, & .sw-draw-button:disabled { filter:saturate(.4) brightness(.86) }
   & #gacha-extra { inset:auto 34% 91.6% 27%; z-index:8 }
   & .summon-bonus { font:inherit; padding:0; margin:0; background:none; border:0; box-shadow:none; overflow:visible }
@@ -270,8 +271,7 @@
     & #gacha-banner .gb-text { inset:auto 0 2% 3%; font-size:1.27em }
     & #gacha-pity { inset:53% 3% auto; font-size:1.23em }
     & #gacha-result { inset:59% 3% 14%; font-size:1.16em }
-    & .gacha-btns { inset:91% 2% 1% 2%; font-size:1.18em }
-    & .gacha-btns #btn-gacha-gold { height:43%; inset:auto 0 104% auto; font-size:1.48em }
+    & .gacha-btns { inset:87.5% 2% 1.5% 2%; font-size:1.18em }
     & #artifact-draw { inset:17.5% 2% 1% }
     & .artifact-experience { grid-template-columns:100%; grid-template-rows:minmax(34em,1.2fr) minmax(24em,1fr) auto; height:100% }
     & .artifact-stage { grid-area:1/1 }
@@ -308,4 +308,115 @@
   }
   #reward-reveal.summon-spread .reward-reveal-body { padding:1.5em }
   #reward-reveal.summon-spread .reward-reveal-grid { gap:1em }
+}
+
+/* The reveal uses the accepted card's cutout and accent colour. */
+dialog.ssr-spotlight[open] {
+  position:fixed; inset:0; width:100%; height:100%; max-width:none; max-height:none;
+  box-sizing:border-box; margin:0; padding:0; border:0; border-radius:0;
+  display:block; overflow:hidden; isolation:isolate; color:#fff5d1;
+  background:radial-gradient(ellipse at 68% 46%, #175085, #091936 56%, #040919);
+  font-family:var(--sea-serif,serif); overscroll-behavior:contain; z-index:3000;
+}
+.ssr-spotlight::backdrop { background:#040919 }
+.ssr-spotlight::before,.ssr-spotlight::after {
+  content:""; position:absolute; inset:2.6% 1.6%; pointer-events:none; z-index:4;
+  border:1px solid #ffdf9880; mask:linear-gradient(112deg,#000,transparent 32%,transparent 67%,#000);
+}
+.ssr-spotlight::after { inset:3.3% 2%; border-color:#f5db983d }
+.ssr-sky,.ssr-particles { position:absolute; inset:0; pointer-events:none; overflow:hidden }
+.ssr-sky {
+  background:linear-gradient(116deg,transparent 18%,#b4e0ff13 28%,transparent 29% 45%,#6ecfff1c 51%,transparent 62%),
+    radial-gradient(ellipse closest-side at 68% 46%,var(--aura),transparent 150%);
+  opacity:.67; mix-blend-mode:screen;
+}
+.ssr-sky::before,.ssr-sky::after {
+  content:""; position:absolute; width:155vmax; height:155vmax; left:68%; top:46%;
+  translate:-50% -50%; animation:ssr-spin 92s linear infinite;
+  background:repeating-conic-gradient(from 8deg,#fff6d54d 0deg,transparent .55deg 9deg,#ffefa41f 12deg,transparent 15deg 23deg);
+  mask:radial-gradient(circle,#000 9%,transparent 59%);
+}
+.ssr-sky::after { background:radial-gradient(circle,#fff1cf,#fff8d1a6 19%,transparent 44%); animation:ssr-flash 1s ease-out both }
+.ssr-orbit {
+  position:absolute; left:68%; top:46%; translate:-50% -50%; width:min(69vw,104vh); aspect-ratio:1;
+  border:1px solid #ffe2a87a; border-radius:50%; box-shadow:0 0 4vmin #ffe9a624,inset 0 0 7vmin #fff4c530;
+  animation:ssr-spin 68s linear infinite;
+}
+.ssr-orbit::before,.ssr-orbit::after,.ssr-orbit b,.ssr-orbit i {
+  position:absolute; content:""; inset:4%; border-radius:50%; border:1px solid #ffeeaff0;
+}
+.ssr-orbit::before {
+  inset:0; border:0; background:repeating-conic-gradient(#ffedbe 0deg .25deg,transparent .25deg 3deg);
+  mask:radial-gradient(circle,transparent 65%,black 65.2% 69%,transparent 69.1%);
+}
+.ssr-orbit::after { inset:12%; border:3px double #fff0bf9c; box-shadow:0 0 3vmin #ffe3916b }
+.ssr-orbit b { inset:22%; border-style:dashed; animation:ssr-spin 48s linear infinite reverse }
+.ssr-orbit i { inset:13%; border-radius:9%; rotate:45deg; box-shadow:0 0 1.5vmin #ffd68a52 }
+.ssr-orbit i+i { rotate:0deg }
+.ssr-orbit i::before,.ssr-orbit i::after { content:"✦"; position:absolute; left:50%; top:-12.6%; translate:-50% -50%; font-size:6vmin; text-shadow:0 0 18px #ffe490 }
+.ssr-orbit i::after { top:112.6% }
+.ssr-hero {
+  position:absolute; left:68%; top:49%; translate:-50% -50%; width:66%; height:101%;
+  object-fit:contain; object-position:center; max-width:none; pointer-events:none;
+  filter:drop-shadow(0 0 2vmin #c5ecff61) drop-shadow(0 1.5vmin 2vmin #07112b77);
+  animation:ssr-arrive .85s cubic-bezier(.17,.84,.25,1) both,ssr-hover 6s 1s ease-in-out infinite;
+}
+.ssr-particles { z-index:2 }
+.ssr-particles i {
+  position:absolute; bottom:-3%; left:var(--x); background:#fff5ca; border-radius:50%;
+  width:var(--size); height:var(--size); box-shadow:0 0 8px 2px #ffc25785;
+  animation:ssr-rise 8s var(--delay) linear infinite;
+}
+.ssr-particles i:nth-child(3n) { width:1px; height:7vmin; rotate:27deg; background:linear-gradient(transparent,#fff); animation-duration:3.1s }
+.ssr-copy {
+  position:absolute; z-index:3; left:4%; top:43%; translate:0 -50%; width:38%; text-align:center;
+  text-shadow:0 3px 13px #02142f; animation:ssr-caption .65s .22s both;
+}
+.ssr-kicker { font:700 clamp(10px,1.8vmin,19px)/1.2 var(--sea-serif,serif); color:#ffeab7; letter-spacing:.22em }
+.ssr-grade {
+  display:block; font:italic 900 min(12vw,18vh)/1 Georgia,serif; letter-spacing:-.075em; padding-right:.1em;
+  background:linear-gradient(165deg,#cf7c1e 12%,#ffe699 31%,#fffef4 46%,#e8a02b 49%,#fff1ad 64%,#c76c33 80%);
+  color:transparent; background-clip:text; -webkit-background-clip:text; -webkit-text-stroke:1px #fff1bc;
+  filter:drop-shadow(0 .025em #8e431e) drop-shadow(0 .03em .14em #ffb4518c); text-shadow:none;
+}
+.ssr-copy h2 { margin:.18em 0; font:900 clamp(20px,6.8vmin,78px)/1.18 var(--sea-serif,serif); letter-spacing:.08em; color:white; text-wrap:balance }
+.ssr-traits { font-size:clamp(12px,2.3vmin,22px); letter-spacing:.12em; color:#e5f2ff }
+.ssr-award {
+  width:fit-content; min-width:62%; margin:2.7vmin auto 0; padding:.48em .9em;
+  border-block:1px solid #ffdb9d9e; background:linear-gradient(90deg,transparent,#254067c9 35% 65%,transparent);
+  font:700 clamp(13px,2.55vmin,24px)/1.2 var(--sea-serif,serif); color:#ffdf92;
+}
+.ssr-continue {
+  position:absolute; z-index:5; left:23%; bottom:max(10%,env(safe-area-inset-bottom)); translate:-50%;
+  width:clamp(155px,22vw,325px); height:clamp(44px,8.2vmin,76px);
+  border:1px solid #fff6cd; border-radius:100px; background:linear-gradient(#fff8d3,#ffd680 63%,#efaf4e);
+  box-shadow:inset 0 0 0 3px #bb7e335c,0 0 26px #ffd58247;
+  color:#4c2b1a; font:900 clamp(16px,2.8vmin,25px)/1 var(--sea-serif,serif); letter-spacing:.19em;
+  cursor:pointer; touch-action:manipulation;
+}
+.ssr-continue small { font:600 .7em system-ui; letter-spacing:.06em }
+.ssr-continue span { position:absolute; right:10%; top:50%; translate:0 -50%; font-size:.69em }
+.ssr-continue:focus-visible { outline:2px solid #fff; outline-offset:5px }
+.ssr-continue:active { scale:.97 }
+@keyframes ssr-arrive { from {opacity:0; transform:scale(1.22) translateY(6%)} to {opacity:1; transform:none} }
+@keyframes ssr-hover { 50% { transform:translateY(-1.2%) } }
+@keyframes ssr-caption { from {opacity:0; transform:translateY(20px)} }
+@keyframes ssr-spin { to {transform:rotate(360deg)} }
+@keyframes ssr-flash { from {opacity:1; transform:scale(.3)} to {opacity:0; transform:scale(1.5)} }
+@keyframes ssr-rise { 0% {opacity:0} 20%,65% {opacity:.86} 100% {opacity:0; transform:translate(12vw,-115vh)} }
+@media (orientation:portrait) {
+  .ssr-sky { background:radial-gradient(ellipse at 50% 35%,var(--aura),transparent 66%) }
+  .ssr-sky::before,.ssr-sky::after,.ssr-orbit { left:50%; top:34% }
+  .ssr-orbit { width:112vw }
+  .ssr-hero { width:109%; height:68%; left:50%; top:33%; mask:linear-gradient(black 80%,transparent) }
+  .ssr-copy { left:5%; width:90%; top:71%; background:radial-gradient(ellipse,#0916339c,transparent 70%) }
+  .ssr-kicker { display:none }
+  .ssr-grade { font-size:min(18vw,9.5vh) }
+  .ssr-copy h2 { font-size:min(8vw,5vh); margin:.1em 0 }
+  .ssr-award { margin-top:1.2vh; padding:.35em .65em }
+  .ssr-continue { left:50%; bottom:max(5%,env(safe-area-inset-bottom)); width:55%; height:clamp(44px,6.8vh,68px) }
+}
+@media (prefers-reduced-motion:reduce) {
+  .ssr-spotlight *,.ssr-spotlight *::before,.ssr-spotlight *::after { animation:none !important }
+  .ssr-sky::after,.ssr-particles { display:none }
 }

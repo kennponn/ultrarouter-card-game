@@ -49,5 +49,82 @@
     "assets/fx/custom/skill-impact.png",
     "assets/fx/custom/ult-impact.png"
   ],
-  "status": "in_progress"
+  "status": "in_progress",
+  "batch12": {
+    "group": "机制代表",
+    "cardId": "xs160",
+    "name": "桑雪泥",
+    "element": "dark",
+    "role": "control",
+    "rarity": "SSR",
+    "actions": [
+      {
+        "key": "normal",
+        "skillName": "桑雪泥·普攻",
+        "route": "sleet",
+        "style": "xs160",
+        "direction": "轻叩印钮，碎冰贴着印底掠过。",
+        "releaseMs": 152,
+        "hitTimes": [
+          416
+        ],
+        "optionalFollow": false,
+        "baseDuration": 762,
+        "materialFile": "assets/fx/custom/xs12-atlas.webp",
+        "target": "enemy",
+        "statusOnly": false,
+        "support": false,
+        "rule": "one m100",
+        "label": "常规单体"
+      },
+      {
+        "key": "skill",
+        "skillName": "铺候印",
+        "route": "ink",
+        "style": "xs160",
+        "direction": "听音辨位，紫墨沿空隙盘入，印底下压封住一人。",
+        "releaseMs": 276,
+        "hitTimes": [
+          709
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1186,
+        "materialFile": "assets/fx/custom/xs12-atlas.webp",
+        "target": "enemy",
+        "statusOnly": false,
+        "support": false,
+        "rule": "highAtk m175 silence80 drain20",
+        "label": "一名无墨印的敌方本体"
+      },
+      {
+        "key": "xs160-skill-2",
+        "skillName": "看破边",
+        "route": "edict",
+        "style": "xs160",
+        "direction": "抬手时雪屑停止下落。星空之上六方冻印同拍砸实，雪脊压低，墨线从印下反向溅上来。",
+        "releaseMs": 428,
+        "hitTimes": [
+          1132
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1915,
+        "materialFile": "assets/fx/custom/xs12-atlas.webp",
+        "target": "allEnemies",
+        "statusOnly": false,
+        "support": false,
+        "rule": "all m185 silence75 strip delay",
+        "label": "亲手清掉候印的敌方本体"
+      }
+    ],
+    "spoken": "落印，万籁寂！",
+    "material": "frostSeal",
+    "palette": {
+      "primary": "#b080fc",
+      "accent": "#bbf4ff",
+      "tone": "#200d38",
+      "vignette": "#332B61"
+    },
+    "voiceFile": "content/cards/xs160/assets/audio/xs12-ultimate.mp3",
+    "voiceSha256": "0570e1a6fb5b8e5d1e7798f2edf0d15a026b6882733c9c6fa323eddd113d66c4"
+  }
 }

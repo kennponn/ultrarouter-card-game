@@ -49,5 +49,82 @@
     "assets/fx/custom/skill-impact.png",
     "assets/fx/custom/ult-impact.png"
   ],
-  "status": "in_progress"
+  "status": "in_progress",
+  "batch12": {
+    "group": "重点演出",
+    "cardId": "xs114",
+    "name": "陶青节",
+    "element": "steel",
+    "role": "tank",
+    "rarity": "S",
+    "actions": [
+      {
+        "key": "normal",
+        "skillName": "陶青节·普攻",
+        "route": "ferrule",
+        "style": "xs114",
+        "direction": "跨步点旗尾，短促一扣，金箍振颤。",
+        "releaseMs": 141,
+        "hitTimes": [
+          384
+        ],
+        "optionalFollow": false,
+        "baseDuration": 691,
+        "materialFile": "assets/fx/custom/xs12-atlas.webp",
+        "target": "enemy",
+        "statusOnly": false,
+        "support": false,
+        "rule": "one p100",
+        "label": "常规单体"
+      },
+      {
+        "key": "skill",
+        "skillName": "扣节",
+        "route": "bamboo",
+        "style": "xs114",
+        "direction": "前足扣地，黑竹从肘侧逐节弹直，竿身受阻回弹。",
+        "releaseMs": 249,
+        "hitTimes": [
+          681
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1142,
+        "materialFile": "assets/fx/custom/xs12-atlas.webp",
+        "target": "enemy",
+        "statusOnly": false,
+        "support": false,
+        "rule": "one p180 brace",
+        "label": "自身及常规敌人"
+      },
+      {
+        "key": "xs114-skill-2",
+        "skillName": "连旗",
+        "route": "standard",
+        "style": "xs114",
+        "direction": "旗脚插地，逆风绷紧长旌，旗枪借腰劲刺穿同列。枪尖越身，旗面才打出第二道风。",
+        "releaseMs": 354,
+        "hitTimes": [
+          953
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1641,
+        "materialFile": "assets/fx/custom/xs12-atlas.webp",
+        "target": "column",
+        "statusOnly": false,
+        "support": false,
+        "rule": "col p260",
+        "label": "敌方一列"
+      }
+    ],
+    "spoken": "举旗，破阵！",
+    "material": "banner",
+    "palette": {
+      "primary": "#33edc2",
+      "accent": "#ffe592",
+      "tone": "#062e3d",
+      "vignette": "#2B4B54"
+    },
+    "voiceFile": "content/cards/xs114/assets/audio/xs12-ultimate.mp3",
+    "voiceSha256": "8aee43f528d81093f2579f8928a8284b8b68ea452d8cea764421d4c2c828060b"
+  }
 }

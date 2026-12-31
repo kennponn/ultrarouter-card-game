@@ -407,9 +407,9 @@ func recordGachaCaptainAction(state *GachaGameState, action string) {
 	switch action {
 	case "daily_permits", "shard_unlock", "gacha":
 		advanceGachaCaptainTask(state, "recruit")
-	case "card_feed", "use_manual", "card_breakthrough", "effort_train", "effort_train_max", "effort_promote", "star", "awakening", "potential_unlock", "potential_upgrade":
+	case "card_feed", "use_manual", "card_breakthrough", "effort_train", "effort_train_max", "effort_promote", "star", "potential_unlock", "potential_upgrade":
 		advanceGachaCaptainTask(state, "mentor")
-	case "draw_gems", "draw_chips", "gem_level", "chip_level", "gem_rank", "chip_rank":
+	case "draw_gems", "draw_chips", "chip4_draw", "gem_level", "chip_level", "gem_rank", "chip_rank", "gem2_feed", "gem2_rank", "chip4_feed", "chip4_rank":
 		advanceGachaCaptainTask(state, "artifact")
 	case "sigil_craft", "carry_craft", "carry_enhance", "case_close":
 		advanceGachaCaptainTask(state, "relic")

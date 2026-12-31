@@ -741,6 +741,10 @@
       "sheet": "standalone",
       "cell": 28,
       "path": "assets/ui/world-boss/crest.webp"
+    },
+    "breakthrough_pack_90": {
+      "sheet": "standalone",
+      "cell": 29
     }
   },
   "frames": {
@@ -955,6 +959,7 @@
     "curio_choice_chest_stellar": "curio_choice_chest_stellar",
     "curio_choice_chest_galaxy": "curio_choice_chest_galaxy",
     "curio_choice_chest_apocalypse": "curio_choice_chest_apocalypse",
+    "breakthrough_pack_90": "breakthrough_pack_90",
     "gear_material_box": "gear_material_box",
     "gold_pouch": "gold_pouch",
     "s_choice_chest": "s_choice_chest",
@@ -992,5 +997,5 @@
     "guild_xp": "field_notes",
     "site": "gold"
   },
-  "source_count": 219
+  "source_count": 220
 }

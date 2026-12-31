@@ -283,6 +283,7 @@ func gachaGlobalPowerHash(state *GachaGameState) uint64 {
 	writeBool(state.previousBalance)
 	writeBool(state.previousPrimaryGrowth)
 	writeBool(state.previousEquipmentGrowth)
+	writeBool(state.previousRankGrowth)
 	writeBool(state.previousTalent)
 	writeBool(state.previousArtifactGrowth)
 	writeBool(state.legacyArenaStats)
@@ -408,7 +409,7 @@ func markGachaPowerDirtyForAction(state *GachaGameState, intent GachaActionInten
 	case "checkin_claim", "online_claim",
 		"mail_read", "mail_claim", "mail_all", "mail_delete_read", "redeem_code",
 		"captain_task", "captain_supply", "captain_chest",
-		"shop", "shop_refresh", "use_stamina_pack", "use_gold_pouch", "use_gear_material_box",
+		"shop", "shop_refresh", "use_stamina_pack", "use_gold_pouch", "use_gear_material_box", "use_breakthrough_pack",
 		"token_exchange", "voyage_chest", "voyage_sweep", "voyage_attempt_buy",
 		"daily_contract_claim", "contract_claim", "contract_sign", "contract_resign",
 		"contract_exclusive_sign", "contract_order_reroll", "contract_letter_claim",

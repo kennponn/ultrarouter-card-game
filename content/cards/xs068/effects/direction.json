@@ -49,5 +49,83 @@
     "assets/fx/custom/skill-impact.png",
     "assets/fx/custom/ult-impact.png"
   ],
-  "status": "in_progress"
+  "status": "in_progress",
+  "batch12": {
+    "group": "回归覆盖",
+    "cardId": "xs068",
+    "name": "葛枕秋",
+    "element": "steel",
+    "role": "control",
+    "rarity": "S",
+    "actions": [
+      {
+        "key": "normal",
+        "skillName": "葛枕秋·普攻",
+        "route": "pin",
+        "style": "xs068",
+        "direction": "指尖一捻，凤簪越过袖口，冰珠垂在末端。",
+        "releaseMs": 132,
+        "hitTimes": [
+          361
+        ],
+        "optionalFollow": false,
+        "baseDuration": 676,
+        "materialFile": "assets/fx/custom/xs12-atlas.webp",
+        "target": "enemy",
+        "statusOnly": false,
+        "support": false,
+        "rule": "one m100",
+        "label": "常规单体"
+      },
+      {
+        "key": "skill",
+        "skillName": "降兴",
+        "route": "hush",
+        "style": "xs068",
+        "direction": "簪头悬停半拍，喜绸从手背翻过去，寒芒倒刺最强敌人的肩侧。",
+        "releaseMs": 243,
+        "hitTimes": [
+          641
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1110,
+        "materialFile": "assets/fx/custom/xs12-atlas.webp",
+        "target": "enemy",
+        "statusOnly": false,
+        "support": false,
+        "rule": "highAtk m120 drain20 weaken",
+        "label": "当前攻击最高敌人"
+      },
+      {
+        "key": "xs068-skill-2",
+        "skillName": "满堂冷",
+        "route": "curtain",
+        "style": "xs068",
+        "direction": "喜帘从后排屋脊上坠下，流苏先直后弯。簪尖钉住帘脚，红帷里落下一场细冰。",
+        "releaseMs": 389,
+        "hitTimes": [
+          1037
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1746,
+        "materialFile": "assets/fx/custom/xs12-atlas.webp",
+        "target": "row",
+        "row": "back",
+        "statusOnly": false,
+        "support": false,
+        "rule": "back m150 drain15",
+        "label": "敌方后排"
+      }
+    ],
+    "spoken": "喜宴，到此为止。",
+    "material": "hairpin",
+    "palette": {
+      "primary": "#ff5574",
+      "accent": "#a4e5ff",
+      "tone": "#370e2b",
+      "vignette": "#2E435E"
+    },
+    "voiceFile": "content/cards/xs068/assets/audio/xs12-ultimate.mp3",
+    "voiceSha256": "a2fc171adef40b15a705b22834c1942c47fb2f7aeaa1de32291e6d1b9fa44760"
+  }
 }

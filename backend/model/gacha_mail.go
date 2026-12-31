@@ -84,6 +84,16 @@ func syncGachaMailbox(state *GachaGameState) error {
 			return ErrGachaRunState
 		}
 		seen[message.ID] = true
+		// 首关后用未领取的启航赠礼补足召唤等级，伙伴也能在第二战前升级。
+		// 兼容已发出的旧邮件，不重发已领取或删除的礼包。
+		if message.ID == "welcome:v1" && !message.Claimed && message.CaptainXP == 0 &&
+			state.Cleared[gachaVoyage.Chapters[0].Routes["story"][0]] && state.Captain != nil && state.Captain.Level < gachaFeatureLevels["gacha"] {
+			xp := -state.Captain.XP
+			for level := state.Captain.Level; level < gachaFeatureLevels["gacha"]; level++ {
+				xp += gachaCaptainCost(level)
+			}
+			message.CaptainXP = xp
+		}
 		for resource, amount := range message.Resources {
 			if _, ok := gachaIssuedResource(state, resource); !ok || amount < 1 || amount > gachaResourceLimit(resource) {
 				return ErrGachaRunState

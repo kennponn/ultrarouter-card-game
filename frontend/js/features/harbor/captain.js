@@ -171,14 +171,45 @@ document.addEventListener("keydown", event => {
   if (event.key === "Tab" && last && (event.shiftKey && document.activeElement === close || !event.shiftKey && document.activeElement === last)) { event.preventDefault(); (event.shiftKey ? last : close).focus(); }
 });
 
+// Mirror only achievable goals. Never rewrite the server log, IDs or rewards.
+function captainVisibleTask(task) {
+  const access = window.HarborAccess;
+  if (!access) return task;
+  const open = access.feature;
+  const byTask = {drill:"growth",wish:"growth",recruit:"gacha",mentor:"upgrade",outfit:"upgrade",
+    ladder:"arena",bounty:"bounty",equipment:"weapon",skill:"skills",festival:"festival",
+    artifact:"chips",supplies:"resources",adventure:"adventure",relic:"cases"};
+  if (!open(byTask[task.id])) return null;
+  const goals = pairs => pairs.filter(([key]) => open(key)).map(([,name]) => name).join("、");
+  switch (task.id) {
+    case "outfit":
+    case "mentor": {
+      const paths = [["upgrade","读经验书"],["training","突破"],["effort","努力训练或晋段"]];
+      if (task.id === "outfit") paths.push(["skills","技能加点"],["weapon","强化装备"],["carry","强化藏具"]);
+      else paths.push(["overview","升星"],["potential","培养潜能"]);
+      return {...task,goal:"任选一项完成一次，" + goals(paths)};
+    }
+    case "recruit":
+      if (!open("growth")) return {...task,goal:"用碎片合成伙伴或完成一次常驻角色召唤"};
+      break;
+    case "artifact":
+      if (!open("gems")) return {...task,name:"芯片补给",goal:"召唤一次芯片，或为芯片升级、升阶。每天可免费召唤一次"};
+      break;
+    case "supplies":
+      return {...task,goal:"赢得或扫荡任一已开放的资源航线"};
+    case "relic":
+      return {...task,goal:goals([["cases","完成异闻结案"],["carry","打造或强化藏具"],["sigil","赢得元素裂缝或打造灵印"]]) + "，任选一项"};
+  }
+  return task;
+}
+
 function captainJournal() {
   const captain = SAVE?.captain, rules = Store.profile?.captain_rules, log = SAVE?.daily?.captain_log;
   if (!captain || !Array.isArray(rules?.tasks) || !Array.isArray(rules?.supplies) || !log?.supplies || !log.claimed || !log.progress) return null;
   const clock = new Date(Store.serverNow() + 8 * 3600000), day = SAVE.daily.date;
-  const byTask = {drill:"growth",wish:"growth",recruit:"gacha",mentor:"upgrade",outfit:"upgrade",ladder:"arena",bounty:"bounty",equipment:"weapon",skill:"skills",festival:"festival",artifact:"gems",supplies:"resources",adventure:"adventure",relic:"sigil"};
-  const tasks=rules.tasks.filter(task=>window.HarborAccess?.feature(byTask[task.id])!==false);
-  const maxPoints=tasks.reduce((total,task)=>total+(task.points||0),0);
-  const visibleRules={...rules,tasks,chests:rules.chests?.filter(c=>Number(c.id)<=maxPoints)};
+  const tasks = rules.tasks.map(captainVisibleTask).filter(Boolean);
+  const maxPoints = tasks.reduce((total,task) => total + (task.points || 0), 0);
+  const visibleRules = {...rules,tasks,chests:rules.chests?.filter(chest => chest.points <= maxPoints)};
   return { captain, rules:visibleRules, log, day, clock, hour:clock.getUTCHours(), current:day === clock.toISOString().slice(0,10) };
 }
 
@@ -208,6 +239,10 @@ function captainChestReady(journal, chest) {
 
 function captainTaskDestination(id, log) {
   if (id === "equipment" && log.gear_review || id === "skill" && log.skill_review || id === "outfit" && (log.gear_review || log.skill_review)) return ["page-stage","去实战复盘"];
+  const open = key => window.HarborAccess?.feature(key) !== false;
+  if (id === "recruit" && !open("growth")) return ["page-gacha","去召唤"];
+  if (id === "artifact" && !open("gems")) return ["page-gacha","去芯片召唤"];
+  if (id === "relic" && !open("sigil")) return open("carry") ? ["page-cultivation","去培养藏具"] : ["page-cases","去调查"];
   return captainDestinations[id];
 }
 
@@ -240,7 +275,7 @@ function captainWorkshopTarget(taskId) {
   if (ready) return ready;
   if (typeof trainingQuote === "function") for (const id of heroes) {
     if (window.HarborAccess?.feature("training")!==false && trainingQuote(id)?.canBreak) return {id,tab:"training",panel:"breakthrough"};
-    if (window.HarborAccess?.feature("effort")!==false && trainingQuote(id)?.canTrain) return {id,tab:"training",panel:"effort"};
+    if (window.HarborAccess?.feature("effort")!==false && trainingQuote(id)?.canTrain) return {id,tab:"effort",panel:"effort"};
   }
   return gear[0] || skills[0] || (heroes[0] && {id:heroes[0],tab:window.HarborAccess?.feature("overview")===false?"upgrade":"overview"});
 }
@@ -273,9 +308,16 @@ function captainNavigateTask(id, journal) {
   if (!journal?.current || !journal.rules.tasks.some(task => task.id === id)) return;
   const visit = captainTaskDestination(id,journal.log);
   if (!visit) return;
+  if (id === "relic" && visit[0] !== "page-stage") {
+    if (visit[0] === "page-cultivation" && typeof openWorkshop === "function") {
+      const hero = captainOwnedHeroes()[0];
+      if (hero) return openWorkshop(hero,"carry");
+    }
+    return nav("page-cases");
+  }
   if (id === "artifact" && typeof selectDrawPool === "function") {
     nav("page-gacha");
-    selectDrawPool(SAVE.daily?.artifact_free?.gem_ticket && window.HarborAccess?.feature("chips")!==false ? "chips" : "gems");
+    selectDrawPool(window.HarborAccess?.feature("gems") === false || SAVE.daily?.artifact_free?.gem_ticket ? "chips" : "gems");
     return;
   }
   if (id === "supplies" || id === "relic") {
@@ -287,7 +329,7 @@ function captainNavigateTask(id, journal) {
   if (["equipment","skill","outfit","mentor"].includes(id) && typeof openWorkshop === "function") {
     const hero = id === "mentor" && captainOwnedHeroes()[0];
     const target = hero ? {id:hero,tab:"upgrade"} : captainWorkshopTarget(id);
-    if(target?.panel === "skills") target.tab="skills";
+    if (target?.panel === "skills") target.tab="skills";
     if (!target) { nav("page-codex"); return; }
     if (typeof workshopRules === "function" && !workshopRules() || typeof workshopTabKeys === "function" && !workshopTabKeys().includes(target.tab)) {
       nav("page-growth");

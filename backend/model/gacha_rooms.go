@@ -173,7 +173,8 @@ func applyGachaRoomAction(userID int, intent GachaActionIntent, now time.Time) (
 				if seat.Status == "waiting" || seat.Status == "room" || seat.Status == "settling" {
 					return ErrGachaArenaWaiting
 				}
-				power, err := GachaSquadPower(state)
+				roster := arenaRoster(state)
+				power, err := GachaSquadPower(roster)
 				if err != nil || power <= 0 {
 					return ErrGachaTeam
 				}
@@ -207,7 +208,7 @@ func applyGachaRoomAction(userID int, intent GachaActionIntent, now time.Time) (
 						return err
 					}
 				}
-				snapshot, err := freezeGachaRoster(state)
+				snapshot, err := freezeGachaRoster(roster)
 				if err != nil {
 					return err
 				}

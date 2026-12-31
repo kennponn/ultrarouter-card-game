@@ -1,53 +1,439 @@
 {
   "cardId": "xs129",
-  "atlasId": "xs129",
   "name": "夏临丘",
-  "element": "ice",
-  "role": "tank",
-  "batch": 16,
-  "archetype": "冰川时滞（冻结+减速+降攻 · 绝对零度）",
-  "mechanic": "冰川时滞（冻结+减速+降攻 · 绝对零度） · 长牙雪足",
-  "subPalette": {
-    "key": "r6_ice_snow_tusk",
-    "label": "长牙雪足",
-    "primary": "#6BC7F0",
-    "accent": "#F0FCFF",
-    "tone": "#12293B",
-    "vignette": "#224F70",
-    "envTheme": "frost_mirror"
+  "batch": "xs-fx-batch04",
+  "style": "glacierStep",
+  "palette": [
+    "#62b1ff",
+    "#e4feff",
+    "#14264b"
+  ],
+  "reviewNote": "小技能与必杀的训练目标依次为e0 e1 e2、e0 e1 e2。以实时战报为准，保留原引擎的状态与护盾时限。",
+  "poses": {
+    "windup": {
+      "size": [
+        366,
+        648
+      ],
+      "mirrorX": 170.52,
+      "sole": [
+        108.61,
+        640.39
+      ],
+      "grip": [
+        324.03,
+        160.55
+      ],
+      "tip": [
+        355.4,
+        155.6
+      ]
+    },
+    "strike": {
+      "size": [
+        326,
+        648
+      ],
+      "mirrorX": 194.91,
+      "sole": [
+        130.34,
+        639.58
+      ],
+      "grip": [
+        225.04,
+        99.14
+      ],
+      "tip": [
+        237.95,
+        94.83
+      ]
+    },
+    "follow": {
+      "size": [
+        381,
+        648
+      ],
+      "mirrorX": 123.77,
+      "sole": [
+        55.33,
+        591.8
+      ],
+      "grip": [
+        245.14,
+        133.14
+      ],
+      "tip": [
+        257.91,
+        109.43
+      ]
+    }
   },
+  "sourceBoxes": [
+    [
+      18,
+      93,
+      694,
+      1242
+    ],
+    [
+      714,
+      137,
+      591,
+      1188
+    ],
+    [
+      1358,
+      215,
+      654,
+      1123
+    ]
+  ],
+  "sourceMaterial": {
+    "file": "assets/fx/custom/xs04-atlas.webp",
+    "cells": [
+      [
+        4,
+        4,
+        376,
+        369
+      ],
+      [
+        388,
+        4,
+        265,
+        376
+      ],
+      [
+        4,
+        388,
+        376,
+        307
+      ],
+      [
+        388,
+        388,
+        376,
+        355
+      ],
+      [
+        4,
+        772,
+        267,
+        120
+      ],
+      [
+        388,
+        772,
+        376,
+        115
+      ]
+    ],
+    "edges": [
+      [
+        0.33644,
+        0.98509,
+        0.98537,
+        0.04607
+      ],
+      [
+        0.51132,
+        0.98537,
+        0.98302,
+        0.38697
+      ],
+      [
+        0.03324,
+        0.98208,
+        0.98537,
+        0.02443
+      ],
+      [
+        0.34707,
+        0.98451,
+        0.98537,
+        0.44085
+      ],
+      [
+        0.54869,
+        0.82917,
+        0.90824,
+        0.50417
+      ],
+      [
+        0.5359,
+        0.83043,
+        0.9109,
+        0.48261
+      ]
+    ],
+    "anchors": [
+      [
+        0.98537,
+        0.04607
+      ],
+      [
+        0.51132,
+        0.98537
+      ],
+      [
+        0.02043,
+        0.97723
+      ],
+      [
+        0.97957,
+        0.02104
+      ],
+      [
+        0.90824,
+        0.50417
+      ],
+      [
+        0.5,
+        0.5
+      ]
+    ],
+    "sources": [
+      {
+        "file": "xs04-plate.png",
+        "box": [
+          119,
+          64,
+          956,
+          937
+        ],
+        "mirrored": false
+      },
+      {
+        "file": "xs04-plate.png",
+        "box": [
+          1164,
+          31,
+          699,
+          1002
+        ],
+        "mirrored": false
+      },
+      {
+        "file": "xs04-plate.png",
+        "box": [
+          48,
+          1196,
+          950,
+          771
+        ],
+        "mirrored": true
+      },
+      {
+        "file": "xs04-plate.png",
+        "box": [
+          1116,
+          1158,
+          847,
+          798
+        ],
+        "mirrored": false
+      },
+      {
+        "file": "skill-impact.png",
+        "axis": [
+          65,
+          160,
+          168,
+          235
+        ],
+        "thickness": 55,
+        "basis": 340
+      },
+      {
+        "file": "skill-impact.png",
+        "axis": [
+          32,
+          237,
+          307,
+          239
+        ],
+        "thickness": 80,
+        "basis": 340
+      }
+    ]
+  },
+  "layers": [
+    "后层压暗和体积反照，宽面移到人物后方",
+    "前层仅保留运动刃口、接触亮面和精绘碎片"
+  ],
+  "avoid": [
+    "遮挡血条、状态与脸部",
+    "整人翻转放大",
+    "几何占位",
+    "全屏白闪",
+    "额外结算"
+  ],
   "skills": {
+    "normal": {
+      "skillKey": "normal",
+      "skillName": "夏临丘·普攻",
+      "skillText": "造成 100% 物攻 物理伤害，获得 35 怒气。",
+      "variant": "default",
+      "target": "single",
+      "visualDirection": "抬膝前顶，长牙斜挑，冰碴沿切线飞散。",
+      "hitTimes": [
+        415
+      ],
+      "durationMs": 791,
+      "scope": "targets",
+      "actionTrack": {
+        "route": "tusk",
+        "sky": false,
+        "releaseMs": 164,
+        "hitMode": "simultaneous",
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 164
+          },
+          {
+            "id": "hit-01",
+            "at": 415
+          },
+          {
+            "id": "recover-start",
+            "at": 505
+          },
+          {
+            "id": "recover-end",
+            "at": 791
+          }
+        ],
+        "contactHeight": 0.48,
+        "actors": "支撑脚定位，局部腕角先行，随动姿态和衣摆延迟退净。",
+        "spatial": "每个有效 UID 独立定位，拦截不绘命中"
+      },
+      "trainingSample": [
+        {
+          "uid": "e0",
+          "damage": 164
+        }
+      ]
+    },
     "skill": {
       "skillKey": "skill",
       "skillName": "长牙开道",
       "skillText": "各 150% 物攻，自身 +1 层战意并获得 8% 最大生命护盾。 【霜时重构】长牙开道立起雪足冰盾+40%单次限伤，同步铺寒减速35%触发「绝对时滞」！",
-      "mood": "calm",
-      "branchTag": "skill-calm",
-      "visualDirection": "长牙开道立起雪足冰壁（40%限伤）并铺寒减速触发绝对时滞",
-      "durationMs": 2440,
+      "variant": "default",
+      "target": "row",
+      "visualDirection": "肩撞踏实，冰沟推抵前排，从足下挑出冰牙，碎片翻面回落。",
       "hitTimes": [
-        1220
+        717
       ],
-      "scope": "targets"
+      "durationMs": 1246,
+      "scope": "targets",
+      "actionTrack": {
+        "route": "plough",
+        "sky": false,
+        "releaseMs": 302,
+        "hitMode": "simultaneous",
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 302
+          },
+          {
+            "id": "hit-01",
+            "at": 717
+          },
+          {
+            "id": "recover-start",
+            "at": 807
+          },
+          {
+            "id": "recover-end",
+            "at": 1246
+          }
+        ],
+        "contactHeight": 0.35,
+        "actors": "支撑脚定位，局部腕角先行，随动姿态和衣摆延迟退净。",
+        "spatial": "每个有效 UID 独立定位，拦截不绘命中"
+      },
+      "trainingSample": [
+        {
+          "uid": "e0",
+          "damage": 247
+        },
+        {
+          "uid": "e1",
+          "damage": 616
+        },
+        {
+          "uid": "e2",
+          "damage": 247
+        }
+      ]
     },
     "ultimate": {
       "skillKey": "xs129-skill-2",
       "skillName": "雪足压阵",
       "skillText": "各 240% 物攻，目标速度低于夏临丘时追 50%；自身下一次行动速度 -20%。 【霜时重构】雪足压阵全屏霜时反噬碎盾55%+冰冻主C，极限核动弹不得！",
-      "mood": "rage",
-      "branchTag": "xs129-skill-2-rage",
-      "visualDirection": "雪足压阵全屏霜时反噬碎盾55%+冰冻敌核，极限流寸步难行",
-      "durationMs": 3540,
+      "variant": "default",
+      "target": "row",
+      "visualDirection": "后坐蓄膝，三块冰岩由天顶压下，触点压实后冰层沿阵脚错开，碎碴延迟坠地。",
       "hitTimes": [
-        1820
+        1018
       ],
-      "scope": "shared"
+      "durationMs": 1796,
+      "scope": "targets",
+      "actionTrack": {
+        "route": "stomp",
+        "sky": true,
+        "releaseMs": 425,
+        "hitMode": "simultaneous",
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 425
+          },
+          {
+            "id": "hit-01",
+            "at": 1018
+          },
+          {
+            "id": "recover-start",
+            "at": 1108
+          },
+          {
+            "id": "recover-end",
+            "at": 1796
+          }
+        ],
+        "contactHeight": 0.35,
+        "actors": "支撑脚定位，局部腕角先行，随动姿态和衣摆延迟退净。",
+        "spatial": "每个有效 UID 独立定位，拦截不绘命中"
+      },
+      "trainingSample": [
+        {
+          "uid": "e0",
+          "damage": 394
+        },
+        {
+          "uid": "e1",
+          "damage": 986
+        },
+        {
+          "uid": "e2",
+          "damage": 394
+        }
+      ]
     }
-  },
-  "assets": [
-    "assets/fx/custom/cast-seal.png",
-    "assets/fx/custom/skill-impact.png",
-    "assets/fx/custom/ult-impact.png"
-  ],
-  "status": "in_progress"
+  }
 }

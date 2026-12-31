@@ -10,7 +10,7 @@ const json = name => JSON.parse(read(name));
 const plain = value => JSON.parse(JSON.stringify(value));
 const catalog = json("backend/model/catalogs/gacha_catalog.json");
 const context = vm.createContext({});
-vm.runInContext(read("frontend/js/data/data.js") + ";globalThis.units = { GIRLS, CODEX_PREVIEWS, ENEMY_TPL, UNIT_ASSET_ALIASES, unitAsset };", context);
+vm.runInContext(read("frontend/js/data/data.js") + ";globalThis.units = { CODEX_STORY_VERSION, GIRLS, CODEX_PREVIEWS, ENEMY_TPL, UNIT_ASSET_ALIASES, unitAsset };", context);
 
 test("card-owned definitions agree with the client and server catalogs and own their artwork", () => {
   const groups = {}, aliases = {}, identities = new Set();
@@ -48,7 +48,23 @@ test("card-owned definitions agree with the client and server catalogs and own t
     assert(!catalog.GIRLS.some(hero => hero.id === card.id));
   }
   assert.deepEqual(catalog.ENEMY_TPL, enemies);
-  assert.deepEqual(plain(context.units.GIRLS), playable);
+  const stories = JSON.parse(read("frontend/js/data/atlas-stories.json"));
+  assert.equal(stories.version, context.units.CODEX_STORY_VERSION);
+  assert.deepEqual(Object.keys(stories.cards), playable.map(c => c.id));
+  const initial = plain(context.units.GIRLS);
+  const browserPlayable = backendPlayable.map(({art, round5Overhaul, round6Overhaul, round7Overhaul, ...rest}) => rest);
+  assert.deepEqual(initial.map(({ atlas, ...rest }) => rest), browserPlayable);
+  for (const [i,card] of initial.entries()) {
+    const atlas = playable[i].atlas;
+    for (const key of ["id","number","title","basic","skills","roleLabel","highStars","storyLinks","address","faction","group","origin","counter","designNote","implementationNote"]) {
+      assert.deepEqual(card.atlas[key],atlas[key],card.id+"."+key);
+    }
+    assert.deepEqual(card.atlas.abilities,(atlas.abilities || []).map(({name})=>({name})));
+    for (const key of ["biography","appearance","event","abilities","stats","statNote"]) {
+      assert.deepEqual(stories.cards[card.id][key],atlas[key],card.id+"."+key);
+    }
+    assert(!card.atlas.biography && !card.atlas.source && !card.atlas.combatRules);
+  }
   assert.deepEqual(plain(context.units.ENEMY_TPL), enemies);
   assert.deepEqual(plain(context.units.UNIT_ASSET_ALIASES), aliases);
   assert(groups.enemies.every(enemy => enemy.boss === false));

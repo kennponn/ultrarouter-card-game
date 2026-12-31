@@ -94,5 +94,617 @@
         "y": 0.72
       }
     }
-  ]
+  ],
+  "batch17": {
+    "preset": "xs-fx-batch17",
+    "runtime": "fx/batch17-action.js",
+    "paint": "fx/batch17-draw.js",
+    "entries": [
+      {
+        "cardId": "xs184",
+        "skillKey": "normal",
+        "skillName": "穆春杪·普攻",
+        "name": "穆春杪",
+        "palette": {
+          "primary": "#53d8da",
+          "accent": "#ffe4af",
+          "tone": "#142845",
+          "vignette": "#1F6068"
+        },
+        "variant": "default",
+        "defaultVariant": true,
+        "mode": "action",
+        "slug": "xs184-drop",
+        "hitTimes": [
+          411
+        ],
+        "baseDuration": 754,
+        "action": {
+          "cells": [
+            [
+              6,
+              6,
+              372,
+              233
+            ],
+            [
+              390,
+              6,
+              372,
+              318
+            ],
+            [
+              774,
+              6,
+              372,
+              329
+            ],
+            [
+              6,
+              390,
+              372,
+              269
+            ],
+            [
+              390,
+              390,
+              372,
+              277
+            ],
+            [
+              774,
+              390,
+              312,
+              372
+            ],
+            [
+              6,
+              774,
+              372,
+              315
+            ]
+          ],
+          "poses": {
+            "windup": {
+              "file": "assets/fx/custom/xs17-windup.webp",
+              "width": 0.635644,
+              "height": 0.837624,
+              "left": -0.331624,
+              "tip": [
+                0.263426,
+                -0.336139
+              ],
+              "grip": [
+                0.213426,
+                -0.316139
+              ]
+            },
+            "strike": {
+              "file": "assets/fx/custom/xs17-strike.webp",
+              "width": 0.529703,
+              "height": 1.00198,
+              "left": -0.295297,
+              "tip": [
+                0.185891,
+                -0.773267
+              ],
+              "grip": [
+                0.135891,
+                -0.753267
+              ]
+            },
+            "follow": {
+              "file": "assets/fx/custom/xs17-follow.webp",
+              "width": 0.572277,
+              "height": 0.99802,
+              "left": -0.312119,
+              "tip": [
+                0.236396,
+                -0.500495
+              ],
+              "grip": [
+                0.186396,
+                -0.480495
+              ]
+            }
+          },
+          "idle": "assets/fx/custom/xs17-idle.webp",
+          "tip": [
+            0.990591,
+            0.017167
+          ],
+          "materialFile": "assets/fx/custom/xs17-atlas.webp",
+          "style": "xs184",
+          "cardId": "xs184",
+          "normal": true,
+          "ultimate": false,
+          "route": "drop",
+          "releaseMs": 153,
+          "hitTimes": [
+            411
+          ],
+          "recoveryMs": 343,
+          "mode": "simultaneous",
+          "sourceType": "hand",
+          "sourceAnchor": "出手姿态的器尖",
+          "hitAnchor": "胸腰",
+          "hitMs": 411,
+          "endMs": 754,
+          "sky": false,
+          "approach": "cast",
+          "stride": 0.086,
+          "pull": 0.069,
+          "tilt": -0.087,
+          "lift": 0.095,
+          "support": false,
+          "direction": "柳叶水晶从握点落下，撞上目标时碎成水珠。",
+          "sound": "xs184",
+          "line": "稳住呼吸，有我。",
+          "statusOnly": false,
+          "keepReducedStances": true,
+          "force": 0.52,
+          "motion": {
+            "arc": 0.28,
+            "contact": 0.45,
+            "ink": "#142845",
+            "shake": false
+          }
+        },
+        "scope": "targets",
+        "layer": "both",
+        "playbackRate": 1,
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 153
+          },
+          {
+            "id": "hit-01",
+            "at": 411
+          },
+          {
+            "id": "recover-start",
+            "at": 501
+          },
+          {
+            "id": "recover-end",
+            "at": 754
+          }
+        ],
+        "flight": {
+          "motif": "xs184",
+          "colors": [
+            "#53d8da",
+            "#ffe4af"
+          ],
+          "releaseMs": 153,
+          "recoverMs": 501,
+          "hitMode": "simultaneous",
+          "targetMode": "enemy",
+          "targetCount": 1,
+          "support": false,
+          "subtitle": "柳叶水晶从握点落下，撞上目标时碎成水珠。",
+          "tuning": {
+            "chargeMs": 153,
+            "travelMs": 348,
+            "recoveryMs": 253,
+            "shake": 0,
+            "flash": 0,
+            "scale": 1,
+            "cutin": false,
+            "particleScale": 0.8
+          }
+        }
+      },
+      {
+        "cardId": "xs184",
+        "skillKey": "skill",
+        "skillName": "量回息",
+        "name": "穆春杪",
+        "palette": {
+          "primary": "#53d8da",
+          "accent": "#ffe4af",
+          "tone": "#142845",
+          "vignette": "#1F6068"
+        },
+        "variant": "default",
+        "defaultVariant": true,
+        "mode": "action",
+        "slug": "xs184-water",
+        "hitTimes": [
+          808
+        ],
+        "baseDuration": 1398,
+        "action": {
+          "cells": [
+            [
+              6,
+              6,
+              372,
+              233
+            ],
+            [
+              390,
+              6,
+              372,
+              318
+            ],
+            [
+              774,
+              6,
+              372,
+              329
+            ],
+            [
+              6,
+              390,
+              372,
+              269
+            ],
+            [
+              390,
+              390,
+              372,
+              277
+            ],
+            [
+              774,
+              390,
+              312,
+              372
+            ],
+            [
+              6,
+              774,
+              372,
+              315
+            ]
+          ],
+          "poses": {
+            "windup": {
+              "file": "assets/fx/custom/xs17-windup.webp",
+              "width": 0.635644,
+              "height": 0.837624,
+              "left": -0.331624,
+              "tip": [
+                0.263426,
+                -0.336139
+              ],
+              "grip": [
+                0.213426,
+                -0.316139
+              ]
+            },
+            "strike": {
+              "file": "assets/fx/custom/xs17-strike.webp",
+              "width": 0.529703,
+              "height": 1.00198,
+              "left": -0.295297,
+              "tip": [
+                0.185891,
+                -0.773267
+              ],
+              "grip": [
+                0.135891,
+                -0.753267
+              ]
+            },
+            "follow": {
+              "file": "assets/fx/custom/xs17-follow.webp",
+              "width": 0.572277,
+              "height": 0.99802,
+              "left": -0.312119,
+              "tip": [
+                0.236396,
+                -0.500495
+              ],
+              "grip": [
+                0.186396,
+                -0.480495
+              ]
+            }
+          },
+          "idle": "assets/fx/custom/xs17-idle.webp",
+          "tip": [
+            0.990591,
+            0.017167
+          ],
+          "materialFile": "assets/fx/custom/xs17-atlas.webp",
+          "style": "xs184",
+          "cardId": "xs184",
+          "normal": false,
+          "ultimate": false,
+          "route": "water",
+          "releaseMs": 310,
+          "hitTimes": [
+            808
+          ],
+          "recoveryMs": 590,
+          "mode": "simultaneous",
+          "sourceType": "ground",
+          "sourceAnchor": "结清迟伤者脚边",
+          "hitAnchor": "下沿",
+          "hitMs": 808,
+          "endMs": 1398,
+          "sky": false,
+          "approach": "cast",
+          "stride": 0.044,
+          "pull": 0.069,
+          "tilt": -0.087,
+          "lift": 0.095,
+          "support": true,
+          "direction": "掌心托起水瓯，实疗沿友方脚底回流。",
+          "sound": "xs184",
+          "line": "稳住呼吸，有我。",
+          "statusOnly": false,
+          "register": "formation17",
+          "keepReducedStances": true,
+          "force": 0,
+          "motion": {
+            "arc": -0.32,
+            "contact": 0.26,
+            "ink": "#142845",
+            "shake": false
+          }
+        },
+        "legacyFile": "assets/fx/sequence-v2/skill-batch04.png",
+        "scope": "targets",
+        "layer": "both",
+        "playbackRate": 1,
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 310
+          },
+          {
+            "id": "hit-01",
+            "at": 808
+          },
+          {
+            "id": "recover-start",
+            "at": 898
+          },
+          {
+            "id": "recover-end",
+            "at": 1398
+          }
+        ],
+        "flight": {
+          "motif": "xs184",
+          "colors": [
+            "#53d8da",
+            "#ffe4af"
+          ],
+          "releaseMs": 310,
+          "recoverMs": 898,
+          "hitMode": "simultaneous",
+          "targetMode": "ally",
+          "targetCount": 1,
+          "support": true,
+          "subtitle": "掌心托起水瓯，实疗沿友方脚底回流。",
+          "tuning": {
+            "chargeMs": 310,
+            "travelMs": 588,
+            "recoveryMs": 500,
+            "shake": 0,
+            "flash": 0,
+            "scale": 1,
+            "cutin": false,
+            "particleScale": 0.8
+          }
+        }
+      },
+      {
+        "cardId": "xs184",
+        "skillKey": "xs184-skill-2",
+        "skillName": "回瓯",
+        "name": "穆春杪",
+        "palette": {
+          "primary": "#53d8da",
+          "accent": "#ffe4af",
+          "tone": "#142845",
+          "vignette": "#1F6068"
+        },
+        "variant": "default",
+        "defaultVariant": true,
+        "mode": "action",
+        "slug": "xs184-pearl",
+        "hitTimes": [
+          1270
+        ],
+        "baseDuration": 2206,
+        "action": {
+          "cells": [
+            [
+              6,
+              6,
+              372,
+              233
+            ],
+            [
+              390,
+              6,
+              372,
+              318
+            ],
+            [
+              774,
+              6,
+              372,
+              329
+            ],
+            [
+              6,
+              390,
+              372,
+              269
+            ],
+            [
+              390,
+              390,
+              372,
+              277
+            ],
+            [
+              774,
+              390,
+              312,
+              372
+            ],
+            [
+              6,
+              774,
+              372,
+              315
+            ]
+          ],
+          "poses": {
+            "windup": {
+              "file": "assets/fx/custom/xs17-windup.webp",
+              "width": 0.635644,
+              "height": 0.837624,
+              "left": -0.331624,
+              "tip": [
+                0.263426,
+                -0.336139
+              ],
+              "grip": [
+                0.213426,
+                -0.316139
+              ]
+            },
+            "strike": {
+              "file": "assets/fx/custom/xs17-strike.webp",
+              "width": 0.529703,
+              "height": 1.00198,
+              "left": -0.295297,
+              "tip": [
+                0.185891,
+                -0.773267
+              ],
+              "grip": [
+                0.135891,
+                -0.753267
+              ]
+            },
+            "follow": {
+              "file": "assets/fx/custom/xs17-follow.webp",
+              "width": 0.572277,
+              "height": 0.99802,
+              "left": -0.312119,
+              "tip": [
+                0.236396,
+                -0.500495
+              ],
+              "grip": [
+                0.186396,
+                -0.480495
+              ]
+            }
+          },
+          "idle": "assets/fx/custom/xs17-idle.webp",
+          "tip": [
+            0.990591,
+            0.017167
+          ],
+          "materialFile": "assets/fx/custom/xs17-atlas.webp",
+          "style": "xs184",
+          "cardId": "xs184",
+          "normal": false,
+          "ultimate": true,
+          "route": "pearl",
+          "releaseMs": 483,
+          "hitTimes": [
+            1270
+          ],
+          "recoveryMs": 936,
+          "mode": "simultaneous",
+          "sourceType": "orbit",
+          "sourceAnchor": "量珠所在侧",
+          "hitAnchor": "胸腰",
+          "hitMs": 1270,
+          "endMs": 2206,
+          "sky": false,
+          "approach": "cast",
+          "stride": 0.044,
+          "pull": 0.069,
+          "tilt": -0.087,
+          "lift": 0.095,
+          "support": true,
+          "direction": "量珠在原友方身侧回旋，把有效治疗量凝成护盾。",
+          "sound": "xs184",
+          "line": "稳住呼吸，有我。",
+          "voiceFile": "content/cards/xs184/assets/audio/xs17-ultimate.mp3",
+          "statusOnly": false,
+          "register": "formation17",
+          "keepReducedStances": true,
+          "force": 0,
+          "motion": {
+            "arc": 0.56,
+            "contact": 0.47,
+            "ink": "#142845",
+            "shake": true
+          }
+        },
+        "legacyFile": "assets/fx/sequence-v2/xs184-skill-2-batch04.png",
+        "scope": "targets",
+        "layer": "both",
+        "playbackRate": 1,
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 483
+          },
+          {
+            "id": "hit-01",
+            "at": 1270
+          },
+          {
+            "id": "recover-start",
+            "at": 1360
+          },
+          {
+            "id": "recover-end",
+            "at": 2206
+          }
+        ],
+        "flight": {
+          "motif": "xs184",
+          "colors": [
+            "#53d8da",
+            "#ffe4af"
+          ],
+          "releaseMs": 483,
+          "recoverMs": 1360,
+          "hitMode": "simultaneous",
+          "targetMode": "ally",
+          "targetCount": 1,
+          "support": true,
+          "subtitle": "量珠在原友方身侧回旋，把有效治疗量凝成护盾。",
+          "tuning": {
+            "chargeMs": 483,
+            "travelMs": 877,
+            "recoveryMs": 846,
+            "shake": 0,
+            "flash": 0,
+            "scale": 1,
+            "cutin": false,
+            "particleScale": 0.8
+          }
+        }
+      }
+    ]
+  }
 }

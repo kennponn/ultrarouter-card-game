@@ -23,12 +23,70 @@
       "skillText": "190% 物攻火系物理伤害，+1 层灼烧；目标有狙击标记时自身 +15 怒。\n【灼烧数值】每层在目标行动开始造成施加者30%特攻的特殊周期伤害，持续2次目标行动；同一来源最多2层，逐层计时。使用施加时攻击快照，正常计算特防、减伤和护盾，不暴击、不回怒、不触发追加；引爆只提前结算剩余跳数，不重复保留原层。 【焚毒重构】对角精准点火并碎裂45%护盾，搭配毒系瞬间引爆「烈毒燃爆」直炸后排。",
       "mood": "fury",
       "branchTag": "skill-fury",
-      "visualDirection": "赤绯窑火踵印踏裂对角护盾，点起跳跃不熄的炽烈红焰",
-      "durationMs": 2440,
+      "visualDirection": "踏焰跃起，脚跟落定后收步",
+      "durationMs": 1410,
       "hitTimes": [
-        1220
+        620
       ],
-      "scope": "targets"
+      "scope": "targets",
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 230
+        },
+        {
+          "id": "hit-01",
+          "at": 620
+        },
+        {
+          "id": "recover-end",
+          "at": 1410
+        }
+      ],
+      "baseDuration": 1410,
+      "mechanicResult": "190% 物攻火系物理伤害，+1 层灼烧；目标有狙击标记时自身 +15 怒。\n【灼烧数值】每层在目标行动开始造成施加者30%特攻的特殊周期伤害，持续2次目标行动；同一来源最多2层，逐层计时。使用施加时攻击快照，正常计算特防、减伤和护盾，不暴击、不回怒、不触发追加；引爆只提前结算剩余跳数，不重复保留原层。 【焚毒重构】对角精准点火并碎裂45%护盾，搭配毒系瞬间引爆「烈毒燃爆」直炸后排。",
+      "visualMaterial": "kiln",
+      "palette": {
+        "primary": "#E85B3A",
+        "accent": "#FFD18A",
+        "highlight": "#FFD18A"
+      },
+      "forbidden": [
+        "character",
+        "enemy",
+        "battlefield",
+        "floor scene",
+        "text",
+        "numbers",
+        "logo",
+        "watermark",
+        "opaque background",
+        "border",
+        "grid lines"
+      ],
+      "sourceFrames": [
+        "assets/fx/custom/recon02-subject.png",
+        "assets/fx/custom/recon03-detail.png",
+        "assets/fx/custom/recon04-materials.webp",
+        "assets/fx/custom/recon04-ready.webp",
+        "assets/fx/custom/recon04-strike.webp"
+      ],
+      "choreography": {
+        "revision": 3,
+        "kind": "kiln",
+        "design": "踏焰跃起，脚跟落定后收步",
+        "support": false,
+        "detailFile": "assets/fx/custom/recon03-detail.png",
+        "materialFile": "assets/fx/custom/recon04-materials.webp",
+        "poses": {
+          "ready": "assets/fx/custom/recon04-ready.webp",
+          "strike": "assets/fx/custom/recon04-strike.webp"
+        }
+      }
     },
     "ultimate": {
       "skillKey": "xs033-skill-2",
@@ -36,18 +94,228 @@
       "skillText": "4 段各 70% 物攻火伤；流血或灼烧时最后一段追 60%。\n【流血数值】每层在目标行动开始造成施加者20%物攻的物理周期伤害，持续2次目标行动；同一来源最多3层，逐层计时。使用施加时攻击快照，正常计算物防、减伤和护盾，不暴击、不回怒、不触发追加；净化移除同来源全部层。\n【灼烧数值】每层在目标行动开始造成施加者30%特攻的特殊周期伤害，持续2次目标行动；同一来源最多2层，逐层计时。使用施加时攻击快照，正常计算特防、减伤和护盾，不暴击、不回怒、不触发追加；引爆只提前结算剩余跳数，不重复保留原层。 【焚毒重构】四拍火步连环爆裂，粉碎85%护盾并对灼烧/中毒目标触发全屏「烈毒燃爆」斩杀。",
       "mood": "rage",
       "branchTag": "xs033-skill-2-rage",
-      "visualDirection": "四拍火步连环踏破虚空，赤红焰浪引爆带火带毒目标炸开烈焰冲击",
-      "durationMs": 3500,
+      "visualDirection": "借落地反弹跨排，按战报接四拍火步，末拍地裂",
+      "durationMs": 1920,
       "hitTimes": [
-        1780
+        480,
+        660,
+        840,
+        1020
       ],
-      "scope": "shared"
+      "scope": "shared",
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 300
+        },
+        {
+          "id": "hit-01",
+          "at": 480
+        },
+        {
+          "id": "hit-02",
+          "at": 660
+        },
+        {
+          "id": "hit-03",
+          "at": 840
+        },
+        {
+          "id": "hit-04",
+          "at": 1020
+        },
+        {
+          "id": "recover-end",
+          "at": 1920
+        }
+      ],
+      "baseDuration": 1920,
+      "mechanicResult": "4 段各 70% 物攻火伤；流血或灼烧时最后一段追 60%。\n【流血数值】每层在目标行动开始造成施加者20%物攻的物理周期伤害，持续2次目标行动；同一来源最多3层，逐层计时。使用施加时攻击快照，正常计算物防、减伤和护盾，不暴击、不回怒、不触发追加；净化移除同来源全部层。\n【灼烧数值】每层在目标行动开始造成施加者30%特攻的特殊周期伤害，持续2次目标行动；同一来源最多2层，逐层计时。使用施加时攻击快照，正常计算特防、减伤和护盾，不暴击、不回怒、不触发追加；引爆只提前结算剩余跳数，不重复保留原层。 【焚毒重构】四拍火步连环爆裂，粉碎85%护盾并对灼烧/中毒目标触发全屏「烈毒燃爆」斩杀。",
+      "visualMaterial": "kiln",
+      "palette": {
+        "primary": "#E85B3A",
+        "accent": "#FFD18A",
+        "highlight": "#FFD18A"
+      },
+      "forbidden": [
+        "character",
+        "enemy",
+        "battlefield",
+        "floor scene",
+        "text",
+        "numbers",
+        "logo",
+        "watermark",
+        "opaque background",
+        "border",
+        "grid lines"
+      ],
+      "sourceFrames": [
+        "assets/fx/custom/recon02-subject.png",
+        "assets/fx/custom/recon02-ultimate.png",
+        "assets/fx/custom/recon03-detail.png",
+        "assets/fx/custom/recon04-materials.webp",
+        "assets/fx/custom/recon04-ready.webp",
+        "assets/fx/custom/recon04-strike.webp"
+      ],
+      "choreography": {
+        "revision": 3,
+        "kind": "kiln",
+        "design": "借落地反弹跨排，按战报接四拍火步，末拍地裂",
+        "support": false,
+        "detailFile": "assets/fx/custom/recon03-detail.png",
+        "materialFile": "assets/fx/custom/recon04-materials.webp",
+        "poses": {
+          "ready": "assets/fx/custom/recon04-ready.webp",
+          "strike": "assets/fx/custom/recon04-strike.webp"
+        }
+      }
     }
   },
   "assets": [
     "assets/fx/custom/cast-seal.png",
     "assets/fx/custom/skill-impact.png",
-    "assets/fx/custom/ult-impact.png"
+    "assets/fx/custom/skill-recon01-cast.png",
+    "assets/fx/custom/skill-recon01-impact.png",
+    "assets/fx/custom/skill-recon01.gif",
+    "assets/fx/custom/ult-impact.png",
+    "assets/fx/custom/ult-recon01-cast.png",
+    "assets/fx/custom/ult-recon01-impact.png",
+    "assets/fx/custom/xs033-skill-2-recon01.gif",
+    "assets/fx/sequence-v2/skill-recon01.png",
+    "assets/fx/sequence-v2/xs033-skill-2-recon01.png",
+    "assets/fx/custom/recon02-subject.png",
+    "assets/fx/custom/recon03-detail.png",
+    "assets/fx/custom/recon02-ultimate.png",
+    "assets/fx/custom/recon04-materials.webp",
+    "assets/fx/custom/recon04-ready.webp",
+    "assets/fx/custom/recon04-strike.webp"
   ],
-  "status": "in_progress"
+  "status": "review",
+  "reconstructionBatch": "xs-fx-batch01-recon02",
+  "selectionGroup": "回归覆盖",
+  "selectionReason": "复核跨目标换步与四拍火步的末拍力度。",
+  "batchStatus": "review",
+  "prohibitedElements": [
+    "character",
+    "enemy",
+    "battlefield",
+    "floor scene",
+    "text",
+    "numbers",
+    "logo",
+    "watermark",
+    "opaque background",
+    "border",
+    "grid lines"
+  ],
+  "visualSpec": {
+    "material": "layered ink flame and ember core",
+    "primary": "#E85B3A",
+    "accent": "#FFD18A",
+    "highlight": "#FFD18A",
+    "environmentTheme": "kiln ember lane",
+    "transparentMargin": "minimum 10% on all sides",
+    "centerClearance": "keep caster and combat UI readable"
+  },
+  "reuseNote": "沿用第二版主材质、兼容标识和初版回放。第三版增加独立透明部件，按实际目标分别绘制角色前后景。",
+  "mechanicBreakdown": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "点窑踵",
+      "targetType": "固定对角",
+      "result": "190% 物攻火系物理伤害，+1 层灼烧；目标有狙击标记时自身 +15 怒。\n【灼烧数值】每层在目标行动开始造成施加者30%特攻的特殊周期伤害，持续2次目标行动；同一来源最多2层，逐层计时。使用施加时攻击快照，正常计算特防、减伤和护盾，不暴击、不回怒、不触发追加；引爆只提前结算剩余跳数，不重复保留原层。 【焚毒重构】对角精准点火并碎裂45%护盾，搭配毒系瞬间引爆「烈毒燃爆」直炸后排。",
+      "hitEvents": [
+        {
+          "id": "hit-01",
+          "at": 620,
+          "visualPeak": "踏焰跃起，脚跟落定后收步"
+        }
+      ],
+      "statusResult": "目标标记与灼烧读取本次结果。",
+      "hitMode": "perTarget"
+    },
+    "ultimate": {
+      "skillKey": "xs033-skill-2",
+      "skillName": "四拍火步",
+      "targetType": "固定对角",
+      "result": "4 段各 70% 物攻火伤；流血或灼烧时最后一段追 60%。\n【流血数值】每层在目标行动开始造成施加者20%物攻的物理周期伤害，持续2次目标行动；同一来源最多3层，逐层计时。使用施加时攻击快照，正常计算物防、减伤和护盾，不暴击、不回怒、不触发追加；净化移除同来源全部层。\n【灼烧数值】每层在目标行动开始造成施加者30%特攻的特殊周期伤害，持续2次目标行动；同一来源最多2层，逐层计时。使用施加时攻击快照，正常计算特防、减伤和护盾，不暴击、不回怒、不触发追加；引爆只提前结算剩余跳数，不重复保留原层。 【焚毒重构】四拍火步连环爆裂，粉碎85%护盾并对灼烧/中毒目标触发全屏「烈毒燃爆」斩杀。",
+      "hitEvents": [
+        {
+          "id": "hit-01",
+          "at": 480,
+          "visualPeak": "第一踏"
+        },
+        {
+          "id": "hit-02",
+          "at": 660,
+          "visualPeak": "反向第二踏"
+        },
+        {
+          "id": "hit-03",
+          "at": 840,
+          "visualPeak": "换步第三踏"
+        },
+        {
+          "id": "hit-04",
+          "at": 1020,
+          "visualPeak": "末拍地裂"
+        }
+      ],
+      "statusResult": "按战报顺序逐拍落脚，末拍追加不凭空补出第五拍。",
+      "hitMode": "ordered"
+    }
+  },
+  "runtimeLayer": "both",
+  "visualRevision": 3,
+  "visualDesign": "踏焰跃起，脚跟落定后收步。借落地反弹跨排，按战报接四拍火步，末拍地裂。",
+  "forbiddenMainComposition": [
+    "统一圆环主体",
+    "圆环整体飞到目标",
+    "同一图案换色替代动作",
+    "修改战斗数值"
+  ],
+  "recon05": {
+    "motions": [
+      {
+        "skillKey": "normal",
+        "variant": "default",
+        "releaseMs": 190,
+        "hitTimes": [
+          565
+        ],
+        "baseDuration": 1150,
+        "direction": "垫步，单踵劈落"
+      },
+      {
+        "skillKey": "skill",
+        "variant": "default",
+        "releaseMs": 230,
+        "hitTimes": [
+          620
+        ],
+        "baseDuration": 1410,
+        "direction": "踏焰跃起，脚跟落定后收步"
+      },
+      {
+        "skillKey": "xs033-skill-2",
+        "variant": "default",
+        "releaseMs": 300,
+        "hitTimes": [
+          480,
+          660,
+          840,
+          1020
+        ],
+        "baseDuration": 1920,
+        "direction": "借落地反弹跨排，按战报接四拍火步，末拍地裂"
+      }
+    ],
+    "resources": "复用本卡第二版主体、第三版细节与第四版材质及双姿态。",
+    "timing": "按实际 UID 和段次接触，拦截不画实击。收势并入回位，不改变战斗结算。"
+  }
 }

@@ -21,33 +21,115 @@
       "skillKey": "skill",
       "skillName": "试壳",
       "skillText": "造成 2 段各 90% 物攻；目标被破甲时第二段额外 30% 物攻。\n【破甲数值】物防与特防降低20%，持续2次目标行动；同名只刷新时间，不叠加比例。 【雷音重构】A卡破壳核！试壳重击高血挂破甲感电，快速触发「雷音天爆」！",
-      "mood": "fury",
-      "branchTag": "skill-fury",
-      "visualDirection": "试壳重锤敲击高血目标挂破甲感电，快速充能雷音天爆",
-      "durationMs": 2420,
+      "ruleTarget": "常规单体",
+      "visualDirection": "先由肩向下敲，借第一拍的回弹从下侧反手敲壳，第二拍翻面更深。",
+      "durationMs": 1258,
       "hitTimes": [
-        1200
+        532,
+        746
       ],
-      "scope": "targets"
+      "scope": "targets",
+      "actionTrack": {
+        "route": "testShell",
+        "mode": "perTarget",
+        "targetMode": "single",
+        "releaseMs": 227,
+        "recoveryMs": 512,
+        "optionalFollow": false,
+        "contactHeight": 0.42,
+        "reference": "龙焰葬送",
+        "practiceSeed": 2,
+        "practiceTargets": [
+          {
+            "uid": "e1",
+            "damage": 186
+          },
+          {
+            "uid": "e1",
+            "damage": 465,
+            "crit": true
+          }
+        ],
+        "events": "按真实 UID 和段号取首触，受阻不绘制。治疗、护盾及状态独立结算，空间同拍去重。"
+      }
     },
     "ultimate": {
       "skillKey": "xs092-skill-2",
       "skillName": "锅底第三响",
       "skillText": "造成 260% 物攻；若目标生命高于仝烟平当前生命比例，额外 40% 物攻。 【雷音重构】锅底第三响震碎70%护盾并抽怒18，专敲星墙铁壳！",
-      "mood": "rage",
-      "branchTag": "xs092-skill-2-rage",
-      "visualDirection": "锅底第三响震碎70%护盾并实扣18怒，专敲星墙铁壁",
-      "durationMs": 3500,
+      "ruleTarget": "当前生命最高敌人",
+      "visualDirection": "肩臂作引，重锤从上沿斜坠，锤面挤开整片铜壳，卷屑随后飞出。",
+      "durationMs": 1644,
       "hitTimes": [
-        1780
+        900
       ],
-      "scope": "shared"
+      "scope": "targets",
+      "actionTrack": {
+        "route": "anvil",
+        "mode": "simultaneous",
+        "targetMode": "single",
+        "releaseMs": 392,
+        "recoveryMs": 744,
+        "optionalFollow": false,
+        "contactHeight": 0.38,
+        "reference": "第十三声钟",
+        "practiceSeed": 2,
+        "practiceTargets": [
+          {
+            "uid": "e0",
+            "damage": 538
+          }
+        ],
+        "events": "按真实 UID 和段号取首触，受阻不绘制。治疗、护盾及状态独立结算，空间同拍去重。"
+      }
+    },
+    "normal": {
+      "skillKey": "normal",
+      "skillName": "仝烟平·普攻",
+      "skillText": "造成 100% 物攻 物理伤害，获得 30 怒气。",
+      "ruleTarget": "常规单体",
+      "visualDirection": "屈膝压肩，用锤侧短促试探。",
+      "durationMs": 784,
+      "hitTimes": [
+        409
+      ],
+      "scope": "targets",
+      "actionTrack": {
+        "route": "press",
+        "mode": "simultaneous",
+        "targetMode": "single",
+        "releaseMs": 157,
+        "recoveryMs": 375,
+        "optionalFollow": false,
+        "contactHeight": 0.46,
+        "reference": "龙焰葬送",
+        "practiceSeed": 2,
+        "practiceTargets": [
+          {
+            "uid": "e1",
+            "damage": 207
+          }
+        ],
+        "events": "按真实 UID 和段号取首触，受阻不绘制。治疗、护盾及状态独立结算，空间同拍去重。"
+      }
     }
   },
   "assets": [
     "assets/fx/custom/cast-seal.png",
     "assets/fx/custom/skill-impact.png",
-    "assets/fx/custom/ult-impact.png"
+    "assets/fx/custom/ult-impact.png",
+    "assets/fx/custom/xs05-plate.png",
+    "assets/fx/custom/xs05-figures.png",
+    "assets/fx/custom/xs05-materials.webp"
   ],
-  "status": "in_progress"
+  "status": "review",
+  "visualRevision": "xs05",
+  "palette": [
+    "#4c1e2c",
+    "#ff904e",
+    "#ffe5a0"
+  ],
+  "concept": "玫瑰铜锤和孔雀锈。腰肩反拧压锤，反手自下方回磕，重击的铜片落得更慢。",
+  "anchors": "xs05-atlas.json 记录相对脚底的姿态、握点与尖端估计。落物取格零下缘，横向取格一右缘，破口贴地，碎屑以中心为轴。阵位左右镜像。",
+  "avoid": "无光球、几何占位、全屏闪白、假目标和伤害。人物及 UI 前保留负空间。"
 }

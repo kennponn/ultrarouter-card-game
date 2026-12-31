@@ -94,5 +94,617 @@
         "y": 0.72
       }
     }
-  ]
+  ],
+  "batch17": {
+    "preset": "xs-fx-batch17",
+    "runtime": "fx/batch17-action.js",
+    "paint": "fx/batch17-draw.js",
+    "entries": [
+      {
+        "cardId": "xs268",
+        "skillKey": "normal",
+        "skillName": "陆定极·普攻",
+        "name": "陆定极",
+        "palette": {
+          "primary": "#ff5035",
+          "accent": "#fff1bc",
+          "tone": "#291828",
+          "vignette": "#3B233B"
+        },
+        "variant": "default",
+        "defaultVariant": true,
+        "mode": "action",
+        "slug": "xs268-nail",
+        "hitTimes": [
+          341
+        ],
+        "baseDuration": 672,
+        "action": {
+          "cells": [
+            [
+              6,
+              6,
+              372,
+              170
+            ],
+            [
+              390,
+              6,
+              372,
+              244
+            ],
+            [
+              774,
+              6,
+              345,
+              372
+            ],
+            [
+              6,
+              390,
+              354,
+              372
+            ],
+            [
+              390,
+              390,
+              372,
+              293
+            ],
+            [
+              774,
+              390,
+              372,
+              295
+            ],
+            [
+              6,
+              774,
+              369,
+              372
+            ]
+          ],
+          "poses": {
+            "windup": {
+              "file": "assets/fx/custom/xs17-windup.webp",
+              "width": 0.769108,
+              "height": 0.907643,
+              "left": -0.142341,
+              "tip": [
+                0.502564,
+                -0.299363
+              ],
+              "grip": [
+                0.452564,
+                -0.279363
+              ]
+            },
+            "strike": {
+              "file": "assets/fx/custom/xs17-strike.webp",
+              "width": 0.813694,
+              "height": 0.929936,
+              "left": -0.139825,
+              "tip": [
+                0.52578,
+                -0.307325
+              ],
+              "grip": [
+                0.47578,
+                -0.287325
+              ]
+            },
+            "follow": {
+              "file": "assets/fx/custom/xs17-follow.webp",
+              "width": 0.625796,
+              "height": 0.953822,
+              "left": -0.129443,
+              "tip": [
+                0.442213,
+                -0.512739
+              ],
+              "grip": [
+                0.392213,
+                -0.492739
+              ]
+            }
+          },
+          "idle": "assets/fx/custom/xs17-idle.webp",
+          "tip": [
+            0.990591,
+            0.508824
+          ],
+          "materialFile": "assets/fx/custom/xs17-atlas.webp",
+          "style": "xs268",
+          "cardId": "xs268",
+          "normal": true,
+          "ultimate": false,
+          "route": "nail",
+          "releaseMs": 119,
+          "hitTimes": [
+            341
+          ],
+          "recoveryMs": 331,
+          "mode": "simultaneous",
+          "sourceType": "hand",
+          "sourceAnchor": "出手姿态的器尖",
+          "hitAnchor": "胸腰",
+          "hitMs": 341,
+          "endMs": 672,
+          "sky": false,
+          "approach": "cast",
+          "stride": 0.086,
+          "pull": 0.184,
+          "tilt": 0.101,
+          "lift": 0.027,
+          "support": false,
+          "direction": "磁钉从握点直刺，红刃朝向目标。",
+          "sound": "xs268",
+          "line": "两极归一，落！",
+          "statusOnly": false,
+          "keepReducedStances": true,
+          "force": 0.52,
+          "motion": {
+            "arc": 0.01,
+            "contact": 0.45,
+            "ink": "#291828",
+            "shake": false
+          }
+        },
+        "scope": "targets",
+        "layer": "both",
+        "playbackRate": 1,
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 119
+          },
+          {
+            "id": "hit-01",
+            "at": 341
+          },
+          {
+            "id": "recover-start",
+            "at": 431
+          },
+          {
+            "id": "recover-end",
+            "at": 672
+          }
+        ],
+        "flight": {
+          "motif": "xs268",
+          "colors": [
+            "#ff5035",
+            "#fff1bc"
+          ],
+          "releaseMs": 119,
+          "recoverMs": 431,
+          "hitMode": "simultaneous",
+          "targetMode": "enemy",
+          "targetCount": 1,
+          "support": false,
+          "subtitle": "磁钉从握点直刺，红刃朝向目标。",
+          "tuning": {
+            "chargeMs": 119,
+            "travelMs": 312,
+            "recoveryMs": 241,
+            "shake": 0,
+            "flash": 0,
+            "scale": 1,
+            "cutin": false,
+            "particleScale": 0.8
+          }
+        }
+      },
+      {
+        "cardId": "xs268",
+        "skillKey": "skill",
+        "skillName": "锤与钉",
+        "name": "陆定极",
+        "palette": {
+          "primary": "#ff5035",
+          "accent": "#fff1bc",
+          "tone": "#291828",
+          "vignette": "#3B233B"
+        },
+        "variant": "default",
+        "defaultVariant": true,
+        "mode": "action",
+        "slug": "xs268-magnet",
+        "hitTimes": [
+          615
+        ],
+        "baseDuration": 1108,
+        "action": {
+          "cells": [
+            [
+              6,
+              6,
+              372,
+              170
+            ],
+            [
+              390,
+              6,
+              372,
+              244
+            ],
+            [
+              774,
+              6,
+              345,
+              372
+            ],
+            [
+              6,
+              390,
+              354,
+              372
+            ],
+            [
+              390,
+              390,
+              372,
+              293
+            ],
+            [
+              774,
+              390,
+              372,
+              295
+            ],
+            [
+              6,
+              774,
+              369,
+              372
+            ]
+          ],
+          "poses": {
+            "windup": {
+              "file": "assets/fx/custom/xs17-windup.webp",
+              "width": 0.769108,
+              "height": 0.907643,
+              "left": -0.142341,
+              "tip": [
+                0.502564,
+                -0.299363
+              ],
+              "grip": [
+                0.452564,
+                -0.279363
+              ]
+            },
+            "strike": {
+              "file": "assets/fx/custom/xs17-strike.webp",
+              "width": 0.813694,
+              "height": 0.929936,
+              "left": -0.139825,
+              "tip": [
+                0.52578,
+                -0.307325
+              ],
+              "grip": [
+                0.47578,
+                -0.287325
+              ]
+            },
+            "follow": {
+              "file": "assets/fx/custom/xs17-follow.webp",
+              "width": 0.625796,
+              "height": 0.953822,
+              "left": -0.129443,
+              "tip": [
+                0.442213,
+                -0.512739
+              ],
+              "grip": [
+                0.392213,
+                -0.492739
+              ]
+            }
+          },
+          "idle": "assets/fx/custom/xs17-idle.webp",
+          "tip": [
+            0.990591,
+            0.508824
+          ],
+          "materialFile": "assets/fx/custom/xs17-atlas.webp",
+          "style": "xs268",
+          "cardId": "xs268",
+          "normal": false,
+          "ultimate": false,
+          "route": "magnet",
+          "releaseMs": 253,
+          "hitTimes": [
+            615
+          ],
+          "recoveryMs": 493,
+          "mode": "simultaneous",
+          "sourceType": "link",
+          "sourceAnchor": "锤手与磁钉两端",
+          "hitAnchor": "胸腰",
+          "hitMs": 615,
+          "endMs": 1108,
+          "sky": false,
+          "approach": "cast",
+          "stride": 0.044,
+          "pull": 0.184,
+          "tilt": 0.101,
+          "lift": 0.027,
+          "support": false,
+          "direction": "锤手与敌列磁钉两端亮起，铁砂被牵成弧形。",
+          "sound": "xs268",
+          "line": "两极归一，落！",
+          "statusOnly": true,
+          "register": "formation17",
+          "keepReducedStances": true,
+          "force": 0,
+          "motion": {
+            "arc": -0.11,
+            "contact": 0.43,
+            "ink": "#291828",
+            "shake": false
+          }
+        },
+        "legacyFile": "assets/fx/sequence-v2/skill-batch21.png",
+        "scope": "targets",
+        "layer": "both",
+        "playbackRate": 1,
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 253
+          },
+          {
+            "id": "hit-01",
+            "at": 615
+          },
+          {
+            "id": "recover-start",
+            "at": 705
+          },
+          {
+            "id": "recover-end",
+            "at": 1108
+          }
+        ],
+        "flight": {
+          "motif": "xs268",
+          "colors": [
+            "#ff5035",
+            "#fff1bc"
+          ],
+          "releaseMs": 253,
+          "recoverMs": 705,
+          "hitMode": "simultaneous",
+          "targetMode": "enemy",
+          "targetCount": 2,
+          "support": false,
+          "subtitle": "锤手与敌列磁钉两端亮起，铁砂被牵成弧形。",
+          "tuning": {
+            "chargeMs": 253,
+            "travelMs": 452,
+            "recoveryMs": 403,
+            "shake": 0,
+            "flash": 0,
+            "scale": 1,
+            "cutin": false,
+            "particleScale": 0.8
+          }
+        }
+      },
+      {
+        "cardId": "xs268",
+        "skillKey": "xs268-skill-2",
+        "skillName": "磁暴坍缩",
+        "name": "陆定极",
+        "palette": {
+          "primary": "#ff5035",
+          "accent": "#fff1bc",
+          "tone": "#291828",
+          "vignette": "#3B233B"
+        },
+        "variant": "default",
+        "defaultVariant": true,
+        "mode": "action",
+        "slug": "xs268-collapse",
+        "hitTimes": [
+          1042
+        ],
+        "baseDuration": 1811,
+        "action": {
+          "cells": [
+            [
+              6,
+              6,
+              372,
+              170
+            ],
+            [
+              390,
+              6,
+              372,
+              244
+            ],
+            [
+              774,
+              6,
+              345,
+              372
+            ],
+            [
+              6,
+              390,
+              354,
+              372
+            ],
+            [
+              390,
+              390,
+              372,
+              293
+            ],
+            [
+              774,
+              390,
+              372,
+              295
+            ],
+            [
+              6,
+              774,
+              369,
+              372
+            ]
+          ],
+          "poses": {
+            "windup": {
+              "file": "assets/fx/custom/xs17-windup.webp",
+              "width": 0.769108,
+              "height": 0.907643,
+              "left": -0.142341,
+              "tip": [
+                0.502564,
+                -0.299363
+              ],
+              "grip": [
+                0.452564,
+                -0.279363
+              ]
+            },
+            "strike": {
+              "file": "assets/fx/custom/xs17-strike.webp",
+              "width": 0.813694,
+              "height": 0.929936,
+              "left": -0.139825,
+              "tip": [
+                0.52578,
+                -0.307325
+              ],
+              "grip": [
+                0.47578,
+                -0.287325
+              ]
+            },
+            "follow": {
+              "file": "assets/fx/custom/xs17-follow.webp",
+              "width": 0.625796,
+              "height": 0.953822,
+              "left": -0.129443,
+              "tip": [
+                0.442213,
+                -0.512739
+              ],
+              "grip": [
+                0.392213,
+                -0.492739
+              ]
+            }
+          },
+          "idle": "assets/fx/custom/xs17-idle.webp",
+          "tip": [
+            0.990591,
+            0.508824
+          ],
+          "materialFile": "assets/fx/custom/xs17-atlas.webp",
+          "style": "xs268",
+          "cardId": "xs268",
+          "normal": false,
+          "ultimate": true,
+          "route": "collapse",
+          "releaseMs": 448,
+          "hitTimes": [
+            1042
+          ],
+          "recoveryMs": 769,
+          "mode": "simultaneous",
+          "sourceType": "sky",
+          "sourceAnchor": "实际受击列上方",
+          "hitAnchor": "下沿",
+          "hitMs": 1042,
+          "endMs": 1811,
+          "sky": true,
+          "approach": "cast",
+          "stride": 0.044,
+          "pull": 0.184,
+          "tilt": 0.101,
+          "lift": 0.027,
+          "support": false,
+          "direction": "半环先吸起铁砂，磁锤从受击列上空落下，碎屑内卷。",
+          "sound": "xs268",
+          "line": "两极归一，落！",
+          "voiceFile": "content/cards/xs268/assets/audio/xs17-ultimate.mp3",
+          "statusOnly": false,
+          "register": "formation17",
+          "keepReducedStances": true,
+          "force": 1.02,
+          "motion": {
+            "arc": 0.02,
+            "contact": 0.26,
+            "ink": "#291828",
+            "shake": true
+          }
+        },
+        "legacyFile": "assets/fx/sequence-v2/xs268-skill-2-batch21.png",
+        "scope": "targets",
+        "layer": "both",
+        "playbackRate": 1,
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 448
+          },
+          {
+            "id": "hit-01",
+            "at": 1042
+          },
+          {
+            "id": "recover-start",
+            "at": 1132
+          },
+          {
+            "id": "recover-end",
+            "at": 1811
+          }
+        ],
+        "flight": {
+          "motif": "xs268",
+          "colors": [
+            "#ff5035",
+            "#fff1bc"
+          ],
+          "releaseMs": 448,
+          "recoverMs": 1132,
+          "hitMode": "simultaneous",
+          "targetMode": "column",
+          "targetCount": 2,
+          "support": false,
+          "subtitle": "半环先吸起铁砂，磁锤从受击列上空落下，碎屑内卷。",
+          "tuning": {
+            "chargeMs": 448,
+            "travelMs": 684,
+            "recoveryMs": 679,
+            "shake": 0,
+            "flash": 0,
+            "scale": 1,
+            "cutin": false,
+            "particleScale": 0.8
+          }
+        }
+      }
+    ]
+  }
 }

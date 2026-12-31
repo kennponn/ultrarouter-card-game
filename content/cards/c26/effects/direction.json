@@ -1,0 +1,243 @@
+{
+  "cardId": "c26",
+  "name": "铃绡",
+  "element": "water",
+  "role": "support",
+  "review22": {
+    "batch": "xs-fx-batch22",
+    "cardId": "c26",
+    "name": "铃绡",
+    "standingPose": "assets/fx/custom/c22-idle.webp",
+    "palette": [
+      "#23c9e2",
+      "#ffe296",
+      "#14254d"
+    ],
+    "base": {
+      "atk": 200,
+      "spAtk": 220
+    },
+    "actions": [
+      {
+        "skillKey": "normal",
+        "name": "绡带回旋",
+        "text": "对单体造成100%特攻伤害",
+        "channel": "spAtk",
+        "target": "enemy",
+        "route": "silk",
+        "sourceType": "hand",
+        "releaseMs": 222,
+        "hitMs": 532,
+        "recoveryMs": 528,
+        "contact": 0.48,
+        "direction": "腕先走，绡带垂成软弧。铃坠赶过绸尖敲响，绸尾顺原路回抽。",
+        "baseDuration": 1060,
+        "markers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 222
+          },
+          {
+            "id": "hit-01",
+            "at": 532
+          },
+          {
+            "id": "recover-start",
+            "at": 622
+          },
+          {
+            "id": "recover-end",
+            "at": 1060
+          }
+        ],
+        "videoStartSeconds": 27.13
+      },
+      {
+        "skillKey": "skill",
+        "name": "流铃踏歌",
+        "text": "治疗全队（70%物攻），全队物攻和特攻提升18%（2回合）",
+        "channel": "atk",
+        "target": "team",
+        "route": "dance",
+        "sourceType": "ground",
+        "releaseMs": 895,
+        "hitMs": 2150,
+        "recoveryMs": 1640,
+        "contact": 0.19,
+        "direction": "一脚踏停，水榭灯影被踩弯。披帛低垂，铃落声起，鞋边的水扇齐展，余绸越过足踝向上回旋。",
+        "baseDuration": 3790,
+        "markers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 895
+          },
+          {
+            "id": "hit-01",
+            "at": 2150
+          },
+          {
+            "id": "recover-start",
+            "at": 2240
+          },
+          {
+            "id": "recover-end",
+            "at": 3790
+          }
+        ],
+        "videoStartSeconds": 28.23
+      }
+    ],
+    "material": "assets/fx/custom/c22-atlas.webp",
+    "poses": {
+      "windup": {
+        "file": "assets/fx/custom/c22-windup.webp",
+        "width": 0.541117,
+        "height": 0.991878,
+        "left": -0.276802,
+        "tip": [
+          0.232843,
+          -0.331421
+        ],
+        "grip": [
+          0.179843,
+          -0.321421
+        ]
+      },
+      "strike": {
+        "file": "assets/fx/custom/c22-strike.webp",
+        "width": 0.959391,
+        "height": 0.985787,
+        "left": -0.664091,
+        "tip": [
+          0.247584,
+          -0.774061
+        ],
+        "grip": [
+          0.194584,
+          -0.764061
+        ]
+      },
+      "follow": {
+        "file": "assets/fx/custom/c22-follow.webp",
+        "width": 0.763452,
+        "height": 1.022335,
+        "left": -0.442497,
+        "tip": [
+          0.292528,
+          -0.397411
+        ],
+        "grip": [
+          0.239528,
+          -0.387411
+        ]
+      }
+    },
+    "anchors": {
+      "idle": {
+        "crop": [
+          502,
+          985
+        ],
+        "foot": [
+          251,
+          984
+        ]
+      },
+      "windup": {
+        "crop": [
+          533,
+          977
+        ],
+        "foot": [
+          274,
+          976
+        ],
+        "tip": [
+          502,
+          621
+        ],
+        "pivot": 273
+      },
+      "strike": {
+        "crop": [
+          945,
+          971
+        ],
+        "foot": [
+          694,
+          970
+        ],
+        "tip": [
+          898,
+          179
+        ],
+        "pivot": 654
+      },
+      "follow": {
+        "crop": [
+          752,
+          1007
+        ],
+        "foot": [
+          449,
+          1006
+        ],
+        "tip": [
+          724,
+          586
+        ],
+        "pivot": 436
+      }
+    },
+    "cells": [
+      [
+        8,
+        8,
+        496,
+        484
+      ],
+      [
+        520,
+        8,
+        496,
+        296
+      ],
+      [
+        8,
+        520,
+        496,
+        395
+      ],
+      [
+        520,
+        520,
+        496,
+        431
+      ]
+    ],
+    "depthLayers": [
+      "远景",
+      "主体",
+      "接触",
+      "余势"
+    ],
+    "audio": {
+      "bgm": false,
+      "voice": false,
+      "combatSfx": "shared"
+    },
+    "sources": [
+      "content/cards/c26/assets/fx/custom/c22-poses.png",
+      "content/cards/c26/assets/fx/custom/c22-plate.png"
+    ],
+    "status": "review"
+  }
+}

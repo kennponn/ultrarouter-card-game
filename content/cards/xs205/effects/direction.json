@@ -1,52 +1,423 @@
 {
   "cardId": "xs205",
-  "atlasId": "xs205",
   "name": "郑衡锤",
-  "element": "steel",
-  "role": "assault",
-  "batch": 6,
-  "mechanic": "阵位③留锤蓄势自盾 · 满蓄落梁削盾重击",
-  "subPalette": {
-    "key": "steel_beam_hammer",
-    "label": "衡锤落梁",
-    "primary": "#7FA3C7",
-    "accent": "#FFD57A",
-    "tone": "#1C2633",
-    "vignette": "#364A63",
-    "envTheme": "magnet_forge"
+  "batch": "xs-fx-batch04",
+  "style": "girder",
+  "palette": [
+    "#ff9647",
+    "#ffe7a1",
+    "#202742"
+  ],
+  "reviewNote": "小技能与必杀的训练目标依次为a2、e2。以实时战报为准，保留原引擎的状态与护盾时限。",
+  "poses": {
+    "windup": {
+      "size": [
+        416,
+        648
+      ],
+      "mirrorX": 210.61,
+      "sole": [
+        49.69,
+        638.77
+      ],
+      "grip": [
+        156.97,
+        228.63
+      ],
+      "tip": [
+        46.96,
+        214.98
+      ]
+    },
+    "strike": {
+      "size": [
+        273,
+        648
+      ],
+      "mirrorX": 146.16,
+      "sole": [
+        25.11,
+        640.5
+      ],
+      "grip": [
+        139.32,
+        93.0
+      ],
+      "tip": [
+        94.87,
+        10.4
+      ]
+    },
+    "follow": {
+      "size": [
+        344,
+        648
+      ],
+      "mirrorX": 192.21,
+      "sole": [
+        28.71,
+        639.61
+      ],
+      "grip": [
+        228.23,
+        375.29
+      ],
+      "tip": [
+        224.54,
+        630.37
+      ]
+    }
   },
+  "sourceBoxes": [
+    [
+      6,
+      672,
+      718,
+      1126
+    ],
+    [
+      741,
+      313,
+      620,
+      1500
+    ],
+    [
+      1434,
+      706,
+      582,
+      1108
+    ]
+  ],
+  "sourceMaterial": {
+    "file": "assets/fx/custom/xs04-atlas.webp",
+    "cells": [
+      [
+        4,
+        4,
+        191,
+        376
+      ],
+      [
+        388,
+        4,
+        376,
+        150
+      ],
+      [
+        4,
+        388,
+        376,
+        153
+      ],
+      [
+        388,
+        388,
+        367,
+        376
+      ],
+      [
+        4,
+        772,
+        376,
+        104
+      ],
+      [
+        388,
+        772,
+        312,
+        120
+      ]
+    ],
+    "edges": [
+      [
+        0.51047,
+        0.98803,
+        0.9712,
+        0.88165
+      ],
+      [
+        0.23936,
+        0.96333,
+        0.98271,
+        0.80333
+      ],
+      [
+        0.83511,
+        0.96405,
+        0.98537,
+        0.47386
+      ],
+      [
+        0.03678,
+        0.98537,
+        0.98501,
+        0.02926
+      ],
+      [
+        0.54654,
+        0.82212,
+        0.9109,
+        0.5
+      ],
+      [
+        0.52885,
+        0.82917,
+        0.90865,
+        0.45417
+      ]
+    ],
+    "anchors": [
+      [
+        0.51047,
+        0.98803
+      ],
+      [
+        0.5,
+        0.93547
+      ],
+      [
+        0.45106,
+        0.66111
+      ],
+      [
+        0.97932,
+        0.02043
+      ],
+      [
+        0.9109,
+        0.5
+      ],
+      [
+        0.5,
+        0.5
+      ]
+    ],
+    "sources": [
+      {
+        "file": "xs04-plate.png",
+        "box": [
+          269,
+          14,
+          499,
+          1004
+        ],
+        "mirrored": false
+      },
+      {
+        "file": "xs04-plate.png",
+        "box": [
+          1089,
+          404,
+          902,
+          349
+        ],
+        "mirrored": false
+      },
+      {
+        "file": "xs04-plate.png",
+        "box": [
+          23,
+          1387,
+          979,
+          386
+        ],
+        "mirrored": false
+      },
+      {
+        "file": "xs04-plate.png",
+        "box": [
+          1315,
+          1270,
+          544,
+          558
+        ],
+        "mirrored": false
+      },
+      {
+        "file": "ult-impact.png",
+        "axis": [
+          170,
+          0,
+          172,
+          227
+        ],
+        "thickness": 59,
+        "basis": 340
+      },
+      {
+        "file": "ult-impact.png",
+        "axis": [
+          54,
+          215,
+          292,
+          238
+        ],
+        "thickness": 88,
+        "basis": 340
+      }
+    ]
+  },
+  "layers": [
+    "后层压暗和体积反照，宽面移到人物后方",
+    "前层仅保留运动刃口、接触亮面和精绘碎片"
+  ],
+  "avoid": [
+    "遮挡血条、状态与脸部",
+    "整人翻转放大",
+    "几何占位",
+    "全屏白闪",
+    "额外结算"
+  ],
   "skills": {
+    "normal": {
+      "skillKey": "normal",
+      "skillName": "郑衡锤·普攻",
+      "skillText": "对一名敌人造成100%物攻伤害，获得35怒气。",
+      "variant": "default",
+      "target": "single",
+      "visualDirection": "后肩沉锤，蓝钢横梁贴地撞出，金属切口喷出铁屑。",
+      "hitTimes": [
+        455
+      ],
+      "durationMs": 840,
+      "scope": "targets",
+      "actionTrack": {
+        "route": "drive",
+        "sky": false,
+        "releaseMs": 187,
+        "hitMode": "simultaneous",
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 187
+          },
+          {
+            "id": "hit-01",
+            "at": 455
+          },
+          {
+            "id": "recover-start",
+            "at": 545
+          },
+          {
+            "id": "recover-end",
+            "at": 840
+          }
+        ],
+        "contactHeight": 0.48,
+        "actors": "支撑脚定位，局部腕角先行，随动姿态和衣摆延迟退净。",
+        "spatial": "每个有效 UID 独立定位，拦截不绘命中"
+      },
+      "trainingSample": [
+        {
+          "uid": "e2",
+          "damage": 497
+        }
+      ]
+    },
     "skill": {
       "skillKey": "skill",
       "skillName": "留锤",
       "skillText": "站③时用本次行动蓄势，获得1层蓄势，上限3；本次不造成伤害、不回怒，获得自身最大生命8%的盾至下轮末。其他格只得盾。",
-      "mood": "calm",
-      "branchTag": "skill-calm",
-      "visualDirection": "玄铁衡锤沉稳悬停蓄势，冷钢金芒环绕周身凝成厚重护盾并亮起蓄势纹",
-      "durationMs": 2420,
+      "variant": "default",
+      "target": "self",
+      "visualDirection": "屈膝高举锻锤，蓝钢横梁由两侧滑入自身脚下锁紧，盾在原拍生效。",
       "hitTimes": [
-        1200
+        762
       ],
-      "scope": "targets"
+      "durationMs": 1402,
+      "scope": "targets",
+      "actionTrack": {
+        "route": "brace",
+        "sky": false,
+        "releaseMs": 312,
+        "hitMode": "simultaneous",
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 312
+          },
+          {
+            "id": "hit-01",
+            "at": 762
+          },
+          {
+            "id": "recover-start",
+            "at": 852
+          },
+          {
+            "id": "recover-end",
+            "at": 1402
+          }
+        ],
+        "contactHeight": 0.38,
+        "actors": "支撑脚定位，局部腕角先行，随动姿态和衣摆延迟退净。",
+        "spatial": "每个有效 UID 独立定位，拦截不绘命中"
+      },
+      "trainingSample": [
+        {
+          "uid": "a2",
+          "shield": 192
+        }
+      ]
     },
     "ultimate": {
       "skillKey": "xs205-skill-2",
       "skillName": "落梁",
       "skillText": "消耗全部蓄势，对1名敌人造成（180+60×实耗层数）%物攻伤害；3层时先削去目标数值盾，上限本人200%物攻，再结算伤害。冻结会在行动前打断蓄势并清空全部层数。",
-      "mood": "rage",
-      "branchTag": "xs205-skill-2-rage",
-      "visualDirection": "蓄满千钧之势的玄钢巨梁轰然砸落，先震碎敌方护盾再引爆震撼地裂冲击波",
-      "durationMs": 3650,
+      "variant": "default",
+      "target": "single",
+      "visualDirection": "举锤悬梁，暗钢重锤由屏外直落，锤面压实后横梁两端迸出高热铁屑。",
       "hitTimes": [
-        1920
+        1061
       ],
-      "scope": "shared"
+      "durationMs": 1861,
+      "scope": "targets",
+      "actionTrack": {
+        "route": "hammer",
+        "sky": true,
+        "releaseMs": 469,
+        "hitMode": "simultaneous",
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 469
+          },
+          {
+            "id": "hit-01",
+            "at": 1061
+          },
+          {
+            "id": "recover-start",
+            "at": 1151
+          },
+          {
+            "id": "recover-end",
+            "at": 1861
+          }
+        ],
+        "contactHeight": 0.38,
+        "actors": "支撑脚定位，局部腕角先行，随动姿态和衣摆延迟退净。",
+        "spatial": "每个有效 UID 独立定位，拦截不绘命中"
+      },
+      "trainingSample": [
+        {
+          "uid": "e2",
+          "damage": 894
+        }
+      ]
     }
-  },
-  "assets": [
-    "assets/fx/custom/cast-seal.png",
-    "assets/fx/custom/skill-impact.png",
-    "assets/fx/custom/ult-impact.png"
-  ],
-  "status": "in_progress"
+  }
 }

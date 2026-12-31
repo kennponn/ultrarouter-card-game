@@ -21,33 +21,135 @@
       "skillKey": "skill",
       "skillName": "圈落处",
       "skillText": "圈住主攻最高敌人所在格。 【机梦重构】圈落处锁定高危格位充能万机，对持盾与破甲目标伤害大幅提升。",
-      "mood": "fury",
-      "branchTag": "skill-fury",
-      "visualDirection": "横笛吹响沉重音圈锁定敌列破甲，高空凝结岩陨与机工充能",
-      "durationMs": 2460,
+      "ruleTarget": "一个看得见的敌方格",
+      "visualDirection": "抬笛分出石镞，前后两处碎岩翘起，亮纹留在地面。",
+      "durationMs": 1180,
       "hitTimes": [
-        1240
+        633
       ],
-      "scope": "targets"
+      "scope": "targets",
+      "actionTrack": {
+        "route": "lance",
+        "mode": "simultaneous",
+        "targetMode": "column",
+        "releaseMs": 241,
+        "recoveryMs": 547,
+        "optionalFollow": false,
+        "contactHeight": 0.34,
+        "reference": "龙焰葬送",
+        "practiceSeed": 2,
+        "practiceTargets": [
+          {
+            "uid": "e2",
+            "damage": 941
+          },
+          {
+            "uid": "e5",
+            "damage": 2494,
+            "crit": true
+          }
+        ],
+        "events": "按真实 UID 和段号取首触，受阻不绘制。治疗、护盾及状态独立结算，空间同拍去重。"
+      }
     },
     "ultimate": {
       "skillKey": "xs158-skill-2",
       "skillName": "养沉",
       "skillText": "在原格挂石，第二次轮末对届时占位者造成330%特攻伤害。 【机梦重构】养沉陨石协同「万机噬梦齐射」轰碎70%护盾并破甲压制敌方核心！",
-      "mood": "rage",
-      "branchTag": "xs158-skill-2-rage",
-      "visualDirection": "养沉巨陨伴随蜂群弹幕轰然砸落，碎盾70%碾压敌方全体",
-      "durationMs": 3560,
+      "ruleTarget": "已经圈好的原格",
+      "visualDirection": "落肘截音，陨石在屏外起落，各自砸入原目标脚下，地脊起伏，沉石滞留。",
+      "durationMs": 1808,
       "hitTimes": [
-        1860
+        994
       ],
-      "scope": "shared"
+      "scope": "targets",
+      "actionTrack": {
+        "route": "meteor",
+        "mode": "simultaneous",
+        "targetMode": "allEnemies",
+        "releaseMs": 415,
+        "recoveryMs": 814,
+        "optionalFollow": false,
+        "contactHeight": 0.29,
+        "reference": "第十三声钟",
+        "practiceSeed": 2,
+        "practiceTargets": [
+          {
+            "uid": "e0",
+            "damage": 1068
+          },
+          {
+            "uid": "e1",
+            "damage": 2831,
+            "crit": true
+          },
+          {
+            "uid": "e2",
+            "damage": 1068
+          },
+          {
+            "uid": "e3",
+            "damage": 1068
+          },
+          {
+            "uid": "e4",
+            "damage": 1068
+          },
+          {
+            "uid": "e5",
+            "damage": 1068
+          }
+        ],
+        "events": "按真实 UID 和段号取首触，受阻不绘制。治疗、护盾及状态独立结算，空间同拍去重。"
+      }
+    },
+    "normal": {
+      "skillKey": "normal",
+      "skillName": "魏横笛·普攻",
+      "skillText": "对一名敌人造成100%特攻伤害，获得35怒气。",
+      "ruleTarget": "常规单体",
+      "visualDirection": "急收短音，石镞由笛端穿出。",
+      "durationMs": 832,
+      "hitTimes": [
+        443
+      ],
+      "scope": "targets",
+      "actionTrack": {
+        "route": "dart",
+        "mode": "simultaneous",
+        "targetMode": "single",
+        "releaseMs": 171,
+        "recoveryMs": 389,
+        "optionalFollow": false,
+        "contactHeight": 0.43,
+        "reference": "龙焰葬送",
+        "practiceSeed": 2,
+        "practiceTargets": [
+          {
+            "uid": "e2",
+            "damage": 509
+          }
+        ],
+        "events": "按真实 UID 和段号取首触，受阻不绘制。治疗、护盾及状态独立结算，空间同拍去重。"
+      }
     }
   },
   "assets": [
     "assets/fx/custom/cast-seal.png",
     "assets/fx/custom/skill-impact.png",
-    "assets/fx/custom/ult-impact.png"
+    "assets/fx/custom/ult-impact.png",
+    "assets/fx/custom/xs05-plate.png",
+    "assets/fx/custom/xs05-figures.png",
+    "assets/fx/custom/xs05-materials.webp"
   ],
-  "status": "in_progress"
+  "status": "review",
+  "visualRevision": "xs05",
+  "palette": [
+    "#392237",
+    "#ffa02a",
+    "#79ffec"
+  ],
+  "concept": "黑玄石的蜂蜜色裂隙与青边。横笛斜抬，末音骤落，重石从上沿急坠。",
+  "anchors": "xs05-atlas.json 记录相对脚底的姿态、握点与尖端估计。落物取格零下缘，横向取格一右缘，破口贴地，碎屑以中心为轴。阵位左右镜像。",
+  "avoid": "无光球、几何占位、全屏闪白、假目标和伤害。人物及 UI 前保留负空间。"
 }

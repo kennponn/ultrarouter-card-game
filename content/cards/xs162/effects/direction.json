@@ -49,5 +49,82 @@
     "assets/fx/custom/skill-impact.png",
     "assets/fx/custom/ult-impact.png"
   ],
-  "status": "in_progress"
+  "status": "in_progress",
+  "batch08": {
+    "group": "机制代表",
+    "cardId": "xs162",
+    "name": "乌唤晴",
+    "element": "fire",
+    "role": "support",
+    "rarity": "SSR",
+    "actions": [
+      {
+        "key": "normal",
+        "skillName": "乌唤晴·普攻",
+        "route": "coal",
+        "style": "sunPitch",
+        "direction": "掌底扬起花炭。",
+        "releaseMs": 152,
+        "hitTimes": [
+          403
+        ],
+        "optionalFollow": false,
+        "baseDuration": 775,
+        "materialFile": "assets/fx/custom/xs08-atlas.webp",
+        "target": "enemy",
+        "rule": "one m100",
+        "label": "常规单体"
+      },
+      {
+        "key": "skill",
+        "skillName": "落旧畦",
+        "route": "cinder",
+        "style": "sunPitch",
+        "direction": "横泼火种，焰舌逆风卷回。",
+        "releaseMs": 281,
+        "hitTimes": [
+          711
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1245,
+        "materialFile": "assets/fx/custom/xs08-atlas.webp",
+        "target": "row",
+        "rule": "front m130 burn strip",
+        "label": "一个可见的敌方固定格"
+      },
+      {
+        "key": "xs162-skill-2",
+        "skillName": "翻盆",
+        "route": "cascade",
+        "style": "sunPitch",
+        "direction": "铜盆翻转，火瀑越过前排，焰瓣沿热流上浮。",
+        "releaseMs": 374,
+        "hitTimes": [
+          1028
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1715,
+        "materialFile": "assets/fx/custom/xs08-atlas.webp",
+        "target": "allEnemies",
+        "rule": "all m175 burn strip",
+        "label": "一层活余烬与旧畦内的一名敌方"
+      }
+    ],
+    "spoken": "烈火，开花！",
+    "material": "flame",
+    "palette": {
+      "primary": "#F5853B",
+      "accent": "#FFF0A8",
+      "tone": "#2E1E12",
+      "vignette": "#6B3E1B"
+    }
+  },
+  "zenith08": {
+    "mode": "fxReview=08",
+    "config": "zenith08.json",
+    "art": "zenith-art.json",
+    "script": "fx/zenith08.js",
+    "prompts": "prompts.md",
+    "qa": "qa.md"
+  }
 }

@@ -270,15 +270,95 @@
   ];
 
   const DEFAULT_ATLAS = "assets/battle/status-atlas.png";
-  const ATLAS_CELLS = {
-    poison: [0, 0], burn: [1, 0], bleed: [2, 0], erode: [3, 0],
-    frozen: [0, 1], chill: [1, 1], stun: [2, 1], bound: [3, 1],
-    silence: [0, 2], confused: [1, 2], sleep: [2, 2], defBreak: [3, 2],
-    slow: [0, 3], shock: [1, 3], heal: [2, 3], shield: [3, 3],
-  };
+  // The original status cells keep their coordinates. Skill buttons and
+  // status badges share one texture, including the shield icon.
+  const ICON_GRID = [
+    ["poison", "burn", "bleed", "erode", "sword", "slash", "arrow", "pierce", "wind", "flame"],
+    ["frozen", "chill", "stun", "bound", "inferno", "wave", "frost", "blizzard", "leaf", "lotus"],
+    ["silence", "confused", "sleep", "defBreak", "blessing", "mirror", "treasure", "thunder", "bell", "dragon"],
+    ["slow", "shock", "heal", "shield", "compass", "cleanse", "wet", "warmth", "mark", "fighting"],
+    ["redCord", "moonPact", "vaultDebt", "frostPrison", "barometer", "ferryCandle", "coffinTrace", "shadowStep", "swordBrace", "ferryMirror"],
+    ["knellNotice", "ghoulVenom", "defense", "taunt", "weight", "nightmare", "charging", "link", "machine", "attack"],
+  ];
+  const ATLAS_CELLS = new Map();
+  ICON_GRID.forEach((row, y) => row.forEach((key, x) => ATLAS_CELLS.set(key, [x, y])));
+
+  function iconStyle(key) {
+    const def = get(key);
+    const cell = def?.atlasCell || ATLAS_CELLS.get(key);
+    if (!cell) return "";
+    const url = def?.atlasUrl || DEFAULT_ATLAS;
+    const columns = url === DEFAULT_ATLAS ? ICON_GRID[0].length : 4;
+    const rows = url === DEFAULT_ATLAS ? ICON_GRID.length : 4;
+    const [x, y] = cell;
+    return `background-image:url('${url}');background-size:${columns * 100}% ${rows * 100}%;background-position:${x * 100 / (columns - 1)}% ${y * 100 / (rows - 1)}%`;
+  }
 
   // ── 共享 + 专用护盾包裹图集（3x2：公共灵盾 + 5系专用护盾） ──
   const SHIELD_ATLAS = "assets/battle/shield-barriers.png";
+
+  // Only barriers and the ice fringe need per-cell canvas caching.
+  // CSS draws the icon sheet directly on the unmirrored HUD.
+  const tiles = new Map();
+  let preparing, prepared = false;
+  function prepareAtlases() {
+    if (preparing || !root.Image || !root.document) return;
+    function prepare(url, columns, rows) {
+      const image = new root.Image();
+      image.decoding = "async";
+      image.src = url;
+      if (!image.decode) return;
+      return image.decode().then(() => {
+        const w = image.naturalWidth / columns, h = image.naturalHeight / rows;
+        for (let row = 0; row < rows; row++) for (let col = 0; col < columns; col++) {
+          const tile = root.document.createElement("canvas");
+          tile.width = w;
+          tile.height = h;
+          const ctx = tile.getContext("2d", {willReadFrequently: true});
+          if (!ctx) return;
+          ctx.drawImage(image, col*w, row*h, w, h, 0, 0, w, h);
+          tiles.set(url + ":" + col + "," + row, tile);
+          if (col === SHIELD_STYLES.ice.col && row === SHIELD_STYLES.ice.row) {
+            // Fade the cut edge once, before any recipient is hit. The live
+            // overlay only needs this strip, not a full-height clipped shield.
+            const fringe = root.document.createElement("canvas");
+            fringe.width = w;
+            fringe.height = Math.ceil(h / 3);
+            const layer = fringe.getContext("2d", {willReadFrequently: true});
+            if (!layer) continue;
+            layer.drawImage(tile, 0, fringe.height - h);
+            const fade = layer.createLinearGradient(0, 0, 0, fringe.height * .45);
+            fade.addColorStop(0, "transparent");
+            fade.addColorStop(1, "black");
+            layer.globalCompositeOperation = "destination-in";
+            layer.fillStyle = fade;
+            layer.fillRect(0, 0, w, fringe.height);
+            tiles.set("frost", fringe);
+          }
+        }
+      }).catch(() => {}); // Original CSS background remains the fallback.
+    }
+    preparing = Promise.resolve(prepare(SHIELD_ATLAS, 3, 2))
+      .then(() => { prepared = true; });
+  }
+
+  function paintSprites(overlay) {
+    if (!overlay.querySelectorAll) return;
+    for (const sprite of overlay.querySelectorAll("[data-svfx-cell]:not(.svfx-cached)")) {
+      const source = tiles.get(sprite.dataset.svfxCell);
+      if (!source) continue;
+      const tile = root.FrostBatch11Light?.shield(sprite, source) || source;
+      const copy = root.document.createElement("canvas");
+      copy.width = tile.width;
+      copy.height = tile.height;
+      const ctx = copy.getContext("2d");
+      if (!ctx) continue;
+      ctx.drawImage(tile, 0, 0);
+      sprite.style.backgroundImage = "none";
+      sprite.classList.add("svfx-cached");
+      sprite.append(copy);
+    }
+  }
   const SHIELD_STYLES = Object.freeze({
     common: Object.freeze({ col: 0, row: 0, color: "#7ae2ff", accent: "#e8fbff", label: "灵光护盾" }),
     ice:    Object.freeze({ col: 1, row: 0, color: "#68ccf5", accent: "#f0faff", label: "玄霜冰镜盾" }),
@@ -407,6 +487,8 @@
   }
 
   for (const [id, def] of DEFAULT_CARD_SHIELDS) registerShieldStyle(id, def);
+  const soulMantle = { style:'star', color:'#60f1d8', label:'魂衣' };
+  if (root.FrostEditions?.mixed) registerShieldStyle('xs186', soulMantle);
 
   function resolveShieldStyle(unit, round = 0) {
     if (!unit || unit.alive === false) return null;
@@ -433,6 +515,7 @@
     if (activeFormShields.length) {
       const latest = activeFormShields[activeFormShields.length - 1];
       const key = String(latest.key || "");
+      if (root.FrostEditions?.mixed && key==='魂衣') return { ...SHIELD_STYLES.star, ...soulMantle, dedicated:true };
       if (/藤|棘|花|木/.test(key)) return { style: "plant", ...SHIELD_STYLES.plant, label: key || "藤盾", dedicated: true };
       if (/冰|霜|镜|雪/.test(key)) return { style: "ice", ...SHIELD_STYLES.ice, label: key || "冰盾", dedicated: true };
       if (/火|焰|烬|炉/.test(key)) return { style: "fire", ...SHIELD_STYLES.fire, label: key || "火盾", dedicated: true };
@@ -478,7 +561,7 @@
 
   function register(key, def) {
     if (!key || !def) return null;
-    const cell = Array.isArray(def.atlasCell) ? def.atlasCell : (ATLAS_CELLS[key] || null);
+    const cell = Array.isArray(def.atlasCell) ? def.atlasCell : (ATLAS_CELLS.get(key) || null);
     const normalized = Object.freeze({
       key,
       label: def.label || key,
@@ -497,6 +580,23 @@
   }
 
   for (const def of DEFAULT_DEFS) register(def.key, def);
+  // Display only live formation marks. Cleansing or cashing in a mark also
+  // removes its visual in the same snapshot, including during a replay.
+  if(root.FrostEditions?.mixed){
+    register('ferryCoin',{label:'冥钱',color:'#ffcc6b',particleShape:'ring',category:'formation',
+      atlasCell:[2,2],floatClass:'debuff',match:(unit,round)=>liveMarks(unit,round).some(m=>m.key==='冥钱')});
+    for(const [key,label,color,particleShape] of [
+      ['redCord','朱绳','#ff8050','ring'],['moonPact','血契','#ff3059','drop'],
+      ['vaultDebt','欠契','#ffc862','ring'],['frostPrison','冰狱','#6de0ff','shard'],
+      ['barometer','低压','#ffd036','ring'],['ferryCandle','渡烛','#8efeff','flame'],
+      ['coffinTrace','棺痕','#5afada','ring'],['shadowStep','寄影','#68e2fa','ring'],
+      ['swordBrace','扎马','#ffbc5e','ring'],['ferryMirror','阴关','#8af8ff','shard'],
+      ['knellNotice','缝魂','#ff5771','ring'],['ghoulVenom','尸毒','#8fffc3','flame']
+    ]){
+      register(key,{label,color,particleShape,category:"formation",floatClass:['swordBrace','ferryMirror'].includes(key)?'buff':'debuff',
+        match:(unit,round)=>liveMarks(unit,round).some(m=>m.key===label)});
+    }
+  }
 
   function get(key) {
     return registry.get(key) || null;
@@ -525,15 +625,6 @@
     return get("erode");
   }
 
-  function atlasSpriteTag(key, cls) {
-    const def = get(key);
-    if (!def?.atlasCell || !def.atlasUrl) return "";
-    const [col, row] = def.atlasCell;
-    const px = `${(col * 100 / 3).toFixed(2)}%`;
-    const py = `${(row * 100 / 3).toFixed(2)}%`;
-    return `<i class="svfx-atlas ${cls}" style="--sx:${px};--sy:${py};background-image:url('${def.atlasUrl}')" aria-hidden="true"></i>`;
-  }
-
   function renderShieldWrapMarkup(unit, round = 0) {
     const info = resolveShieldStyle(unit, round);
     if (!info) return "";
@@ -542,11 +633,13 @@
     const ratio = unit.shield > 0
       ? Math.max(0.55, Math.min(1, 0.55 + (unit.shield / Math.max(1, (unit.maxHp || 1000) * 0.35)) * 0.45))
       : 0.85;
-    return `<i class="svfx-shield-wrap svfx-shield-${info.style}${info.dedicated ? " is-dedicated" : ""}" style="--sh-x:${px};--sh-y:${py};--sh-c:${info.color};--sh-a:${info.accent};--sh-op:${ratio.toFixed(2)};background-image:url('${SHIELD_ATLAS}')" aria-hidden="true"></i>`;
+    return `<i class="svfx-shield-wrap svfx-shield-${info.style}${info.dedicated ? " is-dedicated" : ""}" data-svfx-cell="${SHIELD_ATLAS}:${info.col},${info.row}" style="--sh-x:${px};--sh-y:${py};--sh-c:${info.color};--sh-a:${info.accent};--sh-op:${ratio.toFixed(2)};background-image:url('${SHIELD_ATLAS}')" aria-hidden="true"></i>`;
   }
 
   function renderOverlayMarkup(activeKeys, unit = null, round = 0) {
     const html = [];
+    // This layer inherits the portrait transform. Only body effects belong
+    // here. Directional symbols, text and counters live above the HP bar.
     if (activeKeys.includes("shield")) {
       if (unit) {
         html.push(renderShieldWrapMarkup(unit, round));
@@ -554,44 +647,23 @@
         html.push(`<i class="svfx-shield-wrap svfx-shield-common" style="--sh-x:0.00%;--sh-y:0.00%;--sh-c:#7ae2ff;--sh-a:#e8fbff;--sh-op:0.90;background-image:url('${SHIELD_ATLAS}')" aria-hidden="true"></i>`);
       }
     }
-    if (activeKeys.includes("frozen")) html.push('<i class="svfx-ice" aria-hidden="true"></i>' + atlasSpriteTag("frozen", "svfx-pos-corner-bl svfx-anim-pulse"));
-    else if (activeKeys.includes("chill")) html.push('<i class="svfx-chill" aria-hidden="true"></i>' + atlasSpriteTag("chill", "svfx-pos-corner-bl svfx-anim-float"));
-    if (activeKeys.includes("stun")) html.push(atlasSpriteTag("stun", "svfx-pos-top svfx-anim-wobble"));
-    if (activeKeys.includes("bound")) html.push('<i class="svfx-bound" aria-hidden="true"></i>' + atlasSpriteTag("bound", "svfx-pos-bottom svfx-anim-pulse"));
-    if (activeKeys.includes("silence")) html.push(atlasSpriteTag("silence", "svfx-pos-corner-tr svfx-anim-pulse"));
-    if (activeKeys.includes("confused")) html.push(atlasSpriteTag("confused", "svfx-pos-top svfx-anim-wobble"));
-    if (activeKeys.includes("sleep")) html.push(atlasSpriteTag("sleep", "svfx-pos-corner-tr svfx-anim-float"));
-    if (activeKeys.includes("poison")) {
-      html.push('<i class="svfx-poison" aria-hidden="true"><b></b><b></b><b></b></i>' + atlasSpriteTag("poison", "svfx-pos-corner-br svfx-anim-float"));
-    } else if (activeKeys.includes("erode")) {
-      html.push('<i class="svfx-poison" aria-hidden="true"><b></b><b></b><b></b></i>' + atlasSpriteTag("erode", "svfx-pos-corner-br svfx-anim-pulse"));
+    if (activeKeys.includes("frozen") || activeKeys.includes("chill")) {
+      const frozen = activeKeys.includes("frozen");
+      // Use just the painted frost on the bottom edge. A full shield around a
+      // frozen unit would incorrectly suggest it has an active barrier.
+      html.push(`<i class="svfx-${frozen ? "ice" : "chill"}" data-svfx-cell="frost" aria-hidden="true"></i>`);
     }
-    if (activeKeys.includes("burn")) {
-      html.push('<i class="svfx-burn" aria-hidden="true"><b></b><b></b><b></b></i>' + atlasSpriteTag("burn", "svfx-pos-bottom svfx-anim-flicker"));
-    }
-    if (activeKeys.includes("bleed")) {
-      html.push('<i class="svfx-bleed" aria-hidden="true"><b></b><b></b></i>' + atlasSpriteTag("bleed", "svfx-pos-corner-br svfx-anim-drip"));
-    }
-    if (activeKeys.includes("shock")) {
-      html.push('<i class="svfx-shock" aria-hidden="true"><b></b><b></b></i>' + atlasSpriteTag("shock", "svfx-pos-corner-tl svfx-anim-flicker"));
-    }
-    if (activeKeys.includes("defBreak")) {
-      html.push('<i class="svfx-defbreak" aria-hidden="true"></i>' + atlasSpriteTag("defBreak", "svfx-pos-corner-tl svfx-anim-pulse"));
-    }
-    if (activeKeys.includes("slow")) {
-      html.push(atlasSpriteTag("slow", "svfx-pos-corner-bl svfx-anim-drip"));
-    }
+    if (activeKeys.includes("bound")) html.push('<i class="svfx-bound" aria-hidden="true"></i>');
+    if (activeKeys.includes("poison") || activeKeys.includes("erode")) html.push('<i class="svfx-poison" aria-hidden="true"><b></b><b></b><b></b></i>');
+    if (activeKeys.includes("burn")) html.push('<i class="svfx-burn" aria-hidden="true"><b></b><b></b><b></b></i>');
+    if (activeKeys.includes("bleed")) html.push('<i class="svfx-bleed" aria-hidden="true"><b></b><b></b></i>');
+    if (activeKeys.includes("shock")) html.push('<i class="svfx-shock" aria-hidden="true"><b></b><b></b></i>');
+    if (activeKeys.includes("defBreak")) html.push('<i class="svfx-defbreak" aria-hidden="true"></i>');
     if (activeKeys.includes("wet")) {
       html.push('<i class="svfx-wet" aria-hidden="true"><b></b><b></b></i>');
     }
     if (activeKeys.includes("warmth")) {
       html.push('<i class="svfx-warmth" aria-hidden="true"></i>');
-    }
-    // Render any custom registered statuses with atlasCell
-    const builtins = new Set(["frozen", "chill", "stun", "bound", "silence", "confused", "sleep", "poison", "erode", "burn", "bleed", "shock", "defBreak", "slow", "wet", "warmth", "shield", "mark"]);
-    for (const key of activeKeys) {
-      if (builtins.has(key)) continue;
-      html.push(atlasSpriteTag(key, "svfx-pos-corner-tr svfx-anim-pulse"));
     }
     return html.join("");
   }
@@ -614,21 +686,50 @@
         view.button.style.removeProperty?.("--shield-c");
       }
     }
+    root.FrostBatch11Light?.sync(view);
     if (view.statusOverlay) {
       view.statusOverlay.innerHTML = renderOverlayMarkup(active, unit, round);
+      if (active.length) {
+        const overlay = view.statusOverlay;
+        if (prepared) paintSprites(overlay);
+        else preparing?.then(() => {
+          if (overlay.isConnected && view.statusSig === sig) paintSprites(overlay);
+        });
+      }
     }
     return active;
   }
 
+  function bodyCenter(view, sr) {
+    const body = view.button.querySelector?.(".u-body") || view.button;
+    const br = body.getBoundingClientRect();
+    if (!br.width || !sr.width) return null;
+    return { x: br.left + br.width * 0.5 - sr.left, y: br.top + br.height * 0.52 - sr.top, view };
+  }
+
+  // Batch 11 poses every participant before dispatching the hits on a beat.
+  // Read those positions together before more labels and status overlays
+  // invalidate layout. Discard them before the next animation tick.
+  const beatCenters = new WeakMap();
   function unitCenter(state, unit) {
     const view = state.nodes?.get(unit.uid);
     const scene = state.scene;
     if (!view?.button?.getBoundingClientRect || !scene?.getBoundingClientRect) return null;
-    const body = view.button.querySelector?.(".u-body") || view.button;
-    const br = body.getBoundingClientRect();
-    const sr = scene.getBoundingClientRect();
-    if (!br.width || !sr.width) return null;
-    return { x: br.left + br.width * 0.5 - sr.left, y: br.top + br.height * 0.52 - sr.top, view };
+    if (!(root.FrostEditions?.mixed || root.FrostBatch11?.active || root.FrostBatch12?.active || root.FrostBatch13?.active || root.FrostBatch14?.active || root.FrostBatch15?.active || root.FrostBatch16?.active || root.FrostBatch17?.active || (root.FrostBatch22?.active || root.FrostBatch21?.active || root.FrostBatch20?.active || root.FrostBatch19?.active || root.FrostBatch18?.active)) ||
+        !view.button.matches?.(".lit-portrait.action-driven"))
+      return bodyCenter(view, scene.getBoundingClientRect());
+    let centers = beatCenters.get(state);
+    if (!centers) {
+      centers = new Map();
+      const rect = scene.getBoundingClientRect();
+      for (const actor of state.nodes.values()) {
+        if (actor.button.matches(".lit-portrait.action-driven"))
+          centers.set(actor, bodyCenter(actor, rect));
+      }
+      beatCenters.set(state, centers);
+      queueMicrotask(() => beatCenters.delete(state));
+    }
+    return centers.has(view) ? centers.get(view) : bodyCenter(view, scene.getBoundingClientRect());
   }
 
   function triggerPulse(state, unit, statusKey) {
@@ -676,11 +777,14 @@
   }
 
   const api = Object.freeze({
+    prepareAtlases,
+    iconStyle,
     register,
     registerShieldStyle,
     resolveShieldStyle,
     get,
     list,
+    liveMarks,
     extractActive,
     classifyAilment,
     renderOverlayMarkup,

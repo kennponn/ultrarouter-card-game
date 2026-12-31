@@ -94,5 +94,604 @@
         "y": 0.72
       }
     }
-  ]
+  ],
+  "batch16": {
+    "preset": "xs-fx-batch16",
+    "runtime": "fx/batch16-action.js",
+    "entries": [
+      {
+        "cardId": "xs236",
+        "skillKey": "normal",
+        "skillName": "顾烟筒·普攻",
+        "name": "顾烟筒",
+        "palette": {
+          "primary": "#925cee",
+          "accent": "#38eee3",
+          "tone": "#0a0a23",
+          "vignette": "#331A66"
+        },
+        "variant": "default",
+        "defaultVariant": true,
+        "mode": "action",
+        "slug": "xs236-fang",
+        "hitTimes": [
+          382
+        ],
+        "baseDuration": 729,
+        "action": {
+          "cells": [
+            [
+              6,
+              6,
+              372,
+              319
+            ],
+            [
+              390,
+              6,
+              372,
+              275
+            ],
+            [
+              774,
+              6,
+              372,
+              340
+            ],
+            [
+              6,
+              390,
+              372,
+              311
+            ],
+            [
+              390,
+              390,
+              372,
+              364
+            ],
+            [
+              774,
+              390,
+              372,
+              364
+            ],
+            [
+              6,
+              774,
+              372,
+              372
+            ]
+          ],
+          "poses": {
+            "windup": {
+              "file": "assets/fx/custom/xs16-windup.webp",
+              "width": 0.513912,
+              "height": 0.998363,
+              "left": -0.255614,
+              "tip": [
+                0.194468,
+                -0.752864
+              ],
+              "grip": [
+                0.144468,
+                -0.732864
+              ]
+            },
+            "strike": {
+              "file": "assets/fx/custom/xs16-strike.webp",
+              "width": 0.612111,
+              "height": 0.99018,
+              "left": -0.401342,
+              "tip": [
+                0.169853,
+                -0.399345
+              ],
+              "grip": [
+                0.119853,
+                -0.379345
+              ]
+            },
+            "follow": {
+              "file": "assets/fx/custom/xs16-follow.webp",
+              "width": 0.608838,
+              "height": 0.99509,
+              "left": -0.346023,
+              "tip": [
+                0.172799,
+                -0.752864
+              ],
+              "grip": [
+                0.122799,
+                -0.732864
+              ]
+            }
+          },
+          "idle": "assets/fx/custom/xs16-idle.webp",
+          "tip": [
+            0.990591,
+            0.592476
+          ],
+          "materialFile": "assets/fx/custom/xs16-atlas.webp",
+          "style": "xs236",
+          "cardId": "xs236",
+          "normal": true,
+          "ultimate": false,
+          "route": "fang",
+          "releaseMs": 139,
+          "hitTimes": [
+            382
+          ],
+          "recoveryMs": 347,
+          "mode": "simultaneous",
+          "sky": false,
+          "approach": "cast",
+          "stride": 0.032,
+          "pull": 0.119,
+          "tilt": 0.094,
+          "lift": 0.058,
+          "support": false,
+          "direction": "烟牙绕过袖角，贴着对手肩头骤收。",
+          "sound": "xs236",
+          "line": "此夜，无明！",
+          "optionalFollow": false,
+          "statusOnly": false,
+          "mixed": false,
+          "force": 0.52,
+          "motion": {
+            "arc": 0.13,
+            "contact": 0.46,
+            "ink": "#0a0a23",
+            "shake": false
+          }
+        },
+        "legacyFile": "assets/fx/sequence-v2/skill-batch22.png",
+        "scope": "targets",
+        "layer": "both",
+        "playbackRate": 1,
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 139
+          },
+          {
+            "id": "hit-01",
+            "at": 382
+          },
+          {
+            "id": "recover-start",
+            "at": 472
+          },
+          {
+            "id": "recover-end",
+            "at": 729
+          }
+        ],
+        "flight": {
+          "motif": "xs236",
+          "colors": [
+            "#925cee",
+            "#38eee3"
+          ],
+          "releaseMs": 139,
+          "recoverMs": 472,
+          "hitMode": "simultaneous",
+          "targetMode": "enemy",
+          "targetCount": 1,
+          "support": false,
+          "subtitle": "烟牙绕过袖角，贴着对手肩头骤收。",
+          "tuning": {
+            "chargeMs": 139,
+            "travelMs": 333,
+            "recoveryMs": 257,
+            "shake": 0,
+            "flash": 0,
+            "scale": 1,
+            "cutin": false,
+            "particleScale": 0.8
+          }
+        }
+      },
+      {
+        "cardId": "xs236",
+        "skillKey": "skill",
+        "skillName": "雾留后街",
+        "name": "顾烟筒",
+        "palette": {
+          "primary": "#925cee",
+          "accent": "#38eee3",
+          "tone": "#0a0a23",
+          "vignette": "#331A66"
+        },
+        "variant": "default",
+        "defaultVariant": true,
+        "mode": "action",
+        "slug": "xs236-mist",
+        "hitTimes": [
+          706
+        ],
+        "baseDuration": 1238,
+        "action": {
+          "cells": [
+            [
+              6,
+              6,
+              372,
+              319
+            ],
+            [
+              390,
+              6,
+              372,
+              275
+            ],
+            [
+              774,
+              6,
+              372,
+              340
+            ],
+            [
+              6,
+              390,
+              372,
+              311
+            ],
+            [
+              390,
+              390,
+              372,
+              364
+            ],
+            [
+              774,
+              390,
+              372,
+              364
+            ],
+            [
+              6,
+              774,
+              372,
+              372
+            ]
+          ],
+          "poses": {
+            "windup": {
+              "file": "assets/fx/custom/xs16-windup.webp",
+              "width": 0.513912,
+              "height": 0.998363,
+              "left": -0.255614,
+              "tip": [
+                0.194468,
+                -0.752864
+              ],
+              "grip": [
+                0.144468,
+                -0.732864
+              ]
+            },
+            "strike": {
+              "file": "assets/fx/custom/xs16-strike.webp",
+              "width": 0.612111,
+              "height": 0.99018,
+              "left": -0.401342,
+              "tip": [
+                0.169853,
+                -0.399345
+              ],
+              "grip": [
+                0.119853,
+                -0.379345
+              ]
+            },
+            "follow": {
+              "file": "assets/fx/custom/xs16-follow.webp",
+              "width": 0.608838,
+              "height": 0.99509,
+              "left": -0.346023,
+              "tip": [
+                0.172799,
+                -0.752864
+              ],
+              "grip": [
+                0.122799,
+                -0.732864
+              ]
+            }
+          },
+          "idle": "assets/fx/custom/xs16-idle.webp",
+          "tip": [
+            0.990591,
+            0.592476
+          ],
+          "materialFile": "assets/fx/custom/xs16-atlas.webp",
+          "style": "xs236",
+          "cardId": "xs236",
+          "normal": false,
+          "ultimate": false,
+          "route": "mist",
+          "releaseMs": 274,
+          "hitTimes": [
+            706
+          ],
+          "recoveryMs": 532,
+          "mode": "simultaneous",
+          "sky": false,
+          "approach": "cast",
+          "stride": 0.032,
+          "pull": 0.119,
+          "tilt": 0.094,
+          "lift": 0.058,
+          "support": true,
+          "direction": "袖口落低，冷雾沿地势倒灌，仅留下天气登记。",
+          "sound": "xs236",
+          "line": "此夜，无明！",
+          "optionalFollow": false,
+          "statusOnly": true,
+          "register": "formation16",
+          "mixed": false,
+          "force": 0,
+          "motion": {
+            "arc": -0.13,
+            "contact": 0.36,
+            "ink": "#0a0a23",
+            "shake": false
+          }
+        },
+        "legacyFile": "assets/fx/sequence-v2/skill-batch22.png",
+        "scope": "targets",
+        "layer": "both",
+        "playbackRate": 1,
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 274
+          },
+          {
+            "id": "hit-01",
+            "at": 706
+          },
+          {
+            "id": "recover-start",
+            "at": 796
+          },
+          {
+            "id": "recover-end",
+            "at": 1238
+          }
+        ],
+        "flight": {
+          "motif": "xs236",
+          "colors": [
+            "#925cee",
+            "#38eee3"
+          ],
+          "releaseMs": 274,
+          "recoverMs": 796,
+          "hitMode": "simultaneous",
+          "targetMode": "self",
+          "targetCount": 1,
+          "support": true,
+          "subtitle": "袖口落低，冷雾沿地势倒灌，仅留下天气登记。",
+          "tuning": {
+            "chargeMs": 274,
+            "travelMs": 522,
+            "recoveryMs": 442,
+            "shake": 0,
+            "flash": 0,
+            "scale": 1,
+            "cutin": false,
+            "particleScale": 0.8
+          }
+        }
+      },
+      {
+        "cardId": "xs236",
+        "skillKey": "xs236-skill-2",
+        "skillName": "永夜烟笼·维度吞噬",
+        "name": "顾烟筒",
+        "palette": {
+          "primary": "#925cee",
+          "accent": "#38eee3",
+          "tone": "#0a0a23",
+          "vignette": "#331A66"
+        },
+        "variant": "default",
+        "defaultVariant": true,
+        "mode": "action",
+        "slug": "xs236-eclipse",
+        "hitTimes": [
+          1384
+        ],
+        "baseDuration": 2332,
+        "action": {
+          "cells": [
+            [
+              6,
+              6,
+              372,
+              319
+            ],
+            [
+              390,
+              6,
+              372,
+              275
+            ],
+            [
+              774,
+              6,
+              372,
+              340
+            ],
+            [
+              6,
+              390,
+              372,
+              311
+            ],
+            [
+              390,
+              390,
+              372,
+              364
+            ],
+            [
+              774,
+              390,
+              372,
+              364
+            ],
+            [
+              6,
+              774,
+              372,
+              372
+            ]
+          ],
+          "poses": {
+            "windup": {
+              "file": "assets/fx/custom/xs16-windup.webp",
+              "width": 0.513912,
+              "height": 0.998363,
+              "left": -0.255614,
+              "tip": [
+                0.194468,
+                -0.752864
+              ],
+              "grip": [
+                0.144468,
+                -0.732864
+              ]
+            },
+            "strike": {
+              "file": "assets/fx/custom/xs16-strike.webp",
+              "width": 0.612111,
+              "height": 0.99018,
+              "left": -0.401342,
+              "tip": [
+                0.169853,
+                -0.399345
+              ],
+              "grip": [
+                0.119853,
+                -0.379345
+              ]
+            },
+            "follow": {
+              "file": "assets/fx/custom/xs16-follow.webp",
+              "width": 0.608838,
+              "height": 0.99509,
+              "left": -0.346023,
+              "tip": [
+                0.172799,
+                -0.752864
+              ],
+              "grip": [
+                0.122799,
+                -0.732864
+              ]
+            }
+          },
+          "idle": "assets/fx/custom/xs16-idle.webp",
+          "tip": [
+            0.990591,
+            0.592476
+          ],
+          "materialFile": "assets/fx/custom/xs16-atlas.webp",
+          "style": "xs236",
+          "cardId": "xs236",
+          "normal": false,
+          "ultimate": true,
+          "route": "eclipse",
+          "releaseMs": 530,
+          "hitTimes": [
+            1384
+          ],
+          "recoveryMs": 948,
+          "mode": "simultaneous",
+          "sky": false,
+          "approach": "cast",
+          "stride": 0.032,
+          "pull": 0.119,
+          "tilt": 0.094,
+          "lift": 0.058,
+          "support": false,
+          "direction": "星屑先向同一方向倾斜，巨鲲衔夜浮出。两股烟浪随吸气卷入鲸口，敌阵各处的光一起熄下，尾鳞继续沉落。",
+          "sound": "xs236",
+          "line": "此夜，无明！",
+          "optionalFollow": false,
+          "statusOnly": false,
+          "mixed": false,
+          "voiceFile": "content/cards/xs236/assets/audio/xs16-ultimate.mp3",
+          "force": 1.02,
+          "motion": {
+            "arc": 0.32,
+            "contact": 0.46,
+            "ink": "#0a0a23",
+            "shake": false
+          }
+        },
+        "legacyFile": "assets/fx/sequence-v2/xs236-skill-2-batch22.png",
+        "scope": "targets",
+        "layer": "both",
+        "playbackRate": 1,
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 530
+          },
+          {
+            "id": "hit-01",
+            "at": 1384
+          },
+          {
+            "id": "recover-start",
+            "at": 1474
+          },
+          {
+            "id": "recover-end",
+            "at": 2332
+          }
+        ],
+        "flight": {
+          "motif": "xs236",
+          "colors": [
+            "#925cee",
+            "#38eee3"
+          ],
+          "releaseMs": 530,
+          "recoverMs": 1474,
+          "hitMode": "simultaneous",
+          "targetMode": "allEnemies",
+          "targetCount": 6,
+          "support": false,
+          "subtitle": "星屑先向同一方向倾斜，巨鲲衔夜浮出。两股烟浪随吸气卷入鲸口，敌阵各处的光一起熄下，尾鳞继续沉落。",
+          "tuning": {
+            "chargeMs": 530,
+            "travelMs": 944,
+            "recoveryMs": 858,
+            "shake": 0,
+            "flash": 0,
+            "scale": 1,
+            "cutin": false,
+            "particleScale": 0.8
+          }
+        }
+      }
+    ]
+  }
 }

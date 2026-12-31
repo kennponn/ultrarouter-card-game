@@ -405,6 +405,105 @@ func BenchmarkSimulateGachaCombat_OneShot(b *testing.B) {
 	}
 }
 
+func TestGachaPerfReadPaths(t *testing.T) {
+	runOnLockDecoupleDialects(t, func(t *testing.T, dialect string) {
+		now := time.Date(2030, 5, 12, 12, 0, 0, 0, gameZone)
+		user := createLockDecoupleVeteran(t, "read", now, 1000)
+		counter := &gachaPerfSQLCounter{}
+		DB.Logger = counter
+		_, etag, _, err := GetGachaProfileIfModifiedWithOptions(user.Id, "", true, now)
+		require.NoError(t, err)
+		counter.reset()
+		started := time.Now()
+		_, _, hit, err := GetGachaProfileIfModifiedWithOptions(user.Id, etag, true, now)
+		require.NoError(t, err)
+		require.True(t, hit)
+		t.Logf("%s profile 304: %d SQL, %s", dialect, counter.totalCount(), time.Since(started))
+		require.Equal(t, 4, counter.totalCount())
+		require.Zero(t, counter.writeCount())
+
+		checkDue := func(want bool, queries int) {
+			t.Helper()
+			counter.reset()
+			due, err := hasDueGachaBountySettlement(DB, now)
+			require.NoError(t, err)
+			require.Equal(t, want, due)
+			require.Equal(t, queries, counter.totalCount())
+			require.Zero(t, counter.writeCount())
+		}
+		require.NoError(t, DB.Delete(&GachaCompetitionGate{}, "kind = ?", "bounty").Error)
+		checkDue(true, 1)
+		require.NoError(t, DB.Create(&GachaCompetitionGate{Kind: "bounty", Revision: 1}).Error)
+		checkDue(false, 2)
+		require.NoError(t, DB.Create(&GachaBountyDay{Day: "2000-01-01", Status: "settled"}).Error)
+		checkDue(true, 1)
+		require.NoError(t, DB.Create(&GachaBountyEntry{Day: "2000-01-01", UserID: user.Id, Status: "champion", Teams: "[]"}).Error)
+		checkDue(false, 2)
+		require.NoError(t, DB.Create(&GachaBountyMatch{Day: "2000-01-01", Round: 1, LeftID: user.Id, Status: "bye", Reports: "[]", LeftTeams: "[]", RightTeams: "[]"}).Error)
+		checkDue(true, 1)
+		require.NoError(t, cleanupGachaBountyRecords(DB, now))
+		checkDue(false, 2)
+		_, start, settlement := bountyTimes(gachaDay(now))
+		require.NoError(t, DB.Create(&GachaBountyDay{Day: gachaDay(now), Status: "completed", CompletedAt: start.UnixMilli()}).Error)
+		before, err := hasDueGachaBountySettlement(DB, settlement.Add(-time.Second))
+		require.NoError(t, err)
+		require.False(t, before)
+		due, err := hasDueGachaBountySettlement(DB, settlement)
+		require.NoError(t, err)
+		require.True(t, due)
+
+		expiry := now.Add(time.Minute).UnixMilli()
+		require.NoError(t, DB.Create(&GachaRun{ID: "run", UserID: user.Id, Status: "running", ReadyAt: 1, ExpireAt: expiry}).Error)
+		require.NoError(t, DB.Create(&[]GachaCard{
+			{ID: "stored", UserID: user.Id, Status: "stored"},
+			{ID: "low", UserID: user.Id, Status: "active", ExpireAt: expiry, Discount: 5},
+			{ID: "high", UserID: user.Id, Status: "active", ExpireAt: expiry, Discount: 10},
+		}).Error)
+		require.NoError(t, DB.Create(&GachaLadderMail{UserID: user.Id, Day: "best:1", Kind: "best"}).Error)
+		meta, err := loadGachaProfileMetaWithOptions(DB, user.Id, true, now)
+		require.NoError(t, err)
+		require.Equal(t, "run", meta.ActiveRunID)
+		require.Equal(t, "high", meta.ActiveCardID)
+		require.Equal(t, int64(1), meta.StoredCards)
+		require.Zero(t, meta.PendingMailCount)
+		require.NotEqual(t, etag, meta.ETag)
+		require.NoError(t, DB.Create(&GachaLadderMail{UserID: user.Id, Day: "2030-05-11", Kind: "daily"}).Error)
+		require.NoError(t, DB.Create(&GachaCompetitionMail{UserID: user.Id, ID: "read-test", Resources: "{}"}).Error)
+		meta, err = loadGachaProfileMetaWithOptions(DB, user.Id, true, now.Add(time.Minute))
+		require.NoError(t, err)
+		require.False(t, meta.CanUse304)
+		require.Equal(t, 2, meta.PendingMailCount)
+		require.Empty(t, meta.ActiveRunID)
+		require.Empty(t, meta.ActiveCardID)
+		_, _, dirty, _, err := loadGachaPlayerReadOnly(DB, user.Id, now)
+		require.NoError(t, err)
+		require.True(t, dirty)
+		require.NoError(t, DB.Model(&User{}).Where("id = ?", user.Id).Update("status", 0).Error)
+		_, _, err = readGachaAccountAndMail(DB, user.Id)
+		require.ErrorIs(t, err, ErrGachaIntent)
+	})
+}
+
+func TestGachaPerfReadPathsMembership(t *testing.T) {
+	data := GachaDocument(`{"guild":{"leader_id":11,"code":"0000000B"},"daily":{"date":"2030-05-12","guild_watered":true,"guild_tree_bp":50}}`)
+	for _, day := range []string{"2030-05-12", "2030-05-13"} {
+		expected, ok := decodeGuildMembership(data, day, false)
+		require.True(t, ok)
+		actual, ok := decodeGuildMembership(data, day, true)
+		require.True(t, ok)
+		require.Equal(t, expected, actual)
+		if day == "2030-05-12" {
+			require.Equal(t, 50, actual.TreeBP)
+		} else {
+			require.Zero(t, actual.TreeBP)
+		}
+	}
+	for _, invalid := range []GachaDocument{"{}", "{", `{"guild":{"leader_id":"bad"}}`} {
+		_, ok := decodeGuildMembership(invalid, "2030-05-12", true)
+		require.False(t, ok)
+	}
+}
+
 func TestGachaPerfSQLCountersAndOptionsCache(t *testing.T) {
 	counter := openGachaPerfBenchDB(t)
 	now := time.Date(2026, 12, 25, 12, 0, 0, 0, gameZone)

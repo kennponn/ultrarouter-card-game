@@ -6,7 +6,7 @@
   "role": "control",
   "batch": 2,
   "upgradedToRound4Std": true,
-  "mechanic": "签石前排重压减速 · 双刃浮岩侧翼造岩",
+  "mechanic": "前排各 200% 物攻，重压和眩晕以实际状态为准 / 前排各 240% 特攻，浮岩由引擎登记，后续行动另行结算",
   "subPalette": {
     "key": "b02_xs072_stone_sign",
     "label": "签石浮岩",
@@ -22,31 +22,271 @@
       "skillName": "签石",
       "skillText": "各 200% 物攻，重压 2 回合；生命最高者 60% 眩晕 1 回合。",
       "mood": "fury",
-      "visualDirection": "古拙岩签重印压落前排，赭金重力岩纹震裂地面减速压制敌阵",
-      "durationMs": 3400,
+      "visualDirection": "碎砾上浮成短石签，沿前排垂直落下",
+      "durationMs": 2800,
       "hitTimes": [
+        1400
+      ],
+      "scope": "targets",
+      "visualMaterial": "stratified umber basalt, bronze seams, ochre cinnabar dust",
+      "mechanicResult": "前排各 200% 物攻，重压和眩晕以实际状态为准",
+      "motif": "rock",
+      "hitMode": "simultaneous",
+      "baseDuration": 2800,
+      "releaseMs": 810,
+      "recoverMs": 1580,
+      "sourcePrefix": "skill-xs02",
+      "oldDuration": 3400,
+      "oldHits": [
         1600,
         2400
       ],
-      "scope": "targets"
+      "oldManifestDuration": 2490,
+      "sampleTargets": [
+        "e0",
+        "e1",
+        "e2"
+      ],
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 810
+        },
+        {
+          "id": "hit-01",
+          "at": 1400
+        },
+        {
+          "id": "recover-start",
+          "at": 1580
+        },
+        {
+          "id": "recover-end",
+          "at": 2800
+        }
+      ],
+      "storyboard": [
+        "three weightless tapered stone slips held by a hairline of gold",
+        "碎砾上浮成短石签，沿前排垂直落下",
+        "a descending obelisk point striking a fractured amber seam, two low fans of grit",
+        "主体碎解，余迹按材质离场，最后一帧退至透明"
+      ],
+      "sourceFrames": [
+        "assets/fx/custom/skill-xs02-cast.png",
+        "assets/fx/custom/skill-xs02-impact.png",
+        "assets/fx/custom/skill-xs02-recover.png",
+        "assets/fx/custom/skill-xs02-travel.png"
+      ],
+      "peakFrames": [
+        12
+      ],
+      "actionTrack": {
+        "source": "card-fx.json#skill/action",
+        "direction": "压身双刃签地，石筋沿地裂传力，石脊抬起前排",
+        "releaseMs": 238,
+        "hitTimes": [
+          668
+        ],
+        "durationMs": 1273,
+        "materialFile": "assets/fx/custom/xs02-materials.webp",
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 238
+          },
+          {
+            "id": "hit-01",
+            "at": 668
+          },
+          {
+            "id": "recover-start",
+            "at": 758
+          },
+          {
+            "id": "recover-end",
+            "at": 1273
+          }
+        ]
+      }
     },
     "ultimate": {
       "skillKey": "xs072-skill-2",
       "skillName": "双刃浮岩",
       "skillText": "各 240% 特攻；在侧翼生成 1 块岩块（2 回合，继承 20% 施放者最大生命）。到期砸最高攻击敌人 200% 特攻并重压；最多一块。",
       "mood": "rage",
-      "visualDirection": "双刃玄岩破土悬空齐斩，碎石金砂风暴席卷战阵并在侧翼凝成浮岩机关",
-      "durationMs": 3300,
+      "visualDirection": "两片浮岩对开，断面起金砂，侧翼留岩芯",
+      "durationMs": 5000,
       "hitTimes": [
+        2422
+      ],
+      "scope": "shared",
+      "visualMaterial": "stratified umber basalt, bronze seams, ochre cinnabar dust",
+      "mechanicResult": "前排各 240% 特攻，浮岩由引擎登记，后续行动另行结算",
+      "motif": "rock",
+      "hitMode": "simultaneous",
+      "baseDuration": 5000,
+      "releaseMs": 1220,
+      "recoverMs": 3022,
+      "sourcePrefix": "ult-xs02",
+      "oldDuration": 3300,
+      "oldHits": [
         1661
       ],
-      "scope": "shared"
+      "oldManifestDuration": 3250,
+      "sampleTargets": [
+        "e0",
+        "e1",
+        "e2"
+      ],
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 1220
+        },
+        {
+          "id": "hit-01",
+          "at": 2422
+        },
+        {
+          "id": "recover-start",
+          "at": 3022
+        },
+        {
+          "id": "recover-end",
+          "at": 5000
+        }
+      ],
+      "storyboard": [
+        "a floating geode split vertically, golden ore suspended between two halves",
+        "两片浮岩对开，断面起金砂，侧翼留岩芯",
+        "two colossal opposed blade-shaped basalt facets splitting outward around a molten gold fault, polygonal debris in a flattened corona",
+        "主体碎解，余迹按材质离场，最后一帧退至透明"
+      ],
+      "sourceFrames": [
+        "assets/fx/custom/ult-xs02-cast.png",
+        "assets/fx/custom/ult-xs02-impact.png",
+        "assets/fx/custom/ult-xs02-recover.png",
+        "assets/fx/custom/ult-xs02-travel.png"
+      ],
+      "peakFrames": [
+        31
+      ],
+      "actionTrack": {
+        "source": "card-fx.json#xs072-skill-2/action",
+        "direction": "抬刃起岩，整片岩台翻面砸落，石屑随重力回落",
+        "releaseMs": 268,
+        "hitTimes": [
+          833
+        ],
+        "durationMs": 1568,
+        "materialFile": "assets/fx/custom/xs02-materials.webp",
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 268
+          },
+          {
+            "id": "hit-01",
+            "at": 833
+          },
+          {
+            "id": "recover-start",
+            "at": 923
+          },
+          {
+            "id": "recover-end",
+            "at": 1568
+          }
+        ]
+      }
+    },
+    "normal": {
+      "skillKey": "normal",
+      "skillName": "鄂子磐·普攻",
+      "visualDirection": "翻掌掀起一片琥珀石刃，自下挑出",
+      "hitTimes": [
+        456
+      ],
+      "releaseMs": 186,
+      "baseDuration": 808,
+      "actionTrack": {
+        "source": "card-fx.json#normal/action",
+        "direction": "翻掌掀起一片琥珀石刃，自下挑出",
+        "releaseMs": 186,
+        "hitTimes": [
+          456
+        ],
+        "durationMs": 808,
+        "materialFile": "assets/fx/custom/xs02-materials.webp",
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 186
+          },
+          {
+            "id": "hit-01",
+            "at": 456
+          },
+          {
+            "id": "recover-start",
+            "at": 546
+          },
+          {
+            "id": "recover-end",
+            "at": 808
+          }
+        ]
+      }
     }
   },
   "assets": [
-    "assets/fx/custom/cast-seal.png",
-    "assets/fx/custom/skill-impact.png",
-    "assets/fx/custom/ult-impact.png"
+    "assets/fx/custom/skill-xs02-cast.png",
+    "assets/fx/custom/skill-xs02-impact.png",
+    "assets/fx/custom/skill-xs02-recover.png",
+    "assets/fx/custom/skill-xs02-travel.png",
+    "assets/fx/custom/ult-xs02-cast.png",
+    "assets/fx/custom/ult-xs02-impact.png",
+    "assets/fx/custom/ult-xs02-recover.png",
+    "assets/fx/custom/ult-xs02-travel.png",
+    "assets/fx/custom/xs02-plate.png",
+    "assets/fx/custom/xs02-materials.webp",
+    "assets/battle/windup.webp",
+    "assets/battle/strike.webp",
+    "assets/battle/follow.webp"
   ],
-  "status": "in_progress"
+  "status": "review",
+  "reconstructionBatch": "xs-fx-batch02",
+  "forbidden": [
+    "人物及身体",
+    "敌人",
+    "战场",
+    "黑白底",
+    "文字和水印",
+    "边框和网格",
+    "遮挡信息条",
+    "伪造命中或永久状态"
+  ],
+  "sampleFps": 60,
+  "activePresentation": "action",
+  "fallbackPresentation": "sheet (skill / ultimate only)"
 }

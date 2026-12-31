@@ -94,5 +94,165 @@
         "y": 0.72
       }
     }
-  ]
+  ],
+  "batch08": {
+    "mode": "fxReview=08&legacy08=1",
+    "script": "fx/batch08-action.js",
+    "art": {
+      "cells": [
+        [
+          6,
+          6,
+          372,
+          323
+        ],
+        [
+          390,
+          6,
+          372,
+          210
+        ],
+        [
+          774,
+          6,
+          372,
+          210
+        ],
+        [
+          6,
+          390,
+          372,
+          325
+        ],
+        [
+          390,
+          390,
+          372,
+          254
+        ],
+        [
+          774,
+          390,
+          372,
+          338
+        ],
+        [
+          6,
+          774,
+          372,
+          318
+        ]
+      ],
+      "tip": [
+        0.987903,
+        0.444272
+      ],
+      "materialFile": "assets/fx/custom/xs08-atlas.webp",
+      "poses": {
+        "windup": {
+          "file": "assets/fx/custom/xs08-windup.webp",
+          "width": 0.5568,
+          "height": 0.9056,
+          "left": -0.362496,
+          "tip": [
+            0.085504,
+            -0.2848
+          ],
+          "grip": [
+            0.035504,
+            -0.2648
+          ]
+        },
+        "strike": {
+          "file": "assets/fx/custom/xs08-strike.webp",
+          "width": 0.5072,
+          "height": 1.04,
+          "left": -0.17728,
+          "tip": [
+            0.23872,
+            -0.3488
+          ],
+          "grip": [
+            0.18872,
+            -0.3288
+          ]
+        },
+        "follow": {
+          "file": "assets/fx/custom/xs08-follow.webp",
+          "width": 0.5408,
+          "height": 0.848,
+          "left": -0.32224,
+          "tip": [
+            0.15936,
+            -0.2672
+          ],
+          "grip": [
+            0.10936,
+            -0.2472
+          ]
+        }
+      }
+    },
+    "actions": [
+      {
+        "key": "normal",
+        "skillName": "喻琥珀·普攻",
+        "route": "scoop",
+        "style": "tideThrow",
+        "direction": "低身捞腕，浪爪翻起。",
+        "releaseMs": 138,
+        "hitTimes": [
+          387
+        ],
+        "optionalFollow": false,
+        "baseDuration": 724,
+        "materialFile": "assets/fx/custom/xs08-atlas.webp",
+        "target": "enemy",
+        "rule": "one p100",
+        "label": "常规单体"
+      },
+      {
+        "key": "skill",
+        "skillName": "走珠",
+        "route": "skate",
+        "style": "tideThrow",
+        "direction": "贴地推珠，白浪在前排脚边挑起。",
+        "releaseMs": 253,
+        "hitTimes": [
+          650
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1154,
+        "materialFile": "assets/fx/custom/xs08-atlas.webp",
+        "target": "row",
+        "rule": "front p160 brace",
+        "label": "自身"
+      },
+      {
+        "key": "xs088-skill-2",
+        "skillName": "回潮摔",
+        "route": "undertow",
+        "style": "tideThrow",
+        "direction": "贴身托起近位，翻髋落地。同列第二人承受卷回的潮锋。",
+        "releaseMs": 314,
+        "hitTimes": [
+          1130
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1813,
+        "materialFile": "assets/fx/custom/xs08-atlas.webp",
+        "target": "column",
+        "rule": "col p215 bleed strip",
+        "label": "自身"
+      }
+    ]
+  },
+  "zenith08": {
+    "mode": "fxReview=08",
+    "config": "zenith08.json",
+    "art": "zenith-art.json",
+    "script": "fx/zenith08.js",
+    "prompts": "prompts.md",
+    "qa": "qa.md"
+  }
 }

@@ -10,7 +10,7 @@ function setup(t,tab='chips',v4=false){
   profile.chips_v4.enabled=v4;
   const save={girls:{c01:{star:6,level:60,sockets:2,gems:[],chips:['edge_1~red!20.3.6']}},gem_inventory:{},chip_inventory:{},mats:{},daily:{date:'2026-12-06',artifact_free:{}}};
   const calls=[],confirmations=[];dom.window.Store={profile,sessionEpoch:1,ready:()=>true,mutate:async(action,fields)=>{calls.push([action,plain(fields)]);return null;}};
-  dom.window.window.confirm=s=>{confirmations.push(s);return true;};
+  dom.window.window.workshopConfirm=s=>{confirmations.push(s);return true;};
   dom.window.eval(['data','atelier','workshop','gems','chips-v4','reform'].map(n=>fs.readFileSync(scriptPath(n),'utf8')).join('\n;')+`\nwindow.pickerTest={artifactIdentity,artifactProgressKey,artifactFeedOptions,gemTemplate,gemKey,chipTemplate,chipKey,chipAction,chipWorkshopPanel,artifactRankPicker,artifactRankSelection,openArtifactRankPicker,applyArtifactRankMaterials,closeArtifactRankPicker,activeArtifactRankPicker,workshopSlotAction,gemAction,workshopSlotControls,workshopSlotInfo,setup(save,view){SAVE=save;workshopView=view},setView(view){workshopView=view}};function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}function toast(){}`);
   const api=dom.window.pickerTest,view={id:'c01',tab,slot:1,epoch:1};api.setup(save,view);
   if(tab==='gems'){save.girls.c01.gems=[api.gemKey({...api.gemTemplate('ruby','red'),rank:3})];}

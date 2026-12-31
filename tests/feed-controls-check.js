@@ -12,7 +12,7 @@ function fixture(t, tab) {
   const save = { girls:{ c01:{star:6,level:60,sockets:9,gems:[],chips:[]} }, squad:['c01'], gem_inventory:{}, chip_inventory:{}, curio_inventory:{}, mats:{} };
   const view = { id:'c01',tab,slot:1,epoch:1 }, calls = [];
   const store = dom.window.Store = { profile,sessionEpoch:1,ready:()=>true,mutate:async (action,fields) => { calls.push([action,plain(fields)]);return null; } };
-  dom.window.confirm = () => true;
+  dom.window.workshopConfirm = () => true;
   dom.window.eval(['data','atelier','workshop','gems','chips-v4','curios','reform'].map(name => fs.readFileSync(scriptPath(name),'utf8')).join('\n;') + `
     function esc(value){return String(value).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
     function toast(){} function refreshCultivationViews(){}

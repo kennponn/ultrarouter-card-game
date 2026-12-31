@@ -23,9 +23,13 @@
       "mood": "normal",
       "branchTag": "skill-normal",
       "visualDirection": "浮梦靛蓝雾帘在侧翼铺开，流银月轮与淡金眠尘盘旋凝结成半透明梦魇灵影，牵引丝缕梦息缠向敌阵",
-      "durationMs": 2600,
-      "hitTimes": [],
-      "scope": "flank"
+      "durationMs": 1250,
+      "hitTimes": [
+        720
+      ],
+      "scope": "single",
+      "baseDuration": 1250,
+      "storyboard": "猎犬低跃或鬼蝠高掠"
     },
     "ultimate": {
       "skillKey": "xs078-skill-2",
@@ -42,9 +46,8 @@
     }
   },
   "assets": [
-    "assets/fx/custom/cast-seal.png",
-    "assets/fx/custom/skill-impact.png",
-    "assets/fx/custom/ult-impact.png"
+    "assets/fx/custom/strike28.webp",
+    "assets/fx/custom/strike28-parts.png"
   ],
-  "status": "in_progress"
+  "status": "review"
 }

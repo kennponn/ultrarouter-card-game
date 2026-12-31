@@ -234,3 +234,100 @@ test("moving figures own their ground shadow and skill portraits cover elevated 
   assert.equal(source.classList.contains("bm-source"), false, "return restores the original ground shadows");
   assert.equal(document.querySelector(".bm-actor"), null);
 });
+
+test("bell roster uses report keys, preserves support, blocks and repeated contacts, and excludes other actors", t => {
+  const {w}=setup(t);
+  w.eval(fs.readFileSync(path.join(__dirname, "../frontend/js/features/battle/bell-effects.js"), "utf8"));
+  const {plan}=w.FrostBellFX;
+  const roster=require("../backend/model/catalogs/gacha_catalog.json").ENEMY_TPL;
+  const skills=new Set();
+  for (const entry of roster) {
+    const src={bellEntry:entry,side:"enemy"};
+    const skill={kind:"action",skill:true,skill_key:"bell-"+entry.id,targets:[]};
+    if (entry.worldBoss) {
+      assert.equal(plan(src,skill),null);
+      continue;
+    }
+    const basic=plan(src,{kind:"action",skill:false,skill_key:entry.id==="abyss-lord"?"bell-needle":"normal"});
+    const charge=plan(src,skill);
+    assert.ok(basic && charge,entry.id);
+    assert.notEqual(basic.type,charge.type);
+    assert.ok(!skills.has(charge.type),"each enemy has a signature cast");
+    skills.add(charge.type);
+    assert.equal(charge.hits.length,0);
+    assert.equal(charge.contact,false);
+    for (const extra of [{passive:true},{skipped:true},{waited:true},{skill_key:"future-skill"}]) {
+      assert.equal(plan(src,{...skill,...extra}),null);
+    }
+    for (const extra of [{girlId:"c01"},{monsterId:"m001"}]) assert.equal(plan({...src,...extra},skill),null);
+  }
+  assert.equal(skills.size,14);
+  const src={bellEntry:{id:"abyss-lord"},side:"enemy"};
+  const phase=plan(src,{kind:"aura",skill:true,skill_key:"bell-unwind",targets:[{uid:"e2",rage_delta:55},{uid:"e2",shield:42}]});
+  assert.equal(phase.type,"eclipse");
+  assert.equal(phase.hits[0].at,phase.hits[1].at);
+  assert.equal(plan(src,{kind:"action",skill_key:"bell-stillness",skill:true}).type,"midnight");
+  const blocked=plan({bellEntry:{id:"wolf"}},{kind:"action",skill_key:"bell-wolf",skill:true,targets:[{uid:"a4",blocked:true}]});
+  assert.equal(blocked.contact,false);
+  const action={kind:"action",skill_key:"bell-split",targets:[{uid:"a4",parts:[{damage:13},{damage:14}]},{uid:"a4",absorbed:5}]};
+  const original=JSON.stringify(action);
+  assert.deepEqual(Array.from(plan(src,action).hits,h=>[h.at,h.target.uid,h.index,h.last]),[
+    [406,"a4",0,false],[656,"a4",0,true],[674,"a4",1,true],
+  ]);
+  assert.equal(JSON.stringify(action),original);
+});
+
+test("bell cast holds the contact frame for numbers, freezes on pause and releases both canvases on skip", async t => {
+  const {w,document,battle,event,tick,callbacks,settle}=setup(t);
+  w.eval(fs.readFileSync(path.join(__dirname, "../frontend/js/features/battle/bell-effects.js"), "utf8"));
+  const canvas=new Proxy({}, {get:(obj,k)=>obj[k] || (()=>canvas)});
+  w.HTMLCanvasElement.prototype.getContext=()=>canvas;
+  const scene=battle.scene=document.getElementById("battle-scene");
+  Object.defineProperties(scene,{clientWidth:{value:800},clientHeight:{value:500}});
+  const actor={uid:"e0",side:"enemy",bellEntry:{id:"abyss-lord",boss:true},boss:true,atkType:"magic"};
+  battle.units=new Map([["e0",actor],["a0",{uid:"a0",side:"ally"}]]);
+  battle.nodes=new Map();
+  for (const [uid] of battle.units) {
+    const button=document.getElementById("u-"+uid);
+    button.getBoundingClientRect=button.querySelector(".u-body").getBoundingClientRect;
+    battle.nodes.set(uid,{button});
+  }
+  let clock=0,prev=0;
+  w.battlePlaybackTime=b=>{
+    const now=w.performance.now();
+    if (!b.menuPaused) clock=Math.min(b.contactAt??Infinity,clock+(now-prev)*b.speed);
+    prev=now;
+    return clock;
+  };
+  Object.assign(event,{src:"e0",skill_key:"bell-split",targets:[{uid:"a0",damage:37},{uid:"a0",damage:30}]});
+  const hits=[],sounds=[];
+  w.BattleSFX={play(){},bellStrike(){sounds.push(clock);}};
+  const motion=await w.BattleMotion.beginBattleAction(battle,actor,event);
+  const playing=motion.segments((t,i,last)=>hits.push([clock,i,t.damage,last]));
+  assert.equal(scene.querySelectorAll("[data-bell-cast=split]").length,2);
+  await tick(121);
+  const body=document.querySelector("#u-e0 .u-body"), pose=body.style.translate;
+  battle.menuPaused=true;
+  await tick(620);
+  assert.equal(body.style.translate,pose);
+  assert.equal(hits.length,0);
+  prev=w.performance.now();
+  battle.menuPaused=false;
+  battle.speed=4;
+  await tick(100);
+  await tick(100);
+  assert.equal(await playing,true);
+  assert.deepEqual(hits,[[406,0,37,true],[674,1,30,true]]);
+  assert.deepEqual(sounds,[406,674]);
+  await settle(motion.finish());
+  assert.equal(scene.querySelectorAll("[data-bell-cast]").length,0);
+  const retry=await w.BattleMotion.beginBattleAction(battle,actor,event);
+  const stopped=retry.segments(()=>assert.fail("skip must not invent a hit"));
+  battle.skip=true;
+  w.BattleMotion.cancelBattleMotion(battle);
+  assert.equal(await stopped,false);
+  assert.equal(battle.contactAt,null);
+  assert.equal(scene.querySelectorAll("[data-bell-cast]").length,0);
+  assert.ok(!body.style.translate);
+  assert.equal(callbacks.size,0);
+});

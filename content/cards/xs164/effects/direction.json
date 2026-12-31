@@ -48,5 +48,162 @@
     "assets/fx/custom/skill-impact.png",
     "assets/fx/custom/ult-impact.png"
   ],
-  "status": "in_progress"
+  "status": "in_progress",
+  "batch17": {
+    "title": "XS 第十七批 · 悬丝断海",
+    "palette": {
+      "primary": "#ff8535",
+      "accent": "#ffeb87",
+      "tone": "#351b34",
+      "vignette": "#663B1E"
+    },
+    "element": "fire",
+    "role": "tank",
+    "rarity": "SSR",
+    "source": "assets/fx/custom/xs17-poses.png",
+    "material": "assets/fx/custom/xs17-plate.png",
+    "prompt": "xs17-prompts.md",
+    "voice": "content/cards/xs164/assets/audio/xs17-ultimate.mp3",
+    "staging": "右向标准直立，脚底居中，敌方整组水平镜像。接触只随实际战报。禁止添加光球、整屏白闪和虚构伤害。",
+    "actions": [
+      {
+        "key": "normal",
+        "skillName": "梅小甑·普攻",
+        "route": "ember",
+        "sourceType": "hand",
+        "sourceAnchor": "出手姿态的器尖",
+        "hitAnchor": "胸腰",
+        "hitMs": 412,
+        "endMs": 743,
+        "direction": "炭签从指间弹出，红芯在接触前才亮。",
+        "curve": "握点起飞，沿抛物弧加速",
+        "arc": 0.39,
+        "targetMode": "enemy",
+        "releaseMs": 152,
+        "hitTimes": [
+          412
+        ],
+        "baseDuration": 743,
+        "observed": [
+          {
+            "count": 6,
+            "actual": "normal",
+            "targets": [
+              "e0"
+            ],
+            "registrations": []
+          },
+          {
+            "count": 3,
+            "actual": "normal",
+            "targets": [
+              "e0"
+            ],
+            "registrations": []
+          },
+          {
+            "count": 1,
+            "actual": "normal",
+            "targets": [
+              "e0"
+            ],
+            "registrations": []
+          }
+        ],
+        "description": "对一名敌人造成100%特攻伤害，获得35怒气。"
+      },
+      {
+        "key": "skill",
+        "skillName": "留眼火",
+        "route": "hearth",
+        "sourceType": "mark",
+        "sourceAnchor": "仍在燃烧的余烬",
+        "hitAnchor": "下沿",
+        "hitMs": 758,
+        "endMs": 1264,
+        "direction": "收走目标身上尚燃的余烬，烧红的炭壳脱落，炉口余温渐暗。",
+        "curve": "绕旧记号弧形内收",
+        "arc": 0.54,
+        "targetMode": "enemy",
+        "releaseMs": 291,
+        "hitTimes": [
+          758
+        ],
+        "baseDuration": 1264,
+        "observed": [
+          {
+            "count": 6,
+            "actual": "skill",
+            "targets": [
+              "e0"
+            ],
+            "registrations": []
+          },
+          {
+            "count": 3,
+            "actual": "skill",
+            "targets": [
+              "e0"
+            ],
+            "registrations": []
+          },
+          {
+            "count": 1,
+            "actual": "skill",
+            "targets": [
+              "e0"
+            ],
+            "registrations": []
+          }
+        ],
+        "description": "从活余烬扣除最后一跳，守到轮末养成夹层，最多保存2轮。"
+      },
+      {
+        "key": "xs164-skill-2",
+        "skillName": "披肩",
+        "route": "shoulder",
+        "sourceType": "mantle",
+        "sourceAnchor": "受护者两肩外侧",
+        "hitAnchor": "胸腰",
+        "hitMs": 1260,
+        "endMs": 2166,
+        "direction": "受护者肩外的凤羽先分张后扣合，亮边从锁骨滑向两侧。",
+        "curve": "从肩外上扬后合拢",
+        "arc": 0.63,
+        "targetMode": "ally",
+        "releaseMs": 491,
+        "hitTimes": [
+          1260
+        ],
+        "baseDuration": 2166,
+        "observed": [
+          {
+            "count": 6,
+            "actual": "xs164-skill-2",
+            "targets": [
+              "a0"
+            ],
+            "registrations": []
+          },
+          {
+            "count": 3,
+            "actual": "xs164-skill-2",
+            "targets": [
+              "a0"
+            ],
+            "registrations": []
+          },
+          {
+            "count": 1,
+            "actual": "xs164-skill-2",
+            "targets": [
+              "a0"
+            ],
+            "registrations": []
+          }
+        ],
+        "description": "消耗夹层，给予最低血线友方180%特攻护盾；首次直接受击后拆除余量，最迟下轮末到期。"
+      }
+    ]
+  }
 }

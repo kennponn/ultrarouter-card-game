@@ -3,107 +3,87 @@
   "name": "路眉初",
   "rarity": "SR",
   "elem": "plant",
-  "role": "tank",
-  "atkType": "magic",
+  "role": "assault",
+  "atkType": "melee",
   "fxColor": "#95bb80",
-  "desc": "眉初给演武人裁过窗纸，最贵的纸往往头一日就报废。她到廊下看了一回才明白，坏的总是离看客最近的那扇。她在纸面画出两条斜线，改收看守座的钱；第一排看客的确花得少了，她却和原来靠卖整窗新纸过日子的兄长断了往来。",
+  "desc": "战士 · 折霞光剑士　刃藏在一线纸脊里，金柄先亮，白炽剑芯在折痕间伸长。 主位2，备位1。把折痕引到中路，避开远端反照。",
   "base": {
-    "hp": 2536,
-    "atk": 155,
-    "def": 185,
+    "hp": 2323,
+    "atk": 390,
+    "def": 112,
     "spd": 90,
-    "spAtk": 207,
-    "spDef": 167,
-    "cr": 5,
-    "cd": 150,
+    "spAtk": 190,
+    "spDef": 103,
+    "cr": 10,
+    "cd": 155,
     "ehr": 0,
     "res": 30
   },
   "skills": {
     "normal": {
+      "name": "裁霞",
+      "id": "xs180-basic",
       "atlasSkillId": "xs180-basic",
-      "name": "路眉初·普攻",
-      "desc": "对一名敌人造成100%特攻伤害，获得35怒气。",
-      "targetDescription": "常规单体",
+      "type": "普攻",
+      "text": "常规单体100%物攻，回45怒。",
+      "desc": "常规单体100%物攻，回45怒。",
+      "visual": "常规单体100%物攻，回45怒。",
+      "target": "常规单体100%物攻，回45怒。",
+      "targetDescription": "常规单体100%物攻，回45怒。",
       "cooldown": 0,
       "rage": 0,
-      "rageGain": 35,
-      "upgrade": "",
+      "rageGain": 45,
       "tags": [
-        "异能"
-      ]
+        "折霞光剑士"
+      ],
+      "upgrade": ""
     },
     "skill": {
+      "name": "点燃折痕",
+      "id": "xs180-skill-1",
       "atlasSkillId": "xs180-skill-1",
-      "name": "立纸",
-      "desc": "给对角友方立纸壁，拦一次符合条件的单体异能，维持至下轮末。 【磁狱重构】立纸构筑青壁护盾（36%限伤）并铺设破甲剧毒陷阱，专坑极限爆发流！",
-      "targetDescription": "与本人构成对角的一格友方位置",
+      "type": "小技能",
+      "text": "常规单体135%物攻，幸存者留下折痕。 回55怒，冷却2次行动。",
+      "desc": "常规单体135%物攻，幸存者留下折痕。 回55怒，冷却2次行动。",
+      "visual": "常规单体135%物攻，幸存者留下折痕。 回55怒，冷却2次行动。",
+      "target": "常规单体135%物攻，幸存者留下折痕。 回55怒，冷却2次行动。",
+      "targetDescription": "常规单体135%物攻，幸存者留下折痕。 回55怒，冷却2次行动。",
       "cooldown": 2,
       "rage": 0,
-      "upgrade": "",
+      "rageGain": 55,
       "tags": [
-        "偏转护壁",
-        "对角",
-        "一次异能",
-        "固定格"
-      ]
+        "折霞光剑士"
+      ],
+      "upgrade": ""
     },
     "ultimate": {
+      "name": "一剑昼断",
+      "id": "xs180-skill-2",
       "atlasSkillId": "xs180-skill-2",
-      "name": "对角",
-      "desc": "将未耗纸壁移到新的对角占位者，保留原期限。 【磁狱重构】对角重击穿盾65%并触发75%南北磁极传伤，前后排一起蒸发！",
-      "targetDescription": "旧壁与另一处可见的己方对角格",
+      "type": "必杀",
+      "text": "正面一排同时承受135%物攻。折痕所在格承受215%，隔一个格的另一端承受185%。 消耗100怒。",
+      "desc": "正面一排同时承受135%物攻。折痕所在格承受215%，隔一个格的另一端承受185%。 消耗100怒。",
+      "visual": "正面一排同时承受135%物攻。折痕所在格承受215%，隔一个格的另一端承受185%。 消耗100怒。",
+      "target": "正面一排同时承受135%物攻。折痕所在格承受215%，隔一个格的另一端承受185%。 消耗100怒。",
+      "targetDescription": "正面一排同时承受135%物攻。折痕所在格承受215%，隔一个格的另一端承受185%。 消耗100怒。",
       "cooldown": 0,
       "rage": 100,
-      "upgrade": "横座半尺：若转折时新格站着生命不足一半的友方，旧纸剩余期限延长1次本人行动，但不超过初始2次，仍只挡1招。",
+      "rageGain": 0,
       "tags": [
-        "偏转护壁",
-        "对角",
-        "一次异能",
-        "固定格"
-      ]
+        "折霞光剑士"
+      ],
+      "upgrade": ""
     },
-    "passives": [
-      {
-        "atlasSkillId": "xs180-skill-3",
-        "name": "吃一招",
-        "desc": "挡下时只为这个目标使这1个技能的全部段无效，并立即耗壁。技能对别处的伤害、普通体术与环境伤害照常；不反弹也不额外给行动。",
-        "targetDescription": "格内已被指向的友方本体",
-        "cooldown": 0,
-        "rage": 0,
-        "upgrade": "",
-        "tags": [
-          "偏转护壁",
-          "对角",
-          "一次异能",
-          "固定格"
-        ]
-      },
-      {
-        "atlasSkillId": "xs180-skill-4",
-        "name": "破窗",
-        "desc": "再轻的1次合格单体异能都能先挑掉它。普攻、体术与固定格范围不帮它耗层也不被挡；墙到期、被拆或场上无合法对角即失效。",
-        "targetDescription": "有纸壁的原格",
-        "cooldown": 0,
-        "rage": 0,
-        "upgrade": "",
-        "tags": [
-          "偏转护壁",
-          "对角",
-          "一次异能",
-          "固定格"
-        ]
-      }
-    ]
+    "passives": []
   },
-  "img": "content/cards/xs180/assets/portrait.webp",
-  "battleImg": "content/cards/xs180/assets/portrait-cut.webp",
+  "img": "content/cards/xs180/assets/fx/custom/eclipse-strike.webp",
+  "battleImg": "content/cards/xs180/assets/fx/custom/eclipse-idle.webp",
   "combatStatus": "configured",
   "art": {
     "status": "delivered",
     "standard": "starfrost-art-v1",
     "appearanceVersion": 2,
-    "note": "Original character portrait and transparent battle cutout imported losslessly; original canvas and RGBA preserved.",
+    "note": "冥河昼断独立四姿",
     "importedAt": "2026-12-03",
     "deliverySource": "user-provided",
     "assets": {
@@ -133,10 +113,10 @@
     "id": "xs180",
     "number": 180,
     "name": "路眉初",
-    "title": "画斜窗的看守",
+    "title": "折霞光剑士",
     "rarity": "SR",
-    "role": "tank",
-    "roleLabel": "守护",
+    "role": "assault",
+    "roleLabel": "折霞光剑士",
     "element": "plant",
     "elementLabel": "森",
     "color": "#95bb80",
@@ -144,8 +124,8 @@
     "origin": "手艺＋器物（角窗纸）",
     "address": "钉址·白角关，演武廊斜窗",
     "biography": "眉初给演武人裁过窗纸，最贵的纸往往头一日就报废。她到廊下看了一回才明白，坏的总是离看客最近的那扇。她在纸面画出两条斜线，改收看守座的钱；第一排看客的确花得少了，她却和原来靠卖整窗新纸过日子的兄长断了往来。",
-    "appearance": "路眉初站在斜窗内，平额下的眉梢微红，耳后别的削纸刀把一边鬓发压得翘起。看守少女把其余黑发拢成短尾，眯起一只眼，对着窗框的两处对角比划。身上的灰白长背心由两块布沿斜线拼成，里面露出雁灰色的窄袖衣，单薄纸壁立稳时，那道拼缝跟着挺直了一瞬。她的左手捏住已经压折的纸角，右肩后仍透得过一线窗光；纸只斜斜护住对面一处位置，两侧长廊的门扇依旧看得清楚。",
-    "storyAppearance": "平额，眉梢天生微红，削纸刀老别在耳后，把那边的鬓发压得翘起。她穿一件拼成对角的灰白长背心，纸面立稳时，两块布的接缝便挺直一瞬。",
+    "appearance": "刃藏在一线纸脊里，金柄先亮，白炽剑芯在折痕间伸长。",
+    "storyAppearance": "刃藏在一线纸脊里，金柄先亮，白炽剑芯在折痕间伸长。",
     "palette": "折纸灰白为主，窗框雁灰为辅，眉尖浅赭与刀背银青点缀",
     "visualAge": "青年少女",
     "gender": "女",
@@ -167,130 +147,86 @@
     ],
     "abilities": [
       {
-        "name": "对角",
-        "description": "在看得清的两处对角间压出一道折，护的只有那头一格，不沿整条廊伸长。"
+        "name": "裁霞",
+        "description": "常规单体100%物攻，回45怒。"
       },
       {
-        "name": "立纸",
-        "description": "花很少的一点力即可竖起一层薄壁，叠第二张不会多挡一次。"
+        "name": "点燃折痕",
+        "description": "常规单体135%物攻，幸存者留下折痕。 回55怒，冷却2次行动。"
       },
       {
-        "name": "吃一招",
-        "description": "壁替格内的人拦住一次冲这人来的异能，纸虽薄，却不按一招有几段拆成几张。"
-      },
-      {
-        "name": "破窗",
-        "description": "轻巧的一招也能预先挑掉这层壁；普通拳脚和等到纸失效的来势仍得另防。"
+        "name": "一剑昼断",
+        "description": "正面一排同时承受135%物攻。折痕所在格承受215%，隔一个格的另一端承受185%。 消耗100怒。"
       }
     ],
     "skills": [
       {
+        "name": "点燃折痕",
         "id": "xs180-skill-1",
-        "name": "立纸",
+        "atlasSkillId": "xs180-skill-1",
         "type": "小技能",
-        "target": "与本人构成对角的一格友方位置",
-        "text": "给对角友方立纸壁，拦一次符合条件的单体异能，维持至下轮末。 【磁狱重构】立纸构筑青壁护盾（36%限伤）并铺设破甲剧毒陷阱，专坑极限爆发流！",
+        "text": "常规单体135%物攻，幸存者留下折痕。 回55怒，冷却2次行动。",
+        "desc": "常规单体135%物攻，幸存者留下折痕。 回55怒，冷却2次行动。",
+        "visual": "常规单体135%物攻，幸存者留下折痕。 回55怒，冷却2次行动。",
+        "target": "常规单体135%物攻，幸存者留下折痕。 回55怒，冷却2次行动。",
+        "targetDescription": "常规单体135%物攻，幸存者留下折痕。 回55怒，冷却2次行动。",
         "cooldown": 2,
         "rage": 0,
+        "rageGain": 55,
         "tags": [
-          "偏转护壁",
-          "对角",
-          "一次异能",
-          "固定格"
+          "折霞光剑士"
         ],
-        "narrativeAbility": "立纸",
-        "visual": "花很少的一点力即可竖起一层薄壁，叠第二张不会多挡一次。",
-        "upgrade": "",
-        "designText": "不耗怒立1层薄壁，持续2次本人行动，保护远端固定格。只挡1次点向该格本体的单体异能；本人的墙同时上限1层，不能叠纸挡两招。"
-      },
-      {
-        "id": "xs180-skill-2",
-        "name": "对角",
-        "type": "必杀",
-        "target": "旧壁与另一处可见的己方对角格",
-        "text": "将未耗纸壁移到新的对角占位者，保留原期限。 【磁狱重构】对角重击穿盾65%并触发75%南北磁极传伤，前后排一起蒸发！",
-        "cooldown": 0,
-        "rage": 100,
-        "tags": [
-          "偏转护壁",
-          "对角",
-          "一次异能",
-          "固定格"
-        ],
-        "narrativeAbility": "对角",
-        "visual": "在看得清的两处对角间压出一道折，护的只有那头一格，不沿整条廊伸长。",
-        "upgrade": "横座半尺：若转折时新格站着生命不足一半的友方，旧纸剩余期限延长1次本人行动，但不超过初始2次，仍只挡1招。",
-        "enhancementStatus": "proposal",
-        "designText": "将仍未用过的这一层折向新的合法对角格，旧格即空。保留剩余期限和1次拦招资格，不生新墙；没有现壁，或旧壁已经吃招时不能转折。"
-      },
-      {
-        "id": "xs180-skill-3",
-        "name": "吃一招",
-        "type": "被动",
-        "target": "格内已被指向的友方本体",
-        "text": "挡下时只为这个目标使这1个技能的全部段无效，并立即耗壁。技能对别处的伤害、普通体术与环境伤害照常；不反弹也不额外给行动。",
-        "cooldown": 0,
-        "rage": 0,
-        "tags": [
-          "偏转护壁",
-          "对角",
-          "一次异能",
-          "固定格"
-        ],
-        "narrativeAbility": "吃一招",
-        "visual": "壁替格内的人拦住一次冲这人来的异能，纸虽薄，却不按一招有几段拆成几张。",
         "upgrade": ""
       },
       {
-        "id": "xs180-skill-4",
-        "name": "破窗",
-        "type": "被动",
-        "target": "有纸壁的原格",
-        "text": "再轻的1次合格单体异能都能先挑掉它。普攻、体术与固定格范围不帮它耗层也不被挡；墙到期、被拆或场上无合法对角即失效。",
+        "name": "一剑昼断",
+        "id": "xs180-skill-2",
+        "atlasSkillId": "xs180-skill-2",
+        "type": "必杀",
+        "text": "正面一排同时承受135%物攻。折痕所在格承受215%，隔一个格的另一端承受185%。 消耗100怒。",
+        "desc": "正面一排同时承受135%物攻。折痕所在格承受215%，隔一个格的另一端承受185%。 消耗100怒。",
+        "visual": "正面一排同时承受135%物攻。折痕所在格承受215%，隔一个格的另一端承受185%。 消耗100怒。",
+        "target": "正面一排同时承受135%物攻。折痕所在格承受215%，隔一个格的另一端承受185%。 消耗100怒。",
+        "targetDescription": "正面一排同时承受135%物攻。折痕所在格承受215%，隔一个格的另一端承受185%。 消耗100怒。",
         "cooldown": 0,
-        "rage": 0,
+        "rage": 100,
+        "rageGain": 0,
         "tags": [
-          "偏转护壁",
-          "对角",
-          "一次异能",
-          "固定格"
+          "折霞光剑士"
         ],
-        "narrativeAbility": "破窗",
-        "visual": "轻巧的一招也能预先挑掉这层壁；普通拳脚和等到纸失效的来势仍得另防。",
         "upgrade": ""
       }
     ],
     "basic": {
+      "name": "裁霞",
       "id": "xs180-basic",
-      "name": "路眉初·普攻",
+      "atlasSkillId": "xs180-basic",
       "type": "普攻",
-      "target": "常规单体",
-      "text": "对一名敌人造成100%特攻伤害，获得35怒气。",
+      "text": "常规单体100%物攻，回45怒。",
+      "desc": "常规单体100%物攻，回45怒。",
+      "visual": "常规单体100%物攻，回45怒。",
+      "target": "常规单体100%物攻，回45怒。",
+      "targetDescription": "常规单体100%物攻，回45怒。",
       "cooldown": 0,
       "rage": 0,
-      "rageGain": 35,
-      "upgrade": "",
+      "rageGain": 45,
       "tags": [
-        "异能"
-      ]
+        "折霞光剑士"
+      ],
+      "upgrade": ""
     },
     "stats": {
-      "hp": 2536,
+      "hp": 2323,
       "speed": 90,
-      "atk": 155,
-      "def": 185,
-      "spAtk": 207,
-      "spDef": 167
+      "atk": 390,
+      "def": 112,
+      "spAtk": 190,
+      "spDef": 103,
+      "cr": 10,
+      "cd": 155
     },
-    "statNote": "设计初值：1级、初始4星、未突破，不含羁绊或装备。参照旧SSR 星墙的均值，生命×1.15、主攻×1.15、双防均值×1.1。前排生命与物防上浮5%，速度与特防下调5%；副攻为主攻的75%。",
-    "highStars": [
-      {
-        "star": 6,
-        "name": "窗后留一口气",
-        "ability": "吃一招",
-        "text": "纸壁在原格确实拦下1次对友方本体施放的单体小技能时，该友方在此技能结算完毕后获得6怒，每轮至多1次。纸壁当即耗尽；不反弹，也不再拦下一招。"
-      }
-    ],
+    "statNote": "冥河昼断演练按六类职业匹配双方基础生命、攻防和暴击。速度、命中与抗性沿用原卡。",
+    "highStars": [],
     "bonds": [],
     "acquisition": [],
     "source": {
@@ -314,53 +250,46 @@
       }
     },
     "mechanic": {
-      "title": "偏转护壁 · 磁极地牢 · 陷阱绞杀流（75%磁极传伤 · 九宫雷桩）",
-      "summary": "【南北磁狱 & 九宫雷桩】在前排大盾与后排最高攻间强行钉入磁极：击打星墙造成的75%伤害化为无视护盾防御的磁暴真伤直接传导至后排极限主C！敌方每次开盾立即踩爆「九宫雷桩」遭穿盾炸雷+65%碎盾；叠加30%破甲、剧毒重伤、轮末毒棘齐射与36%单次承伤上限！（克制星墙：星墙开嘲讽挨打反而把75%伤害传导劈死自家主C，开盾即踩雷炸裂；克制极限流：36%铁壁限伤+磁极传伤+主C眩晕捆绑，躲在后排一样被磁暴活活震死）",
+      "title": "折霞光剑士",
+      "summary": "常规单体135%物攻，幸存者留下折痕。正面一排同时承受135%物攻。折痕所在格承受215%，隔一个格的另一端承受185%。",
       "highlights": [
-        "对角",
-        "一次异能",
-        "固定格"
+        "点燃折痕",
+        "一剑昼断"
       ]
     },
-    "counter": "低费异能试墙，或改用普通拳脚、范围和固定落点。",
-    "designNote": "已接入战斗演练与成长混战。",
+    "counter": "把折痕引到中路，避开远端反照。",
+    "designNote": "把折痕引到中路，避开远端反照。",
     "expansion": {
-      "revision": "expansion-design-1",
       "position": "前排",
-      "attackChannel": "特攻",
+      "attackChannel": "物攻",
       "archetypes": [
-        "偏转护壁"
+        "战士",
+        "折霞光剑士"
       ],
-      "hook": "演武廊只有一扇受护的角窗，亲人和买票人隔着廊坐。"
+      "recommendedSlots": [
+        2,
+        1
+      ]
     },
     "combatRules": {
-      "revision": "expansion-design-1",
-      "implementation": "company-v6",
       "general": [
-        "同一份痕、印或器件仅结算一次；额外段不递归触发追加或计数。",
-        "星霜演化只加强标出的那一次结算，不增加段数或行动。"
+        "同一指标并列时取小格号。正面一排优先前排，所选排为空时改取另一排。",
+        "印记与记录保留至施放后第三回合结束。重放小技能时覆盖原记录，必杀出手时消耗。"
       ],
       "statuses": []
-    }
+    },
+    "limitations": [
+      {
+        "name": "一剑昼断",
+        "text": "把折痕引到中路，避开远端反照。"
+      }
+    ]
   },
   "statProfile": "atlas-initial",
   "initialStars": 4,
-  "battleEdition": {
-    "revision": 6,
-    "normal": "one m100",
-    "small": "front p165 shield115",
-    "ultimate": "col p215 poison2 strip"
-  },
-  "combatProfile": "company",
-  "round7Overhaul": {
-    "version": 1,
-    "batch": 21,
-    "archetype": "magnet_prison",
-    "archetypeName": "磁极地牢 · 陷阱绞杀流（75%磁极传伤 · 九宫雷桩）",
-    "synergyRole": "anchor",
-    "antiStarWall": "星墙开嘲讽挨打反而把75%伤害传导劈死自家主C，开盾即踩雷炸裂",
-    "antiHypercarry": "36%铁壁限伤+磁极传伤+主C眩晕捆绑，躲在后排一样被磁暴活活震死"
-  },
+  "combatProfile": "formation",
+  "roleName": "折霞光剑士",
+  "job12": "折霞光剑士",
   "cultivationRole": "tank",
   "cultivationSkill": {
     "name": "立纸",
@@ -372,6 +301,48 @@
   "sources": [
     "voyage"
   ],
-  "matBonus": 0,
-  "dupGain": 15
+  "dupGain": 15,
+  "starRoute": [
+    {
+      "star": 5,
+      "stat": "def",
+      "percent": 6
+    },
+    {
+      "star": 6,
+      "stat": "hp",
+      "percent": 7
+    },
+    {
+      "star": 7,
+      "stat": "spDef",
+      "percent": 5
+    },
+    {
+      "star": 8,
+      "stat": "res",
+      "percent": 4
+    },
+    {
+      "star": 9,
+      "stat": "hp",
+      "percent": 6
+    },
+    {
+      "star": 10,
+      "stat": "spAtk",
+      "percent": 5
+    },
+    {
+      "star": 11,
+      "stat": "def",
+      "percent": 7
+    },
+    {
+      "star": 12,
+      "stat": "hp",
+      "percent": 9
+    }
+  ],
+  "matBonus": 0
 }

@@ -48,5 +48,177 @@
     "assets/fx/custom/skill-impact.png",
     "assets/fx/custom/ult-impact.png"
   ],
-  "status": "in_progress"
+  "status": "in_progress",
+  "batch17": {
+    "title": "XS 第十七批 · 悬丝断海",
+    "palette": {
+      "primary": "#c48a4d",
+      "accent": "#ffe4a3",
+      "tone": "#251b22",
+      "vignette": "#28575E"
+    },
+    "element": "time",
+    "role": "tank",
+    "rarity": "SSR",
+    "source": "assets/fx/custom/xs17-poses.png",
+    "material": "assets/fx/custom/xs17-plate.png",
+    "prompt": "xs17-prompts.md",
+    "voice": "content/cards/xs175/assets/audio/xs17-ultimate.mp3",
+    "staging": "右向标准直立，脚底居中，敌方整组水平镜像。接触只随实际战报。禁止添加光球、整屏白闪和虚构伤害。",
+    "actions": [
+      {
+        "key": "normal",
+        "skillName": "宋秋汐·普攻",
+        "route": "key",
+        "sourceType": "hand",
+        "sourceAnchor": "出手姿态的器尖",
+        "hitAnchor": "胸腰",
+        "hitMs": 391,
+        "endMs": 713,
+        "direction": "铜匙从握点划出一道短促的锁光。",
+        "curve": "握点起飞，沿抛物弧加速",
+        "arc": 0.18,
+        "targetMode": "enemy",
+        "releaseMs": 144,
+        "hitTimes": [
+          391
+        ],
+        "baseDuration": 713,
+        "observed": [
+          {
+            "count": 6,
+            "actual": "normal",
+            "targets": [
+              "e0"
+            ],
+            "registrations": []
+          },
+          {
+            "count": 3,
+            "actual": "normal",
+            "targets": [
+              "e0"
+            ],
+            "registrations": []
+          },
+          {
+            "count": 1,
+            "actual": "normal",
+            "targets": [
+              "e0"
+            ],
+            "registrations": []
+          }
+        ],
+        "description": "对一名敌人造成100%特攻伤害，获得35怒气。"
+      },
+      {
+        "key": "skill",
+        "skillName": "立柜",
+        "route": "cabinet",
+        "sourceType": "ground",
+        "sourceAnchor": "登记格地面",
+        "hitAnchor": "脚下",
+        "hitMs": 672,
+        "endMs": 1182,
+        "direction": "友方登记格的门槛先起，两扇柜门分开，底座沉入地面。",
+        "curve": "贴地起势，沿竖轴缓入缓出",
+        "arc": 0.22,
+        "targetMode": "ally",
+        "releaseMs": 253,
+        "hitTimes": [
+          672
+        ],
+        "baseDuration": 1182,
+        "observed": [
+          {
+            "count": 6,
+            "actual": "skill",
+            "targets": [
+              "a1"
+            ],
+            "registrations": []
+          },
+          {
+            "count": 3,
+            "actual": "skill",
+            "targets": [
+              "a1"
+            ],
+            "registrations": []
+          },
+          {
+            "count": 1,
+            "actual": "skill",
+            "targets": [
+              "a1"
+            ],
+            "registrations": []
+          }
+        ],
+        "description": "登记最低血线的友方所在格3轮。"
+      },
+      {
+        "key": "xs175-skill-2",
+        "skillName": "迟一笔",
+        "route": "ledger",
+        "sourceType": "ground",
+        "sourceAnchor": "柜所在格门槛",
+        "hitAnchor": "胸腰",
+        "hitMs": 1212,
+        "endMs": 2063,
+        "direction": "原格铜锁弹出，双门咬合，砂粒倒流，留待下次实际受伤。",
+        "curve": "贴地起势，沿竖轴缓入缓出",
+        "arc": 0.28,
+        "targetMode": "ally",
+        "releaseMs": 463,
+        "hitTimes": [
+          1212
+        ],
+        "baseDuration": 2063,
+        "observed": [
+          {
+            "count": 6,
+            "actual": "xs175-skill-2",
+            "targets": [
+              "a0"
+            ],
+            "registrations": [
+              {
+                "kind": "desk",
+                "uid": "a1"
+              }
+            ]
+          },
+          {
+            "count": 3,
+            "actual": "xs175-skill-2",
+            "targets": [
+              "a0"
+            ],
+            "registrations": [
+              {
+                "kind": "desk",
+                "uid": "a1"
+              }
+            ]
+          },
+          {
+            "count": 1,
+            "actual": "xs175-skill-2",
+            "targets": [
+              "a0"
+            ],
+            "registrations": [
+              {
+                "kind": "desk",
+                "uid": "a1"
+              }
+            ]
+          }
+        ],
+        "description": "该格下次直接损血迟记40%，最多25%当事人最大生命，下次本人行动末清账，当时的盾可吸收。"
+      }
+    ]
+  }
 }

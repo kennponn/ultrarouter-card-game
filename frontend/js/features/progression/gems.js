@@ -1,3 +1,7 @@
+function gemsRankSteps(item) {
+  const late = item.quality === 'stellar' ? Math.max(0, item.rank - 15) : 0;
+  return item.rank - 1 + late * .5 + 2 * Math.floor(late / 5);
+}
 function gemRules() { return Store.profile?.gems; }
 function gemIdentity(key) {
   const r=gemRules(); if (!r || typeof key!=="string" || key.length>200) return null;
@@ -32,7 +36,7 @@ function gemBonuses(i) {
   for(const [stat,scale] of Object.entries(f.flat)){
     flat[stat]=gemFixedStat(i.grade,i.level,i.rank,stat,scale)+Math.floor((i.legacy||0)*scale/4);
   }
-  const budget=(q.budget+(i.rank-1)*q.rank_budget)*(f.core?1.4:1);
+  const budget=(q.budget+gemsRankSteps(i) * q.rank_budget)*(f.core?1.4:1);
   for(const [stat,share] of Object.entries(t.shares)){let value=budget*share*r.conversion[stat];if(stat==="rage")value=Math.max(1,Math.round(value));add({[stat]:value});}
   if(f.basic_only)return {flat,bonus,subs};
   [...gemDirected(i),...i.rolls].slice(0,q.sub_count).forEach((key,n)=>{const sub=r.subs[key],unlock=[1,20,50,90,130][n],scale=n===4?1:q.sub_power*(.4+.6*l/149)*(1+.08*Math.floor(i.rank/10)),value=sub.value*scale;subs.push({key,name:sub.name,effect:sub.effect,value,unlock,active:i.level>=unlock,random:n>=2});if(i.level>=unlock)add({[sub.effect]:value});});
@@ -138,6 +142,7 @@ function gemCultivationPanel(view,info) {
       <div class="art-card-block">
         <div class="art-sec-head"><h5>等级强化与升阶突破</h5><span class="art-pill-meta">每10阶基础成长 +${Math.round(100*(q.rank_flat??.08))}%</span></div>
         ${feedUI}
+        ${i.quality === 'stellar' ? '<small class="art-note">16 阶起百分比词条每阶增量提高 50%，20 阶起每 5 阶额外增加 2 阶基础增量。</small>' : ''}
         <div class="art-rank-wrap">
           ${i.rank<60?artifactRankPicker("gems",i,gemRankCost(i)):""}
           <div class="ws-actions">${button("rank",i.rank>=60?"阶位已满":`升至${i.rank+1}阶 · 同款宝石 ×${gemRankCost(i)}`,i.rank<60&&!!artifactRankSelection("gems",i,gemRankCost(i)))}</div>
@@ -312,10 +317,13 @@ async function gemAction(action) {
   let fields={girl_id:view.id,count:view.slot,item_id:info.equipped?.id};
   if(action==="resonate")fields={girl_id:view.id,choice:query("resonance")};
   else if(action==="smelt"){const quality=query("quality"),materials=gemFodder(quality,"",3,"",false);if(!materials){toast("未培养副本不足3颗");return;}fields={item_id:quality,choice:query("core"),materials};}
-  else if(action==="salvage"){if(!info.selected?.count)return;const n=Math.max(1,Math.min(10000,info.selected.count,Math.floor(Number(query("salvage-count"))||1)));fields={item_id:info.selected.id,count:n};}
+  else if(action==="salvage"){if(!info.selected?.count || query("salvage-count")==="0")return;const n=Math.max(1,Math.min(10000,info.selected.count,Math.floor(Number(query("salvage-count"))||1)));fields={item_id:info.selected.id,count:n};}
   else {
     if(!i?.gem2)return;
-    if(action==="feed"){const n=Number(query("count")),key=query("stone");if(!Number.isInteger(n)||n<1||n>10000||!artifactFeedOptions("gems").some(o=>o.id===key)||artifactMaterialStock("gems",key)<n)return;fields.materials={[key]:n};}
+    const picker = action==="feed" && document.querySelector("#ws-submodal .stone-picker");
+    if (picker) {
+      if (i.level>=150 || !(fields.materials=galleryStoneSelection(picker,fields.item_id))) return;
+    } else if(action==="feed"){const n=Number(query("count")),key=query("stone");if(!Number.isInteger(n)||n<1||n>10000||!artifactFeedOptions("gems").some(o=>o.id===key)||artifactMaterialStock("gems",key)<n)return;fields.materials={[key]:n};}
     if(action==="rank"){if(i.rank>=60)return;const materials=artifactRankSelection("gems",i,gemRankCost(i));if(!materials){toast("请选择足量的同系列、同品质、同倾向宝石");return;}fields.materials=materials;}
     if(action==="tune")fields.choice=query("tendency");
     if(action==="reforge"&&query("lock"))fields.choice=query("lock");
@@ -323,9 +331,9 @@ async function gemAction(action) {
   }
   if(["salvage","smelt","ascend"].includes(action)){
     const details=fields.materials?Object.entries(fields.materials).map(([k,n])=>`${gemRules().families[gemIdentity(k).family].name} ×${n}`).join("、"):`${info.selected.name} ×${fields.count||1}`;
-    if(!window.confirm(`确认${{salvage:"分解",smelt:"熔铸",ascend:"升华"}[action]}？\n${details}\n所需副本与材料将被消耗。`))return;
+    if(!await window.workshopConfirm(`确认${{salvage:"分解",smelt:"熔铸",ascend:"升华"}[action]}？\n${details}\n所需副本与材料将被消耗。`))return;
   }
-  if((action==="rank"||action==="feed"&&Object.keys(fields.materials).some(k=>gemIdentity(k)))&&!confirmArtifactMaterials(fields.materials,action==="rank"?"升阶":"吞噬升级"))return;
+  if((action==="rank"||action==="feed"&&Object.keys(fields.materials).some(k=>gemIdentity(k)))&&!await confirmArtifactMaterials(fields.materials,action==="rank"?"升阶":"吞噬升级"))return;
   gemPending=true;
   try{const result=await Store.mutate(`gem2_${action}`,fields);if(!result||view.epoch!==Store.sessionEpoch||!Store.ready())return;refreshCultivationViews(view.id);toast((result.drops||[]).join(" · ")||"宝石配置已保存");}finally{gemPending=false;}
 }

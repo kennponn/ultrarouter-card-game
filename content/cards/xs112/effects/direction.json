@@ -49,5 +49,82 @@
     "assets/fx/custom/skill-impact.png",
     "assets/fx/custom/ult-impact.png"
   ],
-  "status": "in_progress"
+  "status": "in_progress",
+  "batch08": {
+    "group": "回归覆盖",
+    "cardId": "xs112",
+    "name": "辛满潮",
+    "element": "water",
+    "role": "assault",
+    "rarity": "S",
+    "actions": [
+      {
+        "key": "normal",
+        "skillName": "辛满潮·普攻",
+        "route": "brine",
+        "style": "saltBreaker",
+        "direction": "扛肩一掀，盐晶刮过。",
+        "releaseMs": 138,
+        "hitTimes": [
+          401
+        ],
+        "optionalFollow": false,
+        "baseDuration": 784,
+        "materialFile": "assets/fx/custom/xs08-atlas.webp",
+        "target": "enemy",
+        "rule": "one p100",
+        "label": "常规单体"
+      },
+      {
+        "key": "skill",
+        "skillName": "赊潮",
+        "route": "credit",
+        "style": "saltBreaker",
+        "direction": "压腿旋身，水刃上挑再切下。",
+        "releaseMs": 245,
+        "hitTimes": [
+          636
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1126,
+        "materialFile": "assets/fx/custom/xs08-atlas.webp",
+        "target": "enemy",
+        "rule": "one cost12 p170",
+        "label": "自身及常规敌人"
+      },
+      {
+        "key": "xs112-skill-2",
+        "skillName": "卸潮",
+        "route": "breaker",
+        "style": "saltBreaker",
+        "direction": "负重、蹬地、卸肩。浪腹从头顶砸下，浪脚贴地返涌。",
+        "releaseMs": 385,
+        "hitTimes": [
+          1055
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1777,
+        "materialFile": "assets/fx/custom/xs08-atlas.webp",
+        "target": "enemy",
+        "rule": "highHp p280",
+        "label": "生命最高敌人"
+      }
+    ],
+    "spoken": "海，压下来！",
+    "material": "surf",
+    "palette": {
+      "primary": "#2E8EC9",
+      "accent": "#FF8599",
+      "tone": "#102236",
+      "vignette": "#2E223D"
+    }
+  },
+  "zenith08": {
+    "mode": "fxReview=08",
+    "config": "zenith08.json",
+    "art": "zenith-art.json",
+    "script": "fx/zenith08.js",
+    "prompts": "prompts.md",
+    "qa": "qa.md"
+  }
 }

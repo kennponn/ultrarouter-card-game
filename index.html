@@ -4,9 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>星霜少女</title>
+<link rel="preload" as="script" href="frontend/js/data/data.js?v=09f60f1f9715">
 <style>html[data-starting-image-cache] body { display: none }</style>
 <script src="frontend/js/core/image-cache.js?v=d5cfbe942369"></script>
-<script src="frontend/js/core/viewport.js?v=7b18d7ee7f1f"></script>
+<script src="frontend/js/core/viewport.js?v=c5f650911bac"></script>
 <link rel="stylesheet" href="frontend/css/base/tokens.css?v=dcb97c8e84b6">
 <link rel="stylesheet" href="frontend/css/base/style.css?v=9955b56bfb3f">
 <link rel="stylesheet" href="frontend/css/base/components.css?v=ebb2ef2edd26">
@@ -20,9 +21,10 @@
 <link rel="stylesheet" href="frontend/css/features/fleet.css?v=5985231e4a4e">
 <link rel="stylesheet" href="frontend/css/features/harbor-mail.css?v=4607ca07e264">
 <link rel="stylesheet" href="frontend/css/features/calendar.css?v=342c3a713c00">
-<link rel="stylesheet" href="frontend/css/features/battle-motion.css?v=4749ef02d9fd">
-<link rel="stylesheet" href="frontend/css/features/battle-status-vfx.css?v=1dee0f592434">
-<link rel="stylesheet" href="frontend/css/features/battle-menu.css?v=e731c1f75f5a">
+<link rel="stylesheet" href="frontend/css/features/battle-motion.css?v=8c1f24a639e5">
+<link rel="stylesheet" href="frontend/css/features/battle-status-vfx.css?v=428faafa2c90">
+<link rel="stylesheet" href="frontend/css/features/battle-actions.css?v=0957b6850a83">
+<link rel="stylesheet" href="frontend/css/features/battle-menu.css?v=35e022a8d0e0">
 <link rel="stylesheet" href="frontend/css/features/battle.css?v=69b295f3355d">
 <link rel="stylesheet" href="frontend/css/features/world.css?v=475523022c46">
 <link rel="stylesheet" href="frontend/css/features/codex.css?v=d8752c6fb3d9">
@@ -30,8 +32,8 @@
 <link rel="stylesheet" href="frontend/css/layout/navigation.css?v=948c9af9c75b">
 <link rel="stylesheet" href="frontend/css/features/adventure.css?v=cf0eebb49037">
 <link rel="stylesheet" href="frontend/css/features/card-exchange.css?v=0dfc00cfd467">
-<link rel="stylesheet" href="frontend/css/features/guild-reference.css?v=8574de20c1b6">
-<link rel="stylesheet" href="frontend/css/features/guildwar-reference.css?v=be3712c1aca3">
+<link rel="stylesheet" href="frontend/css/features/guild-reference.css?v=13d5ec968ecc">
+<link rel="stylesheet" href="frontend/css/features/guildwar-reference.css?v=0252ebb47116">
 <link rel="stylesheet" href="frontend/css/features/stage-reference.css?v=35e218eb9b20">
 <link rel="stylesheet" href="frontend/css/features/resource-menu.css?v=49b6949af564">
 <link rel="stylesheet" href="frontend/css/features/tower-scene.css?v=323b8662dc81">
@@ -51,13 +53,13 @@
 <link rel="stylesheet" href="frontend/css/layout/sunlit-art.css?v=aa2176550a2b">
 <link rel="stylesheet" href="frontend/css/features/final-polish.css?v=c8a33a62dc0a">
 <link rel="stylesheet" href="frontend/css/features/cultivation-buttons.css?v=1a74ba856763">
-<link rel="stylesheet" href="frontend/css/features/guild-harbor-replica.css?v=7cdf448974ab">
+<link rel="stylesheet" href="frontend/css/features/guild-harbor-replica.css?v=0095d112df03">
   <link rel="stylesheet" href="frontend/css/features/bag-reference.css?v=12b4c18cc311">
   <link rel="stylesheet" href="frontend/css/features/cultivation-sanctum.css?v=72f675f942c3">
   <link rel="stylesheet" href="frontend/css/features/tower-replica.css?v=63d3f6ae71d9">
   <link rel="stylesheet" href="frontend/css/features/three-module-integration.css?v=d542541ab6b6">
   <link rel="stylesheet" href="frontend/css/layout/responsive.css?v=fc89458c653e">
-  <link rel="stylesheet" href="frontend/css/features/bounty-reference.css?v=1a8d3f5d5b6e">
+  <link rel="stylesheet" href="frontend/css/features/bounty-reference.css?v=475a6d1c5b9d">
   <link rel="stylesheet" href="frontend/css/features/market-reference.css?v=53b8151a3b33">
   <link rel="stylesheet" href="frontend/css/features/recovery.css?v=50a293307bb0">
   <link rel="stylesheet" href="frontend/css/features/cultivation-page.css?v=b0a27c0aef5c">
@@ -65,7 +67,7 @@
   <link rel="stylesheet" href="frontend/css/features/port.css?v=3cf3650bf83f">
   <link rel="stylesheet" href="frontend/css/features/handbook.css?v=75ab276aca41">
   <link rel="stylesheet" href="frontend/css/features/adventure-journey-replica.css?v=e390d72c63e3">
-  <link rel="stylesheet" href="frontend/css/features/astral-hall.css?v=6d6061c9f448">
+  <link rel="stylesheet" href="frontend/css/features/astral-hall.css?v=017f36c439f2">
   <link rel="stylesheet" href="frontend/css/features/arena-ladder.css?v=702c85af6616">
   <link rel="stylesheet" href="frontend/css/features/arena-duels.css?v=bc6ccf0541e6">
   <link rel="stylesheet" href="frontend/css/features/harbor-scenes.css">
@@ -78,8 +80,9 @@
   <link rel="stylesheet" href="frontend/css/features/crew.css?v=acbeb057dbf7">
   <link rel="stylesheet" href="frontend/css/features/expedition-sea.css?v=7edf9b8c5304">
   <link rel="stylesheet" href="frontend/css/features/treasury.css">
-  <link rel="stylesheet" href="frontend/css/features/world-boss.css?v=80443e754554">
-<link rel="stylesheet" href="frontend/css/layout/aurora.css?v=da4b2ba157f2">
+  <link rel="stylesheet" href="frontend/css/features/world-boss.css?v=54c00ac704a8">
+<link rel="stylesheet" href="frontend/css/layout/aurora.css?v=6322f8a1048e">
+<link rel="stylesheet" href="frontend/css/features/workshop-gallery.css?v=1df84b0d2592">
 </head>
 <body>
 
@@ -348,7 +351,6 @@
     <section class="page" id="page-adventure" aria-label="冒险之路"><div id="adventure-body"></div></section>
     <section class="page social-page harbor-page" id="page-tower" aria-label="试炼之塔"><div id="tower-body"></div></section>
     <section class="page" id="page-bounty" aria-label="赏金竞技场">
-      <div class="arena-backdrop" aria-hidden="true"><div class="arena-backdrop-art"></div><div class="arena-backdrop-aura"></div><div class="arena-backdrop-stars"></div><div class="arena-backdrop-vignette"></div></div>
       <div id="bounty-body"></div>
     </section>
     <section class="page port-view" id="page-guildwar" aria-label="公会战"><div id="guildwar-body"></div></section>
@@ -400,14 +402,13 @@
         <span id="bh-status" role="status" aria-live="polite"></span>
         <button id="btn-flee" onclick="battleControl()">撤退</button>
       </div>
-      <div id="battle-transport" hidden aria-hidden="true" aria-label="战报播放控制">
+      <div id="battle-transport" hidden aria-hidden="true" aria-label="战斗播放控制">
         <div class="battle-transport-group"><button type="button" id="battle-pause" onclick="toggleBattlePause()">暂停</button><button type="button" id="battle-step" onclick="stepBattle()">单步</button></div>
         <span class="battle-round">回合 <b id="battle-round">0</b></span>
         <div class="battle-transport-group" aria-label="播放速度"><button type="button" data-battle-speed="1" onclick="setBattleSpeed(1)" aria-pressed="true">1×</button><button type="button" data-battle-speed="2" onclick="setBattleSpeed(2)" aria-pressed="false">2×</button><button type="button" data-battle-speed="4" onclick="setBattleSpeed(4)" aria-pressed="false">4×</button></div>
       </div>
-      <div class="battle-report-tools" aria-label="战报工具">
+      <div class="battle-report-tools" aria-label="战斗工具">
         <span id="battle-report-status" role="status"></span>
-        <button type="button" id="battle-log-toggle" aria-controls="battle-log" aria-expanded="false" onclick="toggleBattleLog()">战报</button>
         <button type="button" id="battle-skip" onclick="skipBattlePlayback()">跳过演出</button>
         <button type="button" id="battle-result-open" hidden onclick="openBattleResult()">查看结算</button>
       </div>
@@ -423,8 +424,8 @@
         </div>
 
         <canvas id="vfx-screen-canvas" aria-hidden="true"></canvas>
-        <div class="replay-float-bar" id="bounty-replay-bar" hidden aria-label="赏金战报操作">
-          <span class="rfb-badge">赏金战报</span><strong id="bounty-replay-title"></strong>
+        <div class="replay-float-bar" id="bounty-replay-bar" hidden aria-label="赏金对决操作">
+          <span class="rfb-badge">赏金对决</span><strong id="bounty-replay-title"></strong>
           <div class="rfb-actions"><button type="button" onclick="skipBattlePlayback()">跳过演出</button><button type="button" class="rfb-exit" onclick="leaveActivityReplay()">返回竞技场</button></div>
         </div>
         <div id="scene-flash" class="hidden" aria-hidden="true"></div>
@@ -512,7 +513,6 @@
           </div>
         </div>
       </div>
-      <div id="battle-log" hidden aria-hidden="true" role="log" aria-label="战斗记录" aria-live="off"><header><strong>战斗记录</strong><button type="button" onclick="toggleBattleLog()">关闭</button></header><div class="bl-lines" tabindex="0" aria-label="战报历史，可滚动查看"></div></div>
     </section>
 
     <section id="page-cases" class="page"><div class="harbor-heading"><div><p>星霜港调查局</p><h2>异闻调查</h2></div><button type="button" class="harbor-link" data-nav="page-festival">返回活动</button></div><div id="cases-body"></div></section>
@@ -575,98 +575,104 @@
 </div>
 
 <script src="frontend/js/core/config.js?v=ace06dba32b9"></script>
-<script src="frontend/js/core/idb-cache.js?v=1a2b3c4d5e6f"></script>
-<script src="frontend/js/core/store.js?v=e4b30f983062"></script>
-<script src="frontend/js/data/data.js?v=56550903e195"></script>
-<script src="frontend/js/data/migration.js?v=c62d6a3659a0"></script>
-<script src="frontend/js/data/monster-sequences.js?v=6e7beeb1b534"></script>
+<script src="frontend/js/core/idb-cache.js?v=d83d65692a0d"></script>
+<script src="frontend/js/core/store.js?v=ffed3236dbe4"></script>
+<script src="frontend/js/data/data.js?v=09f60f1f9715"></script>
+<script src="frontend/js/data/migration.js?v=4e0775a36cc5"></script>
+<script src="frontend/js/data/monster-sequences.js?v=17bdb6354e95"></script>
 <script src="frontend/js/features/voyage/migration-ui.js?v=cf4e379ccdc2"></script>
 <script src="frontend/js/features/progression/role-effects.js?v=279cd16e2abe"></script>
-<script src="frontend/js/shared/ui.js?v=e22c3a8f7b82"></script>
-<script src="frontend/js/shared/ui-sequences.js?v=0438f6a329d6"></script>
+<script src="frontend/js/shared/ui.js?v=9ca4eb06f34f"></script>
+<script src="frontend/js/shared/ui-sequences.js?v=99a8a89e3e27"></script>
 <script src="frontend/js/shared/sunlit-art.js?v=a317b22ecf79"></script>
-<script src="frontend/js/shared/item-icon-data.js?v=86d602f1890f"></script>
+<script src="frontend/js/shared/item-icon-data.js?v=af0940516886"></script>
 <script src="frontend/js/shared/item-icons.js?v=1ca655b43699"></script>
 <script src="frontend/js/shared/reward-chests.js?v=21da4a27ec0d"></script>
-<script src="frontend/js/shared/choice-chests.js?v=5c129a429b23"></script>
+<script src="frontend/js/shared/choice-chests.js?v=14b28f06fa07"></script>
 <script src="frontend/js/features/collection/codex-data.js?v=cd7f57f04adb"></script>
 <script src="frontend/js/features/collection/codex-effects.js?v=b38ab60d2137"></script>
-<script src="frontend/js/features/collection/codex.js?v=5a3143a0027c"></script>
+<script src="frontend/js/features/collection/codex.js?v=ee3b02cae054"></script>
 <script src="frontend/js/features/economy/market-view.js?v=be50697969d8"></script>
 <script src="frontend/js/features/economy/market.js?v=13260b47834e"></script>
-<script src="frontend/js/features/arena/ladder.js?v=9592ae9e9282"></script>
-<script src="frontend/js/features/progression/progression.js?v=0ccdb0c45e5c"></script>
-<script src="frontend/js/features/progression/awakening-preview.js?v=1c469670d824"></script>
-<script src="frontend/js/features/progression/dual-wings.js?v=c182125f18ab"></script>
+<script src="frontend/js/features/arena/ladder.js?v=5dde1f91ff1c"></script>
+<script src="frontend/js/features/progression/progression.js?v=71cf6a9bad33"></script>
+<script src="frontend/js/features/progression/contract-shop.js?v=10cb990555a4"></script>
+<script src="frontend/js/features/progression/dual-wings.js?v=dd68f251137b"></script>
 <script src="frontend/js/features/progression/friends.js?v=8f969a108a2a"></script>
-<script src="frontend/js/features/progression/gems.js?v=24ddbc13fbd9"></script>
-<script src="frontend/js/features/progression/chips-v4.js?v=a5cf547b5e85"></script>
-<script src="frontend/js/features/progression/curios.js?v=d3c8cede3bc4"></script>
-<script src="frontend/js/features/progression/atelier.js?v=f70acf82256c"></script>
+<script src="frontend/js/features/progression/gems.js?v=118703294885"></script>
+<script src="frontend/js/features/progression/chips-v4.js?v=423dde7d3176"></script>
+<script src="frontend/js/features/progression/curios.js?v=3d2b227ef5e2"></script>
+<script src="frontend/js/features/progression/atelier.js?v=8d3f62a0ca43"></script>
 <script src="frontend/js/features/progression/training.js?v=c7d00a4f85c5"></script>
-<script src="frontend/js/features/progression/experience.js?v=2ac3936c30f0"></script>
+<script src="frontend/js/features/progression/experience.js?v=f34da9680c74"></script>
 <script src="frontend/js/features/progression/vigil.js?v=8c5cfbc26647"></script>
 <script src="frontend/js/features/activities/cases.js?v=46195cf717df"></script>
 <script src="frontend/js/features/activities/cipher.js?v=2057b054c698"></script>
-<script src="frontend/js/features/activities/dispatch.js?v=3be180337595"></script>
-<script src="frontend/js/features/progression/carry.js?v=4840d83cfda8"></script>
-<script src="frontend/js/features/activities/world.js?v=d6bbef2ad984"></script>
-<script src="frontend/js/features/progression/workshop.js?v=c15818bc8eac"></script>
+<script src="frontend/js/features/activities/dispatch.js?v=ea7001b2e229"></script>
+<script src="frontend/js/features/progression/carry.js?v=3bd77d869481"></script>
+<script src="frontend/js/features/activities/world.js?v=0643c2a76ff6"></script>
+<script src="frontend/js/features/progression/workshop.js?v=6698620b63cb"></script>
 <script src="frontend/js/features/activities/harbor-duty.js?v=15e31513fa18"></script>
-<script src="frontend/js/features/battle/monster-motion.js?v=96d00c1fb0ab"></script>
-<script src="frontend/js/features/battle/fx/skills.js?v=645a9abae3e4"></script>
+<script src="frontend/js/features/battle/monster-motion.js?v=cd682b2d6f0b"></script>
+<script src="frontend/js/features/battle/fx/monster-effects.js?v=876c5b55d79d"></script>
+<script src="frontend/js/features/battle/fx/lineup.js?v=7c9c4a125bde"></script>
+<script src="frontend/js/features/battle/fx/skills.js?v=50120d3d869c"></script>
 <script src="frontend/js/features/battle/fx/joinery-design.js?v=3747da7dd6cb"></script>
-<script src="frontend/js/features/battle/fx/atlas-designs.js?v=bb581aada347"></script>
-<script src="frontend/js/features/battle/fx/eleven-designs.js?v=8e2c67682689"></script>
-<script src="frontend/js/features/battle/fx/eleven-asset-plans.js?v=5c3cbe2d08b6"></script>
-<script src="frontend/js/features/battle/fx/model.js?v=3f13d9d98ee2"></script>
-<script src="frontend/js/features/battle/fx/card-fx-overrides.js?v=59d2e8a47d57"></script>
-<script src="frontend/js/features/battle/fx/sequence-effects.js?v=35917b32bf54"></script>
-<script src="frontend/js/features/battle/fx/spell-canvas.js?v=5c62ef34c81b"></script>
-<script src="frontend/js/features/battle/fx/layers.js?v=b6f94d863482"></script>
-<script src="frontend/js/features/battle/battle-sfx.js?v=aee864695e1f"></script>
-<script src="frontend/js/features/battle/battle-vfx.js?v=6b64dc261f50"></script>
-<script src="frontend/js/features/battle/battle-motion.js?v=9f30e5a64411"></script>
-<script src="frontend/js/features/battle/status-vfx.js?v=5318edad5a8b"></script>
-<script src="frontend/js/features/battle/fx/dream-textures.js?v=1e241927e310"></script>
-<script src="frontend/js/features/battle/fx/delivered-textures.js?v=0e6097b5ec7c"></script>
-<script src="frontend/js/features/battle/fx/dream-motifs.js?v=8ed5af40c437"></script>
-<script src="frontend/js/features/battle/dream-effects.js?v=eb48a159c52a"></script>
-<script src="frontend/js/features/battle/fx/eleven-motifs.js?v=dc41c4b4bd19"></script>
-<script src="frontend/js/features/battle/specialist-effects.js?v=af46e8a8ef2b"></script>
-<script src="frontend/js/features/battle/sequence-effects.js?v=1e989f668287"></script>
-<script src="frontend/js/features/battle/battle.js?v=f20ed2a430c1"></script>
+<script src="frontend/js/features/battle/fx/atlas-designs.js?v=fa0d420dced1"></script>
+<script src="frontend/js/features/battle/fx/eleven-designs.js?v=a525eb8cb402"></script>
+<script src="frontend/js/features/battle/fx/eleven-asset-plans.js?v=7341abe9658a"></script>
+<script src="frontend/js/features/battle/fx/model.js?v=6b7884cf1c6e"></script>
+<script src="frontend/js/features/battle/fx/card-fx-overrides.js?v=8d55b0ffb5b9"></script>
+<script src="frontend/js/features/battle/fx/choreography.js?v=4178f9e9d13b"></script>
+<script src="frontend/js/features/battle/fx/sequence-effects.js?v=6a90eef19fe7"></script>
+<script src="frontend/js/features/battle/fx/actions.js?v=cb94ba7f4fe2"></script>
+<script src="frontend/js/features/battle/fx/spell-canvas.js?v=f282a54212db"></script>
+<script src="frontend/js/features/battle/fx/layers.js?v=6a914208a761"></script>
+<script src="frontend/js/features/battle/battle-sfx.js?v=f588e34cc9f1"></script>
+<script src="frontend/js/features/battle/battle-vfx.js?v=7f95359b9258"></script>
+<script src="frontend/js/features/battle/bell-effects.js?v=708e62785c2d"></script>
+<script src="frontend/js/features/battle/battle-motion.js?v=18d06fec0995"></script>
+<script src="frontend/js/features/battle/status-vfx.js?v=b8c889f5a590"></script>
+<script src="frontend/js/features/battle/fx/dream-textures.js?v=c120aebfec77"></script>
+<script src="frontend/js/features/battle/fx/delivered-textures.js?v=1ab94914a843"></script>
+<script src="frontend/js/features/battle/fx/dream-motifs.js?v=43b594b803e5"></script>
+<script src="frontend/js/features/battle/dream-effects.js?v=f45081a6ec03"></script>
+<script src="frontend/js/features/battle/fx/eleven-motifs.js?v=d1136ec7d1eb"></script>
+<script src="frontend/js/features/battle/specialist-effects.js?v=b5e0a35846c7"></script>
+<script src="frontend/js/features/battle/sequence-effects.js?v=350acbddd24e"></script>
+<script src="frontend/js/features/battle/battle.js?v=71dddc273180"></script>
 <script src="frontend/js/features/activities/festival.js?v=2b4b64c7b364"></script>
-<script src="frontend/js/features/activities/almanac.js"></script>
+<script src="frontend/js/features/activities/almanac.js?v=2e4e9cb89c2c"></script>
 <script src="frontend/js/features/activities/whale-rules.js"></script>
 <script src="frontend/js/features/activities/whale.js"></script>
-<script src="frontend/js/features/activities/seven-day.js?v=e034d7135be1"></script>
-<script src="frontend/js/features/activities/calendar.js?v=5e3f390c64e7"></script>
-<script src="frontend/js/features/harbor/captain.js?v=abef2c9fd65c"></script>
+<script src="frontend/js/features/activities/seven-day.js?v=6025ce0e9d01"></script>
+<script src="frontend/js/features/activities/calendar.js?v=f01cbcd7ca9b"></script>
+<script src="frontend/js/features/harbor/captain.js?v=e3ded988c2ed"></script>
 <script src="frontend/js/features/voyage/voyage-map.js?v=9874f6a1d75f"></script>
-<script src="frontend/js/features/voyage/voyage.js?v=78926b3f62f6"></script>
-<script src="frontend/js/features/rankings/rankings.js?v=7df3cb1f5218"></script>
-<script src="frontend/js/features/harbor/fleet.js?v=4fad1983840a"></script>
+<script src="frontend/js/features/voyage/voyage.js?v=0914d696b6f3"></script>
+<script src="frontend/js/features/rankings/rankings.js?v=76f6161b770a"></script>
+<script src="frontend/js/features/harbor/fleet.js?v=a977be5ead18"></script>
 <script src="frontend/js/features/harbor/mail.js?v=053dac9f523e"></script>
-<script src="frontend/js/features/collection/card-exchange.js?v=9608072dd0be"></script>
-<script src="frontend/js/features/progression/recovery.js?v=af41401cb238"></script>
-<script src="frontend/js/features/activities/adventure.js?v=0029cb4686ac"></script>
+<script src="frontend/js/features/collection/card-exchange.js?v=db6a936c805d"></script>
+<script src="frontend/js/features/progression/recovery.js?v=ed12e73130b5"></script>
+<script src="frontend/js/features/activities/adventure.js?v=e28314f3a9a7"></script>
 <script src="frontend/js/features/activities/tower-scene.js?v=4db93316a91f"></script>
-<script src="frontend/js/features/activities/tower.js?v=2a29f42ba6ac"></script>
-<script src="frontend/js/features/activities/bounty.js?v=9f7fa504af66"></script>
-<script src="frontend/js/features/activities/guildwar.js?v=61791d42a1d1"></script>
-<script src="frontend/js/features/progression/reform.js?v=7f2c8047edd0"></script>
-<script src="frontend/js/features/activities/expedition.js?v=98d3d1a9884d"></script>
+<script src="frontend/js/features/activities/tower.js?v=4a3708a0600d"></script>
+<script src="frontend/js/features/activities/bounty.js?v=e1a0887787c9"></script>
+<script src="frontend/js/features/activities/guildwar.js?v=c6d6cceeb9de"></script>
+<script src="frontend/js/features/progression/reform.js?v=435d8f6bb8f4"></script>
+<script src="frontend/js/features/activities/expedition.js?v=4ede819d942f"></script>
 <script src="frontend/js/features/progression/gold-draw.js?v=9effba155d5f"></script>
-<script src="frontend/js/shared/formation-drag.js?v=a11d09d53710"></script>
-<script src="frontend/js/features/progression/workshop-overlays.js?v=75457c2ebc19"></script>
-<script src="frontend/js/features/collection/bag-reference.js?v=28ef3d235d12"></script>
+<script src="frontend/js/shared/formation-drag.js?v=de1b10a1171b"></script>
+<script src="frontend/js/features/progression/workshop-overlays.js?v=7c5d1991d04f"></script>
+<script src="frontend/js/features/progression/workshop-gallery.js?v=5cf3d52dc579"></script>
+<script src="frontend/js/features/collection/bag-reference.js?v=67f74fe01ebe"></script>
 <script src="frontend/js/features/progression/summon-reference.js?v=0877720c4a7b"></script>
 <script src="frontend/js/features/battle/world-boss-vfx.js?v=2537aea59671"></script>
-<script src="frontend/js/features/activities/world-boss.js?v=be17d8a9d77c"></script>
-<script src="frontend/js/core/harbor-access.js?v=3b16ddeb4d0c"></script>
-<script src="frontend/js/core/unlock-guide.js?v=259a5cf2e711"></script>
-<script src="frontend/js/core/main.js?v=8fa1d6a9d5ff"></script>
+<script src="frontend/js/features/activities/world-boss.js?v=fab3a3ae3d51"></script>
+<script src="frontend/js/core/harbor-access.js?v=d9b0ccfcf567"></script>
+<script src="frontend/js/core/unlock-guide.js?v=78a8a3ced4c1"></script>
+<script src="frontend/js/core/main.js?v=9d0f6c596d73"></script>
 <div id="ws-submodal-mask" class="ws-submodal-mask hidden" role="dialog" aria-modal="true" aria-labelledby="ws-submodal-title"><div id="ws-submodal" class="ws-submodal-card" tabindex="-1"></div></div>
 </body>
 </html>

@@ -1,23 +1,21 @@
 /* Server-only campaign adapter. No client-provided stats or outcomes. */
 (function(root){
   'use strict';
-  const copy=x=>JSON.parse(JSON.stringify(x));
   function simulate(input){
     if(!Array.isArray(input.nativeUnits)||!input.nativeUnits.length||input.nativeUnits.length>6||input.enemies?.length!==6)throw Error('Invalid campaign roster');
     if(!Object.hasOwn(root.FrostMonsterCombat.environments,input.environment))throw Error('Invalid campaign environment');
     const mixed=root.FrostTowerMixed,roster=mixed.roster(root.FrostRoster);
-    const encounter={roster,prepare(all){
+    // Restore the server stats after computing equipment descriptors and
+    // before any opening passive reads or modifies those stats.
+    const encounter={roster,prepareNative(all){
       for(const u of all){
         const source=(u.side==='ally'?input.nativeUnits:input.enemies).find(x=>x.unit.slot===u.initialSlot),v=source?.unit;
         if(!v||v.girlId!==u.girlId)throw Error('Campaign slot mismatch');
         for(const k of ['maxHp','atk','spAtk','def','spDef','spd','cr','cd','ehr','res','rage','shield']){const n=v[k]??0;if(!Number.isFinite(n)||n<0)throw Error('Invalid campaign stats');u[k]=n;}
         u.hp=u.maxHp;u.level=v.level;u.native=source;u.card={...u.card,level:v.level,star:source.star??1};
-        if(source.skills&&u.girlId.startsWith('c'))u.card={...u.card,skills:copy(source.skills)};
+        if(source.skills&&u.girlId.startsWith('c')&&!u.card.combatProfile)u.card={...u.card,skills:root.FrostNativeBattle.trainedSkills(u.card,source.skills)};
       }
     },extend(ctx,all,rng,H){
-      // Equipment descriptors supply triggered effects; native stats already
-      // contain all flat/percent equipment growth, so restore before rules enter.
-      for(const u of all){const v=u.native.unit;for(const k of ['maxHp','atk','spAtk','def','spDef','spd','cr','cd','ehr','res','rage','shield'])u[k]=v[k]??0;u.rage=Math.min(100,u.rage+(u.sourceOpeningRage||0));u.hp=u.maxHp;}
       const b=mixed.extend(ctx,all,rng,H,input.environment||'daylight');
       const main=all.find(u=>u.side==='enemy' && u.native.unit.bossRole==='main');
       const deputy=all.find(u=>u.side==='enemy' && u.native.unit.bossRole==='deputy');
@@ -27,7 +25,7 @@
         const s=a.native;
         if(s){
           if(o.skill)value*=1+(s.skillBoost||0);
-          if(!a.girlId.startsWith('c')&&!o.passive&&!o.hostAwakening)value*=1+(o.skill?s.rageTraining||0:s.normalTraining||0);
+          if((a.card?.combatProfile||!a.girlId.startsWith('c'))&&!o.passive&&!o.hostAwakening)value*=1+(o.skill?s.rageTraining||0:s.normalTraining||0);
         }
         // The bond is live only while the deputy remains on the battlefield.
         if(t===main && deputy?.alive && !deputy.escaped && a.side!==t.side)value*=.75;
@@ -54,10 +52,6 @@
       for(const k of ['hp','maxHp','atk','spAtk','def','spDef','spd','cr','cd','ehr','res','rage','shield'])if(u[k]!==undefined)u[k]=Math.round(u[k]);
     }
     for(const e of b.events){
-      // The renderer accepts actions plus passive events, retaining the exact
-      // monster skill key for the shared sequence sheet.
-      if(e.kind==='monster-cast'){e.kind='action';const sk=root.FrostMonsterCatalog.cards.flatMap(m=>m.skills).find(s=>s.id===e.skill_key);e.skill=sk?.type==='主动';e.duration_ms=e.skill?1680:1070;}
-      else if(e.monster&&e.kind==='action'&&!e.passive&&!e.targets?.length){e.kind='monster-settle';e.passive=true;e.skill_key='';e.duration_ms=0;}
       for(const u of e.units||[])for(const k of ['hp','rage','shield','slow','slowT','stunT','silenceT','taunt','defBreak','defBreakT','atkUp','atkUpT','defUp','defUpT','dot','dotT','reflectPct','reflectT'])if(u[k]!==undefined)u[k]=Math.round(u[k]);
       for(const hit of e.targets||[]){
         for(const [from,to]of [['hpSet','hp_set'],['rageDelta','rage_delta']])if(hit[from]!==undefined){hit[to]=hit[from];delete hit[from];}

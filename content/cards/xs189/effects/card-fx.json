@@ -94,5 +94,617 @@
         "y": 0.72
       }
     }
-  ]
+  ],
+  "batch17": {
+    "preset": "xs-fx-batch17",
+    "runtime": "fx/batch17-action.js",
+    "paint": "fx/batch17-draw.js",
+    "entries": [
+      {
+        "cardId": "xs189",
+        "skillKey": "normal",
+        "skillName": "康千叶·普攻",
+        "name": "康千叶",
+        "palette": {
+          "primary": "#925cee",
+          "accent": "#38eee3",
+          "tone": "#0a0a23",
+          "vignette": "#54233B"
+        },
+        "variant": "default",
+        "defaultVariant": true,
+        "mode": "action",
+        "slug": "xs189-shear",
+        "hitTimes": [
+          382
+        ],
+        "baseDuration": 729,
+        "action": {
+          "cells": [
+            [
+              6,
+              6,
+              372,
+              52
+            ],
+            [
+              390,
+              6,
+              372,
+              332
+            ],
+            [
+              774,
+              6,
+              372,
+              50
+            ],
+            [
+              6,
+              390,
+              372,
+              210
+            ],
+            [
+              390,
+              390,
+              372,
+              354
+            ],
+            [
+              774,
+              390,
+              372,
+              291
+            ],
+            [
+              6,
+              774,
+              372,
+              341
+            ]
+          ],
+          "poses": {
+            "windup": {
+              "file": "assets/fx/custom/xs17-windup.webp",
+              "width": 0.554788,
+              "height": 0.998026,
+              "left": -0.362389,
+              "tip": [
+                0.146002,
+                -0.530109
+              ],
+              "grip": [
+                0.096002,
+                -0.510109
+              ]
+            },
+            "strike": {
+              "file": "assets/fx/custom/xs17-strike.webp",
+              "width": 0.737414,
+              "height": 0.994077,
+              "left": -0.580385,
+              "tip": [
+                0.0208,
+                -0.330701
+              ],
+              "grip": [
+                -0.0292,
+                -0.310701
+              ]
+            },
+            "follow": {
+              "file": "assets/fx/custom/xs17-follow.webp",
+              "width": 0.76308,
+              "height": 0.989141,
+              "left": -0.503366,
+              "tip": [
+                0.158036,
+                -0.581441
+              ],
+              "grip": [
+                0.108036,
+                -0.561441
+              ]
+            }
+          },
+          "idle": "assets/fx/custom/xs17-idle.webp",
+          "tip": [
+            0.990591,
+            0.490385
+          ],
+          "materialFile": "assets/fx/custom/xs17-atlas.webp",
+          "style": "xs189",
+          "cardId": "xs189",
+          "normal": true,
+          "ultimate": false,
+          "route": "shear",
+          "releaseMs": 139,
+          "hitTimes": [
+            382
+          ],
+          "recoveryMs": 347,
+          "mode": "simultaneous",
+          "sourceType": "hand",
+          "sourceAnchor": "出手姿态的器尖",
+          "hitAnchor": "胸腰",
+          "hitMs": 382,
+          "endMs": 729,
+          "sky": false,
+          "approach": "cast",
+          "stride": 0.086,
+          "pull": 0.119,
+          "tilt": 0.094,
+          "lift": 0.058,
+          "support": false,
+          "direction": "剪刃从握点平推，刃口先擦过旧线。",
+          "sound": "xs189",
+          "line": "看准这一瞬，断！",
+          "statusOnly": false,
+          "keepReducedStances": true,
+          "force": 0.52,
+          "motion": {
+            "arc": 0.13,
+            "contact": 0.45,
+            "ink": "#0a0a23",
+            "shake": false
+          }
+        },
+        "scope": "targets",
+        "layer": "both",
+        "playbackRate": 1,
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 139
+          },
+          {
+            "id": "hit-01",
+            "at": 382
+          },
+          {
+            "id": "recover-start",
+            "at": 472
+          },
+          {
+            "id": "recover-end",
+            "at": 729
+          }
+        ],
+        "flight": {
+          "motif": "xs189",
+          "colors": [
+            "#925cee",
+            "#38eee3"
+          ],
+          "releaseMs": 139,
+          "recoverMs": 472,
+          "hitMode": "simultaneous",
+          "targetMode": "enemy",
+          "targetCount": 1,
+          "support": false,
+          "subtitle": "剪刃从握点平推，刃口先擦过旧线。",
+          "tuning": {
+            "chargeMs": 139,
+            "travelMs": 333,
+            "recoveryMs": 257,
+            "shake": 0,
+            "flash": 0,
+            "scale": 1,
+            "cutin": false,
+            "particleScale": 0.8
+          }
+        }
+      },
+      {
+        "cardId": "xs189",
+        "skillKey": "skill",
+        "skillName": "各验一红",
+        "name": "康千叶",
+        "palette": {
+          "primary": "#925cee",
+          "accent": "#38eee3",
+          "tone": "#0a0a23",
+          "vignette": "#54233B"
+        },
+        "variant": "default",
+        "defaultVariant": true,
+        "mode": "action",
+        "slug": "xs189-bind",
+        "hitTimes": [
+          706
+        ],
+        "baseDuration": 1238,
+        "action": {
+          "cells": [
+            [
+              6,
+              6,
+              372,
+              52
+            ],
+            [
+              390,
+              6,
+              372,
+              332
+            ],
+            [
+              774,
+              6,
+              372,
+              50
+            ],
+            [
+              6,
+              390,
+              372,
+              210
+            ],
+            [
+              390,
+              390,
+              372,
+              354
+            ],
+            [
+              774,
+              390,
+              372,
+              291
+            ],
+            [
+              6,
+              774,
+              372,
+              341
+            ]
+          ],
+          "poses": {
+            "windup": {
+              "file": "assets/fx/custom/xs17-windup.webp",
+              "width": 0.554788,
+              "height": 0.998026,
+              "left": -0.362389,
+              "tip": [
+                0.146002,
+                -0.530109
+              ],
+              "grip": [
+                0.096002,
+                -0.510109
+              ]
+            },
+            "strike": {
+              "file": "assets/fx/custom/xs17-strike.webp",
+              "width": 0.737414,
+              "height": 0.994077,
+              "left": -0.580385,
+              "tip": [
+                0.0208,
+                -0.330701
+              ],
+              "grip": [
+                -0.0292,
+                -0.310701
+              ]
+            },
+            "follow": {
+              "file": "assets/fx/custom/xs17-follow.webp",
+              "width": 0.76308,
+              "height": 0.989141,
+              "left": -0.503366,
+              "tip": [
+                0.158036,
+                -0.581441
+              ],
+              "grip": [
+                0.108036,
+                -0.561441
+              ]
+            }
+          },
+          "idle": "assets/fx/custom/xs17-idle.webp",
+          "tip": [
+            0.990591,
+            0.490385
+          ],
+          "materialFile": "assets/fx/custom/xs17-atlas.webp",
+          "style": "xs189",
+          "cardId": "xs189",
+          "normal": false,
+          "ultimate": false,
+          "route": "bind",
+          "releaseMs": 274,
+          "hitTimes": [
+            706
+          ],
+          "recoveryMs": 532,
+          "mode": "simultaneous",
+          "sourceType": "link",
+          "sourceAnchor": "两条伤线",
+          "hitAnchor": "胸腰",
+          "hitMs": 706,
+          "endMs": 1238,
+          "sky": false,
+          "approach": "cast",
+          "stride": 0.044,
+          "pull": 0.119,
+          "tilt": 0.094,
+          "lift": 0.058,
+          "support": false,
+          "direction": "两条伤线同时绷起，在两名实际目标之间结成红带。",
+          "sound": "xs189",
+          "line": "看准这一瞬，断！",
+          "statusOnly": true,
+          "register": "formation17",
+          "keepReducedStances": true,
+          "force": 0,
+          "motion": {
+            "arc": -0.13,
+            "contact": 0.41,
+            "ink": "#0a0a23",
+            "shake": false
+          }
+        },
+        "legacyFile": "assets/fx/sequence-v2/skill-batch05.png",
+        "scope": "targets",
+        "layer": "both",
+        "playbackRate": 1,
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 274
+          },
+          {
+            "id": "hit-01",
+            "at": 706
+          },
+          {
+            "id": "recover-start",
+            "at": 796
+          },
+          {
+            "id": "recover-end",
+            "at": 1238
+          }
+        ],
+        "flight": {
+          "motif": "xs189",
+          "colors": [
+            "#925cee",
+            "#38eee3"
+          ],
+          "releaseMs": 274,
+          "recoverMs": 796,
+          "hitMode": "simultaneous",
+          "targetMode": "enemy",
+          "targetCount": 2,
+          "support": false,
+          "subtitle": "两条伤线同时绷起，在两名实际目标之间结成红带。",
+          "tuning": {
+            "chargeMs": 274,
+            "travelMs": 522,
+            "recoveryMs": 442,
+            "shake": 0,
+            "flash": 0,
+            "scale": 1,
+            "cutin": false,
+            "particleScale": 0.8
+          }
+        }
+      },
+      {
+        "cardId": "xs189",
+        "skillKey": "xs189-skill-2",
+        "skillName": "择时剪",
+        "name": "康千叶",
+        "palette": {
+          "primary": "#925cee",
+          "accent": "#38eee3",
+          "tone": "#0a0a23",
+          "vignette": "#54233B"
+        },
+        "variant": "default",
+        "defaultVariant": true,
+        "mode": "action",
+        "slug": "xs189-scissor",
+        "hitTimes": [
+          1384
+        ],
+        "baseDuration": 2332,
+        "action": {
+          "cells": [
+            [
+              6,
+              6,
+              372,
+              52
+            ],
+            [
+              390,
+              6,
+              372,
+              332
+            ],
+            [
+              774,
+              6,
+              372,
+              50
+            ],
+            [
+              6,
+              390,
+              372,
+              210
+            ],
+            [
+              390,
+              390,
+              372,
+              354
+            ],
+            [
+              774,
+              390,
+              372,
+              291
+            ],
+            [
+              6,
+              774,
+              372,
+              341
+            ]
+          ],
+          "poses": {
+            "windup": {
+              "file": "assets/fx/custom/xs17-windup.webp",
+              "width": 0.554788,
+              "height": 0.998026,
+              "left": -0.362389,
+              "tip": [
+                0.146002,
+                -0.530109
+              ],
+              "grip": [
+                0.096002,
+                -0.510109
+              ]
+            },
+            "strike": {
+              "file": "assets/fx/custom/xs17-strike.webp",
+              "width": 0.737414,
+              "height": 0.994077,
+              "left": -0.580385,
+              "tip": [
+                0.0208,
+                -0.330701
+              ],
+              "grip": [
+                -0.0292,
+                -0.310701
+              ]
+            },
+            "follow": {
+              "file": "assets/fx/custom/xs17-follow.webp",
+              "width": 0.76308,
+              "height": 0.989141,
+              "left": -0.503366,
+              "tip": [
+                0.158036,
+                -0.581441
+              ],
+              "grip": [
+                0.108036,
+                -0.561441
+              ]
+            }
+          },
+          "idle": "assets/fx/custom/xs17-idle.webp",
+          "tip": [
+            0.990591,
+            0.490385
+          ],
+          "materialFile": "assets/fx/custom/xs17-atlas.webp",
+          "style": "xs189",
+          "cardId": "xs189",
+          "normal": false,
+          "ultimate": true,
+          "route": "scissor",
+          "releaseMs": 530,
+          "hitTimes": [
+            1384
+          ],
+          "recoveryMs": 948,
+          "mode": "simultaneous",
+          "sourceType": "link",
+          "sourceAnchor": "已登记红带两端",
+          "hitAnchor": "胸腰",
+          "hitMs": 1384,
+          "endMs": 2332,
+          "sky": false,
+          "approach": "cast",
+          "stride": 0.044,
+          "pull": 0.119,
+          "tilt": 0.094,
+          "lift": 0.058,
+          "support": false,
+          "direction": "戏幕分开，剪口扣住已登记的红带，伤害仍等目标行动前另行触发。",
+          "sound": "xs189",
+          "line": "看准这一瞬，断！",
+          "voiceFile": "content/cards/xs189/assets/audio/xs17-ultimate.mp3",
+          "statusOnly": true,
+          "register": "formation17",
+          "keepReducedStances": true,
+          "force": 0,
+          "motion": {
+            "arc": 0.32,
+            "contact": 0.42,
+            "ink": "#0a0a23",
+            "shake": false
+          }
+        },
+        "legacyFile": "assets/fx/sequence-v2/xs189-skill-2-batch05.png",
+        "scope": "targets",
+        "layer": "both",
+        "playbackRate": 1,
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 530
+          },
+          {
+            "id": "hit-01",
+            "at": 1384
+          },
+          {
+            "id": "recover-start",
+            "at": 1474
+          },
+          {
+            "id": "recover-end",
+            "at": 2332
+          }
+        ],
+        "flight": {
+          "motif": "xs189",
+          "colors": [
+            "#925cee",
+            "#38eee3"
+          ],
+          "releaseMs": 530,
+          "recoverMs": 1474,
+          "hitMode": "simultaneous",
+          "targetMode": "enemy",
+          "targetCount": 2,
+          "support": false,
+          "subtitle": "戏幕分开，剪口扣住已登记的红带，伤害仍等目标行动前另行触发。",
+          "tuning": {
+            "chargeMs": 530,
+            "travelMs": 944,
+            "recoveryMs": 858,
+            "shake": 0,
+            "flash": 0,
+            "scale": 1,
+            "cutin": false,
+            "particleScale": 0.8
+          }
+        }
+      }
+    ]
+  }
 }

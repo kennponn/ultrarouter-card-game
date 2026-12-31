@@ -33,10 +33,12 @@ function harness(context) {
   w.requireGame = () => w.Store.ready();
   w.arenaSquadHTML = () => '<span class="fixture-squad">当前阵容</span>';
   w.arenaOwnSquad = () => [];
+  w.arenaSquadIds = () => w.SAVE.mode_squads?.arena || w.SAVE.squad;
+  w.arenaSquadPower = () => w.SAVE.power;
   w.bindStageRail = rail => { rail.dataset.bound = 'true'; };
   w.showModal = html => { shown.push(html); w.document.getElementById("modal-box").innerHTML = html; };
   w.closeModal = () => { w.document.getElementById("modal-box").innerHTML = ""; };
-  w.showArenaResult = result => shown.push(result);
+  w.playArenaResult = w.showArenaResult = result => shown.push(result);
   w.watchArenaResult = () => { watched.push(w.lastArenaResult); w.document.body.dataset.page = "page-battle"; };
   w.renderTopbar = () => {};
   w.renderArena = async () => { reads.push("render-arena"); };
@@ -358,4 +360,78 @@ test("ranked refresh reads the newly delivered public mailbox after settlement",
   await h.api.renderLadder();
   assert.deepEqual(h.reads, ["ladder", "profile"]);
   assert.equal(h.api.data.rewards[0].token, 300);
+});
+
+test("concurrent ladder entry shares one read and paints before slow inbox delivery", async context => {
+  const h = harness(context);
+  let finish;
+  const data = fixture();
+  data.remaining = 0;
+  h.w.Store.api = async () => { h.reads.push("ladder"); return data; };
+  h.w.Store.refresh = () => new Promise(resolve => { h.reads.push("profile"); finish = resolve; });
+  const pending = Promise.all([h.api.renderLadder(), h.api.renderLadder()]);
+  await new Promise(setImmediate);
+  assert.deepEqual(h.reads, ["ladder", "profile"]);
+  const challenge = h.document.querySelector("[data-ladder-challenge]");
+  assert.equal(challenge.disabled, false);
+  await h.api.renderLadder();
+  h.w.SAVE.mats.arena_challenge_ticket = 0;
+  finish({});
+  await pending;
+  assert.equal(h.document.querySelector("[data-ladder-challenge]").disabled, true);
+  assert.deepEqual(h.reads, ["ladder", "profile"]);
+});
+
+test("mail failure preserves the ladder and retries on reentry, stale accounts never paint", async context => {
+  const h = harness(context);
+  h.w.Store.refresh = async () => { throw Error("offline"); };
+  await h.api.renderLadder();
+  assert.ok(h.document.querySelector("[data-ladder-challenge]"));
+  assert.match(h.notices[0], /邮箱暂未同步/);
+  let finish;
+  h.w.Store.refresh = () => new Promise(resolve => { finish = resolve; });
+  const pending = h.api.renderLadder();
+  await new Promise(setImmediate);
+  assert.deepEqual(h.reads, ["ladder", "ladder"]);
+  h.w.Store.sessionEpoch++;
+  const summary = h.document.getElementById("arena-summary");
+  summary.textContent = "已换账号";
+  finish({});
+  await pending;
+  assert.equal(summary.textContent, "已换账号");
+});
+
+test("ladder totals stay attacker first during live settlement and defender history", async context => {
+  const { w, api, document } = harness(context);
+  const combat = fs.readFileSync(path.join(__dirname, "../frontend/js/features/battle/battle.js"), "utf8");
+  const ui = fs.readFileSync(path.join(__dirname, "../frontend/js/shared/ui.js"), "utf8");
+  w.arenaReportCompareButton = () => "";
+  w.eval(combat + "\n" + ui.slice(ui.indexOf("function showArenaReceipt("), ui.indexOf("async function replayArena(")) + `
+    window.showArenaResult = showArenaResult;
+    window.showArenaReceipt = showArenaReceipt;
+    window.setLive = battle => { BAT = battle; };
+    window.toggleStats = toggleBattleStats;
+  `);
+  const report = {rounds:4,stats:{cards:[[{name:"甲",damage:81}],[{name:"乙",damage:37}]]}};
+  const attack = {ladder:true,attacker_name:"甲",defender_name:"乙",win:true,name:"乙",report};
+  const headings = () => [...document.querySelectorAll(".bt-teams h4")].map(el=>el.textContent.trim());
+  const labels = ["进攻方 总伤害 81","防守方 总伤害 37"];
+  w.setLive({epoch:w.Store.sessionEpoch,settled:true,arena:attack,allies:[],stage:{name:"排名竞技"},report,waves:[[]],waveIdx:0});
+  w.showArenaResult(attack);
+  const toggle = () => w.toggleStats(document.querySelector(".battle-stats-switch > button"));
+  assert.equal(document.querySelector(".battle-result-scroll .battle-totals"), null);
+  toggle();
+  assert.ok(document.querySelector(".battle-result-scroll .battle-totals"));
+  assert.deepEqual(headings(),labels);
+  w.setLive(null);
+  w.playArenaResult = result => w.showArenaResult(result);
+  w.Store.fetchReplay = async () => ({...attack,win:false,name:"甲"});
+  await api.replayLadder("match");
+  assert.equal(document.querySelector(".battle-result-scroll"),null);
+  assert.match(document.getElementById("modal-box").textContent,/排名竞技 · 失败/);
+  toggle();
+  assert.deepEqual(headings(),labels);
+  w.showArenaReceipt({report},"普通竞技","","");
+  toggle();
+  assert.deepEqual(headings(),["我方 总伤害 81","敌方 总伤害 37"]);
 });

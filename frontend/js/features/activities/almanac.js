@@ -137,15 +137,12 @@ function pierPuzzle(a,v){
 function pierReport(a,v){
   const {practice,drops}=v.result;
   const detail=practice.map((report,i)=>{
-    const stats=report.allies.map(u=>{
-      let damage=0,heal=0,shield=0,blocked=0;
-      for(const e of report.events)for(const t of e.targets||[]){
-        if(e.src===u.uid){damage+=t.damage||0;heal+=t.heal||0;shield+=t.shield||0;}
-        if(t.uid===u.uid)blocked+=t.absorbed||0;
-      }
-      return `<li>${esc(u.name)}<span>伤害 ${damage}</span><span>治疗 ${heal}</span><span>护盾 ${shield}</span><span>吸收 ${blocked}</span></li>`;
-    }).join('');
-    return `<section><h3>第 ${i+1} 战 · ${report.win?'胜利':'未胜'} · ${report.rounds} 回合　${pierButton('replay:'+i,'观看战斗')}</h3><ul>${stats}</ul></section>`;
+    const cards=report.stats?.cards;
+    const stats=(cards?.[0]||[]).map(u=>
+      `<li>${esc(u.name)}<span>伤害 ${Number(u.damage)||0}</span><span>扛伤 ${Number(u.taken)||0}</span><span>治疗 ${Number(u.healing)||0}</span></li>`
+    ).join('');
+    const button=report.events?.length?pierButton('replay:'+i,'战斗回放'):cards?.length===2?pierButton('stats:'+i,'查看双方统计'):'暂无统计';
+    return `<section><h3>第 ${i+1} 战 · ${report.win?'胜利':'未胜'} · ${report.rounds} 回合　${button}</h3><ul>${stats}</ul></section>`;
   }).join('');
   return `<div class="pier-record"><h2>${v.drill?pierPuzzles[v.drill-1][0]:esc(pierGirl(v.selected).name)+' · 心愿试用'}</h2><div>${detail}</div><p>${esc((drops||[]).join('　'))}</p>
    ${v.drill&&!a.pages[v.drill-1].solved?`<p>${pierPuzzles[v.drill-1][2]}</p>`:''}
@@ -279,7 +276,16 @@ document.addEventListener('click',event=>{
   return pierMutate(v,'trial',{count:0,choice:v.selected});
  }
  if(cmd==='fight')return pierMutate(v,'trial',{count:v.puzzle,squad:v.teams[v.puzzle].slice(0,v.puzzle<=2?4:6),...(v.puzzle===4?{choice:v.bridge}:{})});
- if(cmd==='replay')return showActivityBattle({mode:'almanac',name:'同舟归港',report:v.result.practice[n],drops:v.result.drops||[]},'almanac');
+ if(cmd==='replay'){
+  const report=v.result?.practice?.[n];
+  if(report?.events?.length)return showActivityBattle({mode:'almanac',name:'同舟归港 · 第 '+(n+1)+' 战',report},'almanac-'+n);
+  return;
+ }
+ if(cmd==='stats'){
+  const report=v.result?.practice?.[n];
+  if(report)return showBattleStats({name:'同舟归港 · 第 '+(n+1)+' 战',result_label:report.win?'胜利':'未胜',report});
+  return;
+ }
  if(cmd==='task'){
   if((key==='books'||key==='gear')&&typeof openWorkshop==='function'){
    const id=SAVE.squad.find(id=>SAVE.girls[id]?.star)||Object.keys(SAVE.girls).find(id=>SAVE.girls[id].star);

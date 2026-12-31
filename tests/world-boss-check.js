@@ -222,7 +222,7 @@ test("world boss frontend wiring, 01 lobby, 04 grand modal and 05 bespoke battle
   w.Store.mutate = async (action,fields) => { calls.push([action,fields]);return {world_boss:{view:mockView}}; };
   doc.body.dataset.page = "page-worldboss";
   await w.refreshWorldBoss();
-  assert.deepEqual(calls.shift(),[w.SITE.ep.worldBoss,"GET"]);
+  assert.deepEqual(calls.shift(),[w.SITE.ep.worldBoss+"?omit_save=1","GET"]);
 
   const lobby = doc.querySelector("#page-worldboss .wb-lobby");
   assert.ok(lobby, "01 lobby should render inside #page-worldboss");
@@ -240,6 +240,16 @@ test("world boss frontend wiring, 01 lobby, 04 grand modal and 05 bespoke battle
   assert.ok(doc.querySelector("[data-wb-squad-modal]"), "6-girl squad modal should open");
 
   await w.saveWorldBossSquad();
+  mockView.me.attempts=mockView.me.max_attempts;
+  await w.startWorldBossChallenge();
+  mockView.me.attempts=1;
+  mockView.me.can_quick_chase=false;
+  await w.startWorldBossQuickChase();
+  mockView.me.can_quick_chase=true;
+  w.Store.serverNow=()=>mockView.close_at;
+  await w.startWorldBossChallenge();
+  w.Store.serverNow=()=>nowMs;
+  assert.equal(calls.length,1,'stale challenge and quick chase must not send requests');
   await w.startWorldBossPractice();
   assert.deepEqual(JSON.parse(JSON.stringify(calls)),[["world_boss_squad",{squad:mockView.me.squad}],["world_boss_practice",{}]]);
   const banner = w.worldBossBannerCard();
@@ -272,7 +282,11 @@ test("world boss frontend wiring, 01 lobby, 04 grand modal and 05 bespoke battle
   assert.match(doc.querySelector("[data-wb-grand-modal]").textContent, /弑皇碑/);
   w.closeModal();
 
+  const statsSource = read("frontend/js/features/battle/battle.js");
+  w.esc = String;
+  w.eval(statsSource.slice(statsSource.indexOf("function battleStatsMarkup("), statsSource.indexOf("function showBattleStats(")) + "\nwindow.battleStatsMarkup=battleStatsMarkup;window.toggleBattleStats=toggleBattleStats;");
   const replay = {
+    stats: {cards: [[{name:"主攻", damage:16850000, healing:500}], [{name:"烬穹", taken:16850000, damage:2211}]]},
     practice: false,
     phantom: false,
     max_rounds: 20,
@@ -352,7 +366,25 @@ test("world boss frontend wiring, 01 lobby, 04 grand modal and 05 bespoke battle
   assert.ok(settlement, "settlement scroll must appear on skip");
   assert.match(settlement.textContent, /16,850,000/);
   assert.match(settlement.textContent, /2 次/);
+  const switcher = settlement.querySelector(".battle-stats-switch > button");
+  assert.ok(settlement.querySelector("[data-wb-replay]"));
+  w.toggleBattleStats(switcher);
+  assert.equal(settlement.querySelectorAll(".bt-teams section").length,1);
+  assert.equal(settlement.querySelector(".bt-healing output").textContent,"500");
+  assert.equal(settlement.querySelector(".bt-damage output").textContent,"16,850,000");
 
+  w.toggleBattleStats(switcher);
+  assert.equal(switcher.textContent, "伤害统计");
+  const first = w.WORLD_BOSS_STATE.battle;
+  settlement.querySelector("[data-wb-replay]").click();
+  assert.notEqual(w.WORLD_BOSS_STATE.battle, first);
+  assert.equal(w.WORLD_BOSS_STATE.battle.replay, replay);
+  assert.equal(settlement.isConnected, false);
+  w.skipWorldBossBattle();
+  assert.ok(doc.querySelector("[data-wb-settlement] [data-wb-replay]"));
+  w.launchWorldBossBattle({...replay, events: []});
+  assert.ok(doc.querySelector("[data-wb-settlement] .battle-stats-switch"));
+  assert.equal(doc.querySelector("[data-wb-replay]"), null);
   w.closeWorldBossBattle();
   const closedOverlay = doc.getElementById("wb-battle-overlay");
   assert.ok(closedOverlay.classList.contains("hidden"), "closing battle overlay must hide #wb-battle-overlay");

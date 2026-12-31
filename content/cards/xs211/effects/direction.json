@@ -5,7 +5,7 @@
   "element": "fire",
   "role": "caster",
   "batch": 4,
-  "mechanic": "阵位④热量叠压 · 满热开炉全体喷焰",
+  "mechanic": "单体 160% 特攻，④位产热，过热反馈按战报处理 / 敌方全体 170% 特攻，热量至少五时消耗并提高至 250%",
   "subPalette": {
     "key": "fire_molten_core",
     "label": "裂芯熔炉",
@@ -22,12 +22,97 @@
       "skillText": "造成160%特攻伤害，随后热量+2，上限6。热量是本人资源；本人④时，每点热量令直接伤害增加5%。本技能在其他格不产热。",
       "mood": "fury",
       "branchTag": "skill-fury",
-      "visualDirection": "裂纹炉心骤然加压，赤橙高压焰束轰向敌方同时在脚下亮起炽热炉纹",
-      "durationMs": 2460,
+      "visualDirection": "风门向内收紧，炽红压力点从缝隙迸出",
+      "durationMs": 2800,
       "hitTimes": [
+        1400
+      ],
+      "scope": "targets",
+      "visualMaterial": "blackened iron vents, incandescent orange magma and yellow-white charcoal",
+      "mechanicResult": "单体 160% 特攻，④位产热，过热反馈按战报处理",
+      "motif": "forge",
+      "hitMode": "simultaneous",
+      "baseDuration": 2800,
+      "releaseMs": 810,
+      "recoverMs": 1580,
+      "sourcePrefix": "skill-xs02",
+      "oldDuration": 2460,
+      "oldHits": [
         1240
       ],
-      "scope": "targets"
+      "oldManifestDuration": 900,
+      "sampleTargets": [
+        "e0"
+      ],
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 810
+        },
+        {
+          "id": "hit-01",
+          "at": 1400
+        },
+        {
+          "id": "recover-start",
+          "at": 1580
+        },
+        {
+          "id": "recover-end",
+          "at": 2800
+        }
+      ],
+      "storyboard": [
+        "a banked red coal cradled by two dark iron bellows leaves",
+        "风门向内收紧，炽红压力点从缝隙迸出",
+        "a narrow incandescent gas jet erupting from a triangular coal fissure, ember spray",
+        "主体碎解，余迹按材质离场，最后一帧退至透明"
+      ],
+      "sourceFrames": [
+        "assets/fx/custom/skill-xs02-cast.png",
+        "assets/fx/custom/skill-xs02-impact.png",
+        "assets/fx/custom/skill-xs02-recover.png",
+        "assets/fx/custom/skill-xs02-travel.png"
+      ],
+      "peakFrames": [
+        12
+      ],
+      "actionTrack": {
+        "source": "card-fx.json#skill/action",
+        "direction": "屈腕蓄压，炉杖短冲喷出窄焰，逆风余烬回卷",
+        "releaseMs": 212,
+        "hitTimes": [
+          617
+        ],
+        "durationMs": 1157,
+        "materialFile": "assets/fx/custom/xs02-materials.webp",
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 212
+          },
+          {
+            "id": "hit-01",
+            "at": 617
+          },
+          {
+            "id": "recover-start",
+            "at": 707
+          },
+          {
+            "id": "recover-end",
+            "at": 1157
+          }
+        ]
+      }
     },
     "ultimate": {
       "skillKey": "xs211-skill-2",
@@ -35,18 +120,171 @@
       "skillText": "造成全体170%特攻伤害；施放前热量至少5时消耗全部热量，本次倍率提高至250%。不足5时不消耗热量。",
       "mood": "rage",
       "branchTag": "xs211-skill-2-rage",
-      "visualDirection": "全屏陷入熔芯红莲热浪，裂开的巨型炉心喷涌滔天赤金熔焰吞没敌方全体",
-      "durationMs": 3650,
+      "visualDirection": "炉芯开裂喷焰，落火随压力消散",
+      "durationMs": 5120,
       "hitTimes": [
+        2480
+      ],
+      "scope": "shared",
+      "visualMaterial": "blackened iron vents, incandescent orange magma and yellow-white charcoal",
+      "mechanicResult": "敌方全体 170% 特攻，热量至少五时消耗并提高至 250%",
+      "motif": "forge",
+      "hitMode": "simultaneous",
+      "baseDuration": 5120,
+      "releaseMs": 1220,
+      "recoverMs": 3080,
+      "sourcePrefix": "ult-xs02",
+      "oldDuration": 3650,
+      "oldHits": [
         1920
       ],
-      "scope": "shared"
+      "oldManifestDuration": 900,
+      "sampleTargets": [
+        "e3",
+        "e4",
+        "e5"
+      ],
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 1220
+        },
+        {
+          "id": "hit-01",
+          "at": 2480
+        },
+        {
+          "id": "recover-start",
+          "at": 3080
+        },
+        {
+          "id": "recover-end",
+          "at": 5120
+        }
+      ],
+      "storyboard": [
+        "a compressed torus of six iron vents around an incandescent furnace seed",
+        "炉芯开裂喷焰，落火随压力消散",
+        "a tall blooming crown of turbulent molten orange fire punching out of a fractured iron caldera, low curling ember wave",
+        "主体碎解，余迹按材质离场，最后一帧退至透明"
+      ],
+      "sourceFrames": [
+        "assets/fx/custom/ult-xs02-cast.png",
+        "assets/fx/custom/ult-xs02-impact.png",
+        "assets/fx/custom/ult-xs02-recover.png",
+        "assets/fx/custom/ult-xs02-travel.png"
+      ],
+      "peakFrames": [
+        31
+      ],
+      "actionTrack": {
+        "source": "card-fx.json#xs211-skill-2/action",
+        "direction": "炉口裂开，热浪沿地扫过敌阵，各落点卷成上升火舌",
+        "releaseMs": 262,
+        "hitTimes": [
+          817
+        ],
+        "durationMs": 1552,
+        "materialFile": "assets/fx/custom/xs02-materials.webp",
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 262
+          },
+          {
+            "id": "hit-01",
+            "at": 817
+          },
+          {
+            "id": "recover-start",
+            "at": 907
+          },
+          {
+            "id": "recover-end",
+            "at": 1552
+          }
+        ]
+      }
+    },
+    "normal": {
+      "skillKey": "normal",
+      "skillName": "焦熔芯·普攻",
+      "visualDirection": "炉膛短喷，火舌擦过后回卷",
+      "hitTimes": [
+        436
+      ],
+      "releaseMs": 166,
+      "baseDuration": 788,
+      "actionTrack": {
+        "source": "card-fx.json#normal/action",
+        "direction": "炉膛短喷，火舌擦过后回卷",
+        "releaseMs": 166,
+        "hitTimes": [
+          436
+        ],
+        "durationMs": 788,
+        "materialFile": "assets/fx/custom/xs02-materials.webp",
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 166
+          },
+          {
+            "id": "hit-01",
+            "at": 436
+          },
+          {
+            "id": "recover-start",
+            "at": 526
+          },
+          {
+            "id": "recover-end",
+            "at": 788
+          }
+        ]
+      }
     }
   },
   "assets": [
-    "assets/fx/custom/cast-seal.png",
-    "assets/fx/custom/skill-impact.png",
-    "assets/fx/custom/ult-impact.png"
+    "assets/fx/custom/skill-xs02-cast.png",
+    "assets/fx/custom/skill-xs02-impact.png",
+    "assets/fx/custom/skill-xs02-recover.png",
+    "assets/fx/custom/skill-xs02-travel.png",
+    "assets/fx/custom/ult-xs02-cast.png",
+    "assets/fx/custom/ult-xs02-impact.png",
+    "assets/fx/custom/ult-xs02-recover.png",
+    "assets/fx/custom/ult-xs02-travel.png",
+    "assets/fx/custom/xs02-plate.png",
+    "assets/fx/custom/xs02-materials.webp",
+    "assets/battle/windup.webp",
+    "assets/battle/strike.webp",
+    "assets/battle/follow.webp"
   ],
-  "status": "in_progress"
+  "status": "review",
+  "reconstructionBatch": "xs-fx-batch02",
+  "forbidden": [
+    "人物及身体",
+    "敌人",
+    "战场",
+    "黑白底",
+    "文字和水印",
+    "边框和网格",
+    "遮挡信息条",
+    "伪造命中或永久状态"
+  ],
+  "sampleFps": 60,
+  "activePresentation": "action",
+  "fallbackPresentation": "sheet (skill / ultimate only)"
 }

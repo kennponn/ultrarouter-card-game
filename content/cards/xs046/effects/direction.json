@@ -15,7 +15,32 @@
     "vignette": "#6B1C24",
     "envTheme": "cool_ember"
   },
-  "skills": {
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png",
+    "assets/fx/custom/xs03-materials.webp",
+    "assets/battle/windup.webp",
+    "assets/battle/strike.webp",
+    "assets/battle/follow.webp"
+  ],
+  "status": "review",
+  "reconstructionBatch": "xs-fx-batch03",
+  "gesture": "后足下沉，双手低掬，掌心向上翻釉，再顺落势垂腕",
+  "materials": "釉滴、窑口、瓷浪、釉片",
+  "materialFile": "assets/fx/custom/xs03-materials.webp",
+  "atlas": "effects/xs03-atlas.json",
+  "environment": "#350e1d",
+  "exclusions": [
+    "圆球投掷、统一白闪、几何替图",
+    "描绘未发生的状态或伤害",
+    "遮挡名字、血条和跳字"
+  ],
+  "sourceFrames": [
+    "assets/fx/custom/xs03-plate.png",
+    "assets/fx/custom/xs03-figures.png"
+  ],
+  "previousSkills": {
     "skill": {
       "skillKey": "skill",
       "skillName": "釉入旧火",
@@ -43,10 +68,495 @@
       "scope": "shared"
     }
   },
-  "assets": [
-    "assets/fx/custom/cast-seal.png",
-    "assets/fx/custom/skill-impact.png",
-    "assets/fx/custom/ult-impact.png"
-  ],
-  "status": "in_progress"
+  "skills": {
+    "normal": {
+      "skillKey": "normal",
+      "skillName": "戚流釉·普攻",
+      "skillText": "造成 100% 特攻 特殊伤害，获得 35 怒气。",
+      "declaredTarget": "常规单体",
+      "previewTarget": "enemy",
+      "events": "同 UID 同拍合并光效，保留每条结算。状态由公共池按快照维护",
+      "visualDirection": "掌侧弹出单枚碎瓷，擦破后沿切向抛落",
+      "actionTrack": {
+        "cardId": "xs046",
+        "style": "glaze",
+        "route": "flick",
+        "normal": true,
+        "ultimate": false,
+        "releaseMs": 166,
+        "hitTimes": [
+          372
+        ],
+        "recoveryMs": 365,
+        "stride": 0.052,
+        "lift": 0.04,
+        "force": 0.42,
+        "mode": "simultaneous",
+        "direction": "掌侧弹出单枚碎瓷，擦破后沿切向抛落",
+        "materialFile": "assets/fx/custom/xs03-materials.webp",
+        "ink": "#350e1d",
+        "poses": {
+          "windup": {
+            "file": "assets/battle/windup.webp",
+            "height": 0.85179,
+            "width": 0.47009,
+            "left": -0.25385,
+            "tip": [
+              0.15932,
+              -0.32449
+            ]
+          },
+          "strike": {
+            "file": "assets/battle/strike.webp",
+            "height": 0.96344,
+            "width": 0.52545,
+            "left": -0.31509,
+            "tip": [
+              0.15583,
+              -0.92587
+            ]
+          },
+          "follow": {
+            "file": "assets/battle/follow.webp",
+            "height": 0.83227,
+            "width": 0.50224,
+            "left": -0.25234,
+            "tip": [
+              0.17653,
+              -0.35522
+            ]
+          }
+        },
+        "cells": [
+          [
+            7,
+            7,
+            94,
+            370
+          ],
+          [
+            391,
+            7,
+            370,
+            331
+          ],
+          [
+            7,
+            391,
+            370,
+            285
+          ],
+          [
+            391,
+            391,
+            291,
+            370
+          ]
+        ],
+        "edges": [
+          [
+            0.5745,
+            0.9892,
+            0.9574,
+            0.2189
+          ],
+          [
+            0.9081,
+            0.9879,
+            0.9892,
+            0.9003
+          ],
+          [
+            0.5351,
+            0.986,
+            0.9892,
+            0.393
+          ],
+          [
+            0.11,
+            0.9865,
+            0.9828,
+            0.4703
+          ]
+        ],
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 166
+          },
+          {
+            "id": "hit-01",
+            "at": 372
+          },
+          {
+            "id": "recover-start",
+            "at": 462
+          },
+          {
+            "id": "recover-end",
+            "at": 737
+          }
+        ]
+      },
+      "durationMs": 737,
+      "hitTimes": [
+        372
+      ],
+      "flight": {
+        "motif": "glaze",
+        "colors": [
+          "#ff5636",
+          "#ffd483"
+        ],
+        "hitMode": "simultaneous",
+        "releaseMs": 166,
+        "recoverMs": 462,
+        "targetMode": "enemy",
+        "row": null,
+        "diagonal": false,
+        "support": false,
+        "subtitle": "掌侧弹出单枚碎瓷，擦破后沿切向抛落",
+        "tuning": {
+          "chargeMs": 166,
+          "travelMs": 296,
+          "recoveryMs": 275,
+          "scale": 1,
+          "shake": 0,
+          "flash": 0.12,
+          "cutin": false,
+          "particleScale": 0.78
+        }
+      }
+    },
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "釉入旧火",
+      "skillText": "260% 特攻，重伤 2 回合，+1 层灼烧、+1 层釉裂。\n【灼烧数值】每层在目标行动开始造成施加者30%特攻的特殊周期伤害，持续2次目标行动；同一来源最多2层，逐层计时。使用施加时攻击快照，正常计算特防、减伤和护盾，不暴击、不回怒、不触发追加；引爆只提前结算剩余跳数，不重复保留原层。\n【重伤数值】受到的治疗量降低50%，生命设定与护盾不属于治疗；持续时间按技能标注，同名只刷新。",
+      "declaredTarget": "生命比例最低敌人",
+      "previewTarget": "enemy",
+      "events": "同 UID 同拍合并光效，保留每条结算。状态由公共池按快照维护",
+      "visualDirection": "破窑偏转，熔釉划陡弧，打在目标胸下后淌落",
+      "actionTrack": {
+        "cardId": "xs046",
+        "style": "glaze",
+        "route": "pour",
+        "normal": false,
+        "ultimate": false,
+        "releaseMs": 248,
+        "hitTimes": [
+          613
+        ],
+        "recoveryMs": 478,
+        "stride": 0.098,
+        "lift": 0.072,
+        "force": 0.74,
+        "mode": "simultaneous",
+        "direction": "破窑偏转，熔釉划陡弧，打在目标胸下后淌落",
+        "materialFile": "assets/fx/custom/xs03-materials.webp",
+        "ink": "#350e1d",
+        "poses": {
+          "windup": {
+            "file": "assets/battle/windup.webp",
+            "height": 0.85179,
+            "width": 0.47009,
+            "left": -0.25385,
+            "tip": [
+              0.15932,
+              -0.32449
+            ]
+          },
+          "strike": {
+            "file": "assets/battle/strike.webp",
+            "height": 0.96344,
+            "width": 0.52545,
+            "left": -0.31509,
+            "tip": [
+              0.15583,
+              -0.92587
+            ]
+          },
+          "follow": {
+            "file": "assets/battle/follow.webp",
+            "height": 0.83227,
+            "width": 0.50224,
+            "left": -0.25234,
+            "tip": [
+              0.17653,
+              -0.35522
+            ]
+          }
+        },
+        "cells": [
+          [
+            7,
+            7,
+            94,
+            370
+          ],
+          [
+            391,
+            7,
+            370,
+            331
+          ],
+          [
+            7,
+            391,
+            370,
+            285
+          ],
+          [
+            391,
+            391,
+            291,
+            370
+          ]
+        ],
+        "edges": [
+          [
+            0.5745,
+            0.9892,
+            0.9574,
+            0.2189
+          ],
+          [
+            0.9081,
+            0.9879,
+            0.9892,
+            0.9003
+          ],
+          [
+            0.5351,
+            0.986,
+            0.9892,
+            0.393
+          ],
+          [
+            0.11,
+            0.9865,
+            0.9828,
+            0.4703
+          ]
+        ],
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 248
+          },
+          {
+            "id": "hit-01",
+            "at": 613
+          },
+          {
+            "id": "recover-start",
+            "at": 703
+          },
+          {
+            "id": "recover-end",
+            "at": 1091
+          }
+        ]
+      },
+      "durationMs": 1091,
+      "hitTimes": [
+        613
+      ],
+      "flight": {
+        "motif": "glaze",
+        "colors": [
+          "#ff5636",
+          "#ffd483"
+        ],
+        "hitMode": "simultaneous",
+        "releaseMs": 248,
+        "recoverMs": 703,
+        "targetMode": "enemy",
+        "row": null,
+        "diagonal": false,
+        "support": false,
+        "subtitle": "破窑偏转，熔釉划陡弧，打在目标胸下后淌落",
+        "tuning": {
+          "chargeMs": 248,
+          "travelMs": 455,
+          "recoveryMs": 388,
+          "scale": 1,
+          "shake": 0,
+          "flash": 0.12,
+          "cutin": false,
+          "particleScale": 0.78
+        }
+      }
+    },
+    "ultimate": {
+      "skillKey": "xs046-skill-2",
+      "skillName": "红雨追裂",
+      "skillText": "210% 特攻火伤；生命 <35% 者追 80% 特攻；每层釉裂可提前引爆，每层追 15% 特攻。",
+      "declaredTarget": "敌方全体",
+      "previewTarget": "allEnemies",
+      "events": "同 UID 同拍合并光效，保留每条结算。状态由公共池按快照维护",
+      "visualDirection": "抬掌引雨，金尖从画外依次入镜，同拍贯下，红瓷浪冠从碎口挑起",
+      "actionTrack": {
+        "cardId": "xs046",
+        "style": "glaze",
+        "route": "rain",
+        "normal": false,
+        "ultimate": true,
+        "releaseMs": 392,
+        "hitTimes": [
+          912
+        ],
+        "recoveryMs": 713,
+        "stride": 0.14,
+        "lift": 0.095,
+        "force": 1.03,
+        "mode": "simultaneous",
+        "direction": "抬掌引雨，金尖从画外依次入镜，同拍贯下，红瓷浪冠从碎口挑起",
+        "materialFile": "assets/fx/custom/xs03-materials.webp",
+        "ink": "#350e1d",
+        "poses": {
+          "windup": {
+            "file": "assets/battle/windup.webp",
+            "height": 0.85179,
+            "width": 0.47009,
+            "left": -0.25385,
+            "tip": [
+              0.15932,
+              -0.32449
+            ]
+          },
+          "strike": {
+            "file": "assets/battle/strike.webp",
+            "height": 0.96344,
+            "width": 0.52545,
+            "left": -0.31509,
+            "tip": [
+              0.15583,
+              -0.92587
+            ]
+          },
+          "follow": {
+            "file": "assets/battle/follow.webp",
+            "height": 0.83227,
+            "width": 0.50224,
+            "left": -0.25234,
+            "tip": [
+              0.17653,
+              -0.35522
+            ]
+          }
+        },
+        "cells": [
+          [
+            7,
+            7,
+            94,
+            370
+          ],
+          [
+            391,
+            7,
+            370,
+            331
+          ],
+          [
+            7,
+            391,
+            370,
+            285
+          ],
+          [
+            391,
+            391,
+            291,
+            370
+          ]
+        ],
+        "edges": [
+          [
+            0.5745,
+            0.9892,
+            0.9574,
+            0.2189
+          ],
+          [
+            0.9081,
+            0.9879,
+            0.9892,
+            0.9003
+          ],
+          [
+            0.5351,
+            0.986,
+            0.9892,
+            0.393
+          ],
+          [
+            0.11,
+            0.9865,
+            0.9828,
+            0.4703
+          ]
+        ],
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 392
+          },
+          {
+            "id": "hit-01",
+            "at": 912
+          },
+          {
+            "id": "recover-start",
+            "at": 1002
+          },
+          {
+            "id": "recover-end",
+            "at": 1625
+          }
+        ]
+      },
+      "durationMs": 1625,
+      "hitTimes": [
+        912
+      ],
+      "flight": {
+        "motif": "glaze",
+        "colors": [
+          "#ff5636",
+          "#ffd483"
+        ],
+        "hitMode": "simultaneous",
+        "releaseMs": 392,
+        "recoverMs": 1002,
+        "targetMode": "allEnemies",
+        "row": null,
+        "diagonal": false,
+        "support": false,
+        "subtitle": "抬掌引雨，金尖从画外依次入镜，同拍贯下，红瓷浪冠从碎口挑起",
+        "tuning": {
+          "chargeMs": 392,
+          "travelMs": 610,
+          "recoveryMs": 623,
+          "scale": 1,
+          "shake": 0,
+          "flash": 0.12,
+          "cutin": false,
+          "particleScale": 0.78
+        }
+      }
+    }
+  }
 }

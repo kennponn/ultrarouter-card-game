@@ -49,5 +49,83 @@
     "assets/fx/custom/skill-impact.png",
     "assets/fx/custom/ult-impact.png"
   ],
-  "status": "in_progress"
+  "status": "in_progress",
+  "batch10": {
+    "group": "重点演出",
+    "cardId": "xs065",
+    "name": "禾阙",
+    "element": "steel",
+    "role": "assault",
+    "rarity": "SR",
+    "actions": [
+      {
+        "key": "normal",
+        "skillName": "禾阙·普攻",
+        "route": "spur",
+        "style": "xs065",
+        "direction": "踏步顶肘，骨钉斜挑，沿着护甲侧面滑开。",
+        "releaseMs": 127,
+        "hitTimes": [
+          360
+        ],
+        "optionalFollow": false,
+        "baseDuration": 665,
+        "materialFile": "assets/fx/custom/xs10-atlas.webp",
+        "target": "enemy",
+        "diagonal": false,
+        "statusOnly": false,
+        "support": false,
+        "rule": "one p100",
+        "label": "常规单体"
+      },
+      {
+        "key": "skill",
+        "skillName": "披脊",
+        "route": "rib",
+        "style": "xs065",
+        "direction": "铆接的背脊从前排足边接续翻起，冷钢反光沿骨缝奔走。",
+        "releaseMs": 252,
+        "hitTimes": [
+          663
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1137,
+        "materialFile": "assets/fx/custom/xs10-atlas.webp",
+        "target": "row",
+        "diagonal": false,
+        "statusOnly": false,
+        "support": false,
+        "rule": "front p160",
+        "label": "敌方前排"
+      },
+      {
+        "key": "xs065-skill-2",
+        "skillName": "追首震",
+        "route": "ram",
+        "style": "xs065",
+        "direction": "巨兽脊骨向后逐节压短，角尖随蹬腿弹射，撞穿一列后骨节仍向前咬合。",
+        "releaseMs": 352,
+        "hitTimes": [
+          932
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1627,
+        "materialFile": "assets/fx/custom/xs10-atlas.webp",
+        "target": "column",
+        "diagonal": false,
+        "statusOnly": false,
+        "support": false,
+        "rule": "col p250 siege",
+        "label": "敌方一列"
+      }
+    ],
+    "spoken": "听，万骨震！",
+    "material": "vertebra",
+    "palette": {
+      "primary": "#789EC7",
+      "accent": "#FFD980",
+      "tone": "#162230",
+      "vignette": "#2D445E"
+    }
+  }
 }

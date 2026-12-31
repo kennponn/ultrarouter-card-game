@@ -9,12 +9,10 @@
       "skillName": "逆梳成霜",
       "variant": "default",
       "defaultVariant": true,
-      "mode": "sheet",
+      "mode": "choreography",
       "slug": "xs137-skill-default",
-      "file": "assets/fx/sequence-v2/skill-batch02.png",
-      "columns": 6,
-      "rows": 4,
-      "frames": 24,
+      "file": "assets/fx/custom/strike28.webp",
+      "frames": 80,
       "mood": "fury",
       "subPalette": "b02_xs137_frost_comb",
       "palette": {
@@ -23,32 +21,59 @@
         "tone": "#132C42",
         "vignette": "#22547D"
       },
-      "env": {
-        "theme": "frost_mirror",
-        "tone": "#132C42",
-        "vignette": "#22547D",
-        "rim": "#91E0FF",
-        "accent": "#F0FBFF",
-        "intensity": 0.85,
-        "motes": 24,
-        "groundPool": true,
-        "shatterOnUlt": false,
-        "hitStopOnUlt": false
-      },
-      "baseDuration": 3600,
+      "baseDuration": 1320,
       "hitTimes": [
-        1500,
-        2200
+        790
       ],
       "playbackRate": 1,
-      "scope": "targets",
-      "sizeFactor": 0.72,
-      "layer": "both",
-      "blend": "normal",
-      "anchor": {
-        "x": 0.5,
-        "y": 0.72
-      }
+      "timeScale": 1,
+      "choreography": {
+        "kind": "strike28",
+        "gesture": "storm"
+      },
+      "flight": {
+        "releaseMs": 284,
+        "recoverMs": 900,
+        "hitMode": "perTarget",
+        "targetMode": "row",
+        "support": false,
+        "row": "front",
+        "diagonal": false,
+        "targetCount": 3,
+        "colors": [
+          "#5ECBF5",
+          "#F0FBFF"
+        ],
+        "subtitle": "冰梳扫过前排",
+        "sound": "cast",
+        "tuning": {
+          "chargeMs": 284,
+          "travelMs": 616,
+          "recoveryMs": 420
+        }
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 284
+        },
+        {
+          "id": "hit-01",
+          "at": 790
+        },
+        {
+          "id": "recover-start",
+          "at": 900
+        },
+        {
+          "id": "recover-end",
+          "at": 1320
+        }
+      ]
     },
     {
       "name": "梅尽弦",
@@ -56,12 +81,10 @@
       "skillName": "逆梳成霜",
       "variant": "chill",
       "defaultVariant": false,
-      "mode": "sheet",
+      "mode": "choreography",
       "slug": "xs137-skill-chill",
-      "file": "assets/fx/sequence-v2/skill-batch02.png",
-      "columns": 6,
-      "rows": 4,
-      "frames": 24,
+      "file": "assets/fx/custom/strike28.webp",
+      "frames": 80,
       "mood": "fury",
       "subPalette": "b02_xs137_frost_comb",
       "palette": {
@@ -70,32 +93,59 @@
         "tone": "#132C42",
         "vignette": "#22547D"
       },
-      "env": {
-        "theme": "frost_mirror",
-        "tone": "#132C42",
-        "vignette": "#22547D",
-        "rim": "#91E0FF",
-        "accent": "#F0FBFF",
-        "intensity": 0.85,
-        "motes": 24,
-        "groundPool": true,
-        "shatterOnUlt": false,
-        "hitStopOnUlt": false
-      },
-      "baseDuration": 3600,
+      "baseDuration": 1320,
       "hitTimes": [
-        1500,
-        2200
+        790
       ],
       "playbackRate": 1,
-      "scope": "targets",
-      "sizeFactor": 0.72,
-      "layer": "both",
-      "blend": "normal",
-      "anchor": {
-        "x": 0.5,
-        "y": 0.72
-      }
+      "timeScale": 1,
+      "choreography": {
+        "kind": "strike28",
+        "gesture": "storm"
+      },
+      "flight": {
+        "releaseMs": 284,
+        "recoverMs": 900,
+        "hitMode": "perTarget",
+        "targetMode": "row",
+        "support": false,
+        "row": "front",
+        "diagonal": false,
+        "targetCount": 3,
+        "colors": [
+          "#5ECBF5",
+          "#F0FBFF"
+        ],
+        "subtitle": "冰梳扫过前排",
+        "sound": "cast",
+        "tuning": {
+          "chargeMs": 284,
+          "travelMs": 616,
+          "recoveryMs": 420
+        }
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 284
+        },
+        {
+          "id": "hit-01",
+          "at": 790
+        },
+        {
+          "id": "recover-start",
+          "at": 900
+        },
+        {
+          "id": "recover-end",
+          "at": 1320
+        }
+      ]
     },
     {
       "name": "梅尽弦",
@@ -103,12 +153,10 @@
       "skillName": "逆梳成霜",
       "variant": "freeze",
       "defaultVariant": false,
-      "mode": "sheet",
+      "mode": "choreography",
       "slug": "xs137-skill-freeze",
-      "file": "assets/fx/sequence-v2/skill-batch02.png",
-      "columns": 6,
-      "rows": 4,
-      "frames": 24,
+      "file": "assets/fx/custom/strike28.webp",
+      "frames": 80,
       "mood": "fury",
       "subPalette": "b02_xs137_frost_comb",
       "palette": {
@@ -117,32 +165,59 @@
         "tone": "#132C42",
         "vignette": "#22547D"
       },
-      "env": {
-        "theme": "frost_mirror",
-        "tone": "#132C42",
-        "vignette": "#22547D",
-        "rim": "#91E0FF",
-        "accent": "#F0FBFF",
-        "intensity": 0.85,
-        "motes": 24,
-        "groundPool": true,
-        "shatterOnUlt": false,
-        "hitStopOnUlt": false
-      },
-      "baseDuration": 3600,
+      "baseDuration": 1320,
       "hitTimes": [
-        1500,
-        2200
+        790
       ],
       "playbackRate": 1,
-      "scope": "targets",
-      "sizeFactor": 0.72,
-      "layer": "both",
-      "blend": "normal",
-      "anchor": {
-        "x": 0.5,
-        "y": 0.72
-      }
+      "timeScale": 1,
+      "choreography": {
+        "kind": "strike28",
+        "gesture": "storm"
+      },
+      "flight": {
+        "releaseMs": 284,
+        "recoverMs": 900,
+        "hitMode": "perTarget",
+        "targetMode": "row",
+        "support": false,
+        "row": "front",
+        "diagonal": false,
+        "targetCount": 3,
+        "colors": [
+          "#5ECBF5",
+          "#F0FBFF"
+        ],
+        "subtitle": "冰梳扫过前排",
+        "sound": "cast",
+        "tuning": {
+          "chargeMs": 284,
+          "travelMs": 616,
+          "recoveryMs": 420
+        }
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 284
+        },
+        {
+          "id": "hit-01",
+          "at": 790
+        },
+        {
+          "id": "recover-start",
+          "at": 900
+        },
+        {
+          "id": "recover-end",
+          "at": 1320
+        }
+      ]
     },
     {
       "name": "梅尽弦",
@@ -150,12 +225,10 @@
       "skillName": "逆梳成霜",
       "variant": "resist",
       "defaultVariant": false,
-      "mode": "sheet",
+      "mode": "choreography",
       "slug": "xs137-skill-resist",
-      "file": "assets/fx/sequence-v2/skill-batch02.png",
-      "columns": 6,
-      "rows": 4,
-      "frames": 24,
+      "file": "assets/fx/custom/strike28.webp",
+      "frames": 80,
       "mood": "fury",
       "subPalette": "b02_xs137_frost_comb",
       "palette": {
@@ -164,32 +237,59 @@
         "tone": "#132C42",
         "vignette": "#22547D"
       },
-      "env": {
-        "theme": "frost_mirror",
-        "tone": "#132C42",
-        "vignette": "#22547D",
-        "rim": "#91E0FF",
-        "accent": "#F0FBFF",
-        "intensity": 0.85,
-        "motes": 24,
-        "groundPool": true,
-        "shatterOnUlt": false,
-        "hitStopOnUlt": false
-      },
-      "baseDuration": 3600,
+      "baseDuration": 1320,
       "hitTimes": [
-        1500,
-        2200
+        790
       ],
       "playbackRate": 1,
-      "scope": "targets",
-      "sizeFactor": 0.72,
-      "layer": "both",
-      "blend": "normal",
-      "anchor": {
-        "x": 0.5,
-        "y": 0.72
-      }
+      "timeScale": 1,
+      "choreography": {
+        "kind": "strike28",
+        "gesture": "storm"
+      },
+      "flight": {
+        "releaseMs": 284,
+        "recoverMs": 900,
+        "hitMode": "perTarget",
+        "targetMode": "row",
+        "support": false,
+        "row": "front",
+        "diagonal": false,
+        "targetCount": 3,
+        "colors": [
+          "#5ECBF5",
+          "#F0FBFF"
+        ],
+        "subtitle": "冰梳扫过前排",
+        "sound": "cast",
+        "tuning": {
+          "chargeMs": 284,
+          "travelMs": 616,
+          "recoveryMs": 420
+        }
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 284
+        },
+        {
+          "id": "hit-01",
+          "at": 790
+        },
+        {
+          "id": "recover-start",
+          "at": 900
+        },
+        {
+          "id": "recover-end",
+          "at": 1320
+        }
+      ]
     },
     {
       "name": "梅尽弦",
@@ -197,12 +297,10 @@
       "skillName": "三叠封步",
       "variant": "freeze",
       "defaultVariant": true,
-      "mode": "sheet",
+      "mode": "choreography",
       "slug": "xs137-ult-freeze",
-      "file": "assets/fx/sequence-v2/xs137-skill-2-batch02.png",
-      "columns": 8,
-      "rows": 8,
-      "frames": 64,
+      "file": "assets/fx/custom/strike28.webp",
+      "frames": 133,
       "mood": "rage",
       "subPalette": "b02_xs137_frost_comb",
       "palette": {
@@ -211,32 +309,64 @@
         "tone": "#132C42",
         "vignette": "#22547D"
       },
-      "env": {
-        "theme": "frost_mirror",
-        "tone": "#132C42",
-        "vignette": "#22547D",
-        "rim": "#91E0FF",
-        "accent": "#F0FBFF",
-        "intensity": 1.12,
-        "motes": 38,
-        "groundPool": true,
-        "shatterOnUlt": true,
-        "hitStopOnUlt": true
-      },
-      "baseDuration": 3600,
+      "baseDuration": 2210,
       "hitTimes": [
-        1850,
-        2450
+        1210,
+        1580
       ],
       "playbackRate": 1,
-      "scope": "shared",
-      "sizeFactor": 0.56,
-      "layer": "both",
-      "blend": "normal",
-      "anchor": {
-        "x": 0.5,
-        "y": 0.72
-      }
+      "timeScale": 1,
+      "choreography": {
+        "kind": "strike28",
+        "gesture": "storm"
+      },
+      "flight": {
+        "releaseMs": 508,
+        "recoverMs": 1690,
+        "hitMode": "ordered",
+        "targetMode": "column",
+        "support": false,
+        "row": "front",
+        "diagonal": false,
+        "targetCount": 2,
+        "colors": [
+          "#5ECBF5",
+          "#F0FBFF"
+        ],
+        "subtitle": "霜枝先行，冰柱拔起",
+        "sound": "cast",
+        "tuning": {
+          "chargeMs": 508,
+          "travelMs": 1182,
+          "recoveryMs": 520
+        }
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 508
+        },
+        {
+          "id": "hit-01",
+          "at": 1210
+        },
+        {
+          "id": "hit-02",
+          "at": 1580
+        },
+        {
+          "id": "recover-start",
+          "at": 1690
+        },
+        {
+          "id": "recover-end",
+          "at": 2210
+        }
+      ]
     },
     {
       "name": "梅尽弦",
@@ -244,12 +374,10 @@
       "skillName": "三叠封步",
       "variant": "protected",
       "defaultVariant": false,
-      "mode": "sheet",
+      "mode": "choreography",
       "slug": "xs137-ult-protected",
-      "file": "assets/fx/sequence-v2/xs137-skill-2-batch02.png",
-      "columns": 8,
-      "rows": 8,
-      "frames": 64,
+      "file": "assets/fx/custom/strike28.webp",
+      "frames": 133,
       "mood": "rage",
       "subPalette": "b02_xs137_frost_comb",
       "palette": {
@@ -258,32 +386,64 @@
         "tone": "#132C42",
         "vignette": "#22547D"
       },
-      "env": {
-        "theme": "frost_mirror",
-        "tone": "#132C42",
-        "vignette": "#22547D",
-        "rim": "#91E0FF",
-        "accent": "#F0FBFF",
-        "intensity": 1.12,
-        "motes": 38,
-        "groundPool": true,
-        "shatterOnUlt": true,
-        "hitStopOnUlt": true
-      },
-      "baseDuration": 3600,
+      "baseDuration": 2210,
       "hitTimes": [
-        1850,
-        2450
+        1210,
+        1580
       ],
       "playbackRate": 1,
-      "scope": "shared",
-      "sizeFactor": 0.56,
-      "layer": "both",
-      "blend": "normal",
-      "anchor": {
-        "x": 0.5,
-        "y": 0.72
-      }
+      "timeScale": 1,
+      "choreography": {
+        "kind": "strike28",
+        "gesture": "storm"
+      },
+      "flight": {
+        "releaseMs": 508,
+        "recoverMs": 1690,
+        "hitMode": "ordered",
+        "targetMode": "column",
+        "support": false,
+        "row": "front",
+        "diagonal": false,
+        "targetCount": 2,
+        "colors": [
+          "#5ECBF5",
+          "#F0FBFF"
+        ],
+        "subtitle": "霜枝先行，冰柱拔起",
+        "sound": "cast",
+        "tuning": {
+          "chargeMs": 508,
+          "travelMs": 1182,
+          "recoveryMs": 520
+        }
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 508
+        },
+        {
+          "id": "hit-01",
+          "at": 1210
+        },
+        {
+          "id": "hit-02",
+          "at": 1580
+        },
+        {
+          "id": "recover-start",
+          "at": 1690
+        },
+        {
+          "id": "recover-end",
+          "at": 2210
+        }
+      ]
     },
     {
       "name": "梅尽弦",
@@ -291,12 +451,10 @@
       "skillName": "三叠封步",
       "variant": "frozen",
       "defaultVariant": false,
-      "mode": "sheet",
+      "mode": "choreography",
       "slug": "xs137-ult-frozen",
-      "file": "assets/fx/sequence-v2/xs137-skill-2-batch02.png",
-      "columns": 8,
-      "rows": 8,
-      "frames": 64,
+      "file": "assets/fx/custom/strike28.webp",
+      "frames": 133,
       "mood": "rage",
       "subPalette": "b02_xs137_frost_comb",
       "palette": {
@@ -305,32 +463,64 @@
         "tone": "#132C42",
         "vignette": "#22547D"
       },
-      "env": {
-        "theme": "frost_mirror",
-        "tone": "#132C42",
-        "vignette": "#22547D",
-        "rim": "#91E0FF",
-        "accent": "#F0FBFF",
-        "intensity": 1.12,
-        "motes": 38,
-        "groundPool": true,
-        "shatterOnUlt": true,
-        "hitStopOnUlt": true
-      },
-      "baseDuration": 3600,
+      "baseDuration": 2210,
       "hitTimes": [
-        1850,
-        2450
+        1210,
+        1580
       ],
       "playbackRate": 1,
-      "scope": "shared",
-      "sizeFactor": 0.56,
-      "layer": "both",
-      "blend": "normal",
-      "anchor": {
-        "x": 0.5,
-        "y": 0.72
-      }
+      "timeScale": 1,
+      "choreography": {
+        "kind": "strike28",
+        "gesture": "storm"
+      },
+      "flight": {
+        "releaseMs": 508,
+        "recoverMs": 1690,
+        "hitMode": "ordered",
+        "targetMode": "column",
+        "support": false,
+        "row": "front",
+        "diagonal": false,
+        "targetCount": 2,
+        "colors": [
+          "#5ECBF5",
+          "#F0FBFF"
+        ],
+        "subtitle": "霜枝先行，冰柱拔起",
+        "sound": "cast",
+        "tuning": {
+          "chargeMs": 508,
+          "travelMs": 1182,
+          "recoveryMs": 520
+        }
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 508
+        },
+        {
+          "id": "hit-01",
+          "at": 1210
+        },
+        {
+          "id": "hit-02",
+          "at": 1580
+        },
+        {
+          "id": "recover-start",
+          "at": 1690
+        },
+        {
+          "id": "recover-end",
+          "at": 2210
+        }
+      ]
     },
     {
       "name": "梅尽弦",
@@ -338,12 +528,10 @@
       "skillName": "三叠封步",
       "variant": "default",
       "defaultVariant": false,
-      "mode": "sheet",
+      "mode": "choreography",
       "slug": "xs137-ult-default",
-      "file": "assets/fx/sequence-v2/xs137-skill-2-batch02.png",
-      "columns": 8,
-      "rows": 8,
-      "frames": 64,
+      "file": "assets/fx/custom/strike28.webp",
+      "frames": 133,
       "mood": "rage",
       "subPalette": "b02_xs137_frost_comb",
       "palette": {
@@ -352,32 +540,64 @@
         "tone": "#132C42",
         "vignette": "#22547D"
       },
-      "env": {
-        "theme": "frost_mirror",
-        "tone": "#132C42",
-        "vignette": "#22547D",
-        "rim": "#91E0FF",
-        "accent": "#F0FBFF",
-        "intensity": 1.12,
-        "motes": 38,
-        "groundPool": true,
-        "shatterOnUlt": true,
-        "hitStopOnUlt": true
-      },
-      "baseDuration": 3600,
+      "baseDuration": 2210,
       "hitTimes": [
-        1850,
-        2450
+        1210,
+        1580
       ],
       "playbackRate": 1,
-      "scope": "shared",
-      "sizeFactor": 0.56,
-      "layer": "both",
-      "blend": "normal",
-      "anchor": {
-        "x": 0.5,
-        "y": 0.72
-      }
+      "timeScale": 1,
+      "choreography": {
+        "kind": "strike28",
+        "gesture": "storm"
+      },
+      "flight": {
+        "releaseMs": 508,
+        "recoverMs": 1690,
+        "hitMode": "ordered",
+        "targetMode": "column",
+        "support": false,
+        "row": "front",
+        "diagonal": false,
+        "targetCount": 2,
+        "colors": [
+          "#5ECBF5",
+          "#F0FBFF"
+        ],
+        "subtitle": "霜枝先行，冰柱拔起",
+        "sound": "cast",
+        "tuning": {
+          "chargeMs": 508,
+          "travelMs": 1182,
+          "recoveryMs": 520
+        }
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 508
+        },
+        {
+          "id": "hit-01",
+          "at": 1210
+        },
+        {
+          "id": "hit-02",
+          "at": 1580
+        },
+        {
+          "id": "recover-start",
+          "at": 1690
+        },
+        {
+          "id": "recover-end",
+          "at": 2210
+        }
+      ]
     }
   ]
 }

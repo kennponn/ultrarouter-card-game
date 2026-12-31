@@ -94,5 +94,164 @@
         "y": 0.72
       }
     }
-  ]
+  ],
+  "batch12": {
+    "mode": "fxReview=12",
+    "script": "fx/batch12-action.js",
+    "art": {
+      "cells": [
+        [
+          6,
+          6,
+          372,
+          345
+        ],
+        [
+          390,
+          6,
+          372,
+          338
+        ],
+        [
+          774,
+          6,
+          372,
+          324
+        ],
+        [
+          6,
+          390,
+          372,
+          324
+        ],
+        [
+          390,
+          390,
+          372,
+          360
+        ],
+        [
+          774,
+          390,
+          372,
+          354
+        ],
+        [
+          6,
+          774,
+          372,
+          370
+        ]
+      ],
+      "poses": {
+        "windup": {
+          "file": "assets/fx/custom/xs12-windup.webp",
+          "width": 0.891624,
+          "height": 1.046103,
+          "left": -0.546172,
+          "tip": [
+            0.313313,
+            -0.810756
+          ],
+          "grip": [
+            0.263313,
+            -0.790756
+          ]
+        },
+        "strike": {
+          "file": "assets/fx/custom/xs12-strike.webp",
+          "width": 1.012926,
+          "height": 0.903029,
+          "left": -0.58447,
+          "tip": [
+            0.403574,
+            -0.670792
+          ],
+          "grip": [
+            0.353574,
+            -0.650792
+          ]
+        },
+        "follow": {
+          "file": "assets/fx/custom/xs12-follow.webp",
+          "width": 0.679086,
+          "height": 0.946573,
+          "left": -0.418462,
+          "tip": [
+            0.197381,
+            -0.614806
+          ],
+          "grip": [
+            0.147381,
+            -0.594806
+          ]
+        }
+      },
+      "idle": "assets/fx/custom/xs12-idle.webp",
+      "tip": [
+        0.985215,
+        0.05942
+      ],
+      "materialFile": "assets/fx/custom/xs12-atlas.webp"
+    },
+    "actions": [
+      {
+        "key": "normal",
+        "skillName": "陶青节·普攻",
+        "route": "ferrule",
+        "style": "xs114",
+        "direction": "跨步点旗尾，短促一扣，金箍振颤。",
+        "releaseMs": 141,
+        "hitTimes": [
+          384
+        ],
+        "optionalFollow": false,
+        "baseDuration": 691,
+        "materialFile": "assets/fx/custom/xs12-atlas.webp",
+        "target": "enemy",
+        "statusOnly": false,
+        "support": false,
+        "rule": "one p100",
+        "label": "常规单体"
+      },
+      {
+        "key": "skill",
+        "skillName": "扣节",
+        "route": "bamboo",
+        "style": "xs114",
+        "direction": "前足扣地，黑竹从肘侧逐节弹直，竿身受阻回弹。",
+        "releaseMs": 249,
+        "hitTimes": [
+          681
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1142,
+        "materialFile": "assets/fx/custom/xs12-atlas.webp",
+        "target": "enemy",
+        "statusOnly": false,
+        "support": false,
+        "rule": "one p180 brace",
+        "label": "自身及常规敌人"
+      },
+      {
+        "key": "xs114-skill-2",
+        "skillName": "连旗",
+        "route": "standard",
+        "style": "xs114",
+        "direction": "旗脚插地，逆风绷紧长旌，旗枪借腰劲刺穿同列。枪尖越身，旗面才打出第二道风。",
+        "releaseMs": 354,
+        "hitTimes": [
+          953
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1641,
+        "materialFile": "assets/fx/custom/xs12-atlas.webp",
+        "target": "column",
+        "statusOnly": false,
+        "support": false,
+        "rule": "col p260",
+        "label": "敌方一列"
+      }
+    ]
+  }
 }

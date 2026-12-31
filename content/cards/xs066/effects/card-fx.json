@@ -94,5 +94,165 @@
         "y": 0.72
       }
     }
-  ]
+  ],
+  "batch13": {
+    "mode": "fxReview=13",
+    "script": "fx/batch13-action.js",
+    "art": {
+      "cells": [
+        [
+          6,
+          6,
+          372,
+          145
+        ],
+        [
+          390,
+          6,
+          265,
+          372
+        ],
+        [
+          774,
+          6,
+          372,
+          253
+        ],
+        [
+          6,
+          390,
+          372,
+          274
+        ],
+        [
+          390,
+          390,
+          372,
+          296
+        ],
+        [
+          774,
+          390,
+          372,
+          292
+        ],
+        [
+          6,
+          774,
+          372,
+          359
+        ]
+      ],
+      "poses": {
+        "windup": {
+          "file": "assets/fx/custom/xs13-windup.webp",
+          "width": 0.530159,
+          "height": 0.985714,
+          "left": -0.382222,
+          "tip": [
+            0.04,
+            -0.380952
+          ],
+          "grip": [
+            -0.01,
+            -0.360952
+          ]
+        },
+        "strike": {
+          "file": "assets/fx/custom/xs13-strike.webp",
+          "width": 0.803175,
+          "height": 0.953968,
+          "left": -0.621556,
+          "tip": [
+            0.138762,
+            -0.753968
+          ],
+          "grip": [
+            0.088762,
+            -0.733968
+          ]
+        },
+        "follow": {
+          "file": "assets/fx/custom/xs13-follow.webp",
+          "width": 0.533333,
+          "height": 0.987302,
+          "left": -0.405937,
+          "tip": [
+            0.011524,
+            -0.520635
+          ],
+          "grip": [
+            -0.038476,
+            -0.500635
+          ]
+        }
+      },
+      "idle": "assets/fx/custom/xs13-idle.webp",
+      "tip": [
+        0.99328,
+        0.475862
+      ],
+      "materialFile": "assets/fx/custom/xs13-atlas.webp"
+    },
+    "actions": [
+      {
+        "key": "normal",
+        "skillName": "阮登盘·普攻",
+        "route": "knuckle",
+        "style": "xs066",
+        "direction": "肘尖一沉，掌根送出一截短槌。",
+        "releaseMs": 155,
+        "hitTimes": [
+          404
+        ],
+        "optionalFollow": false,
+        "baseDuration": 754,
+        "materialFile": "assets/fx/custom/xs13-atlas.webp",
+        "target": "enemy",
+        "statusOnly": false,
+        "support": false,
+        "rule": "one p100",
+        "label": "常规单体"
+      },
+      {
+        "key": "skill",
+        "skillName": "滚席",
+        "route": "roll",
+        "style": "xs066",
+        "direction": "垫步抵住槌尾，槌头贴地弹起撞向胸口。",
+        "releaseMs": 265,
+        "hitTimes": [
+          690
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1194,
+        "materialFile": "assets/fx/custom/xs13-atlas.webp",
+        "target": "enemy",
+        "statusOnly": false,
+        "support": false,
+        "rule": "one p160",
+        "label": "常规单体"
+      },
+      {
+        "key": "xs066-skill-2",
+        "skillName": "截拍",
+        "route": "toll",
+        "style": "xs066",
+        "direction": "两口悬钟摆到死点，撞槌自下而上直贯钟腹。钟身荡回，铜屑震落一列。",
+        "releaseMs": 419,
+        "hitTimes": [
+          1108
+        ],
+        "optionalFollow": false,
+        "voiceFile": "content/cards/xs066/assets/audio/xs13-ultimate.mp3",
+        "baseDuration": 1900,
+        "materialFile": "assets/fx/custom/xs13-atlas.webp",
+        "target": "column",
+        "statusOnly": false,
+        "support": false,
+        "rule": "col p250",
+        "label": "敌方一列"
+      }
+    ]
+  }
 }

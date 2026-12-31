@@ -23,11 +23,13 @@
       "mood": "calm",
       "branchTag": "skill-calm",
       "visualDirection": "素瓷冷玉般的光壁自脚下凝结成形，细密冰裂瓷纹折射月白微光，暗金破绽准星悄然映在来袭敌影胸前",
-      "durationMs": 2400,
+      "durationMs": 1270,
       "hitTimes": [
-        1100
+        740
       ],
-      "scope": "targets"
+      "scope": "single",
+      "baseDuration": 1270,
+      "storyboard": "糯拳伸缩迎击"
     },
     "ultimate": {
       "skillKey": "xs123-skill-2",
@@ -44,9 +46,8 @@
     }
   },
   "assets": [
-    "assets/fx/custom/cast-seal.png",
-    "assets/fx/custom/skill-impact.png",
-    "assets/fx/custom/ult-impact.png"
+    "assets/fx/custom/strike28.webp",
+    "assets/fx/custom/strike28-parts.png"
   ],
-  "status": "in_progress"
+  "status": "review"
 }

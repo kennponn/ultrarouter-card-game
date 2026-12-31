@@ -458,9 +458,8 @@ func TestSevenDaySupplyWishAndTriChoiceChests(t *testing.T) {
 	require.ErrorIs(t, applySevenDay(s, GachaActionIntent{Action: "seven_day_supply_buy", ItemID: &d2Sup}, &GachaActionResult{}, now), ErrGachaCultivationLocked)
 	d1Sup := "d1_sup2" // cost 45, limit 2
 	sd.Medals = 44
+	// Only currency, calendar and stock apply on the server, even below the UI threshold.
 	s.Captain.Level = gachaFeatureLevels["training"] - 1
-	require.ErrorIs(t, applySevenDay(s, GachaActionIntent{Action: "seven_day_supply_buy", ItemID: &d1Sup}, &GachaActionResult{}, now), ErrGachaCultivationLocked)
-	s.Captain.Level++
 	require.ErrorIs(t, applySevenDay(s, GachaActionIntent{Action: "seven_day_supply_buy", ItemID: &d1Sup}, &GachaActionResult{}, now), ErrGachaFunds)
 	sd.Medals = 100
 	buyOut := &GachaActionResult{}

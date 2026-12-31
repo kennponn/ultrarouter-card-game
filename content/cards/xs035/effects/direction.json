@@ -23,12 +23,70 @@
       "skillText": "消耗1点腔风造成220%物攻并破甲2回合；腔风为0时造成140%物攻，不破甲。\n【破甲数值】物防与特防降低20%，持续2次目标行动；同名只刷新时间，不叠加比例。 【沧雷重构】重拳破甲+挂感电并自构雷腔护盾、全队回怒，触湿即发「沧雷超导」跨墙电击主C！",
       "mood": "fury",
       "branchTag": "skill-fury",
-      "visualDirection": "紫金雷拳轰穿前排护甲并挂上感电，同时立起雷腔护壁充能全队",
-      "durationMs": 2440,
+      "visualDirection": "炮身抵肩，发射坐标固定，机匣回退",
+      "durationMs": 1410,
       "hitTimes": [
-        1200
+        740
       ],
-      "scope": "targets"
+      "scope": "targets",
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 220
+        },
+        {
+          "id": "hit-01",
+          "at": 740
+        },
+        {
+          "id": "recover-end",
+          "at": 1410
+        }
+      ],
+      "baseDuration": 1410,
+      "mechanicResult": "消耗1点腔风造成220%物攻并破甲2回合；腔风为0时造成140%物攻，不破甲。\n【破甲数值】物防与特防降低20%，持续2次目标行动；同名只刷新时间，不叠加比例。 【沧雷重构】重拳破甲+挂感电并自构雷腔护盾、全队回怒，触湿即发「沧雷超导」跨墙电击主C！",
+      "visualMaterial": "chambers",
+      "palette": {
+        "primary": "#58B9D6",
+        "accent": "#E9FBFF",
+        "highlight": "#E9FBFF"
+      },
+      "forbidden": [
+        "character",
+        "enemy",
+        "battlefield",
+        "floor scene",
+        "text",
+        "numbers",
+        "logo",
+        "watermark",
+        "opaque background",
+        "border",
+        "grid lines"
+      ],
+      "sourceFrames": [
+        "assets/fx/custom/recon02-subject.png",
+        "assets/fx/custom/recon03-detail.png",
+        "assets/fx/custom/recon04-materials.webp",
+        "assets/fx/custom/recon04-ready.webp",
+        "assets/fx/custom/recon04-strike.webp"
+      ],
+      "choreography": {
+        "revision": 3,
+        "kind": "chambers",
+        "design": "炮身抵肩，发射坐标固定，机匣回退",
+        "support": false,
+        "detailFile": "assets/fx/custom/recon03-detail.png",
+        "materialFile": "assets/fx/custom/recon04-materials.webp",
+        "poses": {
+          "ready": "assets/fx/custom/recon04-ready.webp",
+          "strike": "assets/fx/custom/recon04-strike.webp"
+        }
+      }
     },
     "ultimate": {
       "skillKey": "xs035-skill-2",
@@ -36,18 +94,195 @@
       "skillText": "消耗全部腔风，造成 200% 物攻，每点腔风额外 35% 物攻；无腔风也可施放，但不击退。满 3 点时移除该列一个可驱散护盾。 【沧雷重构】三腔雷鸣强驱散整列护盾与增益并引爆「沧雷超导链电」，无视星墙嘲讽直劈敌方最高攻！",
       "mood": "rage",
       "branchTag": "xs035-skill-2-rage",
-      "visualDirection": "三腔雷霆共振爆发，整列强驱散星墙护盾并激射沧雷超导链电直劈后排主C",
-      "durationMs": 3520,
+      "visualDirection": "三腔依次点火，各自离膛后贯穿整列，弹道不跟随炮身回缩",
+      "durationMs": 1560,
       "hitTimes": [
-        1800
+        860
       ],
-      "scope": "shared"
+      "scope": "shared",
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 260
+        },
+        {
+          "id": "hit-01",
+          "at": 860
+        },
+        {
+          "id": "recover-end",
+          "at": 1560
+        }
+      ],
+      "baseDuration": 1560,
+      "mechanicResult": "消耗全部腔风，造成 200% 物攻，每点腔风额外 35% 物攻；无腔风也可施放，但不击退。满 3 点时移除该列一个可驱散护盾。 【沧雷重构】三腔雷鸣强驱散整列护盾与增益并引爆「沧雷超导链电」，无视星墙嘲讽直劈敌方最高攻！",
+      "visualMaterial": "chambers",
+      "palette": {
+        "primary": "#58B9D6",
+        "accent": "#E9FBFF",
+        "highlight": "#E9FBFF"
+      },
+      "forbidden": [
+        "character",
+        "enemy",
+        "battlefield",
+        "floor scene",
+        "text",
+        "numbers",
+        "logo",
+        "watermark",
+        "opaque background",
+        "border",
+        "grid lines"
+      ],
+      "sourceFrames": [
+        "assets/fx/custom/recon02-subject.png",
+        "assets/fx/custom/recon02-ultimate.png",
+        "assets/fx/custom/recon03-detail.png",
+        "assets/fx/custom/recon04-materials.webp",
+        "assets/fx/custom/recon04-ready.webp",
+        "assets/fx/custom/recon04-strike.webp"
+      ],
+      "choreography": {
+        "revision": 3,
+        "kind": "chambers",
+        "design": "三腔依次点火，各自离膛后贯穿整列，弹道不跟随炮身回缩",
+        "support": false,
+        "detailFile": "assets/fx/custom/recon03-detail.png",
+        "materialFile": "assets/fx/custom/recon04-materials.webp",
+        "poses": {
+          "ready": "assets/fx/custom/recon04-ready.webp",
+          "strike": "assets/fx/custom/recon04-strike.webp"
+        }
+      }
     }
   },
   "assets": [
     "assets/fx/custom/cast-seal.png",
     "assets/fx/custom/skill-impact.png",
-    "assets/fx/custom/ult-impact.png"
+    "assets/fx/custom/skill-recon01-cast.png",
+    "assets/fx/custom/skill-recon01-impact.png",
+    "assets/fx/custom/skill-recon01.gif",
+    "assets/fx/custom/ult-impact.png",
+    "assets/fx/custom/ult-recon01-cast.png",
+    "assets/fx/custom/ult-recon01-impact.png",
+    "assets/fx/custom/xs035-skill-2-recon01.gif",
+    "assets/fx/sequence-v2/skill-recon01.png",
+    "assets/fx/sequence-v2/xs035-skill-2-recon01.png",
+    "assets/fx/custom/recon02-subject.png",
+    "assets/fx/custom/recon03-detail.png",
+    "assets/fx/custom/recon02-ultimate.png",
+    "assets/fx/custom/recon04-materials.webp",
+    "assets/fx/custom/recon04-ready.webp",
+    "assets/fx/custom/recon04-strike.webp"
   ],
-  "status": "in_progress"
+  "status": "review",
+  "reconstructionBatch": "xs-fx-batch01-recon02",
+  "selectionGroup": "回归覆盖",
+  "selectionReason": "复核雷腔后坐与同列多个目标的同步落点。",
+  "batchStatus": "review",
+  "prohibitedElements": [
+    "character",
+    "enemy",
+    "battlefield",
+    "floor scene",
+    "text",
+    "numbers",
+    "logo",
+    "watermark",
+    "opaque background",
+    "border",
+    "grid lines"
+  ],
+  "visualSpec": {
+    "material": "wind pressure ring and shield shards",
+    "primary": "#58B9D6",
+    "accent": "#E9FBFF",
+    "highlight": "#E9FBFF",
+    "environmentTheme": "storm shield vault",
+    "transparentMargin": "minimum 10% on all sides",
+    "centerClearance": "keep caster and combat UI readable"
+  },
+  "reuseNote": "沿用第二版主材质、兼容标识和初版回放。第三版增加独立透明部件，按实际目标分别绘制角色前后景。",
+  "mechanicBreakdown": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "送拳穿襟",
+      "targetType": "常规单体",
+      "result": "消耗1点腔风造成220%物攻并破甲2回合；腔风为0时造成140%物攻，不破甲。\n【破甲数值】物防与特防降低20%，持续2次目标行动；同名只刷新时间，不叠加比例。 【沧雷重构】重拳破甲+挂感电并自构雷腔护盾、全队回怒，触湿即发「沧雷超导」跨墙电击主C！",
+      "hitEvents": [
+        {
+          "id": "hit-01",
+          "at": 740,
+          "visualPeak": "炮身抵肩，发射坐标固定，机匣回退"
+        }
+      ],
+      "statusResult": "破甲与感电读取实际状态。",
+      "hitMode": "perTarget"
+    },
+    "ultimate": {
+      "skillKey": "xs035-skill-2",
+      "skillName": "三腔齐放",
+      "targetType": "敌方一列",
+      "result": "消耗全部腔风，造成 200% 物攻，每点腔风额外 35% 物攻；无腔风也可施放，但不击退。满 3 点时移除该列一个可驱散护盾。 【沧雷重构】三腔雷鸣强驱散整列护盾与增益并引爆「沧雷超导链电」，无视星墙嘲讽直劈敌方最高攻！",
+      "hitEvents": [
+        {
+          "id": "hit-01",
+          "at": 860,
+          "visualPeak": "三腔依次点火，各自离膛后贯穿整列，弹道不跟随炮身回缩"
+        }
+      ],
+      "statusResult": "腔风消耗与驱散以战报为准，三腔共用一拍。",
+      "hitMode": "perTarget"
+    }
+  },
+  "runtimeLayer": "both",
+  "visualRevision": 3,
+  "visualDesign": "炮身抵肩，发射坐标固定，机匣回退。三腔依次点火，各自离膛后贯穿整列，弹道不跟随炮身回缩。",
+  "forbiddenMainComposition": [
+    "统一圆环主体",
+    "圆环整体飞到目标",
+    "同一图案换色替代动作",
+    "修改战斗数值"
+  ],
+  "recon05": {
+    "motions": [
+      {
+        "skillKey": "normal",
+        "variant": "default",
+        "releaseMs": 180,
+        "hitTimes": [
+          515
+        ],
+        "baseDuration": 1010,
+        "direction": "短促退膛，单发电弧"
+      },
+      {
+        "skillKey": "skill",
+        "variant": "default",
+        "releaseMs": 220,
+        "hitTimes": [
+          740
+        ],
+        "baseDuration": 1410,
+        "direction": "炮身抵肩，发射坐标固定，机匣回退"
+      },
+      {
+        "skillKey": "xs035-skill-2",
+        "variant": "default",
+        "releaseMs": 260,
+        "hitTimes": [
+          860
+        ],
+        "baseDuration": 1560,
+        "direction": "三腔依次点火，各自离膛后贯穿整列，弹道不跟随炮身回缩"
+      }
+    ],
+    "resources": "复用本卡第二版主体、第三版细节与第四版材质及双姿态。",
+    "timing": "按实际 UID 和段次接触，拦截不画实击。收势并入回位，不改变战斗结算。"
+  }
 }

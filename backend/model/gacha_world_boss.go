@@ -85,24 +85,32 @@ type GachaWorldBossPartCfg struct {
 		BossSpeedBonus            int     `json:"bossSpeedBonus"`
 		ExtraStarErosionPerAttack int     `json:"extraStarErosionPerAttack"`
 	} `json:"aura"`
+	OnBreak struct {
+		BossToughnessDamage  int     `json:"bossToughnessDamage"`
+		AlliesGainRage       int     `json:"alliesGainRage"`
+		AlliesCleanseDebuffs int     `json:"alliesCleanseDebuffs"`
+		BossDefDebuff        float64 `json:"bossDefDebuff"`
+		BossDefDebuffRounds  int     `json:"bossDefDebuffRounds"`
+	} `json:"onBreak"`
 }
 
 type GachaWorldBossSpecCfg struct {
-	ID                 string  `json:"id"`
-	Name               string  `json:"name"`
-	Title              string  `json:"title"`
-	Faction            string  `json:"faction"`
-	Elem               string  `json:"elem"`
-	AtkType            string  `json:"atkType"`
-	MaxRounds          int     `json:"maxRounds"`
-	EnrageRound        int     `json:"enrageRound"`
-	FrenzyHpPercent    int     `json:"frenzyHpPercent"`
-	FrenzyDamageBonus  float64 `json:"frenzyDamageBonus"`
-	FxColor            string  `json:"fxColor"`
-	FxAccent           string  `json:"fxAccent"`
-	UltSeal            string  `json:"ultSeal"`
-	Motif              string  `json:"motif"`
-	DynamicTierScaling struct {
+	ID                       string  `json:"id"`
+	Name                     string  `json:"name"`
+	Title                    string  `json:"title"`
+	Faction                  string  `json:"faction"`
+	Elem                     string  `json:"elem"`
+	AtkType                  string  `json:"atkType"`
+	MaxRounds                int     `json:"maxRounds"`
+	EnrageRound              int     `json:"enrageRound"`
+	FrenzyHpPercent          int     `json:"frenzyHpPercent"`
+	FrenzyDamageBonus        float64 `json:"frenzyDamageBonus"`
+	FxColor                  string  `json:"fxColor"`
+	FxAccent                 string  `json:"fxAccent"`
+	UltSeal                  string  `json:"ultSeal"`
+	Motif                    string  `json:"motif"`
+	PercentDamageCapAtkRatio float64 `json:"percentDamageCapAtkRatio"`
+	DynamicTierScaling       struct {
 		MinLevel             int     `json:"minLevel"`
 		MaxLevel             int     `json:"maxLevel"`
 		BaseHpLv1            int64   `json:"baseHpLv1"`
@@ -236,6 +244,31 @@ type GachaWorldBossEntry struct {
 	SettledMailSent     bool          `json:"settled_mail_sent"`
 	LastHitAt           int64         `gorm:"index:idx_gacha_wb_dawn,priority:3" json:"last_hit_at"`
 	UpdatedAt           int64         `json:"updated_at"`
+}
+
+// A scored attempt has exactly one server-only audit row. The day and
+// entry locks serialize the attempt number. A rollback also removes the row.
+// Practice has an ordinary action receipt only and never enters the ranking.
+type GachaWorldBossAudit struct {
+	Day         string `gorm:"type:varchar(10);primaryKey"`
+	UserID      int    `gorm:"primaryKey;autoIncrement:false"`
+	Attempt     int    `gorm:"primaryKey;autoIncrement:false"`
+	Level       int
+	Phase       int
+	StartHP     int64
+	EndHP       int64
+	Damage      int64
+	TotalDamage int64
+	BestBefore  int64
+	Quick       bool
+	Phantom     bool
+	KillingBlow bool
+	Power       int
+	Squad       GachaDocument `gorm:"not null"`
+	Rounds      int
+	PeakHit     int64
+	Stats       GachaDocument `gorm:"not null"`
+	CreatedAt   int64
 }
 
 type GachaWorldBossRankRow struct {
@@ -824,9 +857,32 @@ func applyGachaWorldBossAction(tx *gorm.DB, userID int, state *GachaGameState, i
 			dealt = replay.TotalDamage
 		}
 
-		newRecord := dealt > entry.BestDamage
+		// A quick chase is derived from the best manual run, even if the
+		// player subsequently changed their formation or equipment.
+		audit := GachaWorldBossAudit{
+			Day: day.Day, UserID: userID, Attempt: entry.Attempts + 1, Level: day.Level,
+			StartHP: day.CurrentHP, Damage: dealt, BestBefore: entry.BestDamage,
+			Quick: isQuick, Phantom: phantom, CreatedAt: now.UnixMilli(),
+			Squad: entry.Squad, Power: entry.Power, Stats: GachaDocument("null"),
+		}
+		if replay != nil {
+			clone := *state
+			clone.Squad = slices.Clone(squad)
+			audit.Power, err = GachaSquadPower(&clone)
+			if err != nil {
+				return err
+			}
+			audit.Squad = encodeGachaDoc(squad)
+			audit.Phase, audit.Rounds, audit.PeakHit = replay.Boss.Phase, replay.RoundsPlayed, replay.PeakHit
+			data, err := common.Marshal(replay.Stats)
+			if err != nil {
+				return err
+			}
+			audit.Stats = GachaDocument(data)
+		}
+		newRecord := !isQuick && dealt > entry.BestDamage
 		if newRecord {
-			entry.BestDamage = dealt
+			entry.BestDamage, entry.Squad, entry.Power = dealt, audit.Squad, audit.Power
 		}
 		entry.Attempts++
 		if !isQuick {
@@ -835,7 +891,6 @@ func applyGachaWorldBossAction(tx *gorm.DB, userID int, state *GachaGameState, i
 		entry.TotalDamage += dealt
 		entry.LastHitAt = now.UnixMilli()
 		entry.UpdatedAt = now.UnixMilli()
-		entry.Squad = encodeGachaDoc(squad)
 		day.TotalDamage += dealt
 
 		granted := map[string]int{}
@@ -851,7 +906,7 @@ func applyGachaWorldBossAction(tx *gorm.DB, userID int, state *GachaGameState, i
 				day.SlayerUserID = userID
 				day.SlayerName = name
 				day.SlayerDamage = dealt
-				day.SlayerSquad = encodeGachaDoc(squad)
+				day.SlayerSquad = audit.Squad
 				killingBlow = true
 				entry.SlayerRewardGranted = true
 				if replay != nil {
@@ -896,6 +951,10 @@ func applyGachaWorldBossAction(tx *gorm.DB, userID int, state *GachaGameState, i
 			}
 		}
 
+		audit.EndHP, audit.TotalDamage, audit.KillingBlow = day.CurrentHP, entry.TotalDamage, killingBlow
+		if err := tx.Create(&audit).Error; err != nil {
+			return err
+		}
 		if err := tx.Save(day).Error; err != nil {
 			return err
 		}

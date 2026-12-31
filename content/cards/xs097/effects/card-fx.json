@@ -94,5 +94,165 @@
         "y": 0.72
       }
     }
-  ]
+  ],
+  "batch11": {
+    "mode": "fxReview=11",
+    "script": "fx/batch11-action.js",
+    "art": {
+      "cells": [
+        [
+          6,
+          6,
+          372,
+          75
+        ],
+        [
+          390,
+          6,
+          372,
+          135
+        ],
+        [
+          774,
+          6,
+          372,
+          239
+        ],
+        [
+          6,
+          390,
+          372,
+          203
+        ],
+        [
+          390,
+          390,
+          372,
+          257
+        ],
+        [
+          774,
+          390,
+          372,
+          247
+        ],
+        [
+          6,
+          774,
+          372,
+          371
+        ]
+      ],
+      "poses": {
+        "windup": {
+          "file": "assets/fx/custom/xs11-windup.webp",
+          "width": 0.61622,
+          "height": 1.018899,
+          "left": -0.383084,
+          "tip": [
+            0.141619,
+            -0.35997
+          ],
+          "grip": [
+            0.091619,
+            -0.33997
+          ]
+        },
+        "strike": {
+          "file": "assets/fx/custom/xs11-strike.webp",
+          "width": 0.88874,
+          "height": 0.949752,
+          "left": -0.69156,
+          "tip": [
+            0.06092,
+            -0.724008
+          ],
+          "grip": [
+            0.01092,
+            -0.704008
+          ]
+        },
+        "follow": {
+          "file": "assets/fx/custom/xs11-follow.webp",
+          "width": 0.695536,
+          "height": 1.00873,
+          "left": -0.433876,
+          "tip": [
+            0.133535,
+            -0.40878
+          ],
+          "grip": [
+            0.083535,
+            -0.38878
+          ]
+        }
+      },
+      "idle": "assets/fx/custom/xs11-idle.webp",
+      "tip": [
+        0.990591,
+        0.366667
+      ],
+      "materialFile": "assets/fx/custom/xs11-atlas.webp"
+    },
+    "actions": [
+      {
+        "key": "normal",
+        "skillName": "尹螺红·普攻",
+        "route": "draw",
+        "style": "xs097",
+        "direction": "贴鞘拔刀，臂短刃长，前端挑起一线赤光。",
+        "releaseMs": 126,
+        "hitTimes": [
+          372
+        ],
+        "optionalFollow": false,
+        "baseDuration": 674,
+        "materialFile": "assets/fx/custom/xs11-atlas.webp",
+        "target": "enemy",
+        "statusOnly": false,
+        "support": false,
+        "rule": "one p100",
+        "label": "常规单体"
+      },
+      {
+        "key": "skill",
+        "skillName": "侧切",
+        "route": "flank",
+        "style": "xs097",
+        "direction": "斜走半步，让过前排，从后排背侧反削。",
+        "releaseMs": 235,
+        "hitTimes": [
+          638
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1088,
+        "materialFile": "assets/fx/custom/xs11-atlas.webp",
+        "target": "row",
+        "row": "back",
+        "statusOnly": false,
+        "support": false,
+        "rule": "back p175 armor",
+        "label": "敌方后排最低生命者"
+      },
+      {
+        "key": "xs097-skill-2",
+        "skillName": "接右手",
+        "route": "relay",
+        "style": "xs097",
+        "direction": "转胯送刃，左右手刀势在两翼交接，高低两道赤锋贯阵，刃过才听钢片落地。",
+        "releaseMs": 348,
+        "hitTimes": [
+          968
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1652,
+        "materialFile": "assets/fx/custom/xs11-atlas.webp",
+        "target": "allEnemies",
+        "statusOnly": false,
+        "support": false,
+        "rule": "all p205 pierce25 inspire",
+        "label": "梁荻青或同列友方"
+      }
+    ]
+  }
 }

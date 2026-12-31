@@ -1,53 +1,586 @@
 {
   "cardId": "xs119",
-  "atlasId": "xs119",
   "name": "邰九禾",
-  "element": "star",
-  "role": "control",
-  "batch": 19,
-  "archetype": "因果篡改 · 镜界偷技流（复制大招 · 血条因果倒置）",
-  "mechanic": "因果篡改 · 镜界偷技流（复制大招 · 血条因果倒置） · 剑塔双禾",
-  "subPalette": {
-    "key": "r7_star_sword_pagoda",
-    "label": "剑塔双禾",
-    "primary": "#B092EB",
-    "accent": "#FFF2B8",
-    "tone": "#1D1838",
-    "vignette": "#3E3173",
-    "envTheme": "starfield"
+  "batch": "xs-fx-batch04",
+  "style": "grainOracle",
+  "palette": [
+    "#a575ff",
+    "#ffe497",
+    "#27164b"
+  ],
+  "reviewNote": "小技能与必杀的训练目标依次为e0 e1 e2、e0 e1 e2 e3 e4 e5。以实时战报为准，保留原引擎的状态与护盾时限。",
+  "poses": {
+    "windup": {
+      "size": [
+        326,
+        648
+      ],
+      "mirrorX": 168.95,
+      "sole": [
+        267.62,
+        639.39
+      ],
+      "grip": [
+        190.4,
+        148.39
+      ],
+      "tip": [
+        204.13,
+        97.83
+      ]
+    },
+    "strike": {
+      "size": [
+        326,
+        648
+      ],
+      "mirrorX": 164.85,
+      "sole": [
+        257.0,
+        640.09
+      ],
+      "grip": [
+        287.45,
+        54.38
+      ],
+      "tip": [
+        315.49,
+        13.51
+      ]
+    },
+    "follow": {
+      "size": [
+        362,
+        648
+      ],
+      "mirrorX": 192.87,
+      "sole": [
+        294.02,
+        637.41
+      ],
+      "grip": [
+        315.12,
+        273.51
+      ],
+      "tip": [
+        352.06,
+        311.31
+      ]
+    }
   },
+  "sourceBoxes": [
+    [
+      62,
+      156,
+      593,
+      1195
+    ],
+    [
+      698,
+      77,
+      635,
+      1278
+    ],
+    [
+      1386,
+      191,
+      644,
+      1165
+    ]
+  ],
+  "sourceMaterial": {
+    "file": "assets/fx/custom/xs04-atlas.webp",
+    "cells": [
+      [
+        4,
+        4,
+        132,
+        376
+      ],
+      [
+        388,
+        4,
+        263,
+        376
+      ],
+      [
+        4,
+        388,
+        376,
+        233
+      ],
+      [
+        388,
+        388,
+        281,
+        376
+      ],
+      [
+        4,
+        772,
+        376,
+        93
+      ],
+      [
+        388,
+        772,
+        376,
+        104
+      ]
+    ],
+    "edges": [
+      [
+        0.49621,
+        0.98271,
+        0.93561,
+        0.4867
+      ],
+      [
+        0.5,
+        0.98537,
+        0.97909,
+        0.67154
+      ],
+      [
+        0.50266,
+        0.97639,
+        0.98271,
+        0.67597
+      ],
+      [
+        0.07295,
+        0.98271,
+        0.98043,
+        0.32314
+      ],
+      [
+        0.4508,
+        0.82258,
+        0.76729,
+        0.52151
+      ],
+      [
+        0.54654,
+        0.82212,
+        0.9109,
+        0.58173
+      ]
+    ],
+    "anchors": [
+      [
+        0.49621,
+        0.98271
+      ],
+      [
+        0.5,
+        0.98537
+      ],
+      [
+        0.5,
+        0.59657
+      ],
+      [
+        0.93719,
+        0.02043
+      ],
+      [
+        0.76729,
+        0.52151
+      ],
+      [
+        0.5,
+        0.5
+      ]
+    ],
+    "sources": [
+      {
+        "file": "xs04-plate.png",
+        "box": [
+          341,
+          0,
+          344,
+          1024
+        ],
+        "mirrored": false
+      },
+      {
+        "file": "xs04-plate.png",
+        "box": [
+          1182,
+          1,
+          708,
+          1023
+        ],
+        "mirrored": false
+      },
+      {
+        "file": "xs04-plate.png",
+        "box": [
+          33,
+          1295,
+          954,
+          582
+        ],
+        "mirrored": false
+      },
+      {
+        "file": "xs04-plate.png",
+        "box": [
+          1240,
+          1131,
+          635,
+          855
+        ],
+        "mirrored": false
+      },
+      {
+        "file": "skill-impact.png",
+        "axis": [
+          149,
+          175,
+          327,
+          281
+        ],
+        "thickness": 48,
+        "basis": 340
+      },
+      {
+        "file": "ult-impact.png",
+        "axis": [
+          45,
+          250,
+          298,
+          249
+        ],
+        "thickness": 66,
+        "basis": 340
+      }
+    ]
+  },
+  "layers": [
+    "后层压暗和体积反照，宽面移到人物后方",
+    "前层仅保留运动刃口、接触亮面和精绘碎片"
+  ],
+  "avoid": [
+    "遮挡血条、状态与脸部",
+    "整人翻转放大",
+    "几何占位",
+    "全屏白闪",
+    "额外结算"
+  ],
   "skills": {
+    "normal": {
+      "skillKey": "normal",
+      "skillName": "邰九禾·普攻",
+      "skillText": "造成 100% 特攻 特殊伤害，获得 35 怒气。",
+      "variant": "default",
+      "target": "single",
+      "visualDirection": "抬腕弹签，紫金碎晶由掌沿飞出，折光扫过刃面。",
+      "hitTimes": [
+        433
+      ],
+      "durationMs": 801,
+      "scope": "targets",
+      "actionTrack": {
+        "route": "grain",
+        "sky": false,
+        "releaseMs": 186,
+        "hitMode": "simultaneous",
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 186
+          },
+          {
+            "id": "hit-01",
+            "at": 433
+          },
+          {
+            "id": "recover-start",
+            "at": 523
+          },
+          {
+            "id": "recover-end",
+            "at": 801
+          }
+        ],
+        "contactHeight": 0.48,
+        "actors": "支撑脚定位，局部腕角先行，随动姿态和衣摆延迟退净。",
+        "spatial": "每个有效 UID 独立定位，拦截不绘命中"
+      },
+      "trainingSample": [
+        {
+          "uid": "e0",
+          "damage": 237
+        }
+      ]
+    },
     "skill": {
       "skillKey": "skill",
       "skillName": "双禾挡灾",
       "skillText": "获得 1 层技能无效（2 回合），消耗后向最高生命敌人造成 100% 特攻。 【因果重构】双禾挡灾立起双禾星壁（36%限伤+镜影替身），将挡下的爆发存入镜匣反噬！",
-      "mood": "calm",
-      "branchTag": "skill-calm",
-      "visualDirection": "双禾挡灾立起双禾星壁（36%限伤），挡下的爆发全额录入境匣",
-      "durationMs": 2440,
+      "variant": "default",
+      "target": "row",
+      "visualDirection": "双掌相抵，禾晶成对沿前排斜向合拢，断面短亮。",
       "hitTimes": [
-        1220
+        696
       ],
-      "scope": "targets"
+      "durationMs": 1246,
+      "scope": "targets",
+      "actionTrack": {
+        "route": "twin",
+        "sky": false,
+        "releaseMs": 280,
+        "hitMode": "simultaneous",
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 280
+          },
+          {
+            "id": "hit-01",
+            "at": 696
+          },
+          {
+            "id": "recover-start",
+            "at": 786
+          },
+          {
+            "id": "recover-end",
+            "at": 1246
+          }
+        ],
+        "contactHeight": 0.47,
+        "actors": "支撑脚定位，局部腕角先行，随动姿态和衣摆延迟退净。",
+        "spatial": "每个有效 UID 独立定位，拦截不绘命中"
+      },
+      "trainingSample": [
+        {
+          "uid": "e0",
+          "damage": 392
+        },
+        {
+          "uid": "e1",
+          "damage": 979
+        },
+        {
+          "uid": "e2",
+          "damage": 392
+        }
+      ]
     },
     "ultimate": {
       "skillKey": "xs119-skill-2",
       "skillName": "剑塔星",
       "skillText": "固定种子等概率抽取：剑 280% 物攻 / 塔 180% 特攻并 -30 怒 / 星 160% 特攻并自疗 120%；抽签结果先公开再结算。 【因果重构】剑塔星万剑齐落反转敌方80%护盾为真伤，并引爆「因果倒置」收割敌核！",
-      "mood": "rage",
-      "branchTag": "xs119-skill-2-rage",
-      "visualDirection": "剑塔星万道星剑逆天齐落，反转敌方80%护盾化为穿盾真伤",
-      "durationMs": 3560,
+      "variant": "default",
+      "target": "allEnemies",
+      "visualDirection": "弓步扬签，星塔映亮上空。各目标上方独立落下紫釉金脊重剑，刃尖接触后继续下沉，星砂反向扬起。",
       "hitTimes": [
-        1840
+        1007
       ],
-      "scope": "shared"
+      "durationMs": 1725,
+      "scope": "targets",
+      "actionTrack": {
+        "route": "sword",
+        "sky": true,
+        "releaseMs": 427,
+        "hitMode": "simultaneous",
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 427
+          },
+          {
+            "id": "hit-01",
+            "at": 1007
+          },
+          {
+            "id": "recover-start",
+            "at": 1097
+          },
+          {
+            "id": "recover-end",
+            "at": 1725
+          }
+        ],
+        "contactHeight": 0.47,
+        "actors": "支撑脚定位，局部腕角先行，随动姿态和衣摆延迟退净。",
+        "spatial": "每个有效 UID 独立定位，拦截不绘命中"
+      },
+      "trainingSample": [
+        {
+          "uid": "e0",
+          "damage": 487
+        },
+        {
+          "uid": "e1",
+          "damage": 487
+        },
+        {
+          "uid": "e2",
+          "damage": 487
+        },
+        {
+          "uid": "e3",
+          "damage": 487
+        },
+        {
+          "uid": "e4",
+          "damage": 1217
+        },
+        {
+          "uid": "e5",
+          "damage": 487
+        }
+      ]
+    },
+    "ultimate-sword": {
+      "skillKey": "xs119-skill-2",
+      "skillName": "剑塔星",
+      "skillText": "固定种子等概率抽取：剑 280% 物攻 / 塔 180% 特攻并 -30 怒 / 星 160% 特攻并自疗 120%；抽签结果先公开再结算。 【因果重构】剑塔星万剑齐落反转敌方80%护盾为真伤，并引爆「因果倒置」收割敌核！",
+      "variant": "sword",
+      "target": "allEnemies",
+      "visualDirection": "剑签以金脊悬剑为主，星塔只作背光。",
+      "hitTimes": [
+        1007
+      ],
+      "durationMs": 1725,
+      "scope": "targets",
+      "actionTrack": {
+        "route": "sword",
+        "sky": true,
+        "releaseMs": 427,
+        "hitMode": "simultaneous",
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 427
+          },
+          {
+            "id": "hit-01",
+            "at": 1007
+          },
+          {
+            "id": "recover-start",
+            "at": 1097
+          },
+          {
+            "id": "recover-end",
+            "at": 1725
+          }
+        ],
+        "contactHeight": 0.47,
+        "actors": "支撑脚定位，局部腕角先行，随动姿态和衣摆延迟退净。",
+        "spatial": "每个有效 UID 独立定位，拦截不绘命中"
+      },
+      "trainingSample": "仅工坊分镜，不替换战报"
+    },
+    "ultimate-tower": {
+      "skillKey": "xs119-skill-2",
+      "skillName": "剑塔星",
+      "skillText": "固定种子等概率抽取：剑 280% 物攻 / 塔 180% 特攻并 -30 怒 / 星 160% 特攻并自疗 120%；抽签结果先公开再结算。 【因果重构】剑塔星万剑齐落反转敌方80%护盾为真伤，并引爆「因果倒置」收割敌核！",
+      "variant": "tower",
+      "target": "allEnemies",
+      "visualDirection": "塔签以星塔底座压落，塔檐金光回跳。",
+      "hitTimes": [
+        1007
+      ],
+      "durationMs": 1725,
+      "scope": "targets",
+      "actionTrack": {
+        "route": "tower",
+        "sky": true,
+        "releaseMs": 427,
+        "hitMode": "simultaneous",
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 427
+          },
+          {
+            "id": "hit-01",
+            "at": 1007
+          },
+          {
+            "id": "recover-start",
+            "at": 1097
+          },
+          {
+            "id": "recover-end",
+            "at": 1725
+          }
+        ],
+        "contactHeight": 0.47,
+        "actors": "支撑脚定位，局部腕角先行，随动姿态和衣摆延迟退净。",
+        "spatial": "每个有效 UID 独立定位，拦截不绘命中"
+      },
+      "trainingSample": "仅工坊分镜，不替换战报"
+    },
+    "ultimate-star": {
+      "skillKey": "xs119-skill-2",
+      "skillName": "剑塔星",
+      "skillText": "固定种子等概率抽取：剑 280% 物攻 / 塔 180% 特攻并 -30 怒 / 星 160% 特攻并自疗 120%；抽签结果先公开再结算。 【因果重构】剑塔星万剑齐落反转敌方80%护盾为真伤，并引爆「因果倒置」收割敌核！",
+      "variant": "star",
+      "target": "allEnemies",
+      "visualDirection": "星签以散射星玻璃切入，棱线反光后碎晶回升。",
+      "hitTimes": [
+        1007
+      ],
+      "durationMs": 1725,
+      "scope": "targets",
+      "actionTrack": {
+        "route": "star",
+        "sky": true,
+        "releaseMs": 427,
+        "hitMode": "simultaneous",
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 427
+          },
+          {
+            "id": "hit-01",
+            "at": 1007
+          },
+          {
+            "id": "recover-start",
+            "at": 1097
+          },
+          {
+            "id": "recover-end",
+            "at": 1725
+          }
+        ],
+        "contactHeight": 0.47,
+        "actors": "支撑脚定位，局部腕角先行，随动姿态和衣摆延迟退净。",
+        "spatial": "每个有效 UID 独立定位，拦截不绘命中"
+      },
+      "trainingSample": "仅工坊分镜，不替换战报"
     }
-  },
-  "assets": [
-    "assets/fx/custom/cast-seal.png",
-    "assets/fx/custom/skill-impact.png",
-    "assets/fx/custom/ult-impact.png"
-  ],
-  "status": "in_progress"
+  }
 }

@@ -49,5 +49,166 @@
     "assets/fx/custom/skill-impact.png",
     "assets/fx/custom/ult-impact.png"
   ],
-  "status": "in_progress"
+  "status": "in_progress",
+  "batch17": {
+    "title": "XS 第十七批 · 悬丝断海",
+    "palette": {
+      "primary": "#1bc8ed",
+      "accent": "#ffce69",
+      "tone": "#181527",
+      "vignette": "#244A75"
+    },
+    "element": "thunder",
+    "role": "assault",
+    "rarity": "SR",
+    "source": "assets/fx/custom/xs17-poses.png",
+    "material": "assets/fx/custom/xs17-plate.png",
+    "prompt": "xs17-prompts.md",
+    "voice": "content/cards/xs263/assets/audio/xs17-ultimate.mp3",
+    "staging": "右向标准直立，脚底居中，敌方整组水平镜像。接触只随实际战报。禁止添加光球、整屏白闪和虚构伤害。",
+    "actions": [
+      {
+        "key": "normal",
+        "skillName": "段跳鸢·普攻",
+        "route": "kite",
+        "sourceType": "hand",
+        "sourceAnchor": "出手姿态的器尖",
+        "hitAnchor": "胸腰",
+        "hitMs": 390,
+        "endMs": 721,
+        "direction": "冰鸢从握点掠出，翅尖朝目标脚边。",
+        "curve": "握点起飞，沿抛物弧加速",
+        "arc": -0.25,
+        "targetMode": "enemy",
+        "releaseMs": 149,
+        "hitTimes": [
+          390
+        ],
+        "baseDuration": 721,
+        "observed": [
+          {
+            "count": 6,
+            "actual": "normal",
+            "targets": [
+              "e1"
+            ],
+            "registrations": []
+          },
+          {
+            "count": 3,
+            "actual": "normal",
+            "targets": [
+              "e1"
+            ],
+            "registrations": []
+          },
+          {
+            "count": 1,
+            "actual": "normal",
+            "targets": [
+              "e0"
+            ],
+            "registrations": []
+          }
+        ],
+        "description": "对一名敌人造成100%物攻伤害，获得35怒气。"
+      },
+      {
+        "key": "skill",
+        "skillName": "搭冰桥",
+        "route": "bridge",
+        "sourceType": "bank",
+        "sourceAnchor": "近岸落索点",
+        "hitAnchor": "脚下",
+        "hitMs": 781,
+        "endMs": 1310,
+        "direction": "近岸先落索，冰拱沿地面架向实际目标。",
+        "curve": "沿岸起拱，向落点合龙",
+        "arc": -0.4,
+        "targetMode": "enemy",
+        "releaseMs": 305,
+        "hitTimes": [
+          781
+        ],
+        "baseDuration": 1310,
+        "observed": [
+          {
+            "count": 6,
+            "actual": "skill",
+            "targets": [
+              "e0"
+            ],
+            "registrations": []
+          },
+          {
+            "count": 3,
+            "actual": "skill",
+            "targets": [
+              "e0"
+            ],
+            "registrations": []
+          },
+          {
+            "count": 1,
+            "actual": "skill",
+            "targets": [
+              "e0"
+            ],
+            "registrations": []
+          }
+        ],
+        "description": "本人②时对1名带导电敌人造成130%物攻伤害，可选择不破冰；消耗其1层导电，给相邻列同排1名敌人转入1层导电，保留剩余时限。没有合格邻敌则不转移、不耗层；本技能不生成寒意。 【沧雷重构】搭冰电桥跨位传导导电与感电，无视星墙阻隔引爆「沧雷超导链电」！"
+      },
+      {
+        "key": "xs263-skill-2",
+        "skillName": "跨两岸",
+        "route": "crossfront",
+        "sourceType": "bank",
+        "sourceAnchor": "前排两侧冰岸",
+        "hitAnchor": "下沿",
+        "hitMs": 1335,
+        "endMs": 2261,
+        "direction": "双岸冰拱会合，裂电沿冰面分叉，抵达前排实际受击者。",
+        "curve": "沿岸起拱，向落点合龙",
+        "arc": -0.21,
+        "targetMode": "row",
+        "releaseMs": 521,
+        "hitTimes": [
+          1335
+        ],
+        "baseDuration": 2261,
+        "observed": [
+          {
+            "count": 6,
+            "actual": "xs263-skill-2",
+            "targets": [
+              "e0",
+              "e1",
+              "e2"
+            ],
+            "registrations": []
+          },
+          {
+            "count": 3,
+            "actual": "xs263-skill-2",
+            "targets": [
+              "e0",
+              "e1",
+              "e2"
+            ],
+            "registrations": []
+          },
+          {
+            "count": 1,
+            "actual": "xs263-skill-2",
+            "targets": [
+              "e0"
+            ],
+            "registrations": []
+          }
+        ],
+        "description": "造成前排各180%物攻伤害，带电冰者本段增伤20%；不自动引爆电冰，留给支援决定何时解除冻结。 【沧雷重构】跨岸雷冰齐爆，对冰电目标造成毁灭性额外雷伤并剥盾抽怒麻痹敌核。"
+      }
+    ]
+  }
 }

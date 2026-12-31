@@ -49,5 +49,82 @@
     "assets/fx/custom/skill-impact.png",
     "assets/fx/custom/ult-impact.png"
   ],
-  "status": "in_progress"
+  "status": "in_progress",
+  "batch12": {
+    "group": "机制代表",
+    "cardId": "xs171",
+    "name": "马双星",
+    "element": "plant",
+    "role": "control",
+    "rarity": "SSR",
+    "actions": [
+      {
+        "key": "normal",
+        "skillName": "马双星·普攻",
+        "route": "joint",
+        "style": "xs171",
+        "direction": "绷指松线，木珠偏向侧翼，再被牵回。",
+        "releaseMs": 131,
+        "hitTimes": [
+          376
+        ],
+        "optionalFollow": false,
+        "baseDuration": 704,
+        "materialFile": "assets/fx/custom/xs12-atlas.webp",
+        "target": "enemy",
+        "statusOnly": false,
+        "support": false,
+        "rule": "one p100",
+        "label": "常规单体"
+      },
+      {
+        "key": "skill",
+        "skillName": "对身",
+        "route": "rig",
+        "style": "xs171",
+        "direction": "左手提、右手放，红绳反绕一人，两端同时收短。",
+        "releaseMs": 246,
+        "hitTimes": [
+          658
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1121,
+        "materialFile": "assets/fx/custom/xs12-atlas.webp",
+        "target": "enemy",
+        "statusOnly": false,
+        "support": false,
+        "rule": "highAtk m165 bind80 wound",
+        "label": "同阵营两名在各自格内的本体"
+      },
+      {
+        "key": "xs171-skill-2",
+        "skillName": "挂一组",
+        "route": "puppet",
+        "style": "xs171",
+        "direction": "错步收线，戏架从暗处升起。两组吊偶先错肩荡过，再被同一记牵扯锁住，枝梢逆摆。",
+        "releaseMs": 375,
+        "hitTimes": [
+          1022
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1765,
+        "materialFile": "assets/fx/custom/xs12-atlas.webp",
+        "target": "allEnemies",
+        "statusOnly": false,
+        "support": false,
+        "rule": "all m180 confuse70 slow armor",
+        "label": "仍站在所记原格的两名本体"
+      }
+    ],
+    "spoken": "牵一发，乱全场！",
+    "material": "marionette",
+    "palette": {
+      "primary": "#72eda5",
+      "accent": "#ff627a",
+      "tone": "#152c24",
+      "vignette": "#225944"
+    },
+    "voiceFile": "content/cards/xs171/assets/audio/xs12-ultimate.mp3",
+    "voiceSha256": "5606550cb2d2d4e26a1efdb54a3eb32aedcab6e77bae6e409f4920eccf9b46fb"
+  }
 }

@@ -48,5 +48,84 @@
     "assets/fx/custom/skill-impact.png",
     "assets/fx/custom/ult-impact.png"
   ],
-  "status": "in_progress"
+  "status": "in_progress",
+  "batch09": {
+    "group": "回归覆盖",
+    "cardId": "xs197",
+    "name": "林影裁",
+    "element": "dark",
+    "role": "assault",
+    "rarity": "SSR",
+    "actions": [
+      {
+        "key": "normal",
+        "skillName": "林影裁·普攻",
+        "route": "backcut",
+        "style": "xs197",
+        "direction": "剪尖翻面，背光处只闪一线金色。",
+        "releaseMs": 154,
+        "hitTimes": [
+          416
+        ],
+        "optionalFollow": false,
+        "baseDuration": 761,
+        "materialFile": "assets/fx/custom/xs09-atlas.webp",
+        "target": "enemy",
+        "diagonal": false,
+        "statusOnly": false,
+        "support": false,
+        "rule": "常规单体",
+        "label": "常规单体"
+      },
+      {
+        "key": "skill",
+        "skillName": "背光开口",
+        "route": "shadowRush",
+        "style": "xs197",
+        "direction": "帆影贴地先行，剪口从同列后排的背光处折入。",
+        "releaseMs": 268,
+        "hitTimes": [
+          676
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1163,
+        "materialFile": "assets/fx/custom/xs09-atlas.webp",
+        "target": "enemy",
+        "row": "back",
+        "diagonal": false,
+        "statusOnly": false,
+        "support": false,
+        "rule": "敌方同列后排",
+        "label": "敌方同列后排"
+      },
+      {
+        "key": "xs197-skill-2",
+        "skillName": "收帆",
+        "route": "blackDawn",
+        "style": "xs197",
+        "direction": "逆风鼓起一面夜帆，剪刃沿背光缝闭合，帆角翻落后只剩一线天明。",
+        "releaseMs": 386,
+        "hitTimes": [
+          1038
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1744,
+        "materialFile": "assets/fx/custom/xs09-atlas.webp",
+        "target": "enemy",
+        "diagonal": false,
+        "statusOnly": false,
+        "support": false,
+        "rule": "敌方1人",
+        "label": "敌方1人"
+      }
+    ],
+    "spoken": "背光，收帆！",
+    "material": "shadow",
+    "palette": {
+      "primary": "#7B6ED6",
+      "accent": "#E6EBFF",
+      "tone": "#141529",
+      "vignette": "#2A2C57"
+    }
+  }
 }

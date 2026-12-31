@@ -74,7 +74,7 @@ func buildGachaProfileETag(meta gachaProfileMeta) string {
 	if meta.Compact {
 		compactFlag = "c"
 	}
-	token := fmt.Sprintf("u%d-r%d-d%s-c%s-s%s-%s-m%d-g%d-a%s-q%d-o%d-e%d-x%x",
+	token := fmt.Sprintf("u%d-r%d-d%s-c%s-s%s-%s-m%d-g%d-a%s-q%d-o%d-e%d-x%x-public4",
 		meta.Player.UserID,
 		meta.Player.Revision,
 		meta.TodayKey,
@@ -92,26 +92,34 @@ func buildGachaProfileETag(meta gachaProfileMeta) string {
 	return formatGachaWeakETag(token)
 }
 
-func hasPendingGachaLadderMail(tx *gorm.DB, userID int) (bool, error) {
-	var row struct{ UserID int }
-	err := tx.Model(&GachaLadderMail{}).Select("user_id").
-		Where("user_id = ? AND claimed = ? AND delivered_at = ? AND kind <> ? AND day NOT LIKE ?", userID, false, 0, "best", "best:%").
-		Limit(1).Take(&row).Error
-	if errors.Is(err, gorm.ErrRecordNotFound) {
-		return false, nil
+// Read both indexed delivery flags with the account in one round trip. The
+// locked write path must still recheck the account and deliver the actual rows.
+func readGachaAccountAndMail(tx *gorm.DB, userID int) (User, int, error) {
+	ladder := tx.Model(&GachaLadderMail{}).Select("1").
+		Where("user_id = ? AND claimed = ? AND delivered_at = ? AND kind <> ? AND day NOT LIKE ?", userID, false, 0, "best", "best:%")
+	competition := tx.Model(&GachaCompetitionMail{}).Select("1").
+		Where("user_id = ? AND delivered_at = ?", userID, 0)
+	var row struct {
+		User               `gorm:"embedded"`
+		LadderPending      bool
+		CompetitionPending bool
 	}
-	return err == nil, err
-}
-
-func hasPendingGachaCompetitionMail(tx *gorm.DB, userID int) (bool, error) {
-	var row struct{ UserID int }
-	err := tx.Model(&GachaCompetitionMail{}).Select("user_id").
-		Where("user_id = ? AND delivered_at = ?", userID, 0).
-		Limit(1).Take(&row).Error
-	if errors.Is(err, gorm.ErrRecordNotFound) {
-		return false, nil
+	err := tx.Model(&User{}).Select("id, status, username, quota, role, EXISTS (?) AS ladder_pending, EXISTS (?) AS competition_pending", ladder, competition).
+		Where("id = ?", userID).Take(&row).Error
+	if err != nil {
+		return User{}, 0, err
 	}
-	return err == nil, err
+	if row.Status != common.UserStatusEnabled {
+		return User{}, 0, ErrGachaIntent
+	}
+	pending := 0
+	if row.LadderPending {
+		pending++
+	}
+	if row.CompetitionPending {
+		pending++
+	}
+	return row.User, pending, nil
 }
 
 func loadGachaProfileMeta(db *gorm.DB, userID int, now time.Time) (gachaProfileMeta, error) {
@@ -137,27 +145,9 @@ func loadGachaProfileMetaWithOptions(db *gorm.DB, userID int, compact bool, now 
 		return meta, err
 	}
 	meta.Player = player
-	var user User
-	if err := db.Select("id", "status", "username", "quota", "role").First(&user, userID).Error; err != nil {
-		return meta, err
-	}
-	if user.Status != common.UserStatusEnabled {
-		return meta, ErrGachaIntent
-	}
-	meta.User = user
-	ladderPending, err := hasPendingGachaLadderMail(db, userID)
+	meta.User, meta.PendingMailCount, err = readGachaAccountAndMail(db, userID)
 	if err != nil {
 		return meta, err
-	}
-	compPending, err := hasPendingGachaCompetitionMail(db, userID)
-	if err != nil {
-		return meta, err
-	}
-	if ladderPending {
-		meta.PendingMailCount++
-	}
-	if compPending {
-		meta.PendingMailCount++
 	}
 	if player.FleetLeader > 0 {
 		var guildRev struct{ GuildRevision int64 }
@@ -178,30 +168,26 @@ func loadGachaProfileMetaWithOptions(db *gorm.DB, userID int, compact bool, now 
 			return meta, err
 		}
 	}
-	var run struct{ ID string }
-	if err := db.Model(&GachaRun{}).Select("id").
+	run := db.Model(&GachaRun{}).Select("id").
 		Where("user_id = ? AND status = ? AND expire_at > ? AND ready_at > ?", userID, "running", now.UnixMilli(), 0).
-		Order("started_at DESC").Limit(1).Take(&run).Error; err == nil {
-		meta.ActiveRunID = run.ID
-	} else if !errors.Is(err, gorm.ErrRecordNotFound) {
+		Order("started_at DESC, id ASC").Limit(1)
+	active := db.Model(&GachaCard{}).Select("id").
+		Where("user_id = ? AND status = ? AND expire_at > ?", userID, "active", now.UnixMilli()).
+		Order("discount DESC, id ASC").Limit(1)
+	stored := db.Model(&GachaCard{}).Select("COUNT(*)").Where("user_id = ? AND status = ?", userID, "stored")
+	var inventory struct {
+		ActiveRunID, ActiveCardID string
+		StoredCards               int64
+	}
+	if err := db.Raw("SELECT COALESCE((?), '') AS active_run_id, COALESCE((?), '') AS active_card_id, (?) AS stored_cards", run, active, stored).Scan(&inventory).Error; err != nil {
 		return meta, err
 	}
+	meta.ActiveRunID, meta.ActiveCardID, meta.StoredCards = inventory.ActiveRunID, inventory.ActiveCardID, inventory.StoredCards
 	var daily GachaDaily
 	if err := db.Select("day", "runs", "quota", "cards").Where("day = ? AND user_id = ?", meta.TodayKey, userID).First(&daily).Error; err != nil && !errors.Is(err, gorm.ErrRecordNotFound) {
 		return meta, err
 	}
 	meta.Daily = daily
-	var active struct{ ID string }
-	if err := db.Model(&GachaCard{}).Select("id").
-		Where("user_id = ? AND status = ? AND expire_at > ?", userID, "active", now.UnixMilli()).
-		Order("discount DESC").Limit(1).Take(&active).Error; err == nil {
-		meta.ActiveCardID = active.ID
-	} else if !errors.Is(err, gorm.ErrRecordNotFound) {
-		return meta, err
-	}
-	if err := db.Model(&GachaCard{}).Where("user_id = ? AND status = ?", userID, "stored").Count(&meta.StoredCards).Error; err != nil {
-		return meta, err
-	}
 	meta.OnlineMinutes = onlineViewReadOnly(&player, now).Minutes
 	meta.CanUse304 = !meta.NeedsInit &&
 		meta.PendingMailCount == 0 &&
@@ -328,12 +314,21 @@ func loadGachaPlayerReadOnly(tx *gorm.DB, userID int, now time.Time) (*GachaPlay
 func hydrateGachaPlayer(tx *gorm.DB, player *GachaPlayer, userID int, now time.Time, readOnly bool) (*GachaGameState, bool, bool, error) {
 	// Establish MySQL's consistent-read snapshot only after serialization. A
 	// pre-lock read could miss the action/run committed while this request waited.
-	var user User
-	if err := tx.Select("id", "status").First(&user, userID).Error; err != nil {
-		return nil, false, false, err
-	}
-	if user.Status != common.UserStatusEnabled {
-		return nil, false, false, ErrGachaIntent
+	pendingExternalMail := false
+	if readOnly {
+		_, pending, err := readGachaAccountAndMail(tx, userID)
+		if err != nil {
+			return nil, false, false, err
+		}
+		pendingExternalMail = pending != 0
+	} else {
+		var user User
+		if err := tx.Select("id", "status").First(&user, userID).Error; err != nil {
+			return nil, false, false, err
+		}
+		if user.Status != common.UserStatusEnabled {
+			return nil, false, false, ErrGachaIntent
+		}
 	}
 	var state GachaGameState
 	var err error
@@ -388,18 +383,7 @@ func hydrateGachaPlayer(tx *gorm.DB, player *GachaPlayer, userID int, now time.T
 		return nil, false, false, err
 	}
 	mailChanged := false
-	pendingExternalMail := false
-	if readOnly {
-		ladderPending, err := hasPendingGachaLadderMail(tx, userID)
-		if err != nil {
-			return nil, false, false, err
-		}
-		compPending, err := hasPendingGachaCompetitionMail(tx, userID)
-		if err != nil {
-			return nil, false, false, err
-		}
-		pendingExternalMail = ladderPending || compPending
-	} else {
+	if !readOnly {
 		ladderMail, err := syncGachaLadderMailbox(tx, userID, &state, now)
 		if err != nil {
 			return nil, false, false, err
@@ -723,7 +707,18 @@ func gachaIntentHash(intent any) (string, error) {
 	return hex.EncodeToString(hash[:]), nil
 }
 
+// GetGachaActionReceipt preserves the full model-level JSON contract. HTTP
+// handlers must project the typed result of LoadGachaActionReceipt instead.
 func GetGachaActionReceipt(userID int, intent GachaActionIntent) (common.RawMessage, error) {
+	receipt, err := LoadGachaActionReceipt(userID, intent)
+	if err != nil || receipt == nil {
+		return nil, err
+	}
+	data, err := common.Marshal(receipt)
+	return common.RawMessage(data), err
+}
+
+func LoadGachaActionReceipt(userID int, intent GachaActionIntent) (*GachaActionResult, error) {
 	if userID <= 0 {
 		return nil, ErrGachaIntent
 	}
@@ -746,28 +741,14 @@ func GetGachaActionReceipt(userID int, intent GachaActionIntent) (common.RawMess
 	if action.IntentHash != hash {
 		return nil, ErrGachaReplay
 	}
-	raw := []byte(action.Result)
-	var marker struct {
-		ReceiptSlim bool `json:"receipt_slim"`
+	var receipt *GachaActionResult
+	if err := common.Unmarshal([]byte(action.Result), &receipt); err != nil {
+		return nil, err
 	}
-	if common.Unmarshal(raw, &marker) == nil && marker.ReceiptSlim {
-		var receipt GachaActionResult
-		if err := common.Unmarshal(raw, &receipt); err == nil {
-			if receipt.Save == nil {
-				if err := hydrateSlimReplayState(DB, userID, &receipt); err != nil {
-					return nil, err
-				}
-			} else {
-				receipt.ReceiptSlim = false
-			}
-			hydrated, err := common.Marshal(&receipt)
-			if err != nil {
-				return nil, err
-			}
-			return common.RawMessage(hydrated), nil
-		}
+	if err := hydrateSlimReplayState(DB, userID, receipt); err != nil {
+		return nil, err
 	}
-	return common.RawMessage(raw), nil
+	return receipt, nil
 }
 
 func slimGachaActionPayload(result any) any {

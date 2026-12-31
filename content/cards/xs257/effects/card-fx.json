@@ -94,5 +94,604 @@
         "y": 0.72
       }
     }
-  ]
+  ],
+  "batch16": {
+    "preset": "xs-fx-batch16",
+    "runtime": "fx/batch16-action.js",
+    "entries": [
+      {
+        "cardId": "xs257",
+        "skillKey": "normal",
+        "skillName": "易虚枝·普攻",
+        "name": "易虚枝",
+        "palette": {
+          "primary": "#e94470",
+          "accent": "#5ee6ec",
+          "tone": "#24122f",
+          "vignette": "#3D2461"
+        },
+        "variant": "default",
+        "defaultVariant": true,
+        "mode": "action",
+        "slug": "xs257-bolt",
+        "hitTimes": [
+          347
+        ],
+        "baseDuration": 654,
+        "action": {
+          "cells": [
+            [
+              6,
+              6,
+              372,
+              93
+            ],
+            [
+              390,
+              6,
+              369,
+              372
+            ],
+            [
+              774,
+              6,
+              372,
+              358
+            ],
+            [
+              6,
+              390,
+              372,
+              283
+            ],
+            [
+              390,
+              390,
+              372,
+              299
+            ],
+            [
+              774,
+              390,
+              372,
+              287
+            ],
+            [
+              6,
+              774,
+              372,
+              361
+            ]
+          ],
+          "poses": {
+            "windup": {
+              "file": "assets/fx/custom/xs16-windup.webp",
+              "width": 0.815961,
+              "height": 0.996743,
+              "left": -0.54487,
+              "tip": [
+                0.087052,
+                -0.811075
+              ],
+              "grip": [
+                0.037052,
+                -0.791075
+              ]
+            },
+            "strike": {
+              "file": "assets/fx/custom/xs16-strike.webp",
+              "width": 0.82899,
+              "height": 0.996743,
+              "left": -0.584772,
+              "tip": [
+                0.117182,
+                -0.387622
+              ],
+              "grip": [
+                0.067182,
+                -0.367622
+              ]
+            },
+            "follow": {
+              "file": "assets/fx/custom/xs16-follow.webp",
+              "width": 0.648208,
+              "height": 0.998371,
+              "left": -0.465668,
+              "tip": [
+                0.136938,
+                -0.493485
+              ],
+              "grip": [
+                0.086938,
+                -0.473485
+              ]
+            }
+          },
+          "idle": "assets/fx/custom/xs16-idle.webp",
+          "tip": [
+            0.987903,
+            0.553763
+          ],
+          "materialFile": "assets/fx/custom/xs16-atlas.webp",
+          "style": "xs257",
+          "cardId": "xs257",
+          "normal": true,
+          "ultimate": false,
+          "route": "bolt",
+          "releaseMs": 118,
+          "hitTimes": [
+            347
+          ],
+          "recoveryMs": 307,
+          "mode": "simultaneous",
+          "sky": false,
+          "approach": "cast",
+          "stride": 0.032,
+          "pull": 0.071,
+          "tilt": 0.091,
+          "lift": 0.062,
+          "support": false,
+          "direction": "袖箭先藏在手背，腕尖一颤便已飞出。",
+          "sound": "xs257",
+          "line": "猜猜，哪一个？",
+          "optionalFollow": false,
+          "statusOnly": false,
+          "mixed": false,
+          "force": 0.52,
+          "motion": {
+            "arc": 0.08,
+            "contact": 0.46,
+            "ink": "#24122f",
+            "shake": false
+          }
+        },
+        "legacyFile": "assets/fx/sequence-v2/skill-batch19.png",
+        "scope": "targets",
+        "layer": "both",
+        "playbackRate": 1,
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 118
+          },
+          {
+            "id": "hit-01",
+            "at": 347
+          },
+          {
+            "id": "recover-start",
+            "at": 437
+          },
+          {
+            "id": "recover-end",
+            "at": 654
+          }
+        ],
+        "flight": {
+          "motif": "xs257",
+          "colors": [
+            "#e94470",
+            "#5ee6ec"
+          ],
+          "releaseMs": 118,
+          "recoverMs": 437,
+          "hitMode": "simultaneous",
+          "targetMode": "enemy",
+          "targetCount": 1,
+          "support": false,
+          "subtitle": "袖箭先藏在手背，腕尖一颤便已飞出。",
+          "tuning": {
+            "chargeMs": 118,
+            "travelMs": 319,
+            "recoveryMs": 217,
+            "shake": 0,
+            "flash": 0,
+            "scale": 1,
+            "cutin": false,
+            "particleScale": 0.8
+          }
+        }
+      },
+      {
+        "cardId": "xs257",
+        "skillKey": "skill",
+        "skillName": "先摆空盒",
+        "name": "易虚枝",
+        "palette": {
+          "primary": "#e94470",
+          "accent": "#5ee6ec",
+          "tone": "#24122f",
+          "vignette": "#3D2461"
+        },
+        "variant": "default",
+        "defaultVariant": true,
+        "mode": "action",
+        "slug": "xs257-feint",
+        "hitTimes": [
+          619
+        ],
+        "baseDuration": 1085,
+        "action": {
+          "cells": [
+            [
+              6,
+              6,
+              372,
+              93
+            ],
+            [
+              390,
+              6,
+              369,
+              372
+            ],
+            [
+              774,
+              6,
+              372,
+              358
+            ],
+            [
+              6,
+              390,
+              372,
+              283
+            ],
+            [
+              390,
+              390,
+              372,
+              299
+            ],
+            [
+              774,
+              390,
+              372,
+              287
+            ],
+            [
+              6,
+              774,
+              372,
+              361
+            ]
+          ],
+          "poses": {
+            "windup": {
+              "file": "assets/fx/custom/xs16-windup.webp",
+              "width": 0.815961,
+              "height": 0.996743,
+              "left": -0.54487,
+              "tip": [
+                0.087052,
+                -0.811075
+              ],
+              "grip": [
+                0.037052,
+                -0.791075
+              ]
+            },
+            "strike": {
+              "file": "assets/fx/custom/xs16-strike.webp",
+              "width": 0.82899,
+              "height": 0.996743,
+              "left": -0.584772,
+              "tip": [
+                0.117182,
+                -0.387622
+              ],
+              "grip": [
+                0.067182,
+                -0.367622
+              ]
+            },
+            "follow": {
+              "file": "assets/fx/custom/xs16-follow.webp",
+              "width": 0.648208,
+              "height": 0.998371,
+              "left": -0.465668,
+              "tip": [
+                0.136938,
+                -0.493485
+              ],
+              "grip": [
+                0.086938,
+                -0.473485
+              ]
+            }
+          },
+          "idle": "assets/fx/custom/xs16-idle.webp",
+          "tip": [
+            0.987903,
+            0.553763
+          ],
+          "materialFile": "assets/fx/custom/xs16-atlas.webp",
+          "style": "xs257",
+          "cardId": "xs257",
+          "normal": false,
+          "ultimate": false,
+          "route": "feint",
+          "releaseMs": 217,
+          "hitTimes": [
+            619
+          ],
+          "recoveryMs": 466,
+          "mode": "simultaneous",
+          "sky": false,
+          "approach": "cast",
+          "stride": 0.032,
+          "pull": 0.071,
+          "tilt": 0.091,
+          "lift": 0.062,
+          "support": true,
+          "direction": "开匣，空盖翻向反面，振翅声从身后传来。虚招只亮一息。",
+          "sound": "xs257",
+          "line": "猜猜，哪一个？",
+          "optionalFollow": false,
+          "statusOnly": true,
+          "register": "formation16",
+          "mixed": false,
+          "force": 0,
+          "motion": {
+            "arc": 0.49,
+            "contact": 0.36,
+            "ink": "#24122f",
+            "shake": false
+          }
+        },
+        "legacyFile": "assets/fx/sequence-v2/skill-batch19.png",
+        "scope": "targets",
+        "layer": "both",
+        "playbackRate": 1,
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 217
+          },
+          {
+            "id": "hit-01",
+            "at": 619
+          },
+          {
+            "id": "recover-start",
+            "at": 709
+          },
+          {
+            "id": "recover-end",
+            "at": 1085
+          }
+        ],
+        "flight": {
+          "motif": "xs257",
+          "colors": [
+            "#e94470",
+            "#5ee6ec"
+          ],
+          "releaseMs": 217,
+          "recoverMs": 709,
+          "hitMode": "simultaneous",
+          "targetMode": "self",
+          "targetCount": 1,
+          "support": true,
+          "subtitle": "开匣，空盖翻向反面，振翅声从身后传来。虚招只亮一息。",
+          "tuning": {
+            "chargeMs": 217,
+            "travelMs": 492,
+            "recoveryMs": 376,
+            "shake": 0,
+            "flash": 0,
+            "scale": 1,
+            "cutin": false,
+            "particleScale": 0.8
+          }
+        }
+      },
+      {
+        "cardId": "xs257",
+        "skillKey": "xs257-skill-2",
+        "skillName": "千盒反噬",
+        "name": "易虚枝",
+        "palette": {
+          "primary": "#e94470",
+          "accent": "#5ee6ec",
+          "tone": "#24122f",
+          "vignette": "#3D2461"
+        },
+        "variant": "default",
+        "defaultVariant": true,
+        "mode": "action",
+        "slug": "xs257-riddle",
+        "hitTimes": [
+          1114
+        ],
+        "baseDuration": 1927,
+        "action": {
+          "cells": [
+            [
+              6,
+              6,
+              372,
+              93
+            ],
+            [
+              390,
+              6,
+              369,
+              372
+            ],
+            [
+              774,
+              6,
+              372,
+              358
+            ],
+            [
+              6,
+              390,
+              372,
+              283
+            ],
+            [
+              390,
+              390,
+              372,
+              299
+            ],
+            [
+              774,
+              390,
+              372,
+              287
+            ],
+            [
+              6,
+              774,
+              372,
+              361
+            ]
+          ],
+          "poses": {
+            "windup": {
+              "file": "assets/fx/custom/xs16-windup.webp",
+              "width": 0.815961,
+              "height": 0.996743,
+              "left": -0.54487,
+              "tip": [
+                0.087052,
+                -0.811075
+              ],
+              "grip": [
+                0.037052,
+                -0.791075
+              ]
+            },
+            "strike": {
+              "file": "assets/fx/custom/xs16-strike.webp",
+              "width": 0.82899,
+              "height": 0.996743,
+              "left": -0.584772,
+              "tip": [
+                0.117182,
+                -0.387622
+              ],
+              "grip": [
+                0.067182,
+                -0.367622
+              ]
+            },
+            "follow": {
+              "file": "assets/fx/custom/xs16-follow.webp",
+              "width": 0.648208,
+              "height": 0.998371,
+              "left": -0.465668,
+              "tip": [
+                0.136938,
+                -0.493485
+              ],
+              "grip": [
+                0.086938,
+                -0.473485
+              ]
+            }
+          },
+          "idle": "assets/fx/custom/xs16-idle.webp",
+          "tip": [
+            0.987903,
+            0.553763
+          ],
+          "materialFile": "assets/fx/custom/xs16-atlas.webp",
+          "style": "xs257",
+          "cardId": "xs257",
+          "normal": false,
+          "ultimate": true,
+          "route": "riddle",
+          "releaseMs": 397,
+          "hitTimes": [
+            1114
+          ],
+          "recoveryMs": 813,
+          "mode": "simultaneous",
+          "sky": false,
+          "approach": "cast",
+          "stride": 0.032,
+          "pull": 0.071,
+          "tilt": 0.091,
+          "lift": 0.062,
+          "support": false,
+          "direction": "层层漆匣错位翻开，飞蛾朝不同方向散去。百般虚影折叠成一点，匣底真箭最后才加速穿出。",
+          "sound": "xs257",
+          "line": "猜猜，哪一个？",
+          "optionalFollow": false,
+          "statusOnly": false,
+          "mixed": false,
+          "voiceFile": "content/cards/xs257/assets/audio/xs16-ultimate.mp3",
+          "force": 1.02,
+          "motion": {
+            "arc": 0.43,
+            "contact": 0.46,
+            "ink": "#24122f",
+            "shake": false
+          }
+        },
+        "legacyFile": "assets/fx/sequence-v2/xs257-skill-2-batch19.png",
+        "scope": "targets",
+        "layer": "both",
+        "playbackRate": 1,
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 397
+          },
+          {
+            "id": "hit-01",
+            "at": 1114
+          },
+          {
+            "id": "recover-start",
+            "at": 1204
+          },
+          {
+            "id": "recover-end",
+            "at": 1927
+          }
+        ],
+        "flight": {
+          "motif": "xs257",
+          "colors": [
+            "#e94470",
+            "#5ee6ec"
+          ],
+          "releaseMs": 397,
+          "recoverMs": 1204,
+          "hitMode": "simultaneous",
+          "targetMode": "enemy",
+          "targetCount": 1,
+          "support": false,
+          "subtitle": "层层漆匣错位翻开，飞蛾朝不同方向散去。百般虚影折叠成一点，匣底真箭最后才加速穿出。",
+          "tuning": {
+            "chargeMs": 397,
+            "travelMs": 807,
+            "recoveryMs": 723,
+            "shake": 0,
+            "flash": 0,
+            "scale": 1,
+            "cutin": false,
+            "particleScale": 0.8
+          }
+        }
+      }
+    ]
+  }
 }

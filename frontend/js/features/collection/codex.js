@@ -19,8 +19,39 @@ function codexOwnership(girl) {
   return {owned,shards,need,status:owned ? "owned" : shards >= need ? "ready" : shards > 0 ? "shards" : "missing"};
 }
 
+// Stories contain public, immutable card prose. Keep them out of the
+// account cache and never merge a partial or differently versioned bundle.
+let codexStories = null, codexStoryFlight = null;
 function codexLore(id) {
-  return codexCards().find(girl => girl.id === id)?.atlas || {};
+  const card = GIRLS_BY_ID.get(id) || codexCards().find(girl => girl.id === id);
+  const index = card?.atlas || {};
+  return codexStories?.[id] ? {...index, ...codexStories[id]} : index;
+}
+
+function loadCodexStories() {
+  if (codexStories || typeof CODEX_STORY_VERSION === "undefined") return Promise.resolve();
+  if (codexStoryFlight) return codexStoryFlight;
+  codexStoryFlight = (async () => {
+    const response = await fetch("frontend/js/data/atlas-stories.json?v=" + CODEX_STORY_VERSION);
+    if (!response.ok) throw new Error("story fetch failed");
+    const bundle = await response.json(), cards = bundle?.cards;
+    if (bundle?.version !== CODEX_STORY_VERSION || !cards || Object.keys(cards).length !== GIRLS.length ||
+        !GIRLS.every(({id}) => Object.hasOwn(cards,id) && cards[id] && Array.isArray(cards[id].abilities))) {
+      throw new Error("story version mismatch");
+    }
+    codexStories = cards;
+  })().finally(() => { codexStoryFlight = null; });
+  return codexStoryFlight;
+}
+
+function requestCodexStory(state) {
+  if (state.storyLoading || state.storyFailed || codexStories || typeof CODEX_STORY_VERSION === "undefined") return;
+  state.storyLoading = true;
+  loadCodexStories().catch(() => { state.storyFailed = true; }).finally(() => {
+    state.storyLoading = false;
+    if (state === codexState && state.owner === Store.authUserId && state.epoch === Store.sessionEpoch &&
+        state.tab === "story" && Store.ready() && document.body.dataset.page === "page-codex") renderCodexDetail();
+  });
 }
 
 function codexRarity(girl) {
@@ -287,7 +318,16 @@ function openCodexPreview(key) {
 
 function codexTabMarkup(girl,state) {
   const lore=codexLore(girl.id);
-  if (state.tab === "story") return codexStoryTab(lore,girl);
+  if (state.tab === "story") {
+    if (!codexStories && typeof CODEX_STORY_VERSION !== "undefined" && GIRLS_BY_ID.has(girl.id)) {
+      requestCodexStory(state);
+      const prompt = state.storyFailed
+        ? '人物档案暂时无法读取。<button type="button" data-codex-action="retry-story">重新加载</button>'
+        : '正在读取人物档案…';
+      return `<article class="cx-story-card"><p role="status">${prompt}</p>${codexParagraphs(girl.desc)}</article>`;
+    }
+    return codexStoryTab(lore,girl);
+  }
   if (state.tab === "bonds") {
     const rules=typeof cultivationRules === "function" ? cultivationRules() : null;
     const bonds=rules && typeof collectionBonds === "function" ? collectionBonds(girl.id) : [];
@@ -418,6 +458,7 @@ function codexClick(event) {
   if (button.dataset.codexTab) { state.reading=true; state.tab=button.dataset.codexTab; renderCodexDetail(); document.getElementById(`codex-tab-${state.tab}`)?.focus({preventScroll:true}); return; }
   if (button.dataset.codexStage) return followMaterialSource("shards:"+state.id,button.dataset.codexStage);
   const action=button.dataset.codexAction;
+  if (action === "retry-story") { state.storyFailed=false; renderCodexDetail(); return; }
   if (action === "help") return openRuleSheet("codex",button);
   if (action === "back") {
     if (state.reading) { state.reading=false; renderCodexDetail(); return; }

@@ -1,11 +1,16 @@
 package model
 
 import (
+	"context"
 	"fmt"
-	"github.com/stretchr/testify/require"
+	"slices"
 	"strings"
 	"testing"
 	"time"
+
+	"github.com/QuantumNous/new-api/common"
+	"github.com/stretchr/testify/require"
+	"gorm.io/gorm"
 )
 
 func TestBountyThreeFullUniqueSquads(t *testing.T) {
@@ -151,7 +156,7 @@ func TestBountyIntentRequiresExplicitRoundAndForbidsManualStart(t *testing.T) {
 	require.Error(t, validateGachaBountyIntent(GachaActionIntent{Action: "bounty_start", Choice: &choice, Count: &count, Squad: &ids}))
 }
 
-func TestBountyBoutCapsRoundsAndFallsBackWithoutBlocking(t *testing.T) {
+func TestBountyBoutCapsRoundsAndRejectsUnavailableWorker(t *testing.T) {
 	s, _ := dispatchTestState(t)
 	s.Squad = []string{"c01", "c08"}
 	left, right := adventureDefense(s), adventureDefense(s)
@@ -159,19 +164,115 @@ func TestBountyBoutCapsRoundsAndFallsBackWithoutBlocking(t *testing.T) {
 	require.NoError(t, err)
 	require.NotNil(t, bout)
 	require.NotNil(t, bout.Report)
-	require.LessOrEqual(t, bout.Report.Rounds, gachaBountyRoundLimit)
+	require.LessOrEqual(t, bout.Report.Rounds, gachaCompetitionRoundLimit)
 	require.Equal(t, bout.LeftWin, bout.Report.Win)
 
 	t.Setenv("PATH", t.TempDir())
-	fallback, err := fightGachaBountyBout(&left, &right, dispatchRNG(82))
-	require.NoError(t, err)
-	require.NotNil(t, fallback)
-	require.NotNil(t, fallback.Report)
-	require.NotEmpty(t, fallback.Report.Events)
-	require.Contains(t, fallback.Decision, "兜底")
+	failed, err := fightGachaBountyBout(&left, &right, dispatchRNG(82))
+	require.ErrorIs(t, err, ErrGachaBattleUnavailable)
+	require.Nil(t, failed)
 }
 
 func TestBountyRetentionCutoffIsThreeDays(t *testing.T) {
 	now := time.Date(2026, 12, 23, 20, 0, 0, 0, gameZone)
 	require.Equal(t, "2026-12-21", bountyRetentionCutoffDay(now))
+}
+
+func TestBountyFreezeRetryAndCommit(t *testing.T) {
+	runOnLockDecoupleDialects(t, func(t *testing.T, dialect string) {
+		now := time.Date(2030, 5, 12, 21, 1, 0, 0, gameZone)
+		day := GachaBountyDay{Day: gachaDay(now), Status: "open", Seed: 123}
+		require.NoError(t, DB.Create(&day).Error)
+		state, _ := dispatchTestState(t)
+		ids := make([]string, 0, 18)
+		for _, g := range gachaCatalog.Girls[:18] {
+			ids = append(ids, g.ID)
+			state.Girls[g.ID] = &GachaOwnedGirl{Star: gachaInitialStars(&g), Level: 1}
+		}
+		teams, err := bountyTeams(state, ids)
+		require.NoError(t, err)
+		raw, err := common.Marshal(teams)
+		require.NoError(t, err)
+		for _, id := range []int{101, 102} {
+			entry := GachaBountyEntry{Day: day.Day, UserID: id, Version: 1, Teams: GachaDocument(raw), Status: "active"}
+			require.NoError(t, DB.Create(&entry).Error)
+		}
+		applied := 0
+		apply := func(tx *gorm.DB) error { applied++; return nil }
+		ctx, cancel := context.WithCancel(context.Background())
+		cancel()
+		require.ErrorIs(t, gachaBountyTransactionWithContext(ctx, now, apply), context.Canceled)
+		t.Run("worker unavailable", func(t *testing.T) {
+			t.Setenv("PATH", t.TempDir())
+			require.ErrorIs(t, gachaBountyTransaction(now, apply), ErrGachaBattleUnavailable)
+		})
+		require.Zero(t, applied)
+		readMatch := func() GachaBountyMatch {
+			var m GachaBountyMatch
+			require.NoError(t, DB.Where("day = ?", day.Day).First(&m).Error)
+			return m
+		}
+		locked := readMatch()
+		require.Equal(t, "locked", locked.Status)
+		require.Equal(t, "[]", string(locked.Reports))
+		var count int64
+		require.NoError(t, DB.Model(&GachaCompetitionMail{}).Count(&count).Error)
+		require.Zero(t, count)
+
+		// Separate transactions may take the gate between planning and commit.
+		step := &bountyRoundStep{}
+		advance := func(tx *gorm.DB) error { return settleGachaBounty(tx, now, step) }
+		require.NoError(t, gachaTransaction(advance))
+		require.NotNil(t, step.pending)
+		require.NoError(t, simulateBountyRound(step.pending))
+		original := step.pending
+		defer original.release()
+		// A poll between the end of simulation and the commit shares the
+		// result, even if no new worker can start during this interval.
+		t.Run("poll before commit", func(t *testing.T) {
+			t.Setenv("PATH", t.TempDir())
+			poll := &bountyRoundPlan{day: original.day, matches: slices.Clone(original.matches)}
+			require.NoError(t, simulateBountyRound(poll))
+			require.Same(t, original.flight, poll.flight)
+			require.Same(t, &original.played[0], &poll.played[0])
+		})
+		expected := locked
+		require.NoError(t, original.played[0].restore(&expected))
+		corrupt := *original
+		corrupt.played = slices.Clone(original.played)
+		corrupt.played[0].packed = slices.Clone(original.played[0].packed)
+		corrupt.played[0].packed[len(corrupt.played[0].packed)-1] ^= 1
+		step = &bountyRoundStep{completed: &corrupt}
+		require.ErrorIs(t, gachaTransaction(advance), ErrGachaBattleUnavailable)
+		require.Equal(t, locked, readMatch())
+		require.NoError(t, DB.Model(&GachaCompetitionMail{}).Count(&count).Error)
+		require.Zero(t, count)
+		step = &bountyRoundStep{completed: original}
+		require.NoError(t, gachaTransaction(func(tx *gorm.DB) error {
+			if _, err := lockGachaCompetition(tx, "bounty", now); err != nil {
+				return err
+			}
+			return tx.Model(&locked).Update("left_version", 2).Error
+		}))
+		require.NoError(t, gachaTransaction(advance))
+		require.NotNil(t, step.pending, "an obsolete worker result must be discarded")
+		require.Equal(t, "locked", readMatch().Status)
+		original.release()
+		require.NoError(t, gachaBountyTransaction(now, apply))
+		played := readMatch()
+		_, inFlight := bountySimulations.Load(original.day)
+		require.False(t, inFlight)
+		require.Equal(t, "played", played.Status)
+		require.Equal(t, 2, played.LeftVersion)
+		require.JSONEq(t, string(expected.Reports), string(played.Reports))
+		require.Equal(t, 2, max(played.LeftScore, played.RightScore))
+		require.NotEqual(t, "[]", string(played.Reports))
+		require.NoError(t, gachaBountyTransaction(now, apply))
+		require.Equal(t, played, readMatch())
+		require.NoError(t, DB.Model(&GachaCompetitionMail{}).Count(&count).Error)
+		require.EqualValues(t, 2, count)
+		require.NoError(t, DB.Model(&GachaBountyEntry{}).Where("wins = 1 AND status = ?", "champion").Count(&count).Error)
+		require.EqualValues(t, 1, count)
+		require.Equal(t, 2, applied)
+	})
 }

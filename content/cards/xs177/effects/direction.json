@@ -49,5 +49,83 @@
     "assets/fx/custom/skill-impact.png",
     "assets/fx/custom/ult-impact.png"
   ],
-  "status": "in_progress"
+  "status": "in_progress",
+  "batch10": {
+    "group": "回归覆盖",
+    "cardId": "xs177",
+    "name": "樊水银",
+    "element": "steel",
+    "role": "sniper",
+    "rarity": "SSR",
+    "actions": [
+      {
+        "key": "normal",
+        "skillName": "樊水银·普攻",
+        "route": "primer",
+        "style": "xs177",
+        "direction": "釉片沿准星短促弹出，先听金响，后见裂纹。",
+        "releaseMs": 125,
+        "hitTimes": [
+          329
+        ],
+        "optionalFollow": false,
+        "baseDuration": 658,
+        "materialFile": "assets/fx/custom/xs10-atlas.webp",
+        "target": "enemy",
+        "diagonal": false,
+        "statusOnly": false,
+        "support": false,
+        "rule": "one p100",
+        "label": "常规单体"
+      },
+      {
+        "key": "skill",
+        "skillName": "请旧件",
+        "route": "chamber",
+        "style": "xs177",
+        "direction": "机簧压紧，银梭沿双轨先慢后快，釉壳在膛口分离。",
+        "releaseMs": 291,
+        "hitTimes": [
+          614
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1102,
+        "materialFile": "assets/fx/custom/xs10-atlas.webp",
+        "target": "enemy",
+        "diagonal": false,
+        "statusOnly": false,
+        "support": false,
+        "rule": "highAtk p210 pierce30 shock",
+        "label": "登记在册的己方吐釉台"
+      },
+      {
+        "key": "xs177-skill-2",
+        "skillName": "响一岸",
+        "route": "railgun",
+        "style": "xs177",
+        "direction": "双轨依次点亮，磁梭破开音障贯穿一列，背后迟到的激波翻起整面碎礁。",
+        "releaseMs": 459,
+        "hitTimes": [
+          872
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1587,
+        "materialFile": "assets/fx/custom/xs10-atlas.webp",
+        "target": "column",
+        "diagonal": false,
+        "statusOnly": false,
+        "support": false,
+        "rule": "col p245 pierce35 shock strip",
+        "label": "约定岸格的一名敌方本体"
+      }
+    ],
+    "spoken": "一发，响彻两岸！",
+    "material": "rail",
+    "palette": {
+      "primary": "#9EC4DE",
+      "accent": "#A8F5FF",
+      "tone": "#1A2733",
+      "vignette": "#334C63"
+    }
+  }
 }

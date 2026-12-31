@@ -12404,6 +12404,32 @@
       }
     ]
   },
+  "monster_art_refresh_20261230": {
+    "description": "Current monster portrait and action atlases; this records delivery metadata independently of the earlier compression pass.",
+    "files": {
+      "content/monsters/m003/portrait.webp": {
+        "previous_sha256": "06152c6d7c74a8cfc69326364bb58fbab1304dd2fe1dd554319ee35136874e47",
+        "sha256": "9dc6d6ab0f6a766b0cf61e20fb2c8d93972ab86fde0e9b7f0e43bb3d2abcaa1d",
+        "bytes": 69402,
+        "width": 512,
+        "height": 640
+      },
+      "content/monsters/m007/sequence/actions.webp": {
+        "previous_sha256": "48e25007f27a68d79241d738f8341b888a5d9dfb2275a47ec277d102b99c0bfb",
+        "sha256": "e1bef0f7985227b0118fb628956fba66e5753ee0c09edf2a157b593cc55d9ffe",
+        "bytes": 507588,
+        "width": 1856,
+        "height": 928
+      },
+      "content/monsters/m051/sequence/actions.webp": {
+        "previous_sha256": "89a0c3b0499d57ddd8072455973f1650c0481ab949325d1d8220b9835f317f89",
+        "sha256": "39d2343334dfaa37b317249e4ee8134e9efc4237718c733c2ccf4516eda550e5",
+        "bytes": 494752,
+        "width": 2048,
+        "height": 1024
+      }
+    }
+  },
   "ui_box_refresh_20261222": {
     "assets": {
       "assets/gen/ui-box-1.webp": "2c53d48511606554c0d950ecf7afe397345a67ac42fba657b16b00953028704c",

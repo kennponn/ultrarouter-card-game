@@ -94,5 +94,164 @@
         "y": 0.72
       }
     }
-  ]
+  ],
+  "batch14": {
+    "mode": "fxReview=14",
+    "script": "fx/batch14-action.js",
+    "art": {
+      "cells": [
+        [
+          6,
+          6,
+          372,
+          257
+        ],
+        [
+          390,
+          6,
+          352,
+          372
+        ],
+        [
+          774,
+          6,
+          365,
+          372
+        ],
+        [
+          6,
+          390,
+          372,
+          307
+        ],
+        [
+          390,
+          390,
+          372,
+          261
+        ],
+        [
+          774,
+          390,
+          372,
+          282
+        ],
+        [
+          6,
+          774,
+          372,
+          313
+        ]
+      ],
+      "poses": {
+        "windup": {
+          "file": "assets/fx/custom/xs14-windup.webp",
+          "width": 0.490234,
+          "height": 0.998047,
+          "left": -0.269941,
+          "tip": [
+            0.169512,
+            -0.427734
+          ],
+          "grip": [
+            0.119512,
+            -0.407734
+          ]
+        },
+        "strike": {
+          "file": "assets/fx/custom/xs14-strike.webp",
+          "width": 0.644531,
+          "height": 0.953125,
+          "left": -0.435977,
+          "tip": [
+            0.136289,
+            -0.609375
+          ],
+          "grip": [
+            0.086289,
+            -0.589375
+          ]
+        },
+        "follow": {
+          "file": "assets/fx/custom/xs14-follow.webp",
+          "width": 0.517578,
+          "height": 0.996094,
+          "left": -0.277207,
+          "tip": [
+            0.179824,
+            -0.34375
+          ],
+          "grip": [
+            0.129824,
+            -0.32375
+          ]
+        }
+      },
+      "idle": "assets/fx/custom/xs14-idle.webp",
+      "tip": [
+        0.985215,
+        0.250973
+      ],
+      "materialFile": "assets/fx/custom/xs14-atlas.webp"
+    },
+    "actions": [
+      {
+        "key": "normal",
+        "skillName": "裘止甘·普攻",
+        "route": "thorn",
+        "style": "xs255",
+        "direction": "手背一掸，红尖硬刺贴地挑起。",
+        "releaseMs": 143,
+        "hitTimes": [
+          401
+        ],
+        "optionalFollow": false,
+        "baseDuration": 732,
+        "materialFile": "assets/fx/custom/xs14-atlas.webp",
+        "target": "enemy",
+        "statusOnly": false,
+        "support": false,
+        "rule": "常规单体",
+        "label": "常规单体"
+      },
+      {
+        "key": "skill",
+        "skillName": "止甘",
+        "route": "bitter",
+        "style": "xs255",
+        "direction": "五指并紧，荆蔓从足边反绞，浆果破开留下苦汁。",
+        "releaseMs": 262,
+        "hitTimes": [
+          672
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1140,
+        "materialFile": "assets/fx/custom/xs14-atlas.webp",
+        "target": "enemy",
+        "statusOnly": false,
+        "support": false,
+        "rule": "敌方1人",
+        "label": "敌方1人"
+      },
+      {
+        "key": "xs255-skill-2",
+        "skillName": "截回甘",
+        "route": "maw",
+        "style": "xs255",
+        "direction": "战线下传来折枝声，巨大的捕食花仰面张开。棘牙从脚下合拢，赤色汁液飞溅，叶尖仍在抽动。",
+        "releaseMs": 398,
+        "hitTimes": [
+          1104
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1887,
+        "materialFile": "assets/fx/custom/xs14-atlas.webp",
+        "target": "allEnemies",
+        "statusOnly": false,
+        "support": false,
+        "rule": "敌方全体",
+        "label": "敌方全体"
+      }
+    ]
+  }
 }

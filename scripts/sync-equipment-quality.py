@@ -3,6 +3,7 @@ import argparse
 import hashlib
 import json
 import re
+import runpy
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -47,6 +48,17 @@ def patch_rules(text):
         ]:
             assert before in text, before
             text = text.replace(before, after)
+    if 'function equipmentRankSteps(' not in text:
+        text = text.replace('previousGrowth:input.previousGrowth===true,', 'previousGrowth:input.previousGrowth===true,previousRankGrowth:input.previousRankGrowth===true,')
+        text = text.replace('  function equipmentQuality(', """  function equipmentRankSteps(i,top){
+    const late=!i.previousGrowth&&!i.previousRankGrowth&&i.quality===top?Math.max(0,i.rank-15):0;
+    return i.rank-1+late*.5+2*Math.floor(late/5);
+  }
+  function equipmentQuality(""")
+        for top, step in [('origin','rank_budget'), ('stellar','rank_budget'), ('apocalypse','step')]:
+            old = '(i.rank-1)*q.' + step
+            assert old in text
+            text = text.replace(old, "equipmentRankSteps(i,'" + top + "')*q." + step, 1)
     return text
 
 
@@ -128,8 +140,12 @@ def main():
     path = ROOT / 'backend/model/catalogs/gacha_battle_runtime.json'
     bundle = json.loads(path.read_text(encoding='utf-8'))
     bundle['scripts'][11] = rules or patch_rules(bundle['scripts'][11])
-    bundle['scriptHashes'] = [hashlib.sha256(s.encode()).hexdigest() for s in bundle['scripts']]
-    path.write_text(json.dumps(bundle, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    if source:
+        from star_growth_runtime import patch as patch_star_growth
+        patch_star_growth(bundle['scripts'])
+    sync = runpy.run_path(str(Path(__file__).with_name('sync-battle-source.py')))
+    sync['apply_battle_contract'](bundle)
+    path.write_text(sync['encode_compact'](bundle), encoding='utf-8')
     print('Synchronized quality floors in the shared battle runtime.')
 
 

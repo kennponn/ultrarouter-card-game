@@ -21,33 +21,131 @@
       "skillKey": "skill",
       "skillName": "领第一拳",
       "skillText": "260% 物攻；自身嘲讽 1 回合，下一次反击倍率 +50% 物攻（2 回合内）。 【逆衡重构】领拳山岳壁！己方触发「衡壁锁血（单次直伤≤40%生命并将45%溢伤反震主C）」，并窃敌盾护全队！",
-      "mood": "calm",
-      "branchTag": "skill-calm",
-      "visualDirection": "领拳山岳岩壁护住全队锁血40%并将溢伤反震主C，顺手没收星墙护盾",
-      "durationMs": 2460,
+      "ruleTarget": "常规单体",
+      "visualDirection": "拧腰送掌，门狮衔拳前撞，木刺向斜后掀。",
+      "durationMs": 1027,
       "hitTimes": [
-        1240
+        554
       ],
-      "scope": "targets"
+      "scope": "targets",
+      "actionTrack": {
+        "route": "challenge",
+        "mode": "simultaneous",
+        "targetMode": "enemy",
+        "releaseMs": 221,
+        "recoveryMs": 473,
+        "optionalFollow": false,
+        "contactHeight": 0.39,
+        "reference": "龙焰葬送",
+        "practiceSeed": 2,
+        "practiceTargets": [
+          {
+            "uid": "e0",
+            "damage": 669
+          }
+        ],
+        "events": "按真实 UID 和段号取首触，受阻不绘制。治疗、护盾及状态独立结算，空间同拍去重。"
+      }
     },
     "ultimate": {
       "skillKey": "xs139-skill-2",
       "skillName": "并门震",
       "skillText": "各 220% 物攻意志伤害；前排每有一人处于嘲讽，主目标追 50%，上限 100%。 【逆衡重构】并门重震破嘲窃盾65%并反震斩核，同时为伤重队友翠绿回血+玄铁岩壁护盾！",
-      "mood": "rage",
-      "branchTag": "xs139-skill-2-rage",
-      "visualDirection": "并门震岩柱轰然合拢，破嘲窃盾65%并向极限主核轰出反震穿盾重击",
-      "durationMs": 3520,
+      "ruleTarget": "敌方全体",
+      "visualDirection": "双掌夹合，远处两扇大门内撞，阵内狮首沿两侧夹紧，同拍六处迸裂。嘲讽追击只按实报。",
+      "durationMs": 1598,
       "hitTimes": [
-        1800
+        815,
+        1009
       ],
-      "scope": "shared"
+      "scope": "targets",
+      "actionTrack": {
+        "route": "shut",
+        "mode": "perTarget",
+        "targetMode": "allEnemies",
+        "releaseMs": 316,
+        "recoveryMs": 589,
+        "optionalFollow": true,
+        "contactHeight": 0.39,
+        "reference": "龙焰葬送",
+        "practiceSeed": 2,
+        "practiceTargets": [
+          {
+            "uid": "e0",
+            "damage": 566
+          },
+          {
+            "uid": "e1",
+            "damage": 1415,
+            "crit": true
+          },
+          {
+            "uid": "e2",
+            "damage": 566
+          },
+          {
+            "uid": "e3",
+            "damage": 566
+          },
+          {
+            "uid": "e4",
+            "damage": 566
+          },
+          {
+            "uid": "e5",
+            "damage": 566
+          }
+        ],
+        "events": "按真实 UID 和段号取首触，受阻不绘制。治疗、护盾及状态独立结算，空间同拍去重。"
+      }
+    },
+    "normal": {
+      "skillKey": "normal",
+      "skillName": "蔺鹤龄·普攻",
+      "skillText": "造成 100% 物攻 物理伤害，获得 35 怒气。",
+      "ruleTarget": "常规单体",
+      "visualDirection": "错步格挡，短掌寸进。",
+      "durationMs": 688,
+      "hitTimes": [
+        366
+      ],
+      "scope": "targets",
+      "actionTrack": {
+        "route": "parry",
+        "mode": "simultaneous",
+        "targetMode": "enemy",
+        "releaseMs": 142,
+        "recoveryMs": 322,
+        "optionalFollow": false,
+        "contactHeight": 0.43,
+        "reference": "龙焰葬送",
+        "practiceSeed": 2,
+        "practiceTargets": [
+          {
+            "uid": "e0",
+            "damage": 267
+          }
+        ],
+        "events": "按真实 UID 和段号取首触，受阻不绘制。治疗、护盾及状态独立结算，空间同拍去重。"
+      }
     }
   },
   "assets": [
     "assets/fx/custom/cast-seal.png",
     "assets/fx/custom/skill-impact.png",
-    "assets/fx/custom/ult-impact.png"
+    "assets/fx/custom/ult-impact.png",
+    "assets/fx/custom/xs06-plate.png",
+    "assets/fx/custom/xs06-figures.png",
+    "assets/fx/custom/xs06-materials.webp"
   ],
-  "status": "in_progress"
+  "status": "review",
+  "visualRevision": "xs06",
+  "palette": [
+    "#291923",
+    "#d99a44",
+    "#c4ffdf"
+  ],
+  "concept": "武馆并门，合掌声如两扇旧门对撞。整队共用一对大门，各处独立受力。",
+  "anchors": "xs06-atlas.json 记录相对脚底的姿态、握点与尖端估计。落物取格零下缘，横向取格一右缘，破口贴地，碎屑以中心为轴。阵位左右镜像。",
+  "avoid": "无光球、几何占位、全屏闪白、假目标和伤害。人物及 UI 前保留负空间。"
 }

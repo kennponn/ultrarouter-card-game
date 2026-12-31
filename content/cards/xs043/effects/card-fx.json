@@ -4,49 +4,482 @@
   "entries": [
     {
       "name": "傅煤心",
+      "skillKey": "normal",
+      "skillName": "傅煤心·普攻",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "action",
+      "slug": "xs043-normal-xs06",
+      "palette": {
+        "primary": "#ff4e22",
+        "accent": "#ffea99",
+        "tone": "#420f1a",
+        "vignette": "#420f1a"
+      },
+      "baseDuration": 686,
+      "hitTimes": [
+        377
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "layer": "both",
+      "blend": "normal",
+      "sizeFactor": 0.65,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.54
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 132
+        },
+        {
+          "id": "hit-01",
+          "at": 377
+        },
+        {
+          "id": "recover-start",
+          "at": 467
+        },
+        {
+          "id": "recover-end",
+          "at": 686
+        }
+      ],
+      "reconstructionBatch": "xs-fx-batch06",
+      "sourceFrames": [
+        "assets/fx/custom/xs06-plate.png",
+        "assets/fx/custom/xs06-figures.png"
+      ],
+      "action": {
+        "cardId": "xs043",
+        "style": "coalheart",
+        "route": "nail",
+        "normal": true,
+        "ultimate": false,
+        "releaseMs": 132,
+        "hitTimes": [
+          377
+        ],
+        "recoveryMs": 309,
+        "stride": 0.0637,
+        "lift": 0.028,
+        "force": 0.73,
+        "mode": "simultaneous",
+        "sky": false,
+        "sound": "thorn",
+        "approach": "cast",
+        "motion": {
+          "contact": 0.46,
+          "arc": 0.06,
+          "ink": "#420f1a",
+          "shake": false
+        },
+        "direction": "屈肘击出一枚烧红的钉，钉尾脱灰。",
+        "materialFile": "assets/fx/custom/xs06-materials.webp",
+        "ink": "#420f1a",
+        "poses": {
+          "windup": {
+            "file": "assets/battle/windup.webp",
+            "height": 0.93136,
+            "width": 0.48009,
+            "left": -0.29349,
+            "tip": [
+              0.16353,
+              -0.46907
+            ],
+            "sole": [
+              0.12963,
+              -0.00575
+            ],
+            "grip": [
+              0.10401,
+              -0.4977
+            ]
+          },
+          "strike": {
+            "file": "assets/battle/strike.webp",
+            "height": 0.95196,
+            "width": 0.45021,
+            "left": -0.2458,
+            "tip": [
+              0.16915,
+              -0.47899
+            ],
+            "sole": [
+              0.1458,
+              -0.00588
+            ],
+            "grip": [
+              0.10964,
+              -0.47749
+            ]
+          },
+          "follow": {
+            "file": "assets/battle/follow.webp",
+            "height": 0.9634,
+            "width": 0.48049,
+            "left": -0.31351,
+            "tip": [
+              0.1437,
+              -0.46701
+            ],
+            "sole": [
+              0.06837,
+              -0.00595
+            ],
+            "grip": [
+              0.08569,
+              -0.49112
+            ]
+          }
+        },
+        "cells": [
+          [
+            1,
+            1,
+            271,
+            382
+          ],
+          [
+            385,
+            1,
+            382,
+            181
+          ],
+          [
+            1,
+            385,
+            333,
+            382
+          ],
+          [
+            385,
+            385,
+            382,
+            381
+          ]
+        ],
+        "edges": [
+          [
+            0.5609,
+            0.9738,
+            0.9631,
+            0.1466
+          ],
+          [
+            0.1008,
+            0.9448,
+            0.9738,
+            0.5028
+          ],
+          [
+            0.6021,
+            0.9738,
+            0.97,
+            0.5144
+          ],
+          [
+            0.3691,
+            0.9685,
+            0.9686,
+            0.5512
+          ]
+        ],
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 132
+          },
+          {
+            "id": "hit-01",
+            "at": 377
+          },
+          {
+            "id": "recover-start",
+            "at": 467
+          },
+          {
+            "id": "recover-end",
+            "at": 686
+          }
+        ]
+      },
+      "flight": {
+        "motif": "coalheart",
+        "colors": [
+          "#ff4e22",
+          "#ffea99"
+        ],
+        "hitMode": "simultaneous",
+        "releaseMs": 132,
+        "recoverMs": 467,
+        "targetMode": "enemy",
+        "row": null,
+        "diagonal": false,
+        "targetCount": 1,
+        "support": false,
+        "subtitle": "屈肘击出一枚烧红的钉，钉尾脱灰。",
+        "tuning": {
+          "chargeMs": 132,
+          "travelMs": 335,
+          "recoveryMs": 219,
+          "scale": 1,
+          "shake": 0,
+          "flash": 0,
+          "cutin": false,
+          "particleScale": 0.78
+        }
+      }
+    },
+    {
+      "name": "傅煤心",
       "skillKey": "skill",
       "skillName": "三叩开息",
       "variant": "default",
       "defaultVariant": true,
-      "mode": "sheet",
-      "slug": "xs043-skill-default",
-      "file": "assets/fx/sequence-v2/skill-batch07.png",
-      "columns": 6,
-      "rows": 4,
-      "frames": 24,
-      "mood": "fury",
-      "subPalette": "r5_fire_coal_ash",
+      "mode": "action",
+      "slug": "xs043-skill-xs06",
       "palette": {
-        "primary": "#D94A2B",
-        "accent": "#FFC875",
-        "tone": "#291412",
-        "vignette": "#5E2216"
+        "primary": "#ff4e22",
+        "accent": "#ffea99",
+        "tone": "#420f1a",
+        "vignette": "#420f1a"
       },
-      "env": {
-        "theme": "magnet_forge",
-        "tone": "#291412",
-        "vignette": "#5E2216",
-        "rim": "#F77854",
-        "accent": "#FFC875",
-        "intensity": 0.85,
-        "motes": 24,
-        "groundPool": true,
-        "shatterOnUlt": false,
-        "hitStopOnUlt": false
-      },
-      "baseDuration": 2460,
+      "baseDuration": 1085,
       "hitTimes": [
-        1240
+        605
       ],
       "playbackRate": 1,
       "scope": "targets",
-      "sizeFactor": 0.72,
       "layer": "both",
       "blend": "normal",
+      "sizeFactor": 0.91,
       "anchor": {
         "x": 0.5,
-        "y": 0.72
-      }
+        "y": 0.6
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 236
+        },
+        {
+          "id": "hit-01",
+          "at": 605
+        },
+        {
+          "id": "recover-start",
+          "at": 695
+        },
+        {
+          "id": "recover-end",
+          "at": 1085
+        }
+      ],
+      "reconstructionBatch": "xs-fx-batch06",
+      "sourceFrames": [
+        "assets/fx/custom/xs06-plate.png",
+        "assets/fx/custom/xs06-figures.png"
+      ],
+      "action": {
+        "cardId": "xs043",
+        "style": "coalheart",
+        "route": "stoke",
+        "normal": false,
+        "ultimate": false,
+        "releaseMs": 236,
+        "hitTimes": [
+          605
+        ],
+        "recoveryMs": 480,
+        "stride": 0.098,
+        "lift": 0.028,
+        "force": 0.96,
+        "mode": "simultaneous",
+        "sky": false,
+        "sound": "forge",
+        "approach": "cast",
+        "motion": {
+          "contact": 0.4,
+          "arc": 0.26,
+          "ink": "#420f1a",
+          "shake": false
+        },
+        "direction": "握火向前递出，三枚钉错开宽度并在同一拍触壳。",
+        "materialFile": "assets/fx/custom/xs06-materials.webp",
+        "ink": "#420f1a",
+        "poses": {
+          "windup": {
+            "file": "assets/battle/windup.webp",
+            "height": 0.93136,
+            "width": 0.48009,
+            "left": -0.29349,
+            "tip": [
+              0.16353,
+              -0.46907
+            ],
+            "sole": [
+              0.12963,
+              -0.00575
+            ],
+            "grip": [
+              0.10401,
+              -0.4977
+            ]
+          },
+          "strike": {
+            "file": "assets/battle/strike.webp",
+            "height": 0.95196,
+            "width": 0.45021,
+            "left": -0.2458,
+            "tip": [
+              0.16915,
+              -0.47899
+            ],
+            "sole": [
+              0.1458,
+              -0.00588
+            ],
+            "grip": [
+              0.10964,
+              -0.47749
+            ]
+          },
+          "follow": {
+            "file": "assets/battle/follow.webp",
+            "height": 0.9634,
+            "width": 0.48049,
+            "left": -0.31351,
+            "tip": [
+              0.1437,
+              -0.46701
+            ],
+            "sole": [
+              0.06837,
+              -0.00595
+            ],
+            "grip": [
+              0.08569,
+              -0.49112
+            ]
+          }
+        },
+        "cells": [
+          [
+            1,
+            1,
+            271,
+            382
+          ],
+          [
+            385,
+            1,
+            382,
+            181
+          ],
+          [
+            1,
+            385,
+            333,
+            382
+          ],
+          [
+            385,
+            385,
+            382,
+            381
+          ]
+        ],
+        "edges": [
+          [
+            0.5609,
+            0.9738,
+            0.9631,
+            0.1466
+          ],
+          [
+            0.1008,
+            0.9448,
+            0.9738,
+            0.5028
+          ],
+          [
+            0.6021,
+            0.9738,
+            0.97,
+            0.5144
+          ],
+          [
+            0.3691,
+            0.9685,
+            0.9686,
+            0.5512
+          ]
+        ],
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 236
+          },
+          {
+            "id": "hit-01",
+            "at": 605
+          },
+          {
+            "id": "recover-start",
+            "at": 695
+          },
+          {
+            "id": "recover-end",
+            "at": 1085
+          }
+        ]
+      },
+      "flight": {
+        "motif": "coalheart",
+        "colors": [
+          "#ff4e22",
+          "#ffea99"
+        ],
+        "hitMode": "simultaneous",
+        "releaseMs": 236,
+        "recoverMs": 695,
+        "targetMode": "column",
+        "row": null,
+        "diagonal": false,
+        "targetCount": 1,
+        "support": false,
+        "subtitle": "握火向前递出，三枚钉错开宽度并在同一拍触壳。",
+        "tuning": {
+          "chargeMs": 236,
+          "travelMs": 459,
+          "recoveryMs": 390,
+          "scale": 1,
+          "shake": 0,
+          "flash": 0,
+          "cutin": false,
+          "particleScale": 0.78
+        }
+      },
+      "legacyFile": "assets/fx/sequence-v2/skill-batch07.png"
     },
     {
       "name": "傅煤心",
@@ -54,45 +487,239 @@
       "skillName": "抱壳化火",
       "variant": "default",
       "defaultVariant": true,
-      "mode": "sheet",
-      "slug": "xs043-ult-default",
-      "file": "assets/fx/sequence-v2/xs043-skill-2-batch07.png",
-      "columns": 8,
-      "rows": 8,
-      "frames": 64,
-      "mood": "rage",
-      "subPalette": "r5_fire_coal_ash",
+      "mode": "action",
+      "slug": "xs043-ultimate-xs06",
       "palette": {
-        "primary": "#D94A2B",
-        "accent": "#FFC875",
-        "tone": "#291412",
-        "vignette": "#5E2216"
+        "primary": "#ff4e22",
+        "accent": "#ffea99",
+        "tone": "#420f1a",
+        "vignette": "#420f1a"
       },
-      "env": {
-        "theme": "magnet_forge",
-        "tone": "#291412",
-        "vignette": "#5E2216",
-        "rim": "#F77854",
-        "accent": "#FFC875",
-        "intensity": 1.12,
-        "motes": 38,
-        "groundPool": true,
-        "shatterOnUlt": true,
-        "hitStopOnUlt": true
-      },
-      "baseDuration": 3520,
+      "baseDuration": 1501,
       "hitTimes": [
-        1840
+        893
       ],
       "playbackRate": 1,
-      "scope": "shared",
-      "sizeFactor": 0.58,
+      "scope": "targets",
       "layer": "both",
       "blend": "normal",
+      "sizeFactor": 1.14,
       "anchor": {
         "x": 0.5,
-        "y": 0.72
-      }
+        "y": 0.87
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 296
+        },
+        {
+          "id": "hit-01",
+          "at": 893
+        },
+        {
+          "id": "recover-start",
+          "at": 983
+        },
+        {
+          "id": "recover-end",
+          "at": 1501
+        }
+      ],
+      "reconstructionBatch": "xs-fx-batch06",
+      "sourceFrames": [
+        "assets/fx/custom/xs06-plate.png",
+        "assets/fx/custom/xs06-figures.png"
+      ],
+      "action": {
+        "cardId": "xs043",
+        "style": "coalheart",
+        "route": "furnace",
+        "normal": false,
+        "ultimate": true,
+        "releaseMs": 296,
+        "hitTimes": [
+          893
+        ],
+        "recoveryMs": 608,
+        "stride": 0.098,
+        "lift": 0.028,
+        "force": 1.19,
+        "mode": "simultaneous",
+        "sky": true,
+        "sound": "forge",
+        "approach": "cast",
+        "motion": {
+          "contact": 0.13,
+          "arc": 0,
+          "ink": "#420f1a",
+          "shake": true
+        },
+        "direction": "双臂抱壳上送，熔壳各自从天顶砸进前排，外黑内金，炭块回弹，余烬向上。",
+        "materialFile": "assets/fx/custom/xs06-materials.webp",
+        "ink": "#420f1a",
+        "poses": {
+          "windup": {
+            "file": "assets/battle/windup.webp",
+            "height": 0.93136,
+            "width": 0.48009,
+            "left": -0.29349,
+            "tip": [
+              0.16353,
+              -0.46907
+            ],
+            "sole": [
+              0.12963,
+              -0.00575
+            ],
+            "grip": [
+              0.10401,
+              -0.4977
+            ]
+          },
+          "strike": {
+            "file": "assets/battle/strike.webp",
+            "height": 0.95196,
+            "width": 0.45021,
+            "left": -0.2458,
+            "tip": [
+              0.16915,
+              -0.47899
+            ],
+            "sole": [
+              0.1458,
+              -0.00588
+            ],
+            "grip": [
+              0.10964,
+              -0.47749
+            ]
+          },
+          "follow": {
+            "file": "assets/battle/follow.webp",
+            "height": 0.9634,
+            "width": 0.48049,
+            "left": -0.31351,
+            "tip": [
+              0.1437,
+              -0.46701
+            ],
+            "sole": [
+              0.06837,
+              -0.00595
+            ],
+            "grip": [
+              0.08569,
+              -0.49112
+            ]
+          }
+        },
+        "cells": [
+          [
+            1,
+            1,
+            271,
+            382
+          ],
+          [
+            385,
+            1,
+            382,
+            181
+          ],
+          [
+            1,
+            385,
+            333,
+            382
+          ],
+          [
+            385,
+            385,
+            382,
+            381
+          ]
+        ],
+        "edges": [
+          [
+            0.5609,
+            0.9738,
+            0.9631,
+            0.1466
+          ],
+          [
+            0.1008,
+            0.9448,
+            0.9738,
+            0.5028
+          ],
+          [
+            0.6021,
+            0.9738,
+            0.97,
+            0.5144
+          ],
+          [
+            0.3691,
+            0.9685,
+            0.9686,
+            0.5512
+          ]
+        ],
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 296
+          },
+          {
+            "id": "hit-01",
+            "at": 893
+          },
+          {
+            "id": "recover-start",
+            "at": 983
+          },
+          {
+            "id": "recover-end",
+            "at": 1501
+          }
+        ]
+      },
+      "flight": {
+        "motif": "coalheart",
+        "colors": [
+          "#ff4e22",
+          "#ffea99"
+        ],
+        "hitMode": "simultaneous",
+        "releaseMs": 296,
+        "recoverMs": 983,
+        "targetMode": "row",
+        "row": "front",
+        "diagonal": false,
+        "targetCount": 1,
+        "support": false,
+        "subtitle": "双臂抱壳上送，熔壳各自从天顶砸进前排，外黑内金，炭块回弹，余烬向上。",
+        "tuning": {
+          "chargeMs": 296,
+          "travelMs": 687,
+          "recoveryMs": 518,
+          "scale": 1,
+          "shake": 0,
+          "flash": 0,
+          "cutin": false,
+          "particleScale": 0.78
+        }
+      },
+      "legacyFile": "assets/fx/sequence-v2/xs043-skill-2-batch07.png"
     }
   ]
 }

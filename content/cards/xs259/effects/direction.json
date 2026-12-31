@@ -48,5 +48,171 @@
     "assets/fx/custom/skill-impact.png",
     "assets/fx/custom/ult-impact.png"
   ],
-  "status": "in_progress"
+  "status": "in_progress",
+  "batch17": {
+    "title": "XS 第十七批 · 悬丝断海",
+    "palette": {
+      "primary": "#2099f2",
+      "accent": "#92fff8",
+      "tone": "#0e2045",
+      "vignette": "#594224"
+    },
+    "element": "earth",
+    "role": "support",
+    "rarity": "SSR",
+    "source": "assets/fx/custom/xs17-poses.png",
+    "material": "assets/fx/custom/xs17-plate.png",
+    "prompt": "xs17-prompts.md",
+    "voice": "content/cards/xs259/assets/audio/xs17-ultimate.mp3",
+    "staging": "右向标准直立，脚底居中，敌方整组水平镜像。接触只随实际战报。禁止添加光球、整屏白闪和虚构伤害。",
+    "actions": [
+      {
+        "key": "normal",
+        "skillName": "伏禁格·普攻",
+        "route": "rule",
+        "sourceType": "hand",
+        "sourceAnchor": "出手姿态的器尖",
+        "hitAnchor": "胸腰",
+        "hitMs": 384,
+        "endMs": 721,
+        "direction": "界尺从握点飞出，尺边贴向目标脚边。",
+        "curve": "握点起飞，沿抛物弧加速",
+        "arc": -0.18,
+        "targetMode": "enemy",
+        "releaseMs": 133,
+        "hitTimes": [
+          384
+        ],
+        "baseDuration": 721,
+        "observed": [
+          {
+            "count": 6,
+            "actual": "normal",
+            "targets": [
+              "e1"
+            ],
+            "registrations": []
+          },
+          {
+            "count": 3,
+            "actual": "normal",
+            "targets": [
+              "e1"
+            ],
+            "registrations": []
+          },
+          {
+            "count": 1,
+            "actual": "normal",
+            "targets": [
+              "e0"
+            ],
+            "registrations": []
+          }
+        ],
+        "description": "对一名敌人造成100%特攻伤害，获得35怒气。"
+      },
+      {
+        "key": "skill",
+        "skillName": "封一格",
+        "route": "seal",
+        "sourceType": "ground",
+        "sourceAnchor": "实际封格石缝",
+        "hitAnchor": "脚下",
+        "hitMs": 721,
+        "endMs": 1256,
+        "direction": "实际登记格的石缝从中线张开，界尺横压两端。",
+        "curve": "贴地起势，沿竖轴缓入缓出",
+        "arc": 0.48,
+        "targetMode": "enemy",
+        "releaseMs": 280,
+        "hitTimes": [
+          721
+        ],
+        "baseDuration": 1256,
+        "observed": [
+          {
+            "count": 6,
+            "actual": "skill",
+            "targets": [],
+            "registrations": [
+              {
+                "kind": "seal",
+                "uid": "e0"
+              }
+            ]
+          },
+          {
+            "count": 3,
+            "actual": "skill",
+            "targets": [],
+            "registrations": [
+              {
+                "kind": "seal",
+                "uid": "e0"
+              }
+            ]
+          },
+          {
+            "count": 1,
+            "actual": "skill",
+            "targets": [],
+            "registrations": [
+              {
+                "kind": "seal",
+                "uid": "e0"
+              }
+            ]
+          }
+        ],
+        "description": "本人⑤时登记封格1轮，全队仅1格；该格占位者受疗降低60%，不能接受友方主动换位，不能新获得伤害分摊保护。原有护盾仍在，敌方强制换位仍能移走该人。封格随格不随人，不能驱散人物来解除地面。"
+      },
+      {
+        "key": "xs259-skill-2",
+        "skillName": "压住界线",
+        "route": "boundary",
+        "sourceType": "ground",
+        "sourceAnchor": "原封格地表",
+        "hitAnchor": "下沿",
+        "hitMs": 1217,
+        "endMs": 2103,
+        "direction": "封格下石板翻起，闸墙拔地而起，松动的岩角随后落下。",
+        "curve": "贴地起势，沿竖轴缓入缓出",
+        "arc": 0.36,
+        "targetMode": "enemy",
+        "releaseMs": 441,
+        "hitTimes": [
+          1217
+        ],
+        "baseDuration": 2103,
+        "observed": [
+          {
+            "count": 6,
+            "actual": "xs259-skill-2",
+            "targets": [
+              "e0"
+            ],
+            "registrations": []
+          },
+          {
+            "count": 3,
+            "actual": "xs259-skill-2",
+            "targets": [
+              "e0"
+            ],
+            "registrations": []
+          },
+          {
+            "count": 1,
+            "actual": "xs259-skill-2",
+            "targets": [
+              "e0"
+            ],
+            "registrations": []
+          }
+        ],
+        "description": "对封格占位者造成220%特攻伤害，并驱散1个数值盾；空格时不能使用，不扣怒。技能不刷新封格时限。"
+      }
+    ]
+  }
 }

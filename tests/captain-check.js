@@ -271,7 +271,7 @@ test("cultivation duties choose a usable upgrade destination from confirmed inve
     {
       name:"effort materials open random cultivation without a stat selection",
       prepare:({window}) => { window.trainingQuote=id => ({canTrain:id === "c01"}); },
-      expected:[["workshop","c01","training"],["training","effort"]]
+      expected:[["workshop","c01","effort"],["training","effort"]]
     },
     {
       name:"unaffordable progress still opens a nonmax equipment slot for inspection",

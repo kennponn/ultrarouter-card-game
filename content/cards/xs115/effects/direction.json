@@ -1,53 +1,436 @@
 {
   "cardId": "xs115",
-  "atlasId": "xs115",
   "name": "苗白檐",
-  "element": "ice",
-  "role": "control",
-  "batch": 8,
-  "archetype": "沧雷超导（湿+电+冰 · 感电破墙链）",
-  "mechanic": "沧雷超导（湿+电+冰 · 感电破墙链） · 迷门雪宿",
-  "subPalette": {
-    "key": "r5_ice_snow_eave",
-    "label": "迷门雪宿",
-    "primary": "#66CEF5",
-    "accent": "#F0FCFF",
-    "tone": "#12293D",
-    "vignette": "#214E73",
-    "envTheme": "frost_mirror"
+  "batch": "xs-fx-batch04",
+  "style": "snowEave",
+  "palette": [
+    "#73d3fa",
+    "#e3feff",
+    "#142e50"
+  ],
+  "reviewNote": "小技能与必杀的训练目标依次为e0 e1 e2、e3 e4 e5。以实时战报为准，保留原引擎的状态与护盾时限。",
+  "poses": {
+    "windup": {
+      "size": [
+        320,
+        648
+      ],
+      "mirrorX": 168.56,
+      "sole": [
+        232.62,
+        639.68
+      ],
+      "grip": [
+        214.95,
+        147.18
+      ],
+      "tip": [
+        227.46,
+        133.93
+      ]
+    },
+    "strike": {
+      "size": [
+        325,
+        648
+      ],
+      "mirrorX": 202.9,
+      "sole": [
+        265.31,
+        639.97
+      ],
+      "grip": [
+        302.62,
+        122.59
+      ],
+      "tip": [
+        311.23,
+        92.5
+      ]
+    },
+    "follow": {
+      "size": [
+        286,
+        648
+      ],
+      "mirrorX": 160.96,
+      "sole": [
+        223.78,
+        639.66
+      ],
+      "grip": [
+        245.44,
+        243.37
+      ],
+      "tip": [
+        257.0,
+        275.19
+      ]
+    }
   },
+  "sourceBoxes": [
+    [
+      12,
+      420,
+      678,
+      1391
+    ],
+    [
+      654,
+      404,
+      707,
+      1429
+    ],
+    [
+      1417,
+      416,
+      616,
+      1416
+    ]
+  ],
+  "sourceMaterial": {
+    "file": "assets/fx/custom/xs04-atlas.webp",
+    "cells": [
+      [
+        4,
+        4,
+        163,
+        376
+      ],
+      [
+        388,
+        4,
+        376,
+        280
+      ],
+      [
+        4,
+        388,
+        376,
+        238
+      ],
+      [
+        388,
+        388,
+        341,
+        376
+      ],
+      [
+        4,
+        772,
+        312,
+        120
+      ],
+      [
+        388,
+        772,
+        292,
+        120
+      ]
+    ],
+    "edges": [
+      [
+        0.56135,
+        0.97739,
+        0.96626,
+        0.06383
+      ],
+      [
+        0.41888,
+        0.9625,
+        0.9641,
+        0.35536
+      ],
+      [
+        0.29388,
+        0.96008,
+        0.95878,
+        0.61555
+      ],
+      [
+        0.50587,
+        0.98537,
+        0.98387,
+        0.28059
+      ],
+      [
+        0.57532,
+        0.82917,
+        0.90865,
+        0.49583
+      ],
+      [
+        0.54623,
+        0.82917,
+        0.90925,
+        0.50417
+      ]
+    ],
+    "anchors": [
+      [
+        0.56135,
+        0.97739
+      ],
+      [
+        0.5,
+        0.49029
+      ],
+      [
+        0.95878,
+        0.61555
+      ],
+      [
+        0.5,
+        0.5
+      ],
+      [
+        0.90865,
+        0.49583
+      ],
+      [
+        0.5,
+        0.5
+      ]
+    ],
+    "sources": [
+      {
+        "file": "xs04-plate.png",
+        "box": [
+          289,
+          0,
+          427,
+          1011
+        ],
+        "mirrored": false
+      },
+      {
+        "file": "xs04-plate.png",
+        "box": [
+          1056,
+          128,
+          992,
+          733
+        ],
+        "mirrored": false
+      },
+      {
+        "file": "xs04-plate.png",
+        "box": [
+          0,
+          1285,
+          1020,
+          638
+        ],
+        "mirrored": false
+      },
+      {
+        "file": "xs04-plate.png",
+        "box": [
+          1132,
+          1052,
+          854,
+          945
+        ],
+        "mirrored": false
+      },
+      {
+        "file": "skill-impact.png",
+        "axis": [
+          52,
+          269,
+          265,
+          227
+        ],
+        "thickness": 80,
+        "basis": 340
+      },
+      {
+        "file": "ult-impact.png",
+        "axis": [
+          68,
+          258,
+          271,
+          249
+        ],
+        "thickness": 80,
+        "basis": 340
+      }
+    ]
+  },
+  "layers": [
+    "后层压暗和体积反照，宽面移到人物后方",
+    "前层仅保留运动刃口、接触亮面和精绘碎片"
+  ],
+  "avoid": [
+    "遮挡血条、状态与脸部",
+    "整人翻转放大",
+    "几何占位",
+    "全屏白闪",
+    "额外结算"
+  ],
   "skills": {
+    "normal": {
+      "skillKey": "normal",
+      "skillName": "苗白檐·普攻",
+      "skillText": "造成 100% 特攻 特殊伤害，获得 30 怒气。",
+      "variant": "default",
+      "target": "single",
+      "visualDirection": "关门收腕，薄雪横卷，霜花在目标侧消融。",
+      "hitTimes": [
+        420
+      ],
+      "durationMs": 788,
+      "scope": "targets",
+      "actionTrack": {
+        "route": "sleet",
+        "sky": false,
+        "releaseMs": 178,
+        "hitMode": "simultaneous",
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 178
+          },
+          {
+            "id": "hit-01",
+            "at": 420
+          },
+          {
+            "id": "recover-start",
+            "at": 510
+          },
+          {
+            "id": "recover-end",
+            "at": 788
+          }
+        ],
+        "contactHeight": 0.48,
+        "actors": "支撑脚定位，局部腕角先行，随动姿态和衣摆延迟退净。",
+        "spatial": "每个有效 UID 独立定位，拦截不绘命中"
+      },
+      "trainingSample": [
+        {
+          "uid": "e0",
+          "damage": 207
+        }
+      ]
+    },
     "skill": {
       "skillKey": "skill",
       "skillName": "迷门",
       "skillText": "小技能给敌前排沾湿2次目标行动。沾湿后，梅尽弦（否则孟凫青）回50怒、清小技能冷却并预备额外行动。两人之一新冻住敌人时，每轮首次给施冻者回35怒、冷却减2，己方前排各得200%苗白檐特攻盾，另一位主攻最高的可行动队友预备额外行动。 【沧雷重构】迷门雪雾广铺潮湿与寒意，接雷即刻引爆「沧雷超导」并加速冻结敌方核心。",
-      "mood": "normal",
-      "branchTag": "skill-normal",
-      "visualDirection": "迷门雪雾漫过敌阵广铺潮湿与寒意，瞬间为雷系铺就超导冰床",
-      "durationMs": 2440,
+      "variant": "default",
+      "target": "row",
+      "visualDirection": "抬手推门，雪雾从地面错层漫入前排，水雾贴地收拢，不表现伤害。",
       "hitTimes": [
-        1200
+        735
       ],
-      "scope": "targets"
+      "durationMs": 1269,
+      "scope": "targets",
+      "actionTrack": {
+        "route": "mistGate",
+        "sky": false,
+        "releaseMs": 317,
+        "hitMode": "simultaneous",
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 317
+          },
+          {
+            "id": "hit-01",
+            "at": 735
+          },
+          {
+            "id": "recover-start",
+            "at": 825
+          },
+          {
+            "id": "recover-end",
+            "at": 1269
+          }
+        ],
+        "contactHeight": 0.46,
+        "actors": "支撑脚定位，局部腕角先行，随动姿态和衣摆延迟退净。",
+        "spatial": "每个有效 UID 独立定位，拦截不绘命中"
+      },
+      "trainingSample": [
+        {
+          "uid": "e0"
+        },
+        {
+          "uid": "e1"
+        },
+        {
+          "uid": "e2"
+        }
+      ]
     },
     "ultimate": {
       "skillKey": "xs115-skill-2",
       "skillName": "雪宿",
       "skillText": "各造成 170% 特攻并加2层寒意；目标已冰冻时不加层，改减怒15。 【沧雷重构】雪宿极寒强冻敌方核心并传导「沧雷超导链电」，令极限核在冰雷交加中全程断大！",
-      "mood": "rage",
-      "branchTag": "xs115-skill-2-rage",
-      "visualDirection": "极寒雪宿封锁天地，六角冰棱强冻敌方核心并传导高压超导链电",
-      "durationMs": 3540,
+      "variant": "default",
+      "target": "back",
+      "visualDirection": "眉上掠雪，青瓦在高处显影。檐冰由屏外下坠刺入后排，碎霜向两侧翻卷。",
       "hitTimes": [
-        1820
+        900
       ],
-      "scope": "shared"
+      "durationMs": 1545,
+      "scope": "targets",
+      "actionTrack": {
+        "route": "icicle",
+        "sky": true,
+        "releaseMs": 394,
+        "hitMode": "simultaneous",
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 394
+          },
+          {
+            "id": "hit-01",
+            "at": 900
+          },
+          {
+            "id": "recover-start",
+            "at": 990
+          },
+          {
+            "id": "recover-end",
+            "at": 1545
+          }
+        ],
+        "contactHeight": 0.46,
+        "actors": "支撑脚定位，局部腕角先行，随动姿态和衣摆延迟退净。",
+        "spatial": "每个有效 UID 独立定位，拦截不绘命中"
+      },
+      "trainingSample": [
+        {
+          "uid": "e3",
+          "damage": 352
+        },
+        {
+          "uid": "e4",
+          "damage": 881
+        },
+        {
+          "uid": "e5",
+          "damage": 352
+        }
+      ]
     }
-  },
-  "assets": [
-    "assets/fx/custom/cast-seal.png",
-    "assets/fx/custom/skill-impact.png",
-    "assets/fx/custom/ult-impact.png"
-  ],
-  "status": "in_progress"
+  }
 }

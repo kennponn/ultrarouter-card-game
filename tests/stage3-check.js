@@ -220,6 +220,9 @@ test('summon double-click submits once; confirmed results survive redraws and su
   assert.deepEqual(h.calls, [['gacha',{count:10}]]);
   assert.equal(h.d.querySelector('#btn-gacha-1').disabled, true);
   h.pending.shift()({results:[{girl_id:'c04',is_new:true}]});
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(h.d.querySelectorAll('#gacha-result button.card').length, 0);
+  h.d.querySelector('.ssr-continue').click();
   await first;
   h.api.renderGacha();
   assert.equal(h.d.querySelectorAll('#gacha-result button.card').length, 1);

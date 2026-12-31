@@ -5,14 +5,13 @@
   "skills": {
     "normal": {
       "style": "slash",
-      "label": "鄂子磐·普攻",
-      "subtitle": "错锋断面 · 一式起落",
       "colors": [
         "#bbc0c0",
         "#f2eee1"
       ],
+      "label": "鄂子磐·普攻",
+      "subtitle": "错锋断面 · 一式起落",
       "tuning": {
-        "cutin": false,
         "chargeMs": 300,
         "travelMs": 410,
         "recoveryMs": 550,
@@ -20,7 +19,8 @@
         "particleScale": 0.65,
         "lunge": 0.7,
         "shake": 0.28,
-        "flash": 0.28
+        "flash": 0.28,
+        "cutin": false
       },
       "layers": [
         {
@@ -187,22 +187,22 @@
     },
     "skill": {
       "style": "gravity",
-      "label": "签石",
-      "subtitle": "压场沉星 · 引势成形",
       "colors": [
-        "#ada0c1",
-        "#e6e0f5"
+        "#C9965B",
+        "#FCE8C2"
       ],
+      "label": "签石",
+      "subtitle": "碎砾上浮成短石签，沿前排垂直落下",
       "tuning": {
-        "cutin": false,
-        "chargeMs": 680,
-        "travelMs": 810,
-        "recoveryMs": 1000,
+        "chargeMs": 810,
+        "travelMs": 590,
+        "recoveryMs": 1220,
         "scale": 1,
-        "particleScale": 1,
+        "particleScale": 0.7,
         "lunge": 1.1,
-        "shake": 0.52,
-        "flash": 0.42
+        "shake": 0.43,
+        "flash": 0.22,
+        "cutin": false
       },
       "layers": [
         {
@@ -385,22 +385,22 @@
     },
     "xs072-skill-2": {
       "style": "gravity",
-      "label": "双刃浮岩",
-      "subtitle": "压场沉星 · 蓄势展开",
       "colors": [
-        "#ada0c1",
-        "#e6e0f5"
+        "#C9965B",
+        "#FCE8C2"
       ],
+      "label": "双刃浮岩",
+      "subtitle": "两片浮岩对开，断面起金砂，侧翼留岩芯",
       "tuning": {
-        "cutin": true,
-        "chargeMs": 1100,
-        "travelMs": 850,
-        "recoveryMs": 1300,
-        "scale": 1.22,
-        "particleScale": 1.35,
+        "chargeMs": 1220,
+        "travelMs": 1202,
+        "recoveryMs": 1800,
+        "scale": 1,
+        "particleScale": 0.95,
         "lunge": 1.2,
-        "shake": 0.85,
-        "flash": 0.62
+        "shake": 0.78,
+        "flash": 0.34,
+        "cutin": true
       },
       "layers": [
         {
@@ -615,14 +615,14 @@
     },
     "xs072-skill-3": {
       "style": "impact",
-      "label": "卸势",
-      "subtitle": "",
       "colors": [
         "#c6ac80",
         "#fff4db"
       ],
+      "label": "卸势",
+      "subtitle": "",
+      "layers": [],
       "tuning": {
-        "cutin": false,
         "chargeMs": 450,
         "travelMs": 270,
         "recoveryMs": 180,
@@ -630,20 +630,20 @@
         "particleScale": 1,
         "lunge": 1,
         "shake": 0.65,
-        "flash": 0.85
-      },
-      "layers": []
+        "flash": 0.85,
+        "cutin": false
+      }
     },
     "xs072-skill-4": {
       "style": "impact",
-      "label": "双刃回秤",
-      "subtitle": "",
       "colors": [
         "#c6ac80",
         "#fff4db"
       ],
+      "label": "双刃回秤",
+      "subtitle": "",
+      "layers": [],
       "tuning": {
-        "cutin": false,
         "chargeMs": 450,
         "travelMs": 270,
         "recoveryMs": 180,
@@ -651,9 +651,9 @@
         "particleScale": 1,
         "lunge": 1,
         "shake": 0.65,
-        "flash": 0.85
-      },
-      "layers": []
+        "flash": 0.85,
+        "cutin": false
+      }
     }
   }
 }

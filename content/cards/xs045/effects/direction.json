@@ -20,33 +20,120 @@
       "skillKey": "skill",
       "skillName": "等重·贯锋",
       "skillText": "250% 物攻，无视 30% 物防；目标有破甲时再追 50% 物攻。\n【破甲数值】物防与特防降低20%，持续2次目标行动；同名只刷新时间，不叠加比例。",
-      "mood": "fury",
-      "branchTag": "skill-fury",
-      "visualDirection": "赤绯秤锋凌空拉满锐利贯射线，精准穿透护甲炸开绯金十字斩痕",
-      "durationMs": 2500,
+      "ruleTarget": "敌方一列",
+      "visualDirection": "平衡两侧刃重，开腕贯列，后锋只在追击实际结算时反挑。",
+      "durationMs": 1290,
       "hitTimes": [
-        1300
+        616,
+        803
       ],
-      "scope": "targets"
+      "scope": "targets",
+      "actionTrack": {
+        "route": "lance",
+        "mode": "perTarget",
+        "targetMode": "column",
+        "releaseMs": 237,
+        "recoveryMs": 487,
+        "optionalFollow": true,
+        "contactHeight": 0.46,
+        "reference": "龙焰葬送",
+        "practiceSeed": 2,
+        "practiceTargets": [
+          {
+            "uid": "e0",
+            "damage": 1441
+          },
+          {
+            "uid": "e3",
+            "damage": 3891,
+            "crit": true
+          }
+        ],
+        "events": "按真实 UID 和段号取首触，受阻不绘制。治疗、护盾及状态独立结算，空间同拍去重。"
+      }
     },
     "ultimate": {
       "skillKey": "xs045-skill-2",
       "skillName": "等重裁锋",
       "skillText": "本列总伤害池 420% 物攻，按存活本体均分，但每名目标至少承受 200%（单人守列吃满 420%）。",
-      "mood": "rage",
-      "branchTag": "xs045-skill-2-rage",
-      "visualDirection": "巨型赤金天平虚影悬空落裁，一道炽烈绯红裁锋剑光贯通整列劈碎大地",
-      "durationMs": 3550,
+      "ruleTarget": "敌方一列",
+      "visualDirection": "举腕悬衡。每个实目标上沿各落一剑，金脊切入后缓沉，地面翻卷绯钢。",
+      "durationMs": 1597,
       "hitTimes": [
-        1900
+        882
       ],
-      "scope": "shared"
+      "scope": "targets",
+      "actionTrack": {
+        "route": "verdict",
+        "mode": "simultaneous",
+        "targetMode": "column",
+        "releaseMs": 359,
+        "recoveryMs": 715,
+        "optionalFollow": false,
+        "contactHeight": 0.46,
+        "reference": "第十三声钟",
+        "practiceSeed": 2,
+        "practiceTargets": [
+          {
+            "uid": "e0",
+            "damage": 1122
+          },
+          {
+            "uid": "e3",
+            "damage": 3029,
+            "crit": true
+          }
+        ],
+        "events": "按真实 UID 和段号取首触，受阻不绘制。治疗、护盾及状态独立结算，空间同拍去重。"
+      }
+    },
+    "normal": {
+      "skillKey": "normal",
+      "skillName": "许单舟·普攻",
+      "skillText": "造成 100% 物攻 物理伤害，获得 35 怒气。",
+      "ruleTarget": "常规单体",
+      "visualDirection": "肩线平送，短锋在受力点挑出红釉。",
+      "durationMs": 723,
+      "hitTimes": [
+        387
+      ],
+      "scope": "targets",
+      "actionTrack": {
+        "route": "dart",
+        "mode": "simultaneous",
+        "targetMode": "single",
+        "releaseMs": 155,
+        "recoveryMs": 336,
+        "optionalFollow": false,
+        "contactHeight": 0.52,
+        "reference": "龙焰葬送",
+        "practiceSeed": 2,
+        "practiceTargets": [
+          {
+            "uid": "e0",
+            "damage": 534
+          }
+        ],
+        "events": "按真实 UID 和段号取首触，受阻不绘制。治疗、护盾及状态独立结算，空间同拍去重。"
+      }
     }
   },
   "assets": [
     "assets/fx/custom/cast-seal.png",
     "assets/fx/custom/skill-impact.png",
-    "assets/fx/custom/ult-impact.png"
+    "assets/fx/custom/ult-impact.png",
+    "assets/fx/custom/xs05-plate.png",
+    "assets/fx/custom/xs05-figures.png",
+    "assets/fx/custom/xs05-materials.webp"
   ],
-  "status": "in_progress"
+  "status": "review",
+  "visualRevision": "xs05",
+  "palette": [
+    "#491026",
+    "#ff5536",
+    "#ffebae"
+  ],
+  "concept": "橙钢与绯釉，横锋等重后举腕，剑锋倒悬。以同列远近两个落点检查秤盘护手和刃脊。",
+  "anchors": "xs05-atlas.json 记录相对脚底的姿态、握点与尖端估计。落物取格零下缘，横向取格一右缘，破口贴地，碎屑以中心为轴。阵位左右镜像。",
+  "avoid": "无光球、几何占位、全屏闪白、假目标和伤害。人物及 UI 前保留负空间。"
 }

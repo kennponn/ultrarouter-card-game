@@ -19,9 +19,10 @@ function harness(context, count = 6) {
   w.Store = {sessionEpoch:1, ready:() => true, profile:{}, mutate(action, fields) {
     return new Promise(resolve => calls.push({action, fields:clone(fields), resolve}));
   }};
+  w.battleRunning = false;
   w.__notices = notices;
   w.requireGame = () => w.Store.ready();
-  w.eval(["frontend/js/data/data.js", "frontend/js/shared/ui.js", "frontend/js/features/progression/progression.js"].map(read).join("\n;\n") + `
+  w.eval(["frontend/js/data/data.js", "frontend/js/shared/ui.js", "frontend/js/features/progression/progression.js", "frontend/js/shared/formation-drag.js"].map(read).join("\n;\n") + `
     toast = message => __notices.push(message); renderTopbar = () => {};
     window.api = {renderSquad, selectSquadSlot, toggleSquad, unslot,
       get save() { return SAVE; }, setSave(value) { SAVE = value; },
@@ -56,10 +57,10 @@ test("desktop dragging swaps exact slots, deduplicates requests and waits for th
   assert.equal(h.pick(0).draggable, true);
   assert.equal(h.pick(0).querySelector("img").draggable, false);
   h.native(h.pick(0), "dragstart");
-  assert.ok(h.slot(0).classList.contains("slot-dragging"));
+  assert.ok(h.pick(0).classList.contains("formation-dragging"));
   const over = h.native(h.pick(5).querySelector(".tn-name"), "dragover");
   assert.equal(over.defaultPrevented, true);
-  assert.ok(h.slot(5).classList.contains("slot-drop-target"));
+  assert.ok(h.slot(5).classList.contains("formation-drop-target"));
   h.native(h.pick(5), "drop");
   assert.deepEqual(h.calls.map(call => ({action:call.action,...call.fields})), [{action:"squad",squad:[ids[5],...ids.slice(1,5),ids[0]]}]);
   assert.deepEqual(clone(h.api.save.squad), original);
@@ -72,7 +73,7 @@ test("desktop dragging swaps exact slots, deduplicates requests and waits for th
   assert.deepEqual(clone(h.api.save.squad), serverSquad);
   assert.equal(h.pick(0).dataset.squadId, ids[5]);
   assert.equal(h.pick(0).disabled, false);
-  assert.equal(h.w.document.querySelectorAll(".slot-dragging,.slot-drop-target").length, 0);
+  assert.equal(h.w.document.querySelectorAll(".formation-dragging,.formation-drop-target").length, 0);
   assert.deepEqual(h.errors, []);
 });
 
@@ -104,7 +105,7 @@ test("desktop cancellation, changed roster and a new session cannot apply stale 
   h.native(h.pick(0), "dragstart"); h.w.Store.sessionEpoch++;
   h.native(h.pick(1), "drop");
   assert.equal(h.calls.length, 0);
-  assert.equal(h.w.document.querySelectorAll(".slot-dragging,.slot-drop-target").length, 0);
+  assert.equal(h.w.document.querySelectorAll(".formation-dragging,.formation-drop-target").length, 0);
 });
 
 test("touch dragging shows a following card and target, submits once, and suppresses the synthetic click", async context => {
@@ -113,15 +114,15 @@ test("touch dragging shows a following card and target, submits once, and suppre
   h.w.document.elementFromPoint = () => h.pick(4).querySelector(".tn-name");
   h.pointer(source, "pointerdown", 20, 20);
   h.pointer(h.w.document, "pointermove", 24, 23);
-  assert.equal(h.w.document.querySelector(".squad-drag-ghost"), null, "tiny movement remains a tap");
+  assert.equal(h.w.document.querySelector(".formation-ghost"), null, "tiny movement remains a tap");
   const moved = h.pointer(h.w.document, "pointermove", 240, 240);
   assert.equal(moved.defaultPrevented, true);
-  const ghost = h.w.document.querySelector(".squad-drag-ghost");
+  const ghost = h.w.document.querySelector(".formation-ghost");
   assert.ok(ghost);
   assert.equal(ghost.getAttribute("aria-hidden"), "true");
-  assert.ok(h.slot(4).classList.contains("slot-drop-target"));
+  assert.ok(h.slot(4).classList.contains("formation-drop-target"));
   h.pointer(h.w.document, "pointerup", 240, 240);
-  assert.equal(h.w.document.querySelector(".squad-drag-ghost"), null);
+  assert.equal(h.w.document.querySelector(".formation-ghost"), null);
   assert.deepEqual(h.calls[0].fields, {squad:[ids[4],...ids.slice(1,4),ids[0],ids[5]]});
   const click = new h.w.MouseEvent("click", {bubbles:true,cancelable:true});
   source.dispatchEvent(click);
@@ -141,7 +142,7 @@ test("vertical touch movement scrolls instead of moving a squad card", context =
   h.pointer(h.pick(0), "pointerdown", 20, 150);
   const moved = h.pointer(h.w.document, "pointermove", 23, 30);
   assert.equal(moved.defaultPrevented, false);
-  assert.equal(h.w.document.querySelector(".squad-drag-ghost"), null);
+  assert.equal(h.w.document.querySelector(".formation-ghost"), null);
   h.pointer(h.w.document, "pointerup", 23, 30);
   assert.equal(h.calls.length, 0, "scrolling must not submit a formation edit");
 });
@@ -156,16 +157,16 @@ test("touch tap preserves click selection while cancel, outside drop and seconda
   assert.equal(h.calls.length, 0);
   h.pointer(h.pick(1), "pointerdown", 10, 10, {isPrimary:false});
   h.pointer(h.w.document, "pointermove", 100, 100);
-  assert.equal(h.w.document.querySelector(".squad-drag-ghost"), null);
+  assert.equal(h.w.document.querySelector(".formation-ghost"), null);
   h.pointer(h.pick(1), "pointerdown", 10, 10);
   h.pointer(h.w.document, "pointermove", 100, 100);
   h.pointer(h.w.document, "pointercancel", 100, 100);
-  assert.equal(h.w.document.querySelector(".squad-drag-ghost"), null);
+  assert.equal(h.w.document.querySelector(".formation-ghost"), null);
   h.pointer(h.pick(1), "pointerdown", 10, 10, {pointerType:"pen"});
   h.pointer(h.w.document, "pointermove", 100, 100, {pointerType:"pen"});
   h.pointer(h.w.document, "pointerup", 100, 100, {pointerType:"pen"});
   assert.equal(h.calls.length, 0);
-  assert.equal(h.w.document.querySelector(".squad-drag-ghost"), null);
+  assert.equal(h.w.document.querySelector(".formation-ghost"), null);
 });
 
 test("failed swaps can retry and late server responses cannot redraw another account's selection", async context => {

@@ -94,5 +94,164 @@
         "y": 0.72
       }
     }
-  ]
+  ],
+  "batch12": {
+    "mode": "fxReview=12",
+    "script": "fx/batch12-action.js",
+    "art": {
+      "cells": [
+        [
+          6,
+          6,
+          326,
+          372
+        ],
+        [
+          390,
+          6,
+          372,
+          187
+        ],
+        [
+          774,
+          6,
+          372,
+          287
+        ],
+        [
+          6,
+          390,
+          372,
+          289
+        ],
+        [
+          390,
+          390,
+          372,
+          231
+        ],
+        [
+          774,
+          390,
+          372,
+          297
+        ],
+        [
+          6,
+          774,
+          372,
+          342
+        ]
+      ],
+      "poses": {
+        "windup": {
+          "file": "assets/fx/custom/xs12-windup.webp",
+          "width": 0.597822,
+          "height": 0.993043,
+          "left": -0.316916,
+          "tip": [
+            0.206054,
+            -0.660698
+          ],
+          "grip": [
+            0.156054,
+            -0.640698
+          ]
+        },
+        "strike": {
+          "file": "assets/fx/custom/xs12-strike.webp",
+          "width": 0.78146,
+          "height": 0.929169,
+          "left": -0.518518,
+          "tip": [
+            0.180105,
+            -0.556903
+          ],
+          "grip": [
+            0.130105,
+            -0.536903
+          ]
+        },
+        "follow": {
+          "file": "assets/fx/custom/xs12-follow.webp",
+          "width": 0.630757,
+          "height": 0.991047,
+          "left": -0.332944,
+          "tip": [
+            0.194018,
+            -0.456101
+          ],
+          "grip": [
+            0.144018,
+            -0.436101
+          ]
+        }
+      },
+      "idle": "assets/fx/custom/xs12-idle.webp",
+      "tip": [
+        0.992331,
+        0.647849
+      ],
+      "materialFile": "assets/fx/custom/xs12-atlas.webp"
+    },
+    "actions": [
+      {
+        "key": "normal",
+        "skillName": "桑雪泥·普攻",
+        "route": "sleet",
+        "style": "xs160",
+        "direction": "轻叩印钮，碎冰贴着印底掠过。",
+        "releaseMs": 152,
+        "hitTimes": [
+          416
+        ],
+        "optionalFollow": false,
+        "baseDuration": 762,
+        "materialFile": "assets/fx/custom/xs12-atlas.webp",
+        "target": "enemy",
+        "statusOnly": false,
+        "support": false,
+        "rule": "one m100",
+        "label": "常规单体"
+      },
+      {
+        "key": "skill",
+        "skillName": "铺候印",
+        "route": "ink",
+        "style": "xs160",
+        "direction": "听音辨位，紫墨沿空隙盘入，印底下压封住一人。",
+        "releaseMs": 276,
+        "hitTimes": [
+          709
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1186,
+        "materialFile": "assets/fx/custom/xs12-atlas.webp",
+        "target": "enemy",
+        "statusOnly": false,
+        "support": false,
+        "rule": "highAtk m175 silence80 drain20",
+        "label": "一名无墨印的敌方本体"
+      },
+      {
+        "key": "xs160-skill-2",
+        "skillName": "看破边",
+        "route": "edict",
+        "style": "xs160",
+        "direction": "抬手时雪屑停止下落。星空之上六方冻印同拍砸实，雪脊压低，墨线从印下反向溅上来。",
+        "releaseMs": 428,
+        "hitTimes": [
+          1132
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1915,
+        "materialFile": "assets/fx/custom/xs12-atlas.webp",
+        "target": "allEnemies",
+        "statusOnly": false,
+        "support": false,
+        "rule": "all m185 silence75 strip delay",
+        "label": "亲手清掉候印的敌方本体"
+      }
+    ]
+  }
 }

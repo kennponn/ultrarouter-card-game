@@ -21,33 +21,116 @@
       "skillKey": "skill",
       "skillName": "调息拍",
       "skillText": "各恢复 140% 特攻，移除 2 个减益，免控 1 回合；目标下次行动后失去当前生命 5%（不致命）。 【霜时重构】调息拍全队解控免控回血，同时向敌阵洒下减速寒霜触发「绝对时滞」！",
-      "mood": "calm",
-      "branchTag": "skill-calm",
-      "visualDirection": "调息拍全队解控免控回血，同时洒下减速寒霜触发绝对时滞",
-      "durationMs": 2400,
+      "ruleTarget": "生命最低两名友方",
+      "visualDirection": "两手从腰际托起，两只水鸟分路贴近受援者，翼落水莲展开。",
+      "durationMs": 1149,
       "hitTimes": [
-        1180
+        653
       ],
-      "scope": "targets"
+      "scope": "targets",
+      "actionTrack": {
+        "route": "breath",
+        "mode": "simultaneous",
+        "targetMode": "ally",
+        "releaseMs": 266,
+        "recoveryMs": 496,
+        "optionalFollow": false,
+        "contactHeight": 0.3,
+        "reference": "龙焰葬送",
+        "practiceSeed": 2,
+        "practiceTargets": [
+          {
+            "uid": "a0"
+          },
+          {
+            "uid": "a0"
+          },
+          {
+            "uid": "a1"
+          },
+          {
+            "uid": "a1"
+          }
+        ],
+        "events": "按真实 UID 和段号取首触，受阻不绘制。治疗、护盾及状态独立结算，空间同拍去重。"
+      }
     },
     "ultimate": {
       "skillKey": "xs117-skill-2",
       "skillName": "借醒",
       "skillText": "净化其 1 个控制并给予一次额外行动；该人本轮已额外行动则改 +30 怒；行动后损失当前生命 15%（不致命）。 【霜时重构】借醒拉起我方核心再动并引爆霜时反噬碎盾55%+全队回怒！",
-      "mood": "normal",
-      "branchTag": "xs117-skill-2-normal",
-      "visualDirection": "借醒拉起核心再动并引爆霜时反噬碎盾55%+全队回怒",
-      "durationMs": 3460,
+      "ruleTarget": "己方攻击最高的另一人",
+      "visualDirection": "掌心上翻，水鸟抬升后敛翅俯冲，在伙伴胸前收速，花瓣借下一口气升起。",
+      "durationMs": 1360,
       "hitTimes": [
-        1760
+        806
       ],
-      "scope": "shared"
+      "scope": "targets",
+      "actionTrack": {
+        "route": "wakebird",
+        "mode": "simultaneous",
+        "targetMode": "ally",
+        "releaseMs": 326,
+        "recoveryMs": 554,
+        "optionalFollow": false,
+        "contactHeight": 0.53,
+        "reference": "龙焰葬送",
+        "practiceSeed": 2,
+        "practiceTargets": [
+          {
+            "uid": "a4"
+          }
+        ],
+        "events": "按真实 UID 和段号取首触，受阻不绘制。治疗、护盾及状态独立结算，空间同拍去重。"
+      }
+    },
+    "normal": {
+      "skillKey": "normal",
+      "skillName": "闻起蛰·普攻",
+      "skillText": "造成 100% 特攻 特殊伤害，获得 35 怒气。",
+      "ruleTarget": "常规单体",
+      "visualDirection": "托腕送出小股清水，露珠沿前缘飞散。",
+      "durationMs": 700,
+      "hitTimes": [
+        410
+      ],
+      "scope": "targets",
+      "actionTrack": {
+        "route": "dew",
+        "mode": "simultaneous",
+        "targetMode": "enemy",
+        "releaseMs": 151,
+        "recoveryMs": 290,
+        "optionalFollow": false,
+        "contactHeight": 0.44,
+        "reference": "龙焰葬送",
+        "practiceSeed": 2,
+        "practiceTargets": [
+          {
+            "uid": "e0",
+            "damage": 237
+          }
+        ],
+        "events": "按真实 UID 和段号取首触，受阻不绘制。治疗、护盾及状态独立结算，空间同拍去重。"
+      }
     }
   },
   "assets": [
     "assets/fx/custom/cast-seal.png",
     "assets/fx/custom/skill-impact.png",
-    "assets/fx/custom/ult-impact.png"
+    "assets/fx/custom/ult-impact.png",
+    "assets/fx/custom/xs06-plate.png",
+    "assets/fx/custom/xs06-figures.png",
+    "assets/fx/custom/xs06-materials.webp"
   ],
-  "status": "in_progress"
+  "status": "review",
+  "visualRevision": "xs06",
+  "palette": [
+    "#153651",
+    "#71caff",
+    "#ffe1be"
+  ],
+  "concept": "以鸟翼的起落写一次吸气。水面在脚下开花，救援不触发敌对受力。",
+  "anchors": "xs06-atlas.json 记录相对脚底的姿态、握点与尖端估计。落物取格零下缘，横向取格一右缘，破口贴地，碎屑以中心为轴。阵位左右镜像。",
+  "avoid": "无光球、几何占位、全屏闪白、假目标和伤害。人物及 UI 前保留负空间。"
 }

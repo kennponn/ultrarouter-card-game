@@ -1,52 +1,582 @@
 {
   "cardId": "xs194",
   "batch": 3,
+  "reconstructionBatch": "xs-fx-batch04",
   "entries": [
+    {
+      "name": "汐衡",
+      "skillKey": "normal",
+      "skillName": "汐衡·普攻",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "action",
+      "slug": "xs194-normal-default-xs04",
+      "palette": {
+        "primary": "#1ee0c4",
+        "accent": "#ffe9a0",
+        "tone": "#07394c",
+        "vignette": "#07394c"
+      },
+      "baseDuration": 784,
+      "hitTimes": [
+        425
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "layer": "both",
+      "blend": "normal",
+      "sizeFactor": 0.7,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.26
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 169
+        },
+        {
+          "id": "hit-01",
+          "at": 425
+        },
+        {
+          "id": "recover-start",
+          "at": 515
+        },
+        {
+          "id": "recover-end",
+          "at": 784
+        }
+      ],
+      "reconstructionBatch": "xs-fx-batch04",
+      "sourceFrames": [
+        "assets/fx/custom/xs04-plate.png",
+        "assets/fx/custom/xs04-figures-v2.png"
+      ],
+      "flight": {
+        "motif": "harborTide",
+        "colors": [
+          "#1ee0c4",
+          "#ffe9a0"
+        ],
+        "hitMode": "simultaneous",
+        "releaseMs": 169,
+        "recoverMs": 515,
+        "support": false,
+        "subtitle": "侧耳引水，水滴带出潮锋后斜落。",
+        "targetMode": "single",
+        "row": null,
+        "tuning": {
+          "chargeMs": 169,
+          "travelMs": 346,
+          "recoveryMs": 269,
+          "scale": 1,
+          "shake": 0,
+          "flash": 0,
+          "cutin": false,
+          "particleScale": 0.72
+        }
+      },
+      "action": {
+        "cardId": "xs194",
+        "style": "harborTide",
+        "route": "spray",
+        "normal": true,
+        "ultimate": false,
+        "releaseMs": 169,
+        "hitTimes": [
+          425
+        ],
+        "recoveryMs": 359,
+        "mode": "simultaneous",
+        "uniqueTargets": false,
+        "sky": false,
+        "force": 0.65,
+        "stride": 0.09,
+        "lift": 0.022,
+        "approach": "cast",
+        "ink": "#07394c",
+        "sound": "water",
+        "impactShake": false,
+        "motion": {
+          "ink": "#07394c",
+          "contact": 0.48
+        },
+        "direction": "侧耳引水，水滴带出潮锋后斜落。",
+        "materialFile": "assets/fx/custom/xs04-atlas.webp",
+        "anchors": [
+          [
+            0.91106,
+            0.04575
+          ],
+          [
+            0.61696,
+            0.92085
+          ],
+          [
+            0.93064,
+            0.5
+          ],
+          [
+            0.49563,
+            0.98537
+          ],
+          [
+            0.91082,
+            0.55417
+          ],
+          [
+            0.5,
+            0.5
+          ]
+        ],
+        "cells": [
+          [
+            4,
+            4,
+            376,
+            346
+          ],
+          [
+            388,
+            4,
+            316,
+            376
+          ],
+          [
+            4,
+            388,
+            376,
+            133
+          ],
+          [
+            388,
+            388,
+            229,
+            376
+          ],
+          [
+            4,
+            772,
+            342,
+            120
+          ],
+          [
+            388,
+            772,
+            290,
+            120
+          ]
+        ],
+        "edges": [
+          [
+            0.48005,
+            0.9841,
+            0.98537,
+            0.28324
+          ],
+          [
+            0.62816,
+            0.98537,
+            0.98259,
+            0.81782
+          ],
+          [
+            0.87766,
+            0.95865,
+            0.98537,
+            0.54511
+          ],
+          [
+            0.49563,
+            0.98537,
+            0.97598,
+            0.6875
+          ],
+          [
+            0.54678,
+            0.82917,
+            0.91082,
+            0.55417
+          ],
+          [
+            0.48621,
+            0.82917,
+            0.90862,
+            0.47917
+          ]
+        ],
+        "poses": {
+          "windup": {
+            "width": 0.450805,
+            "height": 0.928682,
+            "left": -0.227397,
+            "sole": [
+              -0.008806,
+              -0.011781
+            ],
+            "grip": [
+              -0.006602,
+              -0.839067
+            ],
+            "tip": [
+              -0.012098,
+              -0.862169
+            ],
+            "file": "assets/fx/custom/xs04-windup.webp"
+          },
+          "strike": {
+            "width": 0.522153,
+            "height": 0.915455,
+            "left": -0.239281,
+            "sole": [
+              -0.008799,
+              -0.011429
+            ],
+            "grip": [
+              0.221117,
+              -0.811209
+            ],
+            "tip": [
+              0.256327,
+              -0.826608
+            ],
+            "file": "assets/fx/custom/xs04-strike.webp"
+          },
+          "follow": {
+            "width": 0.439628,
+            "height": 0.914062,
+            "left": -0.294553,
+            "sole": [
+              -0.008795,
+              -0.011285
+            ],
+            "grip": [
+              0.111117,
+              -0.534938
+            ],
+            "tip": [
+              0.125419,
+              -0.50193
+            ],
+            "file": "assets/fx/custom/xs04-follow.webp"
+          }
+        },
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 169
+          },
+          {
+            "id": "hit-01",
+            "at": 425
+          },
+          {
+            "id": "recover-start",
+            "at": 515
+          },
+          {
+            "id": "recover-end",
+            "at": 784
+          }
+        ]
+      }
+    },
     {
       "name": "汐衡",
       "skillKey": "skill",
       "skillName": "拨潮",
       "variant": "default",
       "defaultVariant": true,
-      "mode": "sheet",
-      "slug": "xs194-skill-default",
-      "file": "assets/fx/sequence-v2/skill-batch03.png",
-      "columns": 6,
-      "rows": 4,
-      "frames": 24,
-      "mood": "calm",
-      "subPalette": "water_tide_cerulean",
+      "mode": "action",
+      "slug": "xs194-skill-default-xs04",
       "palette": {
-        "primary": "#38B0D4",
-        "accent": "#DCF9FF",
-        "tone": "#13354A",
-        "vignette": "#1F6285"
+        "primary": "#1ee0c4",
+        "accent": "#ffe9a0",
+        "tone": "#07394c",
+        "vignette": "#07394c"
       },
-      "env": {
-        "theme": "tide_surge",
-        "tone": "#13354A",
-        "vignette": "#1F6285",
-        "rim": "#6ED8F2",
-        "accent": "#DCF9FF",
-        "intensity": 0.85,
-        "motes": 24,
-        "groundPool": true,
-        "shatterOnUlt": false,
-        "hitStopOnUlt": false
-      },
-      "baseDuration": 2500,
+      "baseDuration": 1370,
       "hitTimes": [
-        1220
+        769
       ],
       "playbackRate": 1,
-      "scope": "shared",
-      "sizeFactor": 0.56,
+      "scope": "targets",
       "layer": "both",
       "blend": "normal",
+      "sizeFactor": 0.7,
       "anchor": {
         "x": 0.5,
-        "y": 0.72
-      }
+        "y": 0.26
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 301
+        },
+        {
+          "id": "hit-01",
+          "at": 769
+        },
+        {
+          "id": "recover-start",
+          "at": 859
+        },
+        {
+          "id": "recover-end",
+          "at": 1370
+        }
+      ],
+      "reconstructionBatch": "xs-fx-batch04",
+      "sourceFrames": [
+        "assets/fx/custom/xs04-plate.png",
+        "assets/fx/custom/xs04-figures-v2.png"
+      ],
+      "flight": {
+        "motif": "harborTide",
+        "colors": [
+          "#1ee0c4",
+          "#ffe9a0"
+        ],
+        "hitMode": "simultaneous",
+        "releaseMs": 301,
+        "recoverMs": 859,
+        "support": true,
+        "subtitle": "引掌听潮，一支回浪沿地面推到受疗者脚下，从外侧卷起再退潮。",
+        "targetMode": "ally",
+        "row": null,
+        "tuning": {
+          "chargeMs": 301,
+          "travelMs": 558,
+          "recoveryMs": 511,
+          "scale": 1,
+          "shake": 0,
+          "flash": 0,
+          "cutin": false,
+          "particleScale": 0.72
+        }
+      },
+      "action": {
+        "cardId": "xs194",
+        "style": "harborTide",
+        "route": "turnTide",
+        "normal": false,
+        "ultimate": false,
+        "releaseMs": 301,
+        "hitTimes": [
+          769
+        ],
+        "recoveryMs": 601,
+        "mode": "simultaneous",
+        "uniqueTargets": false,
+        "sky": false,
+        "force": 0,
+        "stride": 0.09,
+        "lift": 0.022,
+        "approach": "cast",
+        "ink": "#07394c",
+        "sound": "water",
+        "impactShake": false,
+        "motion": {
+          "ink": "#07394c",
+          "contact": 0.26
+        },
+        "direction": "引掌听潮，一支回浪沿地面推到受疗者脚下，从外侧卷起再退潮。",
+        "materialFile": "assets/fx/custom/xs04-atlas.webp",
+        "anchors": [
+          [
+            0.91106,
+            0.04575
+          ],
+          [
+            0.61696,
+            0.92085
+          ],
+          [
+            0.93064,
+            0.5
+          ],
+          [
+            0.49563,
+            0.98537
+          ],
+          [
+            0.91082,
+            0.55417
+          ],
+          [
+            0.5,
+            0.5
+          ]
+        ],
+        "cells": [
+          [
+            4,
+            4,
+            376,
+            346
+          ],
+          [
+            388,
+            4,
+            316,
+            376
+          ],
+          [
+            4,
+            388,
+            376,
+            133
+          ],
+          [
+            388,
+            388,
+            229,
+            376
+          ],
+          [
+            4,
+            772,
+            342,
+            120
+          ],
+          [
+            388,
+            772,
+            290,
+            120
+          ]
+        ],
+        "edges": [
+          [
+            0.48005,
+            0.9841,
+            0.98537,
+            0.28324
+          ],
+          [
+            0.62816,
+            0.98537,
+            0.98259,
+            0.81782
+          ],
+          [
+            0.87766,
+            0.95865,
+            0.98537,
+            0.54511
+          ],
+          [
+            0.49563,
+            0.98537,
+            0.97598,
+            0.6875
+          ],
+          [
+            0.54678,
+            0.82917,
+            0.91082,
+            0.55417
+          ],
+          [
+            0.48621,
+            0.82917,
+            0.90862,
+            0.47917
+          ]
+        ],
+        "poses": {
+          "windup": {
+            "width": 0.450805,
+            "height": 0.928682,
+            "left": -0.227397,
+            "sole": [
+              -0.008806,
+              -0.011781
+            ],
+            "grip": [
+              -0.006602,
+              -0.839067
+            ],
+            "tip": [
+              -0.012098,
+              -0.862169
+            ],
+            "file": "assets/fx/custom/xs04-windup.webp"
+          },
+          "strike": {
+            "width": 0.522153,
+            "height": 0.915455,
+            "left": -0.239281,
+            "sole": [
+              -0.008799,
+              -0.011429
+            ],
+            "grip": [
+              0.221117,
+              -0.811209
+            ],
+            "tip": [
+              0.256327,
+              -0.826608
+            ],
+            "file": "assets/fx/custom/xs04-strike.webp"
+          },
+          "follow": {
+            "width": 0.439628,
+            "height": 0.914062,
+            "left": -0.294553,
+            "sole": [
+              -0.008795,
+              -0.011285
+            ],
+            "grip": [
+              0.111117,
+              -0.534938
+            ],
+            "tip": [
+              0.125419,
+              -0.50193
+            ],
+            "file": "assets/fx/custom/xs04-follow.webp"
+          }
+        },
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 301
+          },
+          {
+            "id": "hit-01",
+            "at": 769
+          },
+          {
+            "id": "recover-start",
+            "at": 859
+          },
+          {
+            "id": "recover-end",
+            "at": 1370
+          }
+        ]
+      },
+      "legacyFile": "assets/fx/sequence-v2/skill-batch03.png"
     },
     {
       "name": "汐衡",
@@ -54,45 +584,287 @@
       "skillName": "归港钟",
       "variant": "default",
       "defaultVariant": true,
-      "mode": "sheet",
-      "slug": "xs194-ult-default",
-      "file": "assets/fx/sequence-v2/xs194-skill-2-batch03.png",
-      "columns": 8,
-      "rows": 8,
-      "frames": 64,
-      "mood": "calm",
-      "subPalette": "water_tide_cerulean",
+      "mode": "action",
+      "slug": "xs194-ultimate-default-xs04",
       "palette": {
-        "primary": "#38B0D4",
-        "accent": "#DCF9FF",
-        "tone": "#13354A",
-        "vignette": "#1F6285"
+        "primary": "#1ee0c4",
+        "accent": "#ffe9a0",
+        "tone": "#07394c",
+        "vignette": "#07394c"
       },
-      "env": {
-        "theme": "tide_surge",
-        "tone": "#13354A",
-        "vignette": "#1F6285",
-        "rim": "#6ED8F2",
-        "accent": "#DCF9FF",
-        "intensity": 1.12,
-        "motes": 38,
-        "groundPool": true,
-        "shatterOnUlt": false,
-        "hitStopOnUlt": false
-      },
-      "baseDuration": 3500,
+      "baseDuration": 1742,
       "hitTimes": [
-        1780
+        954
       ],
       "playbackRate": 1,
-      "scope": "shared",
-      "sizeFactor": 0.56,
+      "scope": "targets",
       "layer": "both",
       "blend": "normal",
+      "sizeFactor": 0.7,
       "anchor": {
         "x": 0.5,
-        "y": 0.72
-      }
+        "y": 0.26
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 384
+        },
+        {
+          "id": "hit-01",
+          "at": 954
+        },
+        {
+          "id": "recover-start",
+          "at": 1044
+        },
+        {
+          "id": "recover-end",
+          "at": 1742
+        }
+      ],
+      "reconstructionBatch": "xs-fx-batch04",
+      "sourceFrames": [
+        "assets/fx/custom/xs04-plate.png",
+        "assets/fx/custom/xs04-figures-v2.png"
+      ],
+      "flight": {
+        "motif": "harborTide",
+        "colors": [
+          "#1ee0c4",
+          "#ffe9a0"
+        ],
+        "hitMode": "simultaneous",
+        "releaseMs": 384,
+        "recoverMs": 1044,
+        "support": true,
+        "subtitle": "推掌鸣港钟，潮锋按远近分流到友军，金色水滴从浪头脱出回港。",
+        "targetMode": "team",
+        "row": null,
+        "tuning": {
+          "chargeMs": 384,
+          "travelMs": 660,
+          "recoveryMs": 698,
+          "scale": 1,
+          "shake": 0,
+          "flash": 0,
+          "cutin": false,
+          "particleScale": 0.72
+        }
+      },
+      "action": {
+        "cardId": "xs194",
+        "style": "harborTide",
+        "route": "harbor",
+        "normal": false,
+        "ultimate": true,
+        "releaseMs": 384,
+        "hitTimes": [
+          954
+        ],
+        "recoveryMs": 788,
+        "mode": "simultaneous",
+        "uniqueTargets": false,
+        "sky": false,
+        "force": 0,
+        "stride": 0.09,
+        "lift": 0.022,
+        "approach": "cast",
+        "ink": "#07394c",
+        "sound": "water",
+        "impactShake": false,
+        "motion": {
+          "ink": "#07394c",
+          "contact": 0.26
+        },
+        "direction": "推掌鸣港钟，潮锋按远近分流到友军，金色水滴从浪头脱出回港。",
+        "materialFile": "assets/fx/custom/xs04-atlas.webp",
+        "anchors": [
+          [
+            0.91106,
+            0.04575
+          ],
+          [
+            0.61696,
+            0.92085
+          ],
+          [
+            0.93064,
+            0.5
+          ],
+          [
+            0.49563,
+            0.98537
+          ],
+          [
+            0.91082,
+            0.55417
+          ],
+          [
+            0.5,
+            0.5
+          ]
+        ],
+        "cells": [
+          [
+            4,
+            4,
+            376,
+            346
+          ],
+          [
+            388,
+            4,
+            316,
+            376
+          ],
+          [
+            4,
+            388,
+            376,
+            133
+          ],
+          [
+            388,
+            388,
+            229,
+            376
+          ],
+          [
+            4,
+            772,
+            342,
+            120
+          ],
+          [
+            388,
+            772,
+            290,
+            120
+          ]
+        ],
+        "edges": [
+          [
+            0.48005,
+            0.9841,
+            0.98537,
+            0.28324
+          ],
+          [
+            0.62816,
+            0.98537,
+            0.98259,
+            0.81782
+          ],
+          [
+            0.87766,
+            0.95865,
+            0.98537,
+            0.54511
+          ],
+          [
+            0.49563,
+            0.98537,
+            0.97598,
+            0.6875
+          ],
+          [
+            0.54678,
+            0.82917,
+            0.91082,
+            0.55417
+          ],
+          [
+            0.48621,
+            0.82917,
+            0.90862,
+            0.47917
+          ]
+        ],
+        "poses": {
+          "windup": {
+            "width": 0.450805,
+            "height": 0.928682,
+            "left": -0.227397,
+            "sole": [
+              -0.008806,
+              -0.011781
+            ],
+            "grip": [
+              -0.006602,
+              -0.839067
+            ],
+            "tip": [
+              -0.012098,
+              -0.862169
+            ],
+            "file": "assets/fx/custom/xs04-windup.webp"
+          },
+          "strike": {
+            "width": 0.522153,
+            "height": 0.915455,
+            "left": -0.239281,
+            "sole": [
+              -0.008799,
+              -0.011429
+            ],
+            "grip": [
+              0.221117,
+              -0.811209
+            ],
+            "tip": [
+              0.256327,
+              -0.826608
+            ],
+            "file": "assets/fx/custom/xs04-strike.webp"
+          },
+          "follow": {
+            "width": 0.439628,
+            "height": 0.914062,
+            "left": -0.294553,
+            "sole": [
+              -0.008795,
+              -0.011285
+            ],
+            "grip": [
+              0.111117,
+              -0.534938
+            ],
+            "tip": [
+              0.125419,
+              -0.50193
+            ],
+            "file": "assets/fx/custom/xs04-follow.webp"
+          }
+        },
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 384
+          },
+          {
+            "id": "hit-01",
+            "at": 954
+          },
+          {
+            "id": "recover-start",
+            "at": 1044
+          },
+          {
+            "id": "recover-end",
+            "at": 1742
+          }
+        ]
+      },
+      "legacyFile": "assets/fx/sequence-v2/xs194-skill-2-batch03.png"
     }
   ]
 }

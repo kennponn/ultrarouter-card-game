@@ -49,5 +49,144 @@
     "assets/fx/custom/skill-impact.png",
     "assets/fx/custom/ult-impact.png"
   ],
-  "status": "in_progress"
+  "status": "in_progress",
+  "batch16": {
+    "title": "XS 第十六批 · 万象惊蛰",
+    "palette": {
+      "primary": "#1bc8ed",
+      "accent": "#ffce69",
+      "tone": "#181527",
+      "vignette": "#5E3B1E"
+    },
+    "element": "earth",
+    "role": "control",
+    "rarity": "SR",
+    "source": "assets/fx/custom/xs16-poses.png",
+    "material": "assets/fx/custom/xs16-plate.png",
+    "prompt": "xs16-prompts.md",
+    "voice": "content/cards/xs207/assets/audio/xs16-ultimate.mp3",
+    "staging": "右向标准直立，脚底居中，敌方整组水平镜像。接触只随实际战报。禁止添加光球、整屏白闪和虚构伤害。",
+    "actions": [
+      {
+        "key": "normal",
+        "skillName": "傅埋桩·普攻",
+        "route": "nail",
+        "direction": "短橛擦地，碰上硬处才偏转向上。",
+        "targetMode": "enemy",
+        "releaseMs": 149,
+        "hitTimes": [
+          390
+        ],
+        "baseDuration": 721,
+        "observed": [
+          {
+            "count": 6,
+            "targets": [
+              "e2"
+            ]
+          },
+          {
+            "count": 3,
+            "targets": [
+              "e2"
+            ]
+          },
+          {
+            "count": 1,
+            "targets": [
+              "e0"
+            ]
+          }
+        ],
+        "description": "对一名敌人造成100%特攻伤害，获得35怒气。"
+      },
+      {
+        "key": "skill",
+        "skillName": "埋一路",
+        "route": "stake",
+        "direction": "十指压下，暗桩没入战报指定的地缝。只露一点铜锈，不在登记时引爆。",
+        "targetMode": "self",
+        "releaseMs": 305,
+        "hitTimes": [
+          781
+        ],
+        "baseDuration": 1310,
+        "observed": [
+          {
+            "count": 6,
+            "targets": [],
+            "registrations": [
+              {
+                "uid": "e2",
+                "kind": "trap",
+                "column": 2
+              }
+            ]
+          },
+          {
+            "count": 3,
+            "targets": [],
+            "registrations": [
+              {
+                "uid": "e2",
+                "kind": "trap",
+                "column": 2
+              }
+            ]
+          },
+          {
+            "count": 1,
+            "targets": [],
+            "registrations": [
+              {
+                "uid": "e0",
+                "kind": "trap",
+                "column": 0
+              }
+            ]
+          }
+        ],
+        "description": "站⑥时在敌方1列放1枚暗桩，持续2轮，全队最多2枚；该列敌人下一次常规行动前或被换入时触发，对其造成130%特攻并定身1次行动，随后销毁。每目标每轮只触发1桩，潜行者不触发。 【磁狱重构】埋一路布下九宫暗桩：敌方每次开盾立即踩雷遭穿盾炸雷+65%碎盾！"
+      },
+      {
+        "key": "xs207-skill-2",
+        "skillName": "九宫雷桩",
+        "route": "quake",
+        "direction": "掌根叩地。岩层先向内错位，蓝电贴着地脉奔走，六枚雷橛拔地顶穿断层，碎岩失速后砸回地面。",
+        "targetMode": "allEnemies",
+        "releaseMs": 521,
+        "hitTimes": [
+          1335
+        ],
+        "baseDuration": 2261,
+        "observed": [
+          {
+            "count": 6,
+            "targets": [
+              "e0",
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5"
+            ]
+          },
+          {
+            "count": 3,
+            "targets": [
+              "e0",
+              "e1",
+              "e2"
+            ]
+          },
+          {
+            "count": 1,
+            "targets": [
+              "e0"
+            ]
+          }
+        ]
+      }
+    ]
+  }
 }

@@ -8,45 +8,205 @@
       "skillName": "雪牙守门",
       "variant": "default",
       "defaultVariant": true,
-      "mode": "sheet",
-      "slug": "xs130-skill-default",
-      "file": "assets/fx/sequence-v2/skill-batch03.png",
-      "columns": 6,
-      "rows": 4,
-      "frames": 24,
-      "mood": "fury",
-      "subPalette": "ice_frost_mirror",
+      "mode": "action",
+      "slug": "xs130-skill-xs03",
       "palette": {
-        "primary": "#68CCF5",
-        "accent": "#F0FAFF",
-        "tone": "#183857",
-        "vignette": "#2B6DA3"
+        "primary": "#62cfff",
+        "accent": "#ffdacb",
+        "tone": "#082844",
+        "vignette": "#082844"
       },
-      "env": {
-        "theme": "frost_mirror",
-        "tone": "#183857",
-        "vignette": "#2B6DA3",
-        "rim": "#9BE2FF",
-        "accent": "#F0FAFF",
-        "intensity": 0.85,
-        "motes": 24,
-        "groundPool": true,
-        "shatterOnUlt": false,
-        "hitStopOnUlt": false
-      },
-      "baseDuration": 2460,
+      "baseDuration": 1132,
       "hitTimes": [
-        1211.8
+        604
       ],
       "playbackRate": 1,
       "scope": "targets",
-      "sizeFactor": 0.72,
       "layer": "both",
       "blend": "normal",
+      "sizeFactor": 0.87,
       "anchor": {
         "x": 0.5,
-        "y": 0.72
-      }
+        "y": 0.5
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 252
+        },
+        {
+          "id": "hit-01",
+          "at": 604
+        },
+        {
+          "id": "recover-start",
+          "at": 694
+        },
+        {
+          "id": "recover-end",
+          "at": 1132
+        }
+      ],
+      "reconstructionBatch": "xs-fx-batch03",
+      "sourceFrames": [
+        "assets/fx/custom/xs03-plate.png",
+        "assets/fx/custom/xs03-figures.png"
+      ],
+      "action": {
+        "cardId": "xs130",
+        "style": "rime",
+        "route": "fang",
+        "normal": false,
+        "ultimate": false,
+        "releaseMs": 252,
+        "hitTimes": [
+          604
+        ],
+        "recoveryMs": 528,
+        "stride": 0.098,
+        "lift": 0.072,
+        "force": 0.74,
+        "mode": "simultaneous",
+        "direction": "架臂压地，冰裂推进至敌列，狭根上揭出错层冰牙",
+        "materialFile": "assets/fx/custom/xs03-materials.webp",
+        "ink": "#082844",
+        "poses": {
+          "windup": {
+            "file": "assets/battle/windup.webp",
+            "height": 0.9636,
+            "width": 0.56891,
+            "left": -0.28413,
+            "tip": [
+              0.26089,
+              -0.47924
+            ]
+          },
+          "strike": {
+            "file": "assets/battle/strike.webp",
+            "height": 0.94458,
+            "width": 0.60712,
+            "left": -0.29441,
+            "tip": [
+              0.27783,
+              -0.47741
+            ]
+          },
+          "follow": {
+            "file": "assets/battle/follow.webp",
+            "height": 0.9515,
+            "width": 0.52519,
+            "left": -0.30584,
+            "tip": [
+              0.19468,
+              -0.58083
+            ]
+          }
+        },
+        "cells": [
+          [
+            7,
+            7,
+            370,
+            79
+          ],
+          [
+            391,
+            7,
+            247,
+            370
+          ],
+          [
+            7,
+            391,
+            250,
+            370
+          ],
+          [
+            391,
+            391,
+            319,
+            370
+          ]
+        ],
+        "edges": [
+          [
+            0.2351,
+            0.9494,
+            0.9892,
+            0.443
+          ],
+          [
+            0.5142,
+            0.9892,
+            0.9838,
+            0.0122
+          ],
+          [
+            0.548,
+            0.9892,
+            0.984,
+            0.5432
+          ],
+          [
+            0.0219,
+            0.9865,
+            0.9843,
+            0.027
+          ]
+        ],
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 252
+          },
+          {
+            "id": "hit-01",
+            "at": 604
+          },
+          {
+            "id": "recover-start",
+            "at": 694
+          },
+          {
+            "id": "recover-end",
+            "at": 1132
+          }
+        ]
+      },
+      "flight": {
+        "motif": "rime",
+        "colors": [
+          "#62cfff",
+          "#ffdacb"
+        ],
+        "hitMode": "simultaneous",
+        "releaseMs": 252,
+        "recoverMs": 694,
+        "targetMode": "column",
+        "row": null,
+        "diagonal": false,
+        "support": false,
+        "subtitle": "架臂压地，冰裂推进至敌列，狭根上揭出错层冰牙",
+        "tuning": {
+          "chargeMs": 252,
+          "travelMs": 442,
+          "recoveryMs": 438,
+          "scale": 1,
+          "shake": 0,
+          "flash": 0.12,
+          "cutin": false,
+          "particleScale": 0.78
+        }
+      },
+      "legacyFile": "assets/fx/sequence-v2/skill-batch03.png"
     },
     {
       "name": "凌若牙",
@@ -54,44 +214,409 @@
       "skillName": "镜山冰甲",
       "variant": "default",
       "defaultVariant": true,
-      "mode": "sheet",
-      "slug": "xs130-ult-default",
-      "file": "assets/fx/sequence-v2/xs130-skill-2-batch03.png",
-      "columns": 8,
-      "rows": 8,
-      "frames": 64,
-      "mood": "rage",
-      "subPalette": "ice_frost_mirror",
+      "mode": "action",
+      "slug": "xs130-ultimate-xs03",
       "palette": {
-        "primary": "#68CCF5",
-        "accent": "#F0FAFF",
-        "tone": "#183857",
-        "vignette": "#2B6DA3"
+        "primary": "#62cfff",
+        "accent": "#ffdacb",
+        "tone": "#082844",
+        "vignette": "#082844"
       },
-      "env": {
-        "theme": "frost_mirror",
-        "tone": "#183857",
-        "vignette": "#2B6DA3",
-        "rim": "#9BE2FF",
-        "accent": "#F0FAFF",
-        "intensity": 1.12,
-        "motes": 38,
-        "groundPool": true,
-        "shatterOnUlt": true,
-        "hitStopOnUlt": true
-      },
-      "baseDuration": 3400,
+      "baseDuration": 1438,
       "hitTimes": [
-        1783.8
+        752
       ],
       "playbackRate": 1,
-      "scope": "shared",
-      "sizeFactor": 0.56,
+      "scope": "targets",
       "layer": "both",
       "blend": "normal",
+      "sizeFactor": 1,
       "anchor": {
         "x": 0.5,
-        "y": 0.72
+        "y": 0.5
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 338
+        },
+        {
+          "id": "hit-01",
+          "at": 752
+        },
+        {
+          "id": "recover-start",
+          "at": 842
+        },
+        {
+          "id": "recover-end",
+          "at": 1438
+        }
+      ],
+      "reconstructionBatch": "xs-fx-batch03",
+      "sourceFrames": [
+        "assets/fx/custom/xs03-plate.png",
+        "assets/fx/custom/xs03-figures.png"
+      ],
+      "action": {
+        "cardId": "xs130",
+        "style": "rime",
+        "route": "mantle",
+        "normal": false,
+        "ultimate": true,
+        "releaseMs": 338,
+        "hitTimes": [
+          752
+        ],
+        "recoveryMs": 686,
+        "stride": 0.14,
+        "lift": 0.095,
+        "force": 0,
+        "mode": "simultaneous",
+        "direction": "双臂守中，冰甲先从背后抬起再在身侧扣合，余晶交回公共盾层",
+        "materialFile": "assets/fx/custom/xs03-materials.webp",
+        "ink": "#082844",
+        "poses": {
+          "windup": {
+            "file": "assets/battle/windup.webp",
+            "height": 0.9636,
+            "width": 0.56891,
+            "left": -0.28413,
+            "tip": [
+              0.26089,
+              -0.47924
+            ]
+          },
+          "strike": {
+            "file": "assets/battle/strike.webp",
+            "height": 0.94458,
+            "width": 0.60712,
+            "left": -0.29441,
+            "tip": [
+              0.27783,
+              -0.47741
+            ]
+          },
+          "follow": {
+            "file": "assets/battle/follow.webp",
+            "height": 0.9515,
+            "width": 0.52519,
+            "left": -0.30584,
+            "tip": [
+              0.19468,
+              -0.58083
+            ]
+          }
+        },
+        "cells": [
+          [
+            7,
+            7,
+            370,
+            79
+          ],
+          [
+            391,
+            7,
+            247,
+            370
+          ],
+          [
+            7,
+            391,
+            250,
+            370
+          ],
+          [
+            391,
+            391,
+            319,
+            370
+          ]
+        ],
+        "edges": [
+          [
+            0.2351,
+            0.9494,
+            0.9892,
+            0.443
+          ],
+          [
+            0.5142,
+            0.9892,
+            0.9838,
+            0.0122
+          ],
+          [
+            0.548,
+            0.9892,
+            0.984,
+            0.5432
+          ],
+          [
+            0.0219,
+            0.9865,
+            0.9843,
+            0.027
+          ]
+        ],
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 338
+          },
+          {
+            "id": "hit-01",
+            "at": 752
+          },
+          {
+            "id": "recover-start",
+            "at": 842
+          },
+          {
+            "id": "recover-end",
+            "at": 1438
+          }
+        ]
+      },
+      "flight": {
+        "motif": "rime",
+        "colors": [
+          "#62cfff",
+          "#ffdacb"
+        ],
+        "hitMode": "simultaneous",
+        "releaseMs": 338,
+        "recoverMs": 842,
+        "targetMode": "self",
+        "row": null,
+        "diagonal": false,
+        "support": true,
+        "subtitle": "双臂守中，冰甲先从背后抬起再在身侧扣合，余晶交回公共盾层",
+        "tuning": {
+          "chargeMs": 338,
+          "travelMs": 504,
+          "recoveryMs": 596,
+          "scale": 1,
+          "shake": 0,
+          "flash": 0.12,
+          "cutin": false,
+          "particleScale": 0.78
+        }
+      },
+      "legacyFile": "assets/fx/sequence-v2/xs130-skill-2-batch03.png"
+    },
+    {
+      "name": "凌若牙",
+      "skillKey": "normal",
+      "skillName": "凌若牙·普攻",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "action",
+      "slug": "xs130-normal-xs03",
+      "palette": {
+        "primary": "#62cfff",
+        "accent": "#ffdacb",
+        "tone": "#082844",
+        "vignette": "#082844"
+      },
+      "baseDuration": 813,
+      "hitTimes": [
+        419
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "layer": "both",
+      "blend": "normal",
+      "sizeFactor": 0.64,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 178
+        },
+        {
+          "id": "hit-01",
+          "at": 419
+        },
+        {
+          "id": "recover-start",
+          "at": 509
+        },
+        {
+          "id": "recover-end",
+          "at": 813
+        }
+      ],
+      "reconstructionBatch": "xs-fx-batch03",
+      "sourceFrames": [
+        "assets/fx/custom/xs03-plate.png",
+        "assets/fx/custom/xs03-figures.png"
+      ],
+      "action": {
+        "cardId": "xs130",
+        "style": "rime",
+        "route": "saber",
+        "normal": true,
+        "ultimate": false,
+        "releaseMs": 178,
+        "hitTimes": [
+          419
+        ],
+        "recoveryMs": 394,
+        "stride": 0.052,
+        "lift": 0.04,
+        "force": 0.42,
+        "mode": "simultaneous",
+        "direction": "进步横送冰刀，刃过肩下，晶渣顺势跌落",
+        "materialFile": "assets/fx/custom/xs03-materials.webp",
+        "ink": "#082844",
+        "poses": {
+          "windup": {
+            "file": "assets/battle/windup.webp",
+            "height": 0.9636,
+            "width": 0.56891,
+            "left": -0.28413,
+            "tip": [
+              0.26089,
+              -0.47924
+            ]
+          },
+          "strike": {
+            "file": "assets/battle/strike.webp",
+            "height": 0.94458,
+            "width": 0.60712,
+            "left": -0.29441,
+            "tip": [
+              0.27783,
+              -0.47741
+            ]
+          },
+          "follow": {
+            "file": "assets/battle/follow.webp",
+            "height": 0.9515,
+            "width": 0.52519,
+            "left": -0.30584,
+            "tip": [
+              0.19468,
+              -0.58083
+            ]
+          }
+        },
+        "cells": [
+          [
+            7,
+            7,
+            370,
+            79
+          ],
+          [
+            391,
+            7,
+            247,
+            370
+          ],
+          [
+            7,
+            391,
+            250,
+            370
+          ],
+          [
+            391,
+            391,
+            319,
+            370
+          ]
+        ],
+        "edges": [
+          [
+            0.2351,
+            0.9494,
+            0.9892,
+            0.443
+          ],
+          [
+            0.5142,
+            0.9892,
+            0.9838,
+            0.0122
+          ],
+          [
+            0.548,
+            0.9892,
+            0.984,
+            0.5432
+          ],
+          [
+            0.0219,
+            0.9865,
+            0.9843,
+            0.027
+          ]
+        ],
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 178
+          },
+          {
+            "id": "hit-01",
+            "at": 419
+          },
+          {
+            "id": "recover-start",
+            "at": 509
+          },
+          {
+            "id": "recover-end",
+            "at": 813
+          }
+        ]
+      },
+      "flight": {
+        "motif": "rime",
+        "colors": [
+          "#62cfff",
+          "#ffdacb"
+        ],
+        "hitMode": "simultaneous",
+        "releaseMs": 178,
+        "recoverMs": 509,
+        "targetMode": "enemy",
+        "row": null,
+        "diagonal": false,
+        "support": false,
+        "subtitle": "进步横送冰刀，刃过肩下，晶渣顺势跌落",
+        "tuning": {
+          "chargeMs": 178,
+          "travelMs": 331,
+          "recoveryMs": 304,
+          "scale": 1,
+          "shake": 0,
+          "flash": 0.12,
+          "cutin": false,
+          "particleScale": 0.78
+        }
       }
     }
   ]

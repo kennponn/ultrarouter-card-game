@@ -1,3 +1,7 @@
+function chipsRankSteps(item) {
+  const late = item.quality === 'origin' ? Math.max(0, item.rank - 15) : 0;
+  return item.rank - 1 + late * .5 + 2 * Math.floor(late / 5);
+}
 const CHIP_FAMILY_COLORS={nova:"#ed7848",bastion:"#50b59a",flux:"#71c8e8",edge:'#e56f5c',rift:'#d94e6a',melt:'#e8833a',aegis:'#4da886',regen:'#42b883',prism:'#5aa9c4',tempo:'#5c95e0',dash:'#4bb3d4',beacon:'#7c8ce8',quantum:'#c76ee8',phase:'#48c4b5',protocol:'#e6b44c'};
 const CHIP_BAND_NAMES={offense:'输出频段',guard:'守护频段',rhythm:'节奏频段'};
 function chipRules(){return Store.profile?.chips_v4;}
@@ -48,7 +52,7 @@ function chipSecondaryText(chip) {
  // Preview one item's active stats using the same inputs as chipItemBonus.
  const program = rules.programs[chip.program], values = {}, traits = [];
  const add = (stat, value) => { values[stat] = (values[stat] || 0) + value; };
- const budget = quality.budget + (chip.rank - 1) * quality.rank_budget;
+ const budget = quality.budget + chipsRankSteps(chip) * quality.rank_budget;
  for (const [stat, share] of Object.entries(program?.shares || {})) {
   add(stat, budget * share / 100 * rules.conversion[stat]);
  }
@@ -239,7 +243,8 @@ function chipWorkshopPanel(view,girl){
    <div class="art-card-block">
     <div class="art-sec-head"><h5>等级强化与升阶突破</h5><span class="art-pill-meta">每5阶固定底座 +${Math.round(100*(q.rank_flat??.1))}% · 经验 ${i.xp}/${chipXPNeed(i)||'满级'}</span></div>
     ${feedUI}
-    <div class="art-rank-wrap">
+    ${i.quality === 'origin' ? '<small class="art-note">16 阶起百分比词条每阶增量提高 50%，20 阶起每 5 阶额外增加 2 阶基础增量。</small>' : ''}
+        <div class="art-rank-wrap">
      ${chipRankCost(i)?`${artifactRankPicker('chips',i,chipRankCost(i))}<div class="ws-actions">${button('rank',`升至${i.rank+1}阶 · 同款副本${chipRankCost(i)}件`,!!artifactRankSelection('chips',i,chipRankCost(i)))}</div>`:'<p class="art-note">此品质或阶位不再继续升阶；星辉及以上高阶品质完整继承绯红阶段的阶位。</p>'}
     </div>
    </div>
@@ -516,8 +521,8 @@ async function chipAction(action){
   if(action==='choose')fields.choice=Array.from(document.querySelectorAll('[data-chip-module]')).map(s=>s.value).join(',');
   if(action==='ascend'){fields.materials=chipCopies(i,chipRules().ascend_copies[i.grade-6],true,'red');if(!fields.materials)return toast('同款未培养绯红副本不足');}
  }
- if(fields.materials&&(action!=='feed'||Object.keys(fields.materials).some(k=>chipIdentity(k)||typeof artifactIdentity==='function'&&artifactIdentity(k)))&&!confirmArtifactMaterials(fields.materials,action==='rank'?'升阶':action==='aggregate'?'聚合':action==='feed'?'吞噬升级':'升华'))return;
- if(['salvage','transcode','convert','cancel'].includes(action)&&!window.confirm({salvage:`确认分解 ${selected?chipName(selected):'所选芯片'} ×${fields.count||1}？`,transcode:'确认消耗码片转码？主频将清空，需要重新选择。',convert:'确认把所选旧芯片转换为新版？培养保留，底座和套装将按新版计算。',cancel:'确认放弃已保存的模块候选？费用不退。'}[action]))return;
+ if(fields.materials&&(action!=='feed'||Object.keys(fields.materials).some(k=>chipIdentity(k)||typeof artifactIdentity==='function'&&artifactIdentity(k)))&&!await confirmArtifactMaterials(fields.materials,action==='rank'?'升阶':action==='aggregate'?'聚合':action==='feed'?'吞噬升级':'升华'))return;
+ if(['salvage','transcode','convert','cancel'].includes(action)&&!await window.workshopConfirm({salvage:`确认分解 ${selected?chipName(selected):'所选芯片'} ×${fields.count||1}？`,transcode:'确认消耗码片转码？主频将清空，需要重新选择。',convert:'确认把所选旧芯片转换为新版？培养保留，底座和套装将按新版计算。',cancel:'确认放弃已保存的模块候选？费用不退。'}[action]))return;
  return chipMutate('chip4_'+action,fields);
 }
 const CHIP_BANDS={offense:'输出：破阵／燎星／裂隙／熔核',guard:'守护：壁垒／镇岳／再生／棱镜',rhythm:'节奏：流光／时隙／迅驰／信标'};

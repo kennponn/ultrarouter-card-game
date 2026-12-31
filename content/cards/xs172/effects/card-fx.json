@@ -94,5 +94,167 @@
         "y": 0.72
       }
     }
-  ]
+  ],
+  "batch10": {
+    "mode": "fxReview=10",
+    "script": "fx/batch10-action.js",
+    "art": {
+      "cells": [
+        [
+          6,
+          6,
+          372,
+          263
+        ],
+        [
+          390,
+          6,
+          372,
+          168
+        ],
+        [
+          774,
+          6,
+          372,
+          303
+        ],
+        [
+          6,
+          390,
+          372,
+          285
+        ],
+        [
+          390,
+          390,
+          372,
+          279
+        ],
+        [
+          774,
+          390,
+          372,
+          329
+        ],
+        [
+          6,
+          774,
+          372,
+          343
+        ]
+      ],
+      "tip": [
+        0.99328,
+        0.277567
+      ],
+      "materialFile": "assets/fx/custom/xs10-atlas.webp",
+      "poses": {
+        "windup": {
+          "file": "assets/fx/custom/xs10-windup.webp",
+          "width": 0.658626,
+          "height": 1.04,
+          "left": -0.408639,
+          "tip": [
+            0.150709,
+            -0.799069
+          ],
+          "grip": [
+            0.100709,
+            -0.779069
+          ]
+        },
+        "strike": {
+          "file": "assets/fx/custom/xs10-strike.webp",
+          "width": 0.841444,
+          "height": 1.031525,
+          "left": -0.497214,
+          "tip": [
+            0.200155,
+            -0.849919
+          ],
+          "grip": [
+            0.150155,
+            -0.829919
+          ]
+        },
+        "follow": {
+          "file": "assets/fx/custom/xs10-follow.webp",
+          "width": 0.720373,
+          "height": 1.001257,
+          "left": -0.451934,
+          "tip": [
+            0.140103,
+            -0.336577
+          ],
+          "grip": [
+            0.090103,
+            -0.316577
+          ]
+        }
+      },
+      "idle": "assets/fx/custom/xs10-idle.webp"
+    },
+    "actions": [
+      {
+        "key": "normal",
+        "skillName": "贝锦鲤·普攻",
+        "route": "scale",
+        "style": "xs172",
+        "direction": "湿鳞贴水擦过，薄边回闪。",
+        "releaseMs": 136,
+        "hitTimes": [
+          362
+        ],
+        "optionalFollow": false,
+        "baseDuration": 693,
+        "materialFile": "assets/fx/custom/xs10-atlas.webp",
+        "target": "enemy",
+        "diagonal": false,
+        "statusOnly": false,
+        "support": false,
+        "rule": "one p100",
+        "label": "常规单体"
+      },
+      {
+        "key": "skill",
+        "skillName": "看活扣",
+        "route": "knot",
+        "style": "xs172",
+        "direction": "鱼线越过肩头，兜回腕侧，活扣吃紧才带起浪花。",
+        "releaseMs": 238,
+        "hitTimes": [
+          662
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1165,
+        "materialFile": "assets/fx/custom/xs10-atlas.webp",
+        "target": "enemy",
+        "diagonal": false,
+        "statusOnly": false,
+        "support": false,
+        "rule": "highAtk p175 bleed",
+        "label": "一名确有束缚或活线牵住的敌方本体"
+      },
+      {
+        "key": "xs172-skill-2",
+        "skillName": "着红",
+        "route": "koi",
+        "style": "xs172",
+        "direction": "绯鲤沉入暗潮，潜游贴底后甩尾跃向一列，金线瞬间拽直，浪头沿背鳍翻过。",
+        "releaseMs": 372,
+        "hitTimes": [
+          998
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1691,
+        "materialFile": "assets/fx/custom/xs10-atlas.webp",
+        "target": "column",
+        "diagonal": false,
+        "statusOnly": false,
+        "support": false,
+        "rule": "col p225 bleed pierce25",
+        "label": "原活扣仍在的敌方"
+      }
+    ]
+  }
 }

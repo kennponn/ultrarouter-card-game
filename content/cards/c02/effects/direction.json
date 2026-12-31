@@ -18,7 +18,7 @@
     "skill": {
       "skillKey": "skill",
       "skillName": "丰收祝福",
-      "skillText": "治疗全队（80%攻击），并提升本次副本材料掉落",
+      "skillText": "治疗全队（80%物攻），并提升本次副本材料掉落",
       "mood": "calm",
       "visualDirection": "翡翠麦穗与暖金祝福光幕拂过全队，温柔绿辉涌动恢复全员生命",
       "durationMs": 2800,
@@ -32,5 +32,242 @@
     "assets/fx/custom/cast-seal.png",
     "assets/fx/custom/skill-impact.png"
   ],
-  "status": "delivered"
+  "status": "delivered",
+  "review22": {
+    "batch": "xs-fx-batch22",
+    "cardId": "c02",
+    "name": "小满",
+    "standingPose": "assets/fx/custom/c22-idle.webp",
+    "palette": [
+      "#a5dc49",
+      "#fff2ae",
+      "#1b3026"
+    ],
+    "base": {
+      "atk": 120,
+      "spAtk": 99
+    },
+    "actions": [
+      {
+        "skillKey": "normal",
+        "name": "篮击",
+        "text": "对单体造成100%物攻伤害",
+        "channel": "atk",
+        "target": "enemy",
+        "route": "wicker",
+        "sourceType": "melee",
+        "releaseMs": 212,
+        "hitMs": 494,
+        "recoveryMs": 443,
+        "contact": 0.42,
+        "direction": "柳篮不脱手。胯先拧，硬编的外壁撞实，籽粒抛高后才掉回篮中。",
+        "baseDuration": 937,
+        "markers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 212
+          },
+          {
+            "id": "hit-01",
+            "at": 494
+          },
+          {
+            "id": "recover-start",
+            "at": 584
+          },
+          {
+            "id": "recover-end",
+            "at": 937
+          }
+        ],
+        "videoStartSeconds": 0
+      },
+      {
+        "skillKey": "skill",
+        "name": "丰收祝福",
+        "text": "治疗全队（80%物攻），并提升本次副本材料掉落",
+        "channel": "atk",
+        "target": "team",
+        "route": "harvest",
+        "sourceType": "ground",
+        "releaseMs": 728,
+        "hitMs": 1850,
+        "recoveryMs": 1350,
+        "contact": 0.27,
+        "direction": "铃口朝下，风把梯田压弯。一粒豆从每双鞋旁顶开土皮，根须先攥住地面，两片子叶再把谷穗托起来。",
+        "baseDuration": 3200,
+        "markers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 728
+          },
+          {
+            "id": "hit-01",
+            "at": 1850
+          },
+          {
+            "id": "recover-start",
+            "at": 1940
+          },
+          {
+            "id": "recover-end",
+            "at": 3200
+          }
+        ],
+        "videoStartSeconds": 1
+      }
+    ],
+    "material": "assets/fx/custom/c22-atlas.webp",
+    "poses": {
+      "windup": {
+        "file": "assets/fx/custom/c22-windup.webp",
+        "width": 0.34847,
+        "height": 1.01382,
+        "left": -0.177878,
+        "tip": [
+          0.13308,
+          -0.650158
+        ],
+        "grip": [
+          0.08008,
+          -0.640158
+        ]
+      },
+      "strike": {
+        "file": "assets/fx/custom/c22-strike.webp",
+        "width": 0.794669,
+        "height": 0.992103,
+        "left": -0.44307,
+        "tip": [
+          0.317048,
+          -0.765656
+        ],
+        "grip": [
+          0.264048,
+          -0.755656
+        ]
+      },
+      "follow": {
+        "file": "assets/fx/custom/c22-follow.webp",
+        "width": 0.670286,
+        "height": 1.000987,
+        "left": -0.308026,
+        "tip": [
+          0.328697,
+          -0.713337
+        ],
+        "grip": [
+          0.275697,
+          -0.703337
+        ]
+      }
+    },
+    "anchors": {
+      "idle": {
+        "crop": [
+          436,
+          1013
+        ],
+        "foot": [
+          218,
+          1012
+        ]
+      },
+      "windup": {
+        "crop": [
+          353,
+          1027
+        ],
+        "foot": [
+          181,
+          1026
+        ],
+        "tip": [
+          315,
+          338
+        ],
+        "pivot": 180
+      },
+      "strike": {
+        "crop": [
+          805,
+          1005
+        ],
+        "foot": [
+          459,
+          1004
+        ],
+        "tip": [
+          770,
+          199
+        ],
+        "pivot": 449
+      },
+      "follow": {
+        "crop": [
+          679,
+          1014
+        ],
+        "foot": [
+          306,
+          1013
+        ],
+        "tip": [
+          645,
+          261
+        ],
+        "pivot": 312
+      }
+    },
+    "cells": [
+      [
+        8,
+        8,
+        496,
+        266
+      ],
+      [
+        520,
+        8,
+        496,
+        492
+      ],
+      [
+        8,
+        520,
+        496,
+        255
+      ],
+      [
+        520,
+        520,
+        496,
+        397
+      ]
+    ],
+    "depthLayers": [
+      "远景",
+      "主体",
+      "接触",
+      "余势"
+    ],
+    "audio": {
+      "bgm": false,
+      "voice": false,
+      "combatSfx": "shared"
+    },
+    "sources": [
+      "content/cards/c02/assets/fx/custom/c22-poses.png",
+      "content/cards/c02/assets/fx/custom/c22-plate.png"
+    ],
+    "status": "review"
+  }
 }

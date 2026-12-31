@@ -19,6 +19,31 @@ func trainingTestIntent(action, choice string) GachaActionIntent {
 	return intent
 }
 
+func TestBreakthroughPack90ExactlyFundsRedPlusFive(t *testing.T) {
+	state := battleTestState([]string{"c01"}, 90, gachaInitialStars(gachaGirl("c01")))
+	state.Gold = 1_000_000 * gachaGoldUnit
+	id, count := gachaBreakthroughPack90, 1
+	state.Mats = map[string]int{id: count}
+	in := GachaActionIntent{Action: "use_breakthrough_pack", ItemID: &id, Count: &count, RequestID: uuid.NewString()}
+	require.NoError(t, ValidateGachaAction(in))
+	require.NoError(t, applyGachaMarketIntent(state, in, &GachaActionResult{}, time.Now()))
+	require.Equal(t, map[string]int{
+		id: 0, "training_ink": 5916, "break_seal": 135,
+		"break_blue_crystal": 72, "break_blue_leaf": 72, "break_blue_core": 48, "break_blue_sigil": 48,
+		"break_purple_crystal": 24, "break_purple_leaf": 24, "break_purple_core": 16, "break_purple_sigil": 16,
+	}, state.Mats)
+	require.ErrorIs(t, applyGachaMarketIntent(state, in, &GachaActionResult{}, time.Now()), ErrGachaFunds)
+	for range 29 {
+		require.NoError(t, applyGachaTrainingAction(state, trainingTestIntent("card_breakthrough", ""), &GachaActionResult{}))
+	}
+	require.Equal(t, 6, state.Girls["c01"].Training.Grade)
+	require.Equal(t, 5, state.Girls["c01"].Training.Plus)
+	for key, amount := range state.Mats {
+		require.Zero(t, amount, key)
+	}
+	require.ErrorIs(t, applyGachaTrainingAction(state, trainingTestIntent("card_breakthrough", ""), &GachaActionResult{}), ErrGachaCultivationLocked)
+}
+
 func TestGachaTrainingAllGradeStepsAndNoPartialSpending(t *testing.T) {
 	state := battleTestState([]string{"c01"}, 60, 12)
 	state.Gold = 1_000_000 * gachaGoldUnit

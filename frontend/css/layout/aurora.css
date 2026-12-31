@@ -70,19 +70,30 @@ body #app :is(#navbar,#page-home,#game-directory,#topbar) [data-unavailable],bod
 #app #page-home #event-shelf.single-row #event-drawer{width:100%;right:0;padding:0}
 #app #page-home #event-shelf.single-row .sun-frame{max-width:50%}
 #app #game-directory .quick-launcher-grid{grid-template-columns:repeat(auto-fit,minmax(21%,1fr))}
-#voyage-tutorial{position:fixed;inset:0;pointer-events:none;z-index:2147483000;color:#fff5d8;font:15px/1.55 'Microsoft Yahei',sans-serif}
-#voyage-tutorial .guide-ring{position:absolute;border:2px solid #ffe19a;box-shadow:0 0 0 200vmax #01091bc7,0 0 18px #ffe19a,inset 0 0 12px #ffcf6f;border-radius:12px}
-#voyage-tutorial .guide-ring:after{position:absolute;content:'✦';color:#fff7ba;right:-12px;top:-21px;font-size:32px;text-shadow:0 0 8px orange;animation:guidePulse 1.1s infinite alternate}
-#voyage-tutorial article{position:absolute;width:min(320px,85vw);background:linear-gradient(120deg,#203f63,#121e37);border:3px double #ffdaa3;border-radius:11px;box-shadow:0 10px 30px #0008,inset 0 0 24px #47779566;padding:14px 18px}
-#voyage-tutorial small{display:block;color:#98e3ff;font-size:12px;letter-spacing:.1em}#voyage-tutorial b{font:700 22px/1.65 SimSun,serif;color:#ffe19a}#voyage-tutorial p{margin:0;font:inherit}#voyage-tutorial button{pointer-events:auto;color:#fff4d8;background:#26537e;border:1px solid #efd18f;padding:7px 20px;margin-top:8px;border-radius:6px}
+:is(#voyage-tutorial,#unlock-guide.is-forced){position:fixed;inset:0;pointer-events:none;z-index:2147483000;color:#fff5d8;font:15px/1.55 'Microsoft Yahei',sans-serif}
+:is(#voyage-tutorial,#unlock-guide.is-forced) .guide-ring{position:absolute;border:2px solid #ffe19a;box-shadow:0 0 0 200vmax #01091bc7,0 0 18px #ffe19a,inset 0 0 12px #ffcf6f;border-radius:12px}
+:is(#voyage-tutorial,#unlock-guide.is-forced) .guide-ring:after{position:absolute;content:'✦';color:#fff7ba;right:-12px;top:-21px;font-size:32px;text-shadow:0 0 8px orange;animation:guidePulse 1.1s infinite alternate}
+:is(#voyage-tutorial,#unlock-guide.is-forced) article{position:absolute;width:min(320px,85vw);background:linear-gradient(120deg,#203f63,#121e37);border:3px double #ffdaa3;border-radius:11px;box-shadow:0 10px 30px #0008,inset 0 0 24px #47779566;padding:14px 18px}
+:is(#voyage-tutorial,#unlock-guide.is-forced) small{display:block;color:#98e3ff;font-size:12px;letter-spacing:.1em}:is(#voyage-tutorial,#unlock-guide.is-forced) b{font:700 22px/1.65 SimSun,serif;color:#ffe19a}:is(#voyage-tutorial,#unlock-guide.is-forced) p{margin:0;font:inherit}:is(#voyage-tutorial,#unlock-guide.is-forced) button{pointer-events:auto;color:#fff4d8;background:#26537e;border:1px solid #efd18f;padding:7px 20px;margin-top:8px;border-radius:6px}
 @keyframes guidePulse{to{transform:scale(.7);filter:brightness(1.45)}}
-@media(prefers-reduced-motion:reduce){#voyage-tutorial .guide-ring:after,#event-drawer,#game-directory{animation:none!important}}
+@media(prefers-reduced-motion:reduce){:is(#voyage-tutorial,#unlock-guide.is-forced) .guide-ring:after,#event-drawer,#game-directory{animation:none!important}}
 
 #app #page-home .harbor-reminders:after{display:none}#app #page-home #home-tools:has(button:only-of-type),#app #page-home #home-tools:not(:has(button:not([data-unavailable])~button:not([data-unavailable]))){justify-content:flex-start}#app #page-home #home-tools:not(:has(button:not([data-unavailable])~button:not([data-unavailable]))):before{bottom:80%}#app #page-home #home-tools:not(:has(button:not([data-unavailable])~button:not([data-unavailable]))):after{bottom:70%}
 body[data-page=page-home] #app #topbar .res-stamina-pill{flex:1.12!important}body[data-page=page-home] #app #topbar #res-stamina{font-size:1.26vw;letter-spacing:-.03em}
 @media(orientation:portrait){body[data-page=page-home] #app #topbar #res-stamina{font-size:2.2vw}}
 
-#unlock-guide {
+#unlock-guide:not(.is-forced) .guide-ring { display: none; }
+#unlock-guide.is-forced .unlock-actions {
+  position: absolute;
+  left: 50%;
+  top: 65%;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+  margin: 0;
+}
+#unlock-guide.is-forced .unlock-actions button { margin: 0; }
+#unlock-guide.is-forced article { box-sizing: border-box; }
+#unlock-guide:not(.is-forced) {
   position: fixed;
   z-index: 1700;
   inset: auto max(12px, env(safe-area-inset-right)) max(76px, calc(env(safe-area-inset-bottom) + 64px)) auto;

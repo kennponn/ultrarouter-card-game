@@ -5,7 +5,7 @@
   "element": "time",
   "role": "support",
   "batch": 3,
-  "mechanic": "阵位⑤时间刻痕快照与轮末回溯净化 · 留一息时光盾",
+  "mechanic": "⑤位登记刻痕，轮末回溯由状态系统处理，无伤害 / 治疗最低生命友方 220% 特攻，带刻痕再给 80% 特攻盾",
   "subPalette": {
     "key": "time_chrono_bronze",
     "label": "刻漏青铜",
@@ -22,12 +22,95 @@
       "skillText": "站⑤时记录1名队友当前生命和已有减益，形成刻痕至下轮末，同队仅1份。下一次轮末可消费刻痕，移除记录后新增的至多2个减益；同列前排有守护时再恢复到记录生命，最多回复目标最大生命30%且不超过本人240%特攻。只算治疗、受禁疗限制，不能复活。",
       "mood": "calm",
       "branchTag": "skill-calm",
-      "visualDirection": "战场泛起古铜翠青时间滞止微光，旋转刻漏罗盘与流金时沙悬停半空，为友方铭刻澄亮时光刻痕",
-      "durationMs": 2500,
+      "visualDirection": "逆行铜刻盘包住一滴悬沙，记录后静止",
+      "durationMs": 2800,
       "hitTimes": [
+        1400
+      ],
+      "scope": "targets",
+      "visualMaterial": "patinated bronze, celadon enamel and luminous gold sand",
+      "mechanicResult": "⑤位登记刻痕，轮末回溯由状态系统处理，无伤害",
+      "motif": "clock",
+      "hitMode": "simultaneous",
+      "baseDuration": 2800,
+      "releaseMs": 810,
+      "recoverMs": 1580,
+      "sourcePrefix": "skill-xs02",
+      "oldDuration": 2500,
+      "oldHits": [
         1240
       ],
-      "scope": "targets"
+      "oldManifestDuration": 900,
+      "sampleTargets": [],
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 810
+        },
+        {
+          "id": "hit-01",
+          "at": 1400
+        },
+        {
+          "id": "recover-start",
+          "at": 1580
+        },
+        {
+          "id": "recover-end",
+          "at": 2800
+        }
+      ],
+      "storyboard": [
+        "an incomplete crescent of antique water-clock escapement with a hanging droplet",
+        "逆行铜刻盘包住一滴悬沙，记录后静止",
+        "a droplet of time arrested in a jade bronze escapement, sand climbing upward",
+        "主体碎解，余迹按材质离场，最后一帧退至透明"
+      ],
+      "sourceFrames": [
+        "assets/fx/custom/skill-xs02-cast.png",
+        "assets/fx/custom/skill-xs02-impact.png",
+        "assets/fx/custom/skill-xs02-recover.png",
+        "assets/fx/custom/skill-xs02-travel.png"
+      ],
+      "peakFrames": [
+        12
+      ],
+      "actionTrack": {
+        "source": "card-fx.json#skill/action",
+        "direction": "合掌停沙，刻针锁在本轮新登记刻痕处",
+        "releaseMs": 209,
+        "hitTimes": [
+          584
+        ],
+        "durationMs": 1104,
+        "materialFile": "assets/fx/custom/xs02-materials.webp",
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 209
+          },
+          {
+            "id": "hit-01",
+            "at": 584
+          },
+          {
+            "id": "recover-start",
+            "at": 674
+          },
+          {
+            "id": "recover-end",
+            "at": 1104
+          }
+        ]
+      }
     },
     "ultimate": {
       "skillKey": "xs203-skill-2",
@@ -35,18 +118,169 @@
       "skillText": "治疗1名友方220%特攻；若该人持刻痕则再给80%特攻盾1轮，不改变记录值或延长刻痕。",
       "mood": "calm",
       "branchTag": "xs203-skill-2-calm",
-      "visualDirection": "巨型青铜水运刻漏虚影逆向旋转，金色时沙倒流环绕友方凝成剔透时光护壁，将伤势与流逝定格复原",
-      "durationMs": 3400,
+      "visualDirection": "逆流沙线穿过刻漏，重合时漾开暖光",
+      "durationMs": 5000,
       "hitTimes": [
+        2422
+      ],
+      "scope": "targets",
+      "visualMaterial": "patinated bronze, celadon enamel and luminous gold sand",
+      "mechanicResult": "治疗最低生命友方 220% 特攻，带刻痕再给 80% 特攻盾",
+      "motif": "clock",
+      "hitMode": "simultaneous",
+      "baseDuration": 5000,
+      "releaseMs": 1220,
+      "recoverMs": 3022,
+      "sourcePrefix": "ult-xs02",
+      "oldDuration": 3400,
+      "oldHits": [
         1720
       ],
-      "scope": "targets"
+      "oldManifestDuration": 900,
+      "sampleTargets": [
+        "a1"
+      ],
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 1220
+        },
+        {
+          "id": "hit-01",
+          "at": 2422
+        },
+        {
+          "id": "recover-start",
+          "at": 3022
+        },
+        {
+          "id": "recover-end",
+          "at": 5000
+        }
+      ],
+      "storyboard": [
+        "a delicate bronze hourglass cage twisted into an open infinity loop",
+        "逆流沙线穿过刻漏，重合时漾开暖光",
+        "gold sand surging upward through a broken turquoise hourglass, two reversed curved bronze wings catching starlight, soft restorative halo",
+        "主体碎解，余迹按材质离场，最后一帧退至透明"
+      ],
+      "sourceFrames": [
+        "assets/fx/custom/ult-xs02-cast.png",
+        "assets/fx/custom/ult-xs02-impact.png",
+        "assets/fx/custom/ult-xs02-recover.png",
+        "assets/fx/custom/ult-xs02-travel.png"
+      ],
+      "peakFrames": [
+        31
+      ],
+      "actionTrack": {
+        "source": "card-fx.json#xs203-skill-2/action",
+        "direction": "翻转细颈漏，沙粒逆流，刻针在受疗者处归位",
+        "releaseMs": 240,
+        "hitTimes": [
+          740
+        ],
+        "durationMs": 1395,
+        "materialFile": "assets/fx/custom/xs02-materials.webp",
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 240
+          },
+          {
+            "id": "hit-01",
+            "at": 740
+          },
+          {
+            "id": "recover-start",
+            "at": 830
+          },
+          {
+            "id": "recover-end",
+            "at": 1395
+          }
+        ]
+      }
+    },
+    "normal": {
+      "skillKey": "normal",
+      "skillName": "计漏·普攻",
+      "visualDirection": "腕上刻针翻出，点刺后散沙",
+      "hitTimes": [
+        432
+      ],
+      "releaseMs": 162,
+      "baseDuration": 784,
+      "actionTrack": {
+        "source": "card-fx.json#normal/action",
+        "direction": "腕上刻针翻出，点刺后散沙",
+        "releaseMs": 162,
+        "hitTimes": [
+          432
+        ],
+        "durationMs": 784,
+        "materialFile": "assets/fx/custom/xs02-materials.webp",
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 162
+          },
+          {
+            "id": "hit-01",
+            "at": 432
+          },
+          {
+            "id": "recover-start",
+            "at": 522
+          },
+          {
+            "id": "recover-end",
+            "at": 784
+          }
+        ]
+      }
     }
   },
   "assets": [
-    "assets/fx/custom/cast-seal.png",
-    "assets/fx/custom/skill-impact.png",
-    "assets/fx/custom/ult-impact.png"
+    "assets/fx/custom/skill-xs02-cast.png",
+    "assets/fx/custom/skill-xs02-impact.png",
+    "assets/fx/custom/skill-xs02-recover.png",
+    "assets/fx/custom/skill-xs02-travel.png",
+    "assets/fx/custom/ult-xs02-cast.png",
+    "assets/fx/custom/ult-xs02-impact.png",
+    "assets/fx/custom/ult-xs02-recover.png",
+    "assets/fx/custom/ult-xs02-travel.png",
+    "assets/fx/custom/xs02-plate.png",
+    "assets/fx/custom/xs02-materials.webp",
+    "assets/battle/windup.webp",
+    "assets/battle/strike.webp",
+    "assets/battle/follow.webp"
   ],
-  "status": "in_progress"
+  "status": "review",
+  "reconstructionBatch": "xs-fx-batch02",
+  "forbidden": [
+    "人物及身体",
+    "敌人",
+    "战场",
+    "黑白底",
+    "文字和水印",
+    "边框和网格",
+    "遮挡信息条",
+    "伪造命中或永久状态"
+  ],
+  "sampleFps": 60,
+  "activePresentation": "action",
+  "fallbackPresentation": "sheet (skill / ultimate only)"
 }

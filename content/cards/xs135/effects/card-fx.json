@@ -1,52 +1,582 @@
 {
   "cardId": "xs135",
   "batch": 7,
+  "reconstructionBatch": "xs-fx-batch04",
   "entries": [
+    {
+      "name": "祝野杏",
+      "skillKey": "normal",
+      "skillName": "祝野杏·普攻",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "action",
+      "slug": "xs135-normal-default-xs04",
+      "palette": {
+        "primary": "#ff593e",
+        "accent": "#ffd681",
+        "tone": "#451128",
+        "vignette": "#451128"
+      },
+      "baseDuration": 717,
+      "hitTimes": [
+        378
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "layer": "both",
+      "blend": "normal",
+      "sizeFactor": 0.7,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.47
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 150
+        },
+        {
+          "id": "hit-01",
+          "at": 378
+        },
+        {
+          "id": "recover-start",
+          "at": 468
+        },
+        {
+          "id": "recover-end",
+          "at": 717
+        }
+      ],
+      "reconstructionBatch": "xs-fx-batch04",
+      "sourceFrames": [
+        "assets/fx/custom/xs04-plate.png",
+        "assets/fx/custom/xs04-figures-v2.png"
+      ],
+      "flight": {
+        "motif": "apricotFire",
+        "colors": [
+          "#ff593e",
+          "#ffd681"
+        ],
+        "hitMode": "simultaneous",
+        "releaseMs": 150,
+        "recoverMs": 468,
+        "support": false,
+        "subtitle": "肋下收拳，直拳前送，火舌越过拳锋。",
+        "targetMode": "single",
+        "row": null,
+        "tuning": {
+          "chargeMs": 150,
+          "travelMs": 318,
+          "recoveryMs": 249,
+          "scale": 1,
+          "shake": 0,
+          "flash": 0,
+          "cutin": false,
+          "particleScale": 0.72
+        }
+      },
+      "action": {
+        "cardId": "xs135",
+        "style": "apricotFire",
+        "route": "jab",
+        "normal": true,
+        "ultimate": false,
+        "releaseMs": 150,
+        "hitTimes": [
+          378
+        ],
+        "recoveryMs": 339,
+        "mode": "simultaneous",
+        "uniqueTargets": false,
+        "sky": false,
+        "force": 0.65,
+        "stride": 0.09,
+        "lift": 0.022,
+        "approach": "cast",
+        "ink": "#451128",
+        "sound": "forge",
+        "impactShake": false,
+        "motion": {
+          "ink": "#451128",
+          "contact": 0.48
+        },
+        "direction": "肋下收拳，直拳前送，火舌越过拳锋。",
+        "materialFile": "assets/fx/custom/xs04-atlas.webp",
+        "anchors": [
+          [
+            0.98537,
+            0.52
+          ],
+          [
+            0.5,
+            0.49021
+          ],
+          [
+            0.52642,
+            0.98005
+          ],
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.91088,
+            0.49583
+          ],
+          [
+            0.5,
+            0.5
+          ]
+        ],
+        "cells": [
+          [
+            4,
+            4,
+            376,
+            275
+          ],
+          [
+            388,
+            4,
+            303,
+            376
+          ],
+          [
+            4,
+            388,
+            246,
+            376
+          ],
+          [
+            388,
+            388,
+            376,
+            348
+          ],
+          [
+            4,
+            772,
+            331,
+            120
+          ],
+          [
+            388,
+            772,
+            333,
+            120
+          ]
+        ],
+        "edges": [
+          [
+            0.30718,
+            0.98,
+            0.98537,
+            0.52
+          ],
+          [
+            0.56271,
+            0.98271,
+            0.97855,
+            0.32846
+          ],
+          [
+            0.52642,
+            0.98005,
+            0.97764,
+            0.50266
+          ],
+          [
+            0.66755,
+            0.97845,
+            0.98537,
+            0.47845
+          ],
+          [
+            0.58761,
+            0.82917,
+            0.91088,
+            0.49583
+          ],
+          [
+            0.64114,
+            0.80417,
+            0.91141,
+            0.42917
+          ]
+        ],
+        "poses": {
+          "windup": {
+            "width": 0.416571,
+            "height": 0.929466,
+            "left": -0.205377,
+            "sole": [
+              -0.163447,
+              -0.012967
+            ],
+            "grip": [
+              0.074918,
+              -0.59754
+            ],
+            "tip": [
+              0.088536,
+              -0.604354
+            ],
+            "file": "assets/fx/custom/xs04-windup.webp"
+          },
+          "strike": {
+            "width": 0.557517,
+            "height": 0.912945,
+            "left": -0.221863,
+            "sole": [
+              -0.16345,
+              -0.011313
+            ],
+            "grip": [
+              0.292855,
+              -0.762732
+            ],
+            "tip": [
+              0.31555,
+              -0.763859
+            ],
+            "file": "assets/fx/custom/xs04-strike.webp"
+          },
+          "follow": {
+            "width": 0.475017,
+            "height": 0.953169,
+            "left": -0.244106,
+            "sole": [
+              -0.163456,
+              -0.0134
+            ],
+            "grip": [
+              0.182747,
+              -0.884006
+            ],
+            "tip": [
+              0.192968,
+              -0.938489
+            ],
+            "file": "assets/fx/custom/xs04-follow.webp"
+          }
+        },
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 150
+          },
+          {
+            "id": "hit-01",
+            "at": 378
+          },
+          {
+            "id": "recover-start",
+            "at": 468
+          },
+          {
+            "id": "recover-end",
+            "at": 717
+          }
+        ]
+      }
+    },
     {
       "name": "祝野杏",
       "skillKey": "skill",
       "skillName": "双灯拳·押火",
       "variant": "default",
       "defaultVariant": true,
-      "mode": "sheet",
-      "slug": "xs135-skill-default",
-      "file": "assets/fx/sequence-v2/skill-batch07.png",
-      "columns": 6,
-      "rows": 4,
-      "frames": 24,
-      "mood": "fury",
-      "subPalette": "r5_fire_apricot_lamp",
+      "mode": "action",
+      "slug": "xs135-skill-default-xs04",
       "palette": {
-        "primary": "#FF6F3C",
-        "accent": "#FFF0B3",
-        "tone": "#301912",
-        "vignette": "#73321C"
+        "primary": "#ff593e",
+        "accent": "#ffd681",
+        "tone": "#451128",
+        "vignette": "#451128"
       },
-      "env": {
-        "theme": "cool_ember",
-        "tone": "#301912",
-        "vignette": "#73321C",
-        "rim": "#FF9C75",
-        "accent": "#FFF0B3",
-        "intensity": 0.85,
-        "motes": 24,
-        "groundPool": true,
-        "shatterOnUlt": false,
-        "hitStopOnUlt": false
-      },
-      "baseDuration": 2440,
+      "baseDuration": 1111,
       "hitTimes": [
-        1200
+        612
       ],
       "playbackRate": 1,
       "scope": "targets",
-      "sizeFactor": 0.72,
       "layer": "both",
       "blend": "normal",
+      "sizeFactor": 0.7,
       "anchor": {
         "x": 0.5,
-        "y": 0.72
-      }
+        "y": 0.47
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 232
+        },
+        {
+          "id": "hit-01",
+          "at": 612
+        },
+        {
+          "id": "recover-start",
+          "at": 702
+        },
+        {
+          "id": "recover-end",
+          "at": 1111
+        }
+      ],
+      "reconstructionBatch": "xs-fx-batch04",
+      "sourceFrames": [
+        "assets/fx/custom/xs04-plate.png",
+        "assets/fx/custom/xs04-figures-v2.png"
+      ],
+      "flight": {
+        "motif": "apricotFire",
+        "colors": [
+          "#ff593e",
+          "#ffd681"
+        ],
+        "hitMode": "simultaneous",
+        "releaseMs": 232,
+        "recoverMs": 702,
+        "support": false,
+        "subtitle": "肩先送出，双灯一高一低错开，拳焰沿前排贯穿，火瓣逆势上翻。",
+        "targetMode": "row",
+        "row": "front",
+        "tuning": {
+          "chargeMs": 232,
+          "travelMs": 470,
+          "recoveryMs": 409,
+          "scale": 1,
+          "shake": 0,
+          "flash": 0,
+          "cutin": false,
+          "particleScale": 0.72
+        }
+      },
+      "action": {
+        "cardId": "xs135",
+        "style": "apricotFire",
+        "route": "furnace",
+        "normal": false,
+        "ultimate": false,
+        "releaseMs": 232,
+        "hitTimes": [
+          612
+        ],
+        "recoveryMs": 499,
+        "mode": "simultaneous",
+        "uniqueTargets": false,
+        "sky": false,
+        "force": 0.87,
+        "stride": 0.09,
+        "lift": 0.022,
+        "approach": "cast",
+        "ink": "#451128",
+        "sound": "forge",
+        "impactShake": false,
+        "motion": {
+          "ink": "#451128",
+          "contact": 0.47
+        },
+        "direction": "肩先送出，双灯一高一低错开，拳焰沿前排贯穿，火瓣逆势上翻。",
+        "materialFile": "assets/fx/custom/xs04-atlas.webp",
+        "anchors": [
+          [
+            0.98537,
+            0.52
+          ],
+          [
+            0.5,
+            0.49021
+          ],
+          [
+            0.52642,
+            0.98005
+          ],
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.91088,
+            0.49583
+          ],
+          [
+            0.5,
+            0.5
+          ]
+        ],
+        "cells": [
+          [
+            4,
+            4,
+            376,
+            275
+          ],
+          [
+            388,
+            4,
+            303,
+            376
+          ],
+          [
+            4,
+            388,
+            246,
+            376
+          ],
+          [
+            388,
+            388,
+            376,
+            348
+          ],
+          [
+            4,
+            772,
+            331,
+            120
+          ],
+          [
+            388,
+            772,
+            333,
+            120
+          ]
+        ],
+        "edges": [
+          [
+            0.30718,
+            0.98,
+            0.98537,
+            0.52
+          ],
+          [
+            0.56271,
+            0.98271,
+            0.97855,
+            0.32846
+          ],
+          [
+            0.52642,
+            0.98005,
+            0.97764,
+            0.50266
+          ],
+          [
+            0.66755,
+            0.97845,
+            0.98537,
+            0.47845
+          ],
+          [
+            0.58761,
+            0.82917,
+            0.91088,
+            0.49583
+          ],
+          [
+            0.64114,
+            0.80417,
+            0.91141,
+            0.42917
+          ]
+        ],
+        "poses": {
+          "windup": {
+            "width": 0.416571,
+            "height": 0.929466,
+            "left": -0.205377,
+            "sole": [
+              -0.163447,
+              -0.012967
+            ],
+            "grip": [
+              0.074918,
+              -0.59754
+            ],
+            "tip": [
+              0.088536,
+              -0.604354
+            ],
+            "file": "assets/fx/custom/xs04-windup.webp"
+          },
+          "strike": {
+            "width": 0.557517,
+            "height": 0.912945,
+            "left": -0.221863,
+            "sole": [
+              -0.16345,
+              -0.011313
+            ],
+            "grip": [
+              0.292855,
+              -0.762732
+            ],
+            "tip": [
+              0.31555,
+              -0.763859
+            ],
+            "file": "assets/fx/custom/xs04-strike.webp"
+          },
+          "follow": {
+            "width": 0.475017,
+            "height": 0.953169,
+            "left": -0.244106,
+            "sole": [
+              -0.163456,
+              -0.0134
+            ],
+            "grip": [
+              0.182747,
+              -0.884006
+            ],
+            "tip": [
+              0.192968,
+              -0.938489
+            ],
+            "file": "assets/fx/custom/xs04-follow.webp"
+          }
+        },
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 232
+          },
+          {
+            "id": "hit-01",
+            "at": 612
+          },
+          {
+            "id": "recover-start",
+            "at": 702
+          },
+          {
+            "id": "recover-end",
+            "at": 1111
+          }
+        ]
+      },
+      "legacyFile": "assets/fx/sequence-v2/skill-batch07.png"
     },
     {
       "name": "祝野杏",
@@ -54,45 +584,287 @@
       "skillName": "摘尽余烬",
       "variant": "default",
       "defaultVariant": true,
-      "mode": "sheet",
-      "slug": "xs135-ult-default",
-      "file": "assets/fx/sequence-v2/xs135-skill-2-batch07.png",
-      "columns": 8,
-      "rows": 8,
-      "frames": 64,
-      "mood": "rage",
-      "subPalette": "r5_fire_apricot_lamp",
+      "mode": "action",
+      "slug": "xs135-ultimate-default-xs04",
       "palette": {
-        "primary": "#FF6F3C",
-        "accent": "#FFF0B3",
-        "tone": "#301912",
-        "vignette": "#73321C"
+        "primary": "#ff593e",
+        "accent": "#ffd681",
+        "tone": "#451128",
+        "vignette": "#451128"
       },
-      "env": {
-        "theme": "cool_ember",
-        "tone": "#301912",
-        "vignette": "#73321C",
-        "rim": "#FF9C75",
-        "accent": "#FFF0B3",
-        "intensity": 1.12,
-        "motes": 38,
-        "groundPool": true,
-        "shatterOnUlt": true,
-        "hitStopOnUlt": true
-      },
-      "baseDuration": 3560,
+      "baseDuration": 1532,
       "hitTimes": [
-        1840
+        876
       ],
       "playbackRate": 1,
-      "scope": "shared",
-      "sizeFactor": 0.58,
+      "scope": "targets",
       "layer": "both",
       "blend": "normal",
+      "sizeFactor": 0.7,
       "anchor": {
         "x": 0.5,
-        "y": 0.72
-      }
+        "y": 0.47
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 341
+        },
+        {
+          "id": "hit-01",
+          "at": 876
+        },
+        {
+          "id": "recover-start",
+          "at": 966
+        },
+        {
+          "id": "recover-end",
+          "at": 1532
+        }
+      ],
+      "reconstructionBatch": "xs-fx-batch04",
+      "sourceFrames": [
+        "assets/fx/custom/xs04-plate.png",
+        "assets/fx/custom/xs04-figures-v2.png"
+      ],
+      "flight": {
+        "motif": "apricotFire",
+        "colors": [
+          "#ff593e",
+          "#ffd681"
+        ],
+        "hitMode": "simultaneous",
+        "releaseMs": 341,
+        "recoverMs": 966,
+        "support": false,
+        "subtitle": "拧腰翻掌，火穗从阵脚拔起，触发后焦红杏瓣从热焰中向上抽离。",
+        "targetMode": "allEnemies",
+        "row": null,
+        "tuning": {
+          "chargeMs": 341,
+          "travelMs": 625,
+          "recoveryMs": 566,
+          "scale": 1,
+          "shake": 0,
+          "flash": 0,
+          "cutin": false,
+          "particleScale": 0.72
+        }
+      },
+      "action": {
+        "cardId": "xs135",
+        "style": "apricotFire",
+        "route": "pluck",
+        "normal": false,
+        "ultimate": true,
+        "releaseMs": 341,
+        "hitTimes": [
+          876
+        ],
+        "recoveryMs": 656,
+        "mode": "simultaneous",
+        "uniqueTargets": false,
+        "sky": false,
+        "force": 1.09,
+        "stride": 0.09,
+        "lift": 0.022,
+        "approach": "cast",
+        "ink": "#451128",
+        "sound": "forge",
+        "impactShake": false,
+        "motion": {
+          "ink": "#451128",
+          "contact": 0.47
+        },
+        "direction": "拧腰翻掌，火穗从阵脚拔起，触发后焦红杏瓣从热焰中向上抽离。",
+        "materialFile": "assets/fx/custom/xs04-atlas.webp",
+        "anchors": [
+          [
+            0.98537,
+            0.52
+          ],
+          [
+            0.5,
+            0.49021
+          ],
+          [
+            0.52642,
+            0.98005
+          ],
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.91088,
+            0.49583
+          ],
+          [
+            0.5,
+            0.5
+          ]
+        ],
+        "cells": [
+          [
+            4,
+            4,
+            376,
+            275
+          ],
+          [
+            388,
+            4,
+            303,
+            376
+          ],
+          [
+            4,
+            388,
+            246,
+            376
+          ],
+          [
+            388,
+            388,
+            376,
+            348
+          ],
+          [
+            4,
+            772,
+            331,
+            120
+          ],
+          [
+            388,
+            772,
+            333,
+            120
+          ]
+        ],
+        "edges": [
+          [
+            0.30718,
+            0.98,
+            0.98537,
+            0.52
+          ],
+          [
+            0.56271,
+            0.98271,
+            0.97855,
+            0.32846
+          ],
+          [
+            0.52642,
+            0.98005,
+            0.97764,
+            0.50266
+          ],
+          [
+            0.66755,
+            0.97845,
+            0.98537,
+            0.47845
+          ],
+          [
+            0.58761,
+            0.82917,
+            0.91088,
+            0.49583
+          ],
+          [
+            0.64114,
+            0.80417,
+            0.91141,
+            0.42917
+          ]
+        ],
+        "poses": {
+          "windup": {
+            "width": 0.416571,
+            "height": 0.929466,
+            "left": -0.205377,
+            "sole": [
+              -0.163447,
+              -0.012967
+            ],
+            "grip": [
+              0.074918,
+              -0.59754
+            ],
+            "tip": [
+              0.088536,
+              -0.604354
+            ],
+            "file": "assets/fx/custom/xs04-windup.webp"
+          },
+          "strike": {
+            "width": 0.557517,
+            "height": 0.912945,
+            "left": -0.221863,
+            "sole": [
+              -0.16345,
+              -0.011313
+            ],
+            "grip": [
+              0.292855,
+              -0.762732
+            ],
+            "tip": [
+              0.31555,
+              -0.763859
+            ],
+            "file": "assets/fx/custom/xs04-strike.webp"
+          },
+          "follow": {
+            "width": 0.475017,
+            "height": 0.953169,
+            "left": -0.244106,
+            "sole": [
+              -0.163456,
+              -0.0134
+            ],
+            "grip": [
+              0.182747,
+              -0.884006
+            ],
+            "tip": [
+              0.192968,
+              -0.938489
+            ],
+            "file": "assets/fx/custom/xs04-follow.webp"
+          }
+        },
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 341
+          },
+          {
+            "id": "hit-01",
+            "at": 876
+          },
+          {
+            "id": "recover-start",
+            "at": 966
+          },
+          {
+            "id": "recover-end",
+            "at": 1532
+          }
+        ]
+      },
+      "legacyFile": "assets/fx/sequence-v2/xs135-skill-2-batch07.png"
     }
   ]
 }

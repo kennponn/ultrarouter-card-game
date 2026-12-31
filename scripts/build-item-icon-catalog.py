@@ -46,6 +46,7 @@ for key in ('purple_tri_choice', 'red_tri_choice', 'title_harbor_quartermaster',
     SPRITES[key] = {'sheet': 'standalone', 'cell': sum(s['sheet'] == 'standalone' for s in SPRITES.values()), 'path': f'assets/ui/items/{key}.png'}
 SPRITES['title_worldboss_slayer'] = {'sheet': 'standalone', 'cell': sum(s['sheet'] == 'standalone' for s in SPRITES.values()), 'path': 'assets/ui/world-boss/slayer-crown.webp'}
 SPRITES['frame_eclipse_slayer'] = {'sheet': 'standalone', 'cell': sum(s['sheet'] == 'standalone' for s in SPRITES.values()), 'path': 'assets/ui/world-boss/crest.webp'}
+SPRITES['breakthrough_pack_90'] = {'sheet': 'standalone', 'cell': sum(s['sheet'] == 'standalone' for s in SPRITES.values())}
 EXTRA = {
     'gold': ('金币', 'gold'), 'token': ('代币', 'blue'), 'stamina': ('体力', 'green'),
     'permits': ('招募券', 'gold'), 'guild_coin': ('公会币', 'gold'), 'marks': ('契约印', 'purple'),

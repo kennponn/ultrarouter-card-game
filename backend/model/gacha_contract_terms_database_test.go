@@ -14,43 +14,25 @@ func runGachaContractTermsMatrix(t *testing.T, now time.Time) {
 	// Signing scenarios run outside the explicit 00:00?04:00 grace window.
 	local := now.In(time.FixedZone("CST", 8*3600))
 	now = time.Date(local.Year(), local.Month(), local.Day(), 12, 0, 0, 0, local.Location())
-	t.Run("secondary_training_cas_and_contract_shop_replay", func(t *testing.T) {
+	t.Run("retired_secondary_training_and_contract_shop_replay", func(t *testing.T) {
 		user := gachaVeteran(t, now)
 		s := gachaState(t, user.Id, now)
 		id, branch, rank := "c01", "sweep", 0
 		s.Girls[id].Level, s.Girls[id].Star, s.Girls[id].Awakening, s.Girls[id].Branch = 60, 5, 3, "focus"
 		s.Progression.Marks = 500
 		seedGachaState(t, user.Id, s)
-		requests := make(chan model.GachaActionIntent, 2)
-		var group sync.WaitGroup
-		for range 2 {
-			group.Add(1)
-			go func() {
-				defer group.Done()
-				in := model.GachaActionIntent{RequestID: uuid.NewString(), Action: "secondary_train", GirlID: &id, Choice: &branch, Count: &rank}
-				if _, err := model.ApplyGachaAction(user.Id, in, now); err == nil {
-					requests <- in
-				}
-			}()
-		}
-		group.Wait()
-		close(requests)
-		require.Len(t, requests, 1)
-		in := <-requests
-		first, err := model.ApplyGachaAction(user.Id, in, now)
-		require.NoError(t, err)
-		again, err := model.ApplyGachaAction(user.Id, in, now)
-		require.NoError(t, err)
-		require.Equal(t, first, again)
-		require.Equal(t, 380, gachaState(t, user.Id, now).Progression.Marks)
+		in := model.GachaActionIntent{RequestID: uuid.NewString(), Action: "secondary_train", GirlID: &id, Choice: &branch, Count: &rank}
+		_, err := model.ApplyGachaAction(user.Id, in, now)
+		require.ErrorIs(t, err, model.ErrGachaCultivationLocked)
+		require.Equal(t, 500, gachaState(t, user.Id, now).Progression.Marks)
 		choice := "title"
 		buy := model.GachaActionIntent{RequestID: uuid.NewString(), Action: "contract_shop", Choice: &choice}
-		first, err = model.ApplyGachaAction(user.Id, buy, now)
+		first, err := model.ApplyGachaAction(user.Id, buy, now)
 		require.NoError(t, err)
-		again, err = model.ApplyGachaAction(user.Id, buy, now)
+		again, err := model.ApplyGachaAction(user.Id, buy, now)
 		require.NoError(t, err)
 		requireGachaWireEqual(t, first, again)
-		require.Equal(t, 230, gachaState(t, user.Id, now).Progression.Marks)
+		require.Equal(t, 350, gachaState(t, user.Id, now).Progression.Marks)
 	})
 	t.Run("contract_orders_free_reroll_serializes_and_replays", func(t *testing.T) {
 		user := gachaVeteran(t, now)

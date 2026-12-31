@@ -49,5 +49,83 @@
     "assets/fx/custom/skill-impact.png",
     "assets/fx/custom/ult-impact.png"
   ],
-  "status": "in_progress"
+  "status": "in_progress",
+  "batch09": {
+    "group": "重点演出",
+    "cardId": "xs093",
+    "name": "濮鳃娘",
+    "element": "water",
+    "role": "assault",
+    "rarity": "S",
+    "actions": [
+      {
+        "key": "normal",
+        "skillName": "濮鳃娘·普攻",
+        "route": "tooth",
+        "style": "xs093",
+        "direction": "利齿从水线下翻起，斜挑一点盐沫。",
+        "releaseMs": 137,
+        "hitTimes": [
+          399
+        ],
+        "optionalFollow": false,
+        "baseDuration": 747,
+        "materialFile": "assets/fx/custom/xs09-atlas.webp",
+        "target": "enemy",
+        "diagonal": false,
+        "statusOnly": false,
+        "support": false,
+        "rule": "one p100",
+        "label": "常规单体"
+      },
+      {
+        "key": "skill",
+        "skillName": "涌齿",
+        "route": "surge",
+        "style": "xs093",
+        "direction": "一道涌浪把齿刃送高，浪头过顶后才翻落。",
+        "releaseMs": 249,
+        "hitTimes": [
+          642
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1143,
+        "materialFile": "assets/fx/custom/xs09-atlas.webp",
+        "target": "enemy",
+        "diagonal": false,
+        "statusOnly": false,
+        "support": false,
+        "rule": "highHp p190",
+        "label": "当前生命最高敌人"
+      },
+      {
+        "key": "xs093-skill-2",
+        "skillName": "顺潮追",
+        "route": "redTide",
+        "style": "xs093",
+        "direction": "潮水先从脚下退尽，海颚一上一下夹住同一人。浪脊追过齿尖，绯沫迟落。",
+        "releaseMs": 378,
+        "hitTimes": [
+          1012
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1700,
+        "materialFile": "assets/fx/custom/xs09-atlas.webp",
+        "target": "enemy",
+        "diagonal": false,
+        "statusOnly": false,
+        "support": false,
+        "rule": "one p300",
+        "label": "常规单体"
+      }
+    ],
+    "spoken": "潮齿，顺潮追！",
+    "material": "surf",
+    "palette": {
+      "primary": "#3B9FD9",
+      "accent": "#FF6E82",
+      "tone": "#122638",
+      "vignette": "#33243D"
+    }
+  }
 }

@@ -48,5 +48,80 @@
     "assets/fx/custom/skill-impact.png",
     "assets/fx/custom/ult-impact.png"
   ],
-  "status": "in_progress"
+  "status": "in_progress",
+  "batch11": {
+    "group": "机制代表",
+    "cardId": "xs044",
+    "name": "施凝脂",
+    "element": "dark",
+    "role": "control",
+    "rarity": "SSR",
+    "actions": [
+      {
+        "key": "normal",
+        "skillName": "施凝脂·普攻",
+        "route": "waxPin",
+        "style": "xs044",
+        "direction": "拇指搓落一片冷蜡，从袖底擦向腰侧。",
+        "releaseMs": 145,
+        "hitTimes": [
+          404
+        ],
+        "optionalFollow": false,
+        "baseDuration": 732,
+        "materialFile": "assets/fx/custom/xs11-atlas.webp",
+        "target": "enemy",
+        "statusOnly": false,
+        "support": false,
+        "rule": "one m100",
+        "label": "常规单体"
+      },
+      {
+        "key": "skill",
+        "skillName": "自认成壳",
+        "route": "castFace",
+        "style": "xs044",
+        "direction": "五指内扣，熔蜡从左右包住一人，暗面凝成面具。",
+        "releaseMs": 265,
+        "hitTimes": [
+          682
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1147,
+        "materialFile": "assets/fx/custom/xs11-atlas.webp",
+        "target": "enemy",
+        "statusOnly": false,
+        "support": false,
+        "rule": "highAtk m240 stun75",
+        "label": "当前攻击最高敌人"
+      },
+      {
+        "key": "xs044-skill-2",
+        "skillName": "碎跟",
+        "route": "fault",
+        "style": "xs044",
+        "direction": "同列鞋跟下的蜡脊先被压白，裂缝沿足面反卷。重壳砸落，金蜡仍向上抽丝。",
+        "releaseMs": 372,
+        "hitTimes": [
+          998
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1702,
+        "materialFile": "assets/fx/custom/xs11-atlas.webp",
+        "target": "column",
+        "statusOnly": false,
+        "support": false,
+        "rule": "col p300 delay",
+        "label": "敌方一列"
+      }
+    ],
+    "spoken": "蜡封，碎！",
+    "material": "wax",
+    "palette": {
+      "primary": "#cd88fd",
+      "accent": "#ffce78",
+      "tone": "#280f39",
+      "vignette": "#463459"
+    }
+  }
 }

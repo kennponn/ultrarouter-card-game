@@ -94,5 +94,617 @@
         "y": 0.72
       }
     }
-  ]
+  ],
+  "batch17": {
+    "preset": "xs-fx-batch17",
+    "runtime": "fx/batch17-action.js",
+    "paint": "fx/batch17-draw.js",
+    "entries": [
+      {
+        "cardId": "xs233",
+        "skillKey": "normal",
+        "skillName": "周牵偶·普攻",
+        "name": "周牵偶",
+        "palette": {
+          "primary": "#ef8f3f",
+          "accent": "#f6da85",
+          "tone": "#201e30",
+          "vignette": "#2B465E"
+        },
+        "variant": "default",
+        "defaultVariant": true,
+        "mode": "action",
+        "slug": "xs233-pin",
+        "hitTimes": [
+          396
+        ],
+        "baseDuration": 755,
+        "action": {
+          "cells": [
+            [
+              6,
+              6,
+              372,
+              364
+            ],
+            [
+              390,
+              6,
+              348,
+              372
+            ],
+            [
+              774,
+              6,
+              117,
+              372
+            ],
+            [
+              6,
+              390,
+              372,
+              302
+            ],
+            [
+              390,
+              390,
+              372,
+              288
+            ],
+            [
+              774,
+              390,
+              372,
+              296
+            ],
+            [
+              6,
+              774,
+              372,
+              341
+            ]
+          ],
+          "poses": {
+            "windup": {
+              "file": "assets/fx/custom/xs17-windup.webp",
+              "width": 0.480864,
+              "height": 0.999019,
+              "left": -0.218705,
+              "tip": [
+                0.231737,
+                -0.463199
+              ],
+              "grip": [
+                0.181737,
+                -0.443199
+              ]
+            },
+            "strike": {
+              "file": "assets/fx/custom/xs17-strike.webp",
+              "width": 0.539745,
+              "height": 0.998037,
+              "left": -0.272287,
+              "tip": [
+                0.233111,
+                -0.632974
+              ],
+              "grip": [
+                0.183111,
+                -0.612974
+              ]
+            },
+            "follow": {
+              "file": "assets/fx/custom/xs17-follow.webp",
+              "width": 0.534838,
+              "height": 1,
+              "left": -0.260579,
+              "tip": [
+                0.231079,
+                -0.64475
+              ],
+              "grip": [
+                0.181079,
+                -0.62475
+              ]
+            }
+          },
+          "idle": "assets/fx/custom/xs17-idle.webp",
+          "tip": [
+            0.990591,
+            0.428571
+          ],
+          "materialFile": "assets/fx/custom/xs17-atlas.webp",
+          "style": "xs233",
+          "cardId": "xs233",
+          "normal": true,
+          "ultimate": false,
+          "route": "pin",
+          "releaseMs": 157,
+          "hitTimes": [
+            396
+          ],
+          "recoveryMs": 359,
+          "mode": "simultaneous",
+          "sourceType": "hand",
+          "sourceAnchor": "出手姿态的器尖",
+          "hitAnchor": "胸腰",
+          "hitMs": 396,
+          "endMs": 755,
+          "sky": false,
+          "approach": "cast",
+          "stride": 0.086,
+          "pull": 0.147,
+          "tilt": 0.081,
+          "lift": 0.03,
+          "support": false,
+          "direction": "提线板从握点翻出，铜铆钉先碰到目标。",
+          "sound": "xs233",
+          "line": "把手给我，起来！",
+          "statusOnly": false,
+          "keepReducedStances": true,
+          "force": 0.52,
+          "motion": {
+            "arc": 0.07,
+            "contact": 0.45,
+            "ink": "#201e30",
+            "shake": false
+          }
+        },
+        "scope": "targets",
+        "layer": "both",
+        "playbackRate": 1,
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 157
+          },
+          {
+            "id": "hit-01",
+            "at": 396
+          },
+          {
+            "id": "recover-start",
+            "at": 486
+          },
+          {
+            "id": "recover-end",
+            "at": 755
+          }
+        ],
+        "flight": {
+          "motif": "xs233",
+          "colors": [
+            "#ef8f3f",
+            "#f6da85"
+          ],
+          "releaseMs": 157,
+          "recoverMs": 486,
+          "hitMode": "simultaneous",
+          "targetMode": "enemy",
+          "targetCount": 1,
+          "support": false,
+          "subtitle": "提线板从握点翻出，铜铆钉先碰到目标。",
+          "tuning": {
+            "chargeMs": 157,
+            "travelMs": 329,
+            "recoveryMs": 269,
+            "shake": 0,
+            "flash": 0,
+            "scale": 1,
+            "cutin": false,
+            "particleScale": 0.8
+          }
+        }
+      },
+      {
+        "cardId": "xs233",
+        "skillKey": "skill",
+        "skillName": "立守列偶",
+        "name": "周牵偶",
+        "palette": {
+          "primary": "#ef8f3f",
+          "accent": "#f6da85",
+          "tone": "#201e30",
+          "vignette": "#2B465E"
+        },
+        "variant": "default",
+        "defaultVariant": true,
+        "mode": "action",
+        "slug": "xs233-puppet",
+        "hitTimes": [
+          754
+        ],
+        "baseDuration": 1340,
+        "action": {
+          "cells": [
+            [
+              6,
+              6,
+              372,
+              364
+            ],
+            [
+              390,
+              6,
+              348,
+              372
+            ],
+            [
+              774,
+              6,
+              117,
+              372
+            ],
+            [
+              6,
+              390,
+              372,
+              302
+            ],
+            [
+              390,
+              390,
+              372,
+              288
+            ],
+            [
+              774,
+              390,
+              372,
+              296
+            ],
+            [
+              6,
+              774,
+              372,
+              341
+            ]
+          ],
+          "poses": {
+            "windup": {
+              "file": "assets/fx/custom/xs17-windup.webp",
+              "width": 0.480864,
+              "height": 0.999019,
+              "left": -0.218705,
+              "tip": [
+                0.231737,
+                -0.463199
+              ],
+              "grip": [
+                0.181737,
+                -0.443199
+              ]
+            },
+            "strike": {
+              "file": "assets/fx/custom/xs17-strike.webp",
+              "width": 0.539745,
+              "height": 0.998037,
+              "left": -0.272287,
+              "tip": [
+                0.233111,
+                -0.632974
+              ],
+              "grip": [
+                0.183111,
+                -0.612974
+              ]
+            },
+            "follow": {
+              "file": "assets/fx/custom/xs17-follow.webp",
+              "width": 0.534838,
+              "height": 1,
+              "left": -0.260579,
+              "tip": [
+                0.231079,
+                -0.64475
+              ],
+              "grip": [
+                0.181079,
+                -0.62475
+              ]
+            }
+          },
+          "idle": "assets/fx/custom/xs17-idle.webp",
+          "tip": [
+            0.990591,
+            0.428571
+          ],
+          "materialFile": "assets/fx/custom/xs17-atlas.webp",
+          "style": "xs233",
+          "cardId": "xs233",
+          "normal": false,
+          "ultimate": false,
+          "route": "puppet",
+          "releaseMs": 293,
+          "hitTimes": [
+            754
+          ],
+          "recoveryMs": 586,
+          "mode": "simultaneous",
+          "sourceType": "rig",
+          "sourceAnchor": "空列上方的提线板",
+          "hitAnchor": "脚下",
+          "hitMs": 754,
+          "endMs": 1340,
+          "sky": false,
+          "approach": "cast",
+          "stride": 0.044,
+          "pull": 0.147,
+          "tilt": 0.081,
+          "lift": 0.03,
+          "support": true,
+          "direction": "提线板抬升，空列守偶被丝线逐节吊起，足底落定。",
+          "sound": "xs233",
+          "line": "把手给我，起来！",
+          "statusOnly": true,
+          "register": "formation17",
+          "keepReducedStances": true,
+          "force": 0,
+          "motion": {
+            "arc": 0.15,
+            "contact": 0.15,
+            "ink": "#201e30",
+            "shake": false
+          }
+        },
+        "legacyFile": "assets/fx/sequence-v2/skill-batch21.png",
+        "scope": "targets",
+        "layer": "both",
+        "playbackRate": 1,
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 293
+          },
+          {
+            "id": "hit-01",
+            "at": 754
+          },
+          {
+            "id": "recover-start",
+            "at": 844
+          },
+          {
+            "id": "recover-end",
+            "at": 1340
+          }
+        ],
+        "flight": {
+          "motif": "xs233",
+          "colors": [
+            "#ef8f3f",
+            "#f6da85"
+          ],
+          "releaseMs": 293,
+          "recoverMs": 844,
+          "hitMode": "simultaneous",
+          "targetMode": "team",
+          "targetCount": 2,
+          "support": true,
+          "subtitle": "提线板抬升，空列守偶被丝线逐节吊起，足底落定。",
+          "tuning": {
+            "chargeMs": 293,
+            "travelMs": 551,
+            "recoveryMs": 496,
+            "shake": 0,
+            "flash": 0,
+            "scale": 1,
+            "cutin": false,
+            "particleScale": 0.8
+          }
+        }
+      },
+      {
+        "cardId": "xs233",
+        "skillKey": "xs233-skill-2",
+        "skillName": "收线修偶",
+        "name": "周牵偶",
+        "palette": {
+          "primary": "#ef8f3f",
+          "accent": "#f6da85",
+          "tone": "#201e30",
+          "vignette": "#2B465E"
+        },
+        "variant": "default",
+        "defaultVariant": true,
+        "mode": "action",
+        "slug": "xs233-repair",
+        "hitTimes": [
+          1254
+        ],
+        "baseDuration": 2125,
+        "action": {
+          "cells": [
+            [
+              6,
+              6,
+              372,
+              364
+            ],
+            [
+              390,
+              6,
+              348,
+              372
+            ],
+            [
+              774,
+              6,
+              117,
+              372
+            ],
+            [
+              6,
+              390,
+              372,
+              302
+            ],
+            [
+              390,
+              390,
+              372,
+              288
+            ],
+            [
+              774,
+              390,
+              372,
+              296
+            ],
+            [
+              6,
+              774,
+              372,
+              341
+            ]
+          ],
+          "poses": {
+            "windup": {
+              "file": "assets/fx/custom/xs17-windup.webp",
+              "width": 0.480864,
+              "height": 0.999019,
+              "left": -0.218705,
+              "tip": [
+                0.231737,
+                -0.463199
+              ],
+              "grip": [
+                0.181737,
+                -0.443199
+              ]
+            },
+            "strike": {
+              "file": "assets/fx/custom/xs17-strike.webp",
+              "width": 0.539745,
+              "height": 0.998037,
+              "left": -0.272287,
+              "tip": [
+                0.233111,
+                -0.632974
+              ],
+              "grip": [
+                0.183111,
+                -0.612974
+              ]
+            },
+            "follow": {
+              "file": "assets/fx/custom/xs17-follow.webp",
+              "width": 0.534838,
+              "height": 1,
+              "left": -0.260579,
+              "tip": [
+                0.231079,
+                -0.64475
+              ],
+              "grip": [
+                0.181079,
+                -0.62475
+              ]
+            }
+          },
+          "idle": "assets/fx/custom/xs17-idle.webp",
+          "tip": [
+            0.990591,
+            0.428571
+          ],
+          "materialFile": "assets/fx/custom/xs17-atlas.webp",
+          "style": "xs233",
+          "cardId": "xs233",
+          "normal": false,
+          "ultimate": true,
+          "route": "repair",
+          "releaseMs": 508,
+          "hitTimes": [
+            1254
+          ],
+          "recoveryMs": 871,
+          "mode": "simultaneous",
+          "sourceType": "rig",
+          "sourceAnchor": "在场木偶的悬丝",
+          "hitAnchor": "下沿",
+          "hitMs": 1254,
+          "endMs": 2125,
+          "sky": false,
+          "approach": "cast",
+          "stride": 0.044,
+          "pull": 0.147,
+          "tilt": 0.081,
+          "lift": 0.03,
+          "support": true,
+          "direction": "榫片由下向上归位，在场守偶收线复位。",
+          "sound": "xs233",
+          "line": "把手给我，起来！",
+          "voiceFile": "content/cards/xs233/assets/audio/xs17-ultimate.mp3",
+          "statusOnly": true,
+          "register": "formation17",
+          "keepReducedStances": true,
+          "force": 0,
+          "motion": {
+            "arc": -0.15,
+            "contact": 0.32,
+            "ink": "#201e30",
+            "shake": false
+          }
+        },
+        "legacyFile": "assets/fx/sequence-v2/xs233-skill-2-batch21.png",
+        "scope": "targets",
+        "layer": "both",
+        "playbackRate": 1,
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 508
+          },
+          {
+            "id": "hit-01",
+            "at": 1254
+          },
+          {
+            "id": "recover-start",
+            "at": 1344
+          },
+          {
+            "id": "recover-end",
+            "at": 2125
+          }
+        ],
+        "flight": {
+          "motif": "xs233",
+          "colors": [
+            "#ef8f3f",
+            "#f6da85"
+          ],
+          "releaseMs": 508,
+          "recoverMs": 1344,
+          "hitMode": "simultaneous",
+          "targetMode": "team",
+          "targetCount": 2,
+          "support": true,
+          "subtitle": "榫片由下向上归位，在场守偶收线复位。",
+          "tuning": {
+            "chargeMs": 508,
+            "travelMs": 836,
+            "recoveryMs": 781,
+            "shake": 0,
+            "flash": 0,
+            "scale": 1,
+            "cutin": false,
+            "particleScale": 0.8
+          }
+        }
+      }
+    ]
+  }
 }

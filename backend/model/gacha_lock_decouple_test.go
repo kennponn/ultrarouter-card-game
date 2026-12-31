@@ -25,7 +25,7 @@ func lockDecoupleIntPtr(value int) *int          { return &value }
 func lockDecoupleDropTables(t *testing.T) {
 	t.Helper()
 	tables := []any{
-		&GachaWorldBossEntry{}, &GachaWorldBossDay{},
+		&GachaWorldBossAudit{}, &GachaWorldBossEntry{}, &GachaWorldBossDay{},
 		&GachaGuildWarIsland{}, &GachaGuildWarBout{}, &GachaGuildWarMatch{}, &GachaGuildWarRank{}, &GachaGuildWarEntry{}, &GachaGuildWarEdition{},
 		&GachaBountyMatch{}, &GachaBountyEntry{}, &GachaBountyDay{},
 		&GachaTowerEntry{}, &GachaCompetitionMail{}, &GachaCompetitionGate{},

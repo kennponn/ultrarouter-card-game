@@ -369,7 +369,7 @@ func runGachaCultivationMatrix(t *testing.T, now time.Time) {
 		state := gachaState(t, user.Id, now)
 		id := "c01"
 		own := state.Girls[id]
-		own.Level, own.Star, own.Awakening, own.Branch = 60, 5, 1, model.GachaAwakeningBranches(id)[0].ID
+		own.Level, own.Star, own.Awakening, own.Branch = 60, 5, 0, ""
 		state.Gold, state.Mats["forge_ore"], state.Mats["weapon_core"] = 0, 3, 320
 		state.Mats["awakening_alloy"], state.Mats["awakening_prism"], state.Mats["rune_matrix"] = 60, 30, 10
 		seedGachaState(t, user.Id, state)
@@ -439,12 +439,9 @@ func runGachaCultivationMatrix(t *testing.T, now time.Time) {
 		}
 		_, err = apply("weapon_upgrade")
 		require.ErrorIs(t, err, model.ErrGachaFunds)
-		_, err = apply("weapon_awaken")
-		require.ErrorIs(t, err, model.ErrGachaCultivationLocked)
 		state = gachaState(t, user.Id, now)
 		assert.Zero(t, state.Mats["forge_ore"])
-		state.Girls[id].Awakening = 3
-		seedGachaState(t, user.Id, state)
+		assert.Zero(t, state.Girls[id].Awakening)
 		out, err := apply("weapon_awaken")
 		require.NoError(t, err)
 		assert.Equal(t, 2, out.Save.Girls[id].WeaponAwake)

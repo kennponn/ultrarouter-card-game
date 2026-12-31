@@ -119,7 +119,7 @@ function setup(t, overrides = {}) {
 
   api.setSave(save);
   api.setHooks({
-    showActivityBattle(payload, tag) { replays.push([payload, tag]); },
+    showActivityBattle(payload) { replays.push([payload]); },
     openWorkshop(id, tab) {
       workshops.push([id, tab]);
       d.body.dataset.page = 'page-cultivation';
@@ -151,8 +151,8 @@ function setup(t, overrides = {}) {
     if (action === 'seven_day_trial') {
       sevenDay.trials[String(params.count)] = { ...sevenDay.trials[String(params.count)], cleared: true, attempts: 2 };
       return {
-        practice: [{ win: true, rounds: 3, allies: [], events: [] }],
-        activity_battle: { mode: 'seven_day', name: '试锋 · 锻炉坚壁', report: { win: true, rounds: 3 }, drops: ['星锻矿 ×30'] },
+        activity_battle: { mode: 'seven_day', name: '试锋 · 锻炉坚壁', report: { win: true, rounds: 3,
+          stats: { cards: [[{ damage: 130 }], [{ taken: 130 }]] } }, drops: ['星锻矿 ×30'] },
         drops: ['星锻矿 ×30']
       };
     }
@@ -230,7 +230,7 @@ test('all 4 views render cleanly with day switcher, preview lock, chain popover 
   assert.match(d.querySelector('.sd-hero-art').getAttribute('src'), /day7-fleet\.png$/);
 });
 
-test('dual-track resonance & trial arena modal (View 03) launches battle and supports replay', async t => {
+test('dual-track resonance & trial arena modal (View 03) launches battle and shows battle totals', async t => {
   const { d, calls, replays, click } = setup(t);
   click('[data-sd="modal:trial"]');
   assert.ok(d.querySelector('.sd-overlay'));
@@ -247,7 +247,8 @@ test('dual-track resonance & trial arena modal (View 03) launches battle and sup
   click('[data-sd="replay:2"]');
   assert.equal(replays.length, 1);
   assert.equal(replays[0][0].mode, 'seven_day');
-  assert.equal(replays[0][1], 'seven_day');
+  assert.equal(replays[0][0].report.rounds, 3);
+  assert.equal(replays[0][0].report.stats.cards[1][0].taken, 130);
 
   click('[data-sd="close_modal"]');
   assert.equal(d.querySelector('.sd-overlay'), null);

@@ -49,5 +49,122 @@
     "assets/fx/custom/skill-impact.png",
     "assets/fx/custom/ult-impact.png"
   ],
-  "status": "in_progress"
+  "status": "in_progress",
+  "batch16": {
+    "title": "XS 第十六批 · 万象惊蛰",
+    "palette": {
+      "primary": "#ff5035",
+      "accent": "#fff1bc",
+      "tone": "#291828",
+      "vignette": "#2C486B"
+    },
+    "element": "steel",
+    "role": "assault",
+    "rarity": "SSR",
+    "source": "assets/fx/custom/xs16-poses.png",
+    "material": "assets/fx/custom/xs16-plate.png",
+    "prompt": "xs16-prompts.md",
+    "voice": "content/cards/xs221/assets/audio/xs16-ultimate.mp3",
+    "staging": "右向标准直立，脚底居中，敌方整组水平镜像。接触只随实际战报。禁止添加光球、整屏白闪和虚构伤害。",
+    "actions": [
+      {
+        "key": "normal",
+        "skillName": "卫对衡·普攻",
+        "route": "jab",
+        "direction": "含胸短进，前拳只探半寸，拳锋回抽得比手肘快。",
+        "targetMode": "enemy",
+        "releaseMs": 119,
+        "hitTimes": [
+          341
+        ],
+        "baseDuration": 672,
+        "observed": [
+          {
+            "count": 6,
+            "targets": [
+              "e0"
+            ]
+          },
+          {
+            "count": 3,
+            "targets": [
+              "e0"
+            ]
+          },
+          {
+            "count": 1,
+            "targets": [
+              "e0"
+            ]
+          }
+        ],
+        "description": "对一名敌人造成100%物攻伤害，获得35怒气。"
+      },
+      {
+        "key": "skill",
+        "skillName": "同列请战",
+        "route": "duel",
+        "direction": "脚尖探路，跟步压住中门，转髋送一记靠，护臂向外封住退路。",
+        "targetMode": "enemy",
+        "releaseMs": 253,
+        "hitTimes": [
+          615
+        ],
+        "baseDuration": 1108,
+        "observed": [
+          {
+            "count": 6,
+            "targets": [
+              "e0"
+            ]
+          },
+          {
+            "count": 3,
+            "targets": [
+              "e0"
+            ]
+          },
+          {
+            "count": 1,
+            "targets": [
+              "e0"
+            ]
+          }
+        ],
+        "description": "本人前排时，对同列前排发起决斗1轮，双方单体攻击只能选对方，彼此直接伤害增加20%；只隔绝外部单体指向，群攻仍可命中。全场最多1场，双方决斗中不能换位。 成功开斗后立刻对决斗对手造成120%物攻伤害，该击同样享受决斗增伤。潜行、无敌、一次技能无效或其他列的嘲讽使请战不成立；任一决斗者退场立即解除双方决斗。 【星律重构】同列请战锁死敌方核心，在「星穹神域」38%限伤保护下正面碾压极限核！"
+      },
+      {
+        "key": "xs221-skill-2",
+        "skillName": "明面一击",
+        "route": "elbow",
+        "direction": "后足碾地，拧胯合肩，贴身顶肘。白虎从脊背奔出，拳劲穿甲后，迟一步的铁片顺冲力翻飞。",
+        "targetMode": "enemy",
+        "releaseMs": 448,
+        "hitTimes": [
+          1042
+        ],
+        "baseDuration": 1811,
+        "observed": [
+          {
+            "count": 6,
+            "targets": [
+              "e0"
+            ]
+          },
+          {
+            "count": 3,
+            "targets": [
+              "e0"
+            ]
+          },
+          {
+            "count": 1,
+            "targets": [
+              "e0"
+            ]
+          }
+        ]
+      }
+    ]
+  }
 }

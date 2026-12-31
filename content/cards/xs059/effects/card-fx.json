@@ -95,5 +95,167 @@
         "y": 0.72
       }
     }
-  ]
+  ],
+  "batch10": {
+    "mode": "fxReview=10",
+    "script": "fx/batch10-action.js",
+    "art": {
+      "cells": [
+        [
+          6,
+          6,
+          372,
+          248
+        ],
+        [
+          390,
+          6,
+          370,
+          372
+        ],
+        [
+          774,
+          6,
+          372,
+          283
+        ],
+        [
+          6,
+          390,
+          372,
+          361
+        ],
+        [
+          390,
+          390,
+          372,
+          352
+        ],
+        [
+          774,
+          390,
+          372,
+          329
+        ],
+        [
+          6,
+          774,
+          372,
+          307
+        ]
+      ],
+      "tip": [
+        0.99328,
+        0.596774
+      ],
+      "materialFile": "assets/fx/custom/xs10-atlas.webp",
+      "poses": {
+        "windup": {
+          "file": "assets/fx/custom/xs10-windup.webp",
+          "width": 0.53255,
+          "height": 1.04,
+          "left": -0.299668,
+          "tip": [
+            0.201234,
+            -0.389591
+          ],
+          "grip": [
+            0.151234,
+            -0.369591
+          ]
+        },
+        "strike": {
+          "file": "assets/fx/custom/xs10-strike.webp",
+          "width": 0.627492,
+          "height": 1.037817,
+          "left": -0.385444,
+          "tip": [
+            0.206036,
+            -0.401595
+          ],
+          "grip": [
+            0.156036,
+            -0.381595
+          ]
+        },
+        "follow": {
+          "file": "assets/fx/custom/xs10-follow.webp",
+          "width": 0.536915,
+          "height": 1.015992,
+          "left": -0.315208,
+          "tip": [
+            0.192242,
+            -0.462707
+          ],
+          "grip": [
+            0.142242,
+            -0.442707
+          ]
+        }
+      },
+      "idle": "assets/fx/custom/xs10-idle.webp"
+    },
+    "actions": [
+      {
+        "key": "normal",
+        "skillName": "翁笑函·普攻",
+        "route": "peg",
+        "style": "xs059",
+        "direction": "木扣弹起，碰到衣襟就被线扯回。",
+        "releaseMs": 131,
+        "hitTimes": [
+          372
+        ],
+        "optionalFollow": false,
+        "baseDuration": 684,
+        "materialFile": "assets/fx/custom/xs10-atlas.webp",
+        "target": "enemy",
+        "diagonal": false,
+        "statusOnly": false,
+        "support": false,
+        "rule": "one m100",
+        "label": "常规单体"
+      },
+      {
+        "key": "skill",
+        "skillName": "摸腕借幕",
+        "route": "snare",
+        "style": "xs059",
+        "direction": "袖边探低，爪尖从腕底反勾，丝线绷直。",
+        "releaseMs": 238,
+        "hitTimes": [
+          635
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1113,
+        "materialFile": "assets/fx/custom/xs10-atlas.webp",
+        "target": "enemy",
+        "diagonal": false,
+        "statusOnly": false,
+        "support": false,
+        "rule": "highHp m100 silence80",
+        "label": "当前生命最高敌人"
+      },
+      {
+        "key": "xs059-skill-2",
+        "skillName": "谢幕契",
+        "route": "curtain",
+        "style": "xs059",
+        "direction": "身后垂下两重暗幕，木爪逆向扣来，最后一线光被幕布抹去。",
+        "releaseMs": 401,
+        "hitTimes": [
+          1074
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1812,
+        "materialFile": "assets/fx/custom/xs10-atlas.webp",
+        "target": "enemy",
+        "diagonal": false,
+        "statusOnly": false,
+        "support": false,
+        "rule": "weak m180 silence65",
+        "label": "生命比例最低敌人"
+      }
+    ]
+  }
 }

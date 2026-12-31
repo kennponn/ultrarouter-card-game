@@ -21,33 +21,119 @@
       "skillKey": "skill",
       "skillName": "过梁",
       "skillText": "各造成 160% 特攻 雷伤；感电目标额外失去 10 怒气。 【机梦重构】过梁雷束充能万机并对持盾敌人伤害+40%，迅速叠满蜂群弹幕！",
-      "mood": "fury",
-      "branchTag": "skill-fury",
-      "visualDirection": "过梁高能雷束贯穿敌列充能万机，对持盾目标造成巨额破盾伤",
-      "durationMs": 2440,
+      "ruleTarget": "敌方一列",
+      "visualDirection": "肘带前臂越过横梁，电束沿两路拉开。",
+      "durationMs": 917,
       "hitTimes": [
-        1220
+        505
       ],
-      "scope": "targets"
+      "scope": "targets",
+      "actionTrack": {
+        "route": "conduit",
+        "mode": "simultaneous",
+        "targetMode": "column",
+        "releaseMs": 194,
+        "recoveryMs": 412,
+        "optionalFollow": false,
+        "contactHeight": 0.44,
+        "reference": "龙焰葬送",
+        "practiceSeed": 2,
+        "practiceTargets": [
+          {
+            "uid": "e0",
+            "damage": 370
+          },
+          {
+            "uid": "e3",
+            "damage": 924,
+            "crit": true
+          }
+        ],
+        "events": "按真实 UID 和段号取首触，受阻不绘制。治疗、护盾及状态独立结算，空间同拍去重。"
+      }
     },
     "ultimate": {
       "skillKey": "xs084-skill-2",
       "skillName": "超载束",
       "skillText": "各造成 250% 特攻 雷伤；消耗己方一只支援机时额外 70% 特攻，可选择不消耗，默认保留。 【机梦重构】超载束驱动万机双倍齐射，碎盾70%+破甲直轰敌方最高盾与最高攻！",
-      "mood": "rage",
-      "branchTag": "xs084-skill-2-rage",
-      "visualDirection": "超载束将全场机关推至极限，漫天电磁弹幕轰碎星墙防线",
-      "durationMs": 3560,
+      "ruleTarget": "敌方一列",
+      "visualDirection": "举手切断供能，双路雷尖从画外加速劈落，导体续穿，细丝沿电弧短暂返照。",
+      "durationMs": 1201,
       "hitTimes": [
-        1840
+        704
       ],
-      "scope": "shared"
+      "scope": "targets",
+      "actionTrack": {
+        "route": "overload",
+        "mode": "simultaneous",
+        "targetMode": "column",
+        "releaseMs": 311,
+        "recoveryMs": 497,
+        "optionalFollow": false,
+        "contactHeight": 0.34,
+        "reference": "第十三声钟",
+        "practiceSeed": 2,
+        "practiceTargets": [
+          {
+            "uid": "e0",
+            "damage": 578
+          },
+          {
+            "uid": "e3",
+            "damage": 1444,
+            "crit": true
+          }
+        ],
+        "events": "按真实 UID 和段号取首触，受阻不绘制。治疗、护盾及状态独立结算，空间同拍去重。"
+      }
+    },
+    "normal": {
+      "skillKey": "normal",
+      "skillName": "桑厘·普攻",
+      "skillText": "造成 100% 特攻 特殊伤害，获得 30 怒气。",
+      "ruleTarget": "常规单体",
+      "visualDirection": "短促合闸，电针向前窜。",
+      "durationMs": 650,
+      "hitTimes": [
+        346
+      ],
+      "scope": "targets",
+      "actionTrack": {
+        "route": "spark",
+        "mode": "simultaneous",
+        "targetMode": "enemy",
+        "releaseMs": 134,
+        "recoveryMs": 304,
+        "optionalFollow": false,
+        "contactHeight": 0.5,
+        "reference": "龙焰葬送",
+        "practiceSeed": 2,
+        "practiceTargets": [
+          {
+            "uid": "e0",
+            "damage": 231
+          }
+        ],
+        "events": "按真实 UID 和段号取首触，受阻不绘制。治疗、护盾及状态独立结算，空间同拍去重。"
+      }
     }
   },
   "assets": [
     "assets/fx/custom/cast-seal.png",
     "assets/fx/custom/skill-impact.png",
-    "assets/fx/custom/ult-impact.png"
+    "assets/fx/custom/ult-impact.png",
+    "assets/fx/custom/xs06-plate.png",
+    "assets/fx/custom/xs06-figures.png",
+    "assets/fx/custom/xs06-materials.webp"
   ],
-  "status": "in_progress"
+  "status": "review",
+  "visualRevision": "xs06",
+  "palette": [
+    "#1a1648",
+    "#56dfff",
+    "#fff5c4"
+  ],
+  "concept": "拆灯重组的双极放电。放电前先见靛青暗场，触地只在导体两端泛白。",
+  "anchors": "xs06-atlas.json 记录相对脚底的姿态、握点与尖端估计。落物取格零下缘，横向取格一右缘，破口贴地，碎屑以中心为轴。阵位左右镜像。",
+  "avoid": "无光球、几何占位、全屏闪白、假目标和伤害。人物及 UI 前保留负空间。"
 }

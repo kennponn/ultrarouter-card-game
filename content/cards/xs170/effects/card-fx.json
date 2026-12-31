@@ -94,5 +94,165 @@
         "y": 0.72
       }
     }
-  ]
+  ],
+  "batch08": {
+    "mode": "fxReview=08&legacy08=1",
+    "script": "fx/batch08-action.js",
+    "art": {
+      "cells": [
+        [
+          6,
+          6,
+          372,
+          217
+        ],
+        [
+          390,
+          6,
+          372,
+          248
+        ],
+        [
+          774,
+          6,
+          372,
+          294
+        ],
+        [
+          6,
+          390,
+          372,
+          306
+        ],
+        [
+          390,
+          390,
+          372,
+          265
+        ],
+        [
+          774,
+          390,
+          372,
+          307
+        ],
+        [
+          6,
+          774,
+          372,
+          364
+        ]
+      ],
+      "tip": [
+        0.987903,
+        0.391705
+      ],
+      "materialFile": "assets/fx/custom/xs08-atlas.webp",
+      "poses": {
+        "windup": {
+          "file": "assets/fx/custom/xs08-windup.webp",
+          "width": 0.543811,
+          "height": 1.04,
+          "left": -0.274671,
+          "tip": [
+            0.203084,
+            -0.391728
+          ],
+          "grip": [
+            0.153084,
+            -0.371728
+          ]
+        },
+        "strike": {
+          "file": "assets/fx/custom/xs08-strike.webp",
+          "width": 0.511551,
+          "height": 1.026174,
+          "left": -0.296423,
+          "tip": [
+            0.147536,
+            -0.760414
+          ],
+          "grip": [
+            0.097536,
+            -0.740414
+          ]
+        },
+        "follow": {
+          "file": "assets/fx/custom/xs08-follow.webp",
+          "width": 0.549956,
+          "height": 1.033855,
+          "left": -0.305394,
+          "tip": [
+            0.164679,
+            -0.597578
+          ],
+          "grip": [
+            0.114679,
+            -0.577578
+          ]
+        }
+      }
+    },
+    "actions": [
+      {
+        "key": "normal",
+        "skillName": "尹如晤·普攻",
+        "route": "slip",
+        "style": "violetSeal",
+        "direction": "拈起信角，横送纸锋。",
+        "releaseMs": 166,
+        "hitTimes": [
+          430
+        ],
+        "optionalFollow": false,
+        "baseDuration": 785,
+        "materialFile": "assets/fx/custom/xs08-atlas.webp",
+        "target": "enemy",
+        "rule": "one m100",
+        "label": "常规单体"
+      },
+      {
+        "key": "skill",
+        "skillName": "押声印",
+        "route": "press",
+        "style": "violetSeal",
+        "direction": "指尖下按，偏转紫印压住目标。",
+        "releaseMs": 293,
+        "hitTimes": [
+          710
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1203,
+        "materialFile": "assets/fx/custom/xs08-atlas.webp",
+        "target": "enemy",
+        "rule": "highAtk m180 stun65 drain25",
+        "label": "本轮确实受过「声」技能的敌方本体"
+      },
+      {
+        "key": "xs170-skill-2",
+        "skillName": "先消",
+        "route": "decree",
+        "style": "violetSeal",
+        "direction": "悬腕抽去声息，紫晶印面同时压实，金箔低飞。",
+        "releaseMs": 361,
+        "hitTimes": [
+          961
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1573,
+        "materialFile": "assets/fx/custom/xs08-atlas.webp",
+        "target": "allEnemies",
+        "rule": "all m190 stun60 drain25 strip",
+        "label": "仍持本人未启声印的敌方"
+      }
+    ]
+  },
+  "zenith08": {
+    "mode": "fxReview=08",
+    "config": "zenith08.json",
+    "art": "zenith-art.json",
+    "script": "fx/zenith08.js",
+    "prompts": "prompts.md",
+    "qa": "qa.md"
+  }
 }

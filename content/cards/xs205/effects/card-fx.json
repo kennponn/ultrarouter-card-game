@@ -1,52 +1,582 @@
 {
   "cardId": "xs205",
   "batch": 6,
+  "reconstructionBatch": "xs-fx-batch04",
   "entries": [
+    {
+      "name": "郑衡锤",
+      "skillKey": "normal",
+      "skillName": "郑衡锤·普攻",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "action",
+      "slug": "xs205-normal-default-xs04",
+      "palette": {
+        "primary": "#ff9647",
+        "accent": "#ffe7a1",
+        "tone": "#202742",
+        "vignette": "#202742"
+      },
+      "baseDuration": 840,
+      "hitTimes": [
+        455
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "layer": "both",
+      "blend": "normal",
+      "sizeFactor": 0.7,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.38
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 187
+        },
+        {
+          "id": "hit-01",
+          "at": 455
+        },
+        {
+          "id": "recover-start",
+          "at": 545
+        },
+        {
+          "id": "recover-end",
+          "at": 840
+        }
+      ],
+      "reconstructionBatch": "xs-fx-batch04",
+      "sourceFrames": [
+        "assets/fx/custom/xs04-plate.png",
+        "assets/fx/custom/xs04-figures-v3.png"
+      ],
+      "flight": {
+        "motif": "girder",
+        "colors": [
+          "#ff9647",
+          "#ffe7a1"
+        ],
+        "hitMode": "simultaneous",
+        "releaseMs": 187,
+        "recoverMs": 545,
+        "support": false,
+        "subtitle": "后肩沉锤，蓝钢横梁贴地撞出，金属切口喷出铁屑。",
+        "targetMode": "single",
+        "row": null,
+        "tuning": {
+          "chargeMs": 187,
+          "travelMs": 358,
+          "recoveryMs": 295,
+          "scale": 1,
+          "shake": 0,
+          "flash": 0,
+          "cutin": false,
+          "particleScale": 0.72
+        }
+      },
+      "action": {
+        "cardId": "xs205",
+        "style": "girder",
+        "route": "drive",
+        "normal": true,
+        "ultimate": false,
+        "releaseMs": 187,
+        "hitTimes": [
+          455
+        ],
+        "recoveryMs": 385,
+        "mode": "simultaneous",
+        "uniqueTargets": false,
+        "sky": false,
+        "force": 0.65,
+        "stride": 0.09,
+        "lift": 0.022,
+        "approach": "cast",
+        "ink": "#202742",
+        "sound": "rock",
+        "impactShake": false,
+        "motion": {
+          "ink": "#202742",
+          "contact": 0.48
+        },
+        "direction": "后肩沉锤，蓝钢横梁贴地撞出，金属切口喷出铁屑。",
+        "materialFile": "assets/fx/custom/xs04-atlas.webp",
+        "anchors": [
+          [
+            0.51047,
+            0.98803
+          ],
+          [
+            0.5,
+            0.93547
+          ],
+          [
+            0.45106,
+            0.66111
+          ],
+          [
+            0.97932,
+            0.02043
+          ],
+          [
+            0.9109,
+            0.5
+          ],
+          [
+            0.5,
+            0.5
+          ]
+        ],
+        "cells": [
+          [
+            4,
+            4,
+            191,
+            376
+          ],
+          [
+            388,
+            4,
+            376,
+            150
+          ],
+          [
+            4,
+            388,
+            376,
+            153
+          ],
+          [
+            388,
+            388,
+            367,
+            376
+          ],
+          [
+            4,
+            772,
+            376,
+            104
+          ],
+          [
+            388,
+            772,
+            312,
+            120
+          ]
+        ],
+        "edges": [
+          [
+            0.51047,
+            0.98803,
+            0.9712,
+            0.88165
+          ],
+          [
+            0.23936,
+            0.96333,
+            0.98271,
+            0.80333
+          ],
+          [
+            0.83511,
+            0.96405,
+            0.98537,
+            0.47386
+          ],
+          [
+            0.03678,
+            0.98537,
+            0.98501,
+            0.02926
+          ],
+          [
+            0.54654,
+            0.82212,
+            0.9109,
+            0.5
+          ],
+          [
+            0.52885,
+            0.82917,
+            0.90865,
+            0.45417
+          ]
+        ],
+        "poses": {
+          "windup": {
+            "width": 0.565574,
+            "height": 0.880775,
+            "left": -0.286341,
+            "sole": [
+              -0.218784,
+              -0.012546
+            ],
+            "grip": [
+              -0.072932,
+              -0.570016
+            ],
+            "tip": [
+              -0.222496,
+              -0.58857
+            ],
+            "file": "assets/fx/custom/xs04-windup.webp"
+          },
+          "strike": {
+            "width": 0.493446,
+            "height": 1.173324,
+            "left": -0.264183,
+            "sole": [
+              -0.218797,
+              -0.01358
+            ],
+            "grip": [
+              -0.012363,
+              -1.00493
+            ],
+            "tip": [
+              -0.092706,
+              -1.154492
+            ],
+            "file": "assets/fx/custom/xs04-strike.webp"
+          },
+          "follow": {
+            "width": 0.460335,
+            "height": 0.866695,
+            "left": -0.257207,
+            "sole": [
+              -0.218788,
+              -0.011222
+            ],
+            "grip": [
+              0.048206,
+              -0.364748
+            ],
+            "tip": [
+              0.043269,
+              -0.02358
+            ],
+            "file": "assets/fx/custom/xs04-follow.webp"
+          }
+        },
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 187
+          },
+          {
+            "id": "hit-01",
+            "at": 455
+          },
+          {
+            "id": "recover-start",
+            "at": 545
+          },
+          {
+            "id": "recover-end",
+            "at": 840
+          }
+        ]
+      }
+    },
     {
       "name": "郑衡锤",
       "skillKey": "skill",
       "skillName": "留锤",
       "variant": "default",
       "defaultVariant": true,
-      "mode": "sheet",
-      "slug": "xs205-skill-default",
-      "file": "assets/fx/sequence-v2/skill-batch06.png",
-      "columns": 6,
-      "rows": 4,
-      "frames": 24,
-      "mood": "calm",
-      "subPalette": "steel_beam_hammer",
+      "mode": "action",
+      "slug": "xs205-skill-default-xs04",
       "palette": {
-        "primary": "#7FA3C7",
-        "accent": "#FFD57A",
-        "tone": "#1C2633",
-        "vignette": "#364A63"
+        "primary": "#ff9647",
+        "accent": "#ffe7a1",
+        "tone": "#202742",
+        "vignette": "#202742"
       },
-      "env": {
-        "theme": "magnet_forge",
-        "tone": "#1C2633",
-        "vignette": "#364A63",
-        "rim": "#ABC8E6",
-        "accent": "#FFD57A",
-        "intensity": 0.85,
-        "motes": 24,
-        "groundPool": true,
-        "shatterOnUlt": false,
-        "hitStopOnUlt": false
-      },
-      "baseDuration": 2420,
+      "baseDuration": 1402,
       "hitTimes": [
-        1200
+        762
       ],
       "playbackRate": 1,
       "scope": "targets",
-      "sizeFactor": 0.72,
       "layer": "both",
       "blend": "normal",
+      "sizeFactor": 0.7,
       "anchor": {
         "x": 0.5,
-        "y": 0.72
-      }
+        "y": 0.38
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 312
+        },
+        {
+          "id": "hit-01",
+          "at": 762
+        },
+        {
+          "id": "recover-start",
+          "at": 852
+        },
+        {
+          "id": "recover-end",
+          "at": 1402
+        }
+      ],
+      "reconstructionBatch": "xs-fx-batch04",
+      "sourceFrames": [
+        "assets/fx/custom/xs04-plate.png",
+        "assets/fx/custom/xs04-figures-v3.png"
+      ],
+      "flight": {
+        "motif": "girder",
+        "colors": [
+          "#ff9647",
+          "#ffe7a1"
+        ],
+        "hitMode": "simultaneous",
+        "releaseMs": 312,
+        "recoverMs": 852,
+        "support": true,
+        "subtitle": "屈膝高举锻锤，蓝钢横梁由两侧滑入自身脚下锁紧，盾在原拍生效。",
+        "targetMode": "self",
+        "row": null,
+        "tuning": {
+          "chargeMs": 312,
+          "travelMs": 540,
+          "recoveryMs": 550,
+          "scale": 1,
+          "shake": 0,
+          "flash": 0,
+          "cutin": false,
+          "particleScale": 0.72
+        }
+      },
+      "action": {
+        "cardId": "xs205",
+        "style": "girder",
+        "route": "brace",
+        "normal": false,
+        "ultimate": false,
+        "releaseMs": 312,
+        "hitTimes": [
+          762
+        ],
+        "recoveryMs": 640,
+        "mode": "simultaneous",
+        "uniqueTargets": false,
+        "sky": false,
+        "force": 0,
+        "stride": 0.09,
+        "lift": 0.022,
+        "approach": "cast",
+        "ink": "#202742",
+        "sound": "rock",
+        "impactShake": false,
+        "motion": {
+          "ink": "#202742",
+          "contact": 0.38
+        },
+        "direction": "屈膝高举锻锤，蓝钢横梁由两侧滑入自身脚下锁紧，盾在原拍生效。",
+        "materialFile": "assets/fx/custom/xs04-atlas.webp",
+        "anchors": [
+          [
+            0.51047,
+            0.98803
+          ],
+          [
+            0.5,
+            0.93547
+          ],
+          [
+            0.45106,
+            0.66111
+          ],
+          [
+            0.97932,
+            0.02043
+          ],
+          [
+            0.9109,
+            0.5
+          ],
+          [
+            0.5,
+            0.5
+          ]
+        ],
+        "cells": [
+          [
+            4,
+            4,
+            191,
+            376
+          ],
+          [
+            388,
+            4,
+            376,
+            150
+          ],
+          [
+            4,
+            388,
+            376,
+            153
+          ],
+          [
+            388,
+            388,
+            367,
+            376
+          ],
+          [
+            4,
+            772,
+            376,
+            104
+          ],
+          [
+            388,
+            772,
+            312,
+            120
+          ]
+        ],
+        "edges": [
+          [
+            0.51047,
+            0.98803,
+            0.9712,
+            0.88165
+          ],
+          [
+            0.23936,
+            0.96333,
+            0.98271,
+            0.80333
+          ],
+          [
+            0.83511,
+            0.96405,
+            0.98537,
+            0.47386
+          ],
+          [
+            0.03678,
+            0.98537,
+            0.98501,
+            0.02926
+          ],
+          [
+            0.54654,
+            0.82212,
+            0.9109,
+            0.5
+          ],
+          [
+            0.52885,
+            0.82917,
+            0.90865,
+            0.45417
+          ]
+        ],
+        "poses": {
+          "windup": {
+            "width": 0.565574,
+            "height": 0.880775,
+            "left": -0.286341,
+            "sole": [
+              -0.218784,
+              -0.012546
+            ],
+            "grip": [
+              -0.072932,
+              -0.570016
+            ],
+            "tip": [
+              -0.222496,
+              -0.58857
+            ],
+            "file": "assets/fx/custom/xs04-windup.webp"
+          },
+          "strike": {
+            "width": 0.493446,
+            "height": 1.173324,
+            "left": -0.264183,
+            "sole": [
+              -0.218797,
+              -0.01358
+            ],
+            "grip": [
+              -0.012363,
+              -1.00493
+            ],
+            "tip": [
+              -0.092706,
+              -1.154492
+            ],
+            "file": "assets/fx/custom/xs04-strike.webp"
+          },
+          "follow": {
+            "width": 0.460335,
+            "height": 0.866695,
+            "left": -0.257207,
+            "sole": [
+              -0.218788,
+              -0.011222
+            ],
+            "grip": [
+              0.048206,
+              -0.364748
+            ],
+            "tip": [
+              0.043269,
+              -0.02358
+            ],
+            "file": "assets/fx/custom/xs04-follow.webp"
+          }
+        },
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 312
+          },
+          {
+            "id": "hit-01",
+            "at": 762
+          },
+          {
+            "id": "recover-start",
+            "at": 852
+          },
+          {
+            "id": "recover-end",
+            "at": 1402
+          }
+        ]
+      },
+      "legacyFile": "assets/fx/sequence-v2/skill-batch06.png"
     },
     {
       "name": "郑衡锤",
@@ -54,45 +584,287 @@
       "skillName": "落梁",
       "variant": "default",
       "defaultVariant": true,
-      "mode": "sheet",
-      "slug": "xs205-ult-default",
-      "file": "assets/fx/sequence-v2/xs205-skill-2-batch06.png",
-      "columns": 8,
-      "rows": 8,
-      "frames": 64,
-      "mood": "rage",
-      "subPalette": "steel_beam_hammer",
+      "mode": "action",
+      "slug": "xs205-ultimate-default-xs04",
       "palette": {
-        "primary": "#7FA3C7",
-        "accent": "#FFD57A",
-        "tone": "#1C2633",
-        "vignette": "#364A63"
+        "primary": "#ff9647",
+        "accent": "#ffe7a1",
+        "tone": "#202742",
+        "vignette": "#202742"
       },
-      "env": {
-        "theme": "magnet_forge",
-        "tone": "#1C2633",
-        "vignette": "#364A63",
-        "rim": "#ABC8E6",
-        "accent": "#FFD57A",
-        "intensity": 1.12,
-        "motes": 38,
-        "groundPool": true,
-        "shatterOnUlt": true,
-        "hitStopOnUlt": true
-      },
-      "baseDuration": 3650,
+      "baseDuration": 1861,
       "hitTimes": [
-        1920
+        1061
       ],
       "playbackRate": 1,
-      "scope": "shared",
-      "sizeFactor": 0.56,
+      "scope": "targets",
       "layer": "both",
       "blend": "normal",
+      "sizeFactor": 0.7,
       "anchor": {
         "x": 0.5,
-        "y": 0.72
-      }
+        "y": 0.38
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 469
+        },
+        {
+          "id": "hit-01",
+          "at": 1061
+        },
+        {
+          "id": "recover-start",
+          "at": 1151
+        },
+        {
+          "id": "recover-end",
+          "at": 1861
+        }
+      ],
+      "reconstructionBatch": "xs-fx-batch04",
+      "sourceFrames": [
+        "assets/fx/custom/xs04-plate.png",
+        "assets/fx/custom/xs04-figures-v3.png"
+      ],
+      "flight": {
+        "motif": "girder",
+        "colors": [
+          "#ff9647",
+          "#ffe7a1"
+        ],
+        "hitMode": "simultaneous",
+        "releaseMs": 469,
+        "recoverMs": 1151,
+        "support": false,
+        "subtitle": "举锤悬梁，暗钢重锤由屏外直落，锤面压实后横梁两端迸出高热铁屑。",
+        "targetMode": "single",
+        "row": null,
+        "tuning": {
+          "chargeMs": 469,
+          "travelMs": 682,
+          "recoveryMs": 710,
+          "scale": 1,
+          "shake": 0,
+          "flash": 0,
+          "cutin": false,
+          "particleScale": 0.72
+        }
+      },
+      "action": {
+        "cardId": "xs205",
+        "style": "girder",
+        "route": "hammer",
+        "normal": false,
+        "ultimate": true,
+        "releaseMs": 469,
+        "hitTimes": [
+          1061
+        ],
+        "recoveryMs": 800,
+        "mode": "simultaneous",
+        "uniqueTargets": false,
+        "sky": true,
+        "force": 1.09,
+        "stride": 0.09,
+        "lift": 0.022,
+        "approach": "cast",
+        "ink": "#202742",
+        "sound": "rock",
+        "impactShake": true,
+        "motion": {
+          "ink": "#202742",
+          "contact": 0.38
+        },
+        "direction": "举锤悬梁，暗钢重锤由屏外直落，锤面压实后横梁两端迸出高热铁屑。",
+        "materialFile": "assets/fx/custom/xs04-atlas.webp",
+        "anchors": [
+          [
+            0.51047,
+            0.98803
+          ],
+          [
+            0.5,
+            0.93547
+          ],
+          [
+            0.45106,
+            0.66111
+          ],
+          [
+            0.97932,
+            0.02043
+          ],
+          [
+            0.9109,
+            0.5
+          ],
+          [
+            0.5,
+            0.5
+          ]
+        ],
+        "cells": [
+          [
+            4,
+            4,
+            191,
+            376
+          ],
+          [
+            388,
+            4,
+            376,
+            150
+          ],
+          [
+            4,
+            388,
+            376,
+            153
+          ],
+          [
+            388,
+            388,
+            367,
+            376
+          ],
+          [
+            4,
+            772,
+            376,
+            104
+          ],
+          [
+            388,
+            772,
+            312,
+            120
+          ]
+        ],
+        "edges": [
+          [
+            0.51047,
+            0.98803,
+            0.9712,
+            0.88165
+          ],
+          [
+            0.23936,
+            0.96333,
+            0.98271,
+            0.80333
+          ],
+          [
+            0.83511,
+            0.96405,
+            0.98537,
+            0.47386
+          ],
+          [
+            0.03678,
+            0.98537,
+            0.98501,
+            0.02926
+          ],
+          [
+            0.54654,
+            0.82212,
+            0.9109,
+            0.5
+          ],
+          [
+            0.52885,
+            0.82917,
+            0.90865,
+            0.45417
+          ]
+        ],
+        "poses": {
+          "windup": {
+            "width": 0.565574,
+            "height": 0.880775,
+            "left": -0.286341,
+            "sole": [
+              -0.218784,
+              -0.012546
+            ],
+            "grip": [
+              -0.072932,
+              -0.570016
+            ],
+            "tip": [
+              -0.222496,
+              -0.58857
+            ],
+            "file": "assets/fx/custom/xs04-windup.webp"
+          },
+          "strike": {
+            "width": 0.493446,
+            "height": 1.173324,
+            "left": -0.264183,
+            "sole": [
+              -0.218797,
+              -0.01358
+            ],
+            "grip": [
+              -0.012363,
+              -1.00493
+            ],
+            "tip": [
+              -0.092706,
+              -1.154492
+            ],
+            "file": "assets/fx/custom/xs04-strike.webp"
+          },
+          "follow": {
+            "width": 0.460335,
+            "height": 0.866695,
+            "left": -0.257207,
+            "sole": [
+              -0.218788,
+              -0.011222
+            ],
+            "grip": [
+              0.048206,
+              -0.364748
+            ],
+            "tip": [
+              0.043269,
+              -0.02358
+            ],
+            "file": "assets/fx/custom/xs04-follow.webp"
+          }
+        },
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 469
+          },
+          {
+            "id": "hit-01",
+            "at": 1061
+          },
+          {
+            "id": "recover-start",
+            "at": 1151
+          },
+          {
+            "id": "recover-end",
+            "at": 1861
+          }
+        ]
+      },
+      "legacyFile": "assets/fx/sequence-v2/xs205-skill-2-batch06.png"
     }
   ]
 }

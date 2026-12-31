@@ -48,5 +48,137 @@
     "assets/fx/custom/skill-impact.png",
     "assets/fx/custom/ult-impact.png"
   ],
-  "status": "in_progress"
+  "status": "in_progress",
+  "batch16": {
+    "title": "XS 第十六批 · 万象惊蛰",
+    "palette": {
+      "primary": "#ff8535",
+      "accent": "#ffeb87",
+      "tone": "#351b34",
+      "vignette": "#4A442E"
+    },
+    "element": "fire",
+    "role": "support",
+    "rarity": "SSR",
+    "source": "assets/fx/custom/xs16-poses.png",
+    "material": "assets/fx/custom/xs16-plate.png",
+    "prompt": "xs16-prompts.md",
+    "voice": "content/cards/xs202/assets/audio/xs16-ultimate.mp3",
+    "staging": "右向标准直立，脚底居中，敌方整组水平镜像。接触只随实际战报。禁止添加光球、整屏白闪和虚构伤害。",
+    "actions": [
+      {
+        "key": "normal",
+        "skillName": "秦薪炉·普攻",
+        "route": "coal",
+        "direction": "炉边一颗余炭被弹出，朝下坠落时才露出火芯。",
+        "targetMode": "enemy",
+        "releaseMs": 152,
+        "hitTimes": [
+          412
+        ],
+        "baseDuration": 743,
+        "observed": [
+          {
+            "count": 6,
+            "targets": [
+              "e1"
+            ]
+          },
+          {
+            "count": 3,
+            "targets": [
+              "e1"
+            ]
+          },
+          {
+            "count": 1,
+            "targets": [
+              "e0"
+            ]
+          }
+        ],
+        "description": "对一名敌人造成100%特攻伤害，获得35怒气。"
+      },
+      {
+        "key": "skill",
+        "skillName": "配两味",
+        "route": "brew",
+        "direction": "一叶托起一味，拂袖送出热流。双灰循敌方落点，叶灰和双叶循友方落点。",
+        "targetMode": "ally",
+        "releaseMs": 291,
+        "hitTimes": [
+          758
+        ],
+        "baseDuration": 1264,
+        "observed": [
+          {
+            "count": 6,
+            "targets": [
+              "a0"
+            ]
+          },
+          {
+            "count": 3,
+            "targets": [
+              "a0"
+            ]
+          },
+          {
+            "count": 1,
+            "targets": [
+              "a0"
+            ]
+          }
+        ],
+        "description": "站⑤时消耗2份药材配药：双叶治疗1名友方180%特攻；双灰对1名敌人造成160%特攻并附毒，每轮40%特攻、持续2轮；叶灰清友方2个减益并给100%特攻盾2轮。不足2份时只获得1份叶，不给免费药效。"
+      },
+      {
+        "key": "xs202-skill-2",
+        "skillName": "开炉",
+        "route": "spring",
+        "direction": "丹炉在队列中央坐稳，盖缝漏出第一缕天光。金焰托起药叶，热流分岔，六盏暖色在同一拍落稳。",
+        "targetMode": "team",
+        "releaseMs": 491,
+        "hitTimes": [
+          1260
+        ],
+        "baseDuration": 2166,
+        "observed": [
+          {
+            "count": 6,
+            "targets": [
+              "a0",
+              "a1",
+              "a2",
+              "a3",
+              "a4",
+              "a5"
+            ]
+          },
+          {
+            "count": 3,
+            "targets": [
+              "a0",
+              "a1",
+              "a2",
+              "a3",
+              "a4",
+              "a5"
+            ]
+          },
+          {
+            "count": 1,
+            "targets": [
+              "a0",
+              "a1",
+              "a2",
+              "a3",
+              "a4",
+              "a5"
+            ]
+          }
+        ]
+      }
+    ]
+  }
 }

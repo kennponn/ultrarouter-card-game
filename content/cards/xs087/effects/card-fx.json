@@ -94,5 +94,165 @@
         "y": 0.72
       }
     }
-  ]
+  ],
+  "batch11": {
+    "mode": "fxReview=11",
+    "script": "fx/batch11-action.js",
+    "art": {
+      "cells": [
+        [
+          6,
+          6,
+          372,
+          249
+        ],
+        [
+          390,
+          6,
+          372,
+          125
+        ],
+        [
+          774,
+          6,
+          372,
+          167
+        ],
+        [
+          6,
+          390,
+          372,
+          241
+        ],
+        [
+          390,
+          390,
+          372,
+          218
+        ],
+        [
+          774,
+          390,
+          372,
+          247
+        ],
+        [
+          6,
+          774,
+          372,
+          323
+        ]
+      ],
+      "poses": {
+        "windup": {
+          "file": "assets/fx/custom/xs11-windup.webp",
+          "width": 0.529752,
+          "height": 0.996584,
+          "left": -0.38267,
+          "tip": [
+            0.09228,
+            -0.41203
+          ],
+          "grip": [
+            0.04228,
+            -0.39203
+          ]
+        },
+        "strike": {
+          "file": "assets/fx/custom/xs11-strike.webp",
+          "width": 0.732723,
+          "height": 1.010792,
+          "left": -0.14485,
+          "tip": [
+            0.499266,
+            -0.807822
+          ],
+          "grip": [
+            0.449266,
+            -0.787822
+          ]
+        },
+        "follow": {
+          "file": "assets/fx/custom/xs11-follow.webp",
+          "width": 0.696188,
+          "height": 1.02297,
+          "left": -0.480705,
+          "tip": [
+            0.083553,
+            -0.807822
+          ],
+          "grip": [
+            0.033553,
+            -0.787822
+          ]
+        }
+      },
+      "idle": "assets/fx/custom/xs11-idle.webp",
+      "tip": [
+        0.982527,
+        0.594378
+      ],
+      "materialFile": "assets/fx/custom/xs11-atlas.webp"
+    },
+    "actions": [
+      {
+        "key": "normal",
+        "skillName": "薛耳石·普攻",
+        "route": "knock",
+        "style": "xs087",
+        "direction": "近身叩击，掌根压住，岩屑从下沿蹦开。",
+        "releaseMs": 155,
+        "hitTimes": [
+          410
+        ],
+        "optionalFollow": false,
+        "baseDuration": 752,
+        "materialFile": "assets/fx/custom/xs11-atlas.webp",
+        "target": "enemy",
+        "statusOnly": false,
+        "support": false,
+        "rule": "one p100",
+        "label": "常规单体"
+      },
+      {
+        "key": "skill",
+        "skillName": "摊山掌",
+        "route": "palm",
+        "style": "xs087",
+        "direction": "后足蹬地，力从腰背送到掌根，山掌横推，掌停尘不停。",
+        "releaseMs": 273,
+        "hitTimes": [
+          710
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1213,
+        "materialFile": "assets/fx/custom/xs11-atlas.webp",
+        "target": "enemy",
+        "statusOnly": false,
+        "support": false,
+        "rule": "highAtk p160 drain20",
+        "label": "敌方最高攻击者"
+      },
+      {
+        "key": "xs087-skill-2",
+        "skillName": "扶尾音",
+        "route": "buttress",
+        "style": "xs087",
+        "direction": "后排脚下三段岩层托住尾音。山脊受重先沉再稳，暖光顺裂纹回传。",
+        "releaseMs": 387,
+        "hitTimes": [
+          1020
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1714,
+        "materialFile": "assets/fx/custom/xs11-atlas.webp",
+        "target": "team",
+        "row": "back",
+        "statusOnly": false,
+        "support": true,
+        "rule": "rearTeam cleanse brace",
+        "label": "我方后排"
+      }
+    ]
+  }
 }

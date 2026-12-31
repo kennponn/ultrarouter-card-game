@@ -22,12 +22,70 @@
       "skillText": "270% 物攻；攻击前驱散 1 个增益；目标怒气 ≥75 时再 -25 怒；+1 层回响。",
       "mood": "fury",
       "branchTag": "skill-fury",
-      "visualDirection": "赤绯次声波刃凌厉斩落，撕散目标增益并震荡出急促低频赤金声圈",
-      "durationMs": 2420,
+      "visualDirection": "手腕叩磬，薄刃横截，短回声卸力",
+      "durationMs": 1350,
       "hitTimes": [
-        1162
+        692
       ],
-      "scope": "targets"
+      "scope": "targets",
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 210
+        },
+        {
+          "id": "hit-01",
+          "at": 692
+        },
+        {
+          "id": "recover-end",
+          "at": 1350
+        }
+      ],
+      "baseDuration": 1350,
+      "mechanicResult": "270% 物攻；攻击前驱散 1 个增益；目标怒气 ≥75 时再 -25 怒；+1 层回响。",
+      "visualMaterial": "acoustic",
+      "palette": {
+        "primary": "#B98CDE",
+        "accent": "#FFF0D2",
+        "highlight": "#FFF0D2"
+      },
+      "forbidden": [
+        "character",
+        "enemy",
+        "battlefield",
+        "floor scene",
+        "text",
+        "numbers",
+        "logo",
+        "watermark",
+        "opaque background",
+        "border",
+        "grid lines"
+      ],
+      "sourceFrames": [
+        "assets/fx/custom/recon02-subject.png",
+        "assets/fx/custom/recon03-detail.png",
+        "assets/fx/custom/recon04-materials.webp",
+        "assets/fx/custom/recon04-ready.webp",
+        "assets/fx/custom/recon04-strike.webp"
+      ],
+      "choreography": {
+        "revision": 3,
+        "kind": "acoustic",
+        "design": "手腕叩磬，薄刃横截，短回声卸力",
+        "support": false,
+        "detailFile": "assets/fx/custom/recon03-detail.png",
+        "materialFile": "assets/fx/custom/recon04-materials.webp",
+        "poses": {
+          "ready": "assets/fx/custom/recon04-ready.webp",
+          "strike": "assets/fx/custom/recon04-strike.webp"
+        }
+      }
     },
     "ultimate": {
       "skillKey": "xs038-skill-2",
@@ -35,18 +93,195 @@
       "skillText": "210% 物攻；怒气最高者 -40，其余 -10；引爆全体回响，每层追 20%；自身下次普攻追 100% 物攻。",
       "mood": "rage",
       "branchTag": "xs038-skill-2-rage",
-      "visualDirection": "全屏赤金声纹共振扩张，先拍重叩引爆敌阵全体回响并震散敌方怒气",
-      "durationMs": 3450,
+      "visualDirection": "三磬依次摆开，弦面切过受击点，余音跟随主拍",
+      "durationMs": 1600,
       "hitTimes": [
-        1784
+        834
       ],
-      "scope": "shared"
+      "scope": "shared",
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 250
+        },
+        {
+          "id": "hit-01",
+          "at": 834
+        },
+        {
+          "id": "recover-end",
+          "at": 1600
+        }
+      ],
+      "baseDuration": 1600,
+      "mechanicResult": "210% 物攻；怒气最高者 -40，其余 -10；引爆全体回响，每层追 20%；自身下次普攻追 100% 物攻。",
+      "visualMaterial": "acoustic",
+      "palette": {
+        "primary": "#B98CDE",
+        "accent": "#FFF0D2",
+        "highlight": "#FFF0D2"
+      },
+      "forbidden": [
+        "character",
+        "enemy",
+        "battlefield",
+        "floor scene",
+        "text",
+        "numbers",
+        "logo",
+        "watermark",
+        "opaque background",
+        "border",
+        "grid lines"
+      ],
+      "sourceFrames": [
+        "assets/fx/custom/recon02-subject.png",
+        "assets/fx/custom/recon02-ultimate.png",
+        "assets/fx/custom/recon03-detail.png",
+        "assets/fx/custom/recon04-materials.webp",
+        "assets/fx/custom/recon04-ready.webp",
+        "assets/fx/custom/recon04-strike.webp"
+      ],
+      "choreography": {
+        "revision": 3,
+        "kind": "acoustic",
+        "design": "三磬依次摆开，弦面切过受击点，余音跟随主拍",
+        "support": false,
+        "detailFile": "assets/fx/custom/recon03-detail.png",
+        "materialFile": "assets/fx/custom/recon04-materials.webp",
+        "poses": {
+          "ready": "assets/fx/custom/recon04-ready.webp",
+          "strike": "assets/fx/custom/recon04-strike.webp"
+        }
+      }
     }
   },
   "assets": [
     "assets/fx/custom/cast-seal.png",
     "assets/fx/custom/skill-impact.png",
-    "assets/fx/custom/ult-impact.png"
+    "assets/fx/custom/skill-recon01-cast.png",
+    "assets/fx/custom/skill-recon01-impact.png",
+    "assets/fx/custom/skill-recon01.gif",
+    "assets/fx/custom/ult-impact.png",
+    "assets/fx/custom/ult-recon01-cast.png",
+    "assets/fx/custom/ult-recon01-impact.png",
+    "assets/fx/custom/xs038-skill-2-recon01.gif",
+    "assets/fx/sequence-v2/skill-recon01.png",
+    "assets/fx/sequence-v2/xs038-skill-2-recon01.png",
+    "assets/fx/custom/recon02-subject.png",
+    "assets/fx/custom/recon03-detail.png",
+    "assets/fx/custom/recon02-ultimate.png",
+    "assets/fx/custom/recon04-materials.webp",
+    "assets/fx/custom/recon04-ready.webp",
+    "assets/fx/custom/recon04-strike.webp"
   ],
-  "status": "in_progress"
+  "status": "review",
+  "reconstructionBatch": "xs-fx-batch01-recon02",
+  "selectionGroup": "回归覆盖",
+  "selectionReason": "复核单点截音与全体次声的范围区分。",
+  "batchStatus": "review",
+  "prohibitedElements": [
+    "character",
+    "enemy",
+    "battlefield",
+    "floor scene",
+    "text",
+    "numbers",
+    "logo",
+    "watermark",
+    "opaque background",
+    "border",
+    "grid lines"
+  ],
+  "visualSpec": {
+    "material": "resonant ink ribbon and bronze echo rings",
+    "primary": "#B98CDE",
+    "accent": "#FFF0D2",
+    "highlight": "#FFF0D2",
+    "environmentTheme": "echo chamber",
+    "transparentMargin": "minimum 10% on all sides",
+    "centerClearance": "keep caster and combat UI readable"
+  },
+  "reuseNote": "沿用第二版主材质、兼容标识和初版回放。第三版增加独立透明部件，按实际目标分别绘制角色前后景。",
+  "mechanicBreakdown": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "截次声",
+      "targetType": "当前攻击最高敌人",
+      "result": "270% 物攻；攻击前驱散 1 个增益；目标怒气 ≥75 时再 -25 怒；+1 层回响。",
+      "hitEvents": [
+        {
+          "id": "hit-01",
+          "at": 692,
+          "visualPeak": "手腕叩磬，薄刃横截，短回声卸力"
+        }
+      ],
+      "statusResult": "驱散、减怒和回响按目标结算。",
+      "hitMode": "perTarget"
+    },
+    "ultimate": {
+      "skillKey": "xs038-skill-2",
+      "skillName": "远叩散势",
+      "targetType": "敌方全体",
+      "result": "210% 物攻；怒气最高者 -40，其余 -10；引爆全体回响，每层追 20%；自身下次普攻追 100% 物攻。",
+      "hitEvents": [
+        {
+          "id": "hit-01",
+          "at": 834,
+          "visualPeak": "三磬依次摆开，弦面切过受击点，余音跟随主拍"
+        }
+      ],
+      "statusResult": "全体同拍，怒气变化和后续追击独立读取战报。",
+      "hitMode": "perTarget"
+    }
+  },
+  "runtimeLayer": "both",
+  "visualRevision": 3,
+  "visualDesign": "手腕叩磬，薄刃横截，短回声卸力。三磬依次摆开，弦面切过受击点，余音跟随主拍。",
+  "forbiddenMainComposition": [
+    "统一圆环主体",
+    "圆环整体飞到目标",
+    "同一图案换色替代动作",
+    "修改战斗数值"
+  ],
+  "recon05": {
+    "motions": [
+      {
+        "skillKey": "normal",
+        "variant": "default",
+        "releaseMs": 180,
+        "hitTimes": [
+          504
+        ],
+        "baseDuration": 1010,
+        "direction": "轻叩铜磬，一道弦音"
+      },
+      {
+        "skillKey": "skill",
+        "variant": "default",
+        "releaseMs": 210,
+        "hitTimes": [
+          692
+        ],
+        "baseDuration": 1350,
+        "direction": "手腕叩磬，薄刃横截，短回声卸力"
+      },
+      {
+        "skillKey": "xs038-skill-2",
+        "variant": "default",
+        "releaseMs": 250,
+        "hitTimes": [
+          834
+        ],
+        "baseDuration": 1600,
+        "direction": "三磬依次摆开，弦面切过受击点，余音跟随主拍"
+      }
+    ],
+    "resources": "复用本卡第二版主体、第三版细节与第四版材质及双姿态。",
+    "timing": "按实际 UID 和段次接触，拦截不画实击。收势并入回位，不改变战斗结算。"
+  }
 }

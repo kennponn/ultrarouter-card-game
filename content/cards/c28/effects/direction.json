@@ -1,0 +1,243 @@
+{
+  "cardId": "c28",
+  "name": "海璃",
+  "element": "water",
+  "role": "heal",
+  "review22": {
+    "batch": "xs-fx-batch22",
+    "cardId": "c28",
+    "name": "海璃",
+    "standingPose": "assets/fx/custom/c22-idle.webp",
+    "palette": [
+      "#518cff",
+      "#cafaff",
+      "#100f42"
+    ],
+    "base": {
+      "atk": 270,
+      "spAtk": 330
+    },
+    "actions": [
+      {
+        "skillKey": "normal",
+        "name": "潮珠微光",
+        "text": "对单体造成90%特攻伤害",
+        "channel": "spAtk",
+        "target": "enemy",
+        "route": "nacre",
+        "sourceType": "hand",
+        "releaseMs": 231,
+        "hitMs": 537,
+        "recoveryMs": 438,
+        "contact": 0.54,
+        "direction": "埙口吐出一道细水线，珠尖渐亮，入水后一串细泡沿原光路升起。",
+        "baseDuration": 975,
+        "markers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 231
+          },
+          {
+            "id": "hit-01",
+            "at": 537
+          },
+          {
+            "id": "recover-start",
+            "at": 627
+          },
+          {
+            "id": "recover-end",
+            "at": 975
+          }
+        ],
+        "videoStartSeconds": 32.1
+      },
+      {
+        "skillKey": "skill",
+        "name": "沧海安魂",
+        "text": "治疗全队（220%物攻），并给予相当于60%物攻的护盾",
+        "channel": "atk",
+        "target": "team",
+        "route": "sounding",
+        "sourceType": "environment",
+        "releaseMs": 1080,
+        "hitMs": 2730,
+        "recoveryMs": 2090,
+        "contact": 0.34,
+        "direction": "队伍身后先升起一串深海气泡，庞大的鲸腹从暗处越过。贝母自深水托住每个落点，碎银沿鳍后的尾流上浮。",
+        "baseDuration": 4820,
+        "markers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 1080
+          },
+          {
+            "id": "hit-01",
+            "at": 2730
+          },
+          {
+            "id": "recover-start",
+            "at": 2820
+          },
+          {
+            "id": "recover-end",
+            "at": 4820
+          }
+        ],
+        "videoStartSeconds": 33.17
+      }
+    ],
+    "material": "assets/fx/custom/c22-atlas.webp",
+    "poses": {
+      "windup": {
+        "file": "assets/fx/custom/c22-windup.webp",
+        "width": 0.428856,
+        "height": 0.99602,
+        "left": -0.245841,
+        "tip": [
+          0.134259,
+          -0.292388
+        ],
+        "grip": [
+          0.081259,
+          -0.282388
+        ]
+      },
+      "strike": {
+        "file": "assets/fx/custom/c22-strike.webp",
+        "width": 0.625871,
+        "height": 1.00398,
+        "left": -0.422677,
+        "tip": [
+          0.169363,
+          -0.749104
+        ],
+        "grip": [
+          0.116363,
+          -0.739104
+        ]
+      },
+      "follow": {
+        "file": "assets/fx/custom/c22-follow.webp",
+        "width": 0.446766,
+        "height": 0.99602,
+        "left": -0.262139,
+        "tip": [
+          0.1299,
+          -0.277463
+        ],
+        "grip": [
+          0.0769,
+          -0.267463
+        ]
+      }
+    },
+    "anchors": {
+      "idle": {
+        "crop": [
+          518,
+          1005
+        ],
+        "foot": [
+          259,
+          1004
+        ]
+      },
+      "windup": {
+        "crop": [
+          431,
+          1001
+        ],
+        "foot": [
+          254,
+          1000
+        ],
+        "tip": [
+          382,
+          677
+        ],
+        "pivot": 247
+      },
+      "strike": {
+        "crop": [
+          629,
+          1009
+        ],
+        "foot": [
+          449,
+          1008
+        ],
+        "tip": [
+          595,
+          226
+        ],
+        "pivot": 425
+      },
+      "follow": {
+        "crop": [
+          449,
+          1001
+        ],
+        "foot": [
+          272,
+          1000
+        ],
+        "tip": [
+          394,
+          692
+        ],
+        "pivot": 263
+      }
+    },
+    "cells": [
+      [
+        8,
+        8,
+        496,
+        233
+      ],
+      [
+        520,
+        8,
+        496,
+        251
+      ],
+      [
+        8,
+        520,
+        496,
+        275
+      ],
+      [
+        520,
+        520,
+        325,
+        496
+      ]
+    ],
+    "depthLayers": [
+      "远景",
+      "主体",
+      "接触",
+      "余势"
+    ],
+    "audio": {
+      "bgm": false,
+      "voice": false,
+      "combatSfx": "shared"
+    },
+    "sources": [
+      "content/cards/c28/assets/fx/custom/c22-poses.png",
+      "content/cards/c28/assets/fx/custom/c22-plate.png"
+    ],
+    "status": "review"
+  }
+}

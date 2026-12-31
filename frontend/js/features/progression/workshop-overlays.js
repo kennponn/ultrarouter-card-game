@@ -32,11 +32,9 @@ function toggleSquadFilters(open = document.getElementById('squad-filter-sheet')
 
 async function autoBuildSquad() {
   if (!requireGame() || squadMutation?.epoch === Store.sessionEpoch) return;
-  const curTeam = teamIndex() - 1, otherSet = new Set();
-  squadTeams().forEach((list, idx) => { if (idx !== curTeam) list.forEach(id => otherSet.add(id)); });
   const squad = [...SAVE.squad];
   if (squad.length >= SQUAD_LIMIT) return toast("当前队伍已满，已保留现有阵容");
-  const pool = GIRLS.filter(g => SAVE.girls[g.id]?.star > 0 && !otherSet.has(g.id) && !squad.includes(g.id))
+  const pool = GIRLS.filter(g => SAVE.girls[g.id]?.star > 0 && !squad.includes(g.id))
     .sort((a, b) => powerOf(b.id) - powerOf(a.id));
   const picked = pool.slice(0, SQUAD_LIMIT - squad.length).map(g => g.id);
   if (!picked.length) return toast("暂无可补位的伙伴");
@@ -78,7 +76,7 @@ function heroQuickUpgradeBarHTML(girl, own, cap, full) {
   if (document.querySelector('#page-cultivation.active')) {
     const books = rules.materials.map(m => `<button type="button" onclick="openMaterialSources('${m.id}')">${atelierIcon(m.id)}<b>${esc(atelierItem(m.id)?.name || m.id)}</b><span>持有 ${(SAVE.mats[m.id]||0).toLocaleString()}</span><small>+${upgradeMaterialXP(own,m).toLocaleString()} 经验</small></button>`);
     return `<section class="cp-books"><h4 class="cp-line">经验书卷</h4><div>${books.join('')}</div>
-      <div class="xp-quick-btns cp-actions">${[p1,p5,p10,maxPlan].map((plan,index)=>`<button type="button" class="${index===3?'primary':''}" onclick="quickHeroUpgrade(${[1,5,10,150][index]})" ${plan && !heroQuickFeedBusy?'':'disabled'}>${['升 1 级','升 5 级','升 10 级','最大'][index]}${plan?`<small>→ Lv.${plan.level}</small>`:''}</button>`).join('')}</div>
+      <div class="xp-quick-btns cp-actions">${[p1,p5,p10,maxPlan].map((plan,index)=>`<button type="button" ${index===3?'class="primary" data-upgrade-max':''} onclick="quickHeroUpgrade(${[1,5,10,150][index]})" ${plan && !heroQuickFeedBusy?'':'disabled'}>${['升 1 级','升 5 级','升 10 级','最大'][index]}${plan?`<small>→ Lv.${plan.level}</small>`:''}</button>`).join('')}</div>
       <div class="cp-actions"><button type="button" class="primary" data-upgrade-open onclick="openUpgradePicker()" ${full?'disabled':''}>${full?'已达当前等级上限':'自选升级材料'}</button></div></section>`;
   }
   const stockSummary = rules.materials.map(m => `<span class="xp-mini-chip"><b>${esc(atelierItem(m.id)?.name || m.id)}</b><em>×${(SAVE.mats[m.id] || 0).toLocaleString()}</em></span>`).join("");
@@ -231,12 +229,16 @@ function showSmartOverlay(title, body, meta = {}) {
 }
 
 function openArtifactSubmodal(girlId, kind = "gems", slot = 1, mode = "equip") {
-  if (!requireGame() || !SAVE.girls[girlId]?.star || !["gems", "chips", "curios"].includes(kind)) return;
+  if (!requireGame() || window.HarborAccess?.feature(kind) === false || !SAVE.girls[girlId]?.star || !["gems", "chips", "curios"].includes(kind)) return;
   wsSubmodalPainting = true;
   try {
     if (!visibleWorkshop() || currentWorkshop()?.id !== girlId) openWorkshop(girlId, kind);
     const view = currentWorkshop();
     if (!view) return;
+    if (view.tab!==kind || view.slot!==Number(slot)) {
+      view.item="";
+      delete view.gemMode;
+    }
     view.tab = kind;
     view.slot = kind === "curios" ? 1 : (Number(slot) || view.slot || 1);
     view.inventoryOpen = false;
@@ -312,6 +314,10 @@ function renderArtifactSubmodalContent() {
     { label: "工坊管理", active: st.mode === "manage", onclick: "switchArtifactSubmodalMode('manage')" },
     { label: "召唤", active: st.mode === "draw", onclick: "switchArtifactSubmodalMode('draw')" }
   ];
+  if (kind==="gems" && st.mode!=="draw" && typeof renderGalleryGems==="function" &&
+      document.querySelector("#page-cultivation.active") && gemRules() && parts.management.some(html=>html.includes("data-artifact-management"))) {
+    return renderGalleryGems(st,view,parts,slotMetas,tabs);
+  }
   let body = "";
   if (st.mode === "equip") {
     const compare = workshopCompareMarkup(view, own);
@@ -374,16 +380,17 @@ function applySubmodalInventoryFilters() {
     const em = btn.querySelector("em,strong")?.textContent || "";
     const cnt = Number(em.replace(/[^\d]/g, "")) || 0;
     const qk = btn.dataset.artifactQuality || "";
-    const okText = !q || btn.textContent.toLowerCase().includes(q);
-    const okOwn = !ownedOnly || cnt > 0 || btn.classList.contains("is-selected");
-    const okTier = tier === "all" || (tierMap[tier] || []).includes(qk);
+    const okText = !q || (btn.dataset.query || btn.textContent).toLowerCase().includes(q);
+    const okOwn = !ownedOnly || Number(btn.dataset.stock ?? cnt) > 0 || btn.classList.contains("is-selected");
+    const okTier = tier === "all" || (btn.dataset.stock!==undefined ? qk===tier : (tierMap[tier] || []).includes(qk));
     btn.hidden = !(okText && okOwn && okTier);
   });
   const vis = buttons.filter(b => !b.hidden).length;
   const out = document.querySelector("#ws-submodal [data-subm-inv-count]");
   if (out) out.textContent = `${vis} / ${buttons.length} 项`;
   const empty = document.querySelector("#ws-submodal [data-subm-empty]");
-  if (empty) empty.hidden = !buttons.length || vis > 0;
+  if (empty) empty.hidden = vis > 0;
+  if (host.closest(".jewel-bag")) syncGalleryBag(buttons);
 }
 
 async function equipInArtifactSubmodal(closeAfter) {
@@ -505,19 +512,20 @@ function openQuickLoadoutSubmodal(girlId) {
       const key = own[tab]?.[m.slot-1];
       const art = key ? workshopResourceIcon(key) : m.open ? '<i>＋</i>' : cultivationIcon('lock');
       return `<button type="button" class="loadout-slot-card ${m.open ? "" : "is-closed"} ${m.hasItem ? "is-filled" : ""}"
-        ${m.quality ? `data-artifact-quality="${esc(m.quality)}"` : ""} onclick="openArtifactSubmodal('${girlId}','${tab}',${m.slot},'equip')">
-        <span>${m.slot}${unit}</span>${art}<b>${esc(m.short)}</b><small>${m.open ? (m.hasItem ? "更换 ›" : empty) : closed}</small></button>`;
+        ${m.quality ? `data-artifact-quality="${esc(m.quality)}"` : ""} onclick="openArtifactSubmodal('${girlId}','${tab}',${m.slot},'equip')"
+        aria-label="${m.slot}${unit} · ${esc(m.short)}" title="${m.slot}${unit} · ${esc(m.short)}">
+        <span>${m.slot}${unit}</span>${art}<b>${esc(!m.open && tab==="chips" ? workshopRules().chip_stars[m.slot-1]+"星开启" : m.short)}</b><small>${m.open ? (m.hasItem ? "更换 ›" : empty) : closed}</small></button>`;
     });
     return `<section class="art-mgmt-card">
-      <div class="art-sec-head"><h4>${title}</h4><div class="art-preset-group">
-        <button type="button" class="art-chip-btn is-accent" onclick="autoEquipHeroArtifacts('${girlId}','${tab}')">⚡ ${fill}</button>
-        <button type="button" class="art-chip-btn" onclick="openArtifactSubmodal('${girlId}','${tab}',1,'draw')">✦ 召唤${item}</button></div></div>
-      <div class="loadout-slot-grid ${tab === "chips" ? "is-six" : "is-nine"}">${buttons.join("")}</div>
+      <div class="art-sec-head"><h4>${title} <em>${tab==="chips"?slots.filter(m=>m.hasItem).length:"已开 "+(own.sockets||0)} / ${slots.length}</em></h4><div class="art-preset-group">
+        <button type="button" class="art-chip-btn is-accent" onclick="autoEquipHeroArtifacts('${girlId}','${tab}')">${fill}</button>
+        <button type="button" class="art-chip-btn" onclick="openArtifactSubmodal('${girlId}','${tab}',1,'draw')">召唤${item}</button></div></div>
+      <div data-no-item-tooltip class="loadout-slot-grid ${tab === "chips" ? "is-six" : "is-nine"}">${buttons.join("")}</div>
     </section>`;
   };
   const body = `<div class="subm-body-pad loadout-hub-grid">
-    ${slotSection("chips",{title:"六方芯片矩阵（1–6号槽）",item:"芯片",fill:"一键装满空槽",unit:"号槽",empty:"+ 点击选装",closed:"未解锁"})}
-    ${slotSection("gems",{title:`九曜宝石星环（已开 ${own.sockets || 0}/9 孔）`,item:"宝石",fill:"一键镶满空孔",unit:"孔",empty:"+ 镶嵌",closed:"点击开孔"})}
+    ${slotSection("chips",{title:"六方芯片矩阵",item:"芯片",fill:"一键填满空位",unit:"号槽",empty:"+ 点击选装",closed:"未解锁"})}
+    ${slotSection("gems",{title:"九曜宝石星环",item:"宝石",fill:"一键镶满空孔",unit:"孔",empty:"+ 镶嵌",closed:"点击开孔"})}
     <div class="loadout-trio-row">
       <section class="art-mgmt-card" data-feature="curios">
         <div class="art-sec-head"><h4>奇物圣匣</h4><button type="button" class="art-chip-btn is-accent" onclick="openArtifactSubmodal('${girlId}','curios',1,'equip')">${curio ? "更换奇物" : "选装奇物"}</button></div>
@@ -595,6 +603,7 @@ function refreshWorkshopSubmodal() {
   if (!Store.ready() || wsSubmodalState.epoch !== Store.sessionEpoch) return closeSubmodal(false);
   const { kind, girlId } = wsSubmodalState;
   if (["gems", "chips", "curios"].includes(kind)) renderArtifactSubmodalContent();
+  else if (kind === "depository") openCurioDepository();
   else if (kind === "loadout" && girlId) openQuickLoadoutSubmodal(girlId);
   else if (kind === "sigil-picker" && girlId) openSigilPicker(girlId);
   else if (kind === "sigil-bag") openSigilBagSubmodal(girlId);

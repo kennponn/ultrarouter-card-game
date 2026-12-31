@@ -1,52 +1,582 @@
 {
   "cardId": "xs129",
   "batch": 16,
+  "reconstructionBatch": "xs-fx-batch04",
   "entries": [
+    {
+      "name": "夏临丘",
+      "skillKey": "normal",
+      "skillName": "夏临丘·普攻",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "action",
+      "slug": "xs129-normal-default-xs04",
+      "palette": {
+        "primary": "#62b1ff",
+        "accent": "#e4feff",
+        "tone": "#14264b",
+        "vignette": "#14264b"
+      },
+      "baseDuration": 791,
+      "hitTimes": [
+        415
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "layer": "both",
+      "blend": "normal",
+      "sizeFactor": 0.7,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.35
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 164
+        },
+        {
+          "id": "hit-01",
+          "at": 415
+        },
+        {
+          "id": "recover-start",
+          "at": 505
+        },
+        {
+          "id": "recover-end",
+          "at": 791
+        }
+      ],
+      "reconstructionBatch": "xs-fx-batch04",
+      "sourceFrames": [
+        "assets/fx/custom/xs04-plate.png",
+        "assets/fx/custom/xs04-figures.png"
+      ],
+      "flight": {
+        "motif": "glacierStep",
+        "colors": [
+          "#62b1ff",
+          "#e4feff"
+        ],
+        "hitMode": "simultaneous",
+        "releaseMs": 164,
+        "recoverMs": 505,
+        "support": false,
+        "subtitle": "抬膝前顶，长牙斜挑，冰碴沿切线飞散。",
+        "targetMode": "single",
+        "row": null,
+        "tuning": {
+          "chargeMs": 164,
+          "travelMs": 341,
+          "recoveryMs": 286,
+          "scale": 1,
+          "shake": 0,
+          "flash": 0,
+          "cutin": false,
+          "particleScale": 0.72
+        }
+      },
+      "action": {
+        "cardId": "xs129",
+        "style": "glacierStep",
+        "route": "tusk",
+        "normal": true,
+        "ultimate": false,
+        "releaseMs": 164,
+        "hitTimes": [
+          415
+        ],
+        "recoveryMs": 376,
+        "mode": "simultaneous",
+        "uniqueTargets": false,
+        "sky": false,
+        "force": 0.65,
+        "stride": 0.09,
+        "lift": 0.022,
+        "approach": "cast",
+        "ink": "#14264b",
+        "sound": "peak",
+        "impactShake": false,
+        "motion": {
+          "ink": "#14264b",
+          "contact": 0.48
+        },
+        "direction": "抬膝前顶，长牙斜挑，冰碴沿切线飞散。",
+        "materialFile": "assets/fx/custom/xs04-atlas.webp",
+        "anchors": [
+          [
+            0.98537,
+            0.04607
+          ],
+          [
+            0.51132,
+            0.98537
+          ],
+          [
+            0.02043,
+            0.97723
+          ],
+          [
+            0.97957,
+            0.02104
+          ],
+          [
+            0.90824,
+            0.50417
+          ],
+          [
+            0.5,
+            0.5
+          ]
+        ],
+        "cells": [
+          [
+            4,
+            4,
+            376,
+            369
+          ],
+          [
+            388,
+            4,
+            265,
+            376
+          ],
+          [
+            4,
+            388,
+            376,
+            307
+          ],
+          [
+            388,
+            388,
+            376,
+            355
+          ],
+          [
+            4,
+            772,
+            267,
+            120
+          ],
+          [
+            388,
+            772,
+            376,
+            115
+          ]
+        ],
+        "edges": [
+          [
+            0.33644,
+            0.98509,
+            0.98537,
+            0.04607
+          ],
+          [
+            0.51132,
+            0.98537,
+            0.98302,
+            0.38697
+          ],
+          [
+            0.03324,
+            0.98208,
+            0.98537,
+            0.02443
+          ],
+          [
+            0.34707,
+            0.98451,
+            0.98537,
+            0.44085
+          ],
+          [
+            0.54869,
+            0.82917,
+            0.90824,
+            0.50417
+          ],
+          [
+            0.5359,
+            0.83043,
+            0.9109,
+            0.48261
+          ]
+        ],
+        "poses": {
+          "windup": {
+            "width": 0.522312,
+            "height": 0.92574,
+            "left": -0.243341,
+            "sole": [
+              -0.088346,
+              -0.010872
+            ],
+            "grip": [
+              0.219076,
+              -0.696376
+            ],
+            "tip": [
+              0.263844,
+              -0.703448
+            ],
+            "file": "assets/fx/custom/xs04-windup.webp"
+          },
+          "strike": {
+            "width": 0.446016,
+            "height": 0.88549,
+            "left": -0.266662,
+            "sole": [
+              -0.088338,
+              -0.011506
+            ],
+            "grip": [
+              0.041226,
+              -0.750016
+            ],
+            "tip": [
+              0.058888,
+              -0.755905
+            ],
+            "file": "assets/fx/custom/xs04-strike.webp"
+          },
+          "follow": {
+            "width": 0.491775,
+            "height": 0.837042,
+            "left": -0.159757,
+            "sole": [
+              -0.08834,
+              -0.072595
+            ],
+            "grip": [
+              0.156657,
+              -0.665061
+            ],
+            "tip": [
+              0.17314,
+              -0.695688
+            ],
+            "file": "assets/fx/custom/xs04-follow.webp"
+          }
+        },
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 164
+          },
+          {
+            "id": "hit-01",
+            "at": 415
+          },
+          {
+            "id": "recover-start",
+            "at": 505
+          },
+          {
+            "id": "recover-end",
+            "at": 791
+          }
+        ]
+      }
+    },
     {
       "name": "夏临丘",
       "skillKey": "skill",
       "skillName": "长牙开道",
       "variant": "default",
       "defaultVariant": true,
-      "mode": "sheet",
-      "slug": "xs129-skill-default",
-      "file": "assets/fx/sequence-v2/skill-batch16.png",
-      "columns": 6,
-      "rows": 4,
-      "frames": 24,
-      "mood": "calm",
-      "subPalette": "r6_ice_snow_tusk",
+      "mode": "action",
+      "slug": "xs129-skill-default-xs04",
       "palette": {
-        "primary": "#6BC7F0",
-        "accent": "#F0FCFF",
-        "tone": "#12293B",
-        "vignette": "#224F70"
+        "primary": "#62b1ff",
+        "accent": "#e4feff",
+        "tone": "#14264b",
+        "vignette": "#14264b"
       },
-      "env": {
-        "theme": "frost_mirror",
-        "tone": "#12293B",
-        "vignette": "#224F70",
-        "rim": "#9EE0FF",
-        "accent": "#F0FCFF",
-        "intensity": 0.85,
-        "motes": 24,
-        "groundPool": true,
-        "shatterOnUlt": false,
-        "hitStopOnUlt": false
-      },
-      "baseDuration": 2440,
+      "baseDuration": 1246,
       "hitTimes": [
-        1220
+        717
       ],
       "playbackRate": 1,
       "scope": "targets",
-      "sizeFactor": 0.72,
       "layer": "both",
       "blend": "normal",
+      "sizeFactor": 0.7,
       "anchor": {
         "x": 0.5,
-        "y": 0.72
-      }
+        "y": 0.35
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 302
+        },
+        {
+          "id": "hit-01",
+          "at": 717
+        },
+        {
+          "id": "recover-start",
+          "at": 807
+        },
+        {
+          "id": "recover-end",
+          "at": 1246
+        }
+      ],
+      "reconstructionBatch": "xs-fx-batch04",
+      "sourceFrames": [
+        "assets/fx/custom/xs04-plate.png",
+        "assets/fx/custom/xs04-figures.png"
+      ],
+      "flight": {
+        "motif": "glacierStep",
+        "colors": [
+          "#62b1ff",
+          "#e4feff"
+        ],
+        "hitMode": "simultaneous",
+        "releaseMs": 302,
+        "recoverMs": 807,
+        "support": false,
+        "subtitle": "肩撞踏实，冰沟推抵前排，从足下挑出冰牙，碎片翻面回落。",
+        "targetMode": "row",
+        "row": "front",
+        "tuning": {
+          "chargeMs": 302,
+          "travelMs": 505,
+          "recoveryMs": 439,
+          "scale": 1,
+          "shake": 0,
+          "flash": 0,
+          "cutin": false,
+          "particleScale": 0.72
+        }
+      },
+      "action": {
+        "cardId": "xs129",
+        "style": "glacierStep",
+        "route": "plough",
+        "normal": false,
+        "ultimate": false,
+        "releaseMs": 302,
+        "hitTimes": [
+          717
+        ],
+        "recoveryMs": 529,
+        "mode": "simultaneous",
+        "uniqueTargets": false,
+        "sky": false,
+        "force": 0.87,
+        "stride": 0.09,
+        "lift": 0.022,
+        "approach": "cast",
+        "ink": "#14264b",
+        "sound": "peak",
+        "impactShake": false,
+        "motion": {
+          "ink": "#14264b",
+          "contact": 0.35
+        },
+        "direction": "肩撞踏实，冰沟推抵前排，从足下挑出冰牙，碎片翻面回落。",
+        "materialFile": "assets/fx/custom/xs04-atlas.webp",
+        "anchors": [
+          [
+            0.98537,
+            0.04607
+          ],
+          [
+            0.51132,
+            0.98537
+          ],
+          [
+            0.02043,
+            0.97723
+          ],
+          [
+            0.97957,
+            0.02104
+          ],
+          [
+            0.90824,
+            0.50417
+          ],
+          [
+            0.5,
+            0.5
+          ]
+        ],
+        "cells": [
+          [
+            4,
+            4,
+            376,
+            369
+          ],
+          [
+            388,
+            4,
+            265,
+            376
+          ],
+          [
+            4,
+            388,
+            376,
+            307
+          ],
+          [
+            388,
+            388,
+            376,
+            355
+          ],
+          [
+            4,
+            772,
+            267,
+            120
+          ],
+          [
+            388,
+            772,
+            376,
+            115
+          ]
+        ],
+        "edges": [
+          [
+            0.33644,
+            0.98509,
+            0.98537,
+            0.04607
+          ],
+          [
+            0.51132,
+            0.98537,
+            0.98302,
+            0.38697
+          ],
+          [
+            0.03324,
+            0.98208,
+            0.98537,
+            0.02443
+          ],
+          [
+            0.34707,
+            0.98451,
+            0.98537,
+            0.44085
+          ],
+          [
+            0.54869,
+            0.82917,
+            0.90824,
+            0.50417
+          ],
+          [
+            0.5359,
+            0.83043,
+            0.9109,
+            0.48261
+          ]
+        ],
+        "poses": {
+          "windup": {
+            "width": 0.522312,
+            "height": 0.92574,
+            "left": -0.243341,
+            "sole": [
+              -0.088346,
+              -0.010872
+            ],
+            "grip": [
+              0.219076,
+              -0.696376
+            ],
+            "tip": [
+              0.263844,
+              -0.703448
+            ],
+            "file": "assets/fx/custom/xs04-windup.webp"
+          },
+          "strike": {
+            "width": 0.446016,
+            "height": 0.88549,
+            "left": -0.266662,
+            "sole": [
+              -0.088338,
+              -0.011506
+            ],
+            "grip": [
+              0.041226,
+              -0.750016
+            ],
+            "tip": [
+              0.058888,
+              -0.755905
+            ],
+            "file": "assets/fx/custom/xs04-strike.webp"
+          },
+          "follow": {
+            "width": 0.491775,
+            "height": 0.837042,
+            "left": -0.159757,
+            "sole": [
+              -0.08834,
+              -0.072595
+            ],
+            "grip": [
+              0.156657,
+              -0.665061
+            ],
+            "tip": [
+              0.17314,
+              -0.695688
+            ],
+            "file": "assets/fx/custom/xs04-follow.webp"
+          }
+        },
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 302
+          },
+          {
+            "id": "hit-01",
+            "at": 717
+          },
+          {
+            "id": "recover-start",
+            "at": 807
+          },
+          {
+            "id": "recover-end",
+            "at": 1246
+          }
+        ]
+      },
+      "legacyFile": "assets/fx/sequence-v2/skill-batch16.png"
     },
     {
       "name": "夏临丘",
@@ -54,45 +584,287 @@
       "skillName": "雪足压阵",
       "variant": "default",
       "defaultVariant": true,
-      "mode": "sheet",
-      "slug": "xs129-ult-default",
-      "file": "assets/fx/sequence-v2/xs129-skill-2-batch16.png",
-      "columns": 8,
-      "rows": 8,
-      "frames": 64,
-      "mood": "rage",
-      "subPalette": "r6_ice_snow_tusk",
+      "mode": "action",
+      "slug": "xs129-ultimate-default-xs04",
       "palette": {
-        "primary": "#6BC7F0",
-        "accent": "#F0FCFF",
-        "tone": "#12293B",
-        "vignette": "#224F70"
+        "primary": "#62b1ff",
+        "accent": "#e4feff",
+        "tone": "#14264b",
+        "vignette": "#14264b"
       },
-      "env": {
-        "theme": "frost_mirror",
-        "tone": "#12293B",
-        "vignette": "#224F70",
-        "rim": "#9EE0FF",
-        "accent": "#F0FCFF",
-        "intensity": 1.12,
-        "motes": 38,
-        "groundPool": true,
-        "shatterOnUlt": true,
-        "hitStopOnUlt": true
-      },
-      "baseDuration": 3540,
+      "baseDuration": 1796,
       "hitTimes": [
-        1820
+        1018
       ],
       "playbackRate": 1,
-      "scope": "shared",
-      "sizeFactor": 0.58,
+      "scope": "targets",
       "layer": "both",
       "blend": "normal",
+      "sizeFactor": 0.7,
       "anchor": {
         "x": 0.5,
-        "y": 0.72
-      }
+        "y": 0.35
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 425
+        },
+        {
+          "id": "hit-01",
+          "at": 1018
+        },
+        {
+          "id": "recover-start",
+          "at": 1108
+        },
+        {
+          "id": "recover-end",
+          "at": 1796
+        }
+      ],
+      "reconstructionBatch": "xs-fx-batch04",
+      "sourceFrames": [
+        "assets/fx/custom/xs04-plate.png",
+        "assets/fx/custom/xs04-figures.png"
+      ],
+      "flight": {
+        "motif": "glacierStep",
+        "colors": [
+          "#62b1ff",
+          "#e4feff"
+        ],
+        "hitMode": "simultaneous",
+        "releaseMs": 425,
+        "recoverMs": 1108,
+        "support": false,
+        "subtitle": "后坐蓄膝，三块冰岩由天顶压下，触点压实后冰层沿阵脚错开，碎碴延迟坠地。",
+        "targetMode": "row",
+        "row": "front",
+        "tuning": {
+          "chargeMs": 425,
+          "travelMs": 683,
+          "recoveryMs": 688,
+          "scale": 1,
+          "shake": 0,
+          "flash": 0,
+          "cutin": false,
+          "particleScale": 0.72
+        }
+      },
+      "action": {
+        "cardId": "xs129",
+        "style": "glacierStep",
+        "route": "stomp",
+        "normal": false,
+        "ultimate": true,
+        "releaseMs": 425,
+        "hitTimes": [
+          1018
+        ],
+        "recoveryMs": 778,
+        "mode": "simultaneous",
+        "uniqueTargets": false,
+        "sky": true,
+        "force": 1.09,
+        "stride": 0.09,
+        "lift": 0.022,
+        "approach": "cast",
+        "ink": "#14264b",
+        "sound": "peak",
+        "impactShake": true,
+        "motion": {
+          "ink": "#14264b",
+          "contact": 0.35
+        },
+        "direction": "后坐蓄膝，三块冰岩由天顶压下，触点压实后冰层沿阵脚错开，碎碴延迟坠地。",
+        "materialFile": "assets/fx/custom/xs04-atlas.webp",
+        "anchors": [
+          [
+            0.98537,
+            0.04607
+          ],
+          [
+            0.51132,
+            0.98537
+          ],
+          [
+            0.02043,
+            0.97723
+          ],
+          [
+            0.97957,
+            0.02104
+          ],
+          [
+            0.90824,
+            0.50417
+          ],
+          [
+            0.5,
+            0.5
+          ]
+        ],
+        "cells": [
+          [
+            4,
+            4,
+            376,
+            369
+          ],
+          [
+            388,
+            4,
+            265,
+            376
+          ],
+          [
+            4,
+            388,
+            376,
+            307
+          ],
+          [
+            388,
+            388,
+            376,
+            355
+          ],
+          [
+            4,
+            772,
+            267,
+            120
+          ],
+          [
+            388,
+            772,
+            376,
+            115
+          ]
+        ],
+        "edges": [
+          [
+            0.33644,
+            0.98509,
+            0.98537,
+            0.04607
+          ],
+          [
+            0.51132,
+            0.98537,
+            0.98302,
+            0.38697
+          ],
+          [
+            0.03324,
+            0.98208,
+            0.98537,
+            0.02443
+          ],
+          [
+            0.34707,
+            0.98451,
+            0.98537,
+            0.44085
+          ],
+          [
+            0.54869,
+            0.82917,
+            0.90824,
+            0.50417
+          ],
+          [
+            0.5359,
+            0.83043,
+            0.9109,
+            0.48261
+          ]
+        ],
+        "poses": {
+          "windup": {
+            "width": 0.522312,
+            "height": 0.92574,
+            "left": -0.243341,
+            "sole": [
+              -0.088346,
+              -0.010872
+            ],
+            "grip": [
+              0.219076,
+              -0.696376
+            ],
+            "tip": [
+              0.263844,
+              -0.703448
+            ],
+            "file": "assets/fx/custom/xs04-windup.webp"
+          },
+          "strike": {
+            "width": 0.446016,
+            "height": 0.88549,
+            "left": -0.266662,
+            "sole": [
+              -0.088338,
+              -0.011506
+            ],
+            "grip": [
+              0.041226,
+              -0.750016
+            ],
+            "tip": [
+              0.058888,
+              -0.755905
+            ],
+            "file": "assets/fx/custom/xs04-strike.webp"
+          },
+          "follow": {
+            "width": 0.491775,
+            "height": 0.837042,
+            "left": -0.159757,
+            "sole": [
+              -0.08834,
+              -0.072595
+            ],
+            "grip": [
+              0.156657,
+              -0.665061
+            ],
+            "tip": [
+              0.17314,
+              -0.695688
+            ],
+            "file": "assets/fx/custom/xs04-follow.webp"
+          }
+        },
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 425
+          },
+          {
+            "id": "hit-01",
+            "at": 1018
+          },
+          {
+            "id": "recover-start",
+            "at": 1108
+          },
+          {
+            "id": "recover-end",
+            "at": 1796
+          }
+        ]
+      },
+      "legacyFile": "assets/fx/sequence-v2/xs129-skill-2-batch16.png"
     }
   ]
 }

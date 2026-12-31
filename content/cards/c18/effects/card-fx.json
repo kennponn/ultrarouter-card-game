@@ -1,0 +1,31 @@
+{
+  "cardId": "c18",
+  "entries": [],
+  "review22": {
+    "palette": [
+      "#ef4229",
+      "#ffdc79",
+      "#310e2c"
+    ],
+    "pull": 0.084,
+    "tilt": -0.079,
+    "normal": {
+      "route": "writ",
+      "sourceType": "hand",
+      "releaseMs": 202,
+      "hitMs": 486,
+      "recoveryMs": 447,
+      "contact": 0.51,
+      "direction": "两指松开，纸符侧翻避风，最后半尺迎风张平，朱砂从纸角甩出。"
+    },
+    "skill": {
+      "route": "seal",
+      "sourceType": "sky",
+      "releaseMs": 947,
+      "hitMs": 2340,
+      "recoveryMs": 1670,
+      "contact": 0.23,
+      "direction": "金屏沿四角展开。螭钮铜印悬住一瞬再直落，印面与脚下同拍，朱墨沿横纹洇开，金折面向上立起。"
+    }
+  }
+}

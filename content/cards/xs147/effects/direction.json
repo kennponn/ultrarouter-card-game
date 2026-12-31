@@ -49,5 +49,82 @@
     "assets/fx/custom/skill-impact.png",
     "assets/fx/custom/ult-impact.png"
   ],
-  "status": "in_progress"
+  "status": "in_progress",
+  "batch08": {
+    "group": "机制代表",
+    "cardId": "xs147",
+    "name": "乔佩兰",
+    "element": "plant",
+    "role": "control",
+    "rarity": "SSR",
+    "actions": [
+      {
+        "key": "normal",
+        "skillName": "乔佩兰·普攻",
+        "route": "prick",
+        "style": "pearGraft",
+        "direction": "指尖弹出带斑的尖叶。",
+        "releaseMs": 139,
+        "hitTimes": [
+          391
+        ],
+        "optionalFollow": false,
+        "baseDuration": 742,
+        "materialFile": "assets/fx/custom/xs08-atlas.webp",
+        "target": "enemy",
+        "rule": "one m100",
+        "label": "常规单体"
+      },
+      {
+        "key": "skill",
+        "skillName": "护一斑",
+        "route": "graft",
+        "style": "pearGraft",
+        "direction": "梨枝从侧下方反扣，毒叶抖落。",
+        "releaseMs": 233,
+        "hitTimes": [
+          614
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1075,
+        "materialFile": "assets/fx/custom/xs08-atlas.webp",
+        "target": "enemy",
+        "rule": "highAtk m165 poison2 wound",
+        "label": "一名已有梨斑的敌方"
+      },
+      {
+        "key": "xs147-skill-2",
+        "skillName": "换枝",
+        "route": "roots",
+        "style": "pearGraft",
+        "direction": "枝条潜入地下，各人身前破土，反向钩回，花粉晚半拍。",
+        "releaseMs": 355,
+        "hitTimes": [
+          956
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1610,
+        "materialFile": "assets/fx/custom/xs08-atlas.webp",
+        "target": "allEnemies",
+        "rule": "all m185 poison2 silence65",
+        "label": "相邻的两名敌方本体"
+      }
+    ],
+    "spoken": "借你一枝！",
+    "material": "wood",
+    "palette": {
+      "primary": "#74CC4E",
+      "accent": "#E8FFB0",
+      "tone": "#192E14",
+      "vignette": "#335E24"
+    }
+  },
+  "zenith08": {
+    "mode": "fxReview=08",
+    "config": "zenith08.json",
+    "art": "zenith-art.json",
+    "script": "fx/zenith08.js",
+    "prompts": "prompts.md",
+    "qa": "qa.md"
+  }
 }

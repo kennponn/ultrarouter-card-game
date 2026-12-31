@@ -94,5 +94,165 @@
         "y": 0.72
       }
     }
-  ]
+  ],
+  "batch11": {
+    "mode": "fxReview=11",
+    "script": "fx/batch11-action.js",
+    "art": {
+      "cells": [
+        [
+          6,
+          6,
+          372,
+          123
+        ],
+        [
+          390,
+          6,
+          372,
+          329
+        ],
+        [
+          774,
+          6,
+          372,
+          339
+        ],
+        [
+          6,
+          390,
+          372,
+          193
+        ],
+        [
+          390,
+          390,
+          372,
+          280
+        ],
+        [
+          774,
+          390,
+          372,
+          339
+        ],
+        [
+          6,
+          774,
+          372,
+          320
+        ]
+      ],
+      "poses": {
+        "windup": {
+          "file": "assets/fx/custom/xs11-windup.webp",
+          "width": 0.634919,
+          "height": 1.004251,
+          "left": -0.465898,
+          "tip": [
+            0.119224,
+            -0.338209
+          ],
+          "grip": [
+            0.069224,
+            -0.318209
+          ]
+        },
+        "strike": {
+          "file": "assets/fx/custom/xs11-strike.webp",
+          "width": 0.807136,
+          "height": 1.002176,
+          "left": -0.569425,
+          "tip": [
+            0.102842,
+            -0.338209
+          ],
+          "grip": [
+            0.052842,
+            -0.318209
+          ]
+        },
+        "follow": {
+          "file": "assets/fx/custom/xs11-follow.webp",
+          "width": 0.626619,
+          "height": 1.018775,
+          "left": -0.461748,
+          "tip": [
+            0.112999,
+            -0.367257
+          ],
+          "grip": [
+            0.062999,
+            -0.347257
+          ]
+        }
+      },
+      "idle": "assets/fx/custom/xs11-idle.webp",
+      "tip": [
+        0.971774,
+        0.426829
+      ],
+      "materialFile": "assets/fx/custom/xs11-atlas.webp"
+    },
+    "actions": [
+      {
+        "key": "normal",
+        "skillName": "斐贡珠·普攻",
+        "route": "chip",
+        "style": "xs095",
+        "direction": "指节弹出钴蓝瓷片，薄边偏转。",
+        "releaseMs": 141,
+        "hitTimes": [
+          383
+        ],
+        "optionalFollow": false,
+        "baseDuration": 719,
+        "materialFile": "assets/fx/custom/xs11-atlas.webp",
+        "target": "enemy",
+        "statusOnly": false,
+        "support": false,
+        "rule": "one p100",
+        "label": "常规单体"
+      },
+      {
+        "key": "skill",
+        "skillName": "散瓷",
+        "route": "scatter",
+        "style": "xs095",
+        "direction": "开肘分弹，弧高随远近改变，前排齐触后瓷壁向外翻开。",
+        "releaseMs": 260,
+        "hitTimes": [
+          675
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1137,
+        "materialFile": "assets/fx/custom/xs11-atlas.webp",
+        "target": "row",
+        "row": "front",
+        "statusOnly": false,
+        "support": false,
+        "rule": "front p160 wall",
+        "label": "自身"
+      },
+      {
+        "key": "xs095-skill-2",
+        "skillName": "空壳报灾",
+        "route": "starShell",
+        "style": "xs095",
+        "direction": "空壳越过云顶，从同列上方坠下。瓷胎入地回弹，星焰从内壁的破口斜喷。",
+        "releaseMs": 375,
+        "hitTimes": [
+          1012
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1691,
+        "materialFile": "assets/fx/custom/xs11-atlas.webp",
+        "target": "column",
+        "statusOnly": false,
+        "support": false,
+        "rule": "col p210 strip armor",
+        "label": "敌方后排"
+      }
+    ]
+  }
 }

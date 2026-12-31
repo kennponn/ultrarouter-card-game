@@ -17,13 +17,17 @@ function harness(t) {
     serverNow:()=>Date.parse('2026-12-06T12:00:00+08:00')};
   w.requireGame=()=>w.Store.ready();w.battleRunning=false;w.BAT=null;
   w.matchMedia=()=>({matches:true});w.__notices=notices;
-  w.eval(['frontend/js/data/data.js','frontend/js/shared/ui.js','frontend/js/features/progression/reform.js',
+  w.eval(['frontend/js/data/data.js','frontend/js/shared/ui.js','frontend/js/features/progression/reform.js','frontend/js/features/arena/ladder.js',
     'frontend/js/shared/ui-sequences.js','frontend/js/features/harbor/captain.js',
     'frontend/js/features/activities/bounty.js','frontend/js/features/harbor/fleet.js','frontend/js/features/activities/guildwar.js','frontend/js/shared/formation-drag.js'].map(read).join('\n;\n')+`
     toast=message=>__notices.push(message); renderTopbar=()=>{};
-    window.api={renderSquad,modeSquadPanel,showRewardHistory,playRewardReceipt,cancelUISequences,
+    window.api={pickHomeSquadForMode,modeSquadIds,renderSquad,editFormationSlots,selectSquadSlot,selectModeSquadSlot,pickModeCrew,modeSquadPanel,showRewardHistory,playRewardReceipt,cancelUISequences,
       claimAllCaptainRewards,beginRewardReceiptBatch,finishRewardReceiptBatch,refreshFormationSelects,
       get save(){return SAVE;},setSave(value){SAVE=value;}};
+    window.setArenaView=(tab,ladder,queue)=>{
+      arenaTab=tab;ladderData=ladder;arenaQueue=queue;socialData={arena_enabled:true};
+      if(tab==='queue')paintArenaQueue();else paintLadder();
+    };
     window.bountyTest={bountyUI,resetBountyDraft,paintBounty};
     window.guildTest={guildWarUI,resetGuildWarDraft,paintGuildWar};
   `);
@@ -173,4 +177,117 @@ test('daily claim all serializes eligible claims, stops on uncertainty and block
   release(null);await claiming;
   assert.deepEqual(plain(h.api.save.daily.captain_log.claimed),{});
   assert.equal(h.calls[1][1].item_id,'2026-12-06:b');assert.match(h.notices.at(-1),/剩余奖励/);
+});
+
+test('slot editor preserves draft gaps and never mutates its source', t => {
+  const {api} = harness(t), teams = [['c08','c06'],['c01']];
+  const next = api.editFormationSlots(teams,1,0,'c06');
+  assert.deepEqual(plain(next), [['c08','c01','','','',''],['c06','','','','','']]);
+  assert.deepEqual(plain(api.editFormationSlots(next,0,0,'')[0]),['','c01','','','','']);
+  assert.equal(api.editFormationSlots(teams,0,6,'c08'),null);
+  assert.deepEqual(teams,[['c08','c06'],['c01']]);
+});
+
+test('single slot selection keeps roster nodes and activity saves stay scoped', async t => {
+  const {api,d,w,calls} = harness(t);
+  const reserve = d.querySelector('#owned-list [data-id="c21"]');
+  await api.selectSquadSlot(0);
+  assert.equal(d.querySelector('#owned-list [data-id="c21"]'),reserve);
+  assert.equal(d.querySelector('[data-squad-id="c08"]').getAttribute('aria-pressed'),'true');
+  await api.selectSquadSlot(0);
+  assert.equal(d.querySelector('[data-squad-id="c08"]').getAttribute('aria-pressed'),'false');
+  d.body.dataset.page='page-tower';
+  let refreshed=0;
+  w.refreshTowerDeck=()=>{refreshed++;};
+  const mount = d.querySelector('#stage-detail');
+  mount.innerHTML=api.modeSquadPanel('tower');
+  const search=mount.querySelector('input');
+  search.value='保留筛选';
+  api.selectModeSquadSlot('tower',1);
+  assert.equal(mount.querySelector('input'),search);
+  assert.equal(mount.querySelector('[data-mode-slot="1"]').getAttribute('aria-pressed'),'true');
+  assert.equal(calls.length,0);
+  const pending=api.pickModeCrew('tower','c21');
+  assert.equal(mount.querySelector('input'),search);
+  api.pickModeCrew('tower','c12');
+  await pending;
+  assert.equal(refreshed,1);
+  assert.deepEqual(calls,[['mode_squad',{choice:'tower',squad:['c08','c21','c01']}]]);
+  assert.equal(mount.querySelector('input'),search);
+  assert.equal(search.value,'保留筛选');
+  api.save.tower={locked:{squad:['c08','c06','c01']}};
+  api.selectModeSquadSlot('tower',0);
+  await api.pickModeCrew('tower','c12');
+  assert.equal(calls.length,1);
+  d.body.dataset.page='page-stage';
+  mount.innerHTML=api.modeSquadPanel('voyage');
+  api.selectModeSquadSlot('voyage',0);
+  w.Store.sessionEpoch++;
+  await api.pickModeCrew('voyage','c21');
+  assert.deepEqual(calls[1],['mode_squad',{choice:'voyage',squad:['c08','c06','c01','c21']}]);
+});
+
+test('saving a home preset refreshes arena entry and matchmaking without changing the registered defense',async t=>{
+  const {w,d,api,calls}=harness(t);
+  w.HTMLDialogElement.prototype.showModal=function(){this.open=true;};
+  w.HTMLDialogElement.prototype.close=function(){this.open=false;this.onclose();};
+  w.SITE={quotaPerE:1};w.SITE_ACCOUNT={name:'测试'};
+  d.body.dataset.page='page-arena';
+  const home=[ids[0]],other=[ids[2],ids[1]];
+  Object.assign(api.save,{teams:[home,other,[],[]],team_on:1,squad:home,mode_squads:{},daily:{},power:10,
+    card_power:{[ids[2]]:{total:33},[ids[1]]:{total:11}}});
+  w.Store.mutate=async(action,fields)=>{
+    calls.push([action,plain(fields)]);
+    api.save.mode_squads[fields.choice]=fields.squad;
+    return {save:api.save};
+  };
+  const defense=[{id:ids[0]}];
+  w.setArenaView('queue',{me:{squad:defense,rank:4}},{status:'idle',quota:10});
+  const leader=()=>d.querySelector('.arena-duel-team img').getAttribute('src');
+  const prior=leader();
+  api.pickHomeSquadForMode('arena');
+  const picker=d.querySelector('.home-squad-picker');
+  picker.querySelector('input[value="1"]').click();
+  await picker.querySelector('form').onsubmit({preventDefault(){}});
+  assert.notEqual(leader(),prior);
+  assert.equal(d.querySelector('#arena-summary .duel-avatar img').getAttribute('src'),leader());
+  assert.match(d.querySelector('.arena-duel-team').textContent,/44/);
+  assert.deepEqual(defense,[{id:ids[0]}]);
+  assert.deepEqual(api.save.squad,home);
+  assert.deepEqual(calls,[['mode_squad',{choice:'arena',squad:other}]]);
+});
+
+test('using home presets saves a copy per mode and rejected selections leave both squads untouched',async t=>{
+  const {w,d,api,calls,notices}=harness(t);
+  w.HTMLDialogElement.prototype.showModal=function(){this.open=true;};
+  w.HTMLDialogElement.prototype.close=function(){this.open=false;this.onclose();};
+  const home=ids.slice(0,3), other=[ids[1],ids[0],ids[3]];
+  Object.assign(api.save,{teams:[home,other,[],[]],team_on:1,mode_squads:{weekly_boss:other}});
+  w.Store.mutate=async (action,fields)=>{
+    calls.push([action,plain(fields)]);
+    api.save.mode_squads[fields.choice]=fields.squad;
+    return {save:api.save};
+  };
+  async function choose(mode,index,change) {
+    api.pickHomeSquadForMode(mode);
+    const picker=d.querySelector('.home-squad-picker');
+    assert.ok(picker.querySelector('input[value="3"]').disabled);
+    picker.querySelector(`input[value="${index}"]`).click();
+    change?.();
+    await picker.querySelector('form').onsubmit({preventDefault(){}});
+  }
+  await choose('voyage',0);
+  await choose('tower',1);
+  await choose('arena',1);
+  assert.deepEqual(calls.map(c=>c[1].choice),['voyage','tower','arena']);
+  assert.deepEqual(calls[1][1].squad,other);
+  assert.notEqual(api.modeSquadIds('tower'),other);
+  assert.deepEqual(api.save.squad,home);
+  assert.deepEqual(api.save.mode_squads.weekly_boss,other);
+  api.save.daily={adventure:{crew:{[ids[0]]:{hp:0}}}};
+  await choose('adventure',1);
+  assert.match(notices.at(-1),/退场/);
+  await choose('tower',0,()=>{api.save.tower={locked:{squad:other}};});
+  await choose('expedition',1,()=>{w.Store.sessionEpoch++;});
+  assert.equal(calls.length,3);
 });

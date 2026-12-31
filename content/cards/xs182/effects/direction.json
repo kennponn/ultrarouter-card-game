@@ -49,5 +49,83 @@
     "assets/fx/custom/skill-impact.png",
     "assets/fx/custom/ult-impact.png"
   ],
-  "status": "in_progress"
+  "status": "in_progress",
+  "batch12": {
+    "group": "回归覆盖",
+    "cardId": "xs182",
+    "name": "柴戎",
+    "element": "earth",
+    "role": "tank",
+    "rarity": "SSR",
+    "actions": [
+      {
+        "key": "normal",
+        "skillName": "柴戎·普攻",
+        "route": "peg",
+        "style": "xs182",
+        "direction": "曲肘顶出木楔，铜箍沿轴弹回。",
+        "releaseMs": 155,
+        "hitTimes": [
+          419
+        ],
+        "optionalFollow": false,
+        "baseDuration": 780,
+        "materialFile": "assets/fx/custom/xs12-atlas.webp",
+        "target": "enemy",
+        "statusOnly": false,
+        "support": false,
+        "rule": "one p100",
+        "label": "常规单体"
+      },
+      {
+        "key": "skill",
+        "skillName": "支空架",
+        "route": "scaffold",
+        "style": "xs182",
+        "direction": "竖起三根立柱，以肩接住横梁，借榫卯合拢之力撞向前排。",
+        "releaseMs": 287,
+        "hitTimes": [
+          730
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1254,
+        "materialFile": "assets/fx/custom/xs12-atlas.webp",
+        "target": "row",
+        "row": "front",
+        "statusOnly": false,
+        "support": false,
+        "rule": "front p165 taunt brace",
+        "label": "一个己方空侧位"
+      },
+      {
+        "key": "xs182-skill-2",
+        "skillName": "引一眼",
+        "route": "automaton",
+        "style": "xs182",
+        "direction": "地底传来木轴咬合声。无面巨偶撑地起身，三节重臂从后向前依次锁死，撞透同列，肘节折回卸力。",
+        "releaseMs": 409,
+        "hitTimes": [
+          1092
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1876,
+        "materialFile": "assets/fx/custom/xs12-atlas.webp",
+        "target": "column",
+        "statusOnly": false,
+        "support": false,
+        "rule": "col p215 armor strip",
+        "label": "一副在场、未用过的本人空架"
+      }
+    ],
+    "spoken": "起架，破门！",
+    "material": "tenon",
+    "palette": {
+      "primary": "#ec8540",
+      "accent": "#ffdb8e",
+      "tone": "#371b17",
+      "vignette": "#523C22"
+    },
+    "voiceFile": "content/cards/xs182/assets/audio/xs12-ultimate.mp3",
+    "voiceSha256": "c207790fbacc21bd410dc91f1eccd14ae5ca1aa0233e6b607cb068318455813d"
+  }
 }

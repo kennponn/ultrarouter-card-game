@@ -23,12 +23,70 @@
       "skillText": "170% 物攻；前排 +60%，并有 70% 概率破甲 2 回合；全体附潮湿 1 回合。\n【破甲数值】物防与特防降低20%，持续2次目标行动；同名只刷新时间，不叠加比例。 【焚毒重构】命中必附加灼烧与中毒并碎裂45%护盾；若目标同时带火与毒，立即触发「烈毒燃爆」将敌方护盾炸为全体真实伤害！",
       "mood": "fury",
       "branchTag": "skill-fury",
-      "visualDirection": "炽红断舷火焰与沸腾海潮震击敌阵，同时烙下灼烧、中毒并震碎护盾",
-      "durationMs": 2480,
+      "visualDirection": "敲舷送出一层短浪，断木向两侧翻出",
+      "durationMs": 1500,
       "hitTimes": [
-        1220
+        730
       ],
-      "scope": "targets"
+      "scope": "targets",
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 240
+        },
+        {
+          "id": "hit-01",
+          "at": 730
+        },
+        {
+          "id": "recover-end",
+          "at": 1500
+        }
+      ],
+      "baseDuration": 1500,
+      "mechanicResult": "170% 物攻；前排 +60%，并有 70% 概率破甲 2 回合；全体附潮湿 1 回合。\n【破甲数值】物防与特防降低20%，持续2次目标行动；同名只刷新时间，不叠加比例。 【焚毒重构】命中必附加灼烧与中毒并碎裂45%护盾；若目标同时带火与毒，立即触发「烈毒燃爆」将敌方护盾炸为全体真实伤害！",
+      "visualMaterial": "hull",
+      "palette": {
+        "primary": "#E84B35",
+        "accent": "#FFE19C",
+        "highlight": "#FFE19C"
+      },
+      "forbidden": [
+        "character",
+        "enemy",
+        "battlefield",
+        "floor scene",
+        "text",
+        "numbers",
+        "logo",
+        "watermark",
+        "opaque background",
+        "border",
+        "grid lines"
+      ],
+      "sourceFrames": [
+        "assets/fx/custom/recon02-subject.png",
+        "assets/fx/custom/recon03-detail.png",
+        "assets/fx/custom/recon04-materials.webp",
+        "assets/fx/custom/recon04-ready.webp",
+        "assets/fx/custom/recon04-strike.webp"
+      ],
+      "choreography": {
+        "revision": 3,
+        "kind": "hull",
+        "design": "敲舷送出一层短浪，断木向两侧翻出",
+        "support": false,
+        "detailFile": "assets/fx/custom/recon03-detail.png",
+        "materialFile": "assets/fx/custom/recon04-materials.webp",
+        "poses": {
+          "ready": "assets/fx/custom/recon04-ready.webp",
+          "strike": "assets/fx/custom/recon04-strike.webp"
+        }
+      }
     },
     "ultimate": {
       "skillKey": "xs041-skill-2",
@@ -36,18 +94,195 @@
       "skillText": "220% 物攻；护盾额外损失 100% 物攻的吸收量（溢出不转生命）；前排破甲 2 回合。\n【破甲数值】物防与特防降低20%，持续2次目标行动；同名只刷新时间，不叠加比例。 【焚毒重构】全体35%破甲+高额碎盾并同步挂火毒，直接引爆全场「烈毒燃爆」与重伤禁疗，星墙群盾瞬间化作全屏炸药！",
       "mood": "rage",
       "branchTag": "xs041-skill-2-rage",
-      "visualDirection": "全屏赤焰怒涛翻涌，裂响巨浪横扫全体破甲并引爆烈毒燃爆碎盾焚天",
-      "durationMs": 3560,
+      "visualDirection": "火浪先压低再卷过船舷，碎板与水沫以不同速度落回",
+      "durationMs": 1880,
       "hitTimes": [
-        1820
+        910
       ],
-      "scope": "shared"
+      "scope": "shared",
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 290
+        },
+        {
+          "id": "hit-01",
+          "at": 910
+        },
+        {
+          "id": "recover-end",
+          "at": 1880
+        }
+      ],
+      "baseDuration": 1880,
+      "mechanicResult": "220% 物攻；护盾额外损失 100% 物攻的吸收量（溢出不转生命）；前排破甲 2 回合。\n【破甲数值】物防与特防降低20%，持续2次目标行动；同名只刷新时间，不叠加比例。 【焚毒重构】全体35%破甲+高额碎盾并同步挂火毒，直接引爆全场「烈毒燃爆」与重伤禁疗，星墙群盾瞬间化作全屏炸药！",
+      "visualMaterial": "hull",
+      "palette": {
+        "primary": "#E84B35",
+        "accent": "#FFE19C",
+        "highlight": "#FFE19C"
+      },
+      "forbidden": [
+        "character",
+        "enemy",
+        "battlefield",
+        "floor scene",
+        "text",
+        "numbers",
+        "logo",
+        "watermark",
+        "opaque background",
+        "border",
+        "grid lines"
+      ],
+      "sourceFrames": [
+        "assets/fx/custom/recon02-subject.png",
+        "assets/fx/custom/recon02-ultimate.png",
+        "assets/fx/custom/recon03-detail.png",
+        "assets/fx/custom/recon04-materials.webp",
+        "assets/fx/custom/recon04-ready.webp",
+        "assets/fx/custom/recon04-strike.webp"
+      ],
+      "choreography": {
+        "revision": 3,
+        "kind": "hull",
+        "design": "火浪先压低再卷过船舷，碎板与水沫以不同速度落回",
+        "support": false,
+        "detailFile": "assets/fx/custom/recon03-detail.png",
+        "materialFile": "assets/fx/custom/recon04-materials.webp",
+        "poses": {
+          "ready": "assets/fx/custom/recon04-ready.webp",
+          "strike": "assets/fx/custom/recon04-strike.webp"
+        }
+      }
     }
   },
   "assets": [
     "assets/fx/custom/cast-seal.png",
     "assets/fx/custom/skill-impact.png",
-    "assets/fx/custom/ult-impact.png"
+    "assets/fx/custom/skill-recon01-cast.png",
+    "assets/fx/custom/skill-recon01-impact.png",
+    "assets/fx/custom/skill-recon01.gif",
+    "assets/fx/custom/ult-impact.png",
+    "assets/fx/custom/ult-recon01-cast.png",
+    "assets/fx/custom/ult-recon01-impact.png",
+    "assets/fx/custom/xs041-skill-2-recon01.gif",
+    "assets/fx/sequence-v2/skill-recon01.png",
+    "assets/fx/sequence-v2/xs041-skill-2-recon01.png",
+    "assets/fx/custom/recon02-subject.png",
+    "assets/fx/custom/recon03-detail.png",
+    "assets/fx/custom/recon02-ultimate.png",
+    "assets/fx/custom/recon04-materials.webp",
+    "assets/fx/custom/recon04-ready.webp",
+    "assets/fx/custom/recon04-strike.webp"
   ],
-  "status": "in_progress"
+  "status": "review",
+  "reconstructionBatch": "xs-fx-batch01-recon02",
+  "selectionGroup": "重点演出",
+  "selectionReason": "复核六目标浪墙、碎板和击倒余波。",
+  "batchStatus": "review",
+  "prohibitedElements": [
+    "character",
+    "enemy",
+    "battlefield",
+    "floor scene",
+    "text",
+    "numbers",
+    "logo",
+    "watermark",
+    "opaque background",
+    "border",
+    "grid lines"
+  ],
+  "visualSpec": {
+    "material": "searing hull ember, shock ring and toxic sparks",
+    "primary": "#E84B35",
+    "accent": "#FFE19C",
+    "highlight": "#FFE19C",
+    "environmentTheme": "broken hull storm",
+    "transparentMargin": "minimum 10% on all sides",
+    "centerClearance": "keep caster and combat UI readable"
+  },
+  "reuseNote": "沿用第二版主材质、兼容标识和初版回放。第三版增加独立透明部件，按实际目标分别绘制角色前后景。",
+  "mechanicBreakdown": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "敲骨海震",
+      "targetType": "敌方全体",
+      "result": "170% 物攻；前排 +60%，并有 70% 概率破甲 2 回合；全体附潮湿 1 回合。\n【破甲数值】物防与特防降低20%，持续2次目标行动；同名只刷新时间，不叠加比例。 【焚毒重构】命中必附加灼烧与中毒并碎裂45%护盾；若目标同时带火与毒，立即触发「烈毒燃爆」将敌方护盾炸为全体真实伤害！",
+      "hitEvents": [
+        {
+          "id": "hit-01",
+          "at": 730,
+          "visualPeak": "敲舷送出一层短浪，断木向两侧翻出"
+        }
+      ],
+      "statusResult": "前后排按实际命中分别反馈，破甲、潮湿和灼烧依战报。",
+      "hitMode": "perTarget"
+    },
+    "ultimate": {
+      "skillKey": "xs041-skill-2",
+      "skillName": "裂响递手·断舷",
+      "targetType": "敌方全体",
+      "result": "220% 物攻；护盾额外损失 100% 物攻的吸收量（溢出不转生命）；前排破甲 2 回合。\n【破甲数值】物防与特防降低20%，持续2次目标行动；同名只刷新时间，不叠加比例。 【焚毒重构】全体35%破甲+高额碎盾并同步挂火毒，直接引爆全场「烈毒燃爆」与重伤禁疗，星墙群盾瞬间化作全屏炸药！",
+      "hitEvents": [
+        {
+          "id": "hit-01",
+          "at": 910,
+          "visualPeak": "火浪先压低再卷过船舷，碎板与水沫以不同速度落回"
+        }
+      ],
+      "statusResult": "护盾损失与生命伤害分开呈现，断舷与碎片不会再次结算。",
+      "hitMode": "perTarget"
+    }
+  },
+  "runtimeLayer": "both",
+  "visualRevision": 3,
+  "visualDesign": "敲舷送出一层短浪，断木向两侧翻出。火浪先压低再卷过船舷，碎板与水沫以不同速度落回。",
+  "forbiddenMainComposition": [
+    "统一圆环主体",
+    "圆环整体飞到目标",
+    "同一图案换色替代动作",
+    "修改战斗数值"
+  ],
+  "recon05": {
+    "motions": [
+      {
+        "skillKey": "normal",
+        "variant": "default",
+        "releaseMs": 200,
+        "hitTimes": [
+          537
+        ],
+        "baseDuration": 1060,
+        "direction": "敲舷，木刺弹起"
+      },
+      {
+        "skillKey": "skill",
+        "variant": "default",
+        "releaseMs": 240,
+        "hitTimes": [
+          730
+        ],
+        "baseDuration": 1500,
+        "direction": "敲舷送出一层短浪，断木向两侧翻出"
+      },
+      {
+        "skillKey": "xs041-skill-2",
+        "variant": "default",
+        "releaseMs": 290,
+        "hitTimes": [
+          910
+        ],
+        "baseDuration": 1880,
+        "direction": "火浪先压低再卷过船舷，碎板与水沫以不同速度落回"
+      }
+    ],
+    "resources": "复用本卡第二版主体、第三版细节与第四版材质及双姿态。",
+    "timing": "按实际 UID 和段次接触，拦截不画实击。收势并入回位，不改变战斗结算。"
+  }
 }

@@ -1,3 +1,7 @@
+function curiosRankSteps(item) {
+  const late = item.quality === 'apocalypse' ? Math.max(0, item.rank - 15) : 0;
+  return item.rank - 1 + late * .5 + 2 * Math.floor(late / 5);
+}
 // Presentation and intents. The server owns inventory, candidates and all costs.
 const CURIO_STATS={hp:'生命',atk:'攻击',def:'防御',spd:'速度',cr:'暴击',cd:'暴伤',leech:'吸血',rage_gain:'怒气获取',skill:'技伤',heal:'治疗护盾',reduction:'减伤',shield:'开场护盾',rage:'开场怒气',counter:'反震',crit_reduce:'额外暴伤减免',pierce:'无视防御',res:'减益抵抗'};
 const CURIO_HALLS={stage:'悬天台',forest:'雾林',sea:'盐海',wood:'长栈',port:'关港',odd:'异闻'};
@@ -36,7 +40,7 @@ function curioBonuses(i){
   const value=Math.floor(12*q.base+1.2*q.growth*l+.005*q.acceleration*l*l+1e-9);
   for(const [k,v] of Object.entries(r.bases[t.kind]))flat[k]=Math.floor(value*v*(t.annex?.85:1)*(1+(q.rank_flat??.1)*Math.floor(i.rank/5))+1e-9);
   const shares=[[],[1],[.6,.4],[.5,.3,.2],[.4,.3,.2,.1]][q.lines],keys=[...t.directed,...i.modules];
-  const milestone=i.rank>=60?1.7:i.rank>=45?1.4:i.rank>=30?1.2:i.rank>=15?1.1:1,budget=(q.budget+(i.rank-1)*q.step)*milestone;
+  const milestone=i.rank>=60?1.7:i.rank>=45?1.4:i.rank>=30?1.2:i.rank>=15?1.1:1,budget=(q.budget+curiosRankSteps(i) * q.step)*milestone;
   for(let n=0;n<q.lines;n++)if(i.level>=[1,50,100,150][n]&&keys[n]!=='_')bonus[keys[n]]=(bonus[keys[n]]||0)+budget*shares[n]*r.conversion[keys[n]];
   return {flat,bonus};
 }
@@ -99,7 +103,7 @@ function curioLinePreview(i,statKey,slotIndex){
   const shares=[[],[1],[.6,.4],[.5,.3,.2],[.4,.3,.2,.1]][q.lines]||[];
   const share=shares[slotIndex]||0;if(!share||!r.conversion[statKey])return '';
   const milestone=i.rank>=60?1.7:i.rank>=45?1.4:i.rank>=30?1.2:i.rank>=15?1.1:1;
-  const budget=(q.budget+(i.rank-1)*q.step)*milestone;
+  const budget=(q.budget+curiosRankSteps(i) * q.step)*milestone;
   const val=budget*share*r.conversion[statKey];
   return `+${Number(val.toFixed(2))}${['cd','rage'].includes(statKey)?'':'%'}`;
 }
@@ -126,6 +130,7 @@ function curioWorkshopPanel(view){
       <div class="art-card-block">
         <div class="art-sec-head"><h5>等级强化与升阶突破</h5><span class="art-pill-meta">每5阶底座+${Math.round(100*(q.rank_flat??.1))}% · 15/30/45/60阶模块里程碑</span></div>
         ${feedUI}
+        ${i.quality === 'apocalypse' ? '<small class="art-note">16 阶起百分比词条每阶增量提高 50%，20 阶起每 5 阶额外增加 2 阶基础增量。</small>' : ''}
         <div class="art-rank-wrap">
           ${i.rank<60?artifactRankPicker('curios',i,curioRankCost(i)):''}
           <div class="ws-actions">${button('rank',i.rank>=60?'阶位已满':`升至${i.rank+1}阶 · 同款副本 ×${curioRankCost(i)}`,i.rank<60&&!!artifactRankSelection('curios',i,curioRankCost(i)))}</div>
@@ -348,13 +353,13 @@ async function curioAction(action,choice='',count=1){
       if(action==='salvage')fields.count=Math.max(1,Math.min(selected.n,Math.floor(Number(query('salvage-count'))||1)));
       else {if(selected.i.grade>=7||selected.i.pending)return;fields.choice=query('transcode');if(!r.templates[fields.choice]||fields.choice===selected.i.template||r.templates[fields.choice].annex!==r.templates[selected.i.template].annex)return;}
     }
-    if(action!=='equip'&&!window.confirm(`确认${action==='salvage'?`分解 ${curioName(selected.i)} ×${fields.count}`:`转码 ${curioName(selected.i)}`}？${action==='transcode'?'原可选模块将重新选择。':'该奇物会被消耗，阶位不返还。'}`))return;
+    if(action!=='equip'&&!await window.workshopConfirm(`确认${action==='salvage'?`分解 ${curioName(selected.i)} ×${fields.count}`:`转码 ${curioName(selected.i)}`}？${action==='transcode'?'原可选模块将重新选择。':'该奇物会被消耗，阶位不返还。'}`))return;
   } else {
     if(!i)return;
     if(action==='remove'&&i.open)return;
     if(action==='handover'){
       const target=query('handover');if(i.grade<7||!r.templates[i.template].handover||target===view.id||!SAVE.girls[target]?.star||curioIdentity(SAVE.girls[target].curio)?.open)return;
-      fields.choice=target;if(!window.confirm('确认交班？目标原奇物将退回背包，此奇物改由接班角色携带。'))return;
+      fields.choice=target;if(!await window.workshopConfirm('确认交班？目标原奇物将退回背包，此奇物改由接班角色携带。'))return;
     }
     else if(action==='feed'){const key=query('feed'),n=Number(query('count'));if(i.level>=150||!Number.isSafeInteger(n)||n<1||n>10000||!artifactFeedOptions('curios').some(o=>o.id===key)||artifactMaterialStock('curios',key)<n)return;fields.materials={[key]:n};}
     else if(action==='rank'){fields.materials=artifactRankSelection('curios',i,curioRankCost(i));if(i.rank>=60||!fields.materials){toast('请选择足量的同名、同品质奇物');return;}}
@@ -366,7 +371,7 @@ async function curioAction(action,choice='',count=1){
     else if(action==='reforge'){if(i.pending||count<1||count>i.modules.length)return;fields.count=count;}
     else if(['unseal','reseal'].includes(action)){if(i.grade<7||r.templates[i.template].seal!=='wax'||i.open===(action==='unseal'))return;}
     else if(action!=='remove')return;
-    if(fields.materials&&(action!=='feed'||Object.keys(fields.materials).some(k=>curioIdentity(k)))&&!confirmArtifactMaterials(fields.materials,{rank:'升阶',ascend:'升华',feed:'吞噬升级'}[action]))return;
+    if(fields.materials&&(action!=='feed'||Object.keys(fields.materials).some(k=>curioIdentity(k)))&&!await confirmArtifactMaterials(fields.materials,{rank:'升阶',ascend:'升华',feed:'吞噬升级'}[action]))return;
   }
   const pending={epoch:Store.sessionEpoch};curioPending=pending;
   try {const result=await Store.mutate(`curio_${action}`,fields);if(!result||view.epoch!==Store.sessionEpoch||!Store.ready())return;if(action==='draw'){view.curioLoot=result.drops||[];if(typeof wsSubmodalState==='object'&&wsSubmodalState?.kind==='curios')wsSubmodalState.lastLoot=result.artifact_loot||[];}refreshCultivationViews(view.id);toast((result.drops||[]).join(' · ')||'奇物配置已保存');return result;}

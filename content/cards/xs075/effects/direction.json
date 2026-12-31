@@ -21,33 +21,109 @@
       "skillKey": "skill",
       "skillName": "趾书",
       "skillText": "240% 特攻，85% 概率捆绑 1 回合，附狙击标记 2 回合；捆绑成功时，目标与同列另一名敌人连丝线 2 回合。 【控锁重构】对角捆绑+牵命丝并直锁敌方最高攻扣怒破甲，身负双控即刻触发「断拍处决」真伤！",
-      "mood": "fury",
-      "branchTag": "skill-fury",
-      "visualDirection": "银钢命丝斜刺贯穿对角捆绑目标，并将敌方最高攻拉入窒息控链",
-      "durationMs": 2460,
+      "ruleTarget": "固定对角",
+      "visualDirection": "提膝落趾，梭沿地掠过对角敌人脚腕，绳扣收紧。",
+      "durationMs": 1057,
       "hitTimes": [
-        1240
+        620
       ],
-      "scope": "targets"
+      "scope": "targets",
+      "actionTrack": {
+        "route": "knot",
+        "mode": "simultaneous",
+        "targetMode": "enemy",
+        "releaseMs": 243,
+        "recoveryMs": 437,
+        "optionalFollow": false,
+        "contactHeight": 0.15,
+        "reference": "龙焰葬送",
+        "practiceSeed": 2,
+        "practiceTargets": [
+          {
+            "uid": "e2",
+            "damage": 892
+          }
+        ],
+        "events": "按真实 UID 和段号取首触，受阻不绘制。治疗、护盾及状态独立结算，空间同拍去重。"
+      }
     },
     "ultimate": {
       "skillKey": "xs075-skill-2",
       "skillName": "折返",
       "skillText": "340% 特攻，捆绑 1 回合；对狙击标记者 +60% 并移除标记；对角为空按统一补位。 【控锁重构】折返绝锁剥离敌方65%护盾并引爆「断拍处决」，同队在场直接截断敌方再动拉条！",
-      "mood": "rage",
-      "branchTag": "xs075-skill-2-rage",
-      "visualDirection": "宿命钢丝骤然收紧折返，剥盾引爆断拍处决真伤并截断敌方再动",
-      "durationMs": 3540,
+      "ruleTarget": "固定对角",
+      "visualDirection": "先甩绳找路，坠钩从天顶斜插对角位，后拉时绳端沿来路折返，留出被缚者。",
+      "durationMs": 1385,
       "hitTimes": [
-        1820
+        839
       ],
-      "scope": "shared"
+      "scope": "targets",
+      "actionTrack": {
+        "route": "plummet",
+        "mode": "simultaneous",
+        "targetMode": "enemy",
+        "releaseMs": 275,
+        "recoveryMs": 546,
+        "optionalFollow": false,
+        "contactHeight": 0.22,
+        "reference": "第十三声钟",
+        "practiceSeed": 2,
+        "practiceTargets": [
+          {
+            "uid": "e2",
+            "damage": 1263
+          }
+        ],
+        "events": "按真实 UID 和段号取首触，受阻不绘制。治疗、护盾及状态独立结算，空间同拍去重。"
+      }
+    },
+    "normal": {
+      "skillKey": "normal",
+      "skillName": "熊归尺·普攻",
+      "skillText": "造成 100% 特攻 特殊伤害，获得 35 怒气。",
+      "ruleTarget": "常规单体",
+      "visualDirection": "单足探步，红梭平穿。",
+      "durationMs": 743,
+      "hitTimes": [
+        415
+      ],
+      "scope": "targets",
+      "actionTrack": {
+        "route": "thread",
+        "mode": "simultaneous",
+        "targetMode": "enemy",
+        "releaseMs": 148,
+        "recoveryMs": 328,
+        "optionalFollow": false,
+        "contactHeight": 0.42,
+        "reference": "龙焰葬送",
+        "practiceSeed": 2,
+        "practiceTargets": [
+          {
+            "uid": "e0",
+            "damage": 372
+          }
+        ],
+        "events": "按真实 UID 和段号取首触，受阻不绘制。治疗、护盾及状态独立结算，空间同拍去重。"
+      }
     }
   },
   "assets": [
     "assets/fx/custom/cast-seal.png",
     "assets/fx/custom/skill-impact.png",
-    "assets/fx/custom/ult-impact.png"
+    "assets/fx/custom/ult-impact.png",
+    "assets/fx/custom/xs06-plate.png",
+    "assets/fx/custom/xs06-figures.png",
+    "assets/fx/custom/xs06-materials.webp"
   ],
-  "status": "in_progress"
+  "status": "review",
+  "visualRevision": "xs06",
+  "palette": [
+    "#11283a",
+    "#33d7c4",
+    "#ffcb84"
+  ],
+  "concept": "以悬桥的红绳写回头路。对角落钩拉紧，线尾有惯性。",
+  "anchors": "xs06-atlas.json 记录相对脚底的姿态、握点与尖端估计。落物取格零下缘，横向取格一右缘，破口贴地，碎屑以中心为轴。阵位左右镜像。",
+  "avoid": "无光球、几何占位、全屏闪白、假目标和伤害。人物及 UI 前保留负空间。"
 }

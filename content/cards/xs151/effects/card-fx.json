@@ -94,5 +94,165 @@
         "y": 0.72
       }
     }
-  ]
+  ],
+  "batch13": {
+    "mode": "fxReview=13",
+    "script": "fx/batch13-action.js",
+    "art": {
+      "cells": [
+        [
+          6,
+          6,
+          372,
+          293
+        ],
+        [
+          390,
+          6,
+          372,
+          99
+        ],
+        [
+          774,
+          6,
+          372,
+          310
+        ],
+        [
+          6,
+          390,
+          372,
+          138
+        ],
+        [
+          390,
+          390,
+          372,
+          264
+        ],
+        [
+          774,
+          390,
+          372,
+          290
+        ],
+        [
+          6,
+          774,
+          372,
+          371
+        ]
+      ],
+      "poses": {
+        "windup": {
+          "file": "assets/fx/custom/xs13-windup.webp",
+          "width": 0.559105,
+          "height": 0.894569,
+          "left": -0.363387,
+          "tip": [
+            0.130224,
+            -0.468051
+          ],
+          "grip": [
+            0.080224,
+            -0.448051
+          ]
+        },
+        "strike": {
+          "file": "assets/fx/custom/xs13-strike.webp",
+          "width": 0.835463,
+          "height": 0.92492,
+          "left": -0.140687,
+          "tip": [
+            0.646853,
+            -0.56869
+          ],
+          "grip": [
+            0.596853,
+            -0.54869
+          ]
+        },
+        "follow": {
+          "file": "assets/fx/custom/xs13-follow.webp",
+          "width": 0.766773,
+          "height": 0.93131,
+          "left": -0.568083,
+          "tip": [
+            0.072492,
+            -0.311502
+          ],
+          "grip": [
+            0.022492,
+            -0.291502
+          ]
+        }
+      },
+      "idle": "assets/fx/custom/xs13-idle.webp",
+      "tip": [
+        0.990591,
+        0.351536
+      ],
+      "materialFile": "assets/fx/custom/xs13-atlas.webp"
+    },
+    "actions": [
+      {
+        "key": "normal",
+        "skillName": "罗茴·普攻",
+        "route": "barb",
+        "style": "xs151",
+        "direction": "探手将钩头抛过肩线，腕部向后一扣。",
+        "releaseMs": 144,
+        "hitTimes": [
+          387
+        ],
+        "optionalFollow": false,
+        "baseDuration": 736,
+        "materialFile": "assets/fx/custom/xs13-atlas.webp",
+        "target": "enemy",
+        "statusOnly": false,
+        "support": false,
+        "rule": "one p100",
+        "label": "常规单体"
+      },
+      {
+        "key": "skill",
+        "skillName": "摸尾牌",
+        "route": "loop",
+        "style": "xs151",
+        "direction": "长索从两名敌人身后下坠，内钩反向提起。",
+        "releaseMs": 263,
+        "hitTimes": [
+          705
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1203,
+        "materialFile": "assets/fx/custom/xs13-atlas.webp",
+        "target": "column",
+        "statusOnly": false,
+        "support": false,
+        "rule": "col p175 armor weaken",
+        "label": "一具己方侧位工作件"
+      },
+      {
+        "key": "xs151-skill-2",
+        "skillName": "收铁舌",
+        "route": "winch",
+        "style": "xs151",
+        "direction": "铁索先坠成深弧，肩胯一拧，余量骤尽。倒钩从阵后反咬，铁闸咬住，断链沿原速甩出。",
+        "releaseMs": 379,
+        "hitTimes": [
+          1036
+        ],
+        "optionalFollow": false,
+        "voiceFile": "content/cards/xs151/assets/audio/xs13-ultimate.mp3",
+        "baseDuration": 1774,
+        "materialFile": "assets/fx/custom/xs13-atlas.webp",
+        "target": "allEnemies",
+        "statusOnly": false,
+        "support": false,
+        "rule": "all p195 pierce30 strip",
+        "label": "挂钩的可撤工作件"
+      }
+    ]
+  }
 }

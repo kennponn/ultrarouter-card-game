@@ -1,6 +1,6 @@
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),{JSDOM}=require('jsdom');
 function fixture(t){
- const dom=new JSDOM('<body><main></main></body>');t.after(()=>dom.window.close());const r=JSON.parse(fs.readFileSync('backend/model/catalogs/gacha_chips_v4.json','utf8'));r.enabled=true;dom.window.confirm=()=>true;
+ const dom=new JSDOM('<body><main></main></body>');t.after(()=>dom.window.close());const r=JSON.parse(fs.readFileSync('backend/model/catalogs/gacha_chips_v4.json','utf8'));r.enabled=true;dom.window.workshopConfirm=()=>true;
  const calls=[],save={mats:{chip_xp_1:10},daily:{date:'2026-12-05',artifact_free:{}},girls:{c01:{star:6,level:50,chips:[]}},chip_inventory:{}},view={id:'c01',tab:'chips',slot:1,epoch:1,item:''};
  const store={sessionEpoch:1,profile:{chips_v4:r},ready:()=>true,mutate:async(a,f)=>{calls.push([a,JSON.parse(JSON.stringify(f))]);return {drops:[]}}};let refreshes=0;
  const ctx=vm.createContext({Store:store,SAVE:save,document:dom.window.document,window:dom.window,esc:s=>String(s),currentWorkshop:()=>view,workshopSlotInfo:()=>({open:true,locked:!!save.girls.c01.chip_locks,selected:{refine:api.chipIdentity(view.item)},own:save.girls.c01}),artifactFeedOptionsHTML:()=>'<option value="chip_xp_1">强化石</option>',artifactMaterialStock:(tab,k)=>save.mats[k]||save.chip_inventory[k]||0,artifactRankPicker:()=>'<div>材料槽</div>',artifactRankSelection:()=>({[view.item]:1}),confirmArtifactMaterials:()=>true,refreshCultivationViews:()=>refreshes++,toast:()=>{}});
@@ -91,7 +91,7 @@ test('new summon pending guard is isolated by account and old response cannot cl
 });
 test('V4 workshop preserves legacy inventory conversion and removal while showing new items',async t=>{
  const f=entryFixture(t),view={id:'c01',tab:'chips',slot:1,epoch:1,item:''},old='edge_1~red!150.60';
- f.save.girls.c01.chips=[old];f.save.chip_inventory[old]=2;f.api.view(view);f.dom.window.confirm=()=>true;
+ f.save.girls.c01.chips=[old];f.save.chip_inventory[old]=2;f.api.view(view);f.dom.window.workshopConfirm=()=>true;
  f.doc.querySelector('#workshop-test').innerHTML=f.api.chipWorkshopPanel(view,{});assert.equal(f.doc.querySelector('[data-chip-legacy]').value,old);
  await f.api.chipAction('remove');await f.api.chipAction('convert');assert.deepEqual(f.calls,[['chip_remove',{girl_id:'c01',count:1}],['chip4_convert',{item_id:old,count:1}]]);assert.equal(f.save.girls.c01.chips[0],old);
 });
@@ -106,7 +106,7 @@ test('legacy bag lists every retained copy and a disabled V4 catalog still displ
 test('S1 V4 visual cards sync program, frequency, module lock, dual protocols and batch salvage/exchange',async t=>{
  const f=entryFixture(t),item={...f.api.chipTemplate('nova','red',1),level:100,program:'nova_1',modules:['attack','health']},key=f.api.chipKey(item);
  const spare=f.api.chipKey(f.api.chipTemplate('rift','blue',1));
- f.save.girls.c01.chips=[key];f.save.chip_inventory[spare]=7;f.save.mats.chip_dust=9999;f.dom.window.confirm=()=>true;
+ f.save.girls.c01.chips=[key];f.save.chip_inventory[spare]=7;f.save.mats.chip_dust=9999;f.dom.window.workshopConfirm=()=>true;
  const view={id:'c01',tab:'chips',slot:1,epoch:1,item:spare};f.api.view(view);
  const paint=()=>{f.doc.querySelector('#workshop-test').innerHTML=f.api.chipWorkshopPanel(view,{});};
  f.dom.window.paintWorkshop=paint;paint();

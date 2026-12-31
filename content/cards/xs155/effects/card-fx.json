@@ -94,5 +94,164 @@
         "y": 0.72
       }
     }
-  ]
+  ],
+  "batch12": {
+    "mode": "fxReview=12",
+    "script": "fx/batch12-action.js",
+    "art": {
+      "cells": [
+        [
+          6,
+          6,
+          372,
+          144
+        ],
+        [
+          390,
+          6,
+          372,
+          194
+        ],
+        [
+          774,
+          6,
+          372,
+          299
+        ],
+        [
+          6,
+          390,
+          372,
+          365
+        ],
+        [
+          390,
+          390,
+          372,
+          293
+        ],
+        [
+          774,
+          390,
+          372,
+          226
+        ],
+        [
+          6,
+          774,
+          372,
+          331
+        ]
+      ],
+      "poses": {
+        "windup": {
+          "file": "assets/fx/custom/xs12-windup.webp",
+          "width": 0.30603,
+          "height": 1.01398,
+          "left": -0.158401,
+          "tip": [
+            0.127227,
+            -0.479447
+          ],
+          "grip": [
+            0.077227,
+            -0.459447
+          ]
+        },
+        "strike": {
+          "file": "assets/fx/custom/xs12-strike.webp",
+          "width": 0.71101,
+          "height": 0.989497,
+          "left": -0.488812,
+          "tip": [
+            0.129369,
+            -0.806899
+          ],
+          "grip": [
+            0.079369,
+            -0.786899
+          ]
+        },
+        "follow": {
+          "file": "assets/fx/custom/xs12-follow.webp",
+          "width": 0.40702,
+          "height": 1.01296,
+          "left": -0.290137,
+          "tip": [
+            0.062818,
+            -0.540653
+          ],
+          "grip": [
+            0.012818,
+            -0.520653
+          ]
+        }
+      },
+      "idle": "assets/fx/custom/xs12-idle.webp",
+      "tip": [
+        0.99328,
+        0.538194
+      ],
+      "materialFile": "assets/fx/custom/xs12-atlas.webp"
+    },
+    "actions": [
+      {
+        "key": "normal",
+        "skillName": "白照葵·普攻",
+        "route": "filing",
+        "style": "xs155",
+        "direction": "吸起一簇铁屑，抛转半周，棱尖忽然改向。",
+        "releaseMs": 143,
+        "hitTimes": [
+          378
+        ],
+        "optionalFollow": false,
+        "baseDuration": 715,
+        "materialFile": "assets/fx/custom/xs12-atlas.webp",
+        "target": "enemy",
+        "statusOnly": false,
+        "support": false,
+        "rule": "one p100",
+        "label": "常规单体"
+      },
+      {
+        "key": "skill",
+        "skillName": "望直道",
+        "route": "bearing",
+        "style": "xs155",
+        "direction": "双臂分极，青红铁砂沿同伴外侧翻起，沿护面排列。",
+        "releaseMs": 253,
+        "hitTimes": [
+          673
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1125,
+        "materialFile": "assets/fx/custom/xs12-atlas.webp",
+        "target": "team",
+        "statusOnly": false,
+        "support": true,
+        "rule": "team shield110 inspire",
+        "label": "同一阵营同一列的两名本体"
+      },
+      {
+        "key": "xs155-skill-2",
+        "skillName": "分两极",
+        "route": "poles",
+        "style": "xs155",
+        "direction": "地脉从中分开，玄铁在两岸悬停，磁极反转后相向加速。红蓝先导在每个目标处击穿空气，铁屑随后坠落。",
+        "releaseMs": 384,
+        "hitTimes": [
+          997
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1692,
+        "materialFile": "assets/fx/custom/xs12-atlas.webp",
+        "target": "allEnemies",
+        "statusOnly": false,
+        "support": false,
+        "rule": "all m185 shock strip drain20",
+        "label": "仍在原列的两名轨记者"
+      }
+    ]
+  }
 }

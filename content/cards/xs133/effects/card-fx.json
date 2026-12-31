@@ -94,5 +94,167 @@
         "y": 0.72
       }
     }
-  ]
+  ],
+  "batch10": {
+    "mode": "fxReview=10",
+    "script": "fx/batch10-action.js",
+    "art": {
+      "cells": [
+        [
+          6,
+          6,
+          372,
+          240
+        ],
+        [
+          390,
+          6,
+          372,
+          171
+        ],
+        [
+          774,
+          6,
+          372,
+          263
+        ],
+        [
+          6,
+          390,
+          372,
+          237
+        ],
+        [
+          390,
+          390,
+          372,
+          258
+        ],
+        [
+          774,
+          390,
+          372,
+          250
+        ],
+        [
+          6,
+          774,
+          372,
+          327
+        ]
+      ],
+      "tip": [
+        0.99328,
+        0.814583
+      ],
+      "materialFile": "assets/fx/custom/xs10-atlas.webp",
+      "poses": {
+        "windup": {
+          "file": "assets/fx/custom/xs10-windup.webp",
+          "width": 0.460745,
+          "height": 1.017849,
+          "left": -0.187311,
+          "tip": [
+            0.231347,
+            -0.457423
+          ],
+          "grip": [
+            0.181347,
+            -0.437423
+          ]
+        },
+        "strike": {
+          "file": "assets/fx/custom/xs10-strike.webp",
+          "width": 0.780831,
+          "height": 1.04,
+          "left": -0.485511,
+          "tip": [
+            0.152445,
+            -0.369925
+          ],
+          "grip": [
+            0.102445,
+            -0.349925
+          ]
+        },
+        "follow": {
+          "file": "assets/fx/custom/xs10-follow.webp",
+          "width": 0.653461,
+          "height": 0.979084,
+          "left": -0.391324,
+          "tip": [
+            0.191254,
+            -0.758679
+          ],
+          "grip": [
+            0.141254,
+            -0.738679
+          ]
+        }
+      },
+      "idle": "assets/fx/custom/xs10-idle.webp"
+    },
+    "actions": [
+      {
+        "key": "normal",
+        "skillName": "阮冬眠·普攻",
+        "route": "quill",
+        "style": "xs133",
+        "direction": "肩头抖出一根硬羽，羽梗先点中，绒毛滞留半拍。",
+        "releaseMs": 142,
+        "hitTimes": [
+          413
+        ],
+        "optionalFollow": false,
+        "baseDuration": 782,
+        "materialFile": "assets/fx/custom/xs10-atlas.webp",
+        "target": "enemy",
+        "diagonal": false,
+        "statusOnly": false,
+        "support": false,
+        "rule": "one p100",
+        "label": "常规单体"
+      },
+      {
+        "key": "skill",
+        "skillName": "白肩掩步",
+        "route": "shoulder",
+        "style": "xs133",
+        "direction": "从受援者外侧跨入，以肩承住坠下的白羽。",
+        "releaseMs": 241,
+        "hitTimes": [
+          606
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1103,
+        "materialFile": "assets/fx/custom/xs10-atlas.webp",
+        "target": "ally",
+        "diagonal": false,
+        "statusOnly": false,
+        "support": true,
+        "rule": "patient heal170 shield140",
+        "label": "常规敌人及同列友方"
+      },
+      {
+        "key": "xs133-skill-2",
+        "skillName": "空位救援",
+        "route": "rescue",
+        "style": "xs133",
+        "direction": "雪羽从全阵背风面滑落，披肩托住坠势，绒边先低后高，银光在折痕处停稳。",
+        "releaseMs": 356,
+        "hitTimes": [
+          995
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1721,
+        "materialFile": "assets/fx/custom/xs10-atlas.webp",
+        "target": "team",
+        "diagonal": false,
+        "statusOnly": false,
+        "support": true,
+        "rule": "team heal155 shield130 cleanse",
+        "label": "解弦川或生命最低友方"
+      }
+    ]
+  }
 }

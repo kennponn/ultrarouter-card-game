@@ -48,5 +48,80 @@
     "assets/fx/custom/skill-impact.png",
     "assets/fx/custom/ult-impact.png"
   ],
-  "status": "in_progress"
+  "status": "in_progress",
+  "batch14": {
+    "group": "机制代表",
+    "cardId": "xs199",
+    "name": "祝厌胜",
+    "element": "dark",
+    "role": "caster",
+    "rarity": "SSR",
+    "actions": [
+      {
+        "key": "normal",
+        "skillName": "祝厌胜·普攻",
+        "route": "slip",
+        "style": "xs199",
+        "direction": "指间短签翻过一面，朱绳划出弧光。",
+        "releaseMs": 136,
+        "hitTimes": [
+          385
+        ],
+        "optionalFollow": false,
+        "baseDuration": 701,
+        "materialFile": "assets/fx/custom/xs14-atlas.webp",
+        "target": "enemy",
+        "statusOnly": false,
+        "support": false,
+        "rule": "常规单体",
+        "label": "常规单体"
+      },
+      {
+        "key": "skill",
+        "skillName": "落三更",
+        "route": "watch",
+        "style": "xs199",
+        "direction": "更签先向上抛，翻到暗面才陡然下坠，一圈更火停在签尾。",
+        "releaseMs": 254,
+        "hitTimes": [
+          708
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1199,
+        "materialFile": "assets/fx/custom/xs14-atlas.webp",
+        "target": "enemy",
+        "statusOnly": false,
+        "support": false,
+        "rule": "敌方1人",
+        "label": "敌方1人"
+      },
+      {
+        "key": "xs199-skill-2",
+        "skillName": "提前收签",
+        "route": "midnight",
+        "style": "xs199",
+        "direction": "更楼悬在夜雾里，两檐的朱灯依次熄灭。黑签倒悬，金掌向中间一合，檐下只余焚尽的纸灰。",
+        "releaseMs": 433,
+        "hitTimes": [
+          1172
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1985,
+        "materialFile": "assets/fx/custom/xs14-atlas.webp",
+        "target": "enemy",
+        "statusOnly": false,
+        "support": false,
+        "rule": "带本人咒期的1名敌人",
+        "label": "带本人咒期的1名敌人"
+      }
+    ],
+    "spoken": "三更已到！",
+    "material": "nightWatch",
+    "palette": {
+      "primary": "#ac6bf6",
+      "accent": "#ff7c64",
+      "tone": "#170e34",
+      "vignette": "#42204D"
+    }
+  }
 }

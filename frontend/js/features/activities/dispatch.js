@@ -93,7 +93,7 @@ function dispatchLineupStatus(clauseID,leaderID,squad = dispatchSquad(),contract
   const limit = contract?.id === clauseID && contract?.leader === leaderID && contract.affinity ? 3 : 2;
   if (clauseID === "courier" && squad.length > limit) return {code:"OVER_SIZE",text:`静默护送最多${limit}人，请移出多余的队员。`};
   if (clauseID === "choir" && new Set(squad.map(id => dispatchGirlById(id)?.elem).filter(Boolean)).size < 3) return {code:"ELEMENT_LT_3",text:"三色巡灯需要至少三种不同元素。"};
-  return {code:"ready",text:"当前编队符合出战条件；是否计数以本次服务器战报为准。"};
+  return {code:"ready",text:"当前编队符合出战条件；是否计数以本次服务器战果为准。"};
 }
 
 function dispatchContractLimits() {
@@ -202,13 +202,13 @@ async function dispatchContractPreview() {
 
 function dispatchContractPage(view,rules,contract) {
   const heroName = id => dispatchGirlById(id)?.name || id;
-  const sweeps = rules.sweep_reports === true ? "可扫荡的主线由服务器逐场核验，不凭历史三星加次数。" : "当前服务器未提供扫荡委托战报，请手动出战。";
+  const sweeps = rules.sweep_reports === true ? "可扫荡的主线由服务器逐场核验，不凭历史三星加次数。" : "当前服务器未提供扫荡委托战果，请手动出战。";
   const previous = SAVE.dispatch?.previous_contract, previousDate = SAVE.dispatch?.previous_date;
   const previousRule = previous?.rule || rules.contracts.find(c=>c.id===previous?.id);
   const grace = previous && previous!==contract && !previous.claimed ? `<article class="dp-stamp"><h4>${esc(previousDate)} 密约 · 04:00 前可领取</h4><p>${esc(previousRule.name)} ${previous.progress}/${previousRule.target}</p>${dispatchButton('dispatch_contract_claim','领取昨日密约',previous.progress>=previousRule.target,previousDate)}</article>` : '';
   const active = view.contractChoice || contract?.id || rules.contracts[0].id;
   return `<div class="dp-contract-head"><b>信用 L${dispatchContractLimits().level}　 ${dispatchContractLimits().slots} 槽 / ${dispatchContractLimits().ap} AP</b>
-    <details name="contract" data-duty-detail="ledger"><summary>兑换与规则 ›</summary><div class="duty-paper">${dispatchNote(`本次签约归属 ${dispatchSigningDay()}。L1 在 00:00–04:00 归前一日；L2 起归自然日。已签约的战报按开局锁定日期，次日 04:00 前可结算和领取；过期不补发。航线独立编队优先于主编队。${sweeps}`)}${Store.profile.friends_enabled?'<button class="ws-command" onclick="openGameFriends()">好友与助战</button>':''}${SAVE.friends?.borrow||SAVE.friends?.lease?dispatchNote("助战占领队位置；仅本份密约手动出战使用，扫荡与试算只用本人队伍。"):""}${dispatchContractLedger()}</div></details></div>
+    <details name="contract" data-duty-detail="ledger"><summary>兑换与规则 ›</summary><div class="duty-paper">${dispatchNote(`本次签约归属 ${dispatchSigningDay()}。L1 在 00:00–04:00 归前一日；L2 起归自然日。已签约的战果按开局锁定日期，次日 04:00 前可结算和领取；过期不补发。航线独立编队优先于主编队。${sweeps}`)}${Store.profile.friends_enabled?'<button class="ws-command" onclick="openGameFriends()">好友与助战</button>':''}${SAVE.friends?.borrow||SAVE.friends?.lease?dispatchNote("助战占领队位置；仅本份密约手动出战使用，扫荡与试算只用本人队伍。"):""}${dispatchContractLedger()}</div></details></div>
   ${grace}<nav class="dp-contract-cards">${rules.contracts.map(c=>`<button type="button" data-clause="${c.id}" aria-pressed="${active===c.id}" onclick="selectContractCard(this.dataset.clause)"><b>${esc(c.name)}</b></button>`).join('')}</nav>
   <div class="dp-clauses">${rules.contracts.map((current,index) => {
     const clause = contract?.id===current.id && contract.rule ? contract.rule : current;
@@ -218,7 +218,7 @@ function dispatchContractPage(view,rules,contract) {
       const status = dispatchLineupStatus(clause.id,contract.leader), rift = clause.id === "breach";
       guidance = `<p data-dispatch-lineup="${status.code}">实际出战（${SAVE.mode_squads?.voyage ? '航线独立队' : '主编队'}）：${esc(dispatchSquad().map(heroName).join("、") || "未编队")}。${esc(status.text)}</p><div class="dp-choices"><button type="button" onclick="closeModal();openVoyage('${rift ? 'rifts' : 'story'}')">${rift ? "前往元素裂隙编队" : "前往主线编队"}</button></div>`;
     }
-    return `<article ${current.id===active?"":"hidden"} class="${mine ? "is-current" : ""}"><small>契约 0${index+1}</small><h4>${esc(clause.name)}</h4><p>${esc(clause.rule)}</p><strong>基础奖励：${dispatchPay(clause.reward)}</strong>${dispatchContractExtras(view,clause.id,contract)}${mine ? `<p>签约领队 ${esc(heroName(contract.leader))} · ${contract.progress}/${clause.target}</p>${guidance}${dispatchButton("dispatch_contract_claim",contract.claimed ? "已领取" : "交付战报领奖",ready)}` : dispatchCanResign(contract) ? dispatchButton('contract_resign',`免费改签为${esc(clause.name)}`,true,clause.id) : dispatchButton("contract_sign",contract ? "与已签条款互斥" : `以${esc(heroName(dispatchLeader(view)))}签下`,!contract,clause.id)}</article>`;
+    return `<article ${current.id===active?"":"hidden"} class="${mine ? "is-current" : ""}"><small>契约 0${index+1}</small><h4>${esc(clause.name)}</h4><p>${esc(clause.rule)}</p><strong>基础奖励：${dispatchPay(clause.reward)}</strong>${dispatchContractExtras(view,clause.id,contract)}${mine ? `<p>签约领队 ${esc(heroName(contract.leader))} · ${contract.progress}/${clause.target}</p>${guidance}${dispatchButton("dispatch_contract_claim",contract.claimed ? "已领取" : "领取委托奖励",ready)}` : dispatchCanResign(contract) ? dispatchButton('contract_resign',`免费改签为${esc(clause.name)}`,true,clause.id) : dispatchButton("contract_sign",contract ? "与已签条款互斥" : `以${esc(heroName(dispatchLeader(view)))}签下`,!contract,clause.id)}</article>`;
   }).join("")}</div><div class="dp-contract-tools"><details name="contract" data-duty-detail="order"><summary>订单板 ›</summary><div class="duty-paper">${dispatchOrderMarkup(view) || '暂无专属委托'}</div></details>
     ${contract ? `<details name="contract" data-duty-detail="preview"><summary>试算 ›</summary><div class="duty-paper">${dispatchPreviewMarkup(view,contract) || '暂无可试算关卡'}</div></details>` : ''}</div>`;
 }

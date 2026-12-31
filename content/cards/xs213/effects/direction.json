@@ -49,5 +49,83 @@
     "assets/fx/custom/skill-impact.png",
     "assets/fx/custom/ult-impact.png"
   ],
-  "status": "in_progress"
+  "status": "in_progress",
+  "batch10": {
+    "group": "重点演出",
+    "cardId": "xs213",
+    "name": "江报风",
+    "element": "water",
+    "role": "assault",
+    "rarity": "S",
+    "actions": [
+      {
+        "key": "normal",
+        "skillName": "江报风·普攻",
+        "route": "gust",
+        "style": "xs213",
+        "direction": "压肩跨出，帆缘在腰际横切。",
+        "releaseMs": 117,
+        "hitTimes": [
+          336
+        ],
+        "optionalFollow": false,
+        "baseDuration": 644,
+        "materialFile": "assets/fx/custom/xs10-atlas.webp",
+        "target": "enemy",
+        "diagonal": false,
+        "statusOnly": false,
+        "support": false,
+        "rule": "常规单体",
+        "label": "常规单体"
+      },
+      {
+        "key": "skill",
+        "skillName": "抢港",
+        "route": "tack",
+        "style": "xs213",
+        "direction": "贴浪换舷，前脚止住时，帆刃借惯性从下方兜起。",
+        "releaseMs": 219,
+        "hitTimes": [
+          562
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1060,
+        "materialFile": "assets/fx/custom/xs10-atlas.webp",
+        "target": "enemy",
+        "diagonal": false,
+        "statusOnly": false,
+        "support": false,
+        "rule": "敌方前排1人",
+        "label": "敌方前排1人"
+      },
+      {
+        "key": "xs213-skill-2",
+        "skillName": "飓风抢港",
+        "route": "typhoon",
+        "style": "xs213",
+        "direction": "海面倒吸露出深槽，借风跃过浪顶，折帆俯切过人，水墙在身后合拢。",
+        "releaseMs": 351,
+        "hitTimes": [
+          916
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1658,
+        "materialFile": "assets/fx/custom/xs10-atlas.webp",
+        "target": "enemy",
+        "diagonal": false,
+        "statusOnly": false,
+        "support": false,
+        "rule": "敌方全体/己方全阵",
+        "label": "敌方全体/己方全阵"
+      }
+    ],
+    "spoken": "风到，开港！",
+    "material": "gale",
+    "palette": {
+      "primary": "#38B2E6",
+      "accent": "#E0FAFF",
+      "tone": "#10283B",
+      "vignette": "#1C4E73"
+    }
+  }
 }

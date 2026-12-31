@@ -23,12 +23,70 @@
       "skillText": "各 140% 物攻，潮湿 2 回合；已有潮湿者再降速 15%（1 回合）。 【沧雷重构】湿甲海浪浸润敌阵挂潮湿+寒意，为己方套上海潮护盾并全队充怒，铺就超导雷场。",
       "mood": "calm",
       "branchTag": "skill-calm",
-      "visualDirection": "沧蓝海浪贯甲而出浸湿敌阵挂满潮湿寒意，同时凝出海潮护盾守护己方",
-      "durationMs": 2420,
+      "visualDirection": "推腕送浪，卷边下压，浪沫向前翻",
+      "durationMs": 1410,
       "hitTimes": [
-        1200
+        700
       ],
-      "scope": "targets"
+      "scope": "targets",
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 230
+        },
+        {
+          "id": "hit-01",
+          "at": 700
+        },
+        {
+          "id": "recover-end",
+          "at": 1410
+        }
+      ],
+      "baseDuration": 1410,
+      "mechanicResult": "各 140% 物攻，潮湿 2 回合；已有潮湿者再降速 15%（1 回合）。 【沧雷重构】湿甲海浪浸润敌阵挂潮湿+寒意，为己方套上海潮护盾并全队充怒，铺就超导雷场。",
+      "visualMaterial": "tide",
+      "palette": {
+        "primary": "#4FA8D8",
+        "accent": "#E6FAFF",
+        "highlight": "#E6FAFF"
+      },
+      "forbidden": [
+        "character",
+        "enemy",
+        "battlefield",
+        "floor scene",
+        "text",
+        "numbers",
+        "logo",
+        "watermark",
+        "opaque background",
+        "border",
+        "grid lines"
+      ],
+      "sourceFrames": [
+        "assets/fx/custom/recon02-subject.png",
+        "assets/fx/custom/recon03-detail.png",
+        "assets/fx/custom/recon04-materials.webp",
+        "assets/fx/custom/recon04-ready.webp",
+        "assets/fx/custom/recon04-strike.webp"
+      ],
+      "choreography": {
+        "revision": 3,
+        "kind": "tide",
+        "design": "推腕送浪，卷边下压，浪沫向前翻",
+        "support": false,
+        "detailFile": "assets/fx/custom/recon03-detail.png",
+        "materialFile": "assets/fx/custom/recon04-materials.webp",
+        "poses": {
+          "ready": "assets/fx/custom/recon04-ready.webp",
+          "strike": "assets/fx/custom/recon04-strike.webp"
+        }
+      }
     },
     "ultimate": {
       "skillKey": "xs037-skill-2",
@@ -36,18 +94,195 @@
       "skillText": "260% 物攻；潮湿时穿防 35%；随后移除目标 1 个攻击增益。 【沧雷重构】横潮冲垮高血敌方护盾并向最高攻泼洒潮湿，配合雷系瞬间引爆「沧雷超导链电」！",
       "mood": "fury",
       "branchTag": "xs037-skill-2-fury",
-      "visualDirection": "横潮怒浪拍碎高血敌人护盾并泼洒高压水幕，瞬间点燃沧雷超导雷链",
-      "durationMs": 3480,
+      "visualDirection": "整道潮壁压向实际受击者，过点后受阻前行，回沫扫地",
+      "durationMs": 1700,
       "hitTimes": [
-        1760
+        840
       ],
-      "scope": "shared"
+      "scope": "shared",
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 280
+        },
+        {
+          "id": "hit-01",
+          "at": 840
+        },
+        {
+          "id": "recover-end",
+          "at": 1700
+        }
+      ],
+      "baseDuration": 1700,
+      "mechanicResult": "260% 物攻；潮湿时穿防 35%；随后移除目标 1 个攻击增益。 【沧雷重构】横潮冲垮高血敌方护盾并向最高攻泼洒潮湿，配合雷系瞬间引爆「沧雷超导链电」！",
+      "visualMaterial": "tide",
+      "palette": {
+        "primary": "#4FA8D8",
+        "accent": "#E6FAFF",
+        "highlight": "#E6FAFF"
+      },
+      "forbidden": [
+        "character",
+        "enemy",
+        "battlefield",
+        "floor scene",
+        "text",
+        "numbers",
+        "logo",
+        "watermark",
+        "opaque background",
+        "border",
+        "grid lines"
+      ],
+      "sourceFrames": [
+        "assets/fx/custom/recon02-subject.png",
+        "assets/fx/custom/recon02-ultimate.png",
+        "assets/fx/custom/recon03-detail.png",
+        "assets/fx/custom/recon04-materials.webp",
+        "assets/fx/custom/recon04-ready.webp",
+        "assets/fx/custom/recon04-strike.webp"
+      ],
+      "choreography": {
+        "revision": 3,
+        "kind": "tide",
+        "design": "整道潮壁压向实际受击者，过点后受阻前行，回沫扫地",
+        "support": false,
+        "detailFile": "assets/fx/custom/recon03-detail.png",
+        "materialFile": "assets/fx/custom/recon04-materials.webp",
+        "poses": {
+          "ready": "assets/fx/custom/recon04-ready.webp",
+          "strike": "assets/fx/custom/recon04-strike.webp"
+        }
+      }
     }
   },
   "assets": [
     "assets/fx/custom/cast-seal.png",
     "assets/fx/custom/skill-impact.png",
-    "assets/fx/custom/ult-impact.png"
+    "assets/fx/custom/skill-recon01-cast.png",
+    "assets/fx/custom/skill-recon01-impact.png",
+    "assets/fx/custom/skill-recon01.gif",
+    "assets/fx/custom/ult-impact.png",
+    "assets/fx/custom/ult-recon01-cast.png",
+    "assets/fx/custom/ult-recon01-impact.png",
+    "assets/fx/custom/xs037-skill-2-recon01.gif",
+    "assets/fx/sequence-v2/skill-recon01.png",
+    "assets/fx/sequence-v2/xs037-skill-2-recon01.png",
+    "assets/fx/custom/recon02-subject.png",
+    "assets/fx/custom/recon03-detail.png",
+    "assets/fx/custom/recon02-ultimate.png",
+    "assets/fx/custom/recon04-materials.webp",
+    "assets/fx/custom/recon04-ready.webp",
+    "assets/fx/custom/recon04-strike.webp"
   ],
-  "status": "in_progress"
+  "status": "review",
+  "reconstructionBatch": "xs-fx-batch01-recon02",
+  "selectionGroup": "回归覆盖",
+  "selectionReason": "复核前排浪尖与单体潮壁的范围差异。",
+  "batchStatus": "review",
+  "prohibitedElements": [
+    "character",
+    "enemy",
+    "battlefield",
+    "floor scene",
+    "text",
+    "numbers",
+    "logo",
+    "watermark",
+    "opaque background",
+    "border",
+    "grid lines"
+  ],
+  "visualSpec": {
+    "material": "tidal ribbon, wet ink and ice sparks",
+    "primary": "#4FA8D8",
+    "accent": "#E6FAFF",
+    "highlight": "#E6FAFF",
+    "environmentTheme": "cold tide gate",
+    "transparentMargin": "minimum 10% on all sides",
+    "centerClearance": "keep caster and combat UI readable"
+  },
+  "reuseNote": "沿用第二版主材质、兼容标识和初版回放。第三版增加独立透明部件，按实际目标分别绘制角色前后景。",
+  "mechanicBreakdown": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "湿甲贯水",
+      "targetType": "敌方前排",
+      "result": "各 140% 物攻，潮湿 2 回合；已有潮湿者再降速 15%（1 回合）。 【沧雷重构】湿甲海浪浸润敌阵挂潮湿+寒意，为己方套上海潮护盾并全队充怒，铺就超导雷场。",
+      "hitEvents": [
+        {
+          "id": "hit-01",
+          "at": 700,
+          "visualPeak": "推腕送浪，卷边下压，浪沫向前翻"
+        }
+      ],
+      "statusResult": "潮湿、减速等变化读取战报，友方收益不增加敌方接触点。",
+      "hitMode": "perTarget"
+    },
+    "ultimate": {
+      "skillKey": "xs037-skill-2",
+      "skillName": "横潮慢步",
+      "targetType": "当前生命最高敌人",
+      "result": "260% 物攻；潮湿时穿防 35%；随后移除目标 1 个攻击增益。 【沧雷重构】横潮冲垮高血敌方护盾并向最高攻泼洒潮湿，配合雷系瞬间引爆「沧雷超导链电」！",
+      "hitEvents": [
+        {
+          "id": "hit-01",
+          "at": 840,
+          "visualPeak": "整道潮壁压向实际受击者，过点后受阻前行，回沫扫地"
+        }
+      ],
+      "statusResult": "驱散和穿防以实际结算为准。",
+      "hitMode": "perTarget"
+    }
+  },
+  "runtimeLayer": "both",
+  "visualRevision": 3,
+  "visualDesign": "推腕送浪，卷边下压，浪沫向前翻。整道潮壁压向实际受击者，过点后受阻前行，回沫扫地。",
+  "forbiddenMainComposition": [
+    "统一圆环主体",
+    "圆环整体飞到目标",
+    "同一图案换色替代动作",
+    "修改战斗数值"
+  ],
+  "recon05": {
+    "motions": [
+      {
+        "skillKey": "normal",
+        "variant": "default",
+        "releaseMs": 195,
+        "hitTimes": [
+          523
+        ],
+        "baseDuration": 1050,
+        "direction": "推掌，浪尖拍落"
+      },
+      {
+        "skillKey": "skill",
+        "variant": "default",
+        "releaseMs": 230,
+        "hitTimes": [
+          700
+        ],
+        "baseDuration": 1410,
+        "direction": "推腕送浪，卷边下压，浪沫向前翻"
+      },
+      {
+        "skillKey": "xs037-skill-2",
+        "variant": "default",
+        "releaseMs": 280,
+        "hitTimes": [
+          840
+        ],
+        "baseDuration": 1700,
+        "direction": "整道潮壁压向实际受击者，过点后受阻前行，回沫扫地"
+      }
+    ],
+    "resources": "复用本卡第二版主体、第三版细节与第四版材质及双姿态。",
+    "timing": "按实际 UID 和段次接触，拦截不画实击。收势并入回位，不改变战斗结算。"
+  }
 }

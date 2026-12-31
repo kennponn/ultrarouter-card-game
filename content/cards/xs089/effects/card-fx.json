@@ -94,5 +94,165 @@
         "y": 0.72
       }
     }
-  ]
+  ],
+  "batch08": {
+    "mode": "fxReview=08&legacy08=1",
+    "script": "fx/batch08-action.js",
+    "art": {
+      "cells": [
+        [
+          6,
+          6,
+          372,
+          288
+        ],
+        [
+          390,
+          6,
+          372,
+          182
+        ],
+        [
+          774,
+          6,
+          372,
+          248
+        ],
+        [
+          6,
+          390,
+          332,
+          323
+        ],
+        [
+          390,
+          390,
+          372,
+          270
+        ],
+        [
+          774,
+          390,
+          372,
+          303
+        ],
+        [
+          6,
+          774,
+          372,
+          312
+        ]
+      ],
+      "tip": [
+        0.982527,
+        0.467014
+      ],
+      "materialFile": "assets/fx/custom/xs08-atlas.webp",
+      "poses": {
+        "windup": {
+          "file": "assets/fx/custom/xs08-windup.webp",
+          "width": 0.535294,
+          "height": 0.807529,
+          "left": -0.185059,
+          "tip": [
+            0.275294,
+            -0.26
+          ],
+          "grip": [
+            0.225294,
+            -0.24
+          ]
+        },
+        "strike": {
+          "file": "assets/fx/custom/xs08-strike.webp",
+          "width": 0.529176,
+          "height": 1.04,
+          "left": -0.335064,
+          "tip": [
+            0.065642,
+            -0.781529
+          ],
+          "grip": [
+            0.015642,
+            -0.761529
+          ]
+        },
+        "follow": {
+          "file": "assets/fx/custom/xs08-follow.webp",
+          "width": 0.532235,
+          "height": 0.775412,
+          "left": -0.316772,
+          "tip": [
+            0.100758,
+            -0.241647
+          ],
+          "grip": [
+            0.050758,
+            -0.221647
+          ]
+        }
+      }
+    },
+    "actions": [
+      {
+        "key": "normal",
+        "skillName": "勒天应·普攻",
+        "route": "notch",
+        "style": "kilnAxe",
+        "direction": "斧腕内收，横咬。",
+        "releaseMs": 141,
+        "hitTimes": [
+          394
+        ],
+        "optionalFollow": false,
+        "baseDuration": 748,
+        "materialFile": "assets/fx/custom/xs08-atlas.webp",
+        "target": "enemy",
+        "rule": "one p100",
+        "label": "常规单体"
+      },
+      {
+        "key": "skill",
+        "skillName": "晨斧",
+        "route": "cleave",
+        "style": "kilnAxe",
+        "direction": "抡臂劈开前排，铁屑沿刃背抛出。",
+        "releaseMs": 251,
+        "hitTimes": [
+          660
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1135,
+        "materialFile": "assets/fx/custom/xs08-atlas.webp",
+        "target": "row",
+        "rule": "front p175 armor",
+        "label": "常规单体"
+      },
+      {
+        "key": "xs089-skill-2",
+        "skillName": "破壳纹",
+        "route": "fault",
+        "style": "kilnAxe",
+        "direction": "高举炉斧，斧刃逐处分开暗壳，余火沿裂面反照。",
+        "releaseMs": 354,
+        "hitTimes": [
+          979
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1634,
+        "materialFile": "assets/fx/custom/xs08-atlas.webp",
+        "target": "allEnemies",
+        "rule": "all p205 bleed strip",
+        "label": "自身"
+      }
+    ]
+  },
+  "zenith08": {
+    "mode": "fxReview=08",
+    "config": "zenith08.json",
+    "art": "zenith-art.json",
+    "script": "fx/zenith08.js",
+    "prompts": "prompts.md",
+    "qa": "qa.md"
+  }
 }

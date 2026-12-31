@@ -16,20 +16,20 @@ function formationContext(element) {
   const mode = element.closest('[data-mode-formation]');
   if (mode) return {kind:'mode',root:mode,key:mode.dataset.modeFormation,
     teams:() => [modeSquadIds(mode.dataset.modeFormation)],
-    allowed:() => !modeSquadUI.busy && !Store.mutationBusy,
-    commit:teams => saveModeSquad(mode.dataset.modeFormation,teams[0].filter(Boolean))};
+    allowed:() => modeSquadEditable(mode.dataset.modeFormation),
+    edit:(_team,slot,id) => editModeSquadSlot(mode.dataset.modeFormation,slot,id)};
   const selects = element.closest('[data-formation-selects]');
   if (selects) return {kind:'select',root:selects,key:selects.dataset.formationSelects,
     teams:() => [...selects.querySelectorAll('fieldset')].map(group => [...group.querySelectorAll('select')].map(s => s.value)),
-    allowed:() => !selects.querySelector('select:disabled') && !Store.mutationBusy,
-    commit:teams => {
+    allowed:() => !selects.querySelector('select:disabled') && !Store.mutationBusy &&
+      (!selects.closest('[data-dual-owner]') || dualViewCurrent(selects.closest('[data-dual-owner]').dataset.dualOwner)),
+    commit:(teams, native = false) => {
       const controls = [...selects.querySelectorAll('select')];
       const ids = teams.flat();
-      if (ids.some((id,i) => id && ![...controls[i].options].some(o => o.value === id && !o.disabled))) return;
+      if (ids.length !== controls.length || ids.some((id,i) => id && ![...controls[i].options].some(o => o.value === id && !o.disabled))) return;
       controls.forEach((s,i) => { s.value = ids[i] || ''; });
-      controls[0]?.dispatchEvent(new Event('change',{bubbles:true}));
       if (selects.dataset.formationSelects === 'dual') rememberDualDraft();
-      else updateGrowthTeams();
+      else if (!native) updateGrowthTeams(); // Growth selects already update via onchange.
       refreshFormationSelects(selects);
     }};
   if (element.closest('#bounty-body') && element.closest('[data-bounty-slot],[data-bounty-pick],[data-formation-bench="bounty"]')) {
@@ -70,6 +70,10 @@ function formationValid(drag) {
     drag.page === document.body.dataset.page && drag.ctx.root.isConnected && drag.ctx.allowed() && drag.original === formationFingerprint(drag.ctx);
 }
 function cancelFormationDrag() {
+  formationSelected = null;
+  clearFormationPointer();
+}
+function clearFormationPointer() {
   const drag=formationDrag;formationDrag=null;
   if(drag?.active)formationClickUntil=performance.now()+400;
   if(drag?.scrollFrame)window.cancelAnimationFrame(drag.scrollFrame);
@@ -103,27 +107,16 @@ function scrollFormationDrag(drag) {
 }
 function dropFormation(drag,target) {
   if(!target || !formationValid(drag))return;
-  const teams=drag.ctx.teams().map(t=>Array.from({length:6},(_,i)=>t[i]||''));
+  const teams=drag.ctx.teams();
   let source=null;
   teams.forEach((team,i)=>{const j=team.indexOf(drag.id);if(j>=0)source=[i,j];});
   if(!SAVE.girls[drag.id]?.star)return;
-  if(target.pos && drag.ctx.kind==='mode' && drag.ctx.key==='adventure') {
-    if(!adventureMemberAlive(drag.id))return toast('已退场的伙伴本轮不能上阵');
-    const replaced=teams[target.pos[0]]?.[target.pos[1]];
-    if(source && replaced && !adventureMemberAlive(replaced))return toast('请从替补席换下已退场伙伴');
-  }
-  if(!target.pos){if(!source)return;teams[source[0]][source[1]]='';}
-  else {
-    const [team,slot]=target.pos;
-    if(!teams[team] || !Number.isInteger(slot) || slot<0 || slot>=6)return;
-    if(source?.[0]===team && source[1]===slot)return;
-    if(source)teams[source[0]][source[1]]=teams[team][slot];
-    teams[team][slot]=drag.id;
-  }
-  if(drag.ctx.kind==='mode' && !teams[0].some(Boolean))return toast('本活动至少保留一名伙伴');
-  // These protocols store ordered, compact lists. Empty slots append at the tail.
-  if(['main','mode'].includes(drag.ctx.kind))teams[0]=teams[0].filter(Boolean);
-  void drag.ctx.commit(teams);
+  const destination = target.pos || source;
+  if (!destination || (target.pos && source?.[0] === destination[0] && source[1] === destination[1])) return;
+  const id = target.pos ? drag.id : '';
+  if (drag.ctx.edit) return drag.ctx.edit(...destination, id);
+  const next = editFormationSlots(teams, ...destination, id);
+  if (next) void drag.ctx.commit(next);
 }
 function startFormation(node,event,kind) {
   if(!node || node.disabled || event.target.closest('select,input,.ts-x,.ts-gear,.quick-toggle'))return false;
@@ -131,10 +124,11 @@ function startFormation(node,event,kind) {
   if(!ctx || !ctx.allowed() || battleRunning)return false;
   const id=formationID(node,ctx);
   if(!id || !SAVE.girls[id]?.star)return false;
-  if(node.closest('#owned-list') && squadTeams().some((ids,index)=>index!==teamIndex()-1&&ids.includes(id)))return false;
-  formationSelected=null;
+
+  // A tap on an occupied slot must keep the selected reserve until click.
+  if(kind!=='pointer')formationSelected=null;
   if(typeof hideItemTooltip==='function')hideItemTooltip();
-  cancelFormationDrag();
+  clearFormationPointer();
   formationDrag={ctx,node,id,kind,epoch:Store.sessionEpoch,owner:Store.authUserId,page:document.body.dataset.page,
     original:formationFingerprint(ctx),x:event.clientX,y:event.clientY,pointerId:event.pointerId,active:kind==='native'};
   if(kind==='native')node.classList.add('formation-dragging');
@@ -182,6 +176,7 @@ document.addEventListener('pointermove',event=>{
   event.preventDefault();event.stopImmediatePropagation();
   drag.lastX=event.clientX;drag.lastY=event.clientY;
   if(!drag.active){
+    formationSelected=null;
     drag.active=true;drag.node.classList.add('formation-dragging');
     try{drag.node.setPointerCapture?.(event.pointerId);}catch(_){}
     drag.ghost=drag.node.cloneNode(true);drag.ghost.classList.add('formation-ghost');drag.ghost.setAttribute('aria-hidden','true');
@@ -197,7 +192,7 @@ document.addEventListener('pointerup',event=>{
   const drag=formationDrag;if(drag?.kind!=='pointer'||drag.pointerId!==event.pointerId)return;
   const target=drag.active?formationTarget(document.elementFromPoint(event.clientX,event.clientY),drag):null;
   if(drag.active){event.preventDefault();event.stopImmediatePropagation();}
-  cancelFormationDrag();if(target)dropFormation(drag,target);
+  clearFormationPointer();if(target)dropFormation(drag,target);
 },true);
 document.addEventListener('pointercancel',cancelFormationDrag,true);
 document.addEventListener('lostpointercapture',event=>{
@@ -228,7 +223,10 @@ document.addEventListener('click',event=>{
   const remove=event.target.closest('[data-formation-remove]');
   if(remove){
     const ctx=formationContext(remove),pos=remove.dataset.formationRemove.split(',').map(Number);
-    if(ctx?.allowed()){const teams=ctx.teams().map(t=>[...t]);teams[pos[0]][pos[1]]='';ctx.commit(teams);}
+    if (ctx?.allowed()) {
+      const teams = editFormationSlots(ctx.teams(), ...pos, '');
+      if (teams) ctx.commit(teams);
+    }
   }
 },true);
 
@@ -240,6 +238,7 @@ function refreshFormationSelects(root) {
     let card=select.parentElement.querySelector('[data-formation-slot]');
     if(!card){card=document.createElement('button');card.type='button';card.className='formation-select-card';card.dataset.formationSlot=`${team},${slot}`;select.before(card);
       const remove=document.createElement('button');remove.type='button';remove.className='formation-remove';remove.dataset.formationRemove=`${team},${slot}`;remove.textContent='下阵';remove.setAttribute('aria-label',`第${team+1}队第${slot+1}位下阵`);select.after(remove);}
+    select.dataset.formationValue = select.value;
     const girl=GIRLS_BY_ID.get(select.value);
     const signature=`${select.value}:${select.disabled}`;
     if(card.dataset.signature!==signature){
@@ -259,4 +258,17 @@ function bindFormationDrag(root = document) {
   root.querySelectorAll?.('[data-formation-selects]').forEach(refreshFormationSelects);
 }
 window.FormationDrag = { bind: bindFormationDrag, refreshSelects: refreshFormationSelects, cancel: cancelFormationDrag };
-document.addEventListener('change',event=>{const root=event.target.closest('[data-formation-selects]');if(root)refreshFormationSelects(root);});
+// Reconstruct the old slot before editing. A native select has already
+// changed by the time its event fires. Run before growth's inline onchange.
+document.addEventListener('change',event=>{
+  const select = event.target;
+  if (!select.matches?.('[data-formation-selects] select')) return;
+  const card = select.parentElement.querySelector('[data-formation-slot]');
+  if (!card || select.dataset.formationValue === undefined) return;
+  const id = select.value;
+  select.value = select.dataset.formationValue;
+  const ctx = formationContext(select);
+  if (!ctx?.allowed() || battleRunning) return;
+  const teams = editFormationSlots(ctx.teams(), ...formationPosition(card,ctx), id);
+  if (teams) ctx.commit(teams, true);
+},true);

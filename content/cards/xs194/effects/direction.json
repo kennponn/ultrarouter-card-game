@@ -1,52 +1,438 @@
 {
   "cardId": "xs194",
-  "atlasId": "xs194",
   "name": "汐衡",
-  "element": "water",
-  "role": "support",
-  "batch": 3,
-  "mechanic": "阵位⑤潮汐天候翻转（涨潮/退潮）· 归港钟全队疗愈净化",
-  "subPalette": {
-    "key": "water_tide_cerulean",
-    "label": "潮汐沧碧",
-    "primary": "#38B0D4",
-    "accent": "#DCF9FF",
-    "tone": "#13354A",
-    "vignette": "#1F6285",
-    "envTheme": "tide_surge"
+  "batch": "xs-fx-batch04",
+  "style": "harborTide",
+  "palette": [
+    "#1ee0c4",
+    "#ffe9a0",
+    "#07394c"
+  ],
+  "reviewNote": "小技能与必杀的训练目标依次为a0、a0 a1 a2 a3 a4 a5。以实时战报为准，保留原引擎的状态与护盾时限。",
+  "poses": {
+    "windup": {
+      "size": [
+        315,
+        648
+      ],
+      "mirrorX": 158.89,
+      "sole": [
+        152.74,
+        639.78
+      ],
+      "grip": [
+        154.28,
+        62.53
+      ],
+      "tip": [
+        150.44,
+        46.41
+      ]
+    },
+    "strike": {
+      "size": [
+        370,
+        648
+      ],
+      "mirrorX": 169.56,
+      "sole": [
+        163.32,
+        639.91
+      ],
+      "grip": [
+        326.24,
+        73.79
+      ],
+      "tip": [
+        351.19,
+        62.89
+      ]
+    },
+    "follow": {
+      "size": [
+        312,
+        648
+      ],
+      "mirrorX": 209.04,
+      "sole": [
+        202.8,
+        640.0
+      ],
+      "grip": [
+        287.9,
+        268.77
+      ],
+      "tip": [
+        298.05,
+        292.17
+      ]
+    }
   },
+  "sourceBoxes": [
+    [
+      28,
+      454,
+      639,
+      1334
+    ],
+    [
+      673,
+      463,
+      743,
+      1315
+    ],
+    [
+      1399,
+      468,
+      623,
+      1313
+    ]
+  ],
+  "sourceMaterial": {
+    "file": "assets/fx/custom/xs04-atlas.webp",
+    "cells": [
+      [
+        4,
+        4,
+        376,
+        346
+      ],
+      [
+        388,
+        4,
+        316,
+        376
+      ],
+      [
+        4,
+        388,
+        376,
+        133
+      ],
+      [
+        388,
+        388,
+        229,
+        376
+      ],
+      [
+        4,
+        772,
+        342,
+        120
+      ],
+      [
+        388,
+        772,
+        290,
+        120
+      ]
+    ],
+    "edges": [
+      [
+        0.48005,
+        0.9841,
+        0.98537,
+        0.28324
+      ],
+      [
+        0.62816,
+        0.98537,
+        0.98259,
+        0.81782
+      ],
+      [
+        0.87766,
+        0.95865,
+        0.98537,
+        0.54511
+      ],
+      [
+        0.49563,
+        0.98537,
+        0.97598,
+        0.6875
+      ],
+      [
+        0.54678,
+        0.82917,
+        0.91082,
+        0.55417
+      ],
+      [
+        0.48621,
+        0.82917,
+        0.90862,
+        0.47917
+      ]
+    ],
+    "anchors": [
+      [
+        0.91106,
+        0.04575
+      ],
+      [
+        0.61696,
+        0.92085
+      ],
+      [
+        0.93064,
+        0.5
+      ],
+      [
+        0.49563,
+        0.98537
+      ],
+      [
+        0.91082,
+        0.55417
+      ],
+      [
+        0.5,
+        0.5
+      ]
+    ],
+    "sources": [
+      {
+        "file": "xs04-plate.png",
+        "box": [
+          69,
+          53,
+          982,
+          901
+        ],
+        "mirrored": false
+      },
+      {
+        "file": "xs04-plate.png",
+        "box": [
+          1179,
+          43,
+          777,
+          927
+        ],
+        "mirrored": false
+      },
+      {
+        "file": "xs04-plate.png",
+        "box": [
+          41,
+          1356,
+          1121,
+          381
+        ],
+        "mirrored": false
+      },
+      {
+        "file": "xs04-plate.png",
+        "box": [
+          1413,
+          1136,
+          446,
+          741
+        ],
+        "mirrored": false
+      },
+      {
+        "file": "skill-impact.png",
+        "axis": [
+          12,
+          116,
+          208,
+          235
+        ],
+        "thickness": 77,
+        "basis": 340
+      },
+      {
+        "file": "ult-impact.png",
+        "axis": [
+          38,
+          260,
+          310,
+          255
+        ],
+        "thickness": 108,
+        "basis": 340
+      }
+    ]
+  },
+  "layers": [
+    "后层压暗和体积反照，宽面移到人物后方",
+    "前层仅保留运动刃口、接触亮面和精绘碎片"
+  ],
+  "avoid": [
+    "遮挡血条、状态与脸部",
+    "整人翻转放大",
+    "几何占位",
+    "全屏白闪",
+    "额外结算"
+  ],
   "skills": {
+    "normal": {
+      "skillKey": "normal",
+      "skillName": "汐衡·普攻",
+      "skillText": "对一名敌人造成100%特攻伤害，获得35怒气。",
+      "variant": "default",
+      "target": "single",
+      "visualDirection": "侧耳引水，水滴带出潮锋后斜落。",
+      "hitTimes": [
+        425
+      ],
+      "durationMs": 784,
+      "scope": "targets",
+      "actionTrack": {
+        "route": "spray",
+        "sky": false,
+        "releaseMs": 169,
+        "hitMode": "simultaneous",
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 169
+          },
+          {
+            "id": "hit-01",
+            "at": 425
+          },
+          {
+            "id": "recover-start",
+            "at": 515
+          },
+          {
+            "id": "recover-end",
+            "at": 784
+          }
+        ],
+        "contactHeight": 0.48,
+        "actors": "支撑脚定位，局部腕角先行，随动姿态和衣摆延迟退净。",
+        "spatial": "每个有效 UID 独立定位，拦截不绘命中"
+      },
+      "trainingSample": [
+        {
+          "uid": "e1",
+          "damage": 345
+        }
+      ]
+    },
     "skill": {
       "skillKey": "skill",
       "skillName": "拨潮",
       "skillText": "自身⑤时登记潮汐2轮，选择涨潮或退潮；已有己方潮汐则只翻面并刷新时限。使用当轮本人不能再普攻，每轮最多拨动1次。其他格改为治疗生命比例最低友方100%特攻。 实战修订：在⑤成功登记或翻面后，同时治疗生命比例最低友方100%特攻；本轮重复拨动或被晴空阻止登记时不触发这次治疗。治疗遵守重伤、减疗及禁疗，仍占用本人行动，不返怒、不增加回响次数。",
-      "mood": "calm",
-      "branchTag": "skill-calm",
-      "visualDirection": "沧碧潮汐水轮自脚下荡开，海雾携月银浪沫翻转潮向，莹蓝水波轻柔托举并抚愈低血友方",
-      "durationMs": 2500,
+      "variant": "default",
+      "target": "ally",
+      "visualDirection": "引掌听潮，一支回浪沿地面推到受疗者脚下，从外侧卷起再退潮。",
       "hitTimes": [
-        1220
+        769
       ],
-      "scope": "shared"
+      "durationMs": 1370,
+      "scope": "targets",
+      "actionTrack": {
+        "route": "turnTide",
+        "sky": false,
+        "releaseMs": 301,
+        "hitMode": "simultaneous",
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 301
+          },
+          {
+            "id": "hit-01",
+            "at": 769
+          },
+          {
+            "id": "recover-start",
+            "at": 859
+          },
+          {
+            "id": "recover-end",
+            "at": 1370
+          }
+        ],
+        "contactHeight": 0.26,
+        "actors": "支撑脚定位，局部腕角先行，随动姿态和衣摆延迟退净。",
+        "spatial": "每个有效 UID 独立定位，拦截不绘命中"
+      },
+      "trainingSample": [
+        {
+          "uid": "a0",
+          "heal": 456
+        }
+      ]
     },
     "ultimate": {
       "skillKey": "xs194-skill-2",
       "skillName": "归港钟",
       "skillText": "治疗全体110%特攻；当前为本人登记的潮汐时，每人再清除1个减益。此必杀不登记或延长天候。",
-      "mood": "calm",
-      "branchTag": "xs194-skill-2-calm",
-      "visualDirection": "澄澈沧碧水幕化作巨型透明归港水钟悬空鸣响，圈圈银白潮音水波漫过全队，冲刷净化减益并激起粼粼海光",
-      "durationMs": 3500,
+      "variant": "default",
+      "target": "team",
+      "visualDirection": "推掌鸣港钟，潮锋按远近分流到友军，金色水滴从浪头脱出回港。",
       "hitTimes": [
-        1780
+        954
       ],
-      "scope": "shared"
+      "durationMs": 1742,
+      "scope": "targets",
+      "actionTrack": {
+        "route": "harbor",
+        "sky": false,
+        "releaseMs": 384,
+        "hitMode": "simultaneous",
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 384
+          },
+          {
+            "id": "hit-01",
+            "at": 954
+          },
+          {
+            "id": "recover-start",
+            "at": 1044
+          },
+          {
+            "id": "recover-end",
+            "at": 1742
+          }
+        ],
+        "contactHeight": 0.26,
+        "actors": "支撑脚定位，局部腕角先行，随动姿态和衣摆延迟退净。",
+        "spatial": "每个有效 UID 独立定位，拦截不绘命中"
+      },
+      "trainingSample": [
+        {
+          "uid": "a0",
+          "heal": 502
+        },
+        {
+          "uid": "a1"
+        },
+        {
+          "uid": "a2"
+        },
+        {
+          "uid": "a3"
+        },
+        {
+          "uid": "a4"
+        },
+        {
+          "uid": "a5"
+        }
+      ]
     }
-  },
-  "assets": [
-    "assets/fx/custom/cast-seal.png",
-    "assets/fx/custom/skill-impact.png",
-    "assets/fx/custom/ult-impact.png"
-  ],
-  "status": "in_progress"
+  }
 }

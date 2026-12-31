@@ -8,12 +8,10 @@
       "skillName": "糯壁",
       "variant": "guard",
       "defaultVariant": true,
-      "mode": "sheet",
+      "mode": "choreography",
       "slug": "xs123-skill-guard",
-      "file": "assets/fx/sequence-v2/skill-batch03.png",
-      "columns": 6,
-      "rows": 4,
-      "frames": 24,
+      "file": "assets/fx/custom/strike28.webp",
+      "frames": 77,
       "mood": "calm",
       "subPalette": "star_porcelain_jade",
       "palette": {
@@ -22,31 +20,59 @@
         "tone": "#1E2B38",
         "vignette": "#374F63"
       },
-      "env": {
-        "theme": "starfield",
-        "tone": "#1E2B38",
-        "vignette": "#374F63",
-        "rim": "#D4ECFA",
-        "accent": "#EDB45C",
-        "intensity": 0.85,
-        "motes": 24,
-        "groundPool": true,
-        "shatterOnUlt": false,
-        "hitStopOnUlt": false
-      },
-      "baseDuration": 2400,
+      "baseDuration": 1270,
       "hitTimes": [
-        1100
+        740
       ],
       "playbackRate": 1,
-      "scope": "targets",
-      "sizeFactor": 0.72,
-      "layer": "both",
-      "blend": "normal",
-      "anchor": {
-        "x": 0.5,
-        "y": 0.72
-      }
+      "timeScale": 1,
+      "choreography": {
+        "kind": "strike28",
+        "gesture": "hull"
+      },
+      "flight": {
+        "releaseMs": 266,
+        "recoverMs": 850,
+        "hitMode": "perTarget",
+        "targetMode": "single",
+        "support": false,
+        "row": "front",
+        "diagonal": false,
+        "targetCount": 1,
+        "colors": [
+          "#B8D6E6",
+          "#EDB45C"
+        ],
+        "subtitle": "糯拳伸缩迎击",
+        "sound": "cast",
+        "tuning": {
+          "chargeMs": 266,
+          "travelMs": 584,
+          "recoveryMs": 420
+        }
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 266
+        },
+        {
+          "id": "hit-01",
+          "at": 740
+        },
+        {
+          "id": "recover-start",
+          "at": 850
+        },
+        {
+          "id": "recover-end",
+          "at": 1270
+        }
+      ]
     },
     {
       "name": "封砚秋",
@@ -54,12 +80,10 @@
       "skillName": "糯壁",
       "variant": "attack",
       "defaultVariant": false,
-      "mode": "sheet",
+      "mode": "choreography",
       "slug": "xs123-skill-attack",
-      "file": "assets/fx/sequence-v2/skill-batch03.png",
-      "columns": 6,
-      "rows": 4,
-      "frames": 24,
+      "file": "assets/fx/custom/strike28.webp",
+      "frames": 77,
       "mood": "calm",
       "subPalette": "star_porcelain_jade",
       "palette": {
@@ -68,31 +92,59 @@
         "tone": "#1E2B38",
         "vignette": "#374F63"
       },
-      "env": {
-        "theme": "starfield",
-        "tone": "#1E2B38",
-        "vignette": "#374F63",
-        "rim": "#D4ECFA",
-        "accent": "#EDB45C",
-        "intensity": 0.85,
-        "motes": 24,
-        "groundPool": true,
-        "shatterOnUlt": false,
-        "hitStopOnUlt": false
-      },
-      "baseDuration": 2400,
+      "baseDuration": 1270,
       "hitTimes": [
-        1100
+        740
       ],
       "playbackRate": 1,
-      "scope": "targets",
-      "sizeFactor": 0.72,
-      "layer": "both",
-      "blend": "normal",
-      "anchor": {
-        "x": 0.5,
-        "y": 0.72
-      }
+      "timeScale": 1,
+      "choreography": {
+        "kind": "strike28",
+        "gesture": "hull"
+      },
+      "flight": {
+        "releaseMs": 266,
+        "recoverMs": 850,
+        "hitMode": "perTarget",
+        "targetMode": "single",
+        "support": false,
+        "row": "front",
+        "diagonal": false,
+        "targetCount": 1,
+        "colors": [
+          "#B8D6E6",
+          "#EDB45C"
+        ],
+        "subtitle": "糯拳伸缩迎击",
+        "sound": "cast",
+        "tuning": {
+          "chargeMs": 266,
+          "travelMs": 584,
+          "recoveryMs": 420
+        }
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 266
+        },
+        {
+          "id": "hit-01",
+          "at": 740
+        },
+        {
+          "id": "recover-start",
+          "at": 850
+        },
+        {
+          "id": "recover-end",
+          "at": 1270
+        }
+      ]
     },
     {
       "name": "封砚秋",
@@ -100,12 +152,10 @@
       "skillName": "糯壁",
       "variant": "default",
       "defaultVariant": false,
-      "mode": "sheet",
+      "mode": "choreography",
       "slug": "xs123-skill-default",
-      "file": "assets/fx/sequence-v2/skill-batch03.png",
-      "columns": 6,
-      "rows": 4,
-      "frames": 24,
+      "file": "assets/fx/custom/strike28.webp",
+      "frames": 77,
       "mood": "calm",
       "subPalette": "star_porcelain_jade",
       "palette": {
@@ -114,31 +164,59 @@
         "tone": "#1E2B38",
         "vignette": "#374F63"
       },
-      "env": {
-        "theme": "starfield",
-        "tone": "#1E2B38",
-        "vignette": "#374F63",
-        "rim": "#D4ECFA",
-        "accent": "#EDB45C",
-        "intensity": 0.85,
-        "motes": 24,
-        "groundPool": true,
-        "shatterOnUlt": false,
-        "hitStopOnUlt": false
-      },
-      "baseDuration": 2400,
+      "baseDuration": 1270,
       "hitTimes": [
-        1100
+        740
       ],
       "playbackRate": 1,
-      "scope": "targets",
-      "sizeFactor": 0.72,
-      "layer": "both",
-      "blend": "normal",
-      "anchor": {
-        "x": 0.5,
-        "y": 0.72
-      }
+      "timeScale": 1,
+      "choreography": {
+        "kind": "strike28",
+        "gesture": "hull"
+      },
+      "flight": {
+        "releaseMs": 266,
+        "recoverMs": 850,
+        "hitMode": "perTarget",
+        "targetMode": "single",
+        "support": false,
+        "row": "front",
+        "diagonal": false,
+        "targetCount": 1,
+        "colors": [
+          "#B8D6E6",
+          "#EDB45C"
+        ],
+        "subtitle": "糯拳伸缩迎击",
+        "sound": "cast",
+        "tuning": {
+          "chargeMs": 266,
+          "travelMs": 584,
+          "recoveryMs": 420
+        }
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 266
+        },
+        {
+          "id": "hit-01",
+          "at": 740
+        },
+        {
+          "id": "recover-start",
+          "at": 850
+        },
+        {
+          "id": "recover-end",
+          "at": 1270
+        }
+      ]
     },
     {
       "name": "封砚秋",
@@ -146,12 +224,10 @@
       "skillName": "压糕斩",
       "variant": "plain",
       "defaultVariant": true,
-      "mode": "sheet",
+      "mode": "choreography",
       "slug": "xs123-ult-plain",
-      "file": "assets/fx/sequence-v2/xs123-skill-2-batch03.png",
-      "columns": 8,
-      "rows": 8,
-      "frames": 64,
+      "file": "assets/fx/custom/strike28.webp",
+      "frames": 117,
       "mood": "rage",
       "subPalette": "star_porcelain_jade",
       "palette": {
@@ -160,31 +236,59 @@
         "tone": "#1E2B38",
         "vignette": "#374F63"
       },
-      "env": {
-        "theme": "starfield",
-        "tone": "#1E2B38",
-        "vignette": "#374F63",
-        "rim": "#D4ECFA",
-        "accent": "#EDB45C",
-        "intensity": 1.12,
-        "motes": 38,
-        "groundPool": true,
-        "shatterOnUlt": true,
-        "hitStopOnUlt": true
-      },
-      "baseDuration": 3600,
+      "baseDuration": 1940,
       "hitTimes": [
-        1950
+        1310
       ],
       "playbackRate": 1,
-      "scope": "shared",
-      "sizeFactor": 0.56,
-      "layer": "both",
-      "blend": "normal",
-      "anchor": {
-        "x": 0.5,
-        "y": 0.72
-      }
+      "timeScale": 1,
+      "choreography": {
+        "kind": "strike28",
+        "gesture": "hull"
+      },
+      "flight": {
+        "releaseMs": 550,
+        "recoverMs": 1420,
+        "hitMode": "perTarget",
+        "targetMode": "single",
+        "support": false,
+        "row": "front",
+        "diagonal": false,
+        "targetCount": 1,
+        "colors": [
+          "#B8D6E6",
+          "#EDB45C"
+        ],
+        "subtitle": "铡刀沿弧劈下",
+        "sound": "cast",
+        "tuning": {
+          "chargeMs": 550,
+          "travelMs": 870,
+          "recoveryMs": 520
+        }
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 550
+        },
+        {
+          "id": "hit-01",
+          "at": 1310
+        },
+        {
+          "id": "recover-start",
+          "at": 1420
+        },
+        {
+          "id": "recover-end",
+          "at": 1940
+        }
+      ]
     },
     {
       "name": "封砚秋",
@@ -192,12 +296,10 @@
       "skillName": "压糕斩",
       "variant": "press",
       "defaultVariant": false,
-      "mode": "sheet",
+      "mode": "choreography",
       "slug": "xs123-ult-press",
-      "file": "assets/fx/sequence-v2/xs123-skill-2-batch03.png",
-      "columns": 8,
-      "rows": 8,
-      "frames": 64,
+      "file": "assets/fx/custom/strike28.webp",
+      "frames": 117,
       "mood": "rage",
       "subPalette": "star_porcelain_jade",
       "palette": {
@@ -206,31 +308,59 @@
         "tone": "#1E2B38",
         "vignette": "#374F63"
       },
-      "env": {
-        "theme": "starfield",
-        "tone": "#1E2B38",
-        "vignette": "#374F63",
-        "rim": "#D4ECFA",
-        "accent": "#EDB45C",
-        "intensity": 1.12,
-        "motes": 38,
-        "groundPool": true,
-        "shatterOnUlt": true,
-        "hitStopOnUlt": true
-      },
-      "baseDuration": 3600,
+      "baseDuration": 1940,
       "hitTimes": [
-        1950
+        1310
       ],
       "playbackRate": 1,
-      "scope": "shared",
-      "sizeFactor": 0.56,
-      "layer": "both",
-      "blend": "normal",
-      "anchor": {
-        "x": 0.5,
-        "y": 0.72
-      }
+      "timeScale": 1,
+      "choreography": {
+        "kind": "strike28",
+        "gesture": "hull"
+      },
+      "flight": {
+        "releaseMs": 550,
+        "recoverMs": 1420,
+        "hitMode": "perTarget",
+        "targetMode": "single",
+        "support": false,
+        "row": "front",
+        "diagonal": false,
+        "targetCount": 1,
+        "colors": [
+          "#B8D6E6",
+          "#EDB45C"
+        ],
+        "subtitle": "铡刀沿弧劈下",
+        "sound": "cast",
+        "tuning": {
+          "chargeMs": 550,
+          "travelMs": 870,
+          "recoveryMs": 520
+        }
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 550
+        },
+        {
+          "id": "hit-01",
+          "at": 1310
+        },
+        {
+          "id": "recover-start",
+          "at": 1420
+        },
+        {
+          "id": "recover-end",
+          "at": 1940
+        }
+      ]
     },
     {
       "name": "封砚秋",
@@ -238,12 +368,10 @@
       "skillName": "压糕斩",
       "variant": "bound",
       "defaultVariant": false,
-      "mode": "sheet",
+      "mode": "choreography",
       "slug": "xs123-ult-bound",
-      "file": "assets/fx/sequence-v2/xs123-skill-2-batch03.png",
-      "columns": 8,
-      "rows": 8,
-      "frames": 64,
+      "file": "assets/fx/custom/strike28.webp",
+      "frames": 117,
       "mood": "rage",
       "subPalette": "star_porcelain_jade",
       "palette": {
@@ -252,32 +380,59 @@
         "tone": "#1E2B38",
         "vignette": "#374F63"
       },
-      "env": {
-        "theme": "starfield",
-        "tone": "#1E2B38",
-        "vignette": "#374F63",
-        "rim": "#D4ECFA",
-        "accent": "#EDB45C",
-        "intensity": 1.12,
-        "motes": 38,
-        "groundPool": true,
-        "shatterOnUlt": true,
-        "hitStopOnUlt": true
-      },
-      "baseDuration": 3600,
+      "baseDuration": 1940,
       "hitTimes": [
-        1950,
-        2550
+        1310
       ],
       "playbackRate": 1,
-      "scope": "shared",
-      "sizeFactor": 0.56,
-      "layer": "both",
-      "blend": "normal",
-      "anchor": {
-        "x": 0.5,
-        "y": 0.72
-      }
+      "timeScale": 1,
+      "choreography": {
+        "kind": "strike28",
+        "gesture": "hull"
+      },
+      "flight": {
+        "releaseMs": 550,
+        "recoverMs": 1420,
+        "hitMode": "perTarget",
+        "targetMode": "single",
+        "support": false,
+        "row": "front",
+        "diagonal": false,
+        "targetCount": 1,
+        "colors": [
+          "#B8D6E6",
+          "#EDB45C"
+        ],
+        "subtitle": "铡刀沿弧劈下",
+        "sound": "cast",
+        "tuning": {
+          "chargeMs": 550,
+          "travelMs": 870,
+          "recoveryMs": 520
+        }
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 550
+        },
+        {
+          "id": "hit-01",
+          "at": 1310
+        },
+        {
+          "id": "recover-start",
+          "at": 1420
+        },
+        {
+          "id": "recover-end",
+          "at": 1940
+        }
+      ]
     },
     {
       "name": "封砚秋",
@@ -285,12 +440,10 @@
       "skillName": "压糕斩",
       "variant": "breach",
       "defaultVariant": false,
-      "mode": "sheet",
+      "mode": "choreography",
       "slug": "xs123-ult-breach",
-      "file": "assets/fx/sequence-v2/xs123-skill-2-batch03.png",
-      "columns": 8,
-      "rows": 8,
-      "frames": 64,
+      "file": "assets/fx/custom/strike28.webp",
+      "frames": 117,
       "mood": "rage",
       "subPalette": "star_porcelain_jade",
       "palette": {
@@ -299,32 +452,59 @@
         "tone": "#1E2B38",
         "vignette": "#374F63"
       },
-      "env": {
-        "theme": "starfield",
-        "tone": "#1E2B38",
-        "vignette": "#374F63",
-        "rim": "#D4ECFA",
-        "accent": "#EDB45C",
-        "intensity": 1.12,
-        "motes": 38,
-        "groundPool": true,
-        "shatterOnUlt": true,
-        "hitStopOnUlt": true
-      },
-      "baseDuration": 3600,
+      "baseDuration": 1940,
       "hitTimes": [
-        1950,
-        3000
+        1310
       ],
       "playbackRate": 1,
-      "scope": "shared",
-      "sizeFactor": 0.56,
-      "layer": "both",
-      "blend": "normal",
-      "anchor": {
-        "x": 0.5,
-        "y": 0.72
-      }
+      "timeScale": 1,
+      "choreography": {
+        "kind": "strike28",
+        "gesture": "hull"
+      },
+      "flight": {
+        "releaseMs": 550,
+        "recoverMs": 1420,
+        "hitMode": "perTarget",
+        "targetMode": "single",
+        "support": false,
+        "row": "front",
+        "diagonal": false,
+        "targetCount": 1,
+        "colors": [
+          "#B8D6E6",
+          "#EDB45C"
+        ],
+        "subtitle": "铡刀沿弧劈下",
+        "sound": "cast",
+        "tuning": {
+          "chargeMs": 550,
+          "travelMs": 870,
+          "recoveryMs": 520
+        }
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 550
+        },
+        {
+          "id": "hit-01",
+          "at": 1310
+        },
+        {
+          "id": "recover-start",
+          "at": 1420
+        },
+        {
+          "id": "recover-end",
+          "at": 1940
+        }
+      ]
     },
     {
       "name": "封砚秋",
@@ -332,12 +512,10 @@
       "skillName": "压糕斩",
       "variant": "combined",
       "defaultVariant": false,
-      "mode": "sheet",
+      "mode": "choreography",
       "slug": "xs123-ult-combined",
-      "file": "assets/fx/sequence-v2/xs123-skill-2-batch03.png",
-      "columns": 8,
-      "rows": 8,
-      "frames": 64,
+      "file": "assets/fx/custom/strike28.webp",
+      "frames": 117,
       "mood": "rage",
       "subPalette": "star_porcelain_jade",
       "palette": {
@@ -346,33 +524,59 @@
         "tone": "#1E2B38",
         "vignette": "#374F63"
       },
-      "env": {
-        "theme": "starfield",
-        "tone": "#1E2B38",
-        "vignette": "#374F63",
-        "rim": "#D4ECFA",
-        "accent": "#EDB45C",
-        "intensity": 1.12,
-        "motes": 38,
-        "groundPool": true,
-        "shatterOnUlt": true,
-        "hitStopOnUlt": true
-      },
-      "baseDuration": 3600,
+      "baseDuration": 1940,
       "hitTimes": [
-        1950,
-        2550,
-        3000
+        1310
       ],
       "playbackRate": 1,
-      "scope": "shared",
-      "sizeFactor": 0.56,
-      "layer": "both",
-      "blend": "normal",
-      "anchor": {
-        "x": 0.5,
-        "y": 0.72
-      }
+      "timeScale": 1,
+      "choreography": {
+        "kind": "strike28",
+        "gesture": "hull"
+      },
+      "flight": {
+        "releaseMs": 550,
+        "recoverMs": 1420,
+        "hitMode": "perTarget",
+        "targetMode": "single",
+        "support": false,
+        "row": "front",
+        "diagonal": false,
+        "targetCount": 1,
+        "colors": [
+          "#B8D6E6",
+          "#EDB45C"
+        ],
+        "subtitle": "铡刀沿弧劈下",
+        "sound": "cast",
+        "tuning": {
+          "chargeMs": 550,
+          "travelMs": 870,
+          "recoveryMs": 520
+        }
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 550
+        },
+        {
+          "id": "hit-01",
+          "at": 1310
+        },
+        {
+          "id": "recover-start",
+          "at": 1420
+        },
+        {
+          "id": "recover-end",
+          "at": 1940
+        }
+      ]
     },
     {
       "name": "封砚秋",
@@ -380,12 +584,10 @@
       "skillName": "压糕斩",
       "variant": "default",
       "defaultVariant": false,
-      "mode": "sheet",
+      "mode": "choreography",
       "slug": "xs123-ult-default",
-      "file": "assets/fx/sequence-v2/xs123-skill-2-batch03.png",
-      "columns": 8,
-      "rows": 8,
-      "frames": 64,
+      "file": "assets/fx/custom/strike28.webp",
+      "frames": 117,
       "mood": "rage",
       "subPalette": "star_porcelain_jade",
       "palette": {
@@ -394,31 +596,59 @@
         "tone": "#1E2B38",
         "vignette": "#374F63"
       },
-      "env": {
-        "theme": "starfield",
-        "tone": "#1E2B38",
-        "vignette": "#374F63",
-        "rim": "#D4ECFA",
-        "accent": "#EDB45C",
-        "intensity": 1.12,
-        "motes": 38,
-        "groundPool": true,
-        "shatterOnUlt": true,
-        "hitStopOnUlt": true
-      },
-      "baseDuration": 3600,
+      "baseDuration": 1940,
       "hitTimes": [
-        1950
+        1310
       ],
       "playbackRate": 1,
-      "scope": "shared",
-      "sizeFactor": 0.56,
-      "layer": "both",
-      "blend": "normal",
-      "anchor": {
-        "x": 0.5,
-        "y": 0.72
-      }
+      "timeScale": 1,
+      "choreography": {
+        "kind": "strike28",
+        "gesture": "hull"
+      },
+      "flight": {
+        "releaseMs": 550,
+        "recoverMs": 1420,
+        "hitMode": "perTarget",
+        "targetMode": "single",
+        "support": false,
+        "row": "front",
+        "diagonal": false,
+        "targetCount": 1,
+        "colors": [
+          "#B8D6E6",
+          "#EDB45C"
+        ],
+        "subtitle": "铡刀沿弧劈下",
+        "sound": "cast",
+        "tuning": {
+          "chargeMs": 550,
+          "travelMs": 870,
+          "recoveryMs": 520
+        }
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 550
+        },
+        {
+          "id": "hit-01",
+          "at": 1310
+        },
+        {
+          "id": "recover-start",
+          "at": 1420
+        },
+        {
+          "id": "recover-end",
+          "at": 1940
+        }
+      ]
     }
   ]
 }

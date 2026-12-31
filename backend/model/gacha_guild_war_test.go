@@ -1,12 +1,107 @@
 package model
 
 import (
+	"context"
+	"fmt"
+	"math/rand/v2"
 	"testing"
 	"time"
 
 	"github.com/QuantumNous/new-api/common"
+	"github.com/google/uuid"
 	"github.com/stretchr/testify/require"
 )
+
+func TestGuildWarWeeklyRecovery(t *testing.T) {
+	runOnLockDecoupleDialects(t, func(t *testing.T, dialect string) {
+		first := time.Date(2026, 12, 28, 20, 0, 0, 0, gameZone)
+		squad := []string{"c01", "c08"}
+		var players []int
+		for i := range 2 {
+			at := first.Add(-time.Hour)
+			user := createLockDecoupleVeteran(t, "weekly", at, 1000)
+			players = append(players, user.Id)
+			if i == 1 {
+				// This valid, unconfirmed roll used to poison every retry
+				// of the locked roster in the native combat adapter.
+				seedLockDecouplePlayerState(t, user.Id, at, func(s *GachaGameState) {
+					s.Girls["c01"].Curio = battlePendingCurio
+					require.True(t, validGachaCurioState(s))
+				})
+			}
+			name := fmt.Sprintf("周赛舰队%d", i)
+			_, err := ApplyGachaAction(user.Id, GachaActionIntent{RequestID: uuid.NewString(), Action: "guild_create", ItemID: &name}, at)
+			require.NoError(t, err)
+		}
+		fight := gachaGuildWarFightFn
+		t.Cleanup(func() { gachaGuildWarFightFn = fight })
+		ctx := context.Background()
+		for week := range 6 {
+			start := first.AddDate(0, 0, 7*week)
+			id := gachaDay(start)
+			for _, uid := range players {
+				_, err := ApplyGachaAction(uid, GachaActionIntent{
+					RequestID: uuid.NewString(), Action: "guildwar_save", Choice: &id,
+					Count: lockDecoupleIntPtr(0), Squad: &squad,
+				}, start.Add(-time.Hour))
+				require.NoError(t, err)
+			}
+			check := func(status string, bouts, islands int64) {
+				t.Helper()
+				var ed GachaGuildWarEdition
+				require.NoError(t, DB.First(&ed, "id = ?", id).Error)
+				require.Equal(t, status, ed.Status)
+				var n int64
+				require.NoError(t, DB.Model(&GachaGuildWarBout{}).Where("edition = ?", id).Count(&n).Error)
+				require.Equal(t, bouts, n)
+				require.NoError(t, DB.Model(&GachaGuildWarIsland{}).Where("edition = ?", id).Count(&n).Error)
+				require.Equal(t, islands, n)
+			}
+			require.NoError(t, SettleGachaGuildWars(ctx, start.Add(-time.Millisecond)))
+			check("open", 0, 0)
+			if week == 0 {
+				var seeds []uint64
+				gachaGuildWarFightFn = func(a, b *GachaAdventureDefense, x, y map[string]GachaAdventureHealth, rng *rand.Rand) (*GachaCompetitionBout, map[string]GachaAdventureHealth, map[string]GachaAdventureHealth, error) {
+					seeds = append(seeds, rng.Uint64())
+					if len(seeds) <= 2 {
+						return nil, nil, nil, ErrGachaBattleBusy
+					}
+					return nil, nil, nil, ErrGachaBattleUnavailable
+				}
+				err := SettleGachaGuildWars(ctx, start)
+				require.ErrorIs(t, err, ErrGachaBattleBusy)
+				require.ErrorContains(t, err, "edition="+id+" round=1 slot=0 wave=1 pair=0")
+				check("active", 0, 0)
+				require.ErrorIs(t, SettleGachaGuildWars(ctx, start.Add(5*time.Second)), ErrGachaBattleUnavailable)
+				require.Len(t, seeds, 3)
+				require.Equal(t, []uint64{seeds[0], seeds[0], seeds[0]}, seeds)
+				check("active", 0, 0)
+				gachaGuildWarFightFn = fight
+			}
+			// No player reads. A late start must catch up from the DB alone.
+			now := start.Add(time.Duration(week%3) * 24 * time.Hour).Add(time.Minute)
+			require.NoError(t, SettleGachaGuildWars(ctx, now))
+			check("active", 1, 0)
+			_, err := PurgeExpiredGachaReplays(DB, GachaReplayRetention, GachaGuildWarReplayRetentionEditions, 1, now)
+			require.NoError(t, err)
+			check("active", 1, 0)
+			for range 2 {
+				require.NoError(t, SettleGachaGuildWars(ctx, now.Add(5*time.Second)))
+				check("settled", 1, 2)
+			}
+			_, err = PurgeExpiredGachaReplays(DB, GachaReplayRetention, GachaGuildWarReplayRetentionEditions, 1, now.Add(time.Hour))
+			require.NoError(t, err)
+		}
+		var editions []string
+		require.NoError(t, DB.Model(&GachaGuildWarBout{}).Order("edition").Pluck("edition", &editions).Error)
+		require.Equal(t, []string{"2027-01-18", "2027-01-25", "2027-02-01"}, editions)
+		for _, table := range []any{&GachaGuildWarRank{}, &GachaGuildWarIsland{}} {
+			var n int64
+			require.NoError(t, DB.Model(table).Count(&n).Error)
+			require.EqualValues(t, 12, n)
+		}
+	})
+}
 
 func TestGuildWarMondayBoundaryAndSeeds(t *testing.T) {
 	start := time.Date(2026, 12, 7, 20, 0, 0, 0, gameZone)

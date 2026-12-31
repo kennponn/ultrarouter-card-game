@@ -40,7 +40,8 @@ func TestGachaWorldPullDistributionAndCurrency(t *testing.T) {
 		for id, owned := range state.Girls {
 			if id != hero.ID {
 				require.True(t, gachaCardHasSource(gachaGirl(id), "summon"))
-				require.Zero(t, owned.Shards, "whole duplicates stay whole")
+				require.Zero(t, owned.Copies)
+				require.Zero(t, owned.Shards%gachaCatalog.Rarity[gachaGirl(id).Rarity].ShardToUnlock)
 			}
 		}
 		require.Zero(t, state.Pity)
@@ -114,9 +115,11 @@ func TestGachaWorldCalendarSourcesAndManualSynthesis(t *testing.T) {
 	rCard := gachaGirl("c01")
 	_, err := grantGachaWholeCard(state, rCard, "world")
 	require.NoError(t, err)
-	require.Equal(t, 1, state.Girls[rCard.ID].Copies)
+	require.Zero(t, state.Girls[rCard.ID].Copies)
+	require.Equal(t, 20, state.Girls[rCard.ID].Shards)
+	state.Girls[rCard.ID].Copies = 1 // Unspent copy retained from an earlier version.
 	require.NoError(t, recycleGachaWholeCopy(state, rCard.ID, receipt))
-	require.Equal(t, rCard.DupGain, state.Girls[rCard.ID].Shards)
+	require.Equal(t, 40, state.Girls[rCard.ID].Shards)
 	require.ErrorIs(t, recycleGachaWholeCopy(state, rCard.ID, receipt), ErrGachaFunds)
 }
 
@@ -169,10 +172,19 @@ func TestGachaWorldWeeklyTicketPacing(t *testing.T) {
 	for _, chest := range gachaCaptainRules.Chests {
 		taskTickets += chest.Resources["limited_ticket"]
 	}
+	// First place earns (1 daily + 7 arena) * 7 tickets. All five chests
+	// add 12 draws and 54 shards, then rank 1 adds another 80 shards.
 	for _, scenario := range []struct {
 		arena, world, weeks int
-		minMean, maxMean    float64
-	}{{1, 1, 1, 143, 145}, {2, 2, 1, 41, 43}, {20, 20, 1, 24, 26}, {101, 21, 1, 23, 25}, {101, 21, 3, 63, 65}} {
+		draws               int
+		mean                float64
+	}{
+		{1, 1, 1, 68, 146.24},
+		{2, 2, 1, 43, 41.74},
+		{20, 20, 1, 25, 24.50},
+		{101, 21, 1, 18, 23.24},
+		{101, 21, 3, 54, 63.72},
+	} {
 		tickets := (taskTickets + gachaLadderRewardTier(scenario.arena).Tickets) * 7 * scenario.weeks
 		draws, guaranteed := tickets, 0
 		for _, chest := range gachaWorldChests {
@@ -185,8 +197,8 @@ func TestGachaWorldWeeklyTicketPacing(t *testing.T) {
 			guaranteed += gachaWorldRankShards(scenario.world)
 		}
 		mean := float64(draws*gachaWorldShardPercent)/100 + float64(guaranteed)
-		assert.GreaterOrEqual(t, mean, scenario.minMean)
-		assert.LessOrEqual(t, mean, scenario.maxMean)
+		assert.Equal(t, scenario.draws, draws)
+		assert.InDelta(t, scenario.mean, mean, 0.001)
 		t.Logf("arena %d, world %d, saving %d week(s) incl. weekends: earned %d tickets -> %d draws, mean %.2f featured shards", scenario.arena, scenario.world, scenario.weeks, tickets, draws, mean)
 	}
 	require.Zero(t, gachaWorldRankShards(21))
@@ -215,6 +227,8 @@ func TestGachaWorldEveryProbabilityBoundaryIsOneExclusiveOutcome(t *testing.T) {
 	}{{0, "shard"}, {1799, "shard"}, {1800, "SSR"}, {1809, "SSR"}, {1810, "SR"}, {2609, "SR"}, {2610, "S"}, {5609, "S"}, {5610, "R"}, {9999, "R"}} {
 		t.Run(fmt.Sprint(tc.roll), func(t *testing.T) {
 			state := newGachaState(now)
+			// Some rolls select a starter. Exercise first unlock, then a duplicate.
+			state.Girls = map[string]*GachaOwnedGirl{}
 			state.Mats["limited_ticket"] = 1
 			receipt := &GachaActionResult{}
 			first := true
@@ -230,6 +244,7 @@ func TestGachaWorldEveryProbabilityBoundaryIsOneExclusiveOutcome(t *testing.T) {
 			require.Len(t, receipt.Drops, 1)
 			require.Zero(t, state.Mats["limited_ticket"])
 			if tc.rarity == "shard" {
+				require.Empty(t, receipt.Results)
 				require.Equal(t, 1, state.Girls["xs039"].Shards)
 				require.Zero(t, state.Girls["xs039"].Star)
 				return
@@ -238,14 +253,18 @@ func TestGachaWorldEveryProbabilityBoundaryIsOneExclusiveOutcome(t *testing.T) {
 			card, err := pickGachaSourceGirl(tc.rarity, "summon", "", func(int) (int, error) { return 0, nil })
 			require.NoError(t, err)
 			require.Contains(t, receipt.Drops[0], card.Name+"整卡 ×1")
+			require.Equal(t, []GachaPullResult{{GirlID: card.ID, IsNew: true}}, receipt.Results)
 			require.True(t, gachaCardOwned(state.Girls[card.ID]))
 			require.Zero(t, state.Girls[card.ID].Shards)
 			state.Mats["limited_ticket"] = 1
 			first = true
-			require.NoError(t, rollGachaWorld(state, gachaGirl("xs039"), 1, &GachaActionResult{}, random))
-			require.GreaterOrEqual(t, state.Girls[card.ID].Copies, 1)
-			require.NoError(t, recycleGachaWholeCopy(state, card.ID, &GachaActionResult{}))
-			require.Equal(t, card.DupGain, state.Girls[card.ID].Shards)
+			dup := &GachaActionResult{}
+			require.NoError(t, rollGachaWorld(state, gachaGirl("xs039"), 1, dup, random))
+			require.Zero(t, state.Girls[card.ID].Copies)
+			need := gachaCatalog.Rarity[card.Rarity].ShardToUnlock
+			require.Equal(t, need, state.Girls[card.ID].Shards)
+			require.Equal(t, []GachaPullResult{{GirlID: card.ID, Dup: true, Shards: need}}, dup.Results)
+			require.Equal(t, []string{fmt.Sprintf("%s专属碎片 ×%d（重复整卡 ×1 转化）", card.Name, need)}, dup.Drops)
 		})
 	}
 }

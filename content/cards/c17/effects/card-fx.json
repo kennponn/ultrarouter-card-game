@@ -1,0 +1,31 @@
+{
+  "cardId": "c17",
+  "entries": [],
+  "review22": {
+    "palette": [
+      "#46c8ff",
+      "#ffecac",
+      "#102353"
+    ],
+    "pull": 0.063,
+    "tilt": 0.064,
+    "normal": {
+      "route": "lash",
+      "sourceType": "hand",
+      "releaseMs": 239,
+      "hitMs": 530,
+      "recoveryMs": 420,
+      "contact": 0.51,
+      "direction": "指尖顺碗口拨水，压低的水线在末端反折，白浪从受力边甩出。"
+    },
+    "skill": {
+      "route": "harbour",
+      "sourceType": "environment",
+      "releaseMs": 830,
+      "hitMs": 2100,
+      "recoveryMs": 1570,
+      "contact": 0.24,
+      "direction": "瓷碗旋倾，远港灯塔不动，倒潮从队尾追至足边。金色碎浪先挽住脚步，船舷借水势翻起。"
+    }
+  }
+}

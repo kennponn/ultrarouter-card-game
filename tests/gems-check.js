@@ -9,7 +9,7 @@ const profile=Object.fromEntries(['equipment','items','cultivation','artifact_gr
 const plain=x=>JSON.parse(JSON.stringify(x));
 function fixture(){
   const own={star:5,level:40,sockets:3,gems:[],chips:[]},save={girls:{c01:own},squad:['c01'],mats:{gem_dust:999999},gem_inventory:{},chip_inventory:{}};
-  const calls=[],inputs={},messages=[],store={profile,sessionEpoch:1,ready:()=>true,mutate:async(a,f)=>{calls.push([a,plain(f)]);return null;}},ctx=vm.createContext({Store:store,save,esc:String,window:{confirm:()=>true},toast:s=>messages.push(s),document:{querySelector:s=>inputs[s]||null,querySelectorAll:()=>[]}});
+  const calls=[],inputs={},messages=[],store={profile,sessionEpoch:1,ready:()=>true,mutate:async(a,f)=>{calls.push([a,plain(f)]);return null;}},ctx=vm.createContext({Store:store,save,esc:String,window:{workshopConfirm:()=>true},toast:s=>messages.push(s),document:{querySelector:s=>inputs[s]||null,querySelectorAll:()=>[]}});
   const api=vm.runInContext(['data','atelier','workshop','gems','reform'].map(n=>read(scriptPath(n))).join('\n;\n')+`\n;SAVE=save;({gemIdentity,gemKey,gemTemplate,gemBonuses,gemFodder,gemRankCost,gemXPNeed,gemAction,gemSetLedger,artifactIdentity,artifactProgressKey,artifactGradeEffects,workshopItems,workshopSlotInfo,workshopRefinementInfo,workshopEquipment,atelierItemDetails,artifactFeedOptions,artifactFodderXP,setView(v){workshopView=v}})`,ctx);
   const view={id:'c01',tab:'gems',slot:1,item:'',epoch:1};api.setView(view);
   const gem=(family='ruby',quality='red',overrides={})=>({...plain(api.gemTemplate(family,quality)),...overrides});
@@ -102,7 +102,7 @@ test('S1 gem batch salvage, batch exchange and inline lock submit exact intents 
     const store={profile,sessionEpoch:1,ready:()=>true,mutate:async(a,f)=>{calls.push([a,plain(f)]);return {drops:['ok']};}};
     const view={id:'c01',tab:'gems',slot:1,item:'',epoch:1};
     const ctx=vm.createContext({Store:store,save,esc:String,window:dom.window,document:dom.window.document,toast:()=>{},refreshCultivationViews:()=>{}});
-    dom.window.confirm=()=>true;
+    dom.window.workshopConfirm=()=>true;
     const api=vm.runInContext(['data','atelier','workshop','gems','reform'].map(n=>read(scriptPath(n))).join('\n;\n')+`\n;SAVE=save;workshopView=null;({gemTemplate,gemKey,gemAction,gemExchange,toggleGemSubLock,presetArtifactFeed,workshopRefinementInfo,workshopSlotInfo,setView(v){workshopView=v},paint(){dom.innerHTML=workshopRefinementInfo(workshopView,workshopSlotInfo(workshopView))}})`,Object.assign(ctx,{dom:dom.window.document.getElementById('p')}));
     ctx.paintWorkshop=()=>api.paint();
     const eq=plain(api.gemTemplate('cinder','red'));eq.level=50;own.gems[0]=api.gemKey(eq);

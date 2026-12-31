@@ -49,5 +49,83 @@
     "assets/fx/custom/skill-impact.png",
     "assets/fx/custom/ult-impact.png"
   ],
-  "status": "in_progress"
+  "status": "in_progress",
+  "batch10": {
+    "group": "重点演出",
+    "cardId": "xs244",
+    "name": "闻共弦",
+    "element": "star",
+    "role": "caster",
+    "rarity": "SSR",
+    "actions": [
+      {
+        "key": "normal",
+        "skillName": "闻共弦·普攻",
+        "route": "pluck",
+        "style": "xs244",
+        "direction": "拨片弹出一缕弦光，弦尾来回颤动。",
+        "releaseMs": 145,
+        "hitTimes": [
+          399
+        ],
+        "optionalFollow": false,
+        "baseDuration": 737,
+        "materialFile": "assets/fx/custom/xs10-atlas.webp",
+        "target": "enemy",
+        "diagonal": false,
+        "statusOnly": false,
+        "support": false,
+        "rule": "常规单体",
+        "label": "常规单体"
+      },
+      {
+        "key": "skill",
+        "skillName": "前弦开音",
+        "route": "harmonic",
+        "style": "xs244",
+        "direction": "余音上下分出两条泛音，弦刃会聚时振幅归零。",
+        "releaseMs": 278,
+        "hitTimes": [
+          679
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1170,
+        "materialFile": "assets/fx/custom/xs10-atlas.webp",
+        "target": "enemy",
+        "diagonal": false,
+        "statusOnly": false,
+        "support": false,
+        "rule": "敌方1人",
+        "label": "敌方1人"
+      },
+      {
+        "key": "xs244-skill-2",
+        "skillName": "三声合唱",
+        "route": "chorus",
+        "style": "xs244",
+        "direction": "三道金弦在星幕后张开，以不同频率振动，六个落点同拍合弦，紫色极光沿琴柱依次垂下。",
+        "releaseMs": 427,
+        "hitTimes": [
+          1135
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1912,
+        "materialFile": "assets/fx/custom/xs10-atlas.webp",
+        "target": "allEnemies",
+        "diagonal": false,
+        "statusOnly": false,
+        "support": false,
+        "rule": "敌方全体",
+        "label": "敌方全体"
+      }
+    ],
+    "spoken": "合弦，星海应声！",
+    "material": "zither",
+    "palette": {
+      "primary": "#9A7EF5",
+      "accent": "#FFF0A8",
+      "tone": "#1A173D",
+      "vignette": "#352D7A"
+    }
+  }
 }

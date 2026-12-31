@@ -4,49 +4,491 @@
   "entries": [
     {
       "name": "许单舟",
+      "skillKey": "normal",
+      "skillName": "许单舟·普攻",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "action",
+      "slug": "xs045-normal-xs05",
+      "palette": {
+        "primary": "#ff5536",
+        "accent": "#ffebae",
+        "tone": "#491026",
+        "vignette": "#491026"
+      },
+      "baseDuration": 723,
+      "hitTimes": [
+        387
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "layer": "both",
+      "blend": "normal",
+      "sizeFactor": 0.65,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.48
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 155
+        },
+        {
+          "id": "hit-01",
+          "at": 387
+        },
+        {
+          "id": "recover-start",
+          "at": 477
+        },
+        {
+          "id": "recover-end",
+          "at": 723
+        }
+      ],
+      "reconstructionBatch": "xs-fx-batch05",
+      "sourceFrames": [
+        "assets/fx/custom/xs05-plate.png",
+        "assets/fx/custom/xs05-figures.png"
+      ],
+      "action": {
+        "cardId": "xs045",
+        "style": "balance",
+        "route": "dart",
+        "normal": true,
+        "ultimate": false,
+        "releaseMs": 155,
+        "hitTimes": [
+          387
+        ],
+        "recoveryMs": 336,
+        "stride": 0.0605,
+        "lift": 0.021,
+        "force": 0.49,
+        "mode": "simultaneous",
+        "sky": false,
+        "sound": "thorn",
+        "approach": "cast",
+        "motion": {
+          "contact": 0.52,
+          "arc": -0.06,
+          "ink": "#491026",
+          "shake": false
+        },
+        "direction": "肩线平送，短锋在受力点挑出红釉。",
+        "materialFile": "assets/fx/custom/xs05-materials.webp",
+        "ink": "#491026",
+        "poses": {
+          "windup": {
+            "file": "assets/battle/windup.webp",
+            "height": 0.89101,
+            "width": 0.5497,
+            "left": -0.26929,
+            "tip": [
+              0.23481,
+              -0.43331
+            ],
+            "sole": [
+              -0.09471,
+              -0.0055
+            ],
+            "grip": [
+              0.12471,
+              -0.46399
+            ]
+          },
+          "strike": {
+            "file": "assets/battle/strike.webp",
+            "height": 0.86871,
+            "width": 0.58639,
+            "left": -0.30195,
+            "tip": [
+              0.18391,
+              -0.42059
+            ],
+            "sole": [
+              0.16268,
+              -0.00536
+            ],
+            "grip": [
+              0.12414,
+              -0.4261
+            ]
+          },
+          "follow": {
+            "file": "assets/battle/follow.webp",
+            "height": 0.96426,
+            "width": 0.50421,
+            "left": -0.29096,
+            "tip": [
+              0.17819,
+              -0.70587
+            ],
+            "sole": [
+              0.01619,
+              -0.00595
+            ],
+            "grip": [
+              0.10663,
+              -0.46994
+            ]
+          }
+        },
+        "cells": [
+          [
+            7,
+            7,
+            156,
+            370
+          ],
+          [
+            391,
+            7,
+            370,
+            130
+          ],
+          [
+            7,
+            391,
+            370,
+            306
+          ],
+          [
+            391,
+            391,
+            370,
+            317
+          ]
+        ],
+        "edges": [
+          [
+            0.5064,
+            0.9892,
+            0.9744,
+            0.3635
+          ],
+          [
+            0.1311,
+            0.9692,
+            0.9892,
+            0.5
+          ],
+          [
+            0.5054,
+            0.9869,
+            0.9865,
+            0.719
+          ],
+          [
+            0.0243,
+            0.9842,
+            0.9865,
+            0.0615
+          ]
+        ],
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 155
+          },
+          {
+            "id": "hit-01",
+            "at": 387
+          },
+          {
+            "id": "recover-start",
+            "at": 477
+          },
+          {
+            "id": "recover-end",
+            "at": 723
+          }
+        ]
+      },
+      "flight": {
+        "motif": "balance",
+        "colors": [
+          "#ff5536",
+          "#ffebae"
+        ],
+        "hitMode": "simultaneous",
+        "releaseMs": 155,
+        "recoverMs": 477,
+        "targetMode": "single",
+        "row": null,
+        "diagonal": false,
+        "support": false,
+        "subtitle": "肩线平送，短锋在受力点挑出红釉。",
+        "tuning": {
+          "chargeMs": 155,
+          "travelMs": 322,
+          "recoveryMs": 246,
+          "scale": 1,
+          "shake": 0,
+          "flash": 0,
+          "cutin": false,
+          "particleScale": 0.78
+        }
+      }
+    },
+    {
+      "name": "许单舟",
       "skillKey": "skill",
       "skillName": "等重·贯锋",
       "variant": "default",
       "defaultVariant": true,
-      "mode": "sheet",
-      "slug": "xs045-skill-default",
-      "file": "assets/fx/sequence-v2/skill-batch04.png",
-      "columns": 6,
-      "rows": 4,
-      "frames": 24,
-      "mood": "fury",
-      "subPalette": "fire_scale_scarlet",
+      "mode": "action",
+      "slug": "xs045-skill-xs05",
       "palette": {
-        "primary": "#D93B4E",
-        "accent": "#FFE0B5",
-        "tone": "#28131B",
-        "vignette": "#5C1B2C"
+        "primary": "#ff5536",
+        "accent": "#ffebae",
+        "tone": "#491026",
+        "vignette": "#491026"
       },
-      "env": {
-        "theme": "magnet_forge",
-        "tone": "#28131B",
-        "vignette": "#5C1B2C",
-        "rim": "#F76A7B",
-        "accent": "#FFE0B5",
-        "intensity": 0.85,
-        "motes": 24,
-        "groundPool": true,
-        "shatterOnUlt": false,
-        "hitStopOnUlt": false
-      },
-      "baseDuration": 2500,
+      "baseDuration": 1290,
       "hitTimes": [
-        1300
+        616,
+        803
       ],
       "playbackRate": 1,
       "scope": "targets",
-      "sizeFactor": 0.72,
       "layer": "both",
       "blend": "normal",
+      "sizeFactor": 0.91,
       "anchor": {
         "x": 0.5,
-        "y": 0.72
-      }
+        "y": 0.54
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 237
+        },
+        {
+          "id": "hit-01",
+          "at": 616
+        },
+        {
+          "id": "hit-02",
+          "at": 803
+        },
+        {
+          "id": "recover-start",
+          "at": 893
+        },
+        {
+          "id": "recover-end",
+          "at": 1290
+        }
+      ],
+      "reconstructionBatch": "xs-fx-batch05",
+      "sourceFrames": [
+        "assets/fx/custom/xs05-plate.png",
+        "assets/fx/custom/xs05-figures.png"
+      ],
+      "action": {
+        "cardId": "xs045",
+        "style": "balance",
+        "route": "lance",
+        "normal": false,
+        "ultimate": false,
+        "releaseMs": 237,
+        "hitTimes": [
+          616,
+          803
+        ],
+        "recoveryMs": 487,
+        "stride": 0.093,
+        "lift": 0.021,
+        "force": 0.8,
+        "mode": "perTarget",
+        "sky": false,
+        "sound": "gallows",
+        "approach": "cast",
+        "motion": {
+          "contact": 0.46,
+          "arc": 0.035,
+          "ink": "#491026",
+          "shake": false
+        },
+        "direction": "平衡两侧刃重，开腕贯列，后锋只在追击实际结算时反挑。",
+        "materialFile": "assets/fx/custom/xs05-materials.webp",
+        "ink": "#491026",
+        "poses": {
+          "windup": {
+            "file": "assets/battle/windup.webp",
+            "height": 0.89101,
+            "width": 0.5497,
+            "left": -0.26929,
+            "tip": [
+              0.23481,
+              -0.43331
+            ],
+            "sole": [
+              -0.09471,
+              -0.0055
+            ],
+            "grip": [
+              0.12471,
+              -0.46399
+            ]
+          },
+          "strike": {
+            "file": "assets/battle/strike.webp",
+            "height": 0.86871,
+            "width": 0.58639,
+            "left": -0.30195,
+            "tip": [
+              0.18391,
+              -0.42059
+            ],
+            "sole": [
+              0.16268,
+              -0.00536
+            ],
+            "grip": [
+              0.12414,
+              -0.4261
+            ]
+          },
+          "follow": {
+            "file": "assets/battle/follow.webp",
+            "height": 0.96426,
+            "width": 0.50421,
+            "left": -0.29096,
+            "tip": [
+              0.17819,
+              -0.70587
+            ],
+            "sole": [
+              0.01619,
+              -0.00595
+            ],
+            "grip": [
+              0.10663,
+              -0.46994
+            ]
+          }
+        },
+        "cells": [
+          [
+            7,
+            7,
+            156,
+            370
+          ],
+          [
+            391,
+            7,
+            370,
+            130
+          ],
+          [
+            7,
+            391,
+            370,
+            306
+          ],
+          [
+            391,
+            391,
+            370,
+            317
+          ]
+        ],
+        "edges": [
+          [
+            0.5064,
+            0.9892,
+            0.9744,
+            0.3635
+          ],
+          [
+            0.1311,
+            0.9692,
+            0.9892,
+            0.5
+          ],
+          [
+            0.5054,
+            0.9869,
+            0.9865,
+            0.719
+          ],
+          [
+            0.0243,
+            0.9842,
+            0.9865,
+            0.0615
+          ]
+        ],
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 237
+          },
+          {
+            "id": "hit-01",
+            "at": 616
+          },
+          {
+            "id": "hit-02",
+            "at": 803
+          },
+          {
+            "id": "recover-start",
+            "at": 893
+          },
+          {
+            "id": "recover-end",
+            "at": 1290
+          }
+        ],
+        "optionalFollow": true
+      },
+      "flight": {
+        "motif": "balance",
+        "colors": [
+          "#ff5536",
+          "#ffebae"
+        ],
+        "hitMode": "perTarget",
+        "releaseMs": 237,
+        "recoverMs": 893,
+        "targetMode": "column",
+        "row": null,
+        "diagonal": false,
+        "support": false,
+        "subtitle": "平衡两侧刃重，开腕贯列，后锋只在追击实际结算时反挑。",
+        "tuning": {
+          "chargeMs": 237,
+          "travelMs": 656,
+          "recoveryMs": 397,
+          "scale": 1,
+          "shake": 0,
+          "flash": 0,
+          "cutin": false,
+          "particleScale": 0.78
+        }
+      },
+      "legacyFile": "assets/fx/sequence-v2/skill-batch04.png"
     },
     {
       "name": "许单舟",
@@ -54,45 +496,283 @@
       "skillName": "等重裁锋",
       "variant": "default",
       "defaultVariant": true,
-      "mode": "sheet",
-      "slug": "xs045-ult-default",
-      "file": "assets/fx/sequence-v2/xs045-skill-2-batch04.png",
-      "columns": 8,
-      "rows": 8,
-      "frames": 64,
-      "mood": "rage",
-      "subPalette": "fire_scale_scarlet",
+      "mode": "action",
+      "slug": "xs045-ultimate-xs05",
       "palette": {
-        "primary": "#D93B4E",
-        "accent": "#FFE0B5",
-        "tone": "#28131B",
-        "vignette": "#5C1B2C"
+        "primary": "#ff5536",
+        "accent": "#ffebae",
+        "tone": "#491026",
+        "vignette": "#491026"
       },
-      "env": {
-        "theme": "magnet_forge",
-        "tone": "#28131B",
-        "vignette": "#5C1B2C",
-        "rim": "#F76A7B",
-        "accent": "#FFE0B5",
-        "intensity": 1.12,
-        "motes": 38,
-        "groundPool": true,
-        "shatterOnUlt": true,
-        "hitStopOnUlt": true
-      },
-      "baseDuration": 3550,
+      "baseDuration": 1597,
       "hitTimes": [
-        1900
+        882
       ],
       "playbackRate": 1,
-      "scope": "shared",
-      "sizeFactor": 0.56,
+      "scope": "targets",
       "layer": "both",
       "blend": "normal",
+      "sizeFactor": 1.14,
       "anchor": {
         "x": 0.5,
-        "y": 0.72
-      }
+        "y": 0.54
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 359
+        },
+        {
+          "id": "hit-01",
+          "at": 882
+        },
+        {
+          "id": "recover-start",
+          "at": 972
+        },
+        {
+          "id": "recover-end",
+          "at": 1597
+        }
+      ],
+      "reconstructionBatch": "xs-fx-batch05",
+      "sourceFrames": [
+        "assets/fx/custom/xs05-plate.png",
+        "assets/fx/custom/xs05-figures.png"
+      ],
+      "action": {
+        "cardId": "xs045",
+        "style": "balance",
+        "route": "verdict",
+        "normal": false,
+        "ultimate": true,
+        "releaseMs": 359,
+        "hitTimes": [
+          882
+        ],
+        "recoveryMs": 715,
+        "stride": 0.093,
+        "lift": 0.021,
+        "force": 1.13,
+        "mode": "simultaneous",
+        "sky": true,
+        "sound": "gallows",
+        "approach": "cast",
+        "motion": {
+          "contact": 0.46,
+          "arc": 0,
+          "ink": "#491026",
+          "shake": true
+        },
+        "direction": "举腕悬衡。每个实目标上沿各落一剑，金脊切入后缓沉，地面翻卷绯钢。",
+        "materialFile": "assets/fx/custom/xs05-materials.webp",
+        "ink": "#491026",
+        "poses": {
+          "windup": {
+            "file": "assets/battle/windup.webp",
+            "height": 0.89101,
+            "width": 0.5497,
+            "left": -0.26929,
+            "tip": [
+              0.23481,
+              -0.43331
+            ],
+            "sole": [
+              -0.09471,
+              -0.0055
+            ],
+            "grip": [
+              0.12471,
+              -0.46399
+            ]
+          },
+          "strike": {
+            "file": "assets/battle/strike.webp",
+            "height": 0.86871,
+            "width": 0.58639,
+            "left": -0.30195,
+            "tip": [
+              0.18391,
+              -0.42059
+            ],
+            "sole": [
+              0.16268,
+              -0.00536
+            ],
+            "grip": [
+              0.12414,
+              -0.4261
+            ]
+          },
+          "follow": {
+            "file": "assets/battle/follow.webp",
+            "height": 0.96426,
+            "width": 0.50421,
+            "left": -0.29096,
+            "tip": [
+              0.17819,
+              -0.70587
+            ],
+            "sole": [
+              0.01619,
+              -0.00595
+            ],
+            "grip": [
+              0.10663,
+              -0.46994
+            ]
+          }
+        },
+        "cells": [
+          [
+            7,
+            7,
+            156,
+            370
+          ],
+          [
+            391,
+            7,
+            370,
+            130
+          ],
+          [
+            7,
+            391,
+            370,
+            306
+          ],
+          [
+            391,
+            391,
+            370,
+            317
+          ]
+        ],
+        "edges": [
+          [
+            0.5064,
+            0.9892,
+            0.9744,
+            0.3635
+          ],
+          [
+            0.1311,
+            0.9692,
+            0.9892,
+            0.5
+          ],
+          [
+            0.5054,
+            0.9869,
+            0.9865,
+            0.719
+          ],
+          [
+            0.0243,
+            0.9842,
+            0.9865,
+            0.0615
+          ]
+        ],
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 359
+          },
+          {
+            "id": "hit-01",
+            "at": 882
+          },
+          {
+            "id": "recover-start",
+            "at": 972
+          },
+          {
+            "id": "recover-end",
+            "at": 1597
+          }
+        ]
+      },
+      "flight": {
+        "motif": "balance",
+        "colors": [
+          "#ff5536",
+          "#ffebae"
+        ],
+        "hitMode": "simultaneous",
+        "releaseMs": 359,
+        "recoverMs": 972,
+        "targetMode": "column",
+        "row": null,
+        "diagonal": false,
+        "support": false,
+        "subtitle": "举腕悬衡。每个实目标上沿各落一剑，金脊切入后缓沉，地面翻卷绯钢。",
+        "tuning": {
+          "chargeMs": 359,
+          "travelMs": 613,
+          "recoveryMs": 625,
+          "scale": 1,
+          "shake": 0,
+          "flash": 0,
+          "cutin": false,
+          "particleScale": 0.78
+        }
+      },
+      "legacyFile": "assets/fx/sequence-v2/xs045-skill-2-batch04.png"
     }
-  ]
+  ],
+  "forge05": {
+    "palette": [
+      "#ff7651",
+      "#ffe4a1",
+      "#361525"
+    ],
+    "pull": 0.073,
+    "tilt": -0.071,
+    "slot": 4,
+    "job": "索桥弩师",
+    "look": "银白短马尾朱红发绳、灰蓝眼，象牙色围巾、绯红黑色皮甲和攀岩铜扣，手提带钢索绞盘的大型折翼重弩",
+    "materials": [
+      "横向的赤金鱼叉弩矢，尖头向右，尾连一小截钢索",
+      "一条两端有铜夹的修长横向编织钢索，细密高光",
+      "深渊上断去一半的巨型赤色吊桥，桥塔断裂、木板翘起、落日雾气",
+      "一小组炸裂向外的断钢丝与碎木板"
+    ],
+    "normal": {
+      "route": "dart",
+      "sourceType": "hand",
+      "releaseMs": 209,
+      "hitMs": 426,
+      "recoveryMs": 302,
+      "count": 1,
+      "direction": "轻弦平射，矢尾微落"
+    },
+    "skill": {
+      "route": "brace",
+      "sourceType": "hand",
+      "releaseMs": 329,
+      "hitMs": 650,
+      "recoveryMs": 429,
+      "count": 1,
+      "direction": "绞盘锁紧，鱼叉在肩口咬合"
+    },
+    "ultimate": {
+      "route": "viaduct",
+      "sourceType": "hand",
+      "releaseMs": 507,
+      "hitMs": 907,
+      "recoveryMs": 625,
+      "count": 2,
+      "direction": "远桥斜塌，断索绷直借重拉弩，双叉贯列"
+    }
+  }
 }

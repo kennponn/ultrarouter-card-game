@@ -29,6 +29,36 @@ test('monthly view scopes rewards and waits for server inventory',async t=>{
  await new Promise(resolve=>setImmediate(resolve));click('daily');click('task:practice');
  assert.deepEqual(calls[1],['almanac_trial',{item_id:'2027-01',count:0,choice:'c28'}]);
 });
+test('trials open the selected allied totals without a replay',async t=>{
+ const {d,click,store}=screen(t);
+ const fight=damage=>({win:true,rounds:2,stats:{cards:[
+  [{name:'甲',damage,taken:5,healing:7}], [{name:'乙',damage:5,taken:damage-3,absorbed:3}]
+ ]}});
+ store.mutate=async()=>({practice:[fight(40),fight(92)]});
+ click('daily');click('task:practice');await new Promise(resolve=>setImmediate(resolve));
+ assert.equal(d.querySelectorAll('.pier-record section').length,2);
+ assert.doesNotMatch(d.querySelector('.pier-record').textContent,/观看战斗/);
+ assert.match(d.querySelector('.pier-record').textContent,/扛伤 5/);
+ click('stats:1');
+ const panel=d.querySelector('#modal-mask .battle-totals');
+ assert.ok(panel.open);
+ assert.deepEqual([...panel.querySelectorAll('.bt-damage output')].map(el=>el.textContent),['92']);
+ assert.deepEqual([...panel.querySelectorAll('.bt-absorbed output')].map(el=>el.textContent),['0']);
+ assert.equal(d.body.dataset.page,'page-almanac');
+});
+test('star pass milestone previews keep both curio choices and show the gold pouches',t=>{
+ const {d,click}=screen(t,true);
+ for(const level of [25,45]){
+  click('center:'+level);
+  const label=d.querySelector('[data-pier="loot:'+level+':1"]').getAttribute('aria-label');
+  assert.match(label,/金币袋 ×1/);
+  assert.match(label,/金币 ×20000/);
+ }
+ click('center:35');click('loot:35:1');
+ for(const id of ['season_sr_choice','curio_choice_chest_red','curio_choice_chest_apocalypse']){
+  assert.ok(d.querySelector('.pier-dialog [data-pier="box:'+id+':35"]'),id);
+ }
+});
 test('account change clears previous track and preview',t=>{
  const {api,d,click}=screen(t,true);
  assert.equal(d.querySelectorAll('.pier-cell').length,10);assert.equal(d.querySelectorAll('.pier-seal').length,5);

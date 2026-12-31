@@ -94,5 +94,165 @@
         "y": 0.72
       }
     }
-  ]
+  ],
+  "batch08": {
+    "mode": "fxReview=08&legacy08=1",
+    "script": "fx/batch08-action.js",
+    "art": {
+      "cells": [
+        [
+          6,
+          6,
+          372,
+          300
+        ],
+        [
+          390,
+          6,
+          372,
+          163
+        ],
+        [
+          774,
+          6,
+          372,
+          341
+        ],
+        [
+          6,
+          390,
+          370,
+          333
+        ],
+        [
+          390,
+          390,
+          372,
+          235
+        ],
+        [
+          774,
+          390,
+          372,
+          290
+        ],
+        [
+          6,
+          774,
+          372,
+          298
+        ]
+      ],
+      "tip": [
+        0.990591,
+        0.363333
+      ],
+      "materialFile": "assets/fx/custom/xs08-atlas.webp",
+      "poses": {
+        "windup": {
+          "file": "assets/fx/custom/xs08-windup.webp",
+          "width": 0.417209,
+          "height": 1.04,
+          "left": -0.152009,
+          "tip": [
+            0.216828,
+            -0.757326
+          ],
+          "grip": [
+            0.166828,
+            -0.737326
+          ]
+        },
+        "strike": {
+          "file": "assets/fx/custom/xs08-strike.webp",
+          "width": 0.56686,
+          "height": 0.994651,
+          "left": -0.343019,
+          "tip": [
+            0.192098,
+            -0.353721
+          ],
+          "grip": [
+            0.142098,
+            -0.333721
+          ]
+        },
+        "follow": {
+          "file": "assets/fx/custom/xs08-follow.webp",
+          "width": 0.495814,
+          "height": 1.008256,
+          "left": -0.180428,
+          "tip": [
+            0.253409,
+            -0.331047
+          ],
+          "grip": [
+            0.203409,
+            -0.311047
+          ]
+        }
+      }
+    },
+    "actions": [
+      {
+        "key": "normal",
+        "skillName": "韩熨山·普攻",
+        "route": "knock",
+        "style": "bellClamp",
+        "direction": "沉肩，肘甲短撞。",
+        "releaseMs": 137,
+        "hitTimes": [
+          375
+        ],
+        "optionalFollow": false,
+        "baseDuration": 742,
+        "materialFile": "assets/fx/custom/xs08-atlas.webp",
+        "target": "enemy",
+        "rule": "one p100",
+        "label": "常规单体"
+      },
+      {
+        "key": "skill",
+        "skillName": "白肘碎壳",
+        "route": "elbow",
+        "style": "bellClamp",
+        "direction": "弓步顶肘，震碎钟壳。",
+        "releaseMs": 235,
+        "hitTimes": [
+          574
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1057,
+        "materialFile": "assets/fx/custom/xs08-atlas.webp",
+        "target": "enemy",
+        "rule": "one strip p210",
+        "label": "常规单体"
+      },
+      {
+        "key": "xs073-skill-2",
+        "skillName": "哑片",
+        "route": "mute",
+        "style": "bellClamp",
+        "direction": "两侧钟钳对扣，在同列各自止住，链扣坠地。",
+        "releaseMs": 319,
+        "hitTimes": [
+          842
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1444,
+        "materialFile": "assets/fx/custom/xs08-atlas.webp",
+        "target": "column",
+        "rule": "col p220 bind65 echo",
+        "label": "敌方一列"
+      }
+    ]
+  },
+  "zenith08": {
+    "mode": "fxReview=08",
+    "config": "zenith08.json",
+    "art": "zenith-art.json",
+    "script": "fx/zenith08.js",
+    "prompts": "prompts.md",
+    "qa": "qa.md"
+  }
 }

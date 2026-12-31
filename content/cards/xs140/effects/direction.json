@@ -21,33 +21,153 @@
       "skillKey": "skill",
       "skillName": "两扣解结",
       "skillText": "恢复 180% 特攻 生命，移除 1 个硬控制与 1 个周期伤害状态；同名周期状态一次移除全部层数。 费无恙或何满瓯的小技能实际治疗并持有痛球时，每轮首次按球当前记录量给伤者护盾，给持球者回30怒、小技能冷却减1；另给主攻最高的可行动队友25怒，预备一次额外行动。 【霜时重构】两扣解结大额翠绿回血授潮护盾+全队回怒，撑起「绝对时滞」铁壁！",
-      "mood": "calm",
-      "branchTag": "skill-calm",
-      "visualDirection": "两扣解结大额翠绿回血授潮护盾+全队回怒，稳守绝对时滞铁壁",
-      "durationMs": 2420,
+      "ruleTarget": "生命比例最低友方",
+      "visualDirection": "双腕向外解开两扣，水绸绕过伤者后停稳，点亮潮盾。",
+      "durationMs": 1142,
       "hitTimes": [
-        1200
+        610
       ],
-      "scope": "targets"
+      "scope": "targets",
+      "actionTrack": {
+        "route": "unlace",
+        "mode": "simultaneous",
+        "targetMode": "ally",
+        "releaseMs": 226,
+        "recoveryMs": 532,
+        "optionalFollow": false,
+        "contactHeight": 0.46,
+        "reference": "龙焰葬送",
+        "practiceSeed": 2,
+        "practiceTargets": [
+          {
+            "uid": "a0"
+          },
+          {
+            "uid": "a0",
+            "shield": 311
+          },
+          {
+            "uid": "a0"
+          }
+        ],
+        "events": "按真实 UID 和段号取首触，受阻不绘制。治疗、护盾及状态独立结算，空间同拍去重。"
+      }
     },
     "ultimate": {
       "skillKey": "xs140-skill-2",
       "skillName": "两步巨身",
       "skillText": "变形 2 次行动：最大生命临时 +30%并同步增加等额当前生命，普攻变为前排各 120% 物攻；到期扣回额外当前生命但至少留 1。 【霜时重构】两步巨身群疗充怒并唤出霜时反噬碎盾55%+群体冻结！",
-      "mood": "normal",
-      "branchTag": "xs140-skill-2-normal",
-      "visualDirection": "两步巨身全队续航充怒并唤出霜时反噬碎盾55%+群体冻结",
-      "durationMs": 3480,
+      "ruleTarget": "自身",
+      "visualDirection": "托腕引潮，水巨身从每位受援者身后抬升，浪冠分落，保留面部。",
+      "durationMs": 1595,
       "hitTimes": [
-        1760
+        858
       ],
-      "scope": "shared"
+      "scope": "targets",
+      "actionTrack": {
+        "route": "guardian",
+        "mode": "simultaneous",
+        "targetMode": "team",
+        "releaseMs": 367,
+        "recoveryMs": 737,
+        "optionalFollow": false,
+        "contactHeight": 0.52,
+        "reference": "龙焰葬送",
+        "practiceSeed": 2,
+        "practiceTargets": [
+          {
+            "uid": "a0"
+          },
+          {
+            "uid": "a0",
+            "shield": 299
+          },
+          {
+            "uid": "a1"
+          },
+          {
+            "uid": "a1",
+            "shield": 299
+          },
+          {
+            "uid": "a2"
+          },
+          {
+            "uid": "a2",
+            "shield": 299
+          },
+          {
+            "uid": "a3"
+          },
+          {
+            "uid": "a3",
+            "shield": 299
+          },
+          {
+            "uid": "a4"
+          },
+          {
+            "uid": "a4",
+            "shield": 299
+          },
+          {
+            "uid": "a5"
+          },
+          {
+            "uid": "a5",
+            "shield": 299
+          }
+        ],
+        "events": "按真实 UID 和段号取首触，受阻不绘制。治疗、护盾及状态独立结算，空间同拍去重。"
+      }
+    },
+    "normal": {
+      "skillKey": "normal",
+      "skillName": "荻望实·普攻",
+      "skillText": "造成 100% 特攻 特殊伤害，获得 30 怒气。",
+      "ruleTarget": "常规单体",
+      "visualDirection": "单手拂出一束潮丝，丝尾甩出水珠。",
+      "durationMs": 791,
+      "hitTimes": [
+        423
+      ],
+      "scope": "targets",
+      "actionTrack": {
+        "route": "press",
+        "mode": "simultaneous",
+        "targetMode": "single",
+        "releaseMs": 167,
+        "recoveryMs": 368,
+        "optionalFollow": false,
+        "contactHeight": 0.44,
+        "reference": "龙焰葬送",
+        "practiceSeed": 2,
+        "practiceTargets": [
+          {
+            "uid": "e0",
+            "damage": 198
+          }
+        ],
+        "events": "按真实 UID 和段号取首触，受阻不绘制。治疗、护盾及状态独立结算，空间同拍去重。"
+      }
     }
   },
   "assets": [
     "assets/fx/custom/cast-seal.png",
     "assets/fx/custom/skill-impact.png",
-    "assets/fx/custom/ult-impact.png"
+    "assets/fx/custom/ult-impact.png",
+    "assets/fx/custom/xs05-plate.png",
+    "assets/fx/custom/xs05-figures.png",
+    "assets/fx/custom/xs05-materials.webp"
   ],
-  "status": "in_progress"
+  "status": "review",
+  "visualRevision": "xs05",
+  "palette": [
+    "#063844",
+    "#25e3c4",
+    "#fff4dc"
+  ],
+  "concept": "珍珠水沫和青碧缎。交腕抬臂，水巨身从友方背后上涌，丝结与珍珠分开落下。",
+  "anchors": "xs05-atlas.json 记录相对脚底的姿态、握点与尖端估计。落物取格零下缘，横向取格一右缘，破口贴地，碎屑以中心为轴。阵位左右镜像。",
+  "avoid": "无光球、几何占位、全屏闪白、假目标和伤害。人物及 UI 前保留负空间。"
 }

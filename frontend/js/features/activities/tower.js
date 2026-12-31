@@ -101,9 +101,9 @@ function towerStrategyState(view) {
   if (!reachableIds.has(roadId)) roadId = reachable[0]?.id || d?.routes?.[0]?.id || '';
   towerUI.selectedRoad = roadId;
 
-  const ids = t.locked?.squad || SAVE.squad;
+  const ids = t.locked?.squad || SAVE.mode_squads?.tower || SAVE.squad;
   const girlsSnap = t.locked?.girls || SAVE.girls;
-  const avgLevel = ids.length ? Math.round(ids.reduce((acc, id) => acc + (girlsSnap[id]?.level || 1), 0) / ids.length) : 0;
+  const avgLevel = ids.length ? Math.round(ids.reduce((acc, id) => acc + (girlsSnap[id]?.level ?? 1), 0) / ids.length) : 0;
   const targetLevel = stage?.targetLevel || 1;
   const delta = avgLevel - targetLevel;
   let levelBadge = { tone: 'neutral', text: `推荐 Lv.${targetLevel}`, detail: '' };
@@ -263,9 +263,9 @@ function towerCommandDeckMarkup(view) {
     }
     const g = towerGirlById(id), own = girlsSnap[id];
     if (!g) return '';
-    return `<div class="deck-hero-slot r-${esc(g.rarity)}" title="${esc(g.name)} Lv.${own?.level || 1}">
+    return `<div class="deck-hero-slot r-${esc(g.rarity)}" title="${esc(g.name)} Lv.${own?.level ?? 1}">
       <img src="${esc(g.img)}" alt="${esc(g.name)}" loading="lazy">
-      <span class="hero-lv">Lv.${own?.level || 1}</span>
+      <span class="hero-lv">Lv.${own?.level ?? 1}</span>
       <span class="hero-name">${esc(g.name)}</span>
     </div>`;
   }).join('');
@@ -277,7 +277,7 @@ function towerCommandDeckMarkup(view) {
       <p>首次开战将锁定当前 <b>6 名伙伴</b> 与「<b>${esc(oathObj?.name || '誓约')}</b>」，并沿「<b>${esc(roadObj?.name || '路线')}</b>」推进，本轮不可换阵直至重置。</p>
       <div class="confirm-actions">
         <button type="button" class="deck-btn-ghost" data-tower-cancel-confirm>再调整</button>
-        <button type="button" class="deck-btn-primary" data-tower-confirm="fight" ${towerUI.busy ? 'disabled' : ''}>确认锁定并出战</button>
+        <button type="button" class="deck-btn-primary" data-tower-confirm="fight" data-tower-round="${t.round}" data-count="${t.cleared+1}" data-squad="${esc(ids.join())}" ${towerUI.busy ? 'disabled' : ''}>确认锁定并出战</button>
       </div>
     </div>`;
   } else if (towerUI.confirming === 'reset') {
@@ -294,7 +294,7 @@ function towerCommandDeckMarkup(view) {
       <p>${resetDesc}</p>
       <div class="confirm-actions">
         <button type="button" class="deck-btn-ghost" data-tower-cancel-confirm>取消</button>
-        <button type="button" class="deck-btn-danger" data-tower-confirm="reset" ${towerUI.busy ? 'disabled' : ''}>确认重置本轮</button>
+        <button type="button" class="deck-btn-danger" data-tower-confirm="reset" data-tower-round="${t.round}" data-count="${t.cleared}" ${towerUI.busy ? 'disabled' : ''}>确认重置本轮</button>
       </div>
     </div>`;
   }
@@ -343,7 +343,7 @@ function towerCommandDeckMarkup(view) {
       <div class="deck-utility-row">
         <button type="button" class="deck-util-btn" data-tower-action="tower_reset" data-count="${t.cleared}" ${resetUsed || towerUI.busy ? 'disabled' : ''}>重置本轮 <i>${resetUsed ? '0/1' : '1/1'}</i></button>
         ${!sweep.ready ? `<span class="deck-sweep-hint" title="${esc(sweep.note)}">扫荡：${esc(t.cleared || t.locked ? '重置后可用' : '通关后开启')}</span>` : ''}
-        ${t.last_battle_id ? `<button type="button" class="deck-util-btn is-replay" data-tower-replay="${esc(t.last_battle_id)}">上次战报</button>` : ''}
+        ${t.last_battle_id ? `<button type="button" class="deck-util-btn is-replay" data-tower-replay="${esc(t.last_battle_id)}">上次回放</button>` : ''}
       </div>` : ''}
     </footer>
   `;
@@ -430,14 +430,37 @@ async function renderTower() {
   const body = document.getElementById('tower-body'), epoch = Store.sessionEpoch, request = ++towerUI.request;
   if (towerUI.epoch !== epoch) {
     towerUI.panel?.remove(); towerUI.panel = null; towerUI.epoch = epoch;
-    towerUI.tab = 'climb'; towerUI.shopTab = 'shards'; towerUI.view = null;
+    towerUI.tab = 'climb'; towerUI.shopTab = 'shards'; towerUI.view = null; towerUI.etag = ''; towerUI.pending = null;
     towerUI.busy = false; towerUI.confirming = null; towerUI.selectedOath = ''; towerUI.selectedRoad = '';
   }
   if (!towerUI.view) body.innerHTML = '<div class="tower-loading" role="status">正在展开晴空圣塔…</div>';
   try {
-    const view = await Store.api(SITE.ep.tower, 'GET');
+    // The server validates day/week, ranking, rules and revision via the view ETag.
+    const cache = towerUI.view, revision = Store.revision;
+    const tag = cache && cache.revision === revision && !Store.isDayChanged?.() ? towerUI.etag : '';
+    let pending = towerUI.pending;
+    if (!pending || pending.revision !== revision || pending.tag !== tag || pending.cache !== cache) {
+      const promise = typeof Store.apiWithMeta === 'function'
+        ? Store.apiWithMeta(SITE.ep.tower, 'GET', null, tag ? {'If-None-Match':tag} : null)
+        : Store.api(SITE.ep.tower, 'GET').then(data => ({status:200, data}));
+      towerUI.pending = pending = {promise, revision, tag, cache};
+    }
+    let response;
+    try { response = await pending.promise; }
+    finally { if (towerUI.pending === pending) towerUI.pending = null; }
+    const view = response.data;
     if (epoch !== Store.sessionEpoch || request !== towerUI.request || document.body.dataset.page !== 'page-tower') return;
+    if (response.status === 304) {
+      if (!tag || cache !== towerUI.view || revision !== Store.revision) {
+        towerUI.etag = '';
+        return renderTower();
+      }
+      paintTower(); renderTopbar();
+      return;
+    }
+    if (!view || (Number.isSafeInteger(view.revision) && view.revision < Store.revision)) return;
     if (view.save) Store.applyState(view);
+    towerUI.etag = response.etag || '';
     towerUI.view = view; paintTower(); renderTopbar();
   } catch (e) {
     if (epoch === Store.sessionEpoch && request === towerUI.request && document.body.dataset.page === 'page-tower') {
@@ -450,10 +473,40 @@ async function renderTower() {
 async function executeTowerAction(action, count, item) {
   if (towerUI.busy || !Store.ready()) return;
   const t = SAVE.tower;
+  // Buttons can outlive a profile update. Recheck before locking the deck or
+  // starting a request, and rebuild the choices from the current save.
+  function reject(message) {
+    towerUI.confirming = null;
+    if (action === 'tower_shop') towerOpenPanel('shop');
+    else if (action === 'tower_claim') towerOpenPanel('history');
+    else refreshTowerDeck();
+    toast(message);
+  }
+  if (Store.isHydrating || Store.mutationBusy) return toast('正在同步档案，请稍候再操作');
+  if (!Number.isSafeInteger(count) || count < (action === 'tower_reset' ? 0 : 1)) return reject('数量已变化，请重新选择');
+  if (action === 'tower_fight' && (t.failed || count !== t.cleared+1 || t.cleared >= towerUI.view.rules.floors))
+    return reject('本轮进度已变化，请查看当前楼层或重置试炼');
+  if (action === 'tower_reset' && count !== t.cleared) return reject('楼层已变化，请重新确认重置');
+  if (action === 'tower_sweep' && (!towerSweepState().ready || count !== t.sweep_target))
+    return reject('扫荡进度已变化，请查看本轮可扫荡层数');
+  if (action === 'tower_claim' && (count > t.best || t.claims?.[count])) return reject('奖励已领取或尚未达成，请重新选择');
+  if (action === 'tower_chest' && (count % 5 || count > t.cleared || t.chests?.[count]))
+    return reject('请先通关对应楼层，并选择尚未领取的五层宝箱');
+  if (action === 'tower_shop') {
+    const offer = towerUI.view.rules.offers.find(o => o.id === item);
+    if (!offer || count > offer.limit - (t.bought?.[item] || 0)) return reject('商品或剩余限购数量已变化，请重新选择');
+    if (offer.price * count > (SAVE.mats.trial_coin || 0)) return reject('试炼币不足，请减少份数或选择其他商品');
+  }
   const fields = { choice: String(t.round), count: Number(count) };
   if (action === 'tower_fight') {
     const s = towerStrategyState(towerUI.view);
-    if (!t.locked) fields.squad = [...SAVE.squad];
+    const squad = t.locked?.squad || SAVE.mode_squads?.tower || SAVE.squad;
+    const problem = globalThis.HarborAccess?.squadProblem?.(squad,6,!!t.locked);
+    if (problem) return toast(problem);
+    if (!Array.isArray(squad) || squad.length !== 6 || new Set(squad).size !== 6 || squad.some(id => !id)) {
+      return toast(t.locked ? '本轮阵容已变化，请刷新试炼记录' : '请先编满 6 名伙伴');
+    }
+    if (!t.locked) fields.squad = [...squad];
     fields.item_id = `${s.oathId}:${s.roadId}`;
   } else if (item) {
     fields.item_id = item;
@@ -463,6 +516,13 @@ async function executeTowerAction(action, count, item) {
   const epoch = Store.sessionEpoch;
   towerUI.busy = true;
   document.querySelectorAll('#tower-body [data-tower-action],#tower-body [data-tower-confirm]').forEach(b => { b.disabled = true; });
+  if (action === 'tower_fight') {
+    const button = document.querySelector('#tower-body [data-tower-confirm="fight"], #tower-body [data-tower-action="tower_fight"]');
+    if (button) {
+      button.setAttribute('aria-busy', 'true');
+      (button.querySelector('span') || button).textContent = '正在挑战…';
+    }
+  }
   let needsViewFetch = true;
   try {
     const result = await Store.mutate(action, fields);
@@ -513,11 +573,15 @@ async function towerClick(event) {
     refreshTowerDeck();
     return;
   }
-  if (button.dataset.towerConfirm === 'fight') {
-    return executeTowerAction('tower_fight', SAVE.tower.cleared + 1);
-  }
-  if (button.dataset.towerConfirm === 'reset') {
-    return executeTowerAction('tower_reset', SAVE.tower.cleared);
+  if (['fight','reset'].includes(button.dataset.towerConfirm)) {
+    const fight = button.dataset.towerConfirm === 'fight';
+    if (Number(button.dataset.towerRound) !== SAVE.tower.round ||
+        (fight && (SAVE.tower.locked || button.dataset.squad !== (SAVE.mode_squads?.tower || SAVE.squad).join()))) {
+      towerUI.confirming = null;
+      refreshTowerDeck();
+      return toast('试炼轮次或阵容已变化，请核对后重新确认');
+    }
+    return executeTowerAction(fight ? 'tower_fight' : 'tower_reset', Number(button.dataset.count));
   }
   if (button.dataset.towerScene) {
     const action = button.dataset.towerScene;
@@ -549,29 +613,36 @@ async function towerClick(event) {
 
 
 function showActivityBattle(receipt,id,continuation=null){
-  if(typeof setGuildWarReplayContext==='function')setGuildWarReplayContext(continuation);
+  if (!receipt?.report?.events?.length) return showBattleStats(receipt);
+  if (typeof setGuildWarReplayContext === "function") setGuildWarReplayContext(continuation);
   lastActivityBattle={receipt,id,epoch:Store.sessionEpoch};
   return resumeBattle({id:id||'activity',activity_battle:receipt,result:receipt.report,ready_at:Store.serverNow()+receipt.report.duration_ms});
 }
 function finishActivityReplay(battle){
   if(!battleCurrent(battle)||!battle.activityBattle)return;
   battle.settled=true;battleRunning=false;renderBattleControls(battle,'挑战已结算');
-  const continuation=typeof finishGuildWarSequence==='function'&&finishGuildWarSequence(battle);
-  if(continuation)return;
+  if (typeof finishGuildWarSequence === "function" && finishGuildWarSequence(battle)) return;
   const receipt=battle.activityBattle;
   if (receipt.mode === 'bounty') {
-    showModal(`<h3>${esc(receipt.result_label || (battle.report.win ? '对决胜利' : '对决结束'))}</h3><p>${esc(receipt.name)}</p><ul>${(receipt.drops || []).map(drop => `<li>${esc(drop)}</li>`).join('')}</ul><button class="replay-return" onclick="leaveActivityReplay()">返回赏金竞技场</button>`);
+    const title = receipt.result_label || (battle.report.win ? '对决胜利' : '对决结束');
+    showModal(`<h3>${esc(title)}</h3><section class="ba-result ${title === '对决胜利' ? 'ba-victory' : ''}">
+      <p>${esc(receipt.name)}</p>${battleStatsMarkup(battle.report, false, ["左方","右方"])}
+      ${(receipt.drops || []).map(drop => `<small>${esc(drop)}</small>`).join('')}
+      <button class="replay-return" type="button" onclick="replaySettledBattle()">战斗回放</button>
+      <button class="replay-return" type="button" onclick="leaveActivityReplay()">返回赏金竞技场</button>
+    </section>`);
     return;
   }
   showBattleScroll(battle, {title:receipt.result_label || (battle.report.win ? '挑战胜利' : '挑战结束'), win:battle.report.win,
-    details:typeof guildWarReplayStatsMarkup==='function' ? guildWarReplayStatsMarkup(receipt) : '', drops:receipt.drops,
-    actions:'<button type="button" onclick="leaveActivityReplay()">返回玩法</button>'});
+    sides:receipt.mode === 'guildwar' ? ["左方","右方"] : undefined, drops:receipt.drops,
+    actions:receipt.mode === 'guildwar' ? '<button type="button" onclick="leaveActivityReplay()">返回公会战</button>'
+      : '<button type="button" onclick="leaveActivityReplay()">返回玩法</button>'});
 }
 function leaveActivityReplay(){
   if(typeof cancelGuildWarReplay==='function')cancelGuildWarReplay();
   const mode=BAT?.activityBattle?.mode||lastActivityBattle?.receipt.mode;
   if(BAT?.activityBattle){BAT.abort=true;window.BattleMotion?.cancelBattleMotion(BAT);BAT=null;battleRunning=false;}
-  closeModal(true);nav(({almanac:'page-almanac',seven_day:'page-seven-day',tower:'page-tower',bounty:'page-bounty',guildwar:'page-guildwar',awakening:'page-growth',dual:'page-growth'})[mode]||'page-home');
+  closeModal(true);nav(({adventure:'page-adventure',almanac:'page-almanac',seven_day:'page-seven-day',tower:'page-tower',bounty:'page-bounty',guildwar:'page-guildwar',awakening:'page-growth',dual:'page-growth'})[mode]||'page-home');
 }
 async function replayActivityBattle(id){
   const epoch=Store.sessionEpoch;

@@ -178,22 +178,9 @@ func validateGachaTeams(state *GachaGameState) error {
 	if state.TeamOn < 1 || state.TeamOn > 4 {
 		return ErrGachaRunState
 	}
-	seen := map[string]int{}
-	for index, team := range state.Teams {
-		if len(team) > GachaSquadLimit {
+	for _, team := range state.Teams {
+		if len(team) > GachaSquadLimit || validateGachaTeamMembers(state, team) != nil {
 			return ErrGachaRunState
-		}
-		for i, id := range team {
-			own := state.Girls[id]
-			if !gachaCardOwned(own) || gachaGirl(id) == nil || slices.Contains(team[:i], id) {
-				return ErrGachaRunState
-			}
-			// One girl, one preset: owning her twice across slots is a shared
-			// roster, which the four-preset feature explicitly forbids.
-			if _, ok := seen[id]; ok {
-				return ErrGachaRunState
-			}
-			seen[id] = index
 		}
 	}
 	if !slices.Equal(state.Teams[state.TeamOn-1], state.Squad) {
@@ -232,7 +219,7 @@ func validGachaCultivationStateFor(own *GachaOwnedGirl, advanced bool) bool {
 	}
 	if own.WeaponAwake > 0 {
 		tier := own.WeaponAwake - 1
-		if own.WeaponLevel < gachaCultivation.WeaponLevelGates[tier] || own.Awakening < gachaCultivation.WeaponAwakeningGates[tier] {
+		if own.WeaponLevel < gachaCultivation.WeaponLevelGates[tier] {
 			return false
 		}
 	}
@@ -333,7 +320,7 @@ func applyGachaCultivationAction(state *GachaGameState, intent GachaActionIntent
 		return applyGachaEquipmentAction(state, girl.ID, "weapon", intent.Action, result)
 	case "weapon_awaken":
 		tier := own.WeaponAwake
-		if tier >= len(gachaCultivation.WeaponCores) || own.WeaponLevel < gachaCultivation.WeaponLevelGates[tier] || own.Awakening < gachaCultivation.WeaponAwakeningGates[tier] {
+		if tier >= len(gachaCultivation.WeaponCores) || own.WeaponLevel < gachaCultivation.WeaponLevelGates[tier] {
 			return ErrGachaCultivationLocked
 		}
 		material, cost = "weapon_core", gachaCultivation.WeaponCores[tier]

@@ -94,5 +94,617 @@
         "y": 0.72
       }
     }
-  ]
+  ],
+  "batch17": {
+    "preset": "xs-fx-batch17",
+    "runtime": "fx/batch17-action.js",
+    "paint": "fx/batch17-draw.js",
+    "entries": [
+      {
+        "cardId": "xs259",
+        "skillKey": "normal",
+        "skillName": "伏禁格·普攻",
+        "name": "伏禁格",
+        "palette": {
+          "primary": "#2099f2",
+          "accent": "#92fff8",
+          "tone": "#0e2045",
+          "vignette": "#594224"
+        },
+        "variant": "default",
+        "defaultVariant": true,
+        "mode": "action",
+        "slug": "xs259-rule",
+        "hitTimes": [
+          384
+        ],
+        "baseDuration": 721,
+        "action": {
+          "cells": [
+            [
+              6,
+              6,
+              372,
+              192
+            ],
+            [
+              390,
+              6,
+              372,
+              322
+            ],
+            [
+              774,
+              6,
+              372,
+              218
+            ],
+            [
+              6,
+              390,
+              372,
+              338
+            ],
+            [
+              390,
+              390,
+              372,
+              372
+            ],
+            [
+              774,
+              390,
+              365,
+              365
+            ],
+            [
+              6,
+              774,
+              372,
+              334
+            ]
+          ],
+          "poses": {
+            "windup": {
+              "file": "assets/fx/custom/xs17-windup.webp",
+              "width": 1.045016,
+              "height": 0.958199,
+              "left": -0.374855,
+              "tip": [
+                0.644437,
+                -0.400322
+              ],
+              "grip": [
+                0.594437,
+                -0.380322
+              ]
+            },
+            "strike": {
+              "file": "assets/fx/custom/xs17-strike.webp",
+              "width": 0.950161,
+              "height": 1.024116,
+              "left": -0.631302,
+              "tip": [
+                0.288312,
+                -0.406752
+              ],
+              "grip": [
+                0.238312,
+                -0.386752
+              ]
+            },
+            "follow": {
+              "file": "assets/fx/custom/xs17-follow.webp",
+              "width": 0.969453,
+              "height": 1.040193,
+              "left": -0.701592,
+              "tip": [
+                0.007412,
+                -0.374598
+              ],
+              "grip": [
+                -0.042588,
+                -0.354598
+              ]
+            }
+          },
+          "idle": "assets/fx/custom/xs17-idle.webp",
+          "tip": [
+            0.990591,
+            0.127604
+          ],
+          "materialFile": "assets/fx/custom/xs17-atlas.webp",
+          "style": "xs259",
+          "cardId": "xs259",
+          "normal": true,
+          "ultimate": false,
+          "route": "rule",
+          "releaseMs": 133,
+          "hitTimes": [
+            384
+          ],
+          "recoveryMs": 337,
+          "mode": "simultaneous",
+          "sourceType": "hand",
+          "sourceAnchor": "出手姿态的器尖",
+          "hitAnchor": "胸腰",
+          "hitMs": 384,
+          "endMs": 721,
+          "sky": false,
+          "approach": "cast",
+          "stride": 0.086,
+          "pull": 0.12,
+          "tilt": -0.081,
+          "lift": 0.084,
+          "support": false,
+          "direction": "界尺从握点飞出，尺边贴向目标脚边。",
+          "sound": "xs259",
+          "line": "界线之内，镇！",
+          "statusOnly": false,
+          "keepReducedStances": true,
+          "force": 0.52,
+          "motion": {
+            "arc": -0.18,
+            "contact": 0.45,
+            "ink": "#0e2045",
+            "shake": false
+          }
+        },
+        "scope": "targets",
+        "layer": "both",
+        "playbackRate": 1,
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 133
+          },
+          {
+            "id": "hit-01",
+            "at": 384
+          },
+          {
+            "id": "recover-start",
+            "at": 474
+          },
+          {
+            "id": "recover-end",
+            "at": 721
+          }
+        ],
+        "flight": {
+          "motif": "xs259",
+          "colors": [
+            "#2099f2",
+            "#92fff8"
+          ],
+          "releaseMs": 133,
+          "recoverMs": 474,
+          "hitMode": "simultaneous",
+          "targetMode": "enemy",
+          "targetCount": 1,
+          "support": false,
+          "subtitle": "界尺从握点飞出，尺边贴向目标脚边。",
+          "tuning": {
+            "chargeMs": 133,
+            "travelMs": 341,
+            "recoveryMs": 247,
+            "shake": 0,
+            "flash": 0,
+            "scale": 1,
+            "cutin": false,
+            "particleScale": 0.8
+          }
+        }
+      },
+      {
+        "cardId": "xs259",
+        "skillKey": "skill",
+        "skillName": "封一格",
+        "name": "伏禁格",
+        "palette": {
+          "primary": "#2099f2",
+          "accent": "#92fff8",
+          "tone": "#0e2045",
+          "vignette": "#594224"
+        },
+        "variant": "default",
+        "defaultVariant": true,
+        "mode": "action",
+        "slug": "xs259-seal",
+        "hitTimes": [
+          721
+        ],
+        "baseDuration": 1256,
+        "action": {
+          "cells": [
+            [
+              6,
+              6,
+              372,
+              192
+            ],
+            [
+              390,
+              6,
+              372,
+              322
+            ],
+            [
+              774,
+              6,
+              372,
+              218
+            ],
+            [
+              6,
+              390,
+              372,
+              338
+            ],
+            [
+              390,
+              390,
+              372,
+              372
+            ],
+            [
+              774,
+              390,
+              365,
+              365
+            ],
+            [
+              6,
+              774,
+              372,
+              334
+            ]
+          ],
+          "poses": {
+            "windup": {
+              "file": "assets/fx/custom/xs17-windup.webp",
+              "width": 1.045016,
+              "height": 0.958199,
+              "left": -0.374855,
+              "tip": [
+                0.644437,
+                -0.400322
+              ],
+              "grip": [
+                0.594437,
+                -0.380322
+              ]
+            },
+            "strike": {
+              "file": "assets/fx/custom/xs17-strike.webp",
+              "width": 0.950161,
+              "height": 1.024116,
+              "left": -0.631302,
+              "tip": [
+                0.288312,
+                -0.406752
+              ],
+              "grip": [
+                0.238312,
+                -0.386752
+              ]
+            },
+            "follow": {
+              "file": "assets/fx/custom/xs17-follow.webp",
+              "width": 0.969453,
+              "height": 1.040193,
+              "left": -0.701592,
+              "tip": [
+                0.007412,
+                -0.374598
+              ],
+              "grip": [
+                -0.042588,
+                -0.354598
+              ]
+            }
+          },
+          "idle": "assets/fx/custom/xs17-idle.webp",
+          "tip": [
+            0.990591,
+            0.127604
+          ],
+          "materialFile": "assets/fx/custom/xs17-atlas.webp",
+          "style": "xs259",
+          "cardId": "xs259",
+          "normal": false,
+          "ultimate": false,
+          "route": "seal",
+          "releaseMs": 280,
+          "hitTimes": [
+            721
+          ],
+          "recoveryMs": 535,
+          "mode": "simultaneous",
+          "sourceType": "ground",
+          "sourceAnchor": "实际封格石缝",
+          "hitAnchor": "脚下",
+          "hitMs": 721,
+          "endMs": 1256,
+          "sky": false,
+          "approach": "cast",
+          "stride": 0.044,
+          "pull": 0.12,
+          "tilt": -0.081,
+          "lift": 0.084,
+          "support": false,
+          "direction": "实际登记格的石缝从中线张开，界尺横压两端。",
+          "sound": "xs259",
+          "line": "界线之内，镇！",
+          "statusOnly": true,
+          "register": "formation17",
+          "keepReducedStances": true,
+          "force": 0,
+          "motion": {
+            "arc": 0.48,
+            "contact": 0.1,
+            "ink": "#0e2045",
+            "shake": false
+          }
+        },
+        "legacyFile": "assets/fx/sequence-v2/skill-batch06.png",
+        "scope": "targets",
+        "layer": "both",
+        "playbackRate": 1,
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 280
+          },
+          {
+            "id": "hit-01",
+            "at": 721
+          },
+          {
+            "id": "recover-start",
+            "at": 811
+          },
+          {
+            "id": "recover-end",
+            "at": 1256
+          }
+        ],
+        "flight": {
+          "motif": "xs259",
+          "colors": [
+            "#2099f2",
+            "#92fff8"
+          ],
+          "releaseMs": 280,
+          "recoverMs": 811,
+          "hitMode": "simultaneous",
+          "targetMode": "enemy",
+          "targetCount": 1,
+          "support": false,
+          "subtitle": "实际登记格的石缝从中线张开，界尺横压两端。",
+          "tuning": {
+            "chargeMs": 280,
+            "travelMs": 531,
+            "recoveryMs": 445,
+            "shake": 0,
+            "flash": 0,
+            "scale": 1,
+            "cutin": false,
+            "particleScale": 0.8
+          }
+        }
+      },
+      {
+        "cardId": "xs259",
+        "skillKey": "xs259-skill-2",
+        "skillName": "压住界线",
+        "name": "伏禁格",
+        "palette": {
+          "primary": "#2099f2",
+          "accent": "#92fff8",
+          "tone": "#0e2045",
+          "vignette": "#594224"
+        },
+        "variant": "default",
+        "defaultVariant": true,
+        "mode": "action",
+        "slug": "xs259-boundary",
+        "hitTimes": [
+          1217
+        ],
+        "baseDuration": 2103,
+        "action": {
+          "cells": [
+            [
+              6,
+              6,
+              372,
+              192
+            ],
+            [
+              390,
+              6,
+              372,
+              322
+            ],
+            [
+              774,
+              6,
+              372,
+              218
+            ],
+            [
+              6,
+              390,
+              372,
+              338
+            ],
+            [
+              390,
+              390,
+              372,
+              372
+            ],
+            [
+              774,
+              390,
+              365,
+              365
+            ],
+            [
+              6,
+              774,
+              372,
+              334
+            ]
+          ],
+          "poses": {
+            "windup": {
+              "file": "assets/fx/custom/xs17-windup.webp",
+              "width": 1.045016,
+              "height": 0.958199,
+              "left": -0.374855,
+              "tip": [
+                0.644437,
+                -0.400322
+              ],
+              "grip": [
+                0.594437,
+                -0.380322
+              ]
+            },
+            "strike": {
+              "file": "assets/fx/custom/xs17-strike.webp",
+              "width": 0.950161,
+              "height": 1.024116,
+              "left": -0.631302,
+              "tip": [
+                0.288312,
+                -0.406752
+              ],
+              "grip": [
+                0.238312,
+                -0.386752
+              ]
+            },
+            "follow": {
+              "file": "assets/fx/custom/xs17-follow.webp",
+              "width": 0.969453,
+              "height": 1.040193,
+              "left": -0.701592,
+              "tip": [
+                0.007412,
+                -0.374598
+              ],
+              "grip": [
+                -0.042588,
+                -0.354598
+              ]
+            }
+          },
+          "idle": "assets/fx/custom/xs17-idle.webp",
+          "tip": [
+            0.990591,
+            0.127604
+          ],
+          "materialFile": "assets/fx/custom/xs17-atlas.webp",
+          "style": "xs259",
+          "cardId": "xs259",
+          "normal": false,
+          "ultimate": true,
+          "route": "boundary",
+          "releaseMs": 441,
+          "hitTimes": [
+            1217
+          ],
+          "recoveryMs": 886,
+          "mode": "simultaneous",
+          "sourceType": "ground",
+          "sourceAnchor": "原封格地表",
+          "hitAnchor": "下沿",
+          "hitMs": 1217,
+          "endMs": 2103,
+          "sky": false,
+          "approach": "cast",
+          "stride": 0.044,
+          "pull": 0.12,
+          "tilt": -0.081,
+          "lift": 0.084,
+          "support": false,
+          "direction": "封格下石板翻起，闸墙拔地而起，松动的岩角随后落下。",
+          "sound": "xs259",
+          "line": "界线之内，镇！",
+          "voiceFile": "content/cards/xs259/assets/audio/xs17-ultimate.mp3",
+          "statusOnly": false,
+          "register": "formation17",
+          "keepReducedStances": true,
+          "force": 1.02,
+          "motion": {
+            "arc": 0.36,
+            "contact": 0.33,
+            "ink": "#0e2045",
+            "shake": true
+          }
+        },
+        "legacyFile": "assets/fx/sequence-v2/xs259-skill-2-batch06.png",
+        "scope": "targets",
+        "layer": "both",
+        "playbackRate": 1,
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 441
+          },
+          {
+            "id": "hit-01",
+            "at": 1217
+          },
+          {
+            "id": "recover-start",
+            "at": 1307
+          },
+          {
+            "id": "recover-end",
+            "at": 2103
+          }
+        ],
+        "flight": {
+          "motif": "xs259",
+          "colors": [
+            "#2099f2",
+            "#92fff8"
+          ],
+          "releaseMs": 441,
+          "recoverMs": 1307,
+          "hitMode": "simultaneous",
+          "targetMode": "enemy",
+          "targetCount": 1,
+          "support": false,
+          "subtitle": "封格下石板翻起，闸墙拔地而起，松动的岩角随后落下。",
+          "tuning": {
+            "chargeMs": 441,
+            "travelMs": 866,
+            "recoveryMs": 796,
+            "shake": 0,
+            "flash": 0,
+            "scale": 1,
+            "cutin": false,
+            "particleScale": 0.8
+          }
+        }
+      }
+    ]
+  }
 }

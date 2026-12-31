@@ -49,5 +49,129 @@
     "assets/fx/custom/skill-impact.png",
     "assets/fx/custom/ult-impact.png"
   ],
-  "status": "in_progress"
+  "status": "in_progress",
+  "batch16": {
+    "title": "XS 第十六批 · 万象惊蛰",
+    "palette": {
+      "primary": "#53d8da",
+      "accent": "#ffe4af",
+      "tone": "#142845",
+      "vignette": "#524429"
+    },
+    "element": "earth",
+    "role": "tank",
+    "rarity": "SR",
+    "source": "assets/fx/custom/xs16-poses.png",
+    "material": "assets/fx/custom/xs16-plate.png",
+    "prompt": "xs16-prompts.md",
+    "voice": "content/cards/xs214/assets/audio/xs16-ultimate.mp3",
+    "staging": "右向标准直立，脚底居中，敌方整组水平镜像。接触只随实际战报。禁止添加光球、整屏白闪和虚构伤害。",
+    "actions": [
+      {
+        "key": "normal",
+        "skillName": "石反照·普攻",
+        "route": "glint",
+        "direction": "手背一转，镜棱折出一线天光。",
+        "targetMode": "enemy",
+        "releaseMs": 144,
+        "hitTimes": [
+          391
+        ],
+        "baseDuration": 713,
+        "observed": [
+          {
+            "count": 6,
+            "targets": [
+              "e2"
+            ]
+          },
+          {
+            "count": 3,
+            "targets": [
+              "e2"
+            ]
+          },
+          {
+            "count": 1,
+            "targets": [
+              "e0"
+            ]
+          }
+        ],
+        "description": "对一名敌人造成100%物攻伤害，获得35怒气。"
+      },
+      {
+        "key": "skill",
+        "skillName": "借镜面",
+        "route": "mirror",
+        "direction": "前臂交叠，镜背沉下，亮面由侧向正。回敬留给真正的来招。",
+        "targetMode": "self",
+        "releaseMs": 253,
+        "hitTimes": [
+          672
+        ],
+        "baseDuration": 1182,
+        "observed": [
+          {
+            "count": 6,
+            "targets": []
+          },
+          {
+            "count": 3,
+            "targets": []
+          },
+          {
+            "count": 1,
+            "targets": []
+          }
+        ],
+        "description": "站③时登记1次回敬至下轮末：下个以本人为唯一目标的敌方小技能或必杀，按原本将对本人造成的直接伤害计算，阻止其中70%并将同数值反射给施放者；上限本人最大生命25%。状态仍只按原目标检查，不反射处决或持续伤害。 【因果重构】借镜面反弹敌方爆发并存入「因果镜匣」，触发36%限伤与「镜影替身」保命！"
+      },
+      {
+        "key": "xs214-skill-2",
+        "skillName": "天镜覆界",
+        "route": "summit",
+        "direction": "雪山倒映进悬镜，镜面立起，将一束光折成两面。敌侧刃棱崩解，友侧琉璃自下而上咬合。",
+        "targetMode": "row",
+        "releaseMs": 463,
+        "hitTimes": [
+          1212
+        ],
+        "baseDuration": 2063,
+        "observed": [
+          {
+            "count": 6,
+            "targets": [
+              "e0",
+              "e1",
+              "e2",
+              "a0",
+              "a1",
+              "a2"
+            ]
+          },
+          {
+            "count": 3,
+            "targets": [
+              "e0",
+              "e1",
+              "e2",
+              "a0",
+              "a1",
+              "a2"
+            ]
+          },
+          {
+            "count": 1,
+            "targets": [
+              "e0",
+              "a0",
+              "a1",
+              "a2"
+            ]
+          }
+        ]
+      }
+    ]
+  }
 }

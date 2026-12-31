@@ -23,12 +23,13 @@
       "skillText": "【铺开寒意】对前排各造成130%特攻，并添加2层寒意；目标已有潮湿时按统一规则再加1层，每技能最多一次。达到3层后消耗3层，以75%基础概率冰冻1次行动；即使冻结抵抗也不返还寒意。\n【不重复封冻】已冰冻的目标不再加寒意，改为减少10怒气；有控制保护者仍可获得寒意与减速，但不能在保护期间再次冻结。一次技能无效会阻止该目标全部伤害与状态。",
       "mood": "fury",
       "visualDirection": "玄冰霜梳逆掠前排，寒雾如丝缠绕目标急剧叠寒并凝结霜花",
-      "durationMs": 3600,
+      "durationMs": 1320,
       "hitTimes": [
-        1500,
-        2200
+        790
       ],
-      "scope": "targets"
+      "scope": "row",
+      "baseDuration": 1320,
+      "storyboard": "冰梳扫过前排"
     },
     "ultimate": {
       "skillKey": "xs137-skill-2",
@@ -45,9 +46,8 @@
     }
   },
   "assets": [
-    "assets/fx/custom/cast-seal.png",
-    "assets/fx/custom/skill-impact.png",
-    "assets/fx/custom/ult-impact.png"
+    "assets/fx/custom/strike28.webp",
+    "assets/fx/custom/strike28-parts.png"
   ],
-  "status": "in_progress"
+  "status": "review"
 }

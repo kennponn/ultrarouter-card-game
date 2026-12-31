@@ -94,5 +94,604 @@
         "y": 0.72
       }
     }
-  ]
+  ],
+  "batch16": {
+    "preset": "xs-fx-batch16",
+    "runtime": "fx/batch16-action.js",
+    "entries": [
+      {
+        "cardId": "xs200",
+        "skillKey": "normal",
+        "skillName": "许断声·普攻",
+        "name": "许断声",
+        "palette": {
+          "primary": "#a989ff",
+          "accent": "#ff687b",
+          "tone": "#17112c",
+          "vignette": "#3A235C"
+        },
+        "variant": "default",
+        "defaultVariant": true,
+        "mode": "action",
+        "slug": "xs200-pick",
+        "hitTimes": [
+          397
+        ],
+        "baseDuration": 725,
+        "action": {
+          "cells": [
+            [
+              6,
+              6,
+              372,
+              233
+            ],
+            [
+              390,
+              6,
+              372,
+              208
+            ],
+            [
+              774,
+              6,
+              372,
+              225
+            ],
+            [
+              6,
+              390,
+              372,
+              268
+            ],
+            [
+              390,
+              390,
+              372,
+              253
+            ],
+            [
+              774,
+              390,
+              372,
+              302
+            ],
+            [
+              6,
+              774,
+              372,
+              341
+            ]
+          ],
+          "poses": {
+            "windup": {
+              "file": "assets/fx/custom/xs16-windup.webp",
+              "width": 0.724473,
+              "height": 0.996759,
+              "left": -0.396126,
+              "tip": [
+                0.208412,
+                -0.80389
+              ],
+              "grip": [
+                0.158412,
+                -0.78389
+              ]
+            },
+            "strike": {
+              "file": "assets/fx/custom/xs16-strike.webp",
+              "width": 0.823339,
+              "height": 0.996759,
+              "left": -0.565835,
+              "tip": [
+                0.134327,
+                -0.800648
+              ],
+              "grip": [
+                0.084327,
+                -0.780648
+              ]
+            },
+            "follow": {
+              "file": "assets/fx/custom/xs16-follow.webp",
+              "width": 0.622366,
+              "height": 0.996759,
+              "left": -0.412188,
+              "tip": [
+                0.116175,
+                -0.581848
+              ],
+              "grip": [
+                0.066175,
+                -0.561848
+              ]
+            }
+          },
+          "idle": "assets/fx/custom/xs16-idle.webp",
+          "tip": [
+            0.990591,
+            0.371245
+          ],
+          "materialFile": "assets/fx/custom/xs16-atlas.webp",
+          "style": "xs200",
+          "cardId": "xs200",
+          "normal": true,
+          "ultimate": false,
+          "route": "pick",
+          "releaseMs": 148,
+          "hitTimes": [
+            397
+          ],
+          "recoveryMs": 328,
+          "mode": "simultaneous",
+          "sky": false,
+          "approach": "cast",
+          "stride": 0.032,
+          "pull": 0.061,
+          "tilt": -0.074,
+          "lift": 0.028,
+          "support": false,
+          "direction": "两指错开，一片银簧贴弦而走，尾端留下衰减的颤音。",
+          "sound": "xs200",
+          "line": "静，听断处！",
+          "optionalFollow": false,
+          "statusOnly": false,
+          "mixed": false,
+          "force": 0.52,
+          "motion": {
+            "arc": 0.09,
+            "contact": 0.46,
+            "ink": "#17112c",
+            "shake": false
+          }
+        },
+        "legacyFile": "assets/fx/sequence-v2/skill-batch09.png",
+        "scope": "targets",
+        "layer": "both",
+        "playbackRate": 1,
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 148
+          },
+          {
+            "id": "hit-01",
+            "at": 397
+          },
+          {
+            "id": "recover-start",
+            "at": 487
+          },
+          {
+            "id": "recover-end",
+            "at": 725
+          }
+        ],
+        "flight": {
+          "motif": "xs200",
+          "colors": [
+            "#a989ff",
+            "#ff687b"
+          ],
+          "releaseMs": 148,
+          "recoverMs": 487,
+          "hitMode": "simultaneous",
+          "targetMode": "enemy",
+          "targetCount": 1,
+          "support": false,
+          "subtitle": "两指错开，一片银簧贴弦而走，尾端留下衰减的颤音。",
+          "tuning": {
+            "chargeMs": 148,
+            "travelMs": 339,
+            "recoveryMs": 238,
+            "shake": 0,
+            "flash": 0,
+            "scale": 1,
+            "cutin": false,
+            "particleScale": 0.8
+          }
+        }
+      },
+      {
+        "cardId": "xs200",
+        "skillKey": "skill",
+        "skillName": "猜下一拍",
+        "name": "许断声",
+        "palette": {
+          "primary": "#a989ff",
+          "accent": "#ff687b",
+          "tone": "#17112c",
+          "vignette": "#3A235C"
+        },
+        "variant": "default",
+        "defaultVariant": true,
+        "mode": "action",
+        "slug": "xs200-mute",
+        "hitTimes": [
+          693
+        ],
+        "baseDuration": 1214,
+        "action": {
+          "cells": [
+            [
+              6,
+              6,
+              372,
+              233
+            ],
+            [
+              390,
+              6,
+              372,
+              208
+            ],
+            [
+              774,
+              6,
+              372,
+              225
+            ],
+            [
+              6,
+              390,
+              372,
+              268
+            ],
+            [
+              390,
+              390,
+              372,
+              253
+            ],
+            [
+              774,
+              390,
+              372,
+              302
+            ],
+            [
+              6,
+              774,
+              372,
+              341
+            ]
+          ],
+          "poses": {
+            "windup": {
+              "file": "assets/fx/custom/xs16-windup.webp",
+              "width": 0.724473,
+              "height": 0.996759,
+              "left": -0.396126,
+              "tip": [
+                0.208412,
+                -0.80389
+              ],
+              "grip": [
+                0.158412,
+                -0.78389
+              ]
+            },
+            "strike": {
+              "file": "assets/fx/custom/xs16-strike.webp",
+              "width": 0.823339,
+              "height": 0.996759,
+              "left": -0.565835,
+              "tip": [
+                0.134327,
+                -0.800648
+              ],
+              "grip": [
+                0.084327,
+                -0.780648
+              ]
+            },
+            "follow": {
+              "file": "assets/fx/custom/xs16-follow.webp",
+              "width": 0.622366,
+              "height": 0.996759,
+              "left": -0.412188,
+              "tip": [
+                0.116175,
+                -0.581848
+              ],
+              "grip": [
+                0.066175,
+                -0.561848
+              ]
+            }
+          },
+          "idle": "assets/fx/custom/xs16-idle.webp",
+          "tip": [
+            0.990591,
+            0.371245
+          ],
+          "materialFile": "assets/fx/custom/xs16-atlas.webp",
+          "style": "xs200",
+          "cardId": "xs200",
+          "normal": false,
+          "ultimate": false,
+          "route": "mute",
+          "releaseMs": 279,
+          "hitTimes": [
+            693
+          ],
+          "recoveryMs": 521,
+          "mode": "simultaneous",
+          "sky": false,
+          "approach": "cast",
+          "stride": 0.032,
+          "pull": 0.061,
+          "tilt": -0.074,
+          "lift": 0.028,
+          "support": true,
+          "direction": "屈指勾紧朱弦，指腹截住未发的一拍。封声签追随战报，预判没有伤害。",
+          "sound": "xs200",
+          "line": "静，听断处！",
+          "optionalFollow": false,
+          "statusOnly": true,
+          "register": "formation16",
+          "mixed": false,
+          "force": 0,
+          "motion": {
+            "arc": 0.21,
+            "contact": 0.36,
+            "ink": "#17112c",
+            "shake": false
+          }
+        },
+        "legacyFile": "assets/fx/sequence-v2/skill-batch09.png",
+        "scope": "targets",
+        "layer": "both",
+        "playbackRate": 1,
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 279
+          },
+          {
+            "id": "hit-01",
+            "at": 693
+          },
+          {
+            "id": "recover-start",
+            "at": 783
+          },
+          {
+            "id": "recover-end",
+            "at": 1214
+          }
+        ],
+        "flight": {
+          "motif": "xs200",
+          "colors": [
+            "#a989ff",
+            "#ff687b"
+          ],
+          "releaseMs": 279,
+          "recoverMs": 783,
+          "hitMode": "simultaneous",
+          "targetMode": "self",
+          "targetCount": 1,
+          "support": true,
+          "subtitle": "屈指勾紧朱弦，指腹截住未发的一拍。封声签追随战报，预判没有伤害。",
+          "tuning": {
+            "chargeMs": 279,
+            "travelMs": 504,
+            "recoveryMs": 431,
+            "shake": 0,
+            "flash": 0,
+            "scale": 1,
+            "cutin": false,
+            "particleScale": 0.8
+          }
+        }
+      },
+      {
+        "cardId": "xs200",
+        "skillKey": "xs200-skill-2",
+        "skillName": "截尾",
+        "name": "许断声",
+        "palette": {
+          "primary": "#a989ff",
+          "accent": "#ff687b",
+          "tone": "#17112c",
+          "vignette": "#3A235C"
+        },
+        "variant": "default",
+        "defaultVariant": true,
+        "mode": "action",
+        "slug": "xs200-silence",
+        "hitTimes": [
+          1204
+        ],
+        "baseDuration": 2026,
+        "action": {
+          "cells": [
+            [
+              6,
+              6,
+              372,
+              233
+            ],
+            [
+              390,
+              6,
+              372,
+              208
+            ],
+            [
+              774,
+              6,
+              372,
+              225
+            ],
+            [
+              6,
+              390,
+              372,
+              268
+            ],
+            [
+              390,
+              390,
+              372,
+              253
+            ],
+            [
+              774,
+              390,
+              372,
+              302
+            ],
+            [
+              6,
+              774,
+              372,
+              341
+            ]
+          ],
+          "poses": {
+            "windup": {
+              "file": "assets/fx/custom/xs16-windup.webp",
+              "width": 0.724473,
+              "height": 0.996759,
+              "left": -0.396126,
+              "tip": [
+                0.208412,
+                -0.80389
+              ],
+              "grip": [
+                0.158412,
+                -0.78389
+              ]
+            },
+            "strike": {
+              "file": "assets/fx/custom/xs16-strike.webp",
+              "width": 0.823339,
+              "height": 0.996759,
+              "left": -0.565835,
+              "tip": [
+                0.134327,
+                -0.800648
+              ],
+              "grip": [
+                0.084327,
+                -0.780648
+              ]
+            },
+            "follow": {
+              "file": "assets/fx/custom/xs16-follow.webp",
+              "width": 0.622366,
+              "height": 0.996759,
+              "left": -0.412188,
+              "tip": [
+                0.116175,
+                -0.581848
+              ],
+              "grip": [
+                0.066175,
+                -0.561848
+              ]
+            }
+          },
+          "idle": "assets/fx/custom/xs16-idle.webp",
+          "tip": [
+            0.990591,
+            0.371245
+          ],
+          "materialFile": "assets/fx/custom/xs16-atlas.webp",
+          "style": "xs200",
+          "cardId": "xs200",
+          "normal": false,
+          "ultimate": true,
+          "route": "silence",
+          "releaseMs": 493,
+          "hitTimes": [
+            1204
+          ],
+          "recoveryMs": 822,
+          "mode": "simultaneous",
+          "sky": false,
+          "approach": "cast",
+          "stride": 0.032,
+          "pull": 0.061,
+          "tilt": -0.074,
+          "lift": 0.028,
+          "support": false,
+          "direction": "半张古琴从夜色中斜出，七弦被拉成细弓。翻腕切断的一瞬，断口同时扫过同列，弦头在空中反抽。",
+          "sound": "xs200",
+          "line": "静，听断处！",
+          "optionalFollow": false,
+          "statusOnly": false,
+          "mixed": false,
+          "voiceFile": "content/cards/xs200/assets/audio/xs16-ultimate.mp3",
+          "force": 1.02,
+          "motion": {
+            "arc": 0.05,
+            "contact": 0.46,
+            "ink": "#17112c",
+            "shake": false
+          }
+        },
+        "legacyFile": "assets/fx/sequence-v2/xs200-skill-2-batch09.png",
+        "scope": "targets",
+        "layer": "both",
+        "playbackRate": 1,
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 493
+          },
+          {
+            "id": "hit-01",
+            "at": 1204
+          },
+          {
+            "id": "recover-start",
+            "at": 1294
+          },
+          {
+            "id": "recover-end",
+            "at": 2026
+          }
+        ],
+        "flight": {
+          "motif": "xs200",
+          "colors": [
+            "#a989ff",
+            "#ff687b"
+          ],
+          "releaseMs": 493,
+          "recoverMs": 1294,
+          "hitMode": "simultaneous",
+          "targetMode": "column",
+          "targetCount": 2,
+          "support": false,
+          "subtitle": "半张古琴从夜色中斜出，七弦被拉成细弓。翻腕切断的一瞬，断口同时扫过同列，弦头在空中反抽。",
+          "tuning": {
+            "chargeMs": 493,
+            "travelMs": 801,
+            "recoveryMs": 732,
+            "shake": 0,
+            "flash": 0,
+            "scale": 1,
+            "cutin": false,
+            "particleScale": 0.8
+          }
+        }
+      }
+    ]
+  }
 }

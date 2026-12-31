@@ -8,45 +8,215 @@
       "skillName": "交锋",
       "variant": "default",
       "defaultVariant": true,
-      "mode": "sheet",
-      "slug": "xs079-skill-default",
-      "file": "assets/fx/sequence-v2/skill-batch10.png",
-      "columns": 6,
-      "rows": 4,
-      "frames": 24,
-      "mood": "fury",
-      "subPalette": "r5_plant_arrow_branch",
+      "mode": "action",
+      "slug": "xs079-skill-xs03",
       "palette": {
-        "primary": "#3DC97A",
-        "accent": "#FFF2A6",
-        "tone": "#112E1D",
-        "vignette": "#1F5C39"
+        "primary": "#ddaa3d",
+        "accent": "#d9ff97",
+        "tone": "#1b291b",
+        "vignette": "#1b291b"
       },
-      "env": {
-        "theme": "astral_jade",
-        "tone": "#112E1D",
-        "vignette": "#1F5C39",
-        "rim": "#70E8A4",
-        "accent": "#FFF2A6",
-        "intensity": 0.85,
-        "motes": 24,
-        "groundPool": true,
-        "shatterOnUlt": false,
-        "hitStopOnUlt": false
-      },
-      "baseDuration": 2420,
+      "baseDuration": 1195,
       "hitTimes": [
-        1200
+        514,
+        738
       ],
       "playbackRate": 1,
       "scope": "targets",
-      "sizeFactor": 0.72,
       "layer": "both",
       "blend": "normal",
+      "sizeFactor": 0.87,
       "anchor": {
         "x": 0.5,
-        "y": 0.72
-      }
+        "y": 0.5
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 239
+        },
+        {
+          "id": "hit-01",
+          "at": 514
+        },
+        {
+          "id": "hit-02",
+          "at": 738
+        },
+        {
+          "id": "recover-start",
+          "at": 828
+        },
+        {
+          "id": "recover-end",
+          "at": 1195
+        }
+      ],
+      "reconstructionBatch": "xs-fx-batch03",
+      "sourceFrames": [
+        "assets/fx/custom/xs03-plate.png",
+        "assets/fx/custom/xs03-figures.png"
+      ],
+      "action": {
+        "cardId": "xs079",
+        "style": "thorn",
+        "route": "riposte",
+        "normal": false,
+        "ultimate": false,
+        "releaseMs": 239,
+        "hitTimes": [
+          514,
+          738
+        ],
+        "recoveryMs": 457,
+        "stride": 0.098,
+        "lift": 0.072,
+        "force": 0.74,
+        "mode": "perTarget",
+        "direction": "首拍金槊贯列，第二拍收肘牵出逆向倒钩，残叶沿槊路折回",
+        "materialFile": "assets/fx/custom/xs03-materials.webp",
+        "ink": "#1b291b",
+        "poses": {
+          "windup": {
+            "file": "assets/battle/windup.webp",
+            "height": 0.95544,
+            "width": 0.69091,
+            "left": -0.37178,
+            "tip": [
+              0.26618,
+              -0.36072
+            ]
+          },
+          "strike": {
+            "file": "assets/battle/strike.webp",
+            "height": 0.95157,
+            "width": 1.19321,
+            "left": -0.41109,
+            "tip": [
+              0.7559,
+              -0.66973
+            ]
+          },
+          "follow": {
+            "file": "assets/battle/follow.webp",
+            "height": 0.96445,
+            "width": 0.62489,
+            "left": -0.32335,
+            "tip": [
+              0.27233,
+              -0.37095
+            ]
+          }
+        },
+        "cells": [
+          [
+            7,
+            7,
+            370,
+            157
+          ],
+          [
+            391,
+            7,
+            356,
+            370
+          ],
+          [
+            7,
+            391,
+            370,
+            168
+          ],
+          [
+            391,
+            391,
+            370,
+            309
+          ]
+        ],
+        "edges": [
+          [
+            0.1324,
+            0.9745,
+            0.9892,
+            0.4013
+          ],
+          [
+            0.6756,
+            0.9892,
+            0.9888,
+            0.3986
+          ],
+          [
+            0.5027,
+            0.9762,
+            0.9892,
+            0.244
+          ],
+          [
+            0.027,
+            0.9838,
+            0.9865,
+            0.0194
+          ]
+        ],
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 239
+          },
+          {
+            "id": "hit-01",
+            "at": 514
+          },
+          {
+            "id": "hit-02",
+            "at": 738
+          },
+          {
+            "id": "recover-start",
+            "at": 828
+          },
+          {
+            "id": "recover-end",
+            "at": 1195
+          }
+        ]
+      },
+      "flight": {
+        "motif": "thorn",
+        "colors": [
+          "#ddaa3d",
+          "#d9ff97"
+        ],
+        "hitMode": "perTarget",
+        "releaseMs": 239,
+        "recoverMs": 828,
+        "targetMode": "column",
+        "row": null,
+        "diagonal": false,
+        "support": false,
+        "subtitle": "首拍金槊贯列，第二拍收肘牵出逆向倒钩，残叶沿槊路折回",
+        "tuning": {
+          "chargeMs": 239,
+          "travelMs": 589,
+          "recoveryMs": 367,
+          "scale": 1,
+          "shake": 0,
+          "flash": 0.12,
+          "cutin": false,
+          "particleScale": 0.78
+        }
+      },
+      "legacyFile": "assets/fx/sequence-v2/skill-batch10.png"
     },
     {
       "name": "萧镞枝",
@@ -54,44 +224,419 @@
       "skillName": "追根",
       "variant": "default",
       "defaultVariant": true,
-      "mode": "sheet",
-      "slug": "xs079-ult-default",
-      "file": "assets/fx/sequence-v2/xs079-skill-2-batch10.png",
-      "columns": 8,
-      "rows": 8,
-      "frames": 64,
-      "mood": "rage",
-      "subPalette": "r5_plant_arrow_branch",
+      "mode": "action",
+      "slug": "xs079-ultimate-xs03",
       "palette": {
-        "primary": "#3DC97A",
-        "accent": "#FFF2A6",
-        "tone": "#112E1D",
-        "vignette": "#1F5C39"
+        "primary": "#ddaa3d",
+        "accent": "#d9ff97",
+        "tone": "#1b291b",
+        "vignette": "#1b291b"
       },
-      "env": {
-        "theme": "astral_jade",
-        "tone": "#112E1D",
-        "vignette": "#1F5C39",
-        "rim": "#70E8A4",
-        "accent": "#FFF2A6",
-        "intensity": 1.12,
-        "motes": 38,
-        "groundPool": true,
-        "shatterOnUlt": true,
-        "hitStopOnUlt": true
-      },
-      "baseDuration": 3540,
+      "baseDuration": 1533,
       "hitTimes": [
-        1820
+        661,
+        944
       ],
       "playbackRate": 1,
-      "scope": "shared",
-      "sizeFactor": 0.58,
+      "scope": "targets",
       "layer": "both",
       "blend": "normal",
+      "sizeFactor": 1,
       "anchor": {
         "x": 0.5,
-        "y": 0.72
+        "y": 0.5
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 318
+        },
+        {
+          "id": "hit-01",
+          "at": 661
+        },
+        {
+          "id": "hit-02",
+          "at": 944
+        },
+        {
+          "id": "recover-start",
+          "at": 1034
+        },
+        {
+          "id": "recover-end",
+          "at": 1533
+        }
+      ],
+      "reconstructionBatch": "xs-fx-batch03",
+      "sourceFrames": [
+        "assets/fx/custom/xs03-plate.png",
+        "assets/fx/custom/xs03-figures.png"
+      ],
+      "action": {
+        "cardId": "xs079",
+        "style": "thorn",
+        "route": "root",
+        "normal": false,
+        "ultimate": true,
+        "releaseMs": 318,
+        "hitTimes": [
+          661,
+          944
+        ],
+        "recoveryMs": 589,
+        "stride": 0.14,
+        "lift": 0.095,
+        "force": 1.03,
+        "mode": "perTarget",
+        "direction": "棘蔓贴地追入，首拍贯穿，第二拍根钩从背面向上翻扣",
+        "materialFile": "assets/fx/custom/xs03-materials.webp",
+        "ink": "#1b291b",
+        "poses": {
+          "windup": {
+            "file": "assets/battle/windup.webp",
+            "height": 0.95544,
+            "width": 0.69091,
+            "left": -0.37178,
+            "tip": [
+              0.26618,
+              -0.36072
+            ]
+          },
+          "strike": {
+            "file": "assets/battle/strike.webp",
+            "height": 0.95157,
+            "width": 1.19321,
+            "left": -0.41109,
+            "tip": [
+              0.7559,
+              -0.66973
+            ]
+          },
+          "follow": {
+            "file": "assets/battle/follow.webp",
+            "height": 0.96445,
+            "width": 0.62489,
+            "left": -0.32335,
+            "tip": [
+              0.27233,
+              -0.37095
+            ]
+          }
+        },
+        "cells": [
+          [
+            7,
+            7,
+            370,
+            157
+          ],
+          [
+            391,
+            7,
+            356,
+            370
+          ],
+          [
+            7,
+            391,
+            370,
+            168
+          ],
+          [
+            391,
+            391,
+            370,
+            309
+          ]
+        ],
+        "edges": [
+          [
+            0.1324,
+            0.9745,
+            0.9892,
+            0.4013
+          ],
+          [
+            0.6756,
+            0.9892,
+            0.9888,
+            0.3986
+          ],
+          [
+            0.5027,
+            0.9762,
+            0.9892,
+            0.244
+          ],
+          [
+            0.027,
+            0.9838,
+            0.9865,
+            0.0194
+          ]
+        ],
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 318
+          },
+          {
+            "id": "hit-01",
+            "at": 661
+          },
+          {
+            "id": "hit-02",
+            "at": 944
+          },
+          {
+            "id": "recover-start",
+            "at": 1034
+          },
+          {
+            "id": "recover-end",
+            "at": 1533
+          }
+        ]
+      },
+      "flight": {
+        "motif": "thorn",
+        "colors": [
+          "#ddaa3d",
+          "#d9ff97"
+        ],
+        "hitMode": "perTarget",
+        "releaseMs": 318,
+        "recoverMs": 1034,
+        "targetMode": "column",
+        "row": null,
+        "diagonal": false,
+        "support": false,
+        "subtitle": "棘蔓贴地追入，首拍贯穿，第二拍根钩从背面向上翻扣",
+        "tuning": {
+          "chargeMs": 318,
+          "travelMs": 716,
+          "recoveryMs": 499,
+          "scale": 1,
+          "shake": 0,
+          "flash": 0.12,
+          "cutin": false,
+          "particleScale": 0.78
+        }
+      },
+      "legacyFile": "assets/fx/sequence-v2/xs079-skill-2-batch10.png"
+    },
+    {
+      "name": "萧镞枝",
+      "skillKey": "normal",
+      "skillName": "萧镞枝·普攻",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "action",
+      "slug": "xs079-normal-xs03",
+      "palette": {
+        "primary": "#ddaa3d",
+        "accent": "#d9ff97",
+        "tone": "#1b291b",
+        "vignette": "#1b291b"
+      },
+      "baseDuration": 799,
+      "hitTimes": [
+        412
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "layer": "both",
+      "blend": "normal",
+      "sizeFactor": 0.64,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 172
+        },
+        {
+          "id": "hit-01",
+          "at": 412
+        },
+        {
+          "id": "recover-start",
+          "at": 502
+        },
+        {
+          "id": "recover-end",
+          "at": 799
+        }
+      ],
+      "reconstructionBatch": "xs-fx-batch03",
+      "sourceFrames": [
+        "assets/fx/custom/xs03-plate.png",
+        "assets/fx/custom/xs03-figures.png"
+      ],
+      "action": {
+        "cardId": "xs079",
+        "style": "thorn",
+        "route": "stab",
+        "normal": true,
+        "ultimate": false,
+        "releaseMs": 172,
+        "hitTimes": [
+          412
+        ],
+        "recoveryMs": 387,
+        "stride": 0.052,
+        "lift": 0.04,
+        "force": 0.42,
+        "mode": "simultaneous",
+        "direction": "进步短刺，槊锋擦过，飞叶反旋",
+        "materialFile": "assets/fx/custom/xs03-materials.webp",
+        "ink": "#1b291b",
+        "poses": {
+          "windup": {
+            "file": "assets/battle/windup.webp",
+            "height": 0.95544,
+            "width": 0.69091,
+            "left": -0.37178,
+            "tip": [
+              0.26618,
+              -0.36072
+            ]
+          },
+          "strike": {
+            "file": "assets/battle/strike.webp",
+            "height": 0.95157,
+            "width": 1.19321,
+            "left": -0.41109,
+            "tip": [
+              0.7559,
+              -0.66973
+            ]
+          },
+          "follow": {
+            "file": "assets/battle/follow.webp",
+            "height": 0.96445,
+            "width": 0.62489,
+            "left": -0.32335,
+            "tip": [
+              0.27233,
+              -0.37095
+            ]
+          }
+        },
+        "cells": [
+          [
+            7,
+            7,
+            370,
+            157
+          ],
+          [
+            391,
+            7,
+            356,
+            370
+          ],
+          [
+            7,
+            391,
+            370,
+            168
+          ],
+          [
+            391,
+            391,
+            370,
+            309
+          ]
+        ],
+        "edges": [
+          [
+            0.1324,
+            0.9745,
+            0.9892,
+            0.4013
+          ],
+          [
+            0.6756,
+            0.9892,
+            0.9888,
+            0.3986
+          ],
+          [
+            0.5027,
+            0.9762,
+            0.9892,
+            0.244
+          ],
+          [
+            0.027,
+            0.9838,
+            0.9865,
+            0.0194
+          ]
+        ],
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 172
+          },
+          {
+            "id": "hit-01",
+            "at": 412
+          },
+          {
+            "id": "recover-start",
+            "at": 502
+          },
+          {
+            "id": "recover-end",
+            "at": 799
+          }
+        ]
+      },
+      "flight": {
+        "motif": "thorn",
+        "colors": [
+          "#ddaa3d",
+          "#d9ff97"
+        ],
+        "hitMode": "simultaneous",
+        "releaseMs": 172,
+        "recoverMs": 502,
+        "targetMode": "enemy",
+        "row": null,
+        "diagonal": false,
+        "support": false,
+        "subtitle": "进步短刺，槊锋擦过，飞叶反旋",
+        "tuning": {
+          "chargeMs": 172,
+          "travelMs": 330,
+          "recoveryMs": 297,
+          "scale": 1,
+          "shake": 0,
+          "flash": 0.12,
+          "cutin": false,
+          "particleScale": 0.78
+        }
       }
     }
   ]

@@ -45,8 +45,14 @@ function fleetRankFaces(cards, detail = false) {
 
 function fleetBountyRows(view) {
   const day = view.board_day || view.board[0]?.day;
-  const mine = view.board.find(entry => String(entry.user_id) === String(Store.authUserId ?? Store.profile?.user_id));
-  const rows = view.board.map(entry => `<li class="rank-bounty-row${entry.user_id === Store.authUserId ? ' rank-mine' : ''}"><span class="rank-medal" data-medal="${entry.rank <= 3 ? entry.rank : 0}">${rankingNumber(entry.rank)}</span><span class="rank-player"><span><b>${esc(entry.name)}</b><small>${entry.user_id === Store.authUserId ? '我 · ' : ''}第 ${rankingNumber(entry.round)} 轮</small></span></span><strong class="rank-score">第 ${rankingNumber(entry.rank)} 名</strong><span>${entry.status === 'champion' ? '本届冠军' : '名次已锁定'}</span></li>`).join('');
+  const user = Store.authUserId ?? Store.profile?.user_id;
+  const mine = view.board.find(entry => user != null && String(entry.user_id) === String(user));
+  const rows = view.board.map(entry => `<li class="rank-bounty-row${entry === mine ? ' rank-mine' : ''}">
+    <span class="rank-medal" data-medal="${entry.rank <= 3 ? entry.rank : 0}">${rankingNumber(entry.rank)}</span>
+    <span class="rank-player">${typeof bountyCaptainArt === 'function' ? bountyCaptainArt(entry.user_id, entry.name) : ''}
+      <span><b>${esc(entry.name)}</b><small>${entry === mine ? '我 · ' : ''}第 ${rankingNumber(entry.round)} 轮</small></span></span>
+    <strong class="rank-score">第 ${rankingNumber(entry.rank)} 名</strong>
+    <span>${entry.status === 'champion' ? '本届冠军' : '名次已锁定'}</span></li>`).join('');
   return `<p class="rank-rule">${day ? `${esc(day)} · ` : ''}${fleetRankKinds.arena[3]} 展示前 100 条记录。</p><div class="rank-columns"><span>名次</span><span>船长</span><span>赛事名次</span><span>状态</span></div><div class="rank-scroll" tabindex="0" aria-label="赏金排行榜名单">${rows ? `<ol class="fleet-list rank-list">${rows}</ol>` : '<div class="rank-empty"><b>首届比赛结束后公布榜单</b></div>'}</div><footer class="fleet-standing rank-standing"><span>我的榜单名次</span><b>${mine ? `第 ${rankingNumber(mine.rank)} 名` : '未列入榜单'}</b><span>${esc(mine?.name || '')}</span><button type="button" data-rank-action="retry">刷新榜单</button></footer>`;
 }
 

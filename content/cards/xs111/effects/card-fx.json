@@ -94,5 +94,165 @@
         "y": 0.72
       }
     }
-  ]
+  ],
+  "batch08": {
+    "mode": "fxReview=08&legacy08=1",
+    "script": "fx/batch08-action.js",
+    "art": {
+      "cells": [
+        [
+          6,
+          6,
+          354,
+          372
+        ],
+        [
+          390,
+          6,
+          372,
+          244
+        ],
+        [
+          774,
+          6,
+          372,
+          326
+        ],
+        [
+          6,
+          390,
+          372,
+          353
+        ],
+        [
+          390,
+          390,
+          372,
+          313
+        ],
+        [
+          774,
+          390,
+          372,
+          306
+        ],
+        [
+          6,
+          774,
+          372,
+          357
+        ]
+      ],
+      "tip": [
+        0.987288,
+        0.185484
+      ],
+      "materialFile": "assets/fx/custom/xs08-atlas.webp",
+      "poses": {
+        "windup": {
+          "file": "assets/fx/custom/xs08-windup.webp",
+          "width": 0.459499,
+          "height": 1.04,
+          "left": -0.22975,
+          "tip": [
+            0.176141,
+            -0.528424
+          ],
+          "grip": [
+            0.126141,
+            -0.508424
+          ]
+        },
+        "strike": {
+          "file": "assets/fx/custom/xs08-strike.webp",
+          "width": 0.488601,
+          "height": 1.026215,
+          "left": -0.260015,
+          "tip": [
+            0.174977,
+            -0.542209
+          ],
+          "grip": [
+            0.124977,
+            -0.522209
+          ]
+        },
+        "follow": {
+          "file": "assets/fx/custom/xs08-follow.webp",
+          "width": 0.444183,
+          "height": 1.04,
+          "left": -0.220989,
+          "tip": [
+            0.172649,
+            -0.825567
+          ],
+          "grip": [
+            0.122649,
+            -0.805567
+          ]
+        }
+      }
+    },
+    "actions": [
+      {
+        "key": "normal",
+        "skillName": "曲补春·普攻",
+        "route": "shuttle",
+        "style": "dollWing",
+        "direction": "手指一挑，飞梭掠出。",
+        "releaseMs": 166,
+        "hitTimes": [
+          435
+        ],
+        "optionalFollow": false,
+        "baseDuration": 775,
+        "materialFile": "assets/fx/custom/xs08-atlas.webp",
+        "target": "enemy",
+        "rule": "one m100",
+        "label": "常规单体"
+      },
+      {
+        "key": "skill",
+        "skillName": "补构",
+        "route": "suture",
+        "style": "dollWing",
+        "direction": "丝线牵动羽针，缝合一人的裂隙。",
+        "releaseMs": 276,
+        "hitTimes": [
+          671
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1167,
+        "materialFile": "assets/fx/custom/xs08-atlas.webp",
+        "target": "ally",
+        "rule": "patient heal185 shield120",
+        "label": "我方最残召唤物"
+      },
+      {
+        "key": "xs111-skill-2",
+        "skillName": "领偶",
+        "route": "flock",
+        "style": "dollWing",
+        "direction": "托起机关鹤，分队滑翔，翼片在队友两侧制动护持。",
+        "releaseMs": 370,
+        "hitTimes": [
+          1020
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1641,
+        "materialFile": "assets/fx/custom/xs08-atlas.webp",
+        "target": "team",
+        "rule": "team heal165 shield115 inspire",
+        "label": "一只已消失的己方普通召唤物"
+      }
+    ]
+  },
+  "zenith08": {
+    "mode": "fxReview=08",
+    "config": "zenith08.json",
+    "art": "zenith-art.json",
+    "script": "fx/zenith08.js",
+    "prompts": "prompts.md",
+    "qa": "qa.md"
+  }
 }

@@ -94,5 +94,167 @@
         "y": 0.72
       }
     }
-  ]
+  ],
+  "batch10": {
+    "mode": "fxReview=10",
+    "script": "fx/batch10-action.js",
+    "art": {
+      "cells": [
+        [
+          6,
+          6,
+          372,
+          220
+        ],
+        [
+          390,
+          6,
+          372,
+          107
+        ],
+        [
+          774,
+          6,
+          372,
+          283
+        ],
+        [
+          6,
+          390,
+          361,
+          372
+        ],
+        [
+          390,
+          390,
+          372,
+          318
+        ],
+        [
+          774,
+          390,
+          372,
+          337
+        ],
+        [
+          6,
+          774,
+          372,
+          358
+        ]
+      ],
+      "tip": [
+        0.99328,
+        0.545455
+      ],
+      "materialFile": "assets/fx/custom/xs10-atlas.webp",
+      "poses": {
+        "windup": {
+          "file": "assets/fx/custom/xs10-windup.webp",
+          "width": 0.637052,
+          "height": 0.930199,
+          "left": -0.39404,
+          "tip": [
+            0.183968,
+            -0.356335
+          ],
+          "grip": [
+            0.133968,
+            -0.336335
+          ]
+        },
+        "strike": {
+          "file": "assets/fx/custom/xs10-strike.webp",
+          "width": 0.607012,
+          "height": 0.939522,
+          "left": -0.371748,
+          "tip": [
+            0.177256,
+            -0.360478
+          ],
+          "grip": [
+            0.127256,
+            -0.340478
+          ]
+        },
+        "follow": {
+          "file": "assets/fx/custom/xs10-follow.webp",
+          "width": 0.63498,
+          "height": 1.04,
+          "left": -0.35012,
+          "tip": [
+            0.220637,
+            -0.376016
+          ],
+          "grip": [
+            0.170637,
+            -0.356016
+          ]
+        }
+      },
+      "idle": "assets/fx/custom/xs10-idle.webp"
+    },
+    "actions": [
+      {
+        "key": "normal",
+        "skillName": "闻共弦·普攻",
+        "route": "pluck",
+        "style": "xs244",
+        "direction": "拨片弹出一缕弦光，弦尾来回颤动。",
+        "releaseMs": 145,
+        "hitTimes": [
+          399
+        ],
+        "optionalFollow": false,
+        "baseDuration": 737,
+        "materialFile": "assets/fx/custom/xs10-atlas.webp",
+        "target": "enemy",
+        "diagonal": false,
+        "statusOnly": false,
+        "support": false,
+        "rule": "常规单体",
+        "label": "常规单体"
+      },
+      {
+        "key": "skill",
+        "skillName": "前弦开音",
+        "route": "harmonic",
+        "style": "xs244",
+        "direction": "余音上下分出两条泛音，弦刃会聚时振幅归零。",
+        "releaseMs": 278,
+        "hitTimes": [
+          679
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1170,
+        "materialFile": "assets/fx/custom/xs10-atlas.webp",
+        "target": "enemy",
+        "diagonal": false,
+        "statusOnly": false,
+        "support": false,
+        "rule": "敌方1人",
+        "label": "敌方1人"
+      },
+      {
+        "key": "xs244-skill-2",
+        "skillName": "三声合唱",
+        "route": "chorus",
+        "style": "xs244",
+        "direction": "三道金弦在星幕后张开，以不同频率振动，六个落点同拍合弦，紫色极光沿琴柱依次垂下。",
+        "releaseMs": 427,
+        "hitTimes": [
+          1135
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1912,
+        "materialFile": "assets/fx/custom/xs10-atlas.webp",
+        "target": "allEnemies",
+        "diagonal": false,
+        "statusOnly": false,
+        "support": false,
+        "rule": "敌方全体",
+        "label": "敌方全体"
+      }
+    ]
+  }
 }

@@ -40,6 +40,44 @@ func TestAlmanacCalendar(t *testing.T) {
 	}
 }
 
+func TestAlmanacStarPassMilestones(t *testing.T) {
+	now := time.Date(2027, 1, 31, 18, 0, 0, 0, gameZone)
+	s := newGachaState(now)
+	require.NoError(t, normalizeGachaProgression(s, now, DefaultGachaProgressionConfig()))
+	require.NoError(t, syncGachaMailbox(s))
+	require.NoError(t, syncAlmanac(s, now))
+	a := s.Almanac
+	a.XP = 6000
+	free, _ := a.pending()
+	require.Zero(t, free["gold_pouch"])
+	require.Zero(t, free["curio_choice_chest_apocalypse"])
+	s.Mailbox.Redeemed[gachaStarPassMarker] = true
+	syncAlmanacAccess(s)
+	rows := a.rewards()
+	require.Equal(t, 30000, rows[0][0]["gold"]+rows[0][1]["gold"])
+	require.Equal(t, almanacLoot{"gold": 2000}, rows[0][2])
+	for _, level := range []int{25, 45} {
+		require.Equal(t, almanacLoot{"permits": 20, "gold": 20000, "season_s_choice": 1, "gold_pouch": 1}, rows[level-1][1])
+	}
+	require.Equal(t, almanacLoot{"curio_ticket": 20, "season_sr_choice": 1, "curio_choice_chest_red": 1, "curio_choice_chest_apocalypse": 1}, rows[34][1])
+
+	// A late unlock collects only the extra lanes. Unclaimed levels roll
+	// into one letter without repeating the already collected milestones.
+	a.Claimed[0], a.XP = 35, 3500
+	in := GachaActionIntent{Action: "almanac_claim", ItemID: &a.Month}
+	require.NoError(t, applyAlmanac(s, in, &GachaActionResult{}, now))
+	require.ErrorIs(t, applyAlmanac(s, in, &GachaActionResult{}, now), ErrGachaFunds)
+	for _, id := range []string{"gold_pouch", "curio_choice_chest_red", "curio_choice_chest_apocalypse"} {
+		require.Equal(t, 1, s.Mats[id], id)
+	}
+	a.XP = 6000
+	require.NoError(t, syncAlmanac(s, now.AddDate(0, 0, 1)))
+	require.Len(t, s.Mailbox.Messages, 1)
+	rest := s.Mailbox.Messages[0].Resources
+	require.Equal(t, 1, rest["gold_pouch"])
+	require.Equal(t, 1, rest["curio_choice_chest_apocalypse"])
+}
+
 func TestAlmanacDeliveryRetry(t *testing.T) {
 	now := time.Date(2027, 2, 28, 23, 59, 0, 0, gameZone)
 	s := newGachaState(now)

@@ -140,6 +140,31 @@
     } catch (_) {}
   }
 
+  // Contact accents from the Eclipse demo, routed through the game's audio switch.
+  function bellStrike(type, crit, big) {
+    if (!enabled || !unlocked) return;
+    const ac = ensureContext();
+    if (!ac || ac.state !== "running") return;
+    const deep = ["maul", "forge", "midnight", "verdict", "capsize", "totality", "anchor", "fist"].includes(type);
+    const gain = big ? .19 : .12;
+    tone(ac, "sine", deep ? 158 : 235, deep ? 37 : 62, deep ? .31 : .145, gain);
+    filteredNoise(ac, .078, "bandpass", 4800, 540, gain, 0, .7);
+    if (deep) {
+      filteredNoise(ac, .32, "lowpass", 1120, 75, .25, .01, .85);
+      tone(ac, "triangle", 97, 45, .29, .09, .045);
+    }
+    if (["claw", "hunt", "split", "shears", "redact", "nib", "scale"].includes(type)) {
+      filteredNoise(ac, .19, "highpass", 3800, 890, .08, .015, .6);
+      tone(ac, "triangle", 1580, 920, .16, .048, .01);
+    } else if (["ice", "capsize", "needle", "toll", "verdict", "midnight", "chord", "breaker", "grove"].includes(type)) {
+      const base = type === "ice" || type === "capsize" ? 1450 : type === "needle" ? 922 : 322;
+      [1, 1.52, 2.68].forEach((ratio, i) => tone(ac, "sine", base * ratio, base * ratio * .96, big ? .48 : .25, .06 / (1 + i), i * .023));
+    } else if (["forge", "bite", "scorch"].includes(type)) {
+      filteredNoise(ac, .35, "lowpass", 1950, 144, .17, .014, .64);
+    }
+    if (crit) tone(ac, "triangle", 1810, 730, .18, .065, .014);
+  }
+
   function setEnabled(flag) {
     enabled = Boolean(flag);
     if (enabled) unlock();
@@ -148,5 +173,5 @@
   function isEnabled() { return enabled; }
   function toggle() { return setEnabled(!enabled); }
 
-  root.BattleSFX = Object.freeze({ play, setEnabled, isEnabled, toggle, unlock });
+  root.BattleSFX = Object.freeze({ play, bellStrike, setEnabled, isEnabled, toggle, unlock });
 })(window);

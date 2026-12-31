@@ -161,6 +161,16 @@ func gemXPNeed(item gachaArtifactKey) int {
 	}
 	return int(math.Ceil(float64(gachaArtifactXPNeeded(item.Level))*m - 1e-9))
 }
+// Top-quality percentage lines gain 1.5 steps per rank after 15 and
+// another two steps at 20, 25, ..., 60. Frozen versions keep their old curve.
+func equipmentRankSteps(rank int, top, legacy bool) float64 {
+	steps := float64(rank - 1)
+	if !top || legacy || rank <= 15 {
+		return steps
+	}
+	return steps + float64(rank-15)*.5 + 2*float64((rank-15)/5)
+}
+
 func gemRankCost(item gachaArtifactKey) int {
 	if item.Rank < 1 || item.Rank >= 60 {
 		return 0
@@ -329,7 +339,7 @@ func gemItemBonus(item gachaArtifactKey) (gachaGemBonus, gachaGemBonus) {
 	return gemItemBonusFor(item, false)
 }
 
-func gemItemBonusFor(item gachaArtifactKey, previous bool) (gachaGemBonus, gachaGemBonus) {
+func gemItemBonusFor(item gachaArtifactKey, previous bool, previousRank ...bool) (gachaGemBonus, gachaGemBonus) {
 	flat, bonus := gachaGemBonus{}, gachaGemBonus{}
 	if item.Gem == nil {
 		return flat, bonus
@@ -342,7 +352,7 @@ func gemItemBonusFor(item gachaArtifactKey, previous bool) (gachaGemBonus, gacha
 	for stat, scale := range f.Flat {
 		flat[stat] = gemFixedStat(q, gemQualityIndex(item.Quality), item.Level, item.Rank, stat, scale) + math.Floor(float64(item.Gem.Legacy)*scale/4)
 	}
-	budget := q.Budget + float64(item.Rank-1)*q.RankBudget
+	budget := q.Budget + equipmentRankSteps(item.Rank, item.Quality == "stellar", previous || len(previousRank) > 0 && previousRank[0])*q.RankBudget
 	if f.Core {
 		budget *= 1.4
 	}
@@ -403,7 +413,7 @@ func gemEquippedBonus(own *GachaOwnedGirl, growth ...float64) (gachaGemBonus, ga
 		if !ok || item.Gem == nil {
 			continue
 		}
-		f, b := gemItemBonusFor(item, own.previousEquipmentGrowth)
+		f, b := gemItemBonusFor(item, own.previousEquipmentGrowth, own.previousRankGrowth)
 		flat.add(f, factor)
 		bonus.add(gachaStarBonus(b, factor), 1)
 		families[item.Family]++

@@ -94,5 +94,167 @@
         "y": 0.72
       }
     }
-  ]
+  ],
+  "batch09": {
+    "mode": "fxReview=09",
+    "script": "fx/batch09-action.js",
+    "art": {
+      "cells": [
+        [
+          6,
+          6,
+          372,
+          176
+        ],
+        [
+          390,
+          6,
+          372,
+          92
+        ],
+        [
+          774,
+          6,
+          372,
+          259
+        ],
+        [
+          6,
+          390,
+          208,
+          259
+        ],
+        [
+          390,
+          390,
+          372,
+          242
+        ],
+        [
+          774,
+          390,
+          372,
+          309
+        ],
+        [
+          6,
+          774,
+          372,
+          372
+        ]
+      ],
+      "tip": [
+        0.982527,
+        0.585227
+      ],
+      "materialFile": "assets/fx/custom/xs09-atlas.webp",
+      "poses": {
+        "windup": {
+          "file": "assets/fx/custom/xs09-windup.webp",
+          "width": 0.77467,
+          "height": 1.021048,
+          "left": -0.276038,
+          "tip": [
+            0.339907,
+            -0.473804
+          ],
+          "grip": [
+            0.289907,
+            -0.453804
+          ]
+        },
+        "strike": {
+          "file": "assets/fx/custom/xs09-strike.webp",
+          "width": 0.864692,
+          "height": 1.04,
+          "left": -0.330431,
+          "tip": [
+            0.44187,
+            -0.490387
+          ],
+          "grip": [
+            0.39187,
+            -0.470387
+          ]
+        },
+        "follow": {
+          "file": "assets/fx/custom/xs09-follow.webp",
+          "width": 0.928656,
+          "height": 0.985513,
+          "left": -0.559847,
+          "tip": [
+            0.115324,
+            -0.343508
+          ],
+          "grip": [
+            0.065324,
+            -0.323508
+          ]
+        }
+      },
+      "idle": "assets/fx/custom/xs09-idle.webp"
+    },
+    "actions": [
+      {
+        "key": "normal",
+        "skillName": "步逢蒲·普攻",
+        "route": "thread",
+        "style": "xs131",
+        "direction": "薄刃以短促挑步刻出冰线。",
+        "releaseMs": 146,
+        "hitTimes": [
+          402
+        ],
+        "optionalFollow": false,
+        "baseDuration": 743,
+        "materialFile": "assets/fx/custom/xs09-atlas.webp",
+        "target": "enemy",
+        "diagonal": false,
+        "statusOnly": false,
+        "support": false,
+        "rule": "one p100",
+        "label": "常规单体"
+      },
+      {
+        "key": "skill",
+        "skillName": "轻开线",
+        "route": "crossThread",
+        "style": "xs131",
+        "direction": "轻刀擦过同列，在地面留下一道冰蓝刻痕。",
+        "releaseMs": 266,
+        "hitTimes": [
+          677
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1168,
+        "materialFile": "assets/fx/custom/xs09-atlas.webp",
+        "target": "column",
+        "diagonal": false,
+        "statusOnly": false,
+        "support": false,
+        "rule": "col p260 armor",
+        "label": "敌方一列"
+      },
+      {
+        "key": "xs131-skill-2",
+        "skillName": "重走旧线",
+        "route": "openLine",
+        "style": "xs131",
+        "direction": "冷刃贴地先划旧路，重刀循线掀起冰层，暗红火心从底下透出。",
+        "releaseMs": 388,
+        "hitTimes": [
+          1052
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1767,
+        "materialFile": "assets/fx/custom/xs09-atlas.webp",
+        "target": "column",
+        "diagonal": false,
+        "statusOnly": false,
+        "support": false,
+        "rule": "col p340",
+        "label": "敌方一列"
+      }
+    ]
+  }
 }

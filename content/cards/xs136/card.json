@@ -796,6 +796,6 @@
   "sources": [
     "summon"
   ],
-  "matBonus": 0,
-  "dupGain": 25
+  "dupGain": 25,
+  "matBonus": 0
 }

@@ -49,5 +49,83 @@
     "assets/fx/custom/skill-impact.png",
     "assets/fx/custom/ult-impact.png"
   ],
-  "status": "in_progress"
+  "status": "in_progress",
+  "batch09": {
+    "group": "机制代表",
+    "cardId": "xs103",
+    "name": "衡见素",
+    "element": "steel",
+    "role": "tank",
+    "rarity": "S",
+    "actions": [
+      {
+        "key": "normal",
+        "skillName": "衡见素·普攻",
+        "route": "sever",
+        "style": "xs103",
+        "direction": "回身抽刀，薄尺贴甲轻划。",
+        "releaseMs": 136,
+        "hitTimes": [
+          396
+        ],
+        "optionalFollow": false,
+        "baseDuration": 738,
+        "materialFile": "assets/fx/custom/xs09-atlas.webp",
+        "target": "enemy",
+        "diagonal": false,
+        "statusOnly": false,
+        "support": false,
+        "rule": "one p100",
+        "label": "常规单体"
+      },
+      {
+        "key": "skill",
+        "skillName": "裁身刃",
+        "route": "split",
+        "style": "xs103",
+        "direction": "切入甲缝，腕部下压，断线横向弹回。",
+        "releaseMs": 252,
+        "hitTimes": [
+          658
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1136,
+        "materialFile": "assets/fx/custom/xs09-atlas.webp",
+        "target": "enemy",
+        "diagonal": false,
+        "statusOnly": false,
+        "support": false,
+        "rule": "one p190 armor",
+        "label": "常规单体"
+      },
+      {
+        "key": "xs103-skill-2",
+        "skillName": "碎线",
+        "route": "guillotine",
+        "style": "xs103",
+        "direction": "尺刃垂在同列上空，加速下铡，压实后回跳一次，铆钉晚落。",
+        "releaseMs": 369,
+        "hitTimes": [
+          1006
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1687,
+        "materialFile": "assets/fx/custom/xs09-atlas.webp",
+        "target": "column",
+        "diagonal": false,
+        "statusOnly": false,
+        "support": false,
+        "rule": "col p250 bleedBonus",
+        "label": "敌方一列"
+      }
+    ],
+    "spoken": "碎线，落铡！",
+    "material": "iron",
+    "palette": {
+      "primary": "#85A3BA",
+      "accent": "#FFB5C2",
+      "tone": "#1B232B",
+      "vignette": "#3A4352"
+    }
+  }
 }

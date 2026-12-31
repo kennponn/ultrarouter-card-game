@@ -49,5 +49,81 @@
     "assets/fx/custom/skill-impact.png",
     "assets/fx/custom/ult-impact.png"
   ],
-  "status": "in_progress"
+  "status": "in_progress",
+  "batch11": {
+    "group": "回归覆盖",
+    "cardId": "xs050",
+    "name": "鄂细沙",
+    "element": "water",
+    "role": "caster",
+    "rarity": "SR",
+    "actions": [
+      {
+        "key": "normal",
+        "skillName": "鄂细沙·普攻",
+        "route": "grit",
+        "style": "xs050",
+        "direction": "一片砂水斜掠，重砂先落，水珠在上缘滚开。",
+        "releaseMs": 152,
+        "hitTimes": [
+          415
+        ],
+        "optionalFollow": false,
+        "baseDuration": 751,
+        "materialFile": "assets/fx/custom/xs11-atlas.webp",
+        "target": "enemy",
+        "statusOnly": false,
+        "support": false,
+        "rule": "one m100",
+        "label": "常规单体"
+      },
+      {
+        "key": "skill",
+        "skillName": "干刃",
+        "route": "shoal",
+        "style": "xs050",
+        "direction": "腕锋贴水削过同列，水刃先行，干沙追至刃背。",
+        "releaseMs": 251,
+        "hitTimes": [
+          667
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1156,
+        "materialFile": "assets/fx/custom/xs11-atlas.webp",
+        "target": "column",
+        "statusOnly": false,
+        "support": false,
+        "rule": "col m170 wound",
+        "label": "敌方一列"
+      },
+      {
+        "key": "xs050-skill-2",
+        "skillName": "地吞水",
+        "route": "sink",
+        "style": "xs050",
+        "direction": "前排河面骤退，深蓝浪壁向外倾，沙床在脚下内塌，残水沿崖口倒灌。",
+        "releaseMs": 396,
+        "hitTimes": [
+          1050
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1785,
+        "materialFile": "assets/fx/custom/xs11-atlas.webp",
+        "target": "row",
+        "row": "front",
+        "statusOnly": false,
+        "support": false,
+        "rule": "front m190 wound",
+        "label": "敌方前排"
+      }
+    ],
+    "spoken": "潮尽，地开！",
+    "material": "sand",
+    "palette": {
+      "primary": "#3ae0ef",
+      "accent": "#f4bb66",
+      "tone": "#071f3b",
+      "vignette": "#274E59"
+    }
+  }
 }

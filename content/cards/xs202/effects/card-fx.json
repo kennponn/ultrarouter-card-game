@@ -94,5 +94,603 @@
         "y": 0.72
       }
     }
-  ]
+  ],
+  "batch16": {
+    "preset": "xs-fx-batch16",
+    "runtime": "fx/batch16-action.js",
+    "entries": [
+      {
+        "cardId": "xs202",
+        "skillKey": "normal",
+        "skillName": "秦薪炉·普攻",
+        "name": "秦薪炉",
+        "palette": {
+          "primary": "#ff8535",
+          "accent": "#ffeb87",
+          "tone": "#351b34",
+          "vignette": "#4A442E"
+        },
+        "variant": "default",
+        "defaultVariant": true,
+        "mode": "action",
+        "slug": "xs202-coal",
+        "hitTimes": [
+          412
+        ],
+        "baseDuration": 743,
+        "action": {
+          "cells": [
+            [
+              6,
+              6,
+              372,
+              366
+            ],
+            [
+              390,
+              6,
+              342,
+              372
+            ],
+            [
+              774,
+              6,
+              365,
+              372
+            ],
+            [
+              6,
+              390,
+              372,
+              323
+            ],
+            [
+              390,
+              390,
+              372,
+              371
+            ],
+            [
+              774,
+              390,
+              372,
+              364
+            ],
+            [
+              6,
+              774,
+              372,
+              362
+            ]
+          ],
+          "poses": {
+            "windup": {
+              "file": "assets/fx/custom/xs16-windup.webp",
+              "width": 0.55178,
+              "height": 0.988673,
+              "left": -0.41322,
+              "tip": [
+                0.098107,
+                -0.606796
+              ],
+              "grip": [
+                0.048107,
+                -0.586796
+              ]
+            },
+            "strike": {
+              "file": "assets/fx/custom/xs16-strike.webp",
+              "width": 0.553398,
+              "height": 0.988673,
+              "left": -0.37754,
+              "tip": [
+                0.146731,
+                -0.703883
+              ],
+              "grip": [
+                0.096731,
+                -0.683883
+              ]
+            },
+            "follow": {
+              "file": "assets/fx/custom/xs16-follow.webp",
+              "width": 0.684466,
+              "height": 0.990291,
+              "left": -0.457006,
+              "tip": [
+                0.101246,
+                -0.759709
+              ],
+              "grip": [
+                0.051246,
+                -0.739709
+              ]
+            }
+          },
+          "idle": "assets/fx/custom/xs16-idle.webp",
+          "tip": [
+            0.985215,
+            0.288251
+          ],
+          "materialFile": "assets/fx/custom/xs16-atlas.webp",
+          "style": "xs202",
+          "cardId": "xs202",
+          "normal": true,
+          "ultimate": false,
+          "route": "coal",
+          "releaseMs": 152,
+          "hitTimes": [
+            412
+          ],
+          "recoveryMs": 331,
+          "mode": "simultaneous",
+          "sky": false,
+          "approach": "cast",
+          "stride": 0.032,
+          "pull": 0.088,
+          "tilt": -0.058,
+          "lift": 0.074,
+          "support": false,
+          "direction": "炉边一颗余炭被弹出，朝下坠落时才露出火芯。",
+          "sound": "xs202",
+          "line": "一炉，生春！",
+          "optionalFollow": false,
+          "statusOnly": false,
+          "mixed": false,
+          "force": 0.52,
+          "motion": {
+            "arc": 0.39,
+            "contact": 0.46,
+            "ink": "#351b34",
+            "shake": false
+          }
+        },
+        "legacyFile": "assets/fx/sequence-v2/skill-batch04.png",
+        "scope": "targets",
+        "layer": "both",
+        "playbackRate": 1,
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 152
+          },
+          {
+            "id": "hit-01",
+            "at": 412
+          },
+          {
+            "id": "recover-start",
+            "at": 502
+          },
+          {
+            "id": "recover-end",
+            "at": 743
+          }
+        ],
+        "flight": {
+          "motif": "xs202",
+          "colors": [
+            "#ff8535",
+            "#ffeb87"
+          ],
+          "releaseMs": 152,
+          "recoverMs": 502,
+          "hitMode": "simultaneous",
+          "targetMode": "enemy",
+          "targetCount": 1,
+          "support": false,
+          "subtitle": "炉边一颗余炭被弹出，朝下坠落时才露出火芯。",
+          "tuning": {
+            "chargeMs": 152,
+            "travelMs": 350,
+            "recoveryMs": 241,
+            "shake": 0,
+            "flash": 0,
+            "scale": 1,
+            "cutin": false,
+            "particleScale": 0.8
+          }
+        }
+      },
+      {
+        "cardId": "xs202",
+        "skillKey": "skill",
+        "skillName": "配两味",
+        "name": "秦薪炉",
+        "palette": {
+          "primary": "#ff8535",
+          "accent": "#ffeb87",
+          "tone": "#351b34",
+          "vignette": "#4A442E"
+        },
+        "variant": "default",
+        "defaultVariant": true,
+        "mode": "action",
+        "slug": "xs202-brew",
+        "hitTimes": [
+          758
+        ],
+        "baseDuration": 1264,
+        "action": {
+          "cells": [
+            [
+              6,
+              6,
+              372,
+              366
+            ],
+            [
+              390,
+              6,
+              342,
+              372
+            ],
+            [
+              774,
+              6,
+              365,
+              372
+            ],
+            [
+              6,
+              390,
+              372,
+              323
+            ],
+            [
+              390,
+              390,
+              372,
+              371
+            ],
+            [
+              774,
+              390,
+              372,
+              364
+            ],
+            [
+              6,
+              774,
+              372,
+              362
+            ]
+          ],
+          "poses": {
+            "windup": {
+              "file": "assets/fx/custom/xs16-windup.webp",
+              "width": 0.55178,
+              "height": 0.988673,
+              "left": -0.41322,
+              "tip": [
+                0.098107,
+                -0.606796
+              ],
+              "grip": [
+                0.048107,
+                -0.586796
+              ]
+            },
+            "strike": {
+              "file": "assets/fx/custom/xs16-strike.webp",
+              "width": 0.553398,
+              "height": 0.988673,
+              "left": -0.37754,
+              "tip": [
+                0.146731,
+                -0.703883
+              ],
+              "grip": [
+                0.096731,
+                -0.683883
+              ]
+            },
+            "follow": {
+              "file": "assets/fx/custom/xs16-follow.webp",
+              "width": 0.684466,
+              "height": 0.990291,
+              "left": -0.457006,
+              "tip": [
+                0.101246,
+                -0.759709
+              ],
+              "grip": [
+                0.051246,
+                -0.739709
+              ]
+            }
+          },
+          "idle": "assets/fx/custom/xs16-idle.webp",
+          "tip": [
+            0.985215,
+            0.288251
+          ],
+          "materialFile": "assets/fx/custom/xs16-atlas.webp",
+          "style": "xs202",
+          "cardId": "xs202",
+          "normal": false,
+          "ultimate": false,
+          "route": "brew",
+          "releaseMs": 291,
+          "hitTimes": [
+            758
+          ],
+          "recoveryMs": 506,
+          "mode": "simultaneous",
+          "sky": false,
+          "approach": "cast",
+          "stride": 0.032,
+          "pull": 0.088,
+          "tilt": -0.058,
+          "lift": 0.074,
+          "support": true,
+          "direction": "一叶托起一味，拂袖送出热流。双灰循敌方落点，叶灰和双叶循友方落点。",
+          "sound": "xs202",
+          "line": "一炉，生春！",
+          "optionalFollow": false,
+          "statusOnly": false,
+          "mixed": true,
+          "force": 0.7,
+          "motion": {
+            "arc": 0.54,
+            "contact": 0.36,
+            "ink": "#351b34",
+            "shake": false
+          }
+        },
+        "legacyFile": "assets/fx/sequence-v2/skill-batch04.png",
+        "scope": "targets",
+        "layer": "both",
+        "playbackRate": 1,
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 291
+          },
+          {
+            "id": "hit-01",
+            "at": 758
+          },
+          {
+            "id": "recover-start",
+            "at": 848
+          },
+          {
+            "id": "recover-end",
+            "at": 1264
+          }
+        ],
+        "flight": {
+          "motif": "xs202",
+          "colors": [
+            "#ff8535",
+            "#ffeb87"
+          ],
+          "releaseMs": 291,
+          "recoverMs": 848,
+          "hitMode": "simultaneous",
+          "targetMode": "ally",
+          "targetCount": 1,
+          "support": true,
+          "subtitle": "一叶托起一味，拂袖送出热流。双灰循敌方落点，叶灰和双叶循友方落点。",
+          "tuning": {
+            "chargeMs": 291,
+            "travelMs": 557,
+            "recoveryMs": 416,
+            "shake": 0,
+            "flash": 0,
+            "scale": 1,
+            "cutin": false,
+            "particleScale": 0.8
+          }
+        }
+      },
+      {
+        "cardId": "xs202",
+        "skillKey": "xs202-skill-2",
+        "skillName": "开炉",
+        "name": "秦薪炉",
+        "palette": {
+          "primary": "#ff8535",
+          "accent": "#ffeb87",
+          "tone": "#351b34",
+          "vignette": "#4A442E"
+        },
+        "variant": "default",
+        "defaultVariant": true,
+        "mode": "action",
+        "slug": "xs202-spring",
+        "hitTimes": [
+          1260
+        ],
+        "baseDuration": 2166,
+        "action": {
+          "cells": [
+            [
+              6,
+              6,
+              372,
+              366
+            ],
+            [
+              390,
+              6,
+              342,
+              372
+            ],
+            [
+              774,
+              6,
+              365,
+              372
+            ],
+            [
+              6,
+              390,
+              372,
+              323
+            ],
+            [
+              390,
+              390,
+              372,
+              371
+            ],
+            [
+              774,
+              390,
+              372,
+              364
+            ],
+            [
+              6,
+              774,
+              372,
+              362
+            ]
+          ],
+          "poses": {
+            "windup": {
+              "file": "assets/fx/custom/xs16-windup.webp",
+              "width": 0.55178,
+              "height": 0.988673,
+              "left": -0.41322,
+              "tip": [
+                0.098107,
+                -0.606796
+              ],
+              "grip": [
+                0.048107,
+                -0.586796
+              ]
+            },
+            "strike": {
+              "file": "assets/fx/custom/xs16-strike.webp",
+              "width": 0.553398,
+              "height": 0.988673,
+              "left": -0.37754,
+              "tip": [
+                0.146731,
+                -0.703883
+              ],
+              "grip": [
+                0.096731,
+                -0.683883
+              ]
+            },
+            "follow": {
+              "file": "assets/fx/custom/xs16-follow.webp",
+              "width": 0.684466,
+              "height": 0.990291,
+              "left": -0.457006,
+              "tip": [
+                0.101246,
+                -0.759709
+              ],
+              "grip": [
+                0.051246,
+                -0.739709
+              ]
+            }
+          },
+          "idle": "assets/fx/custom/xs16-idle.webp",
+          "tip": [
+            0.985215,
+            0.288251
+          ],
+          "materialFile": "assets/fx/custom/xs16-atlas.webp",
+          "style": "xs202",
+          "cardId": "xs202",
+          "normal": false,
+          "ultimate": true,
+          "route": "spring",
+          "releaseMs": 491,
+          "hitTimes": [
+            1260
+          ],
+          "recoveryMs": 906,
+          "mode": "simultaneous",
+          "sky": false,
+          "approach": "cast",
+          "stride": 0.032,
+          "pull": 0.088,
+          "tilt": -0.058,
+          "lift": 0.074,
+          "support": true,
+          "direction": "丹炉在队列中央坐稳，盖缝漏出第一缕天光。金焰托起药叶，热流分岔，六盏暖色在同一拍落稳。",
+          "sound": "xs202",
+          "line": "一炉，生春！",
+          "optionalFollow": false,
+          "statusOnly": false,
+          "mixed": false,
+          "voiceFile": "content/cards/xs202/assets/audio/xs16-ultimate.mp3",
+          "force": 0,
+          "motion": {
+            "arc": 0.63,
+            "contact": 0.36,
+            "ink": "#351b34",
+            "shake": false
+          }
+        },
+        "legacyFile": "assets/fx/sequence-v2/xs202-skill-2-batch04.png",
+        "scope": "targets",
+        "layer": "both",
+        "playbackRate": 1,
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 491
+          },
+          {
+            "id": "hit-01",
+            "at": 1260
+          },
+          {
+            "id": "recover-start",
+            "at": 1350
+          },
+          {
+            "id": "recover-end",
+            "at": 2166
+          }
+        ],
+        "flight": {
+          "motif": "xs202",
+          "colors": [
+            "#ff8535",
+            "#ffeb87"
+          ],
+          "releaseMs": 491,
+          "recoverMs": 1350,
+          "hitMode": "simultaneous",
+          "targetMode": "team",
+          "targetCount": 6,
+          "support": true,
+          "subtitle": "丹炉在队列中央坐稳，盖缝漏出第一缕天光。金焰托起药叶，热流分岔，六盏暖色在同一拍落稳。",
+          "tuning": {
+            "chargeMs": 491,
+            "travelMs": 859,
+            "recoveryMs": 816,
+            "shake": 0,
+            "flash": 0,
+            "scale": 1,
+            "cutin": false,
+            "particleScale": 0.8
+          }
+        }
+      }
+    ]
+  }
 }

@@ -94,5 +94,165 @@
         "y": 0.72
       }
     }
-  ]
+  ],
+  "batch12": {
+    "mode": "fxReview=12",
+    "script": "fx/batch12-action.js",
+    "art": {
+      "cells": [
+        [
+          6,
+          6,
+          372,
+          194
+        ],
+        [
+          390,
+          6,
+          372,
+          272
+        ],
+        [
+          774,
+          6,
+          372,
+          221
+        ],
+        [
+          6,
+          390,
+          372,
+          213
+        ],
+        [
+          390,
+          390,
+          372,
+          208
+        ],
+        [
+          774,
+          390,
+          372,
+          318
+        ],
+        [
+          6,
+          774,
+          372,
+          296
+        ]
+      ],
+      "poses": {
+        "windup": {
+          "file": "assets/fx/custom/xs12-windup.webp",
+          "width": 0.437623,
+          "height": 0.940533,
+          "left": -0.282099,
+          "tip": [
+            0.126962,
+            -0.316231
+          ],
+          "grip": [
+            0.076962,
+            -0.296231
+          ]
+        },
+        "strike": {
+          "file": "assets/fx/custom/xs12-strike.webp",
+          "width": 0.829342,
+          "height": 0.880347,
+          "left": -0.559648,
+          "tip": [
+            0.212569,
+            -0.70591
+          ],
+          "grip": [
+            0.162569,
+            -0.68591
+          ]
+        },
+        "follow": {
+          "file": "assets/fx/custom/xs12-follow.webp",
+          "width": 0.491688,
+          "height": 1.008879,
+          "left": -0.261105,
+          "tip": [
+            0.180599,
+            -0.564116
+          ],
+          "grip": [
+            0.130599,
+            -0.544116
+          ]
+        }
+      },
+      "idle": "assets/fx/custom/xs12-idle.webp",
+      "tip": [
+        0.990591,
+        0.149485
+      ],
+      "materialFile": "assets/fx/custom/xs12-atlas.webp"
+    },
+    "actions": [
+      {
+        "key": "normal",
+        "skillName": "舒皂白·普攻",
+        "route": "spray",
+        "style": "xs107",
+        "direction": "翻掌掀出一滴带矿砂的重水，贴地弹起。",
+        "releaseMs": 153,
+        "hitTimes": [
+          399
+        ],
+        "optionalFollow": false,
+        "baseDuration": 743,
+        "materialFile": "assets/fx/custom/xs12-atlas.webp",
+        "target": "enemy",
+        "statusOnly": false,
+        "support": false,
+        "rule": "one m100",
+        "label": "常规单体"
+      },
+      {
+        "key": "skill",
+        "skillName": "洗力",
+        "route": "sluiceRun",
+        "style": "xs107",
+        "direction": "两掌在低处划开，三道水膜贴着前排脚踝犁过，金砂沉到浪底。",
+        "releaseMs": 262,
+        "hitTimes": [
+          684
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1156,
+        "materialFile": "assets/fx/custom/xs12-atlas.webp",
+        "target": "row",
+        "row": "front",
+        "statusOnly": false,
+        "support": false,
+        "rule": "front m110 weaken",
+        "label": "敌方前排"
+      },
+      {
+        "key": "xs107-skill-2",
+        "skillName": "金滑",
+        "route": "undertow",
+        "style": "xs107",
+        "direction": "矿沟裂成两岸，暗流没入地底再折返，水楔斜挑一人。水先跌散，金砂贴着沟底滚远。",
+        "releaseMs": 365,
+        "hitTimes": [
+          962
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1690,
+        "materialFile": "assets/fx/custom/xs12-atlas.webp",
+        "target": "enemy",
+        "statusOnly": false,
+        "support": false,
+        "rule": "highAtk m180 weaken",
+        "label": "当前物攻最高敌人"
+      }
+    ]
+  }
 }

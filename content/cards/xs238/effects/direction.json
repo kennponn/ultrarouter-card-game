@@ -48,5 +48,122 @@
     "assets/fx/custom/skill-impact.png",
     "assets/fx/custom/ult-impact.png"
   ],
-  "status": "in_progress"
+  "status": "in_progress",
+  "batch16": {
+    "title": "XS 第十六批 · 万象惊蛰",
+    "palette": {
+      "primary": "#e1a744",
+      "accent": "#86e3ff",
+      "tone": "#202039",
+      "vignette": "#423078"
+    },
+    "element": "star",
+    "role": "tank",
+    "rarity": "SSR",
+    "source": "assets/fx/custom/xs16-poses.png",
+    "material": "assets/fx/custom/xs16-plate.png",
+    "prompt": "xs16-prompts.md",
+    "voice": "content/cards/xs238/assets/audio/xs16-ultimate.mp3",
+    "staging": "右向标准直立，脚底居中，敌方整组水平镜像。接触只随实际战报。禁止添加光球、整屏白闪和虚构伤害。",
+    "actions": [
+      {
+        "key": "normal",
+        "skillName": "乔反律·普攻",
+        "route": "knock",
+        "direction": "铜杵先缓后急，撞上时腕骨向后让了半分。",
+        "targetMode": "enemy",
+        "releaseMs": 146,
+        "hitTimes": [
+          378
+        ],
+        "baseDuration": 728,
+        "observed": [
+          {
+            "count": 6,
+            "targets": [
+              "e1"
+            ]
+          },
+          {
+            "count": 3,
+            "targets": [
+              "e1"
+            ]
+          },
+          {
+            "count": 1,
+            "targets": [
+              "e0"
+            ]
+          }
+        ],
+        "description": "对一名敌人造成100%物攻伤害，获得35怒气。"
+      },
+      {
+        "key": "skill",
+        "skillName": "立反律",
+        "route": "edict",
+        "direction": "横臂敲钟，肩上浮起铜色护沿，反噬印交给状态层。",
+        "targetMode": "self",
+        "releaseMs": 292,
+        "hitTimes": [
+          745
+        ],
+        "baseDuration": 1292,
+        "observed": [
+          {
+            "count": 6,
+            "targets": [
+              "a1"
+            ]
+          },
+          {
+            "count": 3,
+            "targets": [
+              "a1"
+            ]
+          },
+          {
+            "count": 1,
+            "targets": [
+              "a1"
+            ]
+          }
+        ],
+        "description": "本人②时给1名敌人附反噬印2轮，并给自身最大生命12%的盾2轮。同队每名敌人1印；只针对技能中明确使用特攻的主动效果。"
+      },
+      {
+        "key": "xs238-skill-2",
+        "skillName": "回声裁定",
+        "route": "verdict",
+        "direction": "高架编钟依次摆起，撞杵划过最低点。主钟反向摆回，回声只在尚有反噬印的敌人身上合相。",
+        "targetMode": "enemy",
+        "releaseMs": 458,
+        "hitTimes": [
+          1166
+        ],
+        "baseDuration": 2053,
+        "observed": [
+          {
+            "count": 6,
+            "targets": [
+              "e1"
+            ]
+          },
+          {
+            "count": 3,
+            "targets": [
+              "e1"
+            ]
+          },
+          {
+            "count": 1,
+            "targets": [
+              "e0"
+            ]
+          }
+        ]
+      }
+    ]
+  }
 }

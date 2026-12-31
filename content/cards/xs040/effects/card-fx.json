@@ -8,12 +8,10 @@
       "skillName": "暗井挽人",
       "variant": "absorb",
       "defaultVariant": true,
-      "mode": "sheet",
+      "mode": "choreography",
       "slug": "xs040-skill-absorb",
-      "file": "assets/fx/sequence-v2/skill-batch03.png",
-      "columns": 6,
-      "rows": 4,
-      "frames": 24,
+      "file": "assets/fx/custom/strike28.webp",
+      "frames": 80,
       "mood": "fury",
       "subPalette": "dark_abyss_crimson",
       "palette": {
@@ -22,31 +20,59 @@
         "tone": "#1A162B",
         "vignette": "#4A1C33"
       },
-      "env": {
-        "theme": "abyss",
-        "tone": "#1A162B",
-        "vignette": "#4A1C33",
-        "rim": "#E2617A",
-        "accent": "#6E8CE0",
-        "intensity": 0.85,
-        "motes": 24,
-        "groundPool": true,
-        "shatterOnUlt": false,
-        "hitStopOnUlt": false
-      },
-      "baseDuration": 2600,
+      "baseDuration": 1330,
       "hitTimes": [
-        1200
+        800
       ],
       "playbackRate": 1,
-      "scope": "targets",
-      "sizeFactor": 0.72,
-      "layer": "both",
-      "blend": "normal",
-      "anchor": {
-        "x": 0.5,
-        "y": 0.72
-      }
+      "timeScale": 1,
+      "choreography": {
+        "kind": "strike28",
+        "gesture": "vine"
+      },
+      "flight": {
+        "releaseMs": 288,
+        "recoverMs": 910,
+        "hitMode": "perTarget",
+        "targetMode": "single",
+        "support": false,
+        "row": "front",
+        "diagonal": false,
+        "targetCount": 1,
+        "colors": [
+          "#D94A64",
+          "#6E8CE0"
+        ],
+        "subtitle": "暗水爪扣住目标，水脊回牵",
+        "sound": "cast",
+        "tuning": {
+          "chargeMs": 288,
+          "travelMs": 622,
+          "recoveryMs": 420
+        }
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 288
+        },
+        {
+          "id": "hit-01",
+          "at": 800
+        },
+        {
+          "id": "recover-start",
+          "at": 910
+        },
+        {
+          "id": "recover-end",
+          "at": 1330
+        }
+      ]
     },
     {
       "name": "班蚀",
@@ -54,12 +80,10 @@
       "skillName": "暗井挽人",
       "variant": "release",
       "defaultVariant": false,
-      "mode": "sheet",
+      "mode": "choreography",
       "slug": "xs040-skill-release",
-      "file": "assets/fx/sequence-v2/skill-batch03.png",
-      "columns": 6,
-      "rows": 4,
-      "frames": 24,
+      "file": "assets/fx/custom/strike28.webp",
+      "frames": 80,
       "mood": "fury",
       "subPalette": "dark_abyss_crimson",
       "palette": {
@@ -68,31 +92,59 @@
         "tone": "#1A162B",
         "vignette": "#4A1C33"
       },
-      "env": {
-        "theme": "abyss",
-        "tone": "#1A162B",
-        "vignette": "#4A1C33",
-        "rim": "#E2617A",
-        "accent": "#6E8CE0",
-        "intensity": 0.85,
-        "motes": 24,
-        "groundPool": true,
-        "shatterOnUlt": false,
-        "hitStopOnUlt": false
-      },
-      "baseDuration": 2600,
+      "baseDuration": 1330,
       "hitTimes": [
-        1200
+        800
       ],
       "playbackRate": 1,
-      "scope": "targets",
-      "sizeFactor": 0.72,
-      "layer": "both",
-      "blend": "normal",
-      "anchor": {
-        "x": 0.5,
-        "y": 0.72
-      }
+      "timeScale": 1,
+      "choreography": {
+        "kind": "strike28",
+        "gesture": "vine"
+      },
+      "flight": {
+        "releaseMs": 288,
+        "recoverMs": 910,
+        "hitMode": "perTarget",
+        "targetMode": "single",
+        "support": false,
+        "row": "front",
+        "diagonal": false,
+        "targetCount": 1,
+        "colors": [
+          "#D94A64",
+          "#6E8CE0"
+        ],
+        "subtitle": "暗水爪扣住目标，水脊回牵",
+        "sound": "cast",
+        "tuning": {
+          "chargeMs": 288,
+          "travelMs": 622,
+          "recoveryMs": 420
+        }
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 288
+        },
+        {
+          "id": "hit-01",
+          "at": 800
+        },
+        {
+          "id": "recover-start",
+          "at": 910
+        },
+        {
+          "id": "recover-end",
+          "at": 1330
+        }
+      ]
     },
     {
       "name": "班蚀",
@@ -100,12 +152,10 @@
       "skillName": "暗井挽人",
       "variant": "default",
       "defaultVariant": false,
-      "mode": "sheet",
+      "mode": "choreography",
       "slug": "xs040-skill-default",
-      "file": "assets/fx/sequence-v2/skill-batch03.png",
-      "columns": 6,
-      "rows": 4,
-      "frames": 24,
+      "file": "assets/fx/custom/strike28.webp",
+      "frames": 80,
       "mood": "fury",
       "subPalette": "dark_abyss_crimson",
       "palette": {
@@ -114,31 +164,59 @@
         "tone": "#1A162B",
         "vignette": "#4A1C33"
       },
-      "env": {
-        "theme": "abyss",
-        "tone": "#1A162B",
-        "vignette": "#4A1C33",
-        "rim": "#E2617A",
-        "accent": "#6E8CE0",
-        "intensity": 0.85,
-        "motes": 24,
-        "groundPool": true,
-        "shatterOnUlt": false,
-        "hitStopOnUlt": false
-      },
-      "baseDuration": 2600,
+      "baseDuration": 1330,
       "hitTimes": [
-        1200
+        800
       ],
       "playbackRate": 1,
-      "scope": "targets",
-      "sizeFactor": 0.72,
-      "layer": "both",
-      "blend": "normal",
-      "anchor": {
-        "x": 0.5,
-        "y": 0.72
-      }
+      "timeScale": 1,
+      "choreography": {
+        "kind": "strike28",
+        "gesture": "vine"
+      },
+      "flight": {
+        "releaseMs": 288,
+        "recoverMs": 910,
+        "hitMode": "perTarget",
+        "targetMode": "single",
+        "support": false,
+        "row": "front",
+        "diagonal": false,
+        "targetCount": 1,
+        "colors": [
+          "#D94A64",
+          "#6E8CE0"
+        ],
+        "subtitle": "暗水爪扣住目标，水脊回牵",
+        "sound": "cast",
+        "tuning": {
+          "chargeMs": 288,
+          "travelMs": 622,
+          "recoveryMs": 420
+        }
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 288
+        },
+        {
+          "id": "hit-01",
+          "at": 800
+        },
+        {
+          "id": "recover-start",
+          "at": 910
+        },
+        {
+          "id": "recover-end",
+          "at": 1330
+        }
+      ]
     },
     {
       "name": "班蚀",
@@ -146,12 +224,10 @@
       "skillName": "裂墙放痛",
       "variant": "retain",
       "defaultVariant": true,
-      "mode": "sheet",
+      "mode": "choreography",
       "slug": "xs040-ult-retain",
-      "file": "assets/fx/sequence-v2/xs040-skill-2-batch03.png",
-      "columns": 8,
-      "rows": 8,
-      "frames": 64,
+      "file": "assets/fx/custom/strike28.webp",
+      "frames": 127,
       "mood": "rage",
       "subPalette": "dark_abyss_crimson",
       "palette": {
@@ -160,31 +236,59 @@
         "tone": "#1A162B",
         "vignette": "#4A1C33"
       },
-      "env": {
-        "theme": "abyss",
-        "tone": "#1A162B",
-        "vignette": "#4A1C33",
-        "rim": "#E2617A",
-        "accent": "#6E8CE0",
-        "intensity": 1.12,
-        "motes": 38,
-        "groundPool": true,
-        "shatterOnUlt": true,
-        "hitStopOnUlt": true
-      },
-      "baseDuration": 3800,
+      "baseDuration": 2110,
       "hitTimes": [
-        1900
+        1480
       ],
       "playbackRate": 1,
-      "scope": "shared",
-      "sizeFactor": 0.56,
-      "layer": "both",
-      "blend": "normal",
-      "anchor": {
-        "x": 0.5,
-        "y": 0.72
-      }
+      "timeScale": 1,
+      "choreography": {
+        "kind": "strike28",
+        "gesture": "vine"
+      },
+      "flight": {
+        "releaseMs": 622,
+        "recoverMs": 1590,
+        "hitMode": "perTarget",
+        "targetMode": "allEnemies",
+        "support": false,
+        "row": "front",
+        "diagonal": false,
+        "targetCount": 6,
+        "colors": [
+          "#D94A64",
+          "#6E8CE0"
+        ],
+        "subtitle": "黑岩墙斜倾崩落",
+        "sound": "cast",
+        "tuning": {
+          "chargeMs": 622,
+          "travelMs": 968,
+          "recoveryMs": 520
+        }
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 622
+        },
+        {
+          "id": "hit-01",
+          "at": 1480
+        },
+        {
+          "id": "recover-start",
+          "at": 1590
+        },
+        {
+          "id": "recover-end",
+          "at": 2110
+        }
+      ]
     },
     {
       "name": "班蚀",
@@ -192,12 +296,10 @@
       "skillName": "裂墙放痛",
       "variant": "collapse",
       "defaultVariant": false,
-      "mode": "sheet",
+      "mode": "choreography",
       "slug": "xs040-ult-collapse",
-      "file": "assets/fx/sequence-v2/xs040-skill-2-batch03.png",
-      "columns": 8,
-      "rows": 8,
-      "frames": 64,
+      "file": "assets/fx/custom/strike28.webp",
+      "frames": 127,
       "mood": "rage",
       "subPalette": "dark_abyss_crimson",
       "palette": {
@@ -206,34 +308,59 @@
         "tone": "#1A162B",
         "vignette": "#4A1C33"
       },
-      "env": {
-        "theme": "abyss",
-        "tone": "#1A162B",
-        "vignette": "#4A1C33",
-        "rim": "#E2617A",
-        "accent": "#6E8CE0",
-        "intensity": 1.12,
-        "motes": 38,
-        "groundPool": true,
-        "shatterOnUlt": true,
-        "hitStopOnUlt": true
-      },
-      "baseDuration": 3800,
+      "baseDuration": 2110,
       "hitTimes": [
-        1900,
-        2500,
-        3150,
-        3450
+        1480
       ],
       "playbackRate": 1,
-      "scope": "shared",
-      "sizeFactor": 0.56,
-      "layer": "both",
-      "blend": "normal",
-      "anchor": {
-        "x": 0.5,
-        "y": 0.72
-      }
+      "timeScale": 1,
+      "choreography": {
+        "kind": "strike28",
+        "gesture": "vine"
+      },
+      "flight": {
+        "releaseMs": 622,
+        "recoverMs": 1590,
+        "hitMode": "perTarget",
+        "targetMode": "allEnemies",
+        "support": false,
+        "row": "front",
+        "diagonal": false,
+        "targetCount": 6,
+        "colors": [
+          "#D94A64",
+          "#6E8CE0"
+        ],
+        "subtitle": "黑岩墙斜倾崩落",
+        "sound": "cast",
+        "tuning": {
+          "chargeMs": 622,
+          "travelMs": 968,
+          "recoveryMs": 520
+        }
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 622
+        },
+        {
+          "id": "hit-01",
+          "at": 1480
+        },
+        {
+          "id": "recover-start",
+          "at": 1590
+        },
+        {
+          "id": "recover-end",
+          "at": 2110
+        }
+      ]
     },
     {
       "name": "班蚀",
@@ -241,12 +368,10 @@
       "skillName": "裂墙放痛",
       "variant": "solo",
       "defaultVariant": false,
-      "mode": "sheet",
+      "mode": "choreography",
       "slug": "xs040-ult-solo",
-      "file": "assets/fx/sequence-v2/xs040-skill-2-batch03.png",
-      "columns": 8,
-      "rows": 8,
-      "frames": 64,
+      "file": "assets/fx/custom/strike28.webp",
+      "frames": 127,
       "mood": "rage",
       "subPalette": "dark_abyss_crimson",
       "palette": {
@@ -255,32 +380,59 @@
         "tone": "#1A162B",
         "vignette": "#4A1C33"
       },
-      "env": {
-        "theme": "abyss",
-        "tone": "#1A162B",
-        "vignette": "#4A1C33",
-        "rim": "#E2617A",
-        "accent": "#6E8CE0",
-        "intensity": 1.12,
-        "motes": 38,
-        "groundPool": true,
-        "shatterOnUlt": true,
-        "hitStopOnUlt": true
-      },
-      "baseDuration": 3800,
+      "baseDuration": 2110,
       "hitTimes": [
-        1900,
-        3150
+        1480
       ],
       "playbackRate": 1,
-      "scope": "shared",
-      "sizeFactor": 0.56,
-      "layer": "both",
-      "blend": "normal",
-      "anchor": {
-        "x": 0.5,
-        "y": 0.72
-      }
+      "timeScale": 1,
+      "choreography": {
+        "kind": "strike28",
+        "gesture": "vine"
+      },
+      "flight": {
+        "releaseMs": 622,
+        "recoverMs": 1590,
+        "hitMode": "perTarget",
+        "targetMode": "allEnemies",
+        "support": false,
+        "row": "front",
+        "diagonal": false,
+        "targetCount": 6,
+        "colors": [
+          "#D94A64",
+          "#6E8CE0"
+        ],
+        "subtitle": "黑岩墙斜倾崩落",
+        "sound": "cast",
+        "tuning": {
+          "chargeMs": 622,
+          "travelMs": 968,
+          "recoveryMs": 520
+        }
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 622
+        },
+        {
+          "id": "hit-01",
+          "at": 1480
+        },
+        {
+          "id": "recover-start",
+          "at": 1590
+        },
+        {
+          "id": "recover-end",
+          "at": 2110
+        }
+      ]
     },
     {
       "name": "班蚀",
@@ -288,12 +440,10 @@
       "skillName": "裂墙放痛",
       "variant": "default",
       "defaultVariant": false,
-      "mode": "sheet",
+      "mode": "choreography",
       "slug": "xs040-ult-default",
-      "file": "assets/fx/sequence-v2/xs040-skill-2-batch03.png",
-      "columns": 8,
-      "rows": 8,
-      "frames": 64,
+      "file": "assets/fx/custom/strike28.webp",
+      "frames": 127,
       "mood": "rage",
       "subPalette": "dark_abyss_crimson",
       "palette": {
@@ -302,31 +452,59 @@
         "tone": "#1A162B",
         "vignette": "#4A1C33"
       },
-      "env": {
-        "theme": "abyss",
-        "tone": "#1A162B",
-        "vignette": "#4A1C33",
-        "rim": "#E2617A",
-        "accent": "#6E8CE0",
-        "intensity": 1.12,
-        "motes": 38,
-        "groundPool": true,
-        "shatterOnUlt": true,
-        "hitStopOnUlt": true
-      },
-      "baseDuration": 3800,
+      "baseDuration": 2110,
       "hitTimes": [
-        1900
+        1480
       ],
       "playbackRate": 1,
-      "scope": "shared",
-      "sizeFactor": 0.56,
-      "layer": "both",
-      "blend": "normal",
-      "anchor": {
-        "x": 0.5,
-        "y": 0.72
-      }
+      "timeScale": 1,
+      "choreography": {
+        "kind": "strike28",
+        "gesture": "vine"
+      },
+      "flight": {
+        "releaseMs": 622,
+        "recoverMs": 1590,
+        "hitMode": "perTarget",
+        "targetMode": "allEnemies",
+        "support": false,
+        "row": "front",
+        "diagonal": false,
+        "targetCount": 6,
+        "colors": [
+          "#D94A64",
+          "#6E8CE0"
+        ],
+        "subtitle": "黑岩墙斜倾崩落",
+        "sound": "cast",
+        "tuning": {
+          "chargeMs": 622,
+          "travelMs": 968,
+          "recoveryMs": 520
+        }
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 622
+        },
+        {
+          "id": "hit-01",
+          "at": 1480
+        },
+        {
+          "id": "recover-start",
+          "at": 1590
+        },
+        {
+          "id": "recover-end",
+          "at": 2110
+        }
+      ]
     }
   ]
 }

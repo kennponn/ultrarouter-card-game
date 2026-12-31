@@ -94,5 +94,604 @@
         "y": 0.72
       }
     }
-  ]
+  ],
+  "batch16": {
+    "preset": "xs-fx-batch16",
+    "runtime": "fx/batch16-action.js",
+    "entries": [
+      {
+        "cardId": "xs243",
+        "skillKey": "normal",
+        "skillName": "唐并盾·普攻",
+        "name": "唐并盾",
+        "palette": {
+          "primary": "#ef8f3f",
+          "accent": "#f6da85",
+          "tone": "#201e30",
+          "vignette": "#594426"
+        },
+        "variant": "default",
+        "defaultVariant": true,
+        "mode": "action",
+        "slug": "xs243-wedge",
+        "hitTimes": [
+          396
+        ],
+        "baseDuration": 755,
+        "action": {
+          "cells": [
+            [
+              6,
+              6,
+              372,
+              333
+            ],
+            [
+              390,
+              6,
+              372,
+              318
+            ],
+            [
+              774,
+              6,
+              284,
+              372
+            ],
+            [
+              6,
+              390,
+              372,
+              338
+            ],
+            [
+              390,
+              390,
+              372,
+              346
+            ],
+            [
+              774,
+              390,
+              372,
+              240
+            ],
+            [
+              6,
+              774,
+              372,
+              251
+            ]
+          ],
+          "poses": {
+            "windup": {
+              "file": "assets/fx/custom/xs16-windup.webp",
+              "width": 0.753247,
+              "height": 0.957792,
+              "left": -0.564318,
+              "tip": [
+                0.1175,
+                -0.625
+              ],
+              "grip": [
+                0.0675,
+                -0.605
+              ]
+            },
+            "strike": {
+              "file": "assets/fx/custom/xs16-strike.webp",
+              "width": 0.686688,
+              "height": 0.965909,
+              "left": -0.52638,
+              "tip": [
+                0.105114,
+                -0.425325
+              ],
+              "grip": [
+                0.055114,
+                -0.405325
+              ]
+            },
+            "follow": {
+              "file": "assets/fx/custom/xs16-follow.webp",
+              "width": 0.616883,
+              "height": 0.978896,
+              "left": -0.465519,
+              "tip": [
+                0.075065,
+                -0.339286
+              ],
+              "grip": [
+                0.025065,
+                -0.319286
+              ]
+            }
+          },
+          "idle": "assets/fx/custom/xs16-idle.webp",
+          "tip": [
+            0.990591,
+            0.459459
+          ],
+          "materialFile": "assets/fx/custom/xs16-atlas.webp",
+          "style": "xs243",
+          "cardId": "xs243",
+          "normal": true,
+          "ultimate": false,
+          "route": "wedge",
+          "releaseMs": 157,
+          "hitTimes": [
+            396
+          ],
+          "recoveryMs": 359,
+          "mode": "simultaneous",
+          "sky": false,
+          "approach": "step",
+          "stride": 0.104,
+          "pull": 0.147,
+          "tilt": 0.081,
+          "lift": 0.03,
+          "support": false,
+          "direction": "盾缘贴肘，推出一道楔形铁铆。",
+          "sound": "xs243",
+          "line": "并肩，守住！",
+          "optionalFollow": false,
+          "statusOnly": false,
+          "mixed": false,
+          "force": 0.52,
+          "motion": {
+            "arc": 0.07,
+            "contact": 0.46,
+            "ink": "#201e30",
+            "shake": false
+          }
+        },
+        "legacyFile": "assets/fx/sequence-v2/skill-batch17.png",
+        "scope": "targets",
+        "layer": "both",
+        "playbackRate": 1,
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 157
+          },
+          {
+            "id": "hit-01",
+            "at": 396
+          },
+          {
+            "id": "recover-start",
+            "at": 486
+          },
+          {
+            "id": "recover-end",
+            "at": 755
+          }
+        ],
+        "flight": {
+          "motif": "xs243",
+          "colors": [
+            "#ef8f3f",
+            "#f6da85"
+          ],
+          "releaseMs": 157,
+          "recoverMs": 486,
+          "hitMode": "simultaneous",
+          "targetMode": "enemy",
+          "targetCount": 1,
+          "support": false,
+          "subtitle": "盾缘贴肘，推出一道楔形铁铆。",
+          "tuning": {
+            "chargeMs": 157,
+            "travelMs": 329,
+            "recoveryMs": 269,
+            "shake": 0,
+            "flash": 0,
+            "scale": 1,
+            "cutin": false,
+            "particleScale": 0.8
+          }
+        }
+      },
+      {
+        "cardId": "xs243",
+        "skillKey": "skill",
+        "skillName": "两门相接",
+        "name": "唐并盾",
+        "palette": {
+          "primary": "#ef8f3f",
+          "accent": "#f6da85",
+          "tone": "#201e30",
+          "vignette": "#594426"
+        },
+        "variant": "default",
+        "defaultVariant": true,
+        "mode": "action",
+        "slug": "xs243-wall",
+        "hitTimes": [
+          754
+        ],
+        "baseDuration": 1340,
+        "action": {
+          "cells": [
+            [
+              6,
+              6,
+              372,
+              333
+            ],
+            [
+              390,
+              6,
+              372,
+              318
+            ],
+            [
+              774,
+              6,
+              284,
+              372
+            ],
+            [
+              6,
+              390,
+              372,
+              338
+            ],
+            [
+              390,
+              390,
+              372,
+              346
+            ],
+            [
+              774,
+              390,
+              372,
+              240
+            ],
+            [
+              6,
+              774,
+              372,
+              251
+            ]
+          ],
+          "poses": {
+            "windup": {
+              "file": "assets/fx/custom/xs16-windup.webp",
+              "width": 0.753247,
+              "height": 0.957792,
+              "left": -0.564318,
+              "tip": [
+                0.1175,
+                -0.625
+              ],
+              "grip": [
+                0.0675,
+                -0.605
+              ]
+            },
+            "strike": {
+              "file": "assets/fx/custom/xs16-strike.webp",
+              "width": 0.686688,
+              "height": 0.965909,
+              "left": -0.52638,
+              "tip": [
+                0.105114,
+                -0.425325
+              ],
+              "grip": [
+                0.055114,
+                -0.405325
+              ]
+            },
+            "follow": {
+              "file": "assets/fx/custom/xs16-follow.webp",
+              "width": 0.616883,
+              "height": 0.978896,
+              "left": -0.465519,
+              "tip": [
+                0.075065,
+                -0.339286
+              ],
+              "grip": [
+                0.025065,
+                -0.319286
+              ]
+            }
+          },
+          "idle": "assets/fx/custom/xs16-idle.webp",
+          "tip": [
+            0.990591,
+            0.459459
+          ],
+          "materialFile": "assets/fx/custom/xs16-atlas.webp",
+          "style": "xs243",
+          "cardId": "xs243",
+          "normal": false,
+          "ultimate": false,
+          "route": "wall",
+          "releaseMs": 293,
+          "hitTimes": [
+            754
+          ],
+          "recoveryMs": 586,
+          "mode": "simultaneous",
+          "sky": false,
+          "approach": "cast",
+          "stride": 0.032,
+          "pull": 0.147,
+          "tilt": 0.081,
+          "lift": 0.03,
+          "support": true,
+          "direction": "两臂左右撑住门肩，铁闩滑入榫眼。盾墙是否成立看队友站位。",
+          "sound": "xs243",
+          "line": "并肩，守住！",
+          "optionalFollow": false,
+          "statusOnly": true,
+          "register": "formation16",
+          "mixed": false,
+          "force": 0,
+          "motion": {
+            "arc": 0.15,
+            "contact": 0.36,
+            "ink": "#201e30",
+            "shake": false
+          }
+        },
+        "legacyFile": "assets/fx/sequence-v2/skill-batch17.png",
+        "scope": "targets",
+        "layer": "both",
+        "playbackRate": 1,
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 293
+          },
+          {
+            "id": "hit-01",
+            "at": 754
+          },
+          {
+            "id": "recover-start",
+            "at": 844
+          },
+          {
+            "id": "recover-end",
+            "at": 1340
+          }
+        ],
+        "flight": {
+          "motif": "xs243",
+          "colors": [
+            "#ef8f3f",
+            "#f6da85"
+          ],
+          "releaseMs": 293,
+          "recoverMs": 844,
+          "hitMode": "simultaneous",
+          "targetMode": "self",
+          "targetCount": 1,
+          "support": true,
+          "subtitle": "两臂左右撑住门肩，铁闩滑入榫眼。盾墙是否成立看队友站位。",
+          "tuning": {
+            "chargeMs": 293,
+            "travelMs": 551,
+            "recoveryMs": 496,
+            "shake": 0,
+            "flash": 0,
+            "scale": 1,
+            "cutin": false,
+            "particleScale": 0.8
+          }
+        }
+      },
+      {
+        "cardId": "xs243",
+        "skillKey": "xs243-skill-2",
+        "skillName": "补最薄的边",
+        "name": "唐并盾",
+        "palette": {
+          "primary": "#ef8f3f",
+          "accent": "#f6da85",
+          "tone": "#201e30",
+          "vignette": "#594426"
+        },
+        "variant": "default",
+        "defaultVariant": true,
+        "mode": "action",
+        "slug": "xs243-bastion",
+        "hitTimes": [
+          1254
+        ],
+        "baseDuration": 2125,
+        "action": {
+          "cells": [
+            [
+              6,
+              6,
+              372,
+              333
+            ],
+            [
+              390,
+              6,
+              372,
+              318
+            ],
+            [
+              774,
+              6,
+              284,
+              372
+            ],
+            [
+              6,
+              390,
+              372,
+              338
+            ],
+            [
+              390,
+              390,
+              372,
+              346
+            ],
+            [
+              774,
+              390,
+              372,
+              240
+            ],
+            [
+              6,
+              774,
+              372,
+              251
+            ]
+          ],
+          "poses": {
+            "windup": {
+              "file": "assets/fx/custom/xs16-windup.webp",
+              "width": 0.753247,
+              "height": 0.957792,
+              "left": -0.564318,
+              "tip": [
+                0.1175,
+                -0.625
+              ],
+              "grip": [
+                0.0675,
+                -0.605
+              ]
+            },
+            "strike": {
+              "file": "assets/fx/custom/xs16-strike.webp",
+              "width": 0.686688,
+              "height": 0.965909,
+              "left": -0.52638,
+              "tip": [
+                0.105114,
+                -0.425325
+              ],
+              "grip": [
+                0.055114,
+                -0.405325
+              ]
+            },
+            "follow": {
+              "file": "assets/fx/custom/xs16-follow.webp",
+              "width": 0.616883,
+              "height": 0.978896,
+              "left": -0.465519,
+              "tip": [
+                0.075065,
+                -0.339286
+              ],
+              "grip": [
+                0.025065,
+                -0.319286
+              ]
+            }
+          },
+          "idle": "assets/fx/custom/xs16-idle.webp",
+          "tip": [
+            0.990591,
+            0.459459
+          ],
+          "materialFile": "assets/fx/custom/xs16-atlas.webp",
+          "style": "xs243",
+          "cardId": "xs243",
+          "normal": false,
+          "ultimate": true,
+          "route": "bastion",
+          "releaseMs": 508,
+          "hitTimes": [
+            1254
+          ],
+          "recoveryMs": 871,
+          "mode": "simultaneous",
+          "sky": false,
+          "approach": "cast",
+          "stride": 0.032,
+          "pull": 0.147,
+          "tilt": 0.081,
+          "lift": 0.03,
+          "support": true,
+          "direction": "两扇城门借自重滑下，狮首相合时拱券吃住全部冲力。门缝余光护在伤者脚边，旗角仍向外翻。",
+          "sound": "xs243",
+          "line": "并肩，守住！",
+          "optionalFollow": false,
+          "statusOnly": false,
+          "mixed": false,
+          "voiceFile": "content/cards/xs243/assets/audio/xs16-ultimate.mp3",
+          "force": 0,
+          "motion": {
+            "arc": -0.15,
+            "contact": 0.24,
+            "ink": "#201e30",
+            "shake": true
+          }
+        },
+        "legacyFile": "assets/fx/sequence-v2/xs243-skill-2-batch17.png",
+        "scope": "targets",
+        "layer": "both",
+        "playbackRate": 1,
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 508
+          },
+          {
+            "id": "hit-01",
+            "at": 1254
+          },
+          {
+            "id": "recover-start",
+            "at": 1344
+          },
+          {
+            "id": "recover-end",
+            "at": 2125
+          }
+        ],
+        "flight": {
+          "motif": "xs243",
+          "colors": [
+            "#ef8f3f",
+            "#f6da85"
+          ],
+          "releaseMs": 508,
+          "recoverMs": 1344,
+          "hitMode": "simultaneous",
+          "targetMode": "ally",
+          "targetCount": 1,
+          "support": true,
+          "subtitle": "两扇城门借自重滑下，狮首相合时拱券吃住全部冲力。门缝余光护在伤者脚边，旗角仍向外翻。",
+          "tuning": {
+            "chargeMs": 508,
+            "travelMs": 836,
+            "recoveryMs": 781,
+            "shake": 0,
+            "flash": 0,
+            "scale": 1,
+            "cutin": false,
+            "particleScale": 0.8
+          }
+        }
+      }
+    ]
+  }
 }

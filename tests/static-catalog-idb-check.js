@@ -7,10 +7,11 @@ const idbSource = fs.readFileSync("frontend/js/core/idb-cache.js", "utf8");
 const configSource = fs.readFileSync("frontend/js/core/config.js", "utf8");
 const storeSource = fs.readFileSync("frontend/js/core/store.js", "utf8");
 
-function createFakeIndexedDB() {
+function createFakeIndexedDB(version = 0) {
   const stores = new Map();
   const db = {
     objectStoreNames: { contains: name => stores.has(name) },
+    deleteObjectStore(name) { stores.delete(name); },
     createObjectStore(name, opts) {
       const data = new Map();
       const indexes = new Map();
@@ -102,10 +103,11 @@ function createFakeIndexedDB() {
   return {
     stores,
     indexedDB: {
-      open() {
+      open(name, requested) {
         const req = { result: db, error: null, onupgradeneeded: null, onsuccess: null, onerror: null, onblocked: null };
         queueMicrotask(() => {
-          if (stores.size === 0 && req.onupgradeneeded) req.onupgradeneeded();
+          if (requested > version && req.onupgradeneeded) req.onupgradeneeded({oldVersion:version});
+          version = requested;
           if (req.onsuccess) req.onsuccess();
         });
         return req;
@@ -160,6 +162,48 @@ function makeSave(overrides = {}) {
     ...overrides,
   };
 }
+
+test("cold boot overlaps catalog and profile only after login, validates versions and preserves IDB hits", async () => {
+  for (const advertised of ["v2", "v1"]) {
+    const fakeIDB = createFakeIndexedDB();
+    const reads = [];
+    let finishProfile;
+    const env = bootEnv({ fakeIDB, fetchImpl: async () => { throw new Error("unexpected network"); } });
+    const store = env.Store;
+    store.init();
+    await new Promise(setImmediate);
+    assert.equal(await env.StarfrostIDB.hasStaticCatalog(), false);
+    store.restoreSession = async () => {
+      Object.assign(store, { sessionId: "fixture", authUserId: 7, accessToken: "fixture", accessExpiresAt: 1e11 });
+    };
+    store.apiWithMeta = async path => {
+      assert.equal(store.authUserId, 7);
+      reads.push(path);
+      if (path.includes("/profile")) return new Promise(resolve => { finishProfile = resolve; });
+      const version = path.endsWith("?v=v2") ? "v2" : advertised;
+      return { status: 200, data: { catalog_version: version, cultivation: { tag: version } } };
+    };
+    const pending = store.refresh();
+    await new Promise(setImmediate);
+    assert.equal(reads.length, 2, "both requests start before profile resolves");
+    assert.equal(store.ready(), false);
+    assert.equal(store.staticCatalog, null, "prefetch alone is never authoritative");
+    finishProfile({ status: 200, data: { user_id: 7, revision: 1, save: makeSave(), catalog_version: "v2" } });
+    assert.equal((await pending).cultivation.tag, "v2");
+    assert.equal(reads.length, advertised === "v2" ? 2 : 3);
+    await new Promise(setImmediate);
+    assert.deepEqual(Array.from(fakeIDB.stores.get("static_catalogs").data.keys()), ["v2"]);
+    const warm = bootEnv({ fakeIDB, fetchImpl: async () => { throw new Error("unexpected network"); } });
+    warm.Store.init();
+    await new Promise(setImmediate);
+    assert.equal(await warm.StarfrostIDB.hasStaticCatalog(), true);
+    assert.equal(warm.Store.coldCatalog, false);
+    assert.equal((await warm.Store.loadStaticCatalog("v2")).cultivation.tag, "v2");
+    warm.Store.api = async () => ({ catalog_version: "v1" });
+    await assert.rejects(warm.Store.loadStaticCatalog("v3"), /版本不匹配/);
+    assert.equal(warm.Store.staticCatalogVersion, "v2");
+  }
+});
 
 test("compact profile loads static catalog once, hits IDB on reload with 0 network requests, and evicts old version on bump", async () => {
   const fakeIDB = createFakeIndexedDB();
@@ -307,4 +351,76 @@ test("gracefully degrades to memory fallback when IndexedDB is unavailable", asy
   assert.deepEqual(await env.StarfrostIDB.getReplay(9, "/r/1"), { win: true });
   await env.StarfrostIDB.clearUserPrivateData(9);
   assert.equal(await env.StarfrostIDB.getReplay(9, "/r/1"), null);
+});
+
+test("old active battles are dropped on upgrade without removing shared catalogs", async () => {
+  for (const version of [1, 2]) {
+    const fakeIDB = createFakeIndexedDB(version);
+    for (const name of ["static_catalogs","player_snapshots","replays"]) {
+      fakeIDB.stores.set(name, {data:new Map([["old", {legacy:true}]])});
+    }
+    const env = bootEnv({ fakeIDB });
+    assert.equal(await env.StarfrostIDB.getLastPlayerSnapshot(), null);
+    assert.equal(fakeIDB.stores.get("player_snapshots").data.size, 0);
+    assert.equal(fakeIDB.stores.get("replays").data.size, 0);
+    assert.ok(fakeIDB.stores.get("static_catalogs").data.has("old"));
+    assert.ok(fakeIDB.stores.get("replays").indexes.has("by_uid"));
+  }
+});
+
+test("active battle cache retains one current save and no stale patch envelope", () => {
+  const env = bootEnv({ fakeIDB:null });
+  const save = makeSave(), result = {stats:{cards:[[],[]]}, events:[]};
+  for (const envelope of [{save}, {patch:{gold:5},deleted:{fields:["sample"]},base_revision:6,full_save:false}]) {
+    const run = {id:"r",stage:"s1",ready_at:10,result,revision:7,...envelope};
+    const profile = {save,revision:7,active_run:run};
+    const before = JSON.stringify(profile);
+    const slim = env.Store.stripStaticFromProfileForSnapshot(profile);
+    assert.equal(slim.save, save);
+    assert.equal(slim.active_run.result, result);
+    assert.equal(slim.active_run.ready_at, 10);
+    assert.equal(slim.active_run.revision, 7);
+    for (const key of Object.keys(envelope)) assert.equal(Object.hasOwn(slim.active_run,key),false);
+    assert.equal(JSON.stringify(profile),before);
+    assert.ok(JSON.stringify(slim).length < before.length);
+  }
+});
+
+test("batch-only guild totals survive receipt lookup without modifying the action", async () => {
+  const {Store, SITE} = bootEnv({fakeIDB:null});
+  const requests = [];
+  Store.ready = () => true;
+  Store.applyState = () => true;
+  Store.patchRequestHeaders = () => ({"X-Gacha-Patch":"1"});
+  Store.apiWithMeta = async (path,method,body,headers) => {
+    requests.push({path,method,body,headers});
+    if (requests.length === 1) throw new Error("interrupted");
+    return {data:{guild_battle:{damage:72}}};
+  };
+  const result = await Store.mutate("guild_attack",{count:2},{guildStatsOnly:true});
+  assert.equal(result.guild_battle.damage,72);
+  assert.deepEqual(requests.map(x=>x.path),[SITE.ep.action,SITE.ep.actionReceipt]);
+  assert.equal(requests[0].headers["X-Gacha-Patch"],"1");
+  assert.equal(requests[0].body,requests[1].body);
+  assert.deepEqual(Object.keys(requests[0].body).sort(),["action","count","request_id"]);
+  for (const r of requests) assert.equal(r.headers["X-Gacha-Guild-Stats"],"1");
+  await Store.mutate("guild_attack",{count:2});
+  await Store.mutate("guild_shop",{count:1},{guildStatsOnly:true});
+  assert.equal(requests.length,4);
+  for (const r of requests.slice(2)) assert.equal(r.headers["X-Gacha-Guild-Stats"],undefined);
+});
+
+test("measure serialized active-run snapshot bytes with a fixed synthetic roster", t => {
+  const {Store} = bootEnv({fakeIDB:null});
+  const bytes = x => Buffer.byteLength(JSON.stringify(x),"utf8");
+  for (const n of [30,200,271]) {
+    const girls = Object.fromEntries(Array.from({length:n},(_,i)=>["card"+i,{level:80,star:5,shards:12}]));
+    const save = makeSave({girls,squad:Object.keys(girls).slice(0,6)});
+    const result = {rounds:20,events:Array.from({length:240},(_,i)=>({seq:i+1,kind:"action",src:"a"+i%6}))};
+    const full = {save,revision:7,active_run:{id:"r",stage:"s1",revision:7,result,save}};
+    const slim = Store.stripStaticFromProfileForSnapshot(full);
+    assert.equal(bytes(full)-bytes(slim),bytes(save)+8);
+    assert.equal(slim.active_run.result.events.length,240);
+    t.diagnostic("snapshot cards="+n+" before="+bytes(full)+" after="+bytes(slim));
+  }
 });

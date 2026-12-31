@@ -222,6 +222,18 @@ func testGachaMailDatabase(t *testing.T, _ time.Time) {
 			rewards := paid.Save.Checkins[before.Daily.Date]
 			require.Equal(t, 1000*testGoldUnit, rewards["gold"])
 			require.Equal(t, 1, paid.Save.CheckinStreak)
+			// Only the random part of the ore drop is affected by a critical roll.
+			fixedOre := 0
+			if owned {
+				fixedOre = 100
+				require.Equal(t, 1, rewards["breakthrough_pack_90"])
+				require.GreaterOrEqual(t, rewards["forge_ore"], fixedOre)
+			} else {
+				require.NotContains(t, rewards, "breakthrough_pack_90")
+			}
+			for _, id := range []string{"breakthrough_pack_90", "forge_ore"} {
+				require.Equal(t, before.Mats[id]+rewards[id], paid.Save.Mats[id], id)
+			}
 			for id, qty := range map[string]int{
 				"stellar_core": 15, "gem_choice_chest_stellar": 5, "chip_choice_chest_origin": 5, "curio_choice_chest_apocalypse": 5,
 				"gear_material_box": 150, "gem_xp_3": 100, "chip_xp_3": 100, "curio_xp_3": 100,
@@ -239,7 +251,7 @@ func testGachaMailDatabase(t *testing.T, _ time.Time) {
 			randomCount := 0
 			for id, amount := range rewards {
 				switch id {
-				case "gold", "stellar_core", "gem_choice_chest_stellar", "chip_choice_chest_origin", "curio_choice_chest_apocalypse",
+				case "gold", "breakthrough_pack_90", "stellar_core", "gem_choice_chest_stellar", "chip_choice_chest_origin", "curio_choice_chest_apocalypse",
 				"gem_xp_3", "chip_xp_3", "curio_xp_3", "season_ssr_choice", "season_sr_choice", "season_s_choice", "astral_treatise", "potential_xp_2":
 					continue
 				case "gear_material_box":
@@ -250,7 +262,13 @@ func testGachaMailDatabase(t *testing.T, _ time.Time) {
 						}
 					}
 					require.Equal(t, (1+bonus)*crit, amount)
-				case "chip_xp_1", "gem_xp_1", "curio_xp_1", "training_ink", "forge_ore", "training_manual", "gear_rivet":
+				case "forge_ore":
+					amount -= fixedOre
+					if amount == 0 {
+						continue
+					}
+					require.Equal(t, (5+bonus)*crit, amount)
+				case "chip_xp_1", "gem_xp_1", "curio_xp_1", "training_ink", "training_manual", "gear_rivet":
 					require.Equal(t, (5+bonus)*crit, amount)
 				default:
 					require.Equal(t, (1+bonus)*crit, amount)

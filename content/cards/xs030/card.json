@@ -190,7 +190,7 @@
         "sha256": "4111a26774b4954bd339010ed5a63935818d53e2a54123d520f588929f291d72",
         "width": 1024,
         "height": 1536,
-        "transparentFraction": 0.0,
+        "transparentFraction": 0,
         "file": "portrait.webp",
         "encoding": "lossless-webp"
       }
@@ -762,6 +762,6 @@
   "sources": [
     "choice"
   ],
-  "matBonus": 0,
-  "dupGain": 15
+  "dupGain": 15,
+  "matBonus": 0
 }

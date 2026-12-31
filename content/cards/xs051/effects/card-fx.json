@@ -8,45 +8,205 @@
       "skillName": "空席起影",
       "variant": "default",
       "defaultVariant": true,
-      "mode": "sheet",
-      "slug": "xs051-skill-default",
-      "file": "assets/fx/sequence-v2/skill-batch18.png",
-      "columns": 6,
-      "rows": 4,
-      "frames": 24,
-      "mood": "fury",
-      "subPalette": "r6_dark_shadow_troupe",
+      "mode": "action",
+      "slug": "xs051-skill-xs03",
       "palette": {
-        "primary": "#8568D9",
-        "accent": "#FFE09E",
-        "tone": "#18142E",
-        "vignette": "#342861"
+        "primary": "#ad74ff",
+        "accent": "#f0bfff",
+        "tone": "#190f31",
+        "vignette": "#190f31"
       },
-      "env": {
-        "theme": "abyss",
-        "tone": "#18142E",
-        "vignette": "#342861",
-        "rim": "#B096F5",
-        "accent": "#FFE09E",
-        "intensity": 0.85,
-        "motes": 24,
-        "groundPool": true,
-        "shatterOnUlt": false,
-        "hitStopOnUlt": false
-      },
-      "baseDuration": 2440,
+      "baseDuration": 1186,
       "hitTimes": [
-        1220
+        638
       ],
       "playbackRate": 1,
       "scope": "targets",
-      "sizeFactor": 0.72,
       "layer": "both",
       "blend": "normal",
+      "sizeFactor": 0.87,
       "anchor": {
         "x": 0.5,
-        "y": 0.72
-      }
+        "y": 0.5
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 271
+        },
+        {
+          "id": "hit-01",
+          "at": 638
+        },
+        {
+          "id": "recover-start",
+          "at": 728
+        },
+        {
+          "id": "recover-end",
+          "at": 1186
+        }
+      ],
+      "reconstructionBatch": "xs-fx-batch03",
+      "sourceFrames": [
+        "assets/fx/custom/xs03-plate.png",
+        "assets/fx/custom/xs03-figures.png"
+      ],
+      "action": {
+        "cardId": "xs051",
+        "style": "rook",
+        "route": "wake",
+        "normal": false,
+        "ultimate": false,
+        "releaseMs": 271,
+        "hitTimes": [
+          638
+        ],
+        "recoveryMs": 548,
+        "stride": 0.098,
+        "lift": 0.072,
+        "force": 0.74,
+        "mode": "simultaneous",
+        "direction": "侧翼空盔从衣影中升起，羽刃分袭实际前排，盔甲散成烟帛",
+        "materialFile": "assets/fx/custom/xs03-materials.webp",
+        "ink": "#190f31",
+        "poses": {
+          "windup": {
+            "file": "assets/battle/windup.webp",
+            "height": 0.95544,
+            "width": 0.42923,
+            "left": -0.26295,
+            "tip": [
+              0.14484,
+              -0.40073
+            ]
+          },
+          "strike": {
+            "file": "assets/battle/strike.webp",
+            "height": 0.96474,
+            "width": 0.58474,
+            "left": -0.33883,
+            "tip": [
+              0.22088,
+              -0.53216
+            ]
+          },
+          "follow": {
+            "file": "assets/battle/follow.webp",
+            "height": 0.96402,
+            "width": 0.41168,
+            "left": -0.25169,
+            "tip": [
+              0.13921,
+              -0.40714
+            ]
+          }
+        },
+        "cells": [
+          [
+            7,
+            7,
+            370,
+            197
+          ],
+          [
+            391,
+            7,
+            356,
+            370
+          ],
+          [
+            7,
+            391,
+            299,
+            370
+          ],
+          [
+            391,
+            391,
+            366,
+            370
+          ]
+        ],
+        "edges": [
+          [
+            0.0919,
+            0.9797,
+            0.9892,
+            0.2487
+          ],
+          [
+            0.5787,
+            0.9892,
+            0.9888,
+            0.6932
+          ],
+          [
+            0.3645,
+            0.9892,
+            0.9866,
+            0.7946
+          ],
+          [
+            0.0246,
+            0.9865,
+            0.9836,
+            0.0324
+          ]
+        ],
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 271
+          },
+          {
+            "id": "hit-01",
+            "at": 638
+          },
+          {
+            "id": "recover-start",
+            "at": 728
+          },
+          {
+            "id": "recover-end",
+            "at": 1186
+          }
+        ]
+      },
+      "flight": {
+        "motif": "rook",
+        "colors": [
+          "#ad74ff",
+          "#f0bfff"
+        ],
+        "hitMode": "simultaneous",
+        "releaseMs": 271,
+        "recoverMs": 728,
+        "targetMode": "row",
+        "row": "front",
+        "diagonal": false,
+        "support": false,
+        "subtitle": "侧翼空盔从衣影中升起，羽刃分袭实际前排，盔甲散成烟帛",
+        "tuning": {
+          "chargeMs": 271,
+          "travelMs": 457,
+          "recoveryMs": 458,
+          "scale": 1,
+          "shake": 0,
+          "flash": 0.12,
+          "cutin": false,
+          "particleScale": 0.78
+        }
+      },
+      "legacyFile": "assets/fx/sequence-v2/skill-batch18.png"
     },
     {
       "name": "燕差池",
@@ -54,44 +214,409 @@
       "skillName": "合影压台",
       "variant": "default",
       "defaultVariant": true,
-      "mode": "sheet",
-      "slug": "xs051-ult-default",
-      "file": "assets/fx/sequence-v2/xs051-skill-2-batch18.png",
-      "columns": 8,
-      "rows": 8,
-      "frames": 64,
-      "mood": "rage",
-      "subPalette": "r6_dark_shadow_troupe",
+      "mode": "action",
+      "slug": "xs051-ultimate-xs03",
       "palette": {
-        "primary": "#8568D9",
-        "accent": "#FFE09E",
-        "tone": "#18142E",
-        "vignette": "#342861"
+        "primary": "#ad74ff",
+        "accent": "#f0bfff",
+        "tone": "#190f31",
+        "vignette": "#190f31"
       },
-      "env": {
-        "theme": "abyss",
-        "tone": "#18142E",
-        "vignette": "#342861",
-        "rim": "#B096F5",
-        "accent": "#FFE09E",
-        "intensity": 1.12,
-        "motes": 38,
-        "groundPool": true,
-        "shatterOnUlt": true,
-        "hitStopOnUlt": true
-      },
-      "baseDuration": 3560,
+      "baseDuration": 1495,
       "hitTimes": [
-        1840
+        823
       ],
       "playbackRate": 1,
-      "scope": "shared",
-      "sizeFactor": 0.58,
+      "scope": "targets",
       "layer": "both",
       "blend": "normal",
+      "sizeFactor": 1,
       "anchor": {
         "x": 0.5,
-        "y": 0.72
+        "y": 0.5
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 350
+        },
+        {
+          "id": "hit-01",
+          "at": 823
+        },
+        {
+          "id": "recover-start",
+          "at": 913
+        },
+        {
+          "id": "recover-end",
+          "at": 1495
+        }
+      ],
+      "reconstructionBatch": "xs-fx-batch03",
+      "sourceFrames": [
+        "assets/fx/custom/xs03-plate.png",
+        "assets/fx/custom/xs03-figures.png"
+      ],
+      "action": {
+        "cardId": "xs051",
+        "style": "rook",
+        "route": "wings",
+        "normal": false,
+        "ultimate": true,
+        "releaseMs": 350,
+        "hitTimes": [
+          823
+        ],
+        "recoveryMs": 672,
+        "stride": 0.14,
+        "lift": 0.095,
+        "force": 1.03,
+        "mode": "simultaneous",
+        "direction": "空盔在两翼张开，层羽反扣合袭，落羽慢于裂帛",
+        "materialFile": "assets/fx/custom/xs03-materials.webp",
+        "ink": "#190f31",
+        "poses": {
+          "windup": {
+            "file": "assets/battle/windup.webp",
+            "height": 0.95544,
+            "width": 0.42923,
+            "left": -0.26295,
+            "tip": [
+              0.14484,
+              -0.40073
+            ]
+          },
+          "strike": {
+            "file": "assets/battle/strike.webp",
+            "height": 0.96474,
+            "width": 0.58474,
+            "left": -0.33883,
+            "tip": [
+              0.22088,
+              -0.53216
+            ]
+          },
+          "follow": {
+            "file": "assets/battle/follow.webp",
+            "height": 0.96402,
+            "width": 0.41168,
+            "left": -0.25169,
+            "tip": [
+              0.13921,
+              -0.40714
+            ]
+          }
+        },
+        "cells": [
+          [
+            7,
+            7,
+            370,
+            197
+          ],
+          [
+            391,
+            7,
+            356,
+            370
+          ],
+          [
+            7,
+            391,
+            299,
+            370
+          ],
+          [
+            391,
+            391,
+            366,
+            370
+          ]
+        ],
+        "edges": [
+          [
+            0.0919,
+            0.9797,
+            0.9892,
+            0.2487
+          ],
+          [
+            0.5787,
+            0.9892,
+            0.9888,
+            0.6932
+          ],
+          [
+            0.3645,
+            0.9892,
+            0.9866,
+            0.7946
+          ],
+          [
+            0.0246,
+            0.9865,
+            0.9836,
+            0.0324
+          ]
+        ],
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 350
+          },
+          {
+            "id": "hit-01",
+            "at": 823
+          },
+          {
+            "id": "recover-start",
+            "at": 913
+          },
+          {
+            "id": "recover-end",
+            "at": 1495
+          }
+        ]
+      },
+      "flight": {
+        "motif": "rook",
+        "colors": [
+          "#ad74ff",
+          "#f0bfff"
+        ],
+        "hitMode": "simultaneous",
+        "releaseMs": 350,
+        "recoverMs": 913,
+        "targetMode": "allEnemies",
+        "row": null,
+        "diagonal": false,
+        "support": false,
+        "subtitle": "空盔在两翼张开，层羽反扣合袭，落羽慢于裂帛",
+        "tuning": {
+          "chargeMs": 350,
+          "travelMs": 563,
+          "recoveryMs": 582,
+          "scale": 1,
+          "shake": 0,
+          "flash": 0.12,
+          "cutin": false,
+          "particleScale": 0.78
+        }
+      },
+      "legacyFile": "assets/fx/sequence-v2/xs051-skill-2-batch18.png"
+    },
+    {
+      "name": "燕差池",
+      "skillKey": "normal",
+      "skillName": "燕差池·普攻",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "action",
+      "slug": "xs051-normal-xs03",
+      "palette": {
+        "primary": "#ad74ff",
+        "accent": "#f0bfff",
+        "tone": "#190f31",
+        "vignette": "#190f31"
+      },
+      "baseDuration": 753,
+      "hitTimes": [
+        366
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "layer": "both",
+      "blend": "normal",
+      "sizeFactor": 0.64,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 153
+        },
+        {
+          "id": "hit-01",
+          "at": 366
+        },
+        {
+          "id": "recover-start",
+          "at": 456
+        },
+        {
+          "id": "recover-end",
+          "at": 753
+        }
+      ],
+      "reconstructionBatch": "xs-fx-batch03",
+      "sourceFrames": [
+        "assets/fx/custom/xs03-plate.png",
+        "assets/fx/custom/xs03-figures.png"
+      ],
+      "action": {
+        "cardId": "xs051",
+        "style": "rook",
+        "route": "quill",
+        "normal": true,
+        "ultimate": false,
+        "releaseMs": 153,
+        "hitTimes": [
+          366
+        ],
+        "recoveryMs": 387,
+        "stride": 0.052,
+        "lift": 0.04,
+        "force": 0.42,
+        "mode": "simultaneous",
+        "direction": "袖缝放出一片黑羽，羽尖侧切，斜向飘落",
+        "materialFile": "assets/fx/custom/xs03-materials.webp",
+        "ink": "#190f31",
+        "poses": {
+          "windup": {
+            "file": "assets/battle/windup.webp",
+            "height": 0.95544,
+            "width": 0.42923,
+            "left": -0.26295,
+            "tip": [
+              0.14484,
+              -0.40073
+            ]
+          },
+          "strike": {
+            "file": "assets/battle/strike.webp",
+            "height": 0.96474,
+            "width": 0.58474,
+            "left": -0.33883,
+            "tip": [
+              0.22088,
+              -0.53216
+            ]
+          },
+          "follow": {
+            "file": "assets/battle/follow.webp",
+            "height": 0.96402,
+            "width": 0.41168,
+            "left": -0.25169,
+            "tip": [
+              0.13921,
+              -0.40714
+            ]
+          }
+        },
+        "cells": [
+          [
+            7,
+            7,
+            370,
+            197
+          ],
+          [
+            391,
+            7,
+            356,
+            370
+          ],
+          [
+            7,
+            391,
+            299,
+            370
+          ],
+          [
+            391,
+            391,
+            366,
+            370
+          ]
+        ],
+        "edges": [
+          [
+            0.0919,
+            0.9797,
+            0.9892,
+            0.2487
+          ],
+          [
+            0.5787,
+            0.9892,
+            0.9888,
+            0.6932
+          ],
+          [
+            0.3645,
+            0.9892,
+            0.9866,
+            0.7946
+          ],
+          [
+            0.0246,
+            0.9865,
+            0.9836,
+            0.0324
+          ]
+        ],
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 153
+          },
+          {
+            "id": "hit-01",
+            "at": 366
+          },
+          {
+            "id": "recover-start",
+            "at": 456
+          },
+          {
+            "id": "recover-end",
+            "at": 753
+          }
+        ]
+      },
+      "flight": {
+        "motif": "rook",
+        "colors": [
+          "#ad74ff",
+          "#f0bfff"
+        ],
+        "hitMode": "simultaneous",
+        "releaseMs": 153,
+        "recoverMs": 456,
+        "targetMode": "enemy",
+        "row": null,
+        "diagonal": false,
+        "support": false,
+        "subtitle": "袖缝放出一片黑羽，羽尖侧切，斜向飘落",
+        "tuning": {
+          "chargeMs": 153,
+          "travelMs": 303,
+          "recoveryMs": 297,
+          "scale": 1,
+          "shake": 0,
+          "flash": 0.12,
+          "cutin": false,
+          "particleScale": 0.78
+        }
       }
     }
   ]

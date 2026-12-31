@@ -15,7 +15,32 @@
     "vignette": "#2B6DA3",
     "envTheme": "frost_mirror"
   },
-  "skills": {
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png",
+    "assets/fx/custom/xs03-materials.webp",
+    "assets/battle/windup.webp",
+    "assets/battle/strike.webp",
+    "assets/battle/follow.webp"
+  ],
+  "status": "review",
+  "reconstructionBatch": "xs-fx-batch03",
+  "gesture": "后腿撑实，双前臂并拢前推，肩甲先收再落重心",
+  "materials": "冰刀、甲翼、冰牙、晶渣",
+  "materialFile": "assets/fx/custom/xs03-materials.webp",
+  "atlas": "effects/xs03-atlas.json",
+  "environment": "#082844",
+  "exclusions": [
+    "圆球投掷、统一白闪、几何替图",
+    "描绘未发生的状态或伤害",
+    "遮挡名字、血条和跳字"
+  ],
+  "sourceFrames": [
+    "assets/fx/custom/xs03-plate.png",
+    "assets/fx/custom/xs03-figures.png"
+  ],
+  "previousSkills": {
     "skill": {
       "skillKey": "skill",
       "skillName": "雪牙守门",
@@ -43,10 +68,495 @@
       "scope": "shared"
     }
   },
-  "assets": [
-    "assets/fx/custom/cast-seal.png",
-    "assets/fx/custom/skill-impact.png",
-    "assets/fx/custom/ult-impact.png"
-  ],
-  "status": "in_progress"
+  "skills": {
+    "normal": {
+      "skillKey": "normal",
+      "skillName": "凌若牙·普攻",
+      "skillText": "造成 100% 物攻 物理伤害，获得 35 怒气。",
+      "declaredTarget": "常规单体",
+      "previewTarget": "enemy",
+      "events": "同 UID 同拍合并光效，保留每条结算。状态由公共池按快照维护",
+      "visualDirection": "进步横送冰刀，刃过肩下，晶渣顺势跌落",
+      "actionTrack": {
+        "cardId": "xs130",
+        "style": "rime",
+        "route": "saber",
+        "normal": true,
+        "ultimate": false,
+        "releaseMs": 178,
+        "hitTimes": [
+          419
+        ],
+        "recoveryMs": 394,
+        "stride": 0.052,
+        "lift": 0.04,
+        "force": 0.42,
+        "mode": "simultaneous",
+        "direction": "进步横送冰刀，刃过肩下，晶渣顺势跌落",
+        "materialFile": "assets/fx/custom/xs03-materials.webp",
+        "ink": "#082844",
+        "poses": {
+          "windup": {
+            "file": "assets/battle/windup.webp",
+            "height": 0.9636,
+            "width": 0.56891,
+            "left": -0.28413,
+            "tip": [
+              0.26089,
+              -0.47924
+            ]
+          },
+          "strike": {
+            "file": "assets/battle/strike.webp",
+            "height": 0.94458,
+            "width": 0.60712,
+            "left": -0.29441,
+            "tip": [
+              0.27783,
+              -0.47741
+            ]
+          },
+          "follow": {
+            "file": "assets/battle/follow.webp",
+            "height": 0.9515,
+            "width": 0.52519,
+            "left": -0.30584,
+            "tip": [
+              0.19468,
+              -0.58083
+            ]
+          }
+        },
+        "cells": [
+          [
+            7,
+            7,
+            370,
+            79
+          ],
+          [
+            391,
+            7,
+            247,
+            370
+          ],
+          [
+            7,
+            391,
+            250,
+            370
+          ],
+          [
+            391,
+            391,
+            319,
+            370
+          ]
+        ],
+        "edges": [
+          [
+            0.2351,
+            0.9494,
+            0.9892,
+            0.443
+          ],
+          [
+            0.5142,
+            0.9892,
+            0.9838,
+            0.0122
+          ],
+          [
+            0.548,
+            0.9892,
+            0.984,
+            0.5432
+          ],
+          [
+            0.0219,
+            0.9865,
+            0.9843,
+            0.027
+          ]
+        ],
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 178
+          },
+          {
+            "id": "hit-01",
+            "at": 419
+          },
+          {
+            "id": "recover-start",
+            "at": 509
+          },
+          {
+            "id": "recover-end",
+            "at": 813
+          }
+        ]
+      },
+      "durationMs": 813,
+      "hitTimes": [
+        419
+      ],
+      "flight": {
+        "motif": "rime",
+        "colors": [
+          "#62cfff",
+          "#ffdacb"
+        ],
+        "hitMode": "simultaneous",
+        "releaseMs": 178,
+        "recoverMs": 509,
+        "targetMode": "enemy",
+        "row": null,
+        "diagonal": false,
+        "support": false,
+        "subtitle": "进步横送冰刀，刃过肩下，晶渣顺势跌落",
+        "tuning": {
+          "chargeMs": 178,
+          "travelMs": 331,
+          "recoveryMs": 304,
+          "scale": 1,
+          "shake": 0,
+          "flash": 0.12,
+          "cutin": false,
+          "particleScale": 0.78
+        }
+      }
+    },
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "雪牙守门",
+      "skillText": "各 200% 特攻，+1 层寒意；自身获得 20% 最大生命的护盾。",
+      "declaredTarget": "敌方一列及自身",
+      "previewTarget": "column",
+      "events": "同 UID 同拍合并光效，保留每条结算。状态由公共池按快照维护",
+      "visualDirection": "架臂压地，冰裂推进至敌列，狭根上揭出错层冰牙",
+      "actionTrack": {
+        "cardId": "xs130",
+        "style": "rime",
+        "route": "fang",
+        "normal": false,
+        "ultimate": false,
+        "releaseMs": 252,
+        "hitTimes": [
+          604
+        ],
+        "recoveryMs": 528,
+        "stride": 0.098,
+        "lift": 0.072,
+        "force": 0.74,
+        "mode": "simultaneous",
+        "direction": "架臂压地，冰裂推进至敌列，狭根上揭出错层冰牙",
+        "materialFile": "assets/fx/custom/xs03-materials.webp",
+        "ink": "#082844",
+        "poses": {
+          "windup": {
+            "file": "assets/battle/windup.webp",
+            "height": 0.9636,
+            "width": 0.56891,
+            "left": -0.28413,
+            "tip": [
+              0.26089,
+              -0.47924
+            ]
+          },
+          "strike": {
+            "file": "assets/battle/strike.webp",
+            "height": 0.94458,
+            "width": 0.60712,
+            "left": -0.29441,
+            "tip": [
+              0.27783,
+              -0.47741
+            ]
+          },
+          "follow": {
+            "file": "assets/battle/follow.webp",
+            "height": 0.9515,
+            "width": 0.52519,
+            "left": -0.30584,
+            "tip": [
+              0.19468,
+              -0.58083
+            ]
+          }
+        },
+        "cells": [
+          [
+            7,
+            7,
+            370,
+            79
+          ],
+          [
+            391,
+            7,
+            247,
+            370
+          ],
+          [
+            7,
+            391,
+            250,
+            370
+          ],
+          [
+            391,
+            391,
+            319,
+            370
+          ]
+        ],
+        "edges": [
+          [
+            0.2351,
+            0.9494,
+            0.9892,
+            0.443
+          ],
+          [
+            0.5142,
+            0.9892,
+            0.9838,
+            0.0122
+          ],
+          [
+            0.548,
+            0.9892,
+            0.984,
+            0.5432
+          ],
+          [
+            0.0219,
+            0.9865,
+            0.9843,
+            0.027
+          ]
+        ],
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 252
+          },
+          {
+            "id": "hit-01",
+            "at": 604
+          },
+          {
+            "id": "recover-start",
+            "at": 694
+          },
+          {
+            "id": "recover-end",
+            "at": 1132
+          }
+        ]
+      },
+      "durationMs": 1132,
+      "hitTimes": [
+        604
+      ],
+      "flight": {
+        "motif": "rime",
+        "colors": [
+          "#62cfff",
+          "#ffdacb"
+        ],
+        "hitMode": "simultaneous",
+        "releaseMs": 252,
+        "recoverMs": 694,
+        "targetMode": "column",
+        "row": null,
+        "diagonal": false,
+        "support": false,
+        "subtitle": "架臂压地，冰裂推进至敌列，狭根上揭出错层冰牙",
+        "tuning": {
+          "chargeMs": 252,
+          "travelMs": 442,
+          "recoveryMs": 438,
+          "scale": 1,
+          "shake": 0,
+          "flash": 0.12,
+          "cutin": false,
+          "particleScale": 0.78
+        }
+      }
+    },
+    "ultimate": {
+      "skillKey": "xs130-skill-2",
+      "skillName": "镜山冰甲",
+      "skillText": "生成冰甲 2 回合，吸收 260% 特攻伤害；被击破时对攻击者造成 180% 物攻并 +1 层寒意（每份冰甲反击一次）。冰甲存在期间，首次受到的硬控时长缩短为 0。",
+      "declaredTarget": "自身",
+      "previewTarget": "self",
+      "events": "同 UID 同拍合并光效，保留每条结算。状态由公共池按快照维护",
+      "visualDirection": "双臂守中，冰甲先从背后抬起再在身侧扣合，余晶交回公共盾层",
+      "actionTrack": {
+        "cardId": "xs130",
+        "style": "rime",
+        "route": "mantle",
+        "normal": false,
+        "ultimate": true,
+        "releaseMs": 338,
+        "hitTimes": [
+          752
+        ],
+        "recoveryMs": 686,
+        "stride": 0.14,
+        "lift": 0.095,
+        "force": 0,
+        "mode": "simultaneous",
+        "direction": "双臂守中，冰甲先从背后抬起再在身侧扣合，余晶交回公共盾层",
+        "materialFile": "assets/fx/custom/xs03-materials.webp",
+        "ink": "#082844",
+        "poses": {
+          "windup": {
+            "file": "assets/battle/windup.webp",
+            "height": 0.9636,
+            "width": 0.56891,
+            "left": -0.28413,
+            "tip": [
+              0.26089,
+              -0.47924
+            ]
+          },
+          "strike": {
+            "file": "assets/battle/strike.webp",
+            "height": 0.94458,
+            "width": 0.60712,
+            "left": -0.29441,
+            "tip": [
+              0.27783,
+              -0.47741
+            ]
+          },
+          "follow": {
+            "file": "assets/battle/follow.webp",
+            "height": 0.9515,
+            "width": 0.52519,
+            "left": -0.30584,
+            "tip": [
+              0.19468,
+              -0.58083
+            ]
+          }
+        },
+        "cells": [
+          [
+            7,
+            7,
+            370,
+            79
+          ],
+          [
+            391,
+            7,
+            247,
+            370
+          ],
+          [
+            7,
+            391,
+            250,
+            370
+          ],
+          [
+            391,
+            391,
+            319,
+            370
+          ]
+        ],
+        "edges": [
+          [
+            0.2351,
+            0.9494,
+            0.9892,
+            0.443
+          ],
+          [
+            0.5142,
+            0.9892,
+            0.9838,
+            0.0122
+          ],
+          [
+            0.548,
+            0.9892,
+            0.984,
+            0.5432
+          ],
+          [
+            0.0219,
+            0.9865,
+            0.9843,
+            0.027
+          ]
+        ],
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 338
+          },
+          {
+            "id": "hit-01",
+            "at": 752
+          },
+          {
+            "id": "recover-start",
+            "at": 842
+          },
+          {
+            "id": "recover-end",
+            "at": 1438
+          }
+        ]
+      },
+      "durationMs": 1438,
+      "hitTimes": [
+        752
+      ],
+      "flight": {
+        "motif": "rime",
+        "colors": [
+          "#62cfff",
+          "#ffdacb"
+        ],
+        "hitMode": "simultaneous",
+        "releaseMs": 338,
+        "recoverMs": 842,
+        "targetMode": "self",
+        "row": null,
+        "diagonal": false,
+        "support": true,
+        "subtitle": "双臂守中，冰甲先从背后抬起再在身侧扣合，余晶交回公共盾层",
+        "tuning": {
+          "chargeMs": 338,
+          "travelMs": 504,
+          "recoveryMs": 596,
+          "scale": 1,
+          "shake": 0,
+          "flash": 0.12,
+          "cutin": false,
+          "particleScale": 0.78
+        }
+      }
+    }
+  }
 }

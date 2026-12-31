@@ -94,5 +94,603 @@
         "y": 0.72
       }
     }
-  ]
+  ],
+  "batch16": {
+    "preset": "xs-fx-batch16",
+    "runtime": "fx/batch16-action.js",
+    "entries": [
+      {
+        "cardId": "xs238",
+        "skillKey": "normal",
+        "skillName": "乔反律·普攻",
+        "name": "乔反律",
+        "palette": {
+          "primary": "#e1a744",
+          "accent": "#86e3ff",
+          "tone": "#202039",
+          "vignette": "#423078"
+        },
+        "variant": "default",
+        "defaultVariant": true,
+        "mode": "action",
+        "slug": "xs238-knock",
+        "hitTimes": [
+          378
+        ],
+        "baseDuration": 728,
+        "action": {
+          "cells": [
+            [
+              6,
+              6,
+              372,
+              133
+            ],
+            [
+              390,
+              6,
+              314,
+              372
+            ],
+            [
+              774,
+              6,
+              372,
+              230
+            ],
+            [
+              6,
+              390,
+              372,
+              319
+            ],
+            [
+              390,
+              390,
+              372,
+              348
+            ],
+            [
+              774,
+              390,
+              372,
+              355
+            ],
+            [
+              6,
+              774,
+              364,
+              372
+            ]
+          ],
+          "poses": {
+            "windup": {
+              "file": "assets/fx/custom/xs16-windup.webp",
+              "width": 0.627608,
+              "height": 0.972713,
+              "left": -0.236806,
+              "tip": [
+                0.313756,
+                -0.40931
+              ],
+              "grip": [
+                0.263756,
+                -0.38931
+              ]
+            },
+            "strike": {
+              "file": "assets/fx/custom/xs16-strike.webp",
+              "width": 0.682183,
+              "height": 0.983949,
+              "left": -0.476003,
+              "tip": [
+                0.135554,
+                -0.426966
+              ],
+              "grip": [
+                0.085554,
+                -0.406966
+              ]
+            },
+            "follow": {
+              "file": "assets/fx/custom/xs16-follow.webp",
+              "width": 0.65008,
+              "height": 0.974318,
+              "left": -0.453371,
+              "tip": [
+                0.126083,
+                -0.418941
+              ],
+              "grip": [
+                0.076083,
+                -0.398941
+              ]
+            }
+          },
+          "idle": "assets/fx/custom/xs16-idle.webp",
+          "tip": [
+            0.990591,
+            0.477444
+          ],
+          "materialFile": "assets/fx/custom/xs16-atlas.webp",
+          "style": "xs238",
+          "cardId": "xs238",
+          "normal": true,
+          "ultimate": false,
+          "route": "knock",
+          "releaseMs": 146,
+          "hitTimes": [
+            378
+          ],
+          "recoveryMs": 350,
+          "mode": "simultaneous",
+          "sky": false,
+          "approach": "step",
+          "stride": 0.104,
+          "pull": 0.127,
+          "tilt": -0.102,
+          "lift": 0.04,
+          "support": false,
+          "direction": "铜杵先缓后急，撞上时腕骨向后让了半分。",
+          "sound": "xs238",
+          "line": "回声，落判！",
+          "optionalFollow": false,
+          "statusOnly": false,
+          "mixed": false,
+          "force": 0.52,
+          "motion": {
+            "arc": 0.21,
+            "contact": 0.46,
+            "ink": "#202039",
+            "shake": false
+          }
+        },
+        "legacyFile": "assets/fx/sequence-v2/skill-batch06.png",
+        "scope": "targets",
+        "layer": "both",
+        "playbackRate": 1,
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 146
+          },
+          {
+            "id": "hit-01",
+            "at": 378
+          },
+          {
+            "id": "recover-start",
+            "at": 468
+          },
+          {
+            "id": "recover-end",
+            "at": 728
+          }
+        ],
+        "flight": {
+          "motif": "xs238",
+          "colors": [
+            "#e1a744",
+            "#86e3ff"
+          ],
+          "releaseMs": 146,
+          "recoverMs": 468,
+          "hitMode": "simultaneous",
+          "targetMode": "enemy",
+          "targetCount": 1,
+          "support": false,
+          "subtitle": "铜杵先缓后急，撞上时腕骨向后让了半分。",
+          "tuning": {
+            "chargeMs": 146,
+            "travelMs": 322,
+            "recoveryMs": 260,
+            "shake": 0,
+            "flash": 0,
+            "scale": 1,
+            "cutin": false,
+            "particleScale": 0.8
+          }
+        }
+      },
+      {
+        "cardId": "xs238",
+        "skillKey": "skill",
+        "skillName": "立反律",
+        "name": "乔反律",
+        "palette": {
+          "primary": "#e1a744",
+          "accent": "#86e3ff",
+          "tone": "#202039",
+          "vignette": "#423078"
+        },
+        "variant": "default",
+        "defaultVariant": true,
+        "mode": "action",
+        "slug": "xs238-edict",
+        "hitTimes": [
+          745
+        ],
+        "baseDuration": 1292,
+        "action": {
+          "cells": [
+            [
+              6,
+              6,
+              372,
+              133
+            ],
+            [
+              390,
+              6,
+              314,
+              372
+            ],
+            [
+              774,
+              6,
+              372,
+              230
+            ],
+            [
+              6,
+              390,
+              372,
+              319
+            ],
+            [
+              390,
+              390,
+              372,
+              348
+            ],
+            [
+              774,
+              390,
+              372,
+              355
+            ],
+            [
+              6,
+              774,
+              364,
+              372
+            ]
+          ],
+          "poses": {
+            "windup": {
+              "file": "assets/fx/custom/xs16-windup.webp",
+              "width": 0.627608,
+              "height": 0.972713,
+              "left": -0.236806,
+              "tip": [
+                0.313756,
+                -0.40931
+              ],
+              "grip": [
+                0.263756,
+                -0.38931
+              ]
+            },
+            "strike": {
+              "file": "assets/fx/custom/xs16-strike.webp",
+              "width": 0.682183,
+              "height": 0.983949,
+              "left": -0.476003,
+              "tip": [
+                0.135554,
+                -0.426966
+              ],
+              "grip": [
+                0.085554,
+                -0.406966
+              ]
+            },
+            "follow": {
+              "file": "assets/fx/custom/xs16-follow.webp",
+              "width": 0.65008,
+              "height": 0.974318,
+              "left": -0.453371,
+              "tip": [
+                0.126083,
+                -0.418941
+              ],
+              "grip": [
+                0.076083,
+                -0.398941
+              ]
+            }
+          },
+          "idle": "assets/fx/custom/xs16-idle.webp",
+          "tip": [
+            0.990591,
+            0.477444
+          ],
+          "materialFile": "assets/fx/custom/xs16-atlas.webp",
+          "style": "xs238",
+          "cardId": "xs238",
+          "normal": false,
+          "ultimate": false,
+          "route": "edict",
+          "releaseMs": 292,
+          "hitTimes": [
+            745
+          ],
+          "recoveryMs": 547,
+          "mode": "simultaneous",
+          "sky": false,
+          "approach": "cast",
+          "stride": 0.032,
+          "pull": 0.127,
+          "tilt": -0.102,
+          "lift": 0.04,
+          "support": true,
+          "direction": "横臂敲钟，肩上浮起铜色护沿，反噬印交给状态层。",
+          "sound": "xs238",
+          "line": "回声，落判！",
+          "optionalFollow": false,
+          "statusOnly": false,
+          "mixed": false,
+          "force": 0,
+          "motion": {
+            "arc": 0.18,
+            "contact": 0.36,
+            "ink": "#202039",
+            "shake": false
+          }
+        },
+        "legacyFile": "assets/fx/sequence-v2/skill-batch06.png",
+        "scope": "targets",
+        "layer": "both",
+        "playbackRate": 1,
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 292
+          },
+          {
+            "id": "hit-01",
+            "at": 745
+          },
+          {
+            "id": "recover-start",
+            "at": 835
+          },
+          {
+            "id": "recover-end",
+            "at": 1292
+          }
+        ],
+        "flight": {
+          "motif": "xs238",
+          "colors": [
+            "#e1a744",
+            "#86e3ff"
+          ],
+          "releaseMs": 292,
+          "recoverMs": 835,
+          "hitMode": "simultaneous",
+          "targetMode": "self",
+          "targetCount": 1,
+          "support": true,
+          "subtitle": "横臂敲钟，肩上浮起铜色护沿，反噬印交给状态层。",
+          "tuning": {
+            "chargeMs": 292,
+            "travelMs": 543,
+            "recoveryMs": 457,
+            "shake": 0,
+            "flash": 0,
+            "scale": 1,
+            "cutin": false,
+            "particleScale": 0.8
+          }
+        }
+      },
+      {
+        "cardId": "xs238",
+        "skillKey": "xs238-skill-2",
+        "skillName": "回声裁定",
+        "name": "乔反律",
+        "palette": {
+          "primary": "#e1a744",
+          "accent": "#86e3ff",
+          "tone": "#202039",
+          "vignette": "#423078"
+        },
+        "variant": "default",
+        "defaultVariant": true,
+        "mode": "action",
+        "slug": "xs238-verdict",
+        "hitTimes": [
+          1166
+        ],
+        "baseDuration": 2053,
+        "action": {
+          "cells": [
+            [
+              6,
+              6,
+              372,
+              133
+            ],
+            [
+              390,
+              6,
+              314,
+              372
+            ],
+            [
+              774,
+              6,
+              372,
+              230
+            ],
+            [
+              6,
+              390,
+              372,
+              319
+            ],
+            [
+              390,
+              390,
+              372,
+              348
+            ],
+            [
+              774,
+              390,
+              372,
+              355
+            ],
+            [
+              6,
+              774,
+              364,
+              372
+            ]
+          ],
+          "poses": {
+            "windup": {
+              "file": "assets/fx/custom/xs16-windup.webp",
+              "width": 0.627608,
+              "height": 0.972713,
+              "left": -0.236806,
+              "tip": [
+                0.313756,
+                -0.40931
+              ],
+              "grip": [
+                0.263756,
+                -0.38931
+              ]
+            },
+            "strike": {
+              "file": "assets/fx/custom/xs16-strike.webp",
+              "width": 0.682183,
+              "height": 0.983949,
+              "left": -0.476003,
+              "tip": [
+                0.135554,
+                -0.426966
+              ],
+              "grip": [
+                0.085554,
+                -0.406966
+              ]
+            },
+            "follow": {
+              "file": "assets/fx/custom/xs16-follow.webp",
+              "width": 0.65008,
+              "height": 0.974318,
+              "left": -0.453371,
+              "tip": [
+                0.126083,
+                -0.418941
+              ],
+              "grip": [
+                0.076083,
+                -0.398941
+              ]
+            }
+          },
+          "idle": "assets/fx/custom/xs16-idle.webp",
+          "tip": [
+            0.990591,
+            0.477444
+          ],
+          "materialFile": "assets/fx/custom/xs16-atlas.webp",
+          "style": "xs238",
+          "cardId": "xs238",
+          "normal": false,
+          "ultimate": true,
+          "route": "verdict",
+          "releaseMs": 458,
+          "hitTimes": [
+            1166
+          ],
+          "recoveryMs": 887,
+          "mode": "simultaneous",
+          "sky": false,
+          "approach": "cast",
+          "stride": 0.032,
+          "pull": 0.127,
+          "tilt": -0.102,
+          "lift": 0.04,
+          "support": false,
+          "direction": "高架编钟依次摆起，撞杵划过最低点。主钟反向摆回，回声只在尚有反噬印的敌人身上合相。",
+          "sound": "xs238",
+          "line": "回声，落判！",
+          "optionalFollow": false,
+          "statusOnly": false,
+          "mixed": false,
+          "voiceFile": "content/cards/xs238/assets/audio/xs16-ultimate.mp3",
+          "force": 1.02,
+          "motion": {
+            "arc": 0.15,
+            "contact": 0.46,
+            "ink": "#202039",
+            "shake": true
+          }
+        },
+        "legacyFile": "assets/fx/sequence-v2/xs238-skill-2-batch06.png",
+        "scope": "targets",
+        "layer": "both",
+        "playbackRate": 1,
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 458
+          },
+          {
+            "id": "hit-01",
+            "at": 1166
+          },
+          {
+            "id": "recover-start",
+            "at": 1256
+          },
+          {
+            "id": "recover-end",
+            "at": 2053
+          }
+        ],
+        "flight": {
+          "motif": "xs238",
+          "colors": [
+            "#e1a744",
+            "#86e3ff"
+          ],
+          "releaseMs": 458,
+          "recoverMs": 1256,
+          "hitMode": "simultaneous",
+          "targetMode": "enemy",
+          "targetCount": 1,
+          "support": false,
+          "subtitle": "高架编钟依次摆起，撞杵划过最低点。主钟反向摆回，回声只在尚有反噬印的敌人身上合相。",
+          "tuning": {
+            "chargeMs": 458,
+            "travelMs": 798,
+            "recoveryMs": 797,
+            "shake": 0,
+            "flash": 0,
+            "scale": 1,
+            "cutin": false,
+            "particleScale": 0.8
+          }
+        }
+      }
+    ]
+  }
 }

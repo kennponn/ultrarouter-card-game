@@ -7,7 +7,7 @@ import (
 
 func TestCaptainUnlockBoundaries(t *testing.T) {
 	s := newGachaState(time.Now())
-	for action, level := range map[string]int{"card_feed": 2, "skill_point": 5, "shard_decompose": 14, "use_gear_material_box": 8, "card_breakthrough": 10, "star": 12, "guild_join": 20, "guildwar_signup": 24, "world_boss_squad": 30, "world_boss_challenge": 30, "awakening": 40, "gem2_feed": 38, "chip4_draw": 50, "curio_draw": 62, "iv_roll": 66, "potential_upgrade": 72, "teams_save": 44, "artifact_rebirth": 38, "sigil_craft": 48, "sigil_refine": 52, "gear_star": 19, "weapon_awaken": 41, "chip4_protocol": 56, "curio_reforge": 68} {
+	for action, level := range map[string]int{"shard_decompose": 14, "guild_join": 20, "guildwar_signup": 24, "world_boss_squad": 30, "world_boss_challenge": 30, "teams_save": 44} {
 		in := GachaActionIntent{Action: action}
 		s.Captain.Level = level - 1
 		if checkGachaAccess(s, in) == nil {
@@ -36,5 +36,24 @@ func TestFirstVoyageAccess(t *testing.T) {
 		if p.Kind == "resources" && allowVoyageStart(s, name) {
 			t.Fatal("resource access too early")
 		}
+	}
+}
+
+func TestClientOnlyCultivationSchedule(t *testing.T) {
+	s := newGachaState(time.Now())
+	s.Captain.Level = 1
+	for _, action := range []string{"card_feed", "skill_point", "use_gear_material_box", "card_breakthrough", "star", "gem2_feed", "chip4_draw", "curio_draw", "iv_roll", "potential_upgrade", "artifact_rebirth", "sigil_craft", "sigil_refine", "gear_star", "weapon_awaken", "chip4_protocol", "curio_reforge", "talent", "weapon_engrave"} {
+		if err := checkGachaAccess(s, GachaActionIntent{Action: action}); err != nil {
+			t.Errorf("server applied presentation level to %s", action)
+		}
+	}
+	s.Captain.Level = 150
+	for _, action := range []string{"awakening", "awakening_branch", "awakening_preview", "trial_diagnosis", "secondary_train", "secondary_branch", "secondary_select"} {
+		if checkGachaAccess(s, GachaActionIntent{Action: action}) == nil {
+			t.Errorf("retired %s accepted", action)
+		}
+	}
+	if allowVoyageStart(s, "trial_c01_1") || !allowVoyageStart(s, "dual_trial") {
+		t.Error("retire only personal trials")
 	}
 }

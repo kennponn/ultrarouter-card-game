@@ -49,5 +49,116 @@
     "assets/fx/custom/skill-impact.png",
     "assets/fx/custom/ult-impact.png"
   ],
-  "status": "in_progress"
+  "status": "in_progress",
+  "batch16": {
+    "title": "XS 第十六批 · 万象惊蛰",
+    "palette": {
+      "primary": "#e94470",
+      "accent": "#5ee6ec",
+      "tone": "#24122f",
+      "vignette": "#3D2461"
+    },
+    "element": "dark",
+    "role": "support",
+    "rarity": "S",
+    "source": "assets/fx/custom/xs16-poses.png",
+    "material": "assets/fx/custom/xs16-plate.png",
+    "prompt": "xs16-prompts.md",
+    "voice": "content/cards/xs257/assets/audio/xs16-ultimate.mp3",
+    "staging": "右向标准直立，脚底居中，敌方整组水平镜像。接触只随实际战报。禁止添加光球、整屏白闪和虚构伤害。",
+    "actions": [
+      {
+        "key": "normal",
+        "skillName": "易虚枝·普攻",
+        "route": "bolt",
+        "direction": "袖箭先藏在手背，腕尖一颤便已飞出。",
+        "targetMode": "enemy",
+        "releaseMs": 118,
+        "hitTimes": [
+          347
+        ],
+        "baseDuration": 654,
+        "observed": [
+          {
+            "count": 6,
+            "targets": [
+              "e1"
+            ]
+          },
+          {
+            "count": 3,
+            "targets": [
+              "e1"
+            ]
+          },
+          {
+            "count": 1,
+            "targets": [
+              "e0"
+            ]
+          }
+        ],
+        "description": "对一名敌人造成100%特攻伤害，获得30怒气。"
+      },
+      {
+        "key": "skill",
+        "skillName": "先摆空盒",
+        "route": "feint",
+        "direction": "开匣，空盖翻向反面，振翅声从身后传来。虚招只亮一息。",
+        "targetMode": "self",
+        "releaseMs": 217,
+        "hitTimes": [
+          619
+        ],
+        "baseDuration": 1085,
+        "observed": [
+          {
+            "count": 6,
+            "targets": []
+          },
+          {
+            "count": 3,
+            "targets": []
+          },
+          {
+            "count": 1,
+            "targets": []
+          }
+        ],
+        "description": "本人⑤时登记虚招1轮，伪装成1次可兑现的技能记录；该记录公开标为“未验”，敌人选择迟滞或拓印它时反制落空并损失20怒，每场最多惩罚2次。正常驱散可拆虚招而不受惩罚，普通伤害照常命中。 【因果重构】先摆空盒设下虚实诈术并偷录敌方护盾，触发「镜界偷技」无视嘲讽反噬主核！"
+      },
+      {
+        "key": "xs257-skill-2",
+        "skillName": "千盒反噬",
+        "route": "riddle",
+        "direction": "层层漆匣错位翻开，飞蛾朝不同方向散去。百般虚影折叠成一点，匣底真箭最后才加速穿出。",
+        "targetMode": "enemy",
+        "releaseMs": 397,
+        "hitTimes": [
+          1114
+        ],
+        "baseDuration": 1927,
+        "observed": [
+          {
+            "count": 6,
+            "targets": [
+              "e0"
+            ]
+          },
+          {
+            "count": 3,
+            "targets": [
+              "e0"
+            ]
+          },
+          {
+            "count": 1,
+            "targets": [
+              "e0"
+            ]
+          }
+        ]
+      }
+    ]
+  }
 }

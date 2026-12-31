@@ -91,6 +91,9 @@ class DatabaseHarnessTests(unittest.TestCase):
                     'TestGachaRevokedOneTimeGiftCodeStaysDisabled', 'TestGachaRevokedOneTimeGiftCodeDoesNotGrantAtCapacityBoundary',
                     'TestGachaRevokedOneTimeGiftCodePublicCatalogsContainNoActiveCodes'}
         expected.update({
+            'TestGachaBattlePoolCompetitionLongFight',
+            'TestGachaBattlePoolExplicitOutcome',
+            'TestGachaBattlePoolRejectsPartialPVPTimeout',
             'TestGachaBattlePoolMatchesOneshotAndNoCrossBattlePollution',
             'TestGachaBattlePoolOneshotFallbackSwitch',
             'TestGachaBattlePoolRotatesAtMaxRuns',
@@ -110,6 +113,8 @@ class DatabaseHarnessTests(unittest.TestCase):
             'TestGachaPatchActionAndRunEnvelope',
             'TestGachaPatchDiffAndRoundtrip',
             'TestGachaPerfConcurrencySuite',
+            'TestGachaPerfReadPaths',
+            'TestGachaPerfReadPathsMembership',
             'TestGachaPerfReplayRetentionThreeDaysAndThreeEditions',
             'TestGachaPerfRollbackSwitches',
             'TestGachaPerfSQLCountersAndOptionsCache',

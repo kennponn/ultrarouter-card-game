@@ -49,5 +49,83 @@
     "assets/fx/custom/skill-impact.png",
     "assets/fx/custom/ult-impact.png"
   ],
-  "status": "in_progress"
+  "status": "in_progress",
+  "batch09": {
+    "group": "回归覆盖",
+    "cardId": "xs131",
+    "name": "步逢蒲",
+    "element": "fire",
+    "role": "assault",
+    "rarity": "SSR",
+    "actions": [
+      {
+        "key": "normal",
+        "skillName": "步逢蒲·普攻",
+        "route": "thread",
+        "style": "xs131",
+        "direction": "薄刃以短促挑步刻出冰线。",
+        "releaseMs": 146,
+        "hitTimes": [
+          402
+        ],
+        "optionalFollow": false,
+        "baseDuration": 743,
+        "materialFile": "assets/fx/custom/xs09-atlas.webp",
+        "target": "enemy",
+        "diagonal": false,
+        "statusOnly": false,
+        "support": false,
+        "rule": "one p100",
+        "label": "常规单体"
+      },
+      {
+        "key": "skill",
+        "skillName": "轻开线",
+        "route": "crossThread",
+        "style": "xs131",
+        "direction": "轻刀擦过同列，在地面留下一道冰蓝刻痕。",
+        "releaseMs": 266,
+        "hitTimes": [
+          677
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1168,
+        "materialFile": "assets/fx/custom/xs09-atlas.webp",
+        "target": "column",
+        "diagonal": false,
+        "statusOnly": false,
+        "support": false,
+        "rule": "col p260 armor",
+        "label": "敌方一列"
+      },
+      {
+        "key": "xs131-skill-2",
+        "skillName": "重走旧线",
+        "route": "openLine",
+        "style": "xs131",
+        "direction": "冷刃贴地先划旧路，重刀循线掀起冰层，暗红火心从底下透出。",
+        "releaseMs": 388,
+        "hitTimes": [
+          1052
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1767,
+        "materialFile": "assets/fx/custom/xs09-atlas.webp",
+        "target": "column",
+        "diagonal": false,
+        "statusOnly": false,
+        "support": false,
+        "rule": "col p340",
+        "label": "敌方一列"
+      }
+    ],
+    "spoken": "重走，旧线！",
+    "material": "wire",
+    "palette": {
+      "primary": "#F05D42",
+      "accent": "#FFD9A0",
+      "tone": "#2E1618",
+      "vignette": "#6E2622"
+    }
+  }
 }

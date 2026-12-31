@@ -49,5 +49,81 @@
     "assets/fx/custom/skill-impact.png",
     "assets/fx/custom/ult-impact.png"
   ],
-  "status": "in_progress"
+  "status": "in_progress",
+  "batch11": {
+    "group": "重点演出",
+    "cardId": "xs097",
+    "name": "尹螺红",
+    "element": "steel",
+    "role": "sniper",
+    "rarity": "B",
+    "actions": [
+      {
+        "key": "normal",
+        "skillName": "尹螺红·普攻",
+        "route": "draw",
+        "style": "xs097",
+        "direction": "贴鞘拔刀，臂短刃长，前端挑起一线赤光。",
+        "releaseMs": 126,
+        "hitTimes": [
+          372
+        ],
+        "optionalFollow": false,
+        "baseDuration": 674,
+        "materialFile": "assets/fx/custom/xs11-atlas.webp",
+        "target": "enemy",
+        "statusOnly": false,
+        "support": false,
+        "rule": "one p100",
+        "label": "常规单体"
+      },
+      {
+        "key": "skill",
+        "skillName": "侧切",
+        "route": "flank",
+        "style": "xs097",
+        "direction": "斜走半步，让过前排，从后排背侧反削。",
+        "releaseMs": 235,
+        "hitTimes": [
+          638
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1088,
+        "materialFile": "assets/fx/custom/xs11-atlas.webp",
+        "target": "row",
+        "row": "back",
+        "statusOnly": false,
+        "support": false,
+        "rule": "back p175 armor",
+        "label": "敌方后排最低生命者"
+      },
+      {
+        "key": "xs097-skill-2",
+        "skillName": "接右手",
+        "route": "relay",
+        "style": "xs097",
+        "direction": "转胯送刃，左右手刀势在两翼交接，高低两道赤锋贯阵，刃过才听钢片落地。",
+        "releaseMs": 348,
+        "hitTimes": [
+          968
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1652,
+        "materialFile": "assets/fx/custom/xs11-atlas.webp",
+        "target": "allEnemies",
+        "statusOnly": false,
+        "support": false,
+        "rule": "all p205 pierce25 inspire",
+        "label": "梁荻青或同列友方"
+      }
+    ],
+    "spoken": "接刀，断浪！",
+    "material": "sabre",
+    "palette": {
+      "primary": "#ff534d",
+      "accent": "#ffd695",
+      "tone": "#370f21",
+      "vignette": "#54263B"
+    }
+  }
 }

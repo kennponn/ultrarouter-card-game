@@ -217,7 +217,7 @@ func gachaFleetIndex(userID int, state *GachaGameState) (map[string]any, error) 
 		"fleet_members": 0, "fleet_week": "", "fleet_score": 0, "fleet_name": ""}
 	if guild := state.Guild; guild != nil {
 		columns["fleet_leader"] = guild.LeaderID
-		if validGachaGuildOwner(guild, userID, fmt.Sprintf("%08X", userID)) {
+		if validGachaGuildOwner(guild, userID, guild.Code) {
 			columns["fleet_members"], columns["fleet_name"] = len(guild.Members), guild.Name
 			columns["fleet_week"], columns["fleet_score"] = guild.Week, fleetScore(guild)
 		}
@@ -269,6 +269,7 @@ func initializeGachaFleetIndexes() error {
 
 type GachaFleetEntry struct {
 	GachaFleetPortrait
+	leaderID       int
 	ManualApproval bool   `json:"manual_approval,omitempty"`
 	GuildLevel     int    `json:"guild_level,omitempty"`
 	MemberLimit    int    `json:"member_limit,omitempty"`
@@ -361,13 +362,13 @@ func GetGachaFleet(userID int, board string, after int, now time.Time) (*GachaFl
 	type fleetBoardRow struct {
 		UserID, Value, Members, GuildLevel, MemberLimit int
 		ManualApproval                                  bool
-		Name, Week, Portrait                            string
+		Name, Week, Portrait, GuildCode                 string
 	}
 	if board == "directory" || board == "guild" {
 		cacheKey := fmt.Sprintf("%s:%s:%d", board, week, after)
 		snap, err := gachaFleetBoardCache.GetOrLoad(DB, cacheKey, gachaFleetCacheTTL, func() (gachaFleetBoardSnapshot, error) {
 			var rows []fleetBoardRow
-			projection := "gacha_guilds.leader_user_id AS user_id, " + name + " AS name, " + column + " AS value, gacha_guilds.member_count AS members, gacha_guilds.week AS week, gacha_guilds.manual_approval AS manual_approval, gacha_guilds.guild_level AS guild_level, gacha_guilds.member_limit AS member_limit"
+			projection := "gacha_guilds.guild_code, gacha_guilds.leader_user_id AS user_id, " + name + " AS name, " + column + " AS value, gacha_guilds.member_count AS members, gacha_guilds.week AS week, gacha_guilds.manual_approval AS manual_approval, gacha_guilds.guild_level AS guild_level, gacha_guilds.member_limit AS member_limit"
 			if board == "guild" {
 				projection += ", gacha_players.fleet_portrait AS portrait"
 			}
@@ -396,7 +397,8 @@ func GetGachaFleet(userID int, board string, after int, now time.Time) (*GachaFl
 				entry := GachaFleetEntry{
 					Name:           row.Name,
 					Value:          row.Value,
-					Code:           fmt.Sprintf("%08X", row.UserID),
+					Code:           row.GuildCode,
+					leaderID:       row.UserID,
 					Members:        row.Members,
 					ManualApproval: row.ManualApproval,
 					GuildLevel:     row.GuildLevel,
@@ -424,16 +426,12 @@ func GetGachaFleet(userID int, board string, after int, now time.Time) (*GachaFl
 			return nil, err
 		}
 		view.Next = snap.Next
-		ownerCode := ""
-		if ownerID > 0 {
-			ownerCode = fmt.Sprintf("%08X", ownerID)
-		}
 		view.Entries = make([]GachaFleetEntry, len(snap.Entries))
 		for index, entry := range snap.Entries {
 			if len(entry.Team) > 0 {
 				entry.Team = slices.Clone(entry.Team)
 			}
-			if ownerCode != "" && entry.Code == ownerCode {
+			if ownerID > 0 && entry.leaderID == ownerID {
 				entry.Mine = true
 				if board == "guild" {
 					view.MyRank, view.MyValue, view.MyName, view.MyLevel = int64(index+1+after), entry.Value, entry.Name, entry.Level

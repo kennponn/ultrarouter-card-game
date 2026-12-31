@@ -7,7 +7,16 @@ function fixture(t){
  const store={sessionEpoch:1,ready:()=>true,serverNow:()=>1000,profile:{progression:{dual_tiers:tiers,features:{dual:true}}},mutate:async(a,f)=>{calls.push([a,JSON.parse(JSON.stringify(f))]);return {};}};
  const ctx=vm.createContext({GAME_GOLD_UNIT:10_000,SAVE:save,Store:store,GIRLS:girls,document:dom.window.document,window:dom.window,esc:s=>String(s),toast:s=>messages.push(s),renderGrowth:()=>{},showActivityBattle:r=>plays.push(r)});
  const api=vm.runInContext(fs.readFileSync('frontend/js/features/progression/dual-wings.js','utf8')+';({growthDualWingsMarkup,prepareDualWings,replaceDualWing,fightDualWing,selectDualTier,stopDualWingsView})',ctx);
- const render=()=>dom.window.document.querySelector('main').innerHTML=api.growthDualWingsMarkup();render();return {save,store,calls,plays,messages,api,doc:dom.window.document,render};
+ const render=()=>dom.window.document.querySelector('main').innerHTML=api.growthDualWingsMarkup();
+ function bindEditor(){
+   ctx.editFormationSlots=vm.runInNewContext(fs.readFileSync('frontend/js/shared/ui.js','utf8')+';editFormationSlots',{document:ctx.document,window:ctx.window});
+   ctx.GIRLS_BY_ID=new Map(girls.map(g=>[g.id,g]));
+   ctx.performance=dom.window.performance;
+   ctx.battleRunning=false;
+   vm.runInContext(fs.readFileSync('frontend/js/shared/formation-drag.js','utf8'),ctx);
+   dom.window.FormationDrag.bind();
+ }
+ render();return {save,store,calls,plays,messages,api,doc:dom.window.document,render,bindEditor};
 }
 test('dual prepares two distinct qualified teams and submits server revision without local rewards',async t=>{const f=fixture(t),before=JSON.stringify(f.save);assert.match(f.doc.body.textContent,/每周按最高奖励补差/);await f.api.prepareDualWings();assert.deepEqual(f.calls,[['dual_prepare',{choice:'bronze:barrier:single',item_id:'2026-W49:3',squad:['c0','c1','c2','c3','c4','c5'],count:7}]]);assert.equal(JSON.stringify(f.save),before);});
 test('dual blocks duplicate teams and limits double modifiers to gold',async t=>{const f=fixture(t);f.doc.getElementById('dual-team-3').value='c3';await f.api.prepareDualWings();assert.equal(f.calls.length,0);assert.match(f.messages[0],/不得重复/);assert.equal(f.doc.getElementById('dual-double').disabled,true);f.api.selectDualTier('gold');assert.equal(f.doc.getElementById('dual-double').disabled,false);assert.match(f.doc.body.textContent,/每战 18 体力/);});
@@ -82,4 +91,49 @@ test('double modifier stays a gold-only explicit choice across redraws',async t=
  f.api.selectDualTier('bronze');assert.equal(f.doc.getElementById('dual-double').checked,false);
  await f.api.prepareDualWings();assert.match(f.calls[0][1].choice,/:single$/);
  f.api.selectDualTier('gold');assert.equal(f.doc.getElementById('dual-double').checked,true);
+});
+
+test('native dual select swaps across teams, survives tier redraw and respects the rendered revision', async t=>{
+ const f=fixture(t);f.bindEditor();
+ const w=f.doc.defaultView, slot=i=>f.doc.getElementById('dual-team-'+i);
+ function choose(i,id){
+   slot(i).value=id;
+   slot(i).dispatchEvent(new w.Event('change',{bubbles:true}));
+ }
+ choose(1,'c4');
+ assert.equal(slot(1).value,'c4');
+ assert.equal(slot(7).value,'c1');
+ assert.deepEqual(f.save.progression.trial_squad,['c0','c1','c2']);
+ f.api.selectDualTier('gold');
+ f.api.selectDualTier('bronze');
+ assert.equal(f.doc.querySelectorAll('[data-formation-slot]').length,12);
+ assert.equal(slot(7).value,'c1');
+ assert.equal(f.calls.length,0);
+ await f.api.prepareDualWings();
+ assert.deepEqual(f.calls,[['dual_prepare',{choice:'bronze:barrier:single',item_id:'2026-W49:3',squad:['c0','c4','c2','c3','c1','c5'],count:7}]]);
+ f.save.progression.dual_wings.revision++;
+ choose(1,'c0');
+ assert.equal(slot(1).value,'c4');
+ assert.equal(slot(0).value,'c0');
+});
+
+test('dual reserve taps replace occupied slots, escape cancels and no edit submits a draft', t=>{
+ const f=fixture(t);f.bindEditor();
+ const w=f.doc.defaultView, target=f.doc.querySelector('[data-formation-slot="1,0"]');
+ const reserve=f.doc.querySelector('[data-formation-reserve="c6"]');
+ function tap(node){
+   for(const type of ['pointerdown','pointerup','click']){
+     const event=new w.MouseEvent(type,{bubbles:true,cancelable:true,button:0});
+     Object.assign(event,{pointerId:1,pointerType:'touch',isPrimary:true});
+     node.dispatchEvent(event);
+   }
+ }
+ tap(reserve);
+ f.doc.dispatchEvent(new w.KeyboardEvent('keydown',{key:'Escape'}));
+ tap(target);
+ assert.equal(f.doc.getElementById('dual-team-6').value,'c3');
+ tap(reserve);tap(target);
+ assert.equal(f.doc.getElementById('dual-team-6').value,'c6');
+ assert.deepEqual(f.save.progression.reserve_squad,['c3','c4','c5']);
+ assert.equal(f.calls.length,0);
 });

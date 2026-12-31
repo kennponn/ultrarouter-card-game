@@ -9,12 +9,10 @@
       "skillName": "借身",
       "variant": "default",
       "defaultVariant": true,
-      "mode": "sheet",
+      "mode": "choreography",
       "slug": "xs080-skill-default",
-      "file": "assets/fx/sequence-v2/skill-batch02.png",
-      "columns": 6,
-      "rows": 4,
-      "frames": 24,
+      "file": "assets/fx/custom/strike28.webp",
+      "frames": 78,
       "mood": "fury",
       "subPalette": "b02_xs080_contract_edict",
       "palette": {
@@ -23,32 +21,59 @@
         "tone": "#241429",
         "vignette": "#522254"
       },
-      "env": {
-        "theme": "abyss",
-        "tone": "#241429",
-        "vignette": "#522254",
-        "rim": "#ED87D2",
-        "accent": "#FFE0F7",
-        "intensity": 0.85,
-        "motes": 24,
-        "groundPool": true,
-        "shatterOnUlt": false,
-        "hitStopOnUlt": false
-      },
-      "baseDuration": 3300,
+      "baseDuration": 1290,
       "hitTimes": [
-        1300,
-        2100
+        760
       ],
       "playbackRate": 1,
-      "scope": "targets",
-      "sizeFactor": 0.72,
-      "layer": "both",
-      "blend": "normal",
-      "anchor": {
-        "x": 0.5,
-        "y": 0.72
-      }
+      "timeScale": 1,
+      "choreography": {
+        "kind": "strike28",
+        "gesture": "vine"
+      },
+      "flight": {
+        "releaseMs": 274,
+        "recoverMs": 870,
+        "hitMode": "perTarget",
+        "targetMode": "single",
+        "support": false,
+        "row": "front",
+        "diagonal": false,
+        "targetCount": 1,
+        "colors": [
+          "#D457B3",
+          "#FFE0F7"
+        ],
+        "subtitle": "青铜蛇首探出，契印随行",
+        "sound": "cast",
+        "tuning": {
+          "chargeMs": 274,
+          "travelMs": 596,
+          "recoveryMs": 420
+        }
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 274
+        },
+        {
+          "id": "hit-01",
+          "at": 760
+        },
+        {
+          "id": "recover-start",
+          "at": 870
+        },
+        {
+          "id": "recover-end",
+          "at": 1290
+        }
+      ]
     },
     {
       "name": "佘藏晦",
@@ -56,12 +81,10 @@
       "skillName": "借身",
       "variant": "basic",
       "defaultVariant": false,
-      "mode": "sheet",
+      "mode": "choreography",
       "slug": "xs080-skill-basic",
-      "file": "assets/fx/sequence-v2/skill-batch02.png",
-      "columns": 6,
-      "rows": 4,
-      "frames": 24,
+      "file": "assets/fx/custom/strike28.webp",
+      "frames": 78,
       "mood": "fury",
       "subPalette": "b02_xs080_contract_edict",
       "palette": {
@@ -70,32 +93,59 @@
         "tone": "#241429",
         "vignette": "#522254"
       },
-      "env": {
-        "theme": "abyss",
-        "tone": "#241429",
-        "vignette": "#522254",
-        "rim": "#ED87D2",
-        "accent": "#FFE0F7",
-        "intensity": 0.85,
-        "motes": 24,
-        "groundPool": true,
-        "shatterOnUlt": false,
-        "hitStopOnUlt": false
-      },
-      "baseDuration": 3300,
+      "baseDuration": 1290,
       "hitTimes": [
-        1300,
-        2100
+        760
       ],
       "playbackRate": 1,
-      "scope": "targets",
-      "sizeFactor": 0.72,
-      "layer": "both",
-      "blend": "normal",
-      "anchor": {
-        "x": 0.5,
-        "y": 0.72
-      }
+      "timeScale": 1,
+      "choreography": {
+        "kind": "strike28",
+        "gesture": "vine"
+      },
+      "flight": {
+        "releaseMs": 274,
+        "recoverMs": 870,
+        "hitMode": "perTarget",
+        "targetMode": "single",
+        "support": false,
+        "row": "front",
+        "diagonal": false,
+        "targetCount": 1,
+        "colors": [
+          "#D457B3",
+          "#FFE0F7"
+        ],
+        "subtitle": "青铜蛇首探出，契印随行",
+        "sound": "cast",
+        "tuning": {
+          "chargeMs": 274,
+          "travelMs": 596,
+          "recoveryMs": 420
+        }
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 274
+        },
+        {
+          "id": "hit-01",
+          "at": 760
+        },
+        {
+          "id": "recover-start",
+          "at": 870
+        },
+        {
+          "id": "recover-end",
+          "at": 1290
+        }
+      ]
     },
     {
       "name": "佘藏晦",
@@ -103,12 +153,10 @@
       "skillName": "借身",
       "variant": "wager",
       "defaultVariant": false,
-      "mode": "sheet",
+      "mode": "choreography",
       "slug": "xs080-skill-wager",
-      "file": "assets/fx/sequence-v2/skill-batch02.png",
-      "columns": 6,
-      "rows": 4,
-      "frames": 24,
+      "file": "assets/fx/custom/strike28.webp",
+      "frames": 78,
       "mood": "fury",
       "subPalette": "b02_xs080_contract_edict",
       "palette": {
@@ -117,32 +165,59 @@
         "tone": "#241429",
         "vignette": "#522254"
       },
-      "env": {
-        "theme": "abyss",
-        "tone": "#241429",
-        "vignette": "#522254",
-        "rim": "#ED87D2",
-        "accent": "#FFE0F7",
-        "intensity": 0.85,
-        "motes": 24,
-        "groundPool": true,
-        "shatterOnUlt": false,
-        "hitStopOnUlt": false
-      },
-      "baseDuration": 3300,
+      "baseDuration": 1290,
       "hitTimes": [
-        1300,
-        2100
+        760
       ],
       "playbackRate": 1,
-      "scope": "targets",
-      "sizeFactor": 0.72,
-      "layer": "both",
-      "blend": "normal",
-      "anchor": {
-        "x": 0.5,
-        "y": 0.72
-      }
+      "timeScale": 1,
+      "choreography": {
+        "kind": "strike28",
+        "gesture": "vine"
+      },
+      "flight": {
+        "releaseMs": 274,
+        "recoverMs": 870,
+        "hitMode": "perTarget",
+        "targetMode": "single",
+        "support": false,
+        "row": "front",
+        "diagonal": false,
+        "targetCount": 1,
+        "colors": [
+          "#D457B3",
+          "#FFE0F7"
+        ],
+        "subtitle": "青铜蛇首探出，契印随行",
+        "sound": "cast",
+        "tuning": {
+          "chargeMs": 274,
+          "travelMs": 596,
+          "recoveryMs": 420
+        }
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 274
+        },
+        {
+          "id": "hit-01",
+          "at": 760
+        },
+        {
+          "id": "recover-start",
+          "at": 870
+        },
+        {
+          "id": "recover-end",
+          "at": 1290
+        }
+      ]
     },
     {
       "name": "佘藏晦",
@@ -150,12 +225,10 @@
       "skillName": "转令",
       "variant": "edict",
       "defaultVariant": true,
-      "mode": "sheet",
+      "mode": "choreography",
       "slug": "xs080-ult-edict",
-      "file": "assets/fx/sequence-v2/xs080-skill-2-batch02.png",
-      "columns": 8,
-      "rows": 8,
-      "frames": 64,
+      "file": "assets/fx/custom/strike28.webp",
+      "frames": 128,
       "mood": "rage",
       "subPalette": "b02_xs080_contract_edict",
       "palette": {
@@ -164,32 +237,64 @@
         "tone": "#241429",
         "vignette": "#522254"
       },
-      "env": {
-        "theme": "abyss",
-        "tone": "#241429",
-        "vignette": "#522254",
-        "rim": "#ED87D2",
-        "accent": "#FFE0F7",
-        "intensity": 1.12,
-        "motes": 38,
-        "groundPool": true,
-        "shatterOnUlt": true,
-        "hitStopOnUlt": true
-      },
-      "baseDuration": 3600,
+      "baseDuration": 2130,
       "hitTimes": [
-        1800,
-        2400
+        1130,
+        1500
       ],
       "playbackRate": 1,
-      "scope": "shared",
-      "sizeFactor": 0.56,
-      "layer": "both",
-      "blend": "normal",
-      "anchor": {
-        "x": 0.5,
-        "y": 0.72
-      }
+      "timeScale": 1,
+      "choreography": {
+        "kind": "strike28",
+        "gesture": "vine"
+      },
+      "flight": {
+        "releaseMs": 475,
+        "recoverMs": 1610,
+        "hitMode": "ordered",
+        "targetMode": "column",
+        "support": false,
+        "row": "front",
+        "diagonal": false,
+        "targetCount": 2,
+        "colors": [
+          "#D457B3",
+          "#FFE0F7"
+        ],
+        "subtitle": "令箭分击，赤印压下",
+        "sound": "cast",
+        "tuning": {
+          "chargeMs": 475,
+          "travelMs": 1135,
+          "recoveryMs": 520
+        }
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 475
+        },
+        {
+          "id": "hit-01",
+          "at": 1130
+        },
+        {
+          "id": "hit-02",
+          "at": 1500
+        },
+        {
+          "id": "recover-start",
+          "at": 1610
+        },
+        {
+          "id": "recover-end",
+          "at": 2130
+        }
+      ]
     },
     {
       "name": "佘藏晦",
@@ -197,12 +302,10 @@
       "skillName": "转令",
       "variant": "marked",
       "defaultVariant": false,
-      "mode": "sheet",
+      "mode": "choreography",
       "slug": "xs080-ult-marked",
-      "file": "assets/fx/sequence-v2/xs080-skill-2-batch02.png",
-      "columns": 8,
-      "rows": 8,
-      "frames": 64,
+      "file": "assets/fx/custom/strike28.webp",
+      "frames": 128,
       "mood": "rage",
       "subPalette": "b02_xs080_contract_edict",
       "palette": {
@@ -211,32 +314,64 @@
         "tone": "#241429",
         "vignette": "#522254"
       },
-      "env": {
-        "theme": "abyss",
-        "tone": "#241429",
-        "vignette": "#522254",
-        "rim": "#ED87D2",
-        "accent": "#FFE0F7",
-        "intensity": 1.12,
-        "motes": 38,
-        "groundPool": true,
-        "shatterOnUlt": true,
-        "hitStopOnUlt": true
-      },
-      "baseDuration": 3600,
+      "baseDuration": 2130,
       "hitTimes": [
-        1800,
-        2400
+        1130,
+        1500
       ],
       "playbackRate": 1,
-      "scope": "shared",
-      "sizeFactor": 0.56,
-      "layer": "both",
-      "blend": "normal",
-      "anchor": {
-        "x": 0.5,
-        "y": 0.72
-      }
+      "timeScale": 1,
+      "choreography": {
+        "kind": "strike28",
+        "gesture": "vine"
+      },
+      "flight": {
+        "releaseMs": 475,
+        "recoverMs": 1610,
+        "hitMode": "ordered",
+        "targetMode": "column",
+        "support": false,
+        "row": "front",
+        "diagonal": false,
+        "targetCount": 2,
+        "colors": [
+          "#D457B3",
+          "#FFE0F7"
+        ],
+        "subtitle": "令箭分击，赤印压下",
+        "sound": "cast",
+        "tuning": {
+          "chargeMs": 475,
+          "travelMs": 1135,
+          "recoveryMs": 520
+        }
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 475
+        },
+        {
+          "id": "hit-01",
+          "at": 1130
+        },
+        {
+          "id": "hit-02",
+          "at": 1500
+        },
+        {
+          "id": "recover-start",
+          "at": 1610
+        },
+        {
+          "id": "recover-end",
+          "at": 2130
+        }
+      ]
     },
     {
       "name": "佘藏晦",
@@ -244,12 +379,10 @@
       "skillName": "转令",
       "variant": "resisted",
       "defaultVariant": false,
-      "mode": "sheet",
+      "mode": "choreography",
       "slug": "xs080-ult-resisted",
-      "file": "assets/fx/sequence-v2/xs080-skill-2-batch02.png",
-      "columns": 8,
-      "rows": 8,
-      "frames": 64,
+      "file": "assets/fx/custom/strike28.webp",
+      "frames": 128,
       "mood": "rage",
       "subPalette": "b02_xs080_contract_edict",
       "palette": {
@@ -258,32 +391,64 @@
         "tone": "#241429",
         "vignette": "#522254"
       },
-      "env": {
-        "theme": "abyss",
-        "tone": "#241429",
-        "vignette": "#522254",
-        "rim": "#ED87D2",
-        "accent": "#FFE0F7",
-        "intensity": 1.12,
-        "motes": 38,
-        "groundPool": true,
-        "shatterOnUlt": true,
-        "hitStopOnUlt": true
-      },
-      "baseDuration": 3600,
+      "baseDuration": 2130,
       "hitTimes": [
-        1800,
-        2400
+        1130,
+        1500
       ],
       "playbackRate": 1,
-      "scope": "shared",
-      "sizeFactor": 0.56,
-      "layer": "both",
-      "blend": "normal",
-      "anchor": {
-        "x": 0.5,
-        "y": 0.72
-      }
+      "timeScale": 1,
+      "choreography": {
+        "kind": "strike28",
+        "gesture": "vine"
+      },
+      "flight": {
+        "releaseMs": 475,
+        "recoverMs": 1610,
+        "hitMode": "ordered",
+        "targetMode": "column",
+        "support": false,
+        "row": "front",
+        "diagonal": false,
+        "targetCount": 2,
+        "colors": [
+          "#D457B3",
+          "#FFE0F7"
+        ],
+        "subtitle": "令箭分击，赤印压下",
+        "sound": "cast",
+        "tuning": {
+          "chargeMs": 475,
+          "travelMs": 1135,
+          "recoveryMs": 520
+        }
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 475
+        },
+        {
+          "id": "hit-01",
+          "at": 1130
+        },
+        {
+          "id": "hit-02",
+          "at": 1500
+        },
+        {
+          "id": "recover-start",
+          "at": 1610
+        },
+        {
+          "id": "recover-end",
+          "at": 2130
+        }
+      ]
     },
     {
       "name": "佘藏晦",
@@ -291,12 +456,10 @@
       "skillName": "转令",
       "variant": "default",
       "defaultVariant": false,
-      "mode": "sheet",
+      "mode": "choreography",
       "slug": "xs080-ult-default",
-      "file": "assets/fx/sequence-v2/xs080-skill-2-batch02.png",
-      "columns": 8,
-      "rows": 8,
-      "frames": 64,
+      "file": "assets/fx/custom/strike28.webp",
+      "frames": 128,
       "mood": "rage",
       "subPalette": "b02_xs080_contract_edict",
       "palette": {
@@ -305,32 +468,64 @@
         "tone": "#241429",
         "vignette": "#522254"
       },
-      "env": {
-        "theme": "abyss",
-        "tone": "#241429",
-        "vignette": "#522254",
-        "rim": "#ED87D2",
-        "accent": "#FFE0F7",
-        "intensity": 1.12,
-        "motes": 38,
-        "groundPool": true,
-        "shatterOnUlt": true,
-        "hitStopOnUlt": true
-      },
-      "baseDuration": 3600,
+      "baseDuration": 2130,
       "hitTimes": [
-        1800,
-        2400
+        1130,
+        1500
       ],
       "playbackRate": 1,
-      "scope": "shared",
-      "sizeFactor": 0.56,
-      "layer": "both",
-      "blend": "normal",
-      "anchor": {
-        "x": 0.5,
-        "y": 0.72
-      }
+      "timeScale": 1,
+      "choreography": {
+        "kind": "strike28",
+        "gesture": "vine"
+      },
+      "flight": {
+        "releaseMs": 475,
+        "recoverMs": 1610,
+        "hitMode": "ordered",
+        "targetMode": "column",
+        "support": false,
+        "row": "front",
+        "diagonal": false,
+        "targetCount": 2,
+        "colors": [
+          "#D457B3",
+          "#FFE0F7"
+        ],
+        "subtitle": "令箭分击，赤印压下",
+        "sound": "cast",
+        "tuning": {
+          "chargeMs": 475,
+          "travelMs": 1135,
+          "recoveryMs": 520
+        }
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 475
+        },
+        {
+          "id": "hit-01",
+          "at": 1130
+        },
+        {
+          "id": "hit-02",
+          "at": 1500
+        },
+        {
+          "id": "recover-start",
+          "at": 1610
+        },
+        {
+          "id": "recover-end",
+          "at": 2130
+        }
+      ]
     }
   ]
 }

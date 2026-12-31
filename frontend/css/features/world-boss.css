@@ -471,3 +471,9 @@ body[data-page=page-worldboss] :is(#app,#pages,#page-worldboss.active,#worldboss
 .wb-b-ally-avatar{mask-image:linear-gradient(black 75%,#0008 93%,transparent),linear-gradient(90deg,transparent,black 8%,black 91%,transparent);mask-composite:intersect}
 .wb-b-ally:after{background:repeating-conic-gradient(from 8deg,transparent 0deg 13deg,var(--aura) 14deg 15deg,transparent 16deg 30deg);border-style:double;opacity:.88}
 .wb-b-wing img{filter:sepia(.7) saturate(1.6) brightness(1.1)}
+
+/* Full rankings show the six portraits of the single-run record. */
+.wb-table-box .wb-row .wb-mini-squad img { width: 23%; margin-right: -7%; }
+.wb-table-box .wb-row span small { display: block; color: #f1d299; font-size: .73em; }
+.wb-settle-card .battle-totals { text-align: left; margin: 12px auto; }
+.wb-settle-card .bt-teams { grid-template-columns: minmax(0,1fr); }

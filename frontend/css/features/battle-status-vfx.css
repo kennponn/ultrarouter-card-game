@@ -54,50 +54,7 @@
   100% { filter: drop-shadow(0 5px 8px rgba(4, 10, 22, 0.72)); }
 }
 
-/* ── 4x4 共享高清状态图集精灵切片 + 实时动态驱动（小巧精绘、绝不遮脸） ── */
-#battle-scene .svfx-atlas {
-  position: absolute;
-  width: 30px;
-  height: 30px;
-  background-size: 400% 400%;
-  background-position: var(--sx, 0%) var(--sy, 0%);
-  background-repeat: no-repeat;
-  filter: drop-shadow(0 0 6px rgba(0, 0, 0, 0.85)) drop-shadow(0 0 8px rgba(255, 255, 255, 0.28));
-  pointer-events: none;
-}
-#battle-scene .svfx-pos-top { left: 50%; top: -6px; width: 38px; height: 38px; transform: translateX(-50%); }
-#battle-scene .svfx-pos-bottom { left: 50%; bottom: 2px; width: 34px; height: 34px; transform: translateX(-50%); }
-#battle-scene .svfx-pos-corner-tr { right: 2px; top: 8px; }
-#battle-scene .svfx-pos-corner-tl { left: 2px; top: 8px; }
-#battle-scene .svfx-pos-corner-br { right: 2px; bottom: 8px; }
-#battle-scene .svfx-pos-corner-bl { left: 2px; bottom: 8px; }
-
-#battle-scene .svfx-anim-pulse { animation: svfx-atlas-pulse 1.6s ease-in-out infinite; }
-#battle-scene .svfx-anim-float { animation: svfx-atlas-float 1.8s ease-in-out infinite; }
-#battle-scene .svfx-anim-wobble { animation: svfx-atlas-wobble 1.3s ease-in-out infinite; }
-#battle-scene .svfx-anim-flicker { animation: svfx-atlas-flicker 0.85s ease-in-out infinite alternate; }
-#battle-scene .svfx-anim-drip { animation: svfx-atlas-drip 1.5s ease-in-out infinite; }
-
-@keyframes svfx-atlas-pulse {
-  0%, 100% { transform: scale(0.92); opacity: 0.86; }
-  50% { transform: scale(1.08); opacity: 1; }
-}
-@keyframes svfx-atlas-float {
-  0%, 100% { transform: translateY(2px) scale(0.95); opacity: 0.88; }
-  50% { transform: translateY(-5px) scale(1.05); opacity: 1; }
-}
-@keyframes svfx-atlas-wobble {
-  0%, 100% { transform: translateX(-50%) rotate(-10deg) scale(0.96); }
-  50% { transform: translateX(-50%) rotate(10deg) scale(1.06); }
-}
-@keyframes svfx-atlas-flicker {
-  0% { transform: translateX(-50%) scale(0.92, 0.94); filter: brightness(0.95) drop-shadow(0 0 6px rgba(255, 140, 60, 0.6)); }
-  100% { transform: translateX(-50%) translateY(-3px) scale(1.06, 1.12); filter: brightness(1.22) drop-shadow(0 0 11px rgba(255, 180, 80, 0.9)); }
-}
-@keyframes svfx-atlas-drip {
-  0%, 100% { transform: translateY(-2px) scale(0.96); opacity: 0.86; }
-  50% { transform: translateY(4px) scale(1.04); opacity: 1; }
-}
+#battle-scene .svfx-cached > canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 
 /* ── 绿色回血卡牌呼吸闪光 ── */
 #battle-scene .unit.healed .u-face {
@@ -223,24 +180,19 @@
 
 /* ── 卡牌常驻程序化状态层（边缘与头顶表现，绝不遮挡立绘脸部） ── */
 
-/* 冰冻：半透明棱镜霜边 */
-#battle-scene .svfx-ice {
+/* 冰冻和寒气只取彩绘冰晶的下缘，留出脸部和受击动作。 */
+#battle-scene .svfx-ice, #battle-scene .svfx-chill {
   position: absolute;
-  inset: 8% 10% 4%;
-  border-radius: 12px;
-  border: 2px solid rgba(152, 236, 255, 0.85);
-  background: linear-gradient(155deg, rgba(168, 240, 255, 0.24) 0%, rgba(72, 180, 235, 0.08) 45%, rgba(210, 248, 255, 0.26) 100%);
-  box-shadow: inset 0 0 14px rgba(140, 232, 255, 0.55), 0 0 14px rgba(110, 216, 255, 0.55);
+  inset: auto -8% -4%;
+  height: 37%;
   animation: svfx-pulse 1.8s ease-in-out infinite;
 }
 #battle-scene .svfx-chill {
-  position: absolute;
-  inset: auto 12% 4%;
+  inset: auto 12% -2%;
   height: 22%;
-  border-radius: 50%;
-  background: radial-gradient(ellipse at center, rgba(148, 230, 255, 0.34), rgba(148, 230, 255, 0) 72%);
-  animation: svfx-pulse 2.1s ease-in-out infinite;
+  animation-duration: 2.1s;
 }
+#battle-scene .svfx-chill > canvas { opacity: .58; }
 
 /* 眩晕：头顶旋转金星环 */
 #battle-scene .svfx-stun {

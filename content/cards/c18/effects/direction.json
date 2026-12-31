@@ -1,0 +1,243 @@
+{
+  "cardId": "c18",
+  "name": "朱笺",
+  "element": "dark",
+  "role": "support",
+  "review22": {
+    "batch": "xs-fx-batch22",
+    "cardId": "c18",
+    "name": "朱笺",
+    "standingPose": "assets/fx/custom/c22-idle.webp",
+    "palette": [
+      "#ef4229",
+      "#ffdc79",
+      "#310e2c"
+    ],
+    "base": {
+      "atk": 215,
+      "spAtk": 224
+    },
+    "actions": [
+      {
+        "skillKey": "normal",
+        "name": "飞符",
+        "text": "对单体造成100%特攻伤害",
+        "channel": "spAtk",
+        "target": "enemy",
+        "route": "writ",
+        "sourceType": "hand",
+        "releaseMs": 202,
+        "hitMs": 486,
+        "recoveryMs": 447,
+        "contact": 0.51,
+        "direction": "两指松开，纸符侧翻避风，最后半尺迎风张平，朱砂从纸角甩出。",
+        "baseDuration": 933,
+        "markers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 202
+          },
+          {
+            "id": "hit-01",
+            "at": 486
+          },
+          {
+            "id": "recover-start",
+            "at": 576
+          },
+          {
+            "id": "recover-end",
+            "at": 933
+          }
+        ],
+        "videoStartSeconds": 17.83
+      },
+      {
+        "skillKey": "skill",
+        "name": "四方镇印",
+        "text": "全队获得160%物攻的护盾，物攻和特攻提升10%（2回合）",
+        "channel": "atk",
+        "target": "team",
+        "route": "seal",
+        "sourceType": "sky",
+        "releaseMs": 947,
+        "hitMs": 2340,
+        "recoveryMs": 1670,
+        "contact": 0.23,
+        "direction": "金屏沿四角展开。螭钮铜印悬住一瞬再直落，印面与脚下同拍，朱墨沿横纹洇开，金折面向上立起。",
+        "baseDuration": 4010,
+        "markers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 947
+          },
+          {
+            "id": "hit-01",
+            "at": 2340
+          },
+          {
+            "id": "recover-start",
+            "at": 2430
+          },
+          {
+            "id": "recover-end",
+            "at": 4010
+          }
+        ],
+        "videoStartSeconds": 18.83
+      }
+    ],
+    "material": "assets/fx/custom/c22-atlas.webp",
+    "poses": {
+      "windup": {
+        "file": "assets/fx/custom/c22-windup.webp",
+        "width": 0.457404,
+        "height": 1.006085,
+        "left": -0.212485,
+        "tip": [
+          0.188124,
+          -0.557221
+        ],
+        "grip": [
+          0.135124,
+          -0.547221
+        ]
+      },
+      "strike": {
+        "file": "assets/fx/custom/c22-strike.webp",
+        "width": 0.786004,
+        "height": 0.962475,
+        "left": -0.632099,
+        "tip": [
+          0.069726,
+          -0.681968
+        ],
+        "grip": [
+          0.016726,
+          -0.671968
+        ]
+      },
+      "follow": {
+        "file": "assets/fx/custom/c22-follow.webp",
+        "width": 0.626775,
+        "height": 1.007099,
+        "left": -0.480548,
+        "tip": [
+          0.090446,
+          -0.506511
+        ],
+        "grip": [
+          0.037446,
+          -0.496511
+        ]
+      }
+    },
+    "anchors": {
+      "idle": {
+        "crop": [
+          396,
+          986
+        ],
+        "foot": [
+          198,
+          985
+        ]
+      },
+      "windup": {
+        "crop": [
+          451,
+          992
+        ],
+        "foot": [
+          206,
+          991
+        ],
+        "tip": [
+          395,
+          413
+        ],
+        "pivot": 210
+      },
+      "strike": {
+        "crop": [
+          775,
+          949
+        ],
+        "foot": [
+          675,
+          948
+        ],
+        "tip": [
+          692,
+          247
+        ],
+        "pivot": 623
+      },
+      "follow": {
+        "crop": [
+          618,
+          993
+        ],
+        "foot": [
+          510,
+          992
+        ],
+        "tip": [
+          563,
+          464
+        ],
+        "pivot": 474
+      }
+    },
+    "cells": [
+      [
+        8,
+        8,
+        496,
+        253
+      ],
+      [
+        520,
+        8,
+        452,
+        496
+      ],
+      [
+        8,
+        520,
+        496,
+        375
+      ],
+      [
+        520,
+        520,
+        496,
+        231
+      ]
+    ],
+    "depthLayers": [
+      "远景",
+      "主体",
+      "接触",
+      "余势"
+    ],
+    "audio": {
+      "bgm": false,
+      "voice": false,
+      "combatSfx": "shared"
+    },
+    "sources": [
+      "content/cards/c18/assets/fx/custom/c22-poses.png",
+      "content/cards/c18/assets/fx/custom/c22-plate.png"
+    ],
+    "status": "review"
+  }
+}

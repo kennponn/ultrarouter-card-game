@@ -23,11 +23,13 @@
       "mood": "fury",
       "branchTag": "skill-fury",
       "visualDirection": "幽藕紫戏台暗幕垂落，数道锐利月白傀儡丝线交叉扣紧目标肩腕，凝成悬垂活扣线标并泛起迷乱紫晕",
-      "durationMs": 2400,
+      "durationMs": 1270,
       "hitTimes": [
-        1150
+        740
       ],
-      "scope": "targets"
+      "scope": "single",
+      "baseDuration": 1270,
+      "storyboard": "金梭牵线"
     },
     "ultimate": {
       "skillKey": "xs141-skill-2",
@@ -45,9 +47,8 @@
     }
   },
   "assets": [
-    "assets/fx/custom/cast-seal.png",
-    "assets/fx/custom/skill-impact.png",
-    "assets/fx/custom/ult-impact.png"
+    "assets/fx/custom/strike28.webp",
+    "assets/fx/custom/strike28-parts.png"
   ],
-  "status": "in_progress"
+  "status": "review"
 }

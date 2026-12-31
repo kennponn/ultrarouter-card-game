@@ -49,5 +49,83 @@
     "assets/fx/custom/skill-impact.png",
     "assets/fx/custom/ult-impact.png"
   ],
-  "status": "in_progress"
+  "status": "in_progress",
+  "batch13": {
+    "group": "重点演出",
+    "cardId": "xs169",
+    "name": "方蛮",
+    "element": "earth",
+    "role": "support",
+    "rarity": "SSR",
+    "actions": [
+      {
+        "key": "normal",
+        "skillName": "方蛮·普攻",
+        "route": "lark",
+        "style": "xs169",
+        "direction": "一声短哨，金雀掠指而出，落点前收翼。",
+        "releaseMs": 138,
+        "hitTimes": [
+          405
+        ],
+        "optionalFollow": false,
+        "baseDuration": 718,
+        "materialFile": "assets/fx/custom/xs13-atlas.webp",
+        "target": "enemy",
+        "statusOnly": false,
+        "support": false,
+        "rule": "one m100",
+        "label": "常规单体"
+      },
+      {
+        "key": "skill",
+        "skillName": "养尾声",
+        "route": "chorus",
+        "style": "xs169",
+        "direction": "双臂打开，金羽逐一掠过肩头，峰下声浪上托。",
+        "releaseMs": 258,
+        "hitTimes": [
+          714
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1218,
+        "materialFile": "assets/fx/custom/xs13-atlas.webp",
+        "target": "team",
+        "statusOnly": false,
+        "support": true,
+        "rule": "team shield115 inspire",
+        "label": "一名在格内的敌方本体"
+      },
+      {
+        "key": "xs169-skill-2",
+        "skillName": "借钉唱",
+        "route": "phoenix",
+        "style": "xs169",
+        "direction": "群山从雾后推近，巨凤展翼掠过山脊，金雀自翼下分出，向六处俯冲。羽尖回挑，余音留在谷中。",
+        "releaseMs": 422,
+        "hitTimes": [
+          1128
+        ],
+        "optionalFollow": false,
+        "voiceFile": "content/cards/xs169/assets/audio/xs13-ultimate.mp3",
+        "baseDuration": 1940,
+        "materialFile": "assets/fx/custom/xs13-atlas.webp",
+        "target": "allEnemies",
+        "statusOnly": false,
+        "support": false,
+        "rule": "all m190 strip armor",
+        "label": "一对完整岩面地钉及远端友方"
+      }
+    ],
+    "spoken": "听，百鸟来朝！",
+    "recordedLine": "云开，齐射！",
+    "voiceFile": "content/cards/xs169/assets/audio/xs13-ultimate.mp3",
+    "material": "phoenix",
+    "palette": {
+      "primary": "#ffb037",
+      "accent": "#98f7ed",
+      "tone": "#162235",
+      "vignette": "#594729"
+    }
+  }
 }

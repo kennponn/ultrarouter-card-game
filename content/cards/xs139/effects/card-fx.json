@@ -4,49 +4,482 @@
   "entries": [
     {
       "name": "蔺鹤龄",
+      "skillKey": "normal",
+      "skillName": "蔺鹤龄·普攻",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "action",
+      "slug": "xs139-normal-xs06",
+      "palette": {
+        "primary": "#d99a44",
+        "accent": "#c4ffdf",
+        "tone": "#291923",
+        "vignette": "#291923"
+      },
+      "baseDuration": 688,
+      "hitTimes": [
+        366
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "layer": "both",
+      "blend": "normal",
+      "sizeFactor": 0.65,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5700000000000001
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 142
+        },
+        {
+          "id": "hit-01",
+          "at": 366
+        },
+        {
+          "id": "recover-start",
+          "at": 456
+        },
+        {
+          "id": "recover-end",
+          "at": 688
+        }
+      ],
+      "reconstructionBatch": "xs-fx-batch06",
+      "sourceFrames": [
+        "assets/fx/custom/xs06-plate.png",
+        "assets/fx/custom/xs06-figures.png"
+      ],
+      "action": {
+        "cardId": "xs139",
+        "style": "gatekeeper",
+        "route": "parry",
+        "normal": true,
+        "ultimate": false,
+        "releaseMs": 142,
+        "hitTimes": [
+          366
+        ],
+        "recoveryMs": 322,
+        "stride": 0.0592,
+        "lift": 0.024,
+        "force": 0.82,
+        "mode": "simultaneous",
+        "sky": false,
+        "sound": "steel",
+        "approach": "step",
+        "motion": {
+          "contact": 0.43,
+          "arc": 0.02,
+          "ink": "#291923",
+          "shake": false
+        },
+        "direction": "错步格挡，短掌寸进。",
+        "materialFile": "assets/fx/custom/xs06-materials.webp",
+        "ink": "#291923",
+        "poses": {
+          "windup": {
+            "file": "assets/battle/windup.webp",
+            "height": 0.96479,
+            "width": 0.43725,
+            "left": -0.23369,
+            "tip": [
+              0.17314,
+              -0.40035
+            ],
+            "sole": [
+              -0.18671,
+              -0.00596
+            ],
+            "grip": [
+              0.10837,
+              -0.46584
+            ]
+          },
+          "strike": {
+            "file": "assets/battle/strike.webp",
+            "height": 0.96333,
+            "width": 0.43004,
+            "left": -0.21838,
+            "tip": [
+              0.16901,
+              -0.39602
+            ],
+            "sole": [
+              -0.1419,
+              -0.00595
+            ],
+            "grip": [
+              0.10927,
+              -0.47231
+            ]
+          },
+          "follow": {
+            "file": "assets/battle/follow.webp",
+            "height": 0.82488,
+            "width": 0.5039,
+            "left": -0.25812,
+            "tip": [
+              0.20829,
+              -0.35702
+            ],
+            "sole": [
+              0.20614,
+              -0.00509
+            ],
+            "grip": [
+              0.12409,
+              -0.36854
+            ]
+          }
+        },
+        "cells": [
+          [
+            1,
+            1,
+            237,
+            382
+          ],
+          [
+            385,
+            1,
+            382,
+            193
+          ],
+          [
+            1,
+            385,
+            382,
+            260
+          ],
+          [
+            385,
+            385,
+            333,
+            382
+          ]
+        ],
+        "edges": [
+          [
+            0.27,
+            0.9738,
+            0.9578,
+            0.8874
+          ],
+          [
+            0.8194,
+            0.9482,
+            0.9738,
+            0.5803
+          ],
+          [
+            0.6021,
+            0.9615,
+            0.9738,
+            0.7577
+          ],
+          [
+            0.1592,
+            0.9712,
+            0.967,
+            0.4503
+          ]
+        ],
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 142
+          },
+          {
+            "id": "hit-01",
+            "at": 366
+          },
+          {
+            "id": "recover-start",
+            "at": 456
+          },
+          {
+            "id": "recover-end",
+            "at": 688
+          }
+        ]
+      },
+      "flight": {
+        "motif": "gatekeeper",
+        "colors": [
+          "#d99a44",
+          "#c4ffdf"
+        ],
+        "hitMode": "simultaneous",
+        "releaseMs": 142,
+        "recoverMs": 456,
+        "targetMode": "enemy",
+        "row": null,
+        "diagonal": false,
+        "targetCount": 1,
+        "support": false,
+        "subtitle": "错步格挡，短掌寸进。",
+        "tuning": {
+          "chargeMs": 142,
+          "travelMs": 314,
+          "recoveryMs": 232,
+          "scale": 1,
+          "shake": 0,
+          "flash": 0,
+          "cutin": false,
+          "particleScale": 0.78
+        }
+      }
+    },
+    {
+      "name": "蔺鹤龄",
       "skillKey": "skill",
       "skillName": "领第一拳",
       "variant": "default",
       "defaultVariant": true,
-      "mode": "sheet",
-      "slug": "xs139-skill-default",
-      "file": "assets/fx/sequence-v2/skill-batch10.png",
-      "columns": 6,
-      "rows": 4,
-      "frames": 24,
-      "mood": "calm",
-      "subPalette": "r5_earth_gate_quake",
+      "mode": "action",
+      "slug": "xs139-skill-xs06",
       "palette": {
-        "primary": "#D9A04E",
-        "accent": "#FFF0C2",
-        "tone": "#2B1F12",
-        "vignette": "#5E4222"
+        "primary": "#d99a44",
+        "accent": "#c4ffdf",
+        "tone": "#291923",
+        "vignette": "#291923"
       },
-      "env": {
-        "theme": "chrono_sand",
-        "tone": "#2B1F12",
-        "vignette": "#5E4222",
-        "rim": "#F0C078",
-        "accent": "#FFF0C2",
-        "intensity": 0.85,
-        "motes": 24,
-        "groundPool": true,
-        "shatterOnUlt": false,
-        "hitStopOnUlt": false
-      },
-      "baseDuration": 2460,
+      "baseDuration": 1027,
       "hitTimes": [
-        1240
+        554
       ],
       "playbackRate": 1,
       "scope": "targets",
-      "sizeFactor": 0.72,
       "layer": "both",
       "blend": "normal",
+      "sizeFactor": 0.91,
       "anchor": {
         "x": 0.5,
-        "y": 0.72
-      }
+        "y": 0.61
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 221
+        },
+        {
+          "id": "hit-01",
+          "at": 554
+        },
+        {
+          "id": "recover-start",
+          "at": 644
+        },
+        {
+          "id": "recover-end",
+          "at": 1027
+        }
+      ],
+      "reconstructionBatch": "xs-fx-batch06",
+      "sourceFrames": [
+        "assets/fx/custom/xs06-plate.png",
+        "assets/fx/custom/xs06-figures.png"
+      ],
+      "action": {
+        "cardId": "xs139",
+        "style": "gatekeeper",
+        "route": "challenge",
+        "normal": false,
+        "ultimate": false,
+        "releaseMs": 221,
+        "hitTimes": [
+          554
+        ],
+        "recoveryMs": 473,
+        "stride": 0.091,
+        "lift": 0.024,
+        "force": 1,
+        "mode": "simultaneous",
+        "sky": false,
+        "sound": "rock",
+        "approach": "step",
+        "motion": {
+          "contact": 0.39,
+          "arc": 0.24,
+          "ink": "#291923",
+          "shake": false
+        },
+        "direction": "拧腰送掌，门狮衔拳前撞，木刺向斜后掀。",
+        "materialFile": "assets/fx/custom/xs06-materials.webp",
+        "ink": "#291923",
+        "poses": {
+          "windup": {
+            "file": "assets/battle/windup.webp",
+            "height": 0.96479,
+            "width": 0.43725,
+            "left": -0.23369,
+            "tip": [
+              0.17314,
+              -0.40035
+            ],
+            "sole": [
+              -0.18671,
+              -0.00596
+            ],
+            "grip": [
+              0.10837,
+              -0.46584
+            ]
+          },
+          "strike": {
+            "file": "assets/battle/strike.webp",
+            "height": 0.96333,
+            "width": 0.43004,
+            "left": -0.21838,
+            "tip": [
+              0.16901,
+              -0.39602
+            ],
+            "sole": [
+              -0.1419,
+              -0.00595
+            ],
+            "grip": [
+              0.10927,
+              -0.47231
+            ]
+          },
+          "follow": {
+            "file": "assets/battle/follow.webp",
+            "height": 0.82488,
+            "width": 0.5039,
+            "left": -0.25812,
+            "tip": [
+              0.20829,
+              -0.35702
+            ],
+            "sole": [
+              0.20614,
+              -0.00509
+            ],
+            "grip": [
+              0.12409,
+              -0.36854
+            ]
+          }
+        },
+        "cells": [
+          [
+            1,
+            1,
+            237,
+            382
+          ],
+          [
+            385,
+            1,
+            382,
+            193
+          ],
+          [
+            1,
+            385,
+            382,
+            260
+          ],
+          [
+            385,
+            385,
+            333,
+            382
+          ]
+        ],
+        "edges": [
+          [
+            0.27,
+            0.9738,
+            0.9578,
+            0.8874
+          ],
+          [
+            0.8194,
+            0.9482,
+            0.9738,
+            0.5803
+          ],
+          [
+            0.6021,
+            0.9615,
+            0.9738,
+            0.7577
+          ],
+          [
+            0.1592,
+            0.9712,
+            0.967,
+            0.4503
+          ]
+        ],
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 221
+          },
+          {
+            "id": "hit-01",
+            "at": 554
+          },
+          {
+            "id": "recover-start",
+            "at": 644
+          },
+          {
+            "id": "recover-end",
+            "at": 1027
+          }
+        ]
+      },
+      "flight": {
+        "motif": "gatekeeper",
+        "colors": [
+          "#d99a44",
+          "#c4ffdf"
+        ],
+        "hitMode": "simultaneous",
+        "releaseMs": 221,
+        "recoverMs": 644,
+        "targetMode": "enemy",
+        "row": null,
+        "diagonal": false,
+        "targetCount": 1,
+        "support": false,
+        "subtitle": "拧腰送掌，门狮衔拳前撞，木刺向斜后掀。",
+        "tuning": {
+          "chargeMs": 221,
+          "travelMs": 423,
+          "recoveryMs": 383,
+          "scale": 1,
+          "shake": 0,
+          "flash": 0,
+          "cutin": false,
+          "particleScale": 0.78
+        }
+      },
+      "legacyFile": "assets/fx/sequence-v2/skill-batch10.png"
     },
     {
       "name": "蔺鹤龄",
@@ -54,45 +487,251 @@
       "skillName": "并门震",
       "variant": "default",
       "defaultVariant": true,
-      "mode": "sheet",
-      "slug": "xs139-ult-default",
-      "file": "assets/fx/sequence-v2/xs139-skill-2-batch10.png",
-      "columns": 8,
-      "rows": 8,
-      "frames": 64,
-      "mood": "rage",
-      "subPalette": "r5_earth_gate_quake",
+      "mode": "action",
+      "slug": "xs139-ultimate-xs06",
       "palette": {
-        "primary": "#D9A04E",
-        "accent": "#FFF0C2",
-        "tone": "#2B1F12",
-        "vignette": "#5E4222"
+        "primary": "#d99a44",
+        "accent": "#c4ffdf",
+        "tone": "#291923",
+        "vignette": "#291923"
       },
-      "env": {
-        "theme": "chrono_sand",
-        "tone": "#2B1F12",
-        "vignette": "#5E4222",
-        "rim": "#F0C078",
-        "accent": "#FFF0C2",
-        "intensity": 1.12,
-        "motes": 38,
-        "groundPool": true,
-        "shatterOnUlt": true,
-        "hitStopOnUlt": true
-      },
-      "baseDuration": 3520,
+      "baseDuration": 1598,
       "hitTimes": [
-        1800
+        815,
+        1009
       ],
       "playbackRate": 1,
-      "scope": "shared",
-      "sizeFactor": 0.58,
+      "scope": "targets",
       "layer": "both",
       "blend": "normal",
+      "sizeFactor": 1.14,
       "anchor": {
         "x": 0.5,
-        "y": 0.72
-      }
+        "y": 0.61
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 316
+        },
+        {
+          "id": "hit-01",
+          "at": 815
+        },
+        {
+          "id": "hit-02",
+          "at": 1009
+        },
+        {
+          "id": "recover-start",
+          "at": 1099
+        },
+        {
+          "id": "recover-end",
+          "at": 1598
+        }
+      ],
+      "reconstructionBatch": "xs-fx-batch06",
+      "sourceFrames": [
+        "assets/fx/custom/xs06-plate.png",
+        "assets/fx/custom/xs06-figures.png"
+      ],
+      "action": {
+        "cardId": "xs139",
+        "style": "gatekeeper",
+        "route": "shut",
+        "normal": false,
+        "ultimate": true,
+        "releaseMs": 316,
+        "hitTimes": [
+          815,
+          1009
+        ],
+        "recoveryMs": 589,
+        "stride": 0.091,
+        "lift": 0.024,
+        "force": 1.23,
+        "mode": "perTarget",
+        "sky": false,
+        "sound": "rock",
+        "approach": "cast",
+        "motion": {
+          "contact": 0.39,
+          "arc": 0.09,
+          "ink": "#291923",
+          "shake": true
+        },
+        "direction": "双掌夹合，远处两扇大门内撞，阵内狮首沿两侧夹紧，同拍六处迸裂。嘲讽追击只按实报。",
+        "materialFile": "assets/fx/custom/xs06-materials.webp",
+        "ink": "#291923",
+        "poses": {
+          "windup": {
+            "file": "assets/battle/windup.webp",
+            "height": 0.96479,
+            "width": 0.43725,
+            "left": -0.23369,
+            "tip": [
+              0.17314,
+              -0.40035
+            ],
+            "sole": [
+              -0.18671,
+              -0.00596
+            ],
+            "grip": [
+              0.10837,
+              -0.46584
+            ]
+          },
+          "strike": {
+            "file": "assets/battle/strike.webp",
+            "height": 0.96333,
+            "width": 0.43004,
+            "left": -0.21838,
+            "tip": [
+              0.16901,
+              -0.39602
+            ],
+            "sole": [
+              -0.1419,
+              -0.00595
+            ],
+            "grip": [
+              0.10927,
+              -0.47231
+            ]
+          },
+          "follow": {
+            "file": "assets/battle/follow.webp",
+            "height": 0.82488,
+            "width": 0.5039,
+            "left": -0.25812,
+            "tip": [
+              0.20829,
+              -0.35702
+            ],
+            "sole": [
+              0.20614,
+              -0.00509
+            ],
+            "grip": [
+              0.12409,
+              -0.36854
+            ]
+          }
+        },
+        "cells": [
+          [
+            1,
+            1,
+            237,
+            382
+          ],
+          [
+            385,
+            1,
+            382,
+            193
+          ],
+          [
+            1,
+            385,
+            382,
+            260
+          ],
+          [
+            385,
+            385,
+            333,
+            382
+          ]
+        ],
+        "edges": [
+          [
+            0.27,
+            0.9738,
+            0.9578,
+            0.8874
+          ],
+          [
+            0.8194,
+            0.9482,
+            0.9738,
+            0.5803
+          ],
+          [
+            0.6021,
+            0.9615,
+            0.9738,
+            0.7577
+          ],
+          [
+            0.1592,
+            0.9712,
+            0.967,
+            0.4503
+          ]
+        ],
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 316
+          },
+          {
+            "id": "hit-01",
+            "at": 815
+          },
+          {
+            "id": "hit-02",
+            "at": 1009
+          },
+          {
+            "id": "recover-start",
+            "at": 1099
+          },
+          {
+            "id": "recover-end",
+            "at": 1598
+          }
+        ],
+        "optionalFollow": true,
+        "primaryFollow": true
+      },
+      "flight": {
+        "motif": "gatekeeper",
+        "colors": [
+          "#d99a44",
+          "#c4ffdf"
+        ],
+        "hitMode": "perTarget",
+        "releaseMs": 316,
+        "recoverMs": 1099,
+        "targetMode": "allEnemies",
+        "row": null,
+        "diagonal": false,
+        "targetCount": 1,
+        "support": false,
+        "subtitle": "双掌夹合，远处两扇大门内撞，阵内狮首沿两侧夹紧，同拍六处迸裂。嘲讽追击只按实报。",
+        "tuning": {
+          "chargeMs": 316,
+          "travelMs": 783,
+          "recoveryMs": 499,
+          "scale": 1,
+          "shake": 0,
+          "flash": 0,
+          "cutin": false,
+          "particleScale": 0.78
+        }
+      },
+      "legacyFile": "assets/fx/sequence-v2/xs139-skill-2-batch10.png"
     }
   ]
 }

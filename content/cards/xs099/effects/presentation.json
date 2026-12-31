@@ -5,14 +5,13 @@
   "skills": {
     "normal": {
       "style": "surgery",
-      "label": "岑渐白·普攻",
-      "subtitle": "牵丝扣影 · 一式起落",
       "colors": [
         "#c3b5de",
         "#f2e7fc"
       ],
+      "label": "岑渐白·普攻",
+      "subtitle": "牵丝扣影 · 一式起落",
       "tuning": {
-        "cutin": false,
         "chargeMs": 360,
         "travelMs": 410,
         "recoveryMs": 550,
@@ -20,7 +19,8 @@
         "particleScale": 0.65,
         "lunge": 0.7,
         "shake": 0.28,
-        "flash": 0.28
+        "flash": 0.28,
+        "cutin": false
       },
       "layers": [
         {
@@ -187,22 +187,22 @@
     },
     "skill": {
       "style": "surgery",
-      "label": "白索",
-      "subtitle": "牵丝扣影 · 引势成形",
       "colors": [
-        "#c3b5de",
-        "#f2e7fc"
+        "#A8A2D6",
+        "#F5F2FF"
       ],
+      "label": "白索",
+      "subtitle": "白索自烟尾抽紧，绳结回弹",
       "tuning": {
-        "cutin": false,
-        "chargeMs": 830,
-        "travelMs": 730,
-        "recoveryMs": 1000,
+        "chargeMs": 810,
+        "travelMs": 590,
+        "recoveryMs": 1220,
         "scale": 1,
-        "particleScale": 1,
+        "particleScale": 0.7,
         "lunge": 0.7,
-        "shake": 0.52,
-        "flash": 0.42
+        "shake": 0.43,
+        "flash": 0.22,
+        "cutin": false
       },
       "layers": [
         {
@@ -385,22 +385,22 @@
     },
     "xs099-skill-2": {
       "style": "impact",
-      "label": "叉杖镇息",
-      "subtitle": "铆片聚锋 · 蓄势展开",
       "colors": [
-        "#b4b2cf",
-        "#f9e9d2"
+        "#A8A2D6",
+        "#F5F2FF"
       ],
+      "label": "叉杖镇息",
+      "subtitle": "烟雾穿过目标，第二拍石叉截住烟路",
       "tuning": {
-        "cutin": true,
-        "chargeMs": 1170,
-        "travelMs": 930,
-        "recoveryMs": 1300,
-        "scale": 1.22,
-        "particleScale": 1.35,
+        "chargeMs": 1220,
+        "travelMs": 1030,
+        "recoveryMs": 1800,
+        "scale": 1,
+        "particleScale": 0.95,
         "lunge": 0.7,
-        "shake": 0.85,
-        "flash": 0.62
+        "shake": 0.78,
+        "flash": 0.34,
+        "cutin": true
       },
       "layers": [
         {
@@ -615,14 +615,14 @@
     },
     "xs099-skill-3": {
       "style": "impact",
-      "label": "拆烟身",
-      "subtitle": "",
       "colors": [
         "#b39bdc",
         "#fff4db"
       ],
+      "label": "拆烟身",
+      "subtitle": "",
+      "layers": [],
       "tuning": {
-        "cutin": false,
         "chargeMs": 450,
         "travelMs": 270,
         "recoveryMs": 180,
@@ -630,20 +630,20 @@
         "particleScale": 1,
         "lunge": 1,
         "shake": 0.65,
-        "flash": 0.85
-      },
-      "layers": []
+        "flash": 0.85,
+        "cutin": false
+      }
     },
     "xs099-skill-4": {
       "style": "impact",
-      "label": "护尾路",
-      "subtitle": "",
       "colors": [
         "#b39bdc",
         "#fff4db"
       ],
+      "label": "护尾路",
+      "subtitle": "",
+      "layers": [],
       "tuning": {
-        "cutin": false,
         "chargeMs": 450,
         "travelMs": 270,
         "recoveryMs": 180,
@@ -651,9 +651,9 @@
         "particleScale": 1,
         "lunge": 1,
         "shake": 0.65,
-        "flash": 0.85
-      },
-      "layers": []
+        "flash": 0.85,
+        "cutin": false
+      }
     }
   }
 }

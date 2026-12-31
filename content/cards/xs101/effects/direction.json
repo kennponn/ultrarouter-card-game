@@ -49,5 +49,83 @@
     "assets/fx/custom/skill-impact.png",
     "assets/fx/custom/ult-impact.png"
   ],
-  "status": "in_progress"
+  "status": "in_progress",
+  "batch10": {
+    "group": "回归覆盖",
+    "cardId": "xs101",
+    "name": "房绡生",
+    "element": "star",
+    "role": "tank",
+    "rarity": "A",
+    "actions": [
+      {
+        "key": "normal",
+        "skillName": "房绡生·普攻",
+        "route": "wick",
+        "style": "xs101",
+        "direction": "指尖挑出短芯，端头滴下熔金。",
+        "releaseMs": 156,
+        "hitTimes": [
+          418
+        ],
+        "optionalFollow": false,
+        "baseDuration": 739,
+        "materialFile": "assets/fx/custom/xs10-atlas.webp",
+        "target": "enemy",
+        "diagonal": false,
+        "statusOnly": false,
+        "support": false,
+        "rule": "one p100",
+        "label": "常规单体"
+      },
+      {
+        "key": "skill",
+        "skillName": "起蜡墙",
+        "route": "paraffin",
+        "style": "xs101",
+        "direction": "热蜡自脚边向上累积，涨至胸前才转成瓷白硬壳。",
+        "releaseMs": 283,
+        "hitTimes": [
+          724
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1253,
+        "materialFile": "assets/fx/custom/xs10-atlas.webp",
+        "target": "team",
+        "diagonal": false,
+        "statusOnly": false,
+        "support": true,
+        "rule": "team shield115",
+        "label": "同列两名友方"
+      },
+      {
+        "key": "xs101-skill-2",
+        "skillName": "夹烛笼",
+        "route": "lantern",
+        "style": "xs101",
+        "direction": "两扇弯肋先张至极限，再在烛心熄灭时对锁，余蜡沿合缝滑落。",
+        "releaseMs": 393,
+        "hitTimes": [
+          1058
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1789,
+        "materialFile": "assets/fx/custom/xs10-atlas.webp",
+        "target": "enemy",
+        "diagonal": false,
+        "statusOnly": false,
+        "support": false,
+        "rule": "highHp p205 bind75 strip",
+        "label": "生命最高敌人"
+      }
+    ],
+    "spoken": "烛笼，合！",
+    "material": "wick",
+    "palette": {
+      "primary": "#E6B566",
+      "accent": "#FFF5D1",
+      "tone": "#292114",
+      "vignette": "#594626"
+    }
+  }
 }

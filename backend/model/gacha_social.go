@@ -21,8 +21,8 @@ const gachaEquipmentRestoreVersion = 14
 const gachaPrePrimaryVersion = 15
 const gachaPrimaryGrowthVersion = 16
 const gachaEquipmentGrowthVersion = 17
-const gachaPowerVersion = gachaEquipmentGrowthVersion
-const gachaPowerIndexVersion = 18 // Ranking changes do not change frozen battle formats.
+const gachaPowerVersion = 18 // Top-quality percentage growth after rank 15.
+const gachaPowerIndexVersion = 20 // Refresh power derived from reworked cards. Frozen roster formats are unchanged.
 
 var (
 	ErrGachaShopLimit    = errors.New("personal shop stock is unavailable")
@@ -306,14 +306,27 @@ func GetGachaSocial(userID int) (*GachaSocialView, error) {
 }
 
 func SimulateGachaArena(attack, defense *GachaGameState) (*GachaBattleReport, error) {
+	return randomGachaArena(attack, defense, false)
+}
+
+func simulateGachaLadder(attack, defense *GachaGameState) (*GachaBattleReport, error) {
+	return randomGachaArena(attack, defense, true)
+}
+
+func randomGachaArena(attack, defense *GachaGameState, ladder bool) (*GachaBattleReport, error) {
 	var seed [16]byte
 	if _, err := cryptorand.Read(seed[:]); err != nil {
 		return nil, err
 	}
-	return simulateGachaArena(attack, defense, rand.New(rand.NewPCG(binary.LittleEndian.Uint64(seed[:8]), binary.LittleEndian.Uint64(seed[8:]))))
+	rng := rand.New(rand.NewPCG(binary.LittleEndian.Uint64(seed[:8]), binary.LittleEndian.Uint64(seed[8:])))
+	return simulateGachaArenaRules(attack, defense, rng, ladder)
 }
 
 func simulateGachaArena(attack, defense *GachaGameState, rng *rand.Rand) (*GachaBattleReport, error) {
+	return simulateGachaArenaRules(attack, defense, rng, false)
+}
+
+func simulateGachaArenaRules(attack, defense *GachaGameState, rng *rand.Rand, ladder bool) (*GachaBattleReport, error) {
 	allies, err := gachaSquadUnits(attack, "ally", "a")
 	if err != nil {
 		return nil, ErrGachaTeam
@@ -333,5 +346,29 @@ func simulateGachaArena(attack, defense *GachaGameState, rng *rand.Rand) (*Gacha
 		report.Waves[0] = append(report.Waves[0], u.GachaBattleUnit)
 	}
 	b := &gachaCombat{allies: allies, waves: [][]*gachaCombatUnit{enemies}, rng: rng, formula: gachaCatalog.Formula, report: report, pvp: true}
-	return b.run(60)
+	if !ladder {
+		// Escrow matchmaking keeps its 60-round draw and refund rules.
+		return b.run(60)
+	}
+	return b.runLadderFight()
+}
+
+func (b *gachaCombat) runLadderFight() (*GachaBattleReport, error) {
+	_, attackerMax := competitionHealth(b.allies)
+	_, defenderMax := competitionHealth(b.waves[0])
+	b.roundLimit = gachaCompetitionRoundLimit
+	report, err := b.run(gachaCompetitionRoundLimit)
+	if err != nil || !report.TimedOut {
+		return report, err
+	}
+	attacker, _ := competitionHealth(b.allies)
+	defender, _ := competitionHealth(b.waves[0])
+	cmp := compareCompetitionHP(attacker, attackerMax, defender, defenderMax)
+	report.Win = cmp > 0
+	decision := "回合上限，按全队剩余生命比例裁定"
+	if cmp == 0 {
+		decision = "回合上限，双方剩余生命比例相同，防守方守擂"
+	}
+	competitionNotice(report, decision)
+	return report, nil
 }

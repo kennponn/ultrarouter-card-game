@@ -94,5 +94,164 @@
         "y": 0.72
       }
     }
-  ]
+  ],
+  "batch14": {
+    "mode": "fxReview=14",
+    "script": "fx/batch14-action.js",
+    "art": {
+      "cells": [
+        [
+          6,
+          6,
+          351,
+          372
+        ],
+        [
+          390,
+          6,
+          372,
+          369
+        ],
+        [
+          774,
+          6,
+          372,
+          367
+        ],
+        [
+          6,
+          390,
+          337,
+          372
+        ],
+        [
+          390,
+          390,
+          372,
+          312
+        ],
+        [
+          774,
+          390,
+          372,
+          316
+        ],
+        [
+          6,
+          774,
+          372,
+          360
+        ]
+      ],
+      "poses": {
+        "windup": {
+          "file": "assets/fx/custom/xs14-windup.webp",
+          "width": 0.631263,
+          "height": 0.825651,
+          "left": -0.365752,
+          "tip": [
+            0.211403,
+            -0.655311
+          ],
+          "grip": [
+            0.161403,
+            -0.635311
+          ]
+        },
+        "strike": {
+          "file": "assets/fx/custom/xs14-strike.webp",
+          "width": 0.857715,
+          "height": 0.935872,
+          "left": -0.619479,
+          "tip": [
+            0.164088,
+            -0.747495
+          ],
+          "grip": [
+            0.114088,
+            -0.727495
+          ]
+        },
+        "follow": {
+          "file": "assets/fx/custom/xs14-follow.webp",
+          "width": 0.657315,
+          "height": 0.981964,
+          "left": -0.389459,
+          "tip": [
+            0.105531,
+            -0.386774
+          ],
+          "grip": [
+            0.055531,
+            -0.366774
+          ]
+        }
+      },
+      "idle": "assets/fx/custom/xs14-idle.webp",
+      "tip": [
+        0.987179,
+        0.032258
+      ],
+      "materialFile": "assets/fx/custom/xs14-atlas.webp"
+    },
+    "actions": [
+      {
+        "key": "normal",
+        "skillName": "阮贼鹊·普攻",
+        "route": "peck",
+        "style": "xs204",
+        "direction": "喜鹊点喙即退，尾羽仍在摇晃。",
+        "releaseMs": 112,
+        "hitTimes": [
+          335
+        ],
+        "optionalFollow": false,
+        "baseDuration": 639,
+        "materialFile": "assets/fx/custom/xs14-atlas.webp",
+        "target": "enemy",
+        "statusOnly": false,
+        "support": false,
+        "rule": "常规单体",
+        "label": "常规单体"
+      },
+      {
+        "key": "skill",
+        "skillName": "中门取物",
+        "route": "snatch",
+        "style": "xs204",
+        "direction": "侧步掠过敌人肘下，回身一摘，飞羽在身后兜回。",
+        "releaseMs": 219,
+        "hitTimes": [
+          588
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1059,
+        "materialFile": "assets/fx/custom/xs14-atlas.webp",
+        "target": "enemy",
+        "statusOnly": false,
+        "support": false,
+        "rule": "敌方1人",
+        "label": "敌方1人"
+      },
+      {
+        "key": "xs204-skill-2",
+        "skillName": "散财",
+        "route": "fortune",
+        "style": "xs204",
+        "direction": "喜鹊衔囊越过战线，在同伴身前散开金贝。蓝黑长翎向内相抱，最后一枚钱在羽尖弹起。",
+        "releaseMs": 357,
+        "hitTimes": [
+          982
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1700,
+        "materialFile": "assets/fx/custom/xs14-atlas.webp",
+        "target": "ally",
+        "statusOnly": false,
+        "support": true,
+        "rule": "任意1名友方",
+        "label": "任意1名友方"
+      }
+    ]
+  }
 }

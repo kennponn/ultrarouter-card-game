@@ -12,9 +12,138 @@ function fixture(t){
   dom.window.confirm=()=>true;
   const ctx=vm.createContext({SAVE:save,Store:store,GIRLS:ids.map(id=>({id,name:id,rarity:'R'})),ELEM:{},RARITY:{},SITE:{ep:{bounty:'/bounty',bountyReplay:'/bounty/replay'}},document:dom.window.document,window:dom.window,esc:String,toast:message=>alerts.push(message),requireGame:()=>true,showActivityBattle:(...args)=>plays.push(args),renderTopbar:()=>{},setTimeout:(fn,delay)=>{timers.push({fn,delay});return timers.length;},clearTimeout:()=>{}});
   ctx.location=dom.window.location;
+  Object.assign(ctx,vm.runInNewContext(read('frontend/js/shared/ui.js')+';({editFormationSlots,chooseHomeSquad})',
+    {document:ctx.document,window:ctx.window,Store:store,SAVE:save,toast:ctx.toast,GIRLS_BY_ID:new Map(ctx.GIRLS.map(g=>[g.id,g]))}));
   const api=vm.runInContext(read('frontend/js/features/activities/bounty.js')+'\n'+read('frontend/js/features/rankings/rankings.js')+';({bountyUI,bountyClick,bountyDraftLegal,swapBountyTeams,resetBountyDraft,paintBounty,renderBounty,bountyTick,stopBountyUpdates,fleetBountyRows})',ctx);
-  api.bountyUI.view=view;api.bountyUI.epoch=1;api.resetBountyDraft(view);api.paintBounty();return {api,view,save,calls,reads,plays,timers,alerts,store,document:dom.window.document};
+  api.bountyUI.view=view;api.bountyUI.epoch=1;api.resetBountyDraft(view);api.paintBounty();return {api,view,save,calls,reads,plays,timers,alerts,store,girls:ctx.GIRLS,document:dom.window.document};
 }
+test("same revision polls use 304 without dropping deferred dialog paints or dirty drafts", async t => {
+  const { api, store, view, document, calls } = fixture(t);
+  const headers = [];
+  store.revision = 7;
+  const replies = [
+    { status: 200, data: { ...view, revision: 7 }, etag: "one" },
+    { status: 304 },
+    { status: 200, data: { ...view, revision: 7, me: { ...view.me, version: 2 } }, etag: "two" },
+    { status: 304 },
+    { status: 200, data: { ...view, revision: 7, me: { ...view.me, version: 2 } }, etag: "two" },
+  ];
+  store.apiWithMeta = async (path, method, body, request) => {
+    headers.push({ ...request });
+    return replies.shift();
+  };
+  await api.renderBounty();
+  api.swapBountyTeams(0, 1);
+  const shell = document.querySelector(".ba-shell");
+  await api.renderBounty();
+  assert.equal(document.querySelector(".ba-shell"), shell);
+  await api.bountyClick({ target: document.querySelector("[data-bounty-guide]") });
+  await api.renderBounty();
+  assert.equal(document.querySelector("dialog").open, true);
+  await api.bountyClick({ target: document.querySelector("[data-bounty-close]") });
+  await api.renderBounty();
+  assert.notEqual(document.querySelector(".ba-shell"), shell);
+  assert.match(document.body.textContent, /服务器阵容已更新/);
+  assert.equal(api.bountyUI.draft[0][0], "c07");
+  assert.equal(document.querySelector("[data-bounty-save]").disabled, true);
+  await api.renderBounty(true);
+  assert.equal(api.bountyUI.dirty, false);
+  assert.equal(api.bountyUI.version, 2);
+  assert.ok(headers.every(h => h["X-Gacha-Base-Revision"] === "7"));
+  assert.deepEqual(headers.map(h => h["If-None-Match"]), [undefined, "one", "one", "two", undefined]);
+  assert.deepEqual(calls, []);
+});
+
+test("a late response is retried against the latest revision and only a complete save can advance it", async t => {
+  const { api, store, view, save, alerts } = fixture(t);
+  let resolve;
+  const reads = [], applied = [];
+  store.revision = 4;
+  store.applyState = result => { applied.push(result.revision); store.revision = result.revision; return true; };
+  store.apiWithMeta = async (path, method, body, headers) => {
+    reads.push(headers["X-Gacha-Base-Revision"]);
+    if (reads.length === 1) return new Promise(done => { resolve = done; });
+    if (reads.length === 2) return { status: 200, data: { ...view, revision: 6, save }, etag: "full" };
+    return { status: 200, data: { ...view, revision: 7 } };
+  };
+  const pending = api.renderBounty();
+  store.revision = 5;
+  resolve({ status: 200, data: { ...view, revision: 4, save } });
+  await pending;
+  assert.deepEqual(reads, ["4", "5"]);
+  assert.deepEqual(applied, [6]);
+  await api.renderBounty();
+  assert.equal(api.bountyUI.view.revision, 6);
+  assert.match(alerts.at(-1), /版本不匹配/);
+});
+
+test('large rosters are paged and searchable without rebuilding the formation',async t=>{
+  const {api,document,girls,save}=fixture(t);
+  for(let i=29;i<110;i++){
+    const id='xs'+String(i).padStart(3,'0');
+    girls.push({id,name:'伙伴'+i,rarity:'SSR',img:'content/cards/'+id+'/assets/portrait.webp'});
+    save.girls[id]={star:3};
+  }
+  api.paintBounty();
+  const click=selector=>api.bountyClick({target:document.querySelector(selector)});
+  const slot=document.querySelector('[data-bounty-slot]');
+  assert.equal(document.querySelectorAll('[data-formation-reserve]').length,24);
+  await click('[data-bounty-slot]');
+  assert.equal(document.querySelector('[data-bounty-slot]'),slot);
+  await click('[data-roster-page="1"]');
+  assert.ok(document.querySelector('.roster-grid .ba-face').style.backgroundImage.includes('crew-'));
+  const input=document.querySelector('[data-roster-search]');
+  input.value='伙伴109';
+  input.dispatchEvent(new document.defaultView.Event('input',{bubbles:true}));
+  assert.equal(document.querySelectorAll('[data-formation-reserve]').length,1);
+  await click('[data-formation-reserve="xs109"]');
+  assert.equal(api.bountyUI.draft[0][0],'xs109');
+  assert.equal(save.bounty.squads[0][0],'c01');
+  await click('[data-bounty-edit="0,0"]');
+  const pickerSearch=document.querySelector('[data-bounty-search]');
+  assert.equal(document.querySelectorAll('[data-bounty-pick]').length,20);
+  await click('[data-picker-team="1"]');
+  assert.equal(document.querySelector('[data-bounty-search]'),pickerSearch);
+  await click('[data-picker-bench-toggle]');
+  assert.equal(document.querySelector('[data-bounty-pick="xs109"]'),null);
+});
+test('a home preset updates only the selected bounty draft and clears duplicates within that match',async t=>{
+  const {api,document,view,save,calls}=fixture(t);
+  save.teams=[save.squad,["c08","c01","c14"],[],[]];
+  save.mode_squads={tower:save.teams[1].slice()};
+  const before=JSON.stringify(save);
+  async function apply(team,lock=false) {
+    const button=document.querySelector('[data-bounty-home="'+team+'"]');
+    assert.equal(button.disabled,false);
+    await api.bountyClick({target:button});
+    const picker=document.querySelector('.home-squad-picker[open]');
+    picker.querySelector('input[value="1"]').click();
+    if(lock)view.can_edit=false;
+    picker.querySelector('form').onsubmit({preventDefault(){}});
+  }
+  await apply(0);
+  assert.deepEqual([...api.bountyUI.draft[0]],["c08","c01","c14","","",""]);
+  assert.equal(api.bountyUI.draft[1][1],"");
+  assert.equal(api.bountyUI.draft[2][1],"");
+  assert.equal(api.bountyDraftLegal(),false);
+  assert.equal(api.bountyUI.dirty,true);
+  const draft=JSON.stringify(api.bountyUI.draft);
+  await apply(1,true);
+  assert.equal(JSON.stringify(api.bountyUI.draft),draft);
+  assert.equal(JSON.stringify(save),before);
+  assert.deepEqual(calls,[]);
+});
+test('a bye advances the captain without counting as a played win',t=>{
+  const {api,document,view,store}=fixture(t);store.authUserId=42;
+  view.history=[
+    {status:'bye',day:view.day.day,round:3,left_name:'晨星'},
+    {status:'played',day:view.day.day,round:2,left_name:'夏夜',right_name:'晨星',right_id:42,left_score:0,right_score:2}
+  ];
+  api.paintBounty();document.querySelector('[data-bounty-tab="history"]').click();
+  assert.match(document.querySelector('.ba-reports').textContent,/共 2 场.*胜场 1/);
+  assert.equal(document.querySelectorAll('.bye [data-bounty-replay]').length,0);
+  assert.equal(document.querySelectorAll('.won [data-bounty-replay]:enabled').length,2);
+});
 function nextRound(f,round=1){Object.assign(f.view.day,{round,status:'preparing'});Object.assign(f.view,{intent_choice:`2026-12-05:${round}`,can_edit:true});f.view.me.round=round;f.api.resetBountyDraft(f.view);}
 test('arena preview and harbor rankings display the same published date and ranks',t=>{
   const {api,view,document,store}=fixture(t);

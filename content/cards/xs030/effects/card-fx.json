@@ -9,8 +9,218 @@
       "skillName": "冷壳开眼",
       "variant": "default",
       "defaultVariant": true,
+      "mode": "choreography",
+      "slug": "xs030-skill-recon02",
+      "file": "assets/fx/custom/recon02-subject.png",
+      "columns": 1,
+      "rows": 1,
+      "frames": 24,
+      "mood": "fury",
+      "subPalette": "b02_xs030_glaze_blade",
+      "palette": {
+        "primary": "#6F7CE0",
+        "accent": "#FF6B85",
+        "tone": "#161A33",
+        "vignette": "#2D3466"
+      },
+      "env": {
+        "theme": "abyss",
+        "tone": "#161A33",
+        "vignette": "#2D3466",
+        "rim": "#9BA6F5",
+        "accent": "#FF6B85",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2180,
+      "hitTimes": [
+        840,
+        1440
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      },
+      "reconstructionBatch": "xs-fx-batch01-recon02",
+      "sourceFrames": [
+        "assets/fx/custom/recon02-subject.png",
+        "assets/fx/custom/recon03-detail.png",
+        "assets/fx/custom/recon04-materials.webp",
+        "assets/fx/custom/recon04-ready.webp",
+        "assets/fx/custom/recon04-strike.webp"
+      ],
+      "legacyFile": "assets/fx/sequence-v2/skill-batch02.png",
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 220
+        },
+        {
+          "id": "hit-01",
+          "at": 840
+        },
+        {
+          "id": "hit-02",
+          "at": 1440
+        },
+        {
+          "id": "recover-end",
+          "at": 2180
+        }
+      ],
+      "choreography": {
+        "revision": 3,
+        "kind": "porcelain",
+        "design": "贴地挑斩，按追击记录反向切入",
+        "support": false,
+        "detailFile": "assets/fx/custom/recon03-detail.png",
+        "materialFile": "assets/fx/custom/recon04-materials.webp",
+        "poses": {
+          "ready": "assets/fx/custom/recon04-ready.webp",
+          "strike": "assets/fx/custom/recon04-strike.webp"
+        }
+      },
+      "flight": {
+        "releaseMs": 220,
+        "recoverMs": 1700,
+        "hitMode": "perTarget",
+        "targetMode": "column",
+        "support": false,
+        "colors": [
+          "#6F7CE0",
+          "#FF6B85"
+        ]
+      },
+      "castFile": "assets/fx/custom/recon02-subject.png"
+    },
+    {
+      "name": "段乌青",
+      "skillKey": "xs030-skill-2",
+      "skillName": "九影拆面",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "choreography",
+      "slug": "xs030-xs030-skill-2-recon02",
+      "file": "assets/fx/custom/recon02-ultimate.png",
+      "columns": 1,
+      "rows": 1,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "b02_xs030_glaze_blade",
+      "palette": {
+        "primary": "#6F7CE0",
+        "accent": "#FF6B85",
+        "tone": "#161A33",
+        "vignette": "#2D3466"
+      },
+      "env": {
+        "theme": "abyss",
+        "tone": "#161A33",
+        "vignette": "#2D3466",
+        "rim": "#9BA6F5",
+        "accent": "#FF6B85",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 2090,
+      "hitTimes": [
+        460,
+        860,
+        1260
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.56,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      },
+      "reconstructionBatch": "xs-fx-batch01-recon02",
+      "sourceFrames": [
+        "assets/fx/custom/recon02-subject.png",
+        "assets/fx/custom/recon02-ultimate.png",
+        "assets/fx/custom/recon03-detail.png",
+        "assets/fx/custom/recon04-materials.webp",
+        "assets/fx/custom/recon04-ready.webp",
+        "assets/fx/custom/recon04-strike.webp"
+      ],
+      "legacyFile": "assets/fx/sequence-v2/xs030-skill-2-batch02.png",
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 280
+        },
+        {
+          "id": "hit-01",
+          "at": 460
+        },
+        {
+          "id": "hit-02",
+          "at": 860
+        },
+        {
+          "id": "hit-03",
+          "at": 1260
+        },
+        {
+          "id": "recover-end",
+          "at": 2090
+        }
+      ],
+      "choreography": {
+        "revision": 3,
+        "kind": "porcelain",
+        "design": "三拍交替斜切，每次回刀带起下一道釉光，末拍放宽刀锋",
+        "support": false,
+        "detailFile": "assets/fx/custom/recon03-detail.png",
+        "materialFile": "assets/fx/custom/recon04-materials.webp",
+        "poses": {
+          "ready": "assets/fx/custom/recon04-ready.webp",
+          "strike": "assets/fx/custom/recon04-strike.webp"
+        }
+      },
+      "flight": {
+        "releaseMs": 280,
+        "recoverMs": 1520,
+        "hitMode": "perTarget",
+        "targetMode": "enemy",
+        "support": false,
+        "colors": [
+          "#6F7CE0",
+          "#FF6B85"
+        ]
+      },
+      "castFile": "assets/fx/custom/recon02-subject.png"
+    },
+    {
+      "name": "段乌青",
+      "skillKey": "skill",
+      "skillName": "冷壳开眼",
+      "variant": "legacy-default",
+      "defaultVariant": false,
       "mode": "sheet",
-      "slug": "xs030-skill-default",
+      "slug": "xs030-skill-default-legacy",
       "file": "assets/fx/sequence-v2/skill-batch02.png",
       "columns": 6,
       "rows": 4,
@@ -48,16 +258,17 @@
       "anchor": {
         "x": 0.5,
         "y": 0.72
-      }
+      },
+      "reconstructionBatch": "legacy"
     },
     {
       "name": "段乌青",
       "skillKey": "xs030-skill-2",
       "skillName": "九影拆面",
-      "variant": "default",
-      "defaultVariant": true,
+      "variant": "legacy-default",
+      "defaultVariant": false,
       "mode": "sheet",
-      "slug": "xs030-ult-default",
+      "slug": "xs030-ult-default-legacy",
       "file": "assets/fx/sequence-v2/xs030-skill-2-batch02.png",
       "columns": 8,
       "rows": 8,
@@ -96,7 +307,169 @@
       "anchor": {
         "x": 0.5,
         "y": 0.72
-      }
+      },
+      "reconstructionBatch": "legacy"
+    },
+    {
+      "name": "段乌青",
+      "skillKey": "skill",
+      "skillName": "冷壳开眼",
+      "variant": "recon01-replay",
+      "defaultVariant": false,
+      "mode": "sheet",
+      "slug": "xs030-skill-default-recon01-replay",
+      "file": "assets/fx/sequence-v2/skill-recon01.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "fury",
+      "subPalette": "b02_xs030_glaze_blade",
+      "palette": {
+        "primary": "#6F7CE0",
+        "accent": "#FF6B85",
+        "tone": "#161A33",
+        "vignette": "#2D3466"
+      },
+      "env": {
+        "theme": "abyss",
+        "tone": "#161A33",
+        "vignette": "#2D3466",
+        "rim": "#9BA6F5",
+        "accent": "#FF6B85",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2590,
+      "hitTimes": [
+        1400,
+        2000
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "back",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      },
+      "reconstructionBatch": "xs-fx-batch01",
+      "sourceFrames": [
+        "assets/fx/custom/skill-recon01-cast.png",
+        "assets/fx/custom/skill-recon01-impact.png"
+      ],
+      "previewGif": "assets/fx/custom/skill-recon01.gif",
+      "legacyFile": "assets/fx/sequence-v2/skill-batch02.png",
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 780
+        },
+        {
+          "id": "hit-01",
+          "at": 1400
+        },
+        {
+          "id": "hit-02",
+          "at": 2000
+        },
+        {
+          "id": "recover-end",
+          "at": 2900
+        }
+      ]
+    },
+    {
+      "name": "段乌青",
+      "skillKey": "xs030-skill-2",
+      "skillName": "九影拆面",
+      "variant": "recon01-replay",
+      "defaultVariant": false,
+      "mode": "sheet",
+      "slug": "xs030-xs030-skill-2-default-recon01-replay",
+      "file": "assets/fx/sequence-v2/xs030-skill-2-recon01.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "b02_xs030_glaze_blade",
+      "palette": {
+        "primary": "#6F7CE0",
+        "accent": "#FF6B85",
+        "tone": "#161A33",
+        "vignette": "#2D3466"
+      },
+      "env": {
+        "theme": "abyss",
+        "tone": "#161A33",
+        "vignette": "#2D3466",
+        "rim": "#9BA6F5",
+        "accent": "#FF6B85",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3550,
+      "hitTimes": [
+        1350,
+        1750,
+        2150
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.56,
+      "layer": "back",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      },
+      "reconstructionBatch": "xs-fx-batch01",
+      "sourceFrames": [
+        "assets/fx/custom/ult-recon01-cast.png",
+        "assets/fx/custom/ult-recon01-impact.png"
+      ],
+      "previewGif": "assets/fx/custom/xs030-skill-2-recon01.gif",
+      "legacyFile": "assets/fx/sequence-v2/xs030-skill-2-batch02.png",
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 1200
+        },
+        {
+          "id": "hit-01",
+          "at": 1350
+        },
+        {
+          "id": "hit-02",
+          "at": 1750
+        },
+        {
+          "id": "hit-03",
+          "at": 2150
+        },
+        {
+          "id": "recover-end",
+          "at": 4800
+        }
+      ]
     }
-  ]
+  ],
+  "reconstructionBatch": "xs-fx-batch01-recon02",
+  "selectedAt": "2026-12-23",
+  "status": "review",
+  "legacyEntries": 2
 }

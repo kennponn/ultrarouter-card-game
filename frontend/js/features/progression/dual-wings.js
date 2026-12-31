@@ -25,7 +25,12 @@ function rememberDualDraft(){
   if(document.getElementById('dual-new'))dualUI.replacement={old:document.getElementById('dual-old').value,next:document.getElementById('dual-new').value};
 }
 function stopDualWingsView(){rememberDualDraft();dualUI.visit=(dualUI.visit||0)+1;dualUI.owner='';}
-function paintDualWings(){const node=document.getElementById('growth-dual');if(node)node.outerHTML=growthDualWingsMarkup();}
+function paintDualWings(){
+  const node=document.getElementById('growth-dual');
+  if(!node)return;
+  node.outerHTML=growthDualWingsMarkup();
+  window.FormationDrag?.bind(document.getElementById('growth-dual'));
+}
 function dualLocked(d){return d?.teams?.length===2&&d.phase<2;}
 function dualReady(d){return (d?.ready_at||0)<=Store.serverNow();}
 function dualQualified(id,rules){return !!id&&(SAVE.girls[id]?.level||0)>=rules.level&&(SAVE.girls[id]?.star||0)>=rules.stars;}
@@ -62,7 +67,7 @@ function growthDualWingsMarkup(){
     const candidateName=g=>esc(g.name)+(dualQualified(g.id,tier)?'':'（未达本档门槛）');
     content=`${d.phase===2?`<p>本次 ${esc(d.grade)} 评级 · ${d.score}分 · ${d.rounds}回合，可重新选档挑战。</p>`:''}<div class="growth-actions"><label>档位<select id="dual-tier" ${dualUI.busy?'disabled':''} onchange="selectDualTier(this.value,'${owner}')">${tiers.map(t=>`<option value="${t.id}" ${t.id===tier.id?'selected':''}>${esc(t.name)} · 每队${t.members}–6人 · Lv${t.level}/${t.stars}星</option>`).join('')}</select></label><label>第一战机制<select id="dual-mechanic" ${dualUI.busy?'disabled':''}>${choices}</select></label><label><input id="dual-double" type="checkbox" ${tier.id!=='gold'||dualUI.busy?'disabled':''} ${tier.id==='gold'&&dualUI.double?'checked':''}>金档双词缀</label></div>
       <p>每战 ${tier.stamina} 体力；完赛基础 ${tier.gold} 金币、${tier.dust} 灵印粉尘。第一战 ${tier.fast} 回合内胜利获得速攻情报。</p><p class="mode-note">请从第1位连续安排队员，末尾可留空；队员之间的空位不会自动压缩。切换档位保留草稿，未达门槛的成员需调整后才能锁队。</p>
-      <div class="growth-team-editor" data-formation-selects="dual">${[0,1].map(team=>`<fieldset><legend>第${team+1}队 · 不得重复</legend>${Array.from({length:6},(_,slot)=>`<label>${slot<3?'前排':'后排'}${slot+1}<select id="dual-team-${team*6+slot}" ${dualUI.busy?'disabled':''}><option value="">空位</option>${GIRLS.filter(g=>dualQualified(g.id,tier)||selected[team][slot]===g.id).map(g=>`<option value="${g.id}" ${selected[team][slot]===g.id?'selected':''}>${candidateName(g)}</option>`).join('')}</select></label>`).join('')}</fieldset>`).join('')}</div>
+      <div class="growth-team-editor" data-formation-selects="dual">${[0,1].map(team=>`<fieldset><legend>第${team+1}队 · 不得重复</legend><button class="home-squad-btn" type="button" onclick="applyHomeSplitTeam('dual',${team})">应用主页编队</button>${Array.from({length:6},(_,slot)=>`<label>${slot<3?'前排':'后排'}${slot+1}<select id="dual-team-${team*6+slot}" ${dualUI.busy?'disabled':''}><option value="">空位</option>${GIRLS.filter(g=>dualQualified(g.id,tier)||selected[team][slot]===g.id).map(g=>`<option value="${g.id}" ${selected[team][slot]===g.id?'selected':''}>${candidateName(g)}</option>`).join('')}</select></label>`).join('')}</fieldset>`).join('')}</div>
       <button class="gbtn gbtn-sm gbtn-primary" data-dual-prepare onclick="prepareDualWings('${owner}')" ${!enabled||!SAVE.cleared?.s6||!ready||dualUI.busy?'disabled':''}><span>锁定两队</span></button>${!enabled?'<p>双翼暂未开放新挑战。</p>':''}`;
   }
   return `<article class="mode-card growth-dual" id="growth-dual" data-dual-owner="${owner}"><h3>双翼试炼</h3>${Store.profile.friends_enabled?'<button class="gbtn gbtn-sm" onclick="openGameFriends()"><span>好友与助战</span></button><button class="gbtn gbtn-sm" onclick="openDualFriends()"><span>双翼好友榜</span></button>':''}<p class="mode-note">通关主线第六关解锁。每周按最高奖励补差；失败返还一半体力，每周最多14。两队完整配置锁定至本次完赛，第一战后第二队可换一人。</p><p>本周已入账：${d.gold_paid*GAME_GOLD_UNIT}金币 / ${d.dust_paid}灵印粉尘 · 已返还体力 ${d.refunded}/14</p>${content}${d.last_request?`<button class="gbtn gbtn-sm" onclick="replayActivityBattle('${esc(d.last_request)}')"><span>最近一战回放</span></button>`:''}<details><summary>情报、遗志与评级规则</summary><p>速攻、无人阵亡、破机制各得1情报：依次增加第二队开场20怒气、降低首领10%防御、机制强度减半。阵亡前释放过怒气技能的成员各留1层遗志，每层攻击+4%，最多3层。</p><p>两战全胜50分，每场无人阵亡+10，每点情报+4，总回合不超过两倍速攻基准+20（再多2回合+10），最高100；S≥85、A≥70。银档S/A额外3/1尘，金档5/2尘；双词缀金币+10%、灵印粉尘+3。</p><p>破机制：结界在第一波破盾；再生在第3回合前击杀核心；沉默在第一波击杀源头；反射伤害不超过队伍总生命15%；毒层峰值不超过3；狂怒触发前消灭全部敌人。</p></details></article>`;

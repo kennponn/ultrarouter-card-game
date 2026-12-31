@@ -94,5 +94,165 @@
         "y": 0.72
       }
     }
-  ]
+  ],
+  "batch08": {
+    "mode": "fxReview=08&legacy08=1",
+    "script": "fx/batch08-action.js",
+    "art": {
+      "cells": [
+        [
+          6,
+          6,
+          372,
+          366
+        ],
+        [
+          390,
+          6,
+          372,
+          236
+        ],
+        [
+          774,
+          6,
+          353,
+          372
+        ],
+        [
+          6,
+          390,
+          372,
+          298
+        ],
+        [
+          390,
+          390,
+          372,
+          303
+        ],
+        [
+          774,
+          390,
+          372,
+          274
+        ],
+        [
+          6,
+          774,
+          372,
+          341
+        ]
+      ],
+      "tip": [
+        0.987903,
+        0.465847
+      ],
+      "materialFile": "assets/fx/custom/xs08-atlas.webp",
+      "poses": {
+        "windup": {
+          "file": "assets/fx/custom/xs08-windup.webp",
+          "width": 0.518419,
+          "height": 1.04,
+          "left": -0.312126,
+          "tip": [
+            0.108299,
+            -0.425167
+          ],
+          "grip": [
+            0.058299,
+            -0.405167
+          ]
+        },
+        "strike": {
+          "file": "assets/fx/custom/xs08-strike.webp",
+          "width": 0.559514,
+          "height": 1.022614,
+          "left": -0.338933,
+          "tip": [
+            0.132071,
+            -0.589544
+          ],
+          "grip": [
+            0.082071,
+            -0.569544
+          ]
+        },
+        "follow": {
+          "file": "assets/fx/custom/xs08-follow.webp",
+          "width": 0.538967,
+          "height": 1.04,
+          "left": -0.326098,
+          "tip": [
+            0.167032,
+            -0.452036
+          ],
+          "grip": [
+            0.117032,
+            -0.432036
+          ]
+        }
+      }
+    },
+    "actions": [
+      {
+        "key": "normal",
+        "skillName": "郁宝瓶·普攻",
+        "route": "flake",
+        "style": "kintsugi",
+        "direction": "从瓶口弹出一片釉。",
+        "releaseMs": 153,
+        "hitTimes": [
+          415
+        ],
+        "optionalFollow": false,
+        "baseDuration": 781,
+        "materialFile": "assets/fx/custom/xs08-atlas.webp",
+        "target": "enemy",
+        "rule": "one m100",
+        "label": "常规单体"
+      },
+      {
+        "key": "skill",
+        "skillName": "吃旧件",
+        "route": "pour",
+        "style": "kintsugi",
+        "direction": "瓶身偏转，一脉分两股，托住两名队友。",
+        "releaseMs": 265,
+        "hitTimes": [
+          710
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1201,
+        "materialFile": "assets/fx/custom/xs08-atlas.webp",
+        "target": "ally",
+        "rule": "patients heal165 shield110",
+        "label": "一具受损且已查明接口的友方机关"
+      },
+      {
+        "key": "xs152-skill-2",
+        "skillName": "借旧趟",
+        "route": "mend",
+        "style": "kintsugi",
+        "direction": "金缮翠釉分流落下，破瓷向心合拢，金线向上愈合。",
+        "releaseMs": 366,
+        "hitTimes": [
+          978
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1673,
+        "materialFile": "assets/fx/custom/xs08-atlas.webp",
+        "target": "team",
+        "rule": "team heal180 shield135 cleanse",
+        "label": "一具受损的友方机关及一名帮工"
+      }
+    ]
+  },
+  "zenith08": {
+    "mode": "fxReview=08",
+    "config": "zenith08.json",
+    "art": "zenith-art.json",
+    "script": "fx/zenith08.js",
+    "prompts": "prompts.md",
+    "qa": "qa.md"
+  }
 }

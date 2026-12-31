@@ -8,45 +8,205 @@
       "skillName": "息灯驰",
       "variant": "default",
       "defaultVariant": true,
-      "mode": "sheet",
-      "slug": "xs127-skill-default",
-      "file": "assets/fx/sequence-v2/skill-batch19.png",
-      "columns": 6,
-      "rows": 4,
-      "frames": 24,
-      "mood": "fury",
-      "subPalette": "r7_fire_flame_dragon",
+      "mode": "action",
+      "slug": "xs127-skill-xs03",
       "palette": {
-        "primary": "#FF5C38",
-        "accent": "#FFE594",
-        "tone": "#301512",
-        "vignette": "#702619"
+        "primary": "#ff6026",
+        "accent": "#ffd96b",
+        "tone": "#321323",
+        "vignette": "#321323"
       },
-      "env": {
-        "theme": "cool_ember",
-        "tone": "#301512",
-        "vignette": "#702619",
-        "rim": "#FF8E70",
-        "accent": "#FFE594",
-        "intensity": 0.88,
-        "motes": 24,
-        "groundPool": true,
-        "shatterOnUlt": false,
-        "hitStopOnUlt": false
-      },
-      "baseDuration": 2440,
+      "baseDuration": 1083,
       "hitTimes": [
-        1220
+        566
       ],
       "playbackRate": 1,
       "scope": "targets",
-      "sizeFactor": 0.72,
       "layer": "both",
       "blend": "normal",
+      "sizeFactor": 0.87,
       "anchor": {
         "x": 0.5,
-        "y": 0.72
-      }
+        "y": 0.5
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 219
+        },
+        {
+          "id": "hit-01",
+          "at": 566
+        },
+        {
+          "id": "recover-start",
+          "at": 656
+        },
+        {
+          "id": "recover-end",
+          "at": 1083
+        }
+      ],
+      "reconstructionBatch": "xs-fx-batch03",
+      "sourceFrames": [
+        "assets/fx/custom/xs03-plate.png",
+        "assets/fx/custom/xs03-figures.png"
+      ],
+      "action": {
+        "cardId": "xs127",
+        "style": "wyrm",
+        "route": "rush",
+        "normal": false,
+        "ultimate": false,
+        "releaseMs": 219,
+        "hitTimes": [
+          566
+        ],
+        "recoveryMs": 517,
+        "stride": 0.098,
+        "lift": 0.072,
+        "force": 0.74,
+        "mode": "simultaneous",
+        "direction": "沉肩疾驰，燃鳞沿列掠过，吐焰沿动线回钩",
+        "materialFile": "assets/fx/custom/xs03-materials.webp",
+        "ink": "#321323",
+        "poses": {
+          "windup": {
+            "file": "assets/battle/windup.webp",
+            "height": 0.8254,
+            "width": 0.62699,
+            "left": -0.33882,
+            "tip": [
+              0.2421,
+              -0.32428
+            ]
+          },
+          "strike": {
+            "file": "assets/battle/strike.webp",
+            "height": 0.87344,
+            "width": 0.83678,
+            "left": -0.38712,
+            "tip": [
+              0.37094,
+              -0.65562
+            ]
+          },
+          "follow": {
+            "file": "assets/battle/follow.webp",
+            "height": 0.96624,
+            "width": 0.59854,
+            "left": -0.34634,
+            "tip": [
+              0.21712,
+              -0.47773
+            ]
+          }
+        },
+        "cells": [
+          [
+            7,
+            7,
+            370,
+            282
+          ],
+          [
+            391,
+            7,
+            370,
+            211
+          ],
+          [
+            7,
+            391,
+            370,
+            344
+          ],
+          [
+            391,
+            391,
+            267,
+            370
+          ]
+        ],
+        "edges": [
+          [
+            0.8,
+            0.9858,
+            0.9892,
+            0.4681
+          ],
+          [
+            0.1243,
+            0.9763,
+            0.9892,
+            0.6919
+          ],
+          [
+            0.3027,
+            0.9884,
+            0.9892,
+            0.3692
+          ],
+          [
+            0.0449,
+            0.9811,
+            0.9663,
+            0.4068
+          ]
+        ],
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 219
+          },
+          {
+            "id": "hit-01",
+            "at": 566
+          },
+          {
+            "id": "recover-start",
+            "at": 656
+          },
+          {
+            "id": "recover-end",
+            "at": 1083
+          }
+        ]
+      },
+      "flight": {
+        "motif": "wyrm",
+        "colors": [
+          "#ff6026",
+          "#ffd96b"
+        ],
+        "hitMode": "simultaneous",
+        "releaseMs": 219,
+        "recoverMs": 656,
+        "targetMode": "column",
+        "row": null,
+        "diagonal": false,
+        "support": false,
+        "subtitle": "沉肩疾驰，燃鳞沿列掠过，吐焰沿动线回钩",
+        "tuning": {
+          "chargeMs": 219,
+          "travelMs": 437,
+          "recoveryMs": 427,
+          "scale": 1,
+          "shake": 0,
+          "flash": 0.12,
+          "cutin": false,
+          "particleScale": 0.78
+        }
+      },
+      "legacyFile": "assets/fx/sequence-v2/skill-batch19.png"
     },
     {
       "name": "靳飞灯",
@@ -54,44 +214,409 @@
       "skillName": "送焰龙",
       "variant": "default",
       "defaultVariant": true,
-      "mode": "sheet",
-      "slug": "xs127-ult-default",
-      "file": "assets/fx/sequence-v2/xs127-skill-2-batch19.png",
-      "columns": 8,
-      "rows": 8,
-      "frames": 64,
-      "mood": "rage",
-      "subPalette": "r7_fire_flame_dragon",
+      "mode": "action",
+      "slug": "xs127-ultimate-xs03",
       "palette": {
-        "primary": "#FF5C38",
-        "accent": "#FFE594",
-        "tone": "#301512",
-        "vignette": "#702619"
+        "primary": "#ff6026",
+        "accent": "#ffd96b",
+        "tone": "#321323",
+        "vignette": "#321323"
       },
-      "env": {
-        "theme": "cool_ember",
-        "tone": "#301512",
-        "vignette": "#702619",
-        "rim": "#FF8E70",
-        "accent": "#FFE594",
-        "intensity": 1.15,
-        "motes": 42,
-        "groundPool": true,
-        "shatterOnUlt": true,
-        "hitStopOnUlt": true
-      },
-      "baseDuration": 3580,
+      "baseDuration": 1583,
       "hitTimes": [
-        1860
+        836
       ],
       "playbackRate": 1,
-      "scope": "shared",
-      "sizeFactor": 0.58,
+      "scope": "targets",
       "layer": "both",
       "blend": "normal",
+      "sizeFactor": 1,
       "anchor": {
         "x": 0.5,
-        "y": 0.72
+        "y": 0.5
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 331
+        },
+        {
+          "id": "hit-01",
+          "at": 836
+        },
+        {
+          "id": "recover-start",
+          "at": 926
+        },
+        {
+          "id": "recover-end",
+          "at": 1583
+        }
+      ],
+      "reconstructionBatch": "xs-fx-batch03",
+      "sourceFrames": [
+        "assets/fx/custom/xs03-plate.png",
+        "assets/fx/custom/xs03-figures.png"
+      ],
+      "action": {
+        "cardId": "xs127",
+        "style": "wyrm",
+        "route": "dragon",
+        "normal": false,
+        "ultimate": true,
+        "releaseMs": 331,
+        "hitTimes": [
+          836
+        ],
+        "recoveryMs": 747,
+        "stride": 0.14,
+        "lift": 0.095,
+        "force": 1.03,
+        "mode": "simultaneous",
+        "direction": "焰首弧线领跑，鳞颈按旧轨迹追身，龙吻越过目标上挑，焰舌沿实中位置翻卷",
+        "materialFile": "assets/fx/custom/xs03-materials.webp",
+        "ink": "#321323",
+        "poses": {
+          "windup": {
+            "file": "assets/battle/windup.webp",
+            "height": 0.8254,
+            "width": 0.62699,
+            "left": -0.33882,
+            "tip": [
+              0.2421,
+              -0.32428
+            ]
+          },
+          "strike": {
+            "file": "assets/battle/strike.webp",
+            "height": 0.87344,
+            "width": 0.83678,
+            "left": -0.38712,
+            "tip": [
+              0.37094,
+              -0.65562
+            ]
+          },
+          "follow": {
+            "file": "assets/battle/follow.webp",
+            "height": 0.96624,
+            "width": 0.59854,
+            "left": -0.34634,
+            "tip": [
+              0.21712,
+              -0.47773
+            ]
+          }
+        },
+        "cells": [
+          [
+            7,
+            7,
+            370,
+            282
+          ],
+          [
+            391,
+            7,
+            370,
+            211
+          ],
+          [
+            7,
+            391,
+            370,
+            344
+          ],
+          [
+            391,
+            391,
+            267,
+            370
+          ]
+        ],
+        "edges": [
+          [
+            0.8,
+            0.9858,
+            0.9892,
+            0.4681
+          ],
+          [
+            0.1243,
+            0.9763,
+            0.9892,
+            0.6919
+          ],
+          [
+            0.3027,
+            0.9884,
+            0.9892,
+            0.3692
+          ],
+          [
+            0.0449,
+            0.9811,
+            0.9663,
+            0.4068
+          ]
+        ],
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 331
+          },
+          {
+            "id": "hit-01",
+            "at": 836
+          },
+          {
+            "id": "recover-start",
+            "at": 926
+          },
+          {
+            "id": "recover-end",
+            "at": 1583
+          }
+        ]
+      },
+      "flight": {
+        "motif": "wyrm",
+        "colors": [
+          "#ff6026",
+          "#ffd96b"
+        ],
+        "hitMode": "simultaneous",
+        "releaseMs": 331,
+        "recoverMs": 926,
+        "targetMode": "allEnemies",
+        "row": null,
+        "diagonal": false,
+        "support": false,
+        "subtitle": "焰首弧线领跑，鳞颈按旧轨迹追身，龙吻越过目标上挑，焰舌沿实中位置翻卷",
+        "tuning": {
+          "chargeMs": 331,
+          "travelMs": 595,
+          "recoveryMs": 657,
+          "scale": 1,
+          "shake": 0,
+          "flash": 0.12,
+          "cutin": false,
+          "particleScale": 0.78
+        }
+      },
+      "legacyFile": "assets/fx/sequence-v2/xs127-skill-2-batch19.png"
+    },
+    {
+      "name": "靳飞灯",
+      "skillKey": "normal",
+      "skillName": "靳飞灯·普攻",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "action",
+      "slug": "xs127-normal-xs03",
+      "palette": {
+        "primary": "#ff6026",
+        "accent": "#ffd96b",
+        "tone": "#321323",
+        "vignette": "#321323"
+      },
+      "baseDuration": 795,
+      "hitTimes": [
+        391
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "layer": "both",
+      "blend": "normal",
+      "sizeFactor": 0.64,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 156
+        },
+        {
+          "id": "hit-01",
+          "at": 391
+        },
+        {
+          "id": "recover-start",
+          "at": 481
+        },
+        {
+          "id": "recover-end",
+          "at": 795
+        }
+      ],
+      "reconstructionBatch": "xs-fx-batch03",
+      "sourceFrames": [
+        "assets/fx/custom/xs03-plate.png",
+        "assets/fx/custom/xs03-figures.png"
+      ],
+      "action": {
+        "cardId": "xs127",
+        "style": "wyrm",
+        "route": "cinder",
+        "normal": true,
+        "ultimate": false,
+        "releaseMs": 156,
+        "hitTimes": [
+          391
+        ],
+        "recoveryMs": 404,
+        "stride": 0.052,
+        "lift": 0.04,
+        "force": 0.42,
+        "mode": "simultaneous",
+        "direction": "短突近身，肩前焰舌向外斜挑，鳞火脱离向上",
+        "materialFile": "assets/fx/custom/xs03-materials.webp",
+        "ink": "#321323",
+        "poses": {
+          "windup": {
+            "file": "assets/battle/windup.webp",
+            "height": 0.8254,
+            "width": 0.62699,
+            "left": -0.33882,
+            "tip": [
+              0.2421,
+              -0.32428
+            ]
+          },
+          "strike": {
+            "file": "assets/battle/strike.webp",
+            "height": 0.87344,
+            "width": 0.83678,
+            "left": -0.38712,
+            "tip": [
+              0.37094,
+              -0.65562
+            ]
+          },
+          "follow": {
+            "file": "assets/battle/follow.webp",
+            "height": 0.96624,
+            "width": 0.59854,
+            "left": -0.34634,
+            "tip": [
+              0.21712,
+              -0.47773
+            ]
+          }
+        },
+        "cells": [
+          [
+            7,
+            7,
+            370,
+            282
+          ],
+          [
+            391,
+            7,
+            370,
+            211
+          ],
+          [
+            7,
+            391,
+            370,
+            344
+          ],
+          [
+            391,
+            391,
+            267,
+            370
+          ]
+        ],
+        "edges": [
+          [
+            0.8,
+            0.9858,
+            0.9892,
+            0.4681
+          ],
+          [
+            0.1243,
+            0.9763,
+            0.9892,
+            0.6919
+          ],
+          [
+            0.3027,
+            0.9884,
+            0.9892,
+            0.3692
+          ],
+          [
+            0.0449,
+            0.9811,
+            0.9663,
+            0.4068
+          ]
+        ],
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 156
+          },
+          {
+            "id": "hit-01",
+            "at": 391
+          },
+          {
+            "id": "recover-start",
+            "at": 481
+          },
+          {
+            "id": "recover-end",
+            "at": 795
+          }
+        ]
+      },
+      "flight": {
+        "motif": "wyrm",
+        "colors": [
+          "#ff6026",
+          "#ffd96b"
+        ],
+        "hitMode": "simultaneous",
+        "releaseMs": 156,
+        "recoverMs": 481,
+        "targetMode": "enemy",
+        "row": null,
+        "diagonal": false,
+        "support": false,
+        "subtitle": "短突近身，肩前焰舌向外斜挑，鳞火脱离向上",
+        "tuning": {
+          "chargeMs": 156,
+          "travelMs": 325,
+          "recoveryMs": 314,
+          "scale": 1,
+          "shake": 0,
+          "flash": 0.12,
+          "cutin": false,
+          "particleScale": 0.78
+        }
       }
     }
   ]

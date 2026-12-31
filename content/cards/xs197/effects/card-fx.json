@@ -94,5 +94,168 @@
         "y": 0.72
       }
     }
-  ]
+  ],
+  "batch09": {
+    "mode": "fxReview=09",
+    "script": "fx/batch09-action.js",
+    "art": {
+      "cells": [
+        [
+          6,
+          6,
+          372,
+          341
+        ],
+        [
+          390,
+          6,
+          372,
+          370
+        ],
+        [
+          774,
+          6,
+          372,
+          320
+        ],
+        [
+          6,
+          390,
+          372,
+          311
+        ],
+        [
+          390,
+          390,
+          372,
+          347
+        ],
+        [
+          774,
+          390,
+          372,
+          292
+        ],
+        [
+          6,
+          774,
+          372,
+          351
+        ]
+      ],
+      "tip": [
+        0.987903,
+        0.944282
+      ],
+      "materialFile": "assets/fx/custom/xs09-atlas.webp",
+      "poses": {
+        "windup": {
+          "file": "assets/fx/custom/xs09-windup.webp",
+          "width": 0.703279,
+          "height": 1.035738,
+          "left": -0.257272,
+          "tip": [
+            0.392728,
+            -0.404918
+          ],
+          "grip": [
+            0.342728,
+            -0.384918
+          ]
+        },
+        "strike": {
+          "file": "assets/fx/custom/xs09-strike.webp",
+          "width": 0.995246,
+          "height": 0.997377,
+          "left": -0.558616,
+          "tip": [
+            0.246957,
+            -0.831148
+          ],
+          "grip": [
+            0.196957,
+            -0.811148
+          ]
+        },
+        "follow": {
+          "file": "assets/fx/custom/xs09-follow.webp",
+          "width": 0.590328,
+          "height": 1.04,
+          "left": -0.346184,
+          "tip": [
+            0.19939,
+            -0.460328
+          ],
+          "grip": [
+            0.14939,
+            -0.440328
+          ]
+        }
+      },
+      "idle": "assets/fx/custom/xs09-idle.webp"
+    },
+    "actions": [
+      {
+        "key": "normal",
+        "skillName": "林影裁·普攻",
+        "route": "backcut",
+        "style": "xs197",
+        "direction": "剪尖翻面，背光处只闪一线金色。",
+        "releaseMs": 154,
+        "hitTimes": [
+          416
+        ],
+        "optionalFollow": false,
+        "baseDuration": 761,
+        "materialFile": "assets/fx/custom/xs09-atlas.webp",
+        "target": "enemy",
+        "diagonal": false,
+        "statusOnly": false,
+        "support": false,
+        "rule": "常规单体",
+        "label": "常规单体"
+      },
+      {
+        "key": "skill",
+        "skillName": "背光开口",
+        "route": "shadowRush",
+        "style": "xs197",
+        "direction": "帆影贴地先行，剪口从同列后排的背光处折入。",
+        "releaseMs": 268,
+        "hitTimes": [
+          676
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1163,
+        "materialFile": "assets/fx/custom/xs09-atlas.webp",
+        "target": "enemy",
+        "row": "back",
+        "diagonal": false,
+        "statusOnly": false,
+        "support": false,
+        "rule": "敌方同列后排",
+        "label": "敌方同列后排"
+      },
+      {
+        "key": "xs197-skill-2",
+        "skillName": "收帆",
+        "route": "blackDawn",
+        "style": "xs197",
+        "direction": "逆风鼓起一面夜帆，剪刃沿背光缝闭合，帆角翻落后只剩一线天明。",
+        "releaseMs": 386,
+        "hitTimes": [
+          1038
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1744,
+        "materialFile": "assets/fx/custom/xs09-atlas.webp",
+        "target": "enemy",
+        "diagonal": false,
+        "statusOnly": false,
+        "support": false,
+        "rule": "敌方1人",
+        "label": "敌方1人"
+      }
+    ]
+  }
 }

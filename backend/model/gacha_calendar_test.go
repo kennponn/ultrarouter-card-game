@@ -104,6 +104,7 @@ func TestCheckinRewardRatesAndCriticalDouble(t *testing.T) {
 		critRoll   int
 		wantAmount int
 	}{
+		{name: "star pass ore critical", rewardID: "forge_ore", starPass: true, critRoll: 0, wantAmount: 114},
 		{name: "common", rewardID: "chip_xp_1", critRoll: 10, wantAmount: 5},
 		{name: "star pass common", rewardID: "gem_xp_1", starPass: true, critRoll: 10, wantAmount: 7},
 		{name: "star pass adds two vouchers", rewardID: "limited_ticket", starPass: true, critRoll: 10, wantAmount: 3},
@@ -127,6 +128,16 @@ func TestCheckinRewardRatesAndCriticalDouble(t *testing.T) {
 			require.NoError(t, claimGachaCheckinWithRolls(state, day, out, now, findRoll(test.rewardID), test.critRoll))
 			require.Equal(t, beforeGold+1000*gachaGoldUnit, state.Gold)
 			require.Equal(t, test.wantAmount, state.Checkins[day][test.rewardID])
+			if test.starPass {
+				require.Equal(t, 1, state.Checkins[day][gachaBreakthroughPack90])
+				require.Equal(t, 1, state.Mats[gachaBreakthroughPack90])
+				if test.rewardID != "forge_ore" {
+					require.Equal(t, 100, state.Checkins[day]["forge_ore"])
+				}
+			} else {
+				require.NotContains(t, state.Checkins[day], gachaBreakthroughPack90)
+				require.NotContains(t, state.Checkins[day], "forge_ore")
+			}
 			for id, want := range map[string]int{
 				"stellar_core": 15, "gem_choice_chest_stellar": 5, "chip_choice_chest_origin": 5, "curio_choice_chest_apocalypse": 5,
 				"gem_xp_3": 100, "chip_xp_3": 100, "curio_xp_3": 100,
@@ -196,12 +207,14 @@ func TestCheckinStreakAcrossMonths(t *testing.T) {
 				gearBoxTotal += gearBoxAmount
 				stellarCoreAmount := 15 + int(int64(15)*int64(preview)/int64(gachaCheckinGold))
 				stellarCoreTotal += stellarCoreAmount
-				chestAmount := 5 + int(int64(5)*int64(preview)/int64(gachaCheckinGold))
+				chestAmount := 5 + (preview/gachaGoldUnit+199)/200
 				chestTotal += chestAmount
 				upgradeAmount := 100 + preview/gachaGoldUnit/10
 				upgradeTotal += upgradeAmount
 				potentialAmount := 30 + int(int64(30)*int64(preview)/int64(gachaCheckinGold))
 				potentialTotal += potentialAmount
+				require.Equal(t, 1, rewards[gachaBreakthroughPack90])
+				require.Equal(t, 100, rewards["forge_ore"])
 				require.Equal(t, gearBoxAmount, rewards["gear_material_box"])
 				require.Equal(t, gearBoxTotal, s.Mats["gear_material_box"])
 				for _, id := range []string{"gem_xp_3", "chip_xp_3", "curio_xp_3"} {
@@ -262,7 +275,8 @@ func TestCheckinLegacyHistoryAndCapacity(t *testing.T) {
 		return claimGachaCheckinWithRolls(s, s.Daily.Date, &GachaActionResult{}, now, 0, 0)
 	}
 	for id, qty := range map[string]int{
-		"stellar_core": 15, "gem_choice_chest_stellar": 5, "chip_choice_chest_origin": 5, "curio_choice_chest_apocalypse": 5,
+		"stellar_core": 15, "gem_choice_chest_stellar": 6, "chip_choice_chest_origin": 6, "curio_choice_chest_apocalypse": 6,
+		gachaBreakthroughPack90: 1, "forge_ore": 100,
 		"gear_material_box": 157, "gem_xp_3": 105, "chip_xp_3": 105, "curio_xp_3": 105,
 		"season_ssr_choice": 10, "season_sr_choice": 21, "season_s_choice": 21,
 		"astral_treatise": 52,

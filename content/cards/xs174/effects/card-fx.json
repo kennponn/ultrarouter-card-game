@@ -94,5 +94,165 @@
         "y": 0.72
       }
     }
-  ]
+  ],
+  "batch13": {
+    "mode": "fxReview=13",
+    "script": "fx/batch13-action.js",
+    "art": {
+      "cells": [
+        [
+          6,
+          6,
+          372,
+          240
+        ],
+        [
+          390,
+          6,
+          316,
+          372
+        ],
+        [
+          774,
+          6,
+          362,
+          372
+        ],
+        [
+          6,
+          390,
+          372,
+          300
+        ],
+        [
+          390,
+          390,
+          372,
+          257
+        ],
+        [
+          774,
+          390,
+          372,
+          296
+        ],
+        [
+          6,
+          774,
+          372,
+          363
+        ]
+      ],
+      "poses": {
+        "windup": {
+          "file": "assets/fx/custom/xs13-windup.webp",
+          "width": 0.515347,
+          "height": 1.001616,
+          "left": -0.312649,
+          "tip": [
+            0.141309,
+            -0.340872
+          ],
+          "grip": [
+            0.091309,
+            -0.320872
+          ]
+        },
+        "strike": {
+          "file": "assets/fx/custom/xs13-strike.webp",
+          "width": 0.830372,
+          "height": 0.982229,
+          "left": -0.583425,
+          "tip": [
+            0.140323,
+            -0.680129
+          ],
+          "grip": [
+            0.090323,
+            -0.660129
+          ]
+        },
+        "follow": {
+          "file": "assets/fx/custom/xs13-follow.webp",
+          "width": 0.620355,
+          "height": 1.001616,
+          "left": -0.405557,
+          "tip": [
+            0.158255,
+            -0.452342
+          ],
+          "grip": [
+            0.108255,
+            -0.432342
+          ]
+        }
+      },
+      "idle": "assets/fx/custom/xs13-idle.webp",
+      "tip": [
+        0.990591,
+        0.014583
+      ],
+      "materialFile": "assets/fx/custom/xs13-atlas.webp"
+    },
+    "actions": [
+      {
+        "key": "normal",
+        "skillName": "田画眉·普攻",
+        "route": "carmine",
+        "style": "xs174",
+        "direction": "笔锋点出一滴胭脂，落在视线边。",
+        "releaseMs": 135,
+        "hitTimes": [
+          381
+        ],
+        "optionalFollow": false,
+        "baseDuration": 716,
+        "materialFile": "assets/fx/custom/xs13-atlas.webp",
+        "target": "enemy",
+        "statusOnly": false,
+        "support": false,
+        "rule": "one m100",
+        "label": "常规单体"
+      },
+      {
+        "key": "skill",
+        "skillName": "借目色",
+        "route": "eyeline",
+        "style": "xs174",
+        "direction": "藏锋绕到眉梢，从眼前反向抹过，紫幕被带出一道豁口。",
+        "releaseMs": 259,
+        "hitTimes": [
+          681
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1170,
+        "materialFile": "assets/fx/custom/xs13-atlas.webp",
+        "target": "enemy",
+        "statusOnly": false,
+        "support": false,
+        "rule": "highAtk m165 confuse75 weaken",
+        "label": "一名尚未锁定下次目标的敌方"
+      },
+      {
+        "key": "xs174-skill-2",
+        "skillName": "蒙机关",
+        "route": "masque",
+        "style": "xs174",
+        "direction": "两扇戏幕自高处垂下。巨大的狐面由侧转正，六支画笔从面后同时点睛。墨幕上卷，漆皮仍在下落。",
+        "releaseMs": 402,
+        "hitTimes": [
+          1089
+        ],
+        "optionalFollow": false,
+        "voiceFile": "content/cards/xs174/assets/audio/xs13-ultimate.mp3",
+        "baseDuration": 1865,
+        "materialFile": "assets/fx/custom/xs13-atlas.webp",
+        "target": "allEnemies",
+        "statusOnly": false,
+        "support": false,
+        "rule": "all m185 confuse70 strip drain20",
+        "label": "一具已经在己方侧位的工作机关"
+      }
+    ]
+  }
 }

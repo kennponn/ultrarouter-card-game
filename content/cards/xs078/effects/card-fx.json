@@ -8,12 +8,10 @@
       "skillName": "牵梦",
       "variant": "hunt",
       "defaultVariant": true,
-      "mode": "sheet",
+      "mode": "choreography",
       "slug": "xs078-skill-hunt",
-      "file": "assets/fx/sequence-v2/skill-batch03.png",
-      "columns": 6,
-      "rows": 4,
-      "frames": 24,
+      "file": "assets/fx/custom/strike28.webp",
+      "frames": 75,
       "mood": "normal",
       "subPalette": "dark_dream_indigo",
       "palette": {
@@ -22,29 +20,59 @@
         "tone": "#171E45",
         "vignette": "#2C3A80"
       },
-      "env": {
-        "theme": "abyss",
-        "tone": "#171E45",
-        "vignette": "#2C3A80",
-        "rim": "#97ABFF",
-        "accent": "#F5DDA8",
-        "intensity": 0.85,
-        "motes": 24,
-        "groundPool": true,
-        "shatterOnUlt": false,
-        "hitStopOnUlt": false
-      },
-      "baseDuration": 2600,
-      "hitTimes": [],
+      "baseDuration": 1250,
+      "hitTimes": [
+        720
+      ],
       "playbackRate": 1,
-      "scope": "flank",
-      "sizeFactor": 0.78,
-      "layer": "both",
-      "blend": "normal",
-      "anchor": {
-        "x": 0.5,
-        "y": 0.72
-      }
+      "timeScale": 1,
+      "choreography": {
+        "kind": "strike28",
+        "gesture": "tide"
+      },
+      "flight": {
+        "releaseMs": 259,
+        "recoverMs": 830,
+        "hitMode": "perTarget",
+        "targetMode": "single",
+        "support": true,
+        "row": "front",
+        "diagonal": false,
+        "targetCount": 1,
+        "colors": [
+          "#6678D8",
+          "#F5DDA8"
+        ],
+        "subtitle": "猎犬低跃或鬼蝠高掠",
+        "sound": "heal",
+        "tuning": {
+          "chargeMs": 259,
+          "travelMs": 571,
+          "recoveryMs": 420
+        }
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 259
+        },
+        {
+          "id": "hit-01",
+          "at": 720
+        },
+        {
+          "id": "recover-start",
+          "at": 830
+        },
+        {
+          "id": "recover-end",
+          "at": 1250
+        }
+      ]
     },
     {
       "name": "宗拾夜",
@@ -52,12 +80,10 @@
       "skillName": "牵梦",
       "variant": "fear",
       "defaultVariant": false,
-      "mode": "sheet",
+      "mode": "choreography",
       "slug": "xs078-skill-fear",
-      "file": "assets/fx/sequence-v2/skill-batch03.png",
-      "columns": 6,
-      "rows": 4,
-      "frames": 24,
+      "file": "assets/fx/custom/strike28.webp",
+      "frames": 75,
       "mood": "normal",
       "subPalette": "dark_dream_indigo",
       "palette": {
@@ -66,29 +92,59 @@
         "tone": "#171E45",
         "vignette": "#2C3A80"
       },
-      "env": {
-        "theme": "abyss",
-        "tone": "#171E45",
-        "vignette": "#2C3A80",
-        "rim": "#97ABFF",
-        "accent": "#F5DDA8",
-        "intensity": 0.85,
-        "motes": 24,
-        "groundPool": true,
-        "shatterOnUlt": false,
-        "hitStopOnUlt": false
-      },
-      "baseDuration": 2600,
-      "hitTimes": [],
+      "baseDuration": 1250,
+      "hitTimes": [
+        720
+      ],
       "playbackRate": 1,
-      "scope": "flank",
-      "sizeFactor": 0.78,
-      "layer": "both",
-      "blend": "normal",
-      "anchor": {
-        "x": 0.5,
-        "y": 0.72
-      }
+      "timeScale": 1,
+      "choreography": {
+        "kind": "strike28",
+        "gesture": "tide"
+      },
+      "flight": {
+        "releaseMs": 259,
+        "recoverMs": 830,
+        "hitMode": "perTarget",
+        "targetMode": "single",
+        "support": true,
+        "row": "front",
+        "diagonal": true,
+        "targetCount": 1,
+        "colors": [
+          "#6678D8",
+          "#F5DDA8"
+        ],
+        "subtitle": "猎犬低跃或鬼蝠高掠",
+        "sound": "heal",
+        "tuning": {
+          "chargeMs": 259,
+          "travelMs": 571,
+          "recoveryMs": 420
+        }
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 259
+        },
+        {
+          "id": "hit-01",
+          "at": 720
+        },
+        {
+          "id": "recover-start",
+          "at": 830
+        },
+        {
+          "id": "recover-end",
+          "at": 1250
+        }
+      ]
     },
     {
       "name": "宗拾夜",
@@ -96,12 +152,10 @@
       "skillName": "牵梦",
       "variant": "hunt-followup",
       "defaultVariant": false,
-      "mode": "sheet",
+      "mode": "choreography",
       "slug": "xs078-skill-hunt-followup",
-      "file": "assets/fx/sequence-v2/skill-batch03.png",
-      "columns": 6,
-      "rows": 4,
-      "frames": 24,
+      "file": "assets/fx/custom/strike28.webp",
+      "frames": 60,
       "mood": "normal",
       "subPalette": "dark_dream_indigo",
       "palette": {
@@ -110,31 +164,59 @@
         "tone": "#171E45",
         "vignette": "#2C3A80"
       },
-      "env": {
-        "theme": "abyss",
-        "tone": "#171E45",
-        "vignette": "#2C3A80",
-        "rim": "#97ABFF",
-        "accent": "#F5DDA8",
-        "intensity": 0.85,
-        "motes": 24,
-        "groundPool": true,
-        "shatterOnUlt": false,
-        "hitStopOnUlt": false
-      },
       "baseDuration": 1000,
       "hitTimes": [
         520
       ],
       "playbackRate": 1,
-      "scope": "targets",
-      "sizeFactor": 0.72,
-      "layer": "both",
-      "blend": "normal",
-      "anchor": {
-        "x": 0.5,
-        "y": 0.72
-      }
+      "timeScale": 1,
+      "choreography": {
+        "kind": "strike28",
+        "gesture": "tide"
+      },
+      "flight": {
+        "releaseMs": 161,
+        "recoverMs": 630,
+        "hitMode": "perTarget",
+        "targetMode": "single",
+        "support": false,
+        "row": "front",
+        "diagonal": false,
+        "targetCount": 1,
+        "colors": [
+          "#6678D8",
+          "#F5DDA8"
+        ],
+        "subtitle": "猎犬低跃或鬼蝠高掠",
+        "sound": "cast",
+        "tuning": {
+          "chargeMs": 161,
+          "travelMs": 469,
+          "recoveryMs": 370
+        }
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 161
+        },
+        {
+          "id": "hit-01",
+          "at": 520
+        },
+        {
+          "id": "recover-start",
+          "at": 630
+        },
+        {
+          "id": "recover-end",
+          "at": 1000
+        }
+      ]
     },
     {
       "name": "宗拾夜",
@@ -142,12 +224,10 @@
       "skillName": "牵梦",
       "variant": "fear-followup",
       "defaultVariant": false,
-      "mode": "sheet",
+      "mode": "choreography",
       "slug": "xs078-skill-fear-followup",
-      "file": "assets/fx/sequence-v2/skill-batch03.png",
-      "columns": 6,
-      "rows": 4,
-      "frames": 24,
+      "file": "assets/fx/custom/strike28.webp",
+      "frames": 60,
       "mood": "normal",
       "subPalette": "dark_dream_indigo",
       "palette": {
@@ -156,31 +236,59 @@
         "tone": "#171E45",
         "vignette": "#2C3A80"
       },
-      "env": {
-        "theme": "abyss",
-        "tone": "#171E45",
-        "vignette": "#2C3A80",
-        "rim": "#97ABFF",
-        "accent": "#F5DDA8",
-        "intensity": 0.85,
-        "motes": 24,
-        "groundPool": true,
-        "shatterOnUlt": false,
-        "hitStopOnUlt": false
-      },
       "baseDuration": 1000,
       "hitTimes": [
         520
       ],
       "playbackRate": 1,
-      "scope": "targets",
-      "sizeFactor": 0.72,
-      "layer": "both",
-      "blend": "normal",
-      "anchor": {
-        "x": 0.5,
-        "y": 0.72
-      }
+      "timeScale": 1,
+      "choreography": {
+        "kind": "strike28",
+        "gesture": "tide"
+      },
+      "flight": {
+        "releaseMs": 161,
+        "recoverMs": 630,
+        "hitMode": "perTarget",
+        "targetMode": "single",
+        "support": false,
+        "row": "front",
+        "diagonal": false,
+        "targetCount": 1,
+        "colors": [
+          "#6678D8",
+          "#F5DDA8"
+        ],
+        "subtitle": "猎犬低跃或鬼蝠高掠",
+        "sound": "cast",
+        "tuning": {
+          "chargeMs": 161,
+          "travelMs": 469,
+          "recoveryMs": 370
+        }
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 161
+        },
+        {
+          "id": "hit-01",
+          "at": 520
+        },
+        {
+          "id": "recover-start",
+          "at": 630
+        },
+        {
+          "id": "recover-end",
+          "at": 1000
+        }
+      ]
     },
     {
       "name": "宗拾夜",
@@ -188,12 +296,10 @@
       "skillName": "牵梦",
       "variant": "default",
       "defaultVariant": false,
-      "mode": "sheet",
+      "mode": "choreography",
       "slug": "xs078-skill-default",
-      "file": "assets/fx/sequence-v2/skill-batch03.png",
-      "columns": 6,
-      "rows": 4,
-      "frames": 24,
+      "file": "assets/fx/custom/strike28.webp",
+      "frames": 75,
       "mood": "normal",
       "subPalette": "dark_dream_indigo",
       "palette": {
@@ -202,29 +308,59 @@
         "tone": "#171E45",
         "vignette": "#2C3A80"
       },
-      "env": {
-        "theme": "abyss",
-        "tone": "#171E45",
-        "vignette": "#2C3A80",
-        "rim": "#97ABFF",
-        "accent": "#F5DDA8",
-        "intensity": 0.85,
-        "motes": 24,
-        "groundPool": true,
-        "shatterOnUlt": false,
-        "hitStopOnUlt": false
-      },
-      "baseDuration": 2600,
-      "hitTimes": [],
+      "baseDuration": 1250,
+      "hitTimes": [
+        720
+      ],
       "playbackRate": 1,
-      "scope": "flank",
-      "sizeFactor": 0.78,
-      "layer": "both",
-      "blend": "normal",
-      "anchor": {
-        "x": 0.5,
-        "y": 0.72
-      }
+      "timeScale": 1,
+      "choreography": {
+        "kind": "strike28",
+        "gesture": "tide"
+      },
+      "flight": {
+        "releaseMs": 259,
+        "recoverMs": 830,
+        "hitMode": "perTarget",
+        "targetMode": "single",
+        "support": true,
+        "row": "front",
+        "diagonal": false,
+        "targetCount": 1,
+        "colors": [
+          "#6678D8",
+          "#F5DDA8"
+        ],
+        "subtitle": "猎犬低跃或鬼蝠高掠",
+        "sound": "heal",
+        "tuning": {
+          "chargeMs": 259,
+          "travelMs": 571,
+          "recoveryMs": 420
+        }
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 259
+        },
+        {
+          "id": "hit-01",
+          "at": 720
+        },
+        {
+          "id": "recover-start",
+          "at": 830
+        },
+        {
+          "id": "recover-end",
+          "at": 1250
+        }
+      ]
     },
     {
       "name": "宗拾夜",
@@ -232,12 +368,10 @@
       "skillName": "逐强",
       "variant": "parade",
       "defaultVariant": true,
-      "mode": "sheet",
+      "mode": "choreography",
       "slug": "xs078-ult-parade",
-      "file": "assets/fx/sequence-v2/xs078-skill-2-batch03.png",
-      "columns": 8,
-      "rows": 8,
-      "frames": 64,
+      "file": "assets/fx/custom/strike28.webp",
+      "frames": 125,
       "mood": "rage",
       "subPalette": "dark_dream_indigo",
       "palette": {
@@ -246,31 +380,59 @@
         "tone": "#171E45",
         "vignette": "#2C3A80"
       },
-      "env": {
-        "theme": "abyss",
-        "tone": "#171E45",
-        "vignette": "#2C3A80",
-        "rim": "#97ABFF",
-        "accent": "#F5DDA8",
-        "intensity": 1.12,
-        "motes": 38,
-        "groundPool": true,
-        "shatterOnUlt": true,
-        "hitStopOnUlt": true
-      },
-      "baseDuration": 3400,
+      "baseDuration": 2070,
       "hitTimes": [
-        2100
+        1440
       ],
       "playbackRate": 1,
-      "scope": "shared",
-      "sizeFactor": 0.56,
-      "layer": "both",
-      "blend": "normal",
-      "anchor": {
-        "x": 0.5,
-        "y": 0.72
-      }
+      "timeScale": 1,
+      "choreography": {
+        "kind": "strike28",
+        "gesture": "tide"
+      },
+      "flight": {
+        "releaseMs": 605,
+        "recoverMs": 1550,
+        "hitMode": "perTarget",
+        "targetMode": "allEnemies",
+        "support": false,
+        "row": "front",
+        "diagonal": false,
+        "targetCount": 6,
+        "colors": [
+          "#6678D8",
+          "#F5DDA8"
+        ],
+        "subtitle": "群魇过阵或双爪收梦",
+        "sound": "cast",
+        "tuning": {
+          "chargeMs": 605,
+          "travelMs": 945,
+          "recoveryMs": 520
+        }
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 605
+        },
+        {
+          "id": "hit-01",
+          "at": 1440
+        },
+        {
+          "id": "recover-start",
+          "at": 1550
+        },
+        {
+          "id": "recover-end",
+          "at": 2070
+        }
+      ]
     },
     {
       "name": "宗拾夜",
@@ -278,12 +440,10 @@
       "skillName": "逐强",
       "variant": "reclaim",
       "defaultVariant": false,
-      "mode": "sheet",
+      "mode": "choreography",
       "slug": "xs078-ult-reclaim",
-      "file": "assets/fx/sequence-v2/xs078-skill-2-batch03.png",
-      "columns": 8,
-      "rows": 8,
-      "frames": 64,
+      "file": "assets/fx/custom/strike28.webp",
+      "frames": 125,
       "mood": "rage",
       "subPalette": "dark_dream_indigo",
       "palette": {
@@ -292,33 +452,59 @@
         "tone": "#171E45",
         "vignette": "#2C3A80"
       },
-      "env": {
-        "theme": "abyss",
-        "tone": "#171E45",
-        "vignette": "#2C3A80",
-        "rim": "#97ABFF",
-        "accent": "#F5DDA8",
-        "intensity": 1.12,
-        "motes": 38,
-        "groundPool": true,
-        "shatterOnUlt": true,
-        "hitStopOnUlt": true
-      },
-      "baseDuration": 3800,
+      "baseDuration": 2070,
       "hitTimes": [
-        1900,
-        2700,
-        3020
+        1440
       ],
       "playbackRate": 1,
-      "scope": "shared",
-      "sizeFactor": 0.56,
-      "layer": "both",
-      "blend": "normal",
-      "anchor": {
-        "x": 0.5,
-        "y": 0.72
-      }
+      "timeScale": 1,
+      "choreography": {
+        "kind": "strike28",
+        "gesture": "tide"
+      },
+      "flight": {
+        "releaseMs": 605,
+        "recoverMs": 1550,
+        "hitMode": "perTarget",
+        "targetMode": "column",
+        "support": false,
+        "row": "front",
+        "diagonal": false,
+        "targetCount": 2,
+        "colors": [
+          "#6678D8",
+          "#F5DDA8"
+        ],
+        "subtitle": "群魇过阵或双爪收梦",
+        "sound": "cast",
+        "tuning": {
+          "chargeMs": 605,
+          "travelMs": 945,
+          "recoveryMs": 520
+        }
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 605
+        },
+        {
+          "id": "hit-01",
+          "at": 1440
+        },
+        {
+          "id": "recover-start",
+          "at": 1550
+        },
+        {
+          "id": "recover-end",
+          "at": 2070
+        }
+      ]
     },
     {
       "name": "宗拾夜",
@@ -326,12 +512,10 @@
       "skillName": "逐强",
       "variant": "default",
       "defaultVariant": false,
-      "mode": "sheet",
+      "mode": "choreography",
       "slug": "xs078-ult-default",
-      "file": "assets/fx/sequence-v2/xs078-skill-2-batch03.png",
-      "columns": 8,
-      "rows": 8,
-      "frames": 64,
+      "file": "assets/fx/custom/strike28.webp",
+      "frames": 125,
       "mood": "rage",
       "subPalette": "dark_dream_indigo",
       "palette": {
@@ -340,31 +524,59 @@
         "tone": "#171E45",
         "vignette": "#2C3A80"
       },
-      "env": {
-        "theme": "abyss",
-        "tone": "#171E45",
-        "vignette": "#2C3A80",
-        "rim": "#97ABFF",
-        "accent": "#F5DDA8",
-        "intensity": 1.12,
-        "motes": 38,
-        "groundPool": true,
-        "shatterOnUlt": true,
-        "hitStopOnUlt": true
-      },
-      "baseDuration": 3400,
+      "baseDuration": 2070,
       "hitTimes": [
-        2100
+        1440
       ],
       "playbackRate": 1,
-      "scope": "shared",
-      "sizeFactor": 0.56,
-      "layer": "both",
-      "blend": "normal",
-      "anchor": {
-        "x": 0.5,
-        "y": 0.72
-      }
+      "timeScale": 1,
+      "choreography": {
+        "kind": "strike28",
+        "gesture": "tide"
+      },
+      "flight": {
+        "releaseMs": 605,
+        "recoverMs": 1550,
+        "hitMode": "perTarget",
+        "targetMode": "allEnemies",
+        "support": false,
+        "row": "front",
+        "diagonal": false,
+        "targetCount": 6,
+        "colors": [
+          "#6678D8",
+          "#F5DDA8"
+        ],
+        "subtitle": "群魇过阵或双爪收梦",
+        "sound": "cast",
+        "tuning": {
+          "chargeMs": 605,
+          "travelMs": 945,
+          "recoveryMs": 520
+        }
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 605
+        },
+        {
+          "id": "hit-01",
+          "at": 1440
+        },
+        {
+          "id": "recover-start",
+          "at": 1550
+        },
+        {
+          "id": "recover-end",
+          "at": 2070
+        }
+      ]
     }
   ]
 }

@@ -80,6 +80,7 @@ function renderCheckinCalendar(panel) {
   const bonus = SAVE.daily.checkin_bonus || 0;
   const gold = received?.gold ?? (1000 + bonus);
   const streak = received ? (SAVE.checkin_streak || 1) : (SAVE.checkin_streak || 0) + 1;
+  const boxes = received ? received.gem_choice_chest_stellar : SAVE.mailbox?.redeemed?.['limited:star_pass_unique'] ? 5 + Math.ceil(bonus / 200) : 0;
   panel.innerHTML = `<div class="checkin-hero">
       <div class="checkin-gold">
         <span class="checkin-streak">${received ? '已连签' : '连签第'} ${streak} 天 · ${bonus ? `含加赠 ${bonus.toLocaleString('zh-CN')} 金币` : '断签重计'}</span>
@@ -87,6 +88,7 @@ function renderCheckinCalendar(panel) {
       </div>
       <button type="button" data-checkin-claim="${day}" ${received ? 'disabled' : ''}>${received ? '今日已签' : '立即签到'}</button>
     </div>
+    ${boxes ? `<div class="checkin-pass">星海专属 · 星辉宝石、太初芯片、天启奇物自选箱各 <b>${boxes}</b> 个（连签 +${boxes - 5}）${!received || received.breakthrough_pack_90 ? '<br>每日固定 · 90级专属突破礼包 ×1 · 星锻矿 ×100' : ''}</div>` : ''}
     <div class="checkin-detail" role="status" data-checkin-detail>
       <span>随机加赠培养材料、召唤券或装备强化礼包</span><b>随机奖励有 10% 概率暴击翻倍</b>
     </div>
@@ -100,6 +102,10 @@ function renderCheckinCalendar(panel) {
 async function submitCheckin(panel, day) {
   const current = () => panel.isConnected && panel.dataset.epoch === String(Store.sessionEpoch) && Store.ready();
   if (!current() || panel.busy || Store.mutationBusy) return;
+  if (day && (day !== checkinToday() || day !== SAVE.daily.date || SAVE.checkins?.[day])) {
+    renderCheckinCalendar(panel);
+    return;
+  }
   panel.busy = true;
   panel.setAttribute('aria-busy', 'true');
   const claim = panel.querySelector('[data-checkin-claim]');

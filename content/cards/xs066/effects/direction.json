@@ -49,5 +49,83 @@
     "assets/fx/custom/skill-impact.png",
     "assets/fx/custom/ult-impact.png"
   ],
-  "status": "in_progress"
+  "status": "in_progress",
+  "batch13": {
+    "group": "回归覆盖",
+    "cardId": "xs066",
+    "name": "阮登盘",
+    "element": "steel",
+    "role": "tank",
+    "rarity": "S",
+    "actions": [
+      {
+        "key": "normal",
+        "skillName": "阮登盘·普攻",
+        "route": "knuckle",
+        "style": "xs066",
+        "direction": "肘尖一沉，掌根送出一截短槌。",
+        "releaseMs": 155,
+        "hitTimes": [
+          404
+        ],
+        "optionalFollow": false,
+        "baseDuration": 754,
+        "materialFile": "assets/fx/custom/xs13-atlas.webp",
+        "target": "enemy",
+        "statusOnly": false,
+        "support": false,
+        "rule": "one p100",
+        "label": "常规单体"
+      },
+      {
+        "key": "skill",
+        "skillName": "滚席",
+        "route": "roll",
+        "style": "xs066",
+        "direction": "垫步抵住槌尾，槌头贴地弹起撞向胸口。",
+        "releaseMs": 265,
+        "hitTimes": [
+          690
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1194,
+        "materialFile": "assets/fx/custom/xs13-atlas.webp",
+        "target": "enemy",
+        "statusOnly": false,
+        "support": false,
+        "rule": "one p160",
+        "label": "常规单体"
+      },
+      {
+        "key": "xs066-skill-2",
+        "skillName": "截拍",
+        "route": "toll",
+        "style": "xs066",
+        "direction": "两口悬钟摆到死点，撞槌自下而上直贯钟腹。钟身荡回，铜屑震落一列。",
+        "releaseMs": 419,
+        "hitTimes": [
+          1108
+        ],
+        "optionalFollow": false,
+        "voiceFile": "content/cards/xs066/assets/audio/xs13-ultimate.mp3",
+        "baseDuration": 1900,
+        "materialFile": "assets/fx/custom/xs13-atlas.webp",
+        "target": "column",
+        "statusOnly": false,
+        "support": false,
+        "rule": "col p250",
+        "label": "敌方一列"
+      }
+    ],
+    "spoken": "听这声钟！",
+    "recordedLine": "曲终，万籁寂！",
+    "voiceFile": "content/cards/xs066/assets/audio/xs13-ultimate.mp3",
+    "material": "chimes",
+    "palette": {
+      "primary": "#eb9149",
+      "accent": "#ffea99",
+      "tone": "#311528",
+      "vignette": "#2C435E"
+    }
+  }
 }

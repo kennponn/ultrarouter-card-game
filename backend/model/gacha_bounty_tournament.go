@@ -1,10 +1,16 @@
 package model
 
 import (
+	"bytes"
+	"compress/zlib"
+	"context"
 	_ "embed"
 	"errors"
 	"fmt"
+	"io"
 	"slices"
+	"strings"
+	"sync"
 	"time"
 
 	"github.com/QuantumNous/new-api/common"
@@ -144,7 +150,130 @@ func lockGachaBountyRound(tx *gorm.DB, day *GachaBountyDay) error {
 	return nil
 }
 
-func playGachaBountyRound(tx *gorm.DB, day *GachaBountyDay) error {
+type bountyRoundPlan struct {
+	day     GachaBountyDay
+	matches []GachaBountyMatch
+	played  []bountyMatchResult
+	flight  *bountyRoundFlight
+}
+
+// Keep the original JSON only for the match currently being written. Neither
+// the persisted document nor the replay API uses this transient encoding.
+type bountyMatchResult struct {
+	leftScore, rightScore int
+	size                  int
+	packed                []byte
+}
+
+func (r bountyMatchResult) restore(m *GachaBountyMatch) error {
+	if r.size <= 0 || max(r.leftScore, r.rightScore) != 2 || min(r.leftScore, r.rightScore) < 0 || min(r.leftScore, r.rightScore) > 1 {
+		return ErrGachaBattleUnavailable
+	}
+	reader, err := zlib.NewReader(bytes.NewReader(r.packed))
+	if err != nil {
+		return ErrGachaBattleUnavailable
+	}
+	defer reader.Close()
+	var raw strings.Builder
+	raw.Grow(r.size)
+	// Read through the checksum, rejecting truncated and oversized reports.
+	n, err := io.Copy(&raw, io.LimitReader(reader, int64(r.size)+1))
+	if err != nil || n != int64(r.size) {
+		return ErrGachaBattleUnavailable
+	}
+	m.Reports, m.Status = GachaDocument(raw.String()), "played"
+	m.LeftScore, m.RightScore = r.leftScore, r.rightScore
+	return nil
+}
+
+type bountyRoundStep struct {
+	completed *bountyRoundPlan
+	pending   *bountyRoundPlan
+}
+
+// A plan contains only immutable, server-locked rows. Concurrent polls can
+// share the computation, never a transaction, receipt or player state.
+var bountySimulations sync.Map
+
+type bountyRoundFlight struct {
+	matches []GachaBountyMatch
+	run     func() ([]bountyMatchResult, error)
+}
+
+func (plan *bountyRoundPlan) release() {
+	if plan != nil && plan.flight != nil {
+		bountySimulations.CompareAndDelete(plan.day, plan.flight)
+	}
+}
+
+func simulateBountyRound(plan *bountyRoundPlan) error {
+	day, matches := plan.day, plan.matches
+	work := &bountyRoundFlight{matches: matches, run: sync.OnceValues(func() ([]bountyMatchResult, error) {
+		writer, err := zlib.NewWriterLevel(io.Discard, zlib.BestSpeed)
+		if err != nil {
+			return nil, err
+		}
+		var buf bytes.Buffer
+		played := make([]bountyMatchResult, len(matches))
+		for i, m := range matches {
+			if m.Status == "played" || m.Status == "bye" || m.RightID == 0 {
+				continue
+			}
+			raw, err := simulateBountyMatch(day, &m)
+			if err != nil {
+				return nil, err
+			}
+			buf.Reset()
+			writer.Reset(&buf)
+			if _, err := writer.Write(raw); err != nil {
+				return nil, err
+			}
+			if err := writer.Close(); err != nil {
+				return nil, err
+			}
+			played[i] = bountyMatchResult{leftScore: m.LeftScore, rightScore: m.RightScore, size: len(raw), packed: bytes.Clone(buf.Bytes())}
+		}
+		return played, nil
+	})}
+	value, loaded := bountySimulations.LoadOrStore(day, work)
+	if shared := value.(*bountyRoundFlight); loaded && slices.Equal(shared.matches, matches) {
+		work = shared
+		plan.matches = shared.matches
+	}
+	plan.flight = work
+	var err error
+	plan.played, err = work.run()
+	if err != nil {
+		plan.release()
+	}
+	return err
+}
+
+func simulateBountyMatch(day GachaBountyDay, m *GachaBountyMatch) ([]byte, error) {
+	var left, right []GachaAdventureDefense
+	if m.Status != "locked" || common.Unmarshal([]byte(m.LeftTeams), &left) != nil || len(left) != 3 ||
+		common.Unmarshal([]byte(m.RightTeams), &right) != nil || len(right) != 3 {
+		return nil, ErrGachaBattleInput
+	}
+	rng := dispatchRNG(dispatchSeed(day.Day, fmt.Sprint(day.Seed), fmt.Sprint(day.Round), fmt.Sprint(m.LeftID), fmt.Sprint(m.RightID)))
+	reports := []*GachaCompetitionBout{}
+	m.LeftScore, m.RightScore = 0, 0
+	for i := 0; i < 3 && m.LeftScore < 2 && m.RightScore < 2; i++ {
+		bout, err := fightGachaBountyBout(&left[i], &right[i], rng)
+		if err != nil {
+			return nil, err
+		}
+		reports = append(reports, bout)
+		if bout.LeftWin {
+			m.LeftScore++
+		} else {
+			m.RightScore++
+		}
+	}
+	return common.Marshal(reports)
+}
+
+func playGachaBountyRound(tx *gorm.DB, day *GachaBountyDay, step *bountyRoundStep) error {
 	matches := []GachaBountyMatch{}
 	if err := tx.Where("day = ? AND round = ?", day.Day, day.Round).Order("left_id ASC").Find(&matches).Error; err != nil {
 		return err
@@ -152,8 +281,18 @@ func playGachaBountyRound(tx *gorm.DB, day *GachaBountyDay) error {
 	if len(matches) == 0 {
 		return prepareGachaBountyRound(tx, day, time.UnixMilli(day.StartAt).Add(time.Duration(day.WaitSeconds)*time.Second))
 	}
+	// Compare every input, including versions and both frozen team documents.
+	// A concurrent commit can already have moved us to the next round.
+	plan := step.completed
+	needsCombat := slices.ContainsFunc(matches, func(m GachaBountyMatch) bool {
+		return m.Status != "played" && m.Status != "bye" && m.RightID != 0
+	})
+	if needsCombat && (plan == nil || plan.day != *day || len(plan.played) != len(matches) || !slices.Equal(plan.matches, matches)) {
+		step.pending = &bountyRoundPlan{day: *day, matches: matches}
+		return nil
+	}
 	winners := []int{}
-	for _, m := range matches {
+	for index, m := range matches {
 		if m.Status == "played" || m.Status == "bye" {
 			winner := m.LeftID
 			if m.Status == "played" && m.RightScore > m.LeftScore && m.RightID > 0 {
@@ -162,10 +301,6 @@ func playGachaBountyRound(tx *gorm.DB, day *GachaBountyDay) error {
 			winners = append(winners, winner)
 			continue
 		}
-		if m.Status != "locked" {
-			// Repair abnormal unlocked records in place instead of failing the whole round.
-			m.Status = "locked"
-		}
 		winner, loser := m.LeftID, m.RightID
 		if m.RightID == 0 {
 			m.Status = "bye"
@@ -173,55 +308,9 @@ func playGachaBountyRound(tx *gorm.DB, day *GachaBountyDay) error {
 				return err
 			}
 		} else {
-			var left, right []GachaAdventureDefense
-			leftOK := common.Unmarshal([]byte(m.LeftTeams), &left) == nil && len(left) == 3
-			rightOK := common.Unmarshal([]byte(m.RightTeams), &right) == nil && len(right) == 3
-			rng := dispatchRNG(dispatchSeed(day.Day, fmt.Sprint(day.Seed), fmt.Sprint(day.Round), fmt.Sprint(m.LeftID), fmt.Sprint(m.RightID)))
-			reports := []*GachaCompetitionBout{}
-			m.LeftScore, m.RightScore = 0, 0
-			if !leftOK || !rightOK {
-				var fallbackLeft, fallbackRight GachaAdventureDefense
-				if leftOK {
-					fallbackLeft = left[0]
-				}
-				if rightOK {
-					fallbackRight = right[0]
-				}
-				leftWin := leftOK && !rightOK
-				if leftOK == rightOK {
-					leftWin = rng.IntN(2) == 0
-				}
-				for i := 0; i < 2; i++ {
-					bout := bountyFallbackBout(&fallbackLeft, &fallbackRight, rng)
-					bout.LeftWin = leftWin
-					bout.Report.Win = leftWin
-					bout.Decision = "异常阵容记录自动裁定"
-					reports = append(reports, bout)
-					if leftWin {
-						m.LeftScore++
-					} else {
-						m.RightScore++
-					}
-				}
-			} else {
-				for i := 0; i < 3 && m.LeftScore < 2 && m.RightScore < 2; i++ {
-					bout, err := fightGachaBountyBout(&left[i], &right[i], rng)
-					if err != nil {
-						bout = bountyFallbackBout(&left[i], &right[i], rng)
-					}
-					reports = append(reports, bout)
-					if bout.LeftWin {
-						m.LeftScore++
-					} else {
-						m.RightScore++
-					}
-				}
-			}
-			raw, err := common.Marshal(reports)
-			if err != nil {
+			if err := plan.played[index].restore(&m); err != nil {
 				return err
 			}
-			m.Reports, m.Status = GachaDocument(raw), "played"
 			if m.RightScore == 2 {
 				winner, loser = loser, winner
 			}
@@ -263,10 +352,8 @@ func cleanupGachaBountyRecords(tx *gorm.DB, now time.Time) error {
 	// Keep the latest finished champion day so the public board stays populated
 	// even when no tournament has completed inside the last 3 days.
 	var keepBoardDay string
-	finished := tx.Model(&GachaBountyDay{}).Select("day").Where("day <= ? AND status IN ?", today, []string{"completed", "settled"})
 	var days []string
-	if err := tx.Model(&GachaBountyEntry{}).Where("day IN (?) AND status = ?", finished, "champion").
-		Order("day DESC").Limit(1).Pluck("day", &days).Error; err != nil {
+	if err := latestBountyBoardDay(tx, today).Pluck("day", &days).Error; err != nil {
 		return err
 	}
 	if len(days) > 0 {
@@ -314,7 +401,48 @@ func cleanupGachaBountyRecords(tx *gorm.DB, now time.Time) error {
 	return nil
 }
 
-func settleGachaBounty(tx *gorm.DB, now time.Time) error {
+// Commit the freeze before running Node. A worker error leaves a locked
+// round for the next poll, with no speculative scores or player writes.
+func gachaBountyTransaction(now time.Time, apply func(*gorm.DB) error) error {
+	return gachaBountyTransactionWithContext(context.Background(), now, apply)
+}
+
+func gachaBountyTransactionWithContext(ctx context.Context, now time.Time, apply func(*gorm.DB) error) error {
+	var step bountyRoundStep
+	defer func() { step.completed.release() }()
+	for attempt := 0; attempt <= 64*gachaBountyRetentionDays; attempt++ {
+		if err := ctx.Err(); err != nil {
+			return err
+		}
+		err := gachaTransaction(func(tx *gorm.DB) error {
+			tx = tx.WithContext(ctx)
+			step.pending = nil
+			if err := settleGachaBounty(tx, now, &step); err != nil {
+				return err
+			}
+			if step.pending != nil || apply == nil {
+				return nil
+			}
+			return apply(tx)
+		})
+		if err != nil || step.pending == nil {
+			return err
+		}
+		// Hold the shared result through the commit, including DB retries.
+		step.completed.release()
+		step.completed = nil
+		if err := ctx.Err(); err != nil {
+			return err
+		}
+		if err := simulateBountyRound(step.pending); err != nil {
+			return err
+		}
+		step.completed = step.pending
+	}
+	return ErrGachaConcurrent
+}
+
+func settleGachaBounty(tx *gorm.DB, now time.Time, step *bountyRoundStep) error {
 	if _, err := lockGachaCompetition(tx, "bounty", now); err != nil {
 		return err
 	}
@@ -356,8 +484,11 @@ func settleGachaBounty(tx *gorm.DB, now time.Time) error {
 			if now.UnixMilli() < day.StartAt {
 				break
 			}
-			if err := playGachaBountyRound(tx, &day); err != nil {
+			if err := playGachaBountyRound(tx, &day, step); err != nil {
 				return err
+			}
+			if step.pending != nil {
+				return tx.Save(&day).Error
 			}
 		}
 		if day.Status == "completed" && !now.Before(settlement) {

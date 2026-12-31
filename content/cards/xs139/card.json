@@ -6,7 +6,7 @@
   "role": "tank",
   "atkType": "melee",
   "fxColor": "#c6ac80",
-  "desc": "在白旌，兄弟间的债说不明白，常有人先抡拳头。蔺鹤龄开武馆后添了个规矩：进门只准对她出第一拳，打完双方都得坐下来。她和铜嗓的温磬靠这法子劝开过几回械斗。\n\n回到家，她却不肯听外孙贺紬说话。她要他接武馆，孩子却只想敲钟，远远听到她咳嗽就翻后墙逃走。\n\n她后来肯收那个专想拿霜试自己的梅尽弦，是因为终于想知道：肯出拳和肯把手伸给别人，是不是同一件事。",
+  "desc": "守卫 · 门环掌卫　白发红袄，红铜铺首拳扣。两肩齐开，门轴藏在肘后。正面一排两翼各90%物攻，每命中一翼扣上一环。无翼则仅打中格120%物攻。全阵各95%物攻。两环齐备且首击后正面中格仍存活、首击命中，合门再震该人95%物攻。耗尽铜环。",
   "base": {
     "hp": 3360,
     "atk": 324,
@@ -21,132 +21,68 @@
   },
   "skills": {
     "normal": {
+      "name": "格手",
+      "id": "xs139-basic",
       "atlasSkillId": "xs139-basic",
-      "name": "蔺鹤龄·普攻",
-      "desc": "造成 100% 物攻 物理伤害，获得 35 怒气。",
-      "targetDescription": "常规单体",
+      "type": "普攻",
+      "text": "常规单体100%物攻，回45怒。",
+      "desc": "常规单体100%物攻，回45怒。",
+      "visual": "常规单体100%物攻，回45怒。",
+      "target": "常规单体100%物攻，回45怒。",
+      "targetDescription": "常规单体100%物攻，回45怒。",
       "cooldown": 0,
       "rage": 0,
-      "upgrade": "",
+      "rageGain": 45,
       "tags": [
-        "意志"
+        "门环掌卫"
       ],
-      "rageGain": 35
+      "upgrade": ""
     },
     "skill": {
+      "name": "领门",
+      "id": "xs139-skill-1",
       "atlasSkillId": "xs139-skill-1",
-      "name": "领第一拳",
-      "desc": "260% 物攻；自身嘲讽 1 回合，下一次反击倍率 +50% 物攻（2 回合内）。 【逆衡重构】领拳山岳壁！己方触发「衡壁锁血（单次直伤≤40%生命并将45%溢伤反震主C）」，并窃敌盾护全队！",
-      "targetDescription": "常规单体",
-      "cooldown": 3,
+      "type": "小技能",
+      "text": "正面一排两翼各110%物攻，每命中一翼扣上一环。无翼则仅打中格155%。每环为自己和生命比例最低的另一名友军各加本身最大生命9%的盾至下一轮末。 回55怒，冷却2次行动。",
+      "desc": "正面一排两翼各110%物攻，每命中一翼扣上一环。无翼则仅打中格155%。每环为自己和生命比例最低的另一名友军各加本身最大生命9%的盾至下一轮末。 回55怒，冷却2次行动。",
+      "visual": "正面一排两翼各90%物攻，每命中一翼扣上一环。无翼则仅打中格120%物攻。 回55怒，冷却2次行动。",
+      "target": "正面一排两翼各90%物攻，每命中一翼扣上一环。无翼则仅打中格120%物攻。 回55怒，冷却2次行动。",
+      "targetDescription": "正面一排两翼各110%物攻，每命中一翼扣上一环。无翼则仅打中格155%。每环为自己和生命比例最低的另一名友军各加本身最大生命9%的盾至下一轮末。 回55怒，冷却2次行动。",
+      "cooldown": 2,
       "rage": 0,
-      "upgrade": "",
+      "rageGain": 55,
       "tags": [
-        "体术"
+        "门环掌卫"
       ],
-      "quantities": [
-        {
-          "value": 260,
-          "unit": "%"
-        },
-        {
-          "value": 1,
-          "unit": "回合"
-        },
-        {
-          "value": 50,
-          "unit": "%"
-        },
-        {
-          "value": 2,
-          "unit": "回合"
-        }
-      ],
-      "numericStatus": "specified"
+      "upgrade": ""
     },
     "ultimate": {
-      "atlasSkillId": "xs139-skill-2",
       "name": "并门震",
-      "desc": "各 220% 物攻意志伤害；前排每有一人处于嘲讽，主目标追 50%，上限 100%。 【逆衡重构】并门重震破嘲窃盾65%并反震斩核，同时为伤重队友翠绿回血+玄铁岩壁护盾！",
-      "targetDescription": "敌方全体",
+      "id": "xs139-skill-2",
+      "atlasSkillId": "xs139-skill-2",
+      "type": "必杀",
+      "text": "全阵各125%物攻。双环齐备且正面中格首击命中并幸存，再震该人145%物攻。耗尽铜环。 消耗100怒。",
+      "desc": "全阵各125%物攻。双环齐备且正面中格首击命中并幸存，再震该人145%物攻。耗尽铜环。 消耗100怒。",
+      "visual": "全阵各95%物攻。两环齐备且首击后正面中格仍存活、首击命中，合门再震该人95%物攻。耗尽铜环。 消耗100怒。",
+      "target": "全阵各95%物攻。两环齐备且首击后正面中格仍存活、首击命中，合门再震该人95%物攻。耗尽铜环。 消耗100怒。",
+      "targetDescription": "全阵各125%物攻。双环齐备且正面中格首击命中并幸存，再震该人145%物攻。耗尽铜环。 消耗100怒。",
       "cooldown": 0,
       "rage": 100,
-      "upgrade": "",
+      "rageGain": 0,
       "tags": [
-        "体术"
+        "门环掌卫"
       ],
-      "quantities": [
-        {
-          "value": 220,
-          "unit": "%"
-        },
-        {
-          "value": 50,
-          "unit": "%"
-        },
-        {
-          "value": 100,
-          "unit": "%"
-        }
-      ],
-      "numericStatus": "specified"
+      "upgrade": ""
     },
-    "passives": [
-      {
-        "atlasSkillId": "xs139-skill-3",
-        "name": "回手礼",
-        "desc": "受到敌方主动直接伤害后，反击 100% 物攻（每轮一次）；对上轮已反击过的对象，改为 -15 怒。",
-        "targetDescription": "自身",
-        "cooldown": 0,
-        "rage": 0,
-        "upgrade": "",
-        "tags": [
-          "体术"
-        ],
-        "quantities": [
-          {
-            "value": 100,
-            "unit": "%"
-          }
-        ],
-        "numericStatus": "specified"
-      },
-      {
-        "atlasSkillId": "xs139-skill-4",
-        "name": "三问石",
-        "desc": "前两次普攻分别无视 15%、30% 物防；第三次消耗蓄力造成 200% 物攻并重置。",
-        "targetDescription": "自身",
-        "cooldown": 0,
-        "rage": 0,
-        "upgrade": "问石留寸：第三次普攻伤害由 200% 提高至 210% 物攻。",
-        "tags": [
-          "体术"
-        ],
-        "quantities": [
-          {
-            "value": 15,
-            "unit": "%"
-          },
-          {
-            "value": 30,
-            "unit": "%"
-          },
-          {
-            "value": 200,
-            "unit": "%"
-          }
-        ],
-        "numericStatus": "specified"
-      }
-    ]
+    "passives": []
   },
-  "img": "content/cards/xs139/assets/portrait.webp",
-  "battleImg": "content/cards/xs139/assets/portrait-cut.webp",
+  "img": "content/cards/xs139/assets/fx/custom/surge-strike.webp",
+  "battleImg": "content/cards/xs139/assets/fx/custom/surge-idle.webp",
   "combatStatus": "configured",
   "art": {
     "status": "delivered",
     "standard": "starfrost-art-v1",
-    "note": "Original character portrait and transparent battle cutout imported losslessly; original canvas and RGBA preserved.",
+    "note": "潮汐断层独立四姿",
     "appearanceVersion": 2,
     "importedAt": "2026-12-03",
     "deliverySource": "user-provided",
@@ -177,10 +113,10 @@
     "id": "xs139",
     "number": 139,
     "name": "蔺鹤龄",
-    "title": "领拳婆",
+    "title": "门环掌卫",
     "rarity": "SSR",
     "role": "tank",
-    "roleLabel": "守护",
+    "roleLabel": "门环掌卫",
     "element": "earth",
     "elementLabel": "岩",
     "color": "#c6ac80",
@@ -189,161 +125,78 @@
     "origin": "天赋异能",
     "address": "钉址·白旌，武馆，门外挂钟",
     "biography": "在白旌，兄弟间的债说不明白，常有人先抡拳头。蔺鹤龄开武馆后添了个规矩：进门只准对她出第一拳，打完双方都得坐下来。她和铜嗓的温磬靠这法子劝开过几回械斗。\n\n回到家，她却不肯听外孙贺紬说话。她要他接武馆，孩子却只想敲钟，远远听到她咳嗽就翻后墙逃走。\n\n她后来肯收那个专想拿霜试自己的梅尽弦，是因为终于想知道：肯出拳和肯把手伸给别人，是不是同一件事。",
-    "appearance": "蔺鹤龄是眼神明亮的拳馆少女，银白齐耳发全向左侧拢起，右耳一枚黑木小环贴着脸颊，像红衣旁落下一滴安静的墨。她的深褐眼睛澄澈，眉梢略扬，小巧下颌微抬，神气里有不服输的利落。旧红短袖练功袄以铜纽收襟，黑色窄护腕压着白布缠带，束腰裙片外罩轻甲，深青长裤扎进平底练功靴；胸前方铜牌四角圆润。她先舒展左掌，再把右拳轻轻贴上掌心，腕侧三枚青黑圆纹清楚浮起；唇角一扬，像马上就要出招，手掌却又向身后挪了半寸，把伙伴稳稳护在拳路之外。",
+    "appearance": "白发红袄，红铜铺首拳扣。两肩齐开，门轴藏在肘后。",
     "event": "运石时，一整片顶石滑落，把三个抬工卡在山缝里。鹤龄已在外沿试了两拳，若立即出第三拳，石头会向伤员一侧歪倒。\n\n她让梅尽弦把自己架石的左手连同两端石壁封成一处，暂作支撑，再用右拳震开外沿。人全出来了，左手也冻得再没能攥紧铜牌。\n\n贺紬没送药，他送来一口小钟，用旧拳布裹住钟槌，让外婆用摊开的手也能敲。她把钟挂在武馆门外，请他头一个来试。这次开门，她没问孩子何时回去学拳。",
     "abilities": [
       {
-        "name": "领第一拳",
-        "description": "铜牌静悬着时，是谁也不会理会的旧物。她横掌拍响，正打算近身出手的人便先注意到她，原本朝同伴冲去的身子不由得转了向。看热闹的、根本没想打的人，不会因此扑上来；早已脱手的飞物也听不懂铜声，不能用这一下让它中途拐弯。"
+        "name": "格手",
+        "description": "常规单体100%物攻，回45怒。"
       },
       {
-        "name": "回手礼",
-        "description": "对方自己发力，确有一记重击落到她身上，那次碰撞才够她借回来还出一拳。旁边伸手搀扶的人不必担心平白受这份礼。若还是刚才那人紧接着再来一次，她只来得及卸掉一部分力，没有第二份回击等着送出去。"
-      },
-      {
-        "name": "三问石",
-        "description": "她管前两下叫问路。这两拳须由她自己在硬物上先后打实，听准重量都压在哪儿；同一处的第三下才带着攒好的劲震入内里。接了别人迎来的拳不算她自己的第一问，徒弟递手陪练也凑不成三下。问错了地方，把力送进石里，照样会压到不该压的人。"
+        "name": "领门",
+        "description": "正面一排两翼各90%物攻，每命中一翼扣上一环。无翼则仅打中格120%物攻。 回55怒，冷却2次行动。"
       },
       {
         "name": "并门震",
-        "description": "来的不止一人，几股力又同时冲她而来，她可以顺势把受住的冲力并在一起，选定正面送出。站在身后的人有时只见她往前迈了半步，面前那片东西却整个受震。她顾不到两旁，更不能临时让合成的力绕路；若自己站反了，最先受力的可能就是想护的门。"
+        "description": "全阵各95%物攻。两环齐备且首击后正面中格仍存活、首击命中，合门再震该人95%物攻。耗尽铜环。 消耗100怒。"
       }
     ],
     "related": "温磬、贺紬（外孙）、梅尽弦（137）",
     "skills": [
       {
+        "name": "领门",
         "id": "xs139-skill-1",
-        "name": "领第一拳",
+        "atlasSkillId": "xs139-skill-1",
         "type": "小技能",
-        "target": "常规单体",
-        "text": "260% 物攻；自身嘲讽 1 回合，下一次反击倍率 +50% 物攻（2 回合内）。 【逆衡重构】领拳山岳壁！己方触发「衡壁锁血（单次直伤≤40%生命并将45%溢伤反震主C）」，并窃敌盾护全队！",
-        "cooldown": 3,
+        "text": "正面一排两翼各110%物攻，每命中一翼扣上一环。无翼则仅打中格155%。每环为自己和生命比例最低的另一名友军各加本身最大生命9%的盾至下一轮末。 回55怒，冷却2次行动。",
+        "desc": "正面一排两翼各110%物攻，每命中一翼扣上一环。无翼则仅打中格155%。每环为自己和生命比例最低的另一名友军各加本身最大生命9%的盾至下一轮末。 回55怒，冷却2次行动。",
+        "visual": "正面一排两翼各90%物攻，每命中一翼扣上一环。无翼则仅打中格120%物攻。 回55怒，冷却2次行动。",
+        "target": "正面一排两翼各90%物攻，每命中一翼扣上一环。无翼则仅打中格120%物攻。 回55怒，冷却2次行动。",
+        "targetDescription": "正面一排两翼各90%物攻，每命中一翼扣上一环。无翼则仅打中格120%物攻。 回55怒，冷却2次行动。",
+        "cooldown": 2,
         "rage": 0,
-        "upgrade": "",
-        "visual": "横掌一拍胸前旧铜牌，铜声越过武馆；正要近身的目光转向她，一圈青黑拳纹在臂上浮起。",
+        "rageGain": 55,
         "tags": [
-          "体术"
+          "门环掌卫"
         ],
-        "narrativeAbility": "领第一拳",
-        "quantities": [
-          {
-            "value": 260,
-            "unit": "%"
-          },
-          {
-            "value": 1,
-            "unit": "回合"
-          },
-          {
-            "value": 50,
-            "unit": "%"
-          },
-          {
-            "value": 2,
-            "unit": "回合"
-          }
-        ],
-        "numericStatus": "specified"
+        "upgrade": ""
       },
       {
-        "id": "xs139-skill-2",
         "name": "并门震",
+        "id": "xs139-skill-2",
+        "atlasSkillId": "xs139-skill-2",
         "type": "必杀",
-        "target": "敌方全体",
-        "text": "各 220% 物攻意志伤害；前排每有一人处于嘲讽，主目标追 50%，上限 100%。 【逆衡重构】并门重震破嘲窃盾65%并反震斩核，同时为伤重队友翠绿回血+玄铁岩壁护盾！",
+        "text": "全阵各125%物攻。双环齐备且正面中格首击命中并幸存，再震该人145%物攻。耗尽铜环。 消耗100怒。",
+        "desc": "全阵各125%物攻。双环齐备且正面中格首击命中并幸存，再震该人145%物攻。耗尽铜环。 消耗100怒。",
+        "visual": "全阵各95%物攻。两环齐备且首击后正面中格仍存活、首击命中，合门再震该人95%物攻。耗尽铜环。 消耗100怒。",
+        "target": "全阵各95%物攻。两环齐备且首击后正面中格仍存活、首击命中，合门再震该人95%物攻。耗尽铜环。 消耗100怒。",
+        "targetDescription": "全阵各95%物攻。两环齐备且首击后正面中格仍存活、首击命中，合门再震该人95%物攻。耗尽铜环。 消耗100怒。",
         "cooldown": 0,
         "rage": 100,
-        "upgrade": "",
-        "visual": "几股迎面来力在宽背前收成一处，她只往前迈半步，正面的金铜冲击面便整片推开。",
+        "rageGain": 0,
         "tags": [
-          "体术"
+          "门环掌卫"
         ],
-        "narrativeAbility": "并门震",
-        "quantities": [
-          {
-            "value": 220,
-            "unit": "%"
-          },
-          {
-            "value": 50,
-            "unit": "%"
-          },
-          {
-            "value": 100,
-            "unit": "%"
-          }
-        ],
-        "numericStatus": "specified"
-      },
-      {
-        "id": "xs139-skill-3",
-        "name": "回手礼",
-        "type": "被动",
-        "target": "自身",
-        "text": "受到敌方主动直接伤害后，反击 100% 物攻（每轮一次）；对上轮已反击过的对象，改为 -15 怒。",
-        "cooldown": 0,
-        "rage": 0,
-        "upgrade": "",
-        "visual": "真正重击落到身上后，她借来那次碰撞还出一拳；已送过回手礼的方向只留下卸力的暗纹，不会连环回击。",
-        "tags": [
-          "体术"
-        ],
-        "narrativeAbility": "回手礼",
-        "quantities": [
-          {
-            "value": 100,
-            "unit": "%"
-          }
-        ],
-        "numericStatus": "specified"
-      },
-      {
-        "id": "xs139-skill-4",
-        "name": "三问石",
-        "type": "被动",
-        "target": "自身",
-        "text": "前两次普攻分别无视 15%、30% 物防；第三次消耗蓄力造成 200% 物攻并重置。",
-        "cooldown": 0,
-        "rage": 0,
-        "upgrade": "问石留寸：第三次普攻伤害由 200% 提高至 210% 物攻。",
-        "visual": "前两拳分别点亮一枚青黑圆痕，第三拳把两道纹路一并送入硬物深处；三痕归空，重新从第一问开始。",
-        "tags": [
-          "体术"
-        ],
-        "narrativeAbility": "三问石",
-        "enhancementStatus": "proposal",
-        "quantities": [
-          {
-            "value": 15,
-            "unit": "%"
-          },
-          {
-            "value": 30,
-            "unit": "%"
-          },
-          {
-            "value": 200,
-            "unit": "%"
-          }
-        ],
-        "numericStatus": "specified"
+        "upgrade": ""
       }
     ],
     "basic": {
+      "name": "格手",
       "id": "xs139-basic",
-      "name": "蔺鹤龄·普攻",
+      "atlasSkillId": "xs139-basic",
       "type": "普攻",
-      "target": "常规单体",
-      "text": "造成 100% 物攻 物理伤害，获得 35 怒气。",
+      "text": "常规单体100%物攻，回45怒。",
+      "desc": "常规单体100%物攻，回45怒。",
+      "visual": "常规单体100%物攻，回45怒。",
+      "target": "常规单体100%物攻，回45怒。",
+      "targetDescription": "常规单体100%物攻，回45怒。",
       "cooldown": 0,
       "rage": 0,
-      "upgrade": "",
-      "visual": "\n\n皮下随之浮出三枚青黑圆痕，每出一拳少一枚，留下的空处和痕一样清楚。",
+      "rageGain": 45,
       "tags": [
-        "意志"
+        "门环掌卫"
       ],
-      "narrativeAbility": "领第一拳",
-      "rageGain": 35
+      "upgrade": ""
     },
     "stats": {
       "hp": 3360,
@@ -354,18 +207,7 @@
       "spDef": 191
     },
     "statNote": "1级、初始5星、未突破六维；按随机阵容对战后的SSR代际预算与守护定位校准。参照旧SSR基础值，生命×1.6、主攻击×1.8、双防均值×1.22，同组个体差异限±10%。不含收藏、羁绊、装备及培养；已是初始星级最终值，不再叠加星级成长。",
-    "highStars": [
-      {
-        "star": 8,
-        "name": "拳骨落点",
-        "text": "第三次普攻可改为敌一列各 150% 物攻，消耗全部拳数。"
-      },
-      {
-        "star": 11,
-        "name": "拳骨余威",
-        "text": "本场首次反击击破护盾时，对全体造成 80% 物攻，不触发反击；下一轮失去一次反击资格。"
-      }
-    ],
+    "highStars": [],
     "bonds": [
       {
         "targetId": "xs029",
@@ -601,17 +443,7 @@
     "gender": "女",
     "visualAge": "青年少女",
     "palette": "旧红为主，青黑为辅，银白与暖铜点缀",
-    "combatRules": {
-      "revision": "skill-optimization-2026-11-29",
-      "implementation": "company-v6",
-      "general": [
-        "凡标注「追」的伤害或额外段，都不触发其他追加、反击和被动计数，不吃星霜二次加成。",
-        "普通同名标记不叠加，只刷新持续时间；回响、釉裂等明确标注层数的状态按各自上限累计。",
-        "星霜演化只强化原有的一次结算，不增加段数、不增加行动。",
-        "具体卡牌条目优先于稀有度预算与概括性原则；卡内明确保留的代价仍生效。"
-      ],
-      "statuses": []
-    },
+    "combatRules": null,
     "skillRevision": {
       "id": "skill-optimization-2026-11-29",
       "source": "技能优化.md",
@@ -702,27 +534,21 @@
           }
         ]
       }
+    },
+    "expansion": {
+      "recommendedSlots": [
+        2,
+        3
+      ]
     }
   },
   "statProfile": "atlas-initial",
   "initialStars": 5,
-  "battleEdition": {
-    "revision": 6,
-    "normal": "one p100",
-    "small": "one p260 taunt",
-    "ultimate": "all p220"
-  },
-  "combatProfile": "company",
-  "round5Overhaul": {
-    "version": 1,
-    "batch": 10,
-    "archetype": "equilibrium_hunt",
-    "archetypeName": "衡界猎杀（均贫斩核 · 破嘲窃盾）",
-    "synergyRole": "anchor",
-    "singleHitCap": 0.38,
-    "antiStarWall": "直接破嘲讽+没收星墙护盾给己方穿戴，星墙反成我方充电宝",
-    "antiHypercarry": "越极限被斩得越惨，锁血40%+溢伤反震让高练单核一刀反震自残"
-  },
+  "combatProfile": "formation",
+  "roleName": "门环掌卫",
+  "job06": "门环掌卫",
+  "resonance26": true,
+  "sentry26": true,
   "cultivationRole": "tank",
   "cultivationSkill": {
     "name": "领第一拳",
@@ -734,6 +560,6 @@
   "sources": [
     "voyage"
   ],
-  "matBonus": 0,
-  "dupGain": 25
+  "dupGain": 25,
+  "matBonus": 0
 }

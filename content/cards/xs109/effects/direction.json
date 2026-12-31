@@ -21,33 +21,110 @@
       "skillKey": "skill",
       "skillName": "沿势狼爪",
       "skillText": "造成 180% 物攻，自己减伤 20% 持续 1 回合；首次受普攻后反击 80% 物攻，每轮限 1 次。 【血潮重构】狼爪撕裂护盾55%挂流血潮湿，叠满血潮狂意持续压血！",
-      "mood": "fury",
-      "branchTag": "skill-fury",
-      "visualDirection": "寒钢狼爪撕开敌前排护盾并烙下深度伤线",
-      "durationMs": 2440,
+      "ruleTarget": "常规单体",
+      "visualDirection": "扭髋换边，狼吻先低后挑，红屑沿抓痕甩开。",
+      "durationMs": 992,
       "hitTimes": [
-        1220
+        536
       ],
-      "scope": "targets"
+      "scope": "targets",
+      "actionTrack": {
+        "route": "flank",
+        "mode": "simultaneous",
+        "targetMode": "enemy",
+        "releaseMs": 206,
+        "recoveryMs": 456,
+        "optionalFollow": false,
+        "contactHeight": 0.37,
+        "reference": "龙焰葬送",
+        "practiceSeed": 2,
+        "practiceTargets": [
+          {
+            "uid": "e0",
+            "damage": 274
+          }
+        ],
+        "events": "按真实 UID 和段号取首触，受阻不绘制。治疗、护盾及状态独立结算，空间同拍去重。"
+      }
     },
     "ultimate": {
       "skillKey": "xs109-skill-2",
       "skillName": "十趾合锋",
       "skillText": "造成 270% 物攻，若目标流血≥2层，再造成 50% 物攻并清除一层流血。 【血潮重构】十趾合锋残血追斩碎盾75%+已损生命真伤，精准收割极限核！",
-      "mood": "rage",
-      "branchTag": "xs109-skill-2-rage",
-      "visualDirection": "十趾合锋十道绯银巨爪齐下，碎盾75%按已损生命穿盾处决",
-      "durationMs": 3520,
+      "ruleTarget": "生命最低敌人",
+      "visualDirection": "前爪张开成剪，两排钢爪沿上下两弧合锋。若战报有追击，借收腕再反撕一次。",
+      "durationMs": 1350,
       "hitTimes": [
-        1800
+        650,
+        846
       ],
-      "scope": "shared"
+      "scope": "targets",
+      "actionTrack": {
+        "route": "pincer",
+        "mode": "perTarget",
+        "targetMode": "enemy",
+        "releaseMs": 237,
+        "recoveryMs": 504,
+        "optionalFollow": true,
+        "contactHeight": 0.42,
+        "reference": "龙焰葬送",
+        "practiceSeed": 2,
+        "practiceTargets": [
+          {
+            "uid": "e0",
+            "damage": 412
+          }
+        ],
+        "events": "按真实 UID 和段号取首触，受阻不绘制。治疗、护盾及状态独立结算，空间同拍去重。"
+      }
+    },
+    "normal": {
+      "skillKey": "normal",
+      "skillName": "鄂夜行·普攻",
+      "skillText": "造成 100% 物攻 物理伤害，获得 30 怒气。",
+      "ruleTarget": "常规单体",
+      "visualDirection": "伏肩出爪，以腕为轴斜掠。",
+      "durationMs": 653,
+      "hitTimes": [
+        338
+      ],
+      "scope": "targets",
+      "actionTrack": {
+        "route": "paw",
+        "mode": "simultaneous",
+        "targetMode": "enemy",
+        "releaseMs": 135,
+        "recoveryMs": 315,
+        "optionalFollow": false,
+        "contactHeight": 0.48,
+        "reference": "龙焰葬送",
+        "practiceSeed": 2,
+        "practiceTargets": [
+          {
+            "uid": "e0",
+            "damage": 152
+          }
+        ],
+        "events": "按真实 UID 和段号取首触，受阻不绘制。治疗、护盾及状态独立结算，空间同拍去重。"
+      }
     }
   },
   "assets": [
     "assets/fx/custom/cast-seal.png",
     "assets/fx/custom/skill-impact.png",
-    "assets/fx/custom/ult-impact.png"
+    "assets/fx/custom/ult-impact.png",
+    "assets/fx/custom/xs06-plate.png",
+    "assets/fx/custom/xs06-figures.png",
+    "assets/fx/custom/xs06-materials.webp"
   ],
-  "status": "in_progress"
+  "status": "review",
+  "visualRevision": "xs06",
+  "palette": [
+    "#151632",
+    "#f34559",
+    "#cbeaff"
+  ],
+  "concept": "猎队两翼掠过狼影，亮的是爪尖。第一爪收回给有条件的反向补刀让路。",
+  "anchors": "xs06-atlas.json 记录相对脚底的姿态、握点与尖端估计。落物取格零下缘，横向取格一右缘，破口贴地，碎屑以中心为轴。阵位左右镜像。",
+  "avoid": "无光球、几何占位、全屏闪白、假目标和伤害。人物及 UI 前保留负空间。"
 }

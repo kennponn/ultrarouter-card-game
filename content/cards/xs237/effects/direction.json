@@ -49,5 +49,80 @@
     "assets/fx/custom/skill-impact.png",
     "assets/fx/custom/ult-impact.png"
   ],
-  "status": "in_progress"
+  "status": "in_progress",
+  "batch14": {
+    "group": "回归覆盖",
+    "cardId": "xs237",
+    "name": "葛磨暮",
+    "element": "time",
+    "role": "control",
+    "rarity": "SR",
+    "actions": [
+      {
+        "key": "normal",
+        "skillName": "葛磨暮·普攻",
+        "route": "gnomon",
+        "style": "xs237",
+        "direction": "拨出日晷指针，尖端扫过一段弧。",
+        "releaseMs": 154,
+        "hitTimes": [
+          400
+        ],
+        "optionalFollow": false,
+        "baseDuration": 742,
+        "materialFile": "assets/fx/custom/xs14-atlas.webp",
+        "target": "enemy",
+        "statusOnly": false,
+        "support": false,
+        "rule": "常规单体",
+        "label": "常规单体"
+      },
+      {
+        "key": "skill",
+        "skillName": "磨两转",
+        "route": "mill",
+        "style": "xs237",
+        "direction": "两掌错开推磨，青铜重轮转过两圈，金砂从轴孔漏下。",
+        "releaseMs": 271,
+        "hitTimes": [
+          701
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1199,
+        "materialFile": "assets/fx/custom/xs14-atlas.webp",
+        "target": "enemy",
+        "statusOnly": false,
+        "support": false,
+        "rule": "敌方1人",
+        "label": "敌方1人"
+      },
+      {
+        "key": "xs237-skill-2",
+        "skillName": "换累的人",
+        "route": "dusk",
+        "style": "xs237",
+        "direction": "日轮贴住地平线，齿环先转，盘心迟一步咬住。最后一齿骤停，悬在空中的暮砂沿切线甩出。",
+        "releaseMs": 429,
+        "hitTimes": [
+          1168
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1944,
+        "materialFile": "assets/fx/custom/xs14-atlas.webp",
+        "target": "enemy",
+        "statusOnly": false,
+        "support": false,
+        "rule": "敌方2人",
+        "label": "敌方2人"
+      }
+    ],
+    "spoken": "暮色，轮转！",
+    "material": "duskWheel",
+    "palette": {
+      "primary": "#efa14b",
+      "accent": "#b2b5ff",
+      "tone": "#241533",
+      "vignette": "#2A5452"
+    }
+  }
 }

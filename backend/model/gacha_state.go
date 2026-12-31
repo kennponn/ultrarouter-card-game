@@ -6,6 +6,7 @@ import (
 )
 
 type GachaOwnedGirl struct {
+	previousRankGrowth      bool
 	previousEquipmentGrowth bool                           // Only set on cards in pre-v17 frozen rosters.
 	Secondary               *GachaSecondaryAwakening       `json:"secondary,omitempty"`
 	UseSecondary            bool                           `json:"use_secondary,omitempty"`
@@ -101,12 +102,13 @@ type GachaGameState struct {
 	powerGlobalHash         uint64
 	powerHashSet            bool
 	lastPowerRecomputed     int
-	ModeSquads              map[string][]string         `json:"mode_squads,omitempty"`
-	ReformEdition           int                         `json:"reform_edition,omitempty"`
+	ModeSquads              map[string][]string `json:"mode_squads,omitempty"`
+	ReformEdition           int                 `json:"reform_edition,omitempty"`
 	previousReform          bool
 	previousStarGrowth      bool
 	previousBalance         bool
 	previousPrimaryGrowth   bool
+	previousRankGrowth      bool
 	previousEquipmentGrowth bool
 	previousTalent          bool
 	roleSubstitute          string
@@ -230,20 +232,7 @@ func validateGachaTeamMembers(s *GachaGameState, team []string) error {
 	return nil
 }
 
-// gachaTeamConflict lists the girls a squad shares with any other preset.
-func gachaTeamConflict(s *GachaGameState, slot int, team []string) []string {
-	conflict := make([]string, 0, len(team))
-	for _, id := range team {
-		if gachaGirlInOtherTeam(s, slot, id) {
-			conflict = append(conflict, id)
-		}
-	}
-	return conflict
-}
-
-// setGachaActiveSquad is the one write path for the live preset. Every entry
-// point (the squad editor, the growth page's dual-team save) goes through it so
-// a girl can never be parked in two presets and then silently dropped on load.
+// Presets are independent. Only the members within one squad must be distinct.
 func setGachaActiveSquad(s *GachaGameState, team []string) error {
 	if s.TeamOn < 1 || s.TeamOn > 4 {
 		s.TeamOn = 1
@@ -254,42 +243,17 @@ func setGachaActiveSquad(s *GachaGameState, team []string) error {
 	if err := validateGachaTeamMembers(s, team); err != nil {
 		return err
 	}
-	if len(gachaTeamConflict(s, s.TeamOn-1, team)) > 0 {
-		return ErrGachaTeamShared
-	}
 	s.Teams[s.TeamOn-1] = slices.Clone(team)
 	s.Squad = slices.Clone(team)
 	restoreSecondaryPreset(s)
 	return nil
 }
 
-// gachaGirlInOtherTeam reports whether another preset already fields the girl.
-func gachaGirlInOtherTeam(s *GachaGameState, slot int, id string) bool {
-	for i, team := range s.Teams {
-		if i == slot {
-			continue
-		}
-		if slices.Contains(team, id) {
-			return true
-		}
-	}
-	return false
-}
-
-// dedupeGachaTeams keeps a girl in exactly one preset. The active slot wins:
-// a save that lists her twice keeps her where the player is actually fighting
-// and repairs the other slot, so loading never strips the live team.
+// Repair stale and duplicate members in each preset without consuming them
+// from other presets or from any independent activity.
 func dedupeGachaTeams(s *GachaGameState) {
-	used := map[string]bool{}
-	order := make([]int, 0, len(s.Teams))
-	order = append(order, s.TeamOn-1)
-	for i := range s.Teams {
-		if i != s.TeamOn-1 {
-			order = append(order, i)
-		}
-	}
-	for _, i := range order {
-		team := s.Teams[i]
+	for i, team := range s.Teams {
+		used := map[string]bool{}
 		kept := make([]string, 0, len(team))
 		for _, id := range team {
 			// Drop stale entries before validation: an older save can still list

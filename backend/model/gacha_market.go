@@ -398,11 +398,13 @@ func validateGachaMarketIntent(intent GachaActionIntent) error {
 	if intent.ItemID == nil || intent.GirlID != nil || intent.Squad != nil || intent.Enabled != nil || intent.OpponentID != nil || intent.StakeE != nil || intent.QueueID != nil || intent.RoomID != nil || intent.Config != nil || intent.Materials != nil {
 		return ErrGachaIntent
 	}
-	if intent.Action == "use_gold_pouch" || intent.Action == "use_gear_material_box" {
+	if intent.Action == "use_gold_pouch" || intent.Action == "use_gear_material_box" || intent.Action == "use_breakthrough_pack" {
 		if intent.Choice != nil || intent.Count == nil || *intent.Count < 1 || *intent.Count > 100 {
 			return ErrGachaIntent
 		}
-		if intent.Action == "use_gear_material_box" && *intent.ItemID != "gear_material_box" || intent.Action == "use_gold_pouch" && gachaItems.Items[*intent.ItemID].GoldValue <= 0 {
+		if intent.Action == "use_gear_material_box" && *intent.ItemID != "gear_material_box" ||
+			intent.Action == "use_breakthrough_pack" && *intent.ItemID != gachaBreakthroughPack90 ||
+			intent.Action == "use_gold_pouch" && gachaItems.Items[*intent.ItemID].GoldValue <= 0 {
 			return ErrGachaIntent
 		}
 		return nil
@@ -433,7 +435,7 @@ func validateGachaMarketIntent(intent GachaActionIntent) error {
 
 func applyGachaMarketIntent(state *GachaGameState, intent GachaActionIntent, result *GachaActionResult, now time.Time) error {
 	id := *intent.ItemID
-	if intent.Action == "use_gold_pouch" || intent.Action == "use_gear_material_box" {
+	if intent.Action == "use_gold_pouch" || intent.Action == "use_gear_material_box" || intent.Action == "use_breakthrough_pack" {
 		if err := validateGachaMarketIntent(intent); err != nil {
 			return err
 		}
@@ -442,7 +444,15 @@ func applyGachaMarketIntent(state *GachaGameState, intent GachaActionIntent, res
 			return ErrGachaFunds
 		}
 		resources := map[string]int{}
-		if intent.Action == "use_gear_material_box" {
+		switch intent.Action {
+		case "use_breakthrough_pack":
+			for material, amount := range gachaItems.Items[id].PackContents {
+				if amount <= 0 || amount > gachaMaxResource/count {
+					return ErrGachaCapacity
+				}
+				resources[material] = amount * count
+			}
+		case "use_gear_material_box":
 			// One roll per box, equally weighted by material, independent of slot count.
 			materials := [...]string{"forge_ore", "gear_plate", "gear_thread"}
 			for range count {
@@ -452,7 +462,7 @@ func applyGachaMarketIntent(state *GachaGameState, intent GachaActionIntent, res
 				}
 				resources[materials[idx]]++
 			}
-		} else {
+		default:
 			if value > gachaMaxGold/count {
 				return ErrGachaCapacity
 			}

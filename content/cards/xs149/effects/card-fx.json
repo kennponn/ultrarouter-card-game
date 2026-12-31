@@ -94,5 +94,164 @@
         "y": 0.72
       }
     }
-  ]
+  ],
+  "batch11": {
+    "mode": "fxReview=11",
+    "script": "fx/batch11-action.js",
+    "art": {
+      "cells": [
+        [
+          6,
+          6,
+          372,
+          140
+        ],
+        [
+          390,
+          6,
+          372,
+          308
+        ],
+        [
+          774,
+          6,
+          372,
+          231
+        ],
+        [
+          6,
+          390,
+          372,
+          351
+        ],
+        [
+          390,
+          390,
+          372,
+          274
+        ],
+        [
+          774,
+          390,
+          372,
+          256
+        ],
+        [
+          6,
+          774,
+          372,
+          369
+        ]
+      ],
+      "poses": {
+        "windup": {
+          "file": "assets/fx/custom/xs11-windup.webp",
+          "width": 0.479435,
+          "height": 1.025,
+          "left": -0.241226,
+          "tip": [
+            0.186546,
+            -0.803881
+          ],
+          "grip": [
+            0.136546,
+            -0.783881
+          ]
+        },
+        "strike": {
+          "file": "assets/fx/custom/xs11-strike.webp",
+          "width": 0.820413,
+          "height": 1.025,
+          "left": -0.392858,
+          "tip": [
+            0.158906,
+            -0.772883
+          ],
+          "grip": [
+            0.108906,
+            -0.752883
+          ]
+        },
+        "follow": {
+          "file": "assets/fx/custom/xs11-follow.webp",
+          "width": 0.5187,
+          "height": 1.022933,
+          "left": -0.293293,
+          "tip": [
+            0.171677,
+            -0.467036
+          ],
+          "grip": [
+            0.121677,
+            -0.447036
+          ]
+        }
+      },
+      "idle": "assets/fx/custom/xs11-idle.webp",
+      "tip": [
+        0.990591,
+        0.457143
+      ],
+      "materialFile": "assets/fx/custom/xs11-atlas.webp"
+    },
+    "actions": [
+      {
+        "key": "normal",
+        "skillName": "谢绛·普攻",
+        "route": "crease",
+        "style": "xs149",
+        "direction": "指腹推开一道折痕，签角侧切。",
+        "releaseMs": 133,
+        "hitTimes": [
+          395
+        ],
+        "optionalFollow": false,
+        "baseDuration": 711,
+        "materialFile": "assets/fx/custom/xs11-atlas.webp",
+        "target": "enemy",
+        "statusOnly": false,
+        "support": false,
+        "rule": "one m100",
+        "label": "常规单体"
+      },
+      {
+        "key": "skill",
+        "skillName": "试干",
+        "route": "blot",
+        "style": "xs149",
+        "direction": "吸墨纸由足边迎风展开，把暗痕卷进袖口，留下暖色反光。",
+        "releaseMs": 258,
+        "hitTimes": [
+          687
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1164,
+        "materialFile": "assets/fx/custom/xs11-atlas.webp",
+        "target": "team",
+        "statusOnly": false,
+        "support": true,
+        "rule": "team heal135 cleanse inspire",
+        "label": "一名带未用墨印的敌方"
+      },
+      {
+        "key": "xs149-skill-2",
+        "skillName": "换候签",
+        "route": "exchange",
+        "style": "xs149",
+        "direction": "旧签浮在半空逆风折返，朱签穿过旧纸，六处墨迹同拍洇开。纸屑在反向涡流中缓落。",
+        "releaseMs": 380,
+        "hitTimes": [
+          1038
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1744,
+        "materialFile": "assets/fx/custom/xs11-atlas.webp",
+        "target": "allEnemies",
+        "statusOnly": false,
+        "support": false,
+        "rule": "all m185 slow weaken",
+        "label": "旧签主人及另一名在场敌方"
+      }
+    ]
+  }
 }

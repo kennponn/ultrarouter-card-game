@@ -49,5 +49,83 @@
     "assets/fx/custom/skill-impact.png",
     "assets/fx/custom/ult-impact.png"
   ],
-  "status": "in_progress"
+  "status": "in_progress",
+  "batch10": {
+    "group": "回归覆盖",
+    "cardId": "xs188",
+    "name": "金粟",
+    "element": "time",
+    "role": "support",
+    "rarity": "SSR",
+    "actions": [
+      {
+        "key": "normal",
+        "skillName": "金粟·普攻",
+        "route": "chit",
+        "style": "xs188",
+        "direction": "时笺掠过，纸角切入后折返。",
+        "releaseMs": 137,
+        "hitTimes": [
+          381
+        ],
+        "optionalFollow": false,
+        "baseDuration": 713,
+        "materialFile": "assets/fx/custom/xs10-atlas.webp",
+        "target": "enemy",
+        "diagonal": false,
+        "statusOnly": false,
+        "support": false,
+        "rule": "one m100",
+        "label": "常规单体"
+      },
+      {
+        "key": "skill",
+        "skillName": "候令印",
+        "route": "ledger",
+        "style": "xs188",
+        "direction": "逐人发出青玉令，落至身前齐停，金色字缝向内扣紧。",
+        "releaseMs": 256,
+        "hitTimes": [
+          678
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1167,
+        "materialFile": "assets/fx/custom/xs10-atlas.webp",
+        "target": "team",
+        "diagonal": false,
+        "statusOnly": false,
+        "support": true,
+        "rule": "team heal130 shield100 inspire",
+        "label": "一名无墨印的敌方本体"
+      },
+      {
+        "key": "xs188-skill-2",
+        "skillName": "分单",
+        "route": "leaves",
+        "style": "xs188",
+        "direction": "长卷横开，一叠时笺逐页脱脊，在每个人脚边旋落，麦芒从纸页向上浮起。",
+        "releaseMs": 397,
+        "hitTimes": [
+          1058
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1760,
+        "materialFile": "assets/fx/custom/xs10-atlas.webp",
+        "target": "team",
+        "diagonal": false,
+        "statusOnly": false,
+        "support": true,
+        "rule": "team heal170 shield130 cleanse inspire",
+        "label": "自己以外一名存活的友方本体"
+      }
+    ],
+    "spoken": "接好，一个也不少！",
+    "material": "folio",
+    "palette": {
+      "primary": "#5BC9B8",
+      "accent": "#FFE494",
+      "tone": "#132D2E",
+      "vignette": "#245759"
+    }
+  }
 }

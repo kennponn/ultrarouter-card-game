@@ -23,11 +23,13 @@
       "mood": "fury",
       "branchTag": "skill-fury",
       "visualDirection": "脚下涌出渊蓝暗井漩涡，暗绯色水墨锁链自井口盘旋缠绕牵引目标，压制光纹向井心抽吸",
-      "durationMs": 2600,
+      "durationMs": 1330,
       "hitTimes": [
-        1200
+        800
       ],
-      "scope": "targets"
+      "scope": "single",
+      "baseDuration": 1330,
+      "storyboard": "暗水爪扣住目标，水脊回牵"
     },
     "ultimate": {
       "skillKey": "xs040-skill-2",
@@ -44,9 +46,8 @@
     }
   },
   "assets": [
-    "assets/fx/custom/cast-seal.png",
-    "assets/fx/custom/skill-impact.png",
-    "assets/fx/custom/ult-impact.png"
+    "assets/fx/custom/strike28.webp",
+    "assets/fx/custom/strike28-parts.png"
   ],
-  "status": "in_progress"
+  "status": "review"
 }

@@ -94,5 +94,165 @@
         "y": 0.72
       }
     }
-  ]
+  ],
+  "batch13": {
+    "mode": "fxReview=13",
+    "script": "fx/batch13-action.js",
+    "art": {
+      "cells": [
+        [
+          6,
+          6,
+          372,
+          197
+        ],
+        [
+          390,
+          6,
+          372,
+          187
+        ],
+        [
+          774,
+          6,
+          372,
+          161
+        ],
+        [
+          6,
+          390,
+          184,
+          306
+        ],
+        [
+          390,
+          390,
+          372,
+          173
+        ],
+        [
+          774,
+          390,
+          372,
+          264
+        ],
+        [
+          6,
+          774,
+          372,
+          330
+        ]
+      ],
+      "poses": {
+        "windup": {
+          "file": "assets/fx/custom/xs13-windup.webp",
+          "width": 0.307325,
+          "height": 1,
+          "left": -0.15301,
+          "tip": [
+            0.127245,
+            -0.506369
+          ],
+          "grip": [
+            0.077245,
+            -0.486369
+          ]
+        },
+        "strike": {
+          "file": "assets/fx/custom/xs13-strike.webp",
+          "width": 0.648089,
+          "height": 0.947452,
+          "left": -0.109252,
+          "tip": [
+            0.470366,
+            -0.44586
+          ],
+          "grip": [
+            0.420366,
+            -0.42586
+          ]
+        },
+        "follow": {
+          "file": "assets/fx/custom/xs13-follow.webp",
+          "width": 0.396497,
+          "height": 0.995223,
+          "left": -0.175398,
+          "tip": [
+            0.168551,
+            -0.772293
+          ],
+          "grip": [
+            0.118551,
+            -0.752293
+          ]
+        }
+      },
+      "idle": "assets/fx/custom/xs13-idle.webp",
+      "tip": [
+        0.990591,
+        0.553299
+      ],
+      "materialFile": "assets/fx/custom/xs13-atlas.webp"
+    },
+    "actions": [
+      {
+        "key": "normal",
+        "skillName": "岑雀来·普攻",
+        "route": "inkstone",
+        "style": "xs146",
+        "direction": "指叩石角，玉槌走浅弧。",
+        "releaseMs": 147,
+        "hitTimes": [
+          414
+        ],
+        "optionalFollow": false,
+        "baseDuration": 746,
+        "materialFile": "assets/fx/custom/xs13-atlas.webp",
+        "target": "enemy",
+        "statusOnly": false,
+        "support": false,
+        "rule": "one p100",
+        "label": "常规单体"
+      },
+      {
+        "key": "skill",
+        "skillName": "送叩",
+        "route": "answer",
+        "style": "xs146",
+        "direction": "两岸相叩，青金色水纹沿足边升起，托住同伴。",
+        "releaseMs": 267,
+        "hitTimes": [
+          721
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1213,
+        "materialFile": "assets/fx/custom/xs13-atlas.webp",
+        "target": "team",
+        "statusOnly": false,
+        "support": true,
+        "rule": "team shield115 inspire",
+        "label": "己方稳脚钉的另一端"
+      },
+      {
+        "key": "xs146-skill-2",
+        "skillName": "等答",
+        "route": "echo",
+        "style": "xs146",
+        "direction": "墨峰向远处退开，谷底回声逆流而来。两道山影交错合拢，击中后水雾向外荡开。",
+        "releaseMs": 395,
+        "hitTimes": [
+          1061
+        ],
+        "optionalFollow": false,
+        "voiceFile": "content/cards/xs146/assets/audio/xs13-ultimate.mp3",
+        "baseDuration": 1801,
+        "materialFile": "assets/fx/custom/xs13-atlas.webp",
+        "target": "allEnemies",
+        "statusOnly": false,
+        "support": false,
+        "rule": "all m185 armor strip",
+        "label": "确实回叩的远端友方"
+      }
+    ]
+  }
 }

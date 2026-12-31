@@ -1,52 +1,582 @@
 {
   "cardId": "xs196",
   "batch": 6,
+  "reconstructionBatch": "xs-fx-batch04",
   "entries": [
+    {
+      "name": "荆九棘",
+      "skillKey": "normal",
+      "skillName": "荆九棘·普攻",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "action",
+      "slug": "xs196-normal-default-xs04",
+      "palette": {
+        "primary": "#79ce55",
+        "accent": "#ffc1ab",
+        "tone": "#123925",
+        "vignette": "#123925"
+      },
+      "baseDuration": 763,
+      "hitTimes": [
+        403
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "layer": "both",
+      "blend": "normal",
+      "sizeFactor": 0.7,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.44
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 174
+        },
+        {
+          "id": "hit-01",
+          "at": 403
+        },
+        {
+          "id": "recover-start",
+          "at": 493
+        },
+        {
+          "id": "recover-end",
+          "at": 763
+        }
+      ],
+      "reconstructionBatch": "xs-fx-batch04",
+      "sourceFrames": [
+        "assets/fx/custom/xs04-plate.png",
+        "assets/fx/custom/xs04-figures.png"
+      ],
+      "flight": {
+        "motif": "thornRoot",
+        "colors": [
+          "#79ce55",
+          "#ffc1ab"
+        ],
+        "hitMode": "simultaneous",
+        "releaseMs": 174,
+        "recoverMs": 493,
+        "support": false,
+        "subtitle": "指尖压地，短棘自脚下钩挑，锐端透出叶露。",
+        "targetMode": "single",
+        "row": null,
+        "tuning": {
+          "chargeMs": 174,
+          "travelMs": 319,
+          "recoveryMs": 270,
+          "scale": 1,
+          "shake": 0,
+          "flash": 0,
+          "cutin": false,
+          "particleScale": 0.72
+        }
+      },
+      "action": {
+        "cardId": "xs196",
+        "style": "thornRoot",
+        "route": "barb",
+        "normal": true,
+        "ultimate": false,
+        "releaseMs": 174,
+        "hitTimes": [
+          403
+        ],
+        "recoveryMs": 360,
+        "mode": "simultaneous",
+        "uniqueTargets": false,
+        "sky": false,
+        "force": 0.65,
+        "stride": 0.09,
+        "lift": 0.022,
+        "approach": "cast",
+        "ink": "#123925",
+        "sound": "thorn",
+        "impactShake": false,
+        "motion": {
+          "ink": "#123925",
+          "contact": 0.48
+        },
+        "direction": "指尖压地，短棘自脚下钩挑，锐端透出叶露。",
+        "materialFile": "assets/fx/custom/xs04-atlas.webp",
+        "anchors": [
+          [
+            0.96945,
+            0.46477
+          ],
+          [
+            0.5,
+            0.92085
+          ],
+          [
+            0.5,
+            0.76206
+          ],
+          [
+            0.97957,
+            0.0214
+          ],
+          [
+            0.91356,
+            0.4011
+          ],
+          [
+            0.5,
+            0.5
+          ]
+        ],
+        "cells": [
+          [
+            4,
+            4,
+            364,
+            376
+          ],
+          [
+            388,
+            4,
+            286,
+            376
+          ],
+          [
+            4,
+            388,
+            376,
+            272
+          ],
+          [
+            388,
+            388,
+            376,
+            344
+          ],
+          [
+            4,
+            772,
+            376,
+            91
+          ],
+          [
+            388,
+            772,
+            312,
+            120
+          ]
+        ],
+        "edges": [
+          [
+            0.41896,
+            0.98537,
+            0.98489,
+            0.37633
+          ],
+          [
+            0.73077,
+            0.98537,
+            0.98077,
+            0.65559
+          ],
+          [
+            0.40027,
+            0.97978,
+            0.98537,
+            0.61213
+          ],
+          [
+            0.02527,
+            0.98401,
+            0.97473,
+            0.02471
+          ],
+          [
+            0.32713,
+            0.81868,
+            0.91356,
+            0.4011
+          ],
+          [
+            0.36699,
+            0.7875,
+            0.90865,
+            0.42083
+          ]
+        ],
+        "poses": {
+          "windup": {
+            "width": 0.591781,
+            "height": 0.731745,
+            "left": -0.286912,
+            "sole": [
+              -0.232398,
+              -0.010321
+            ],
+            "grip": [
+              0.053521,
+              -0.158217
+            ],
+            "tip": [
+              0.050708,
+              -0.093422
+            ],
+            "file": "assets/fx/custom/xs04-windup.webp"
+          },
+          "strike": {
+            "width": 0.603989,
+            "height": 0.935849,
+            "left": -0.298033,
+            "sole": [
+              -0.232389,
+              -0.012637
+            ],
+            "grip": [
+              0.202815,
+              -0.887295
+            ],
+            "tip": [
+              0.294367,
+              -0.880247
+            ],
+            "file": "assets/fx/custom/xs04-strike.webp"
+          },
+          "follow": {
+            "width": 0.595155,
+            "height": 0.933176,
+            "left": -0.317736,
+            "sole": [
+              -0.232397,
+              -0.013854
+            ],
+            "grip": [
+              0.023938,
+              -0.726538
+            ],
+            "tip": [
+              0.061967,
+              -0.718084
+            ],
+            "file": "assets/fx/custom/xs04-follow.webp"
+          }
+        },
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 174
+          },
+          {
+            "id": "hit-01",
+            "at": 403
+          },
+          {
+            "id": "recover-start",
+            "at": 493
+          },
+          {
+            "id": "recover-end",
+            "at": 763
+          }
+        ]
+      }
+    },
     {
       "name": "荆九棘",
       "skillKey": "skill",
       "skillName": "扎墙",
       "variant": "default",
       "defaultVariant": true,
-      "mode": "sheet",
-      "slug": "xs196-skill-default",
-      "file": "assets/fx/sequence-v2/skill-batch06.png",
-      "columns": 6,
-      "rows": 4,
-      "frames": 24,
-      "mood": "calm",
-      "subPalette": "plant_briar_emerald",
+      "mode": "action",
+      "slug": "xs196-skill-default-xs04",
       "palette": {
-        "primary": "#48C97E",
-        "accent": "#D6FFE6",
-        "tone": "#122E1E",
-        "vignette": "#21593A"
+        "primary": "#79ce55",
+        "accent": "#ffc1ab",
+        "tone": "#123925",
+        "vignette": "#123925"
       },
-      "env": {
-        "theme": "astral_jade",
-        "tone": "#122E1E",
-        "vignette": "#21593A",
-        "rim": "#7CE8A8",
-        "accent": "#D6FFE6",
-        "intensity": 0.85,
-        "motes": 24,
-        "groundPool": true,
-        "shatterOnUlt": false,
-        "hitStopOnUlt": false
-      },
-      "baseDuration": 2450,
+      "baseDuration": 1259,
       "hitTimes": [
-        1220
+        685
       ],
       "playbackRate": 1,
       "scope": "targets",
-      "sizeFactor": 0.72,
       "layer": "both",
       "blend": "normal",
+      "sizeFactor": 0.7,
       "anchor": {
         "x": 0.5,
-        "y": 0.72
-      }
+        "y": 0.44
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 283
+        },
+        {
+          "id": "hit-01",
+          "at": 685
+        },
+        {
+          "id": "recover-start",
+          "at": 775
+        },
+        {
+          "id": "recover-end",
+          "at": 1259
+        }
+      ],
+      "reconstructionBatch": "xs-fx-batch04",
+      "sourceFrames": [
+        "assets/fx/custom/xs04-plate.png",
+        "assets/fx/custom/xs04-figures.png"
+      ],
+      "flight": {
+        "motif": "thornRoot",
+        "colors": [
+          "#79ce55",
+          "#ffc1ab"
+        ],
+        "hitMode": "simultaneous",
+        "releaseMs": 283,
+        "recoverMs": 775,
+        "support": true,
+        "subtitle": "下蹲扎根，棘篱从身后向上交结，尖端内收让出胸前与状态条。",
+        "targetMode": "self",
+        "row": null,
+        "tuning": {
+          "chargeMs": 283,
+          "travelMs": 492,
+          "recoveryMs": 484,
+          "scale": 1,
+          "shake": 0,
+          "flash": 0,
+          "cutin": false,
+          "particleScale": 0.72
+        }
+      },
+      "action": {
+        "cardId": "xs196",
+        "style": "thornRoot",
+        "route": "hedge",
+        "normal": false,
+        "ultimate": false,
+        "releaseMs": 283,
+        "hitTimes": [
+          685
+        ],
+        "recoveryMs": 574,
+        "mode": "simultaneous",
+        "uniqueTargets": false,
+        "sky": false,
+        "force": 0,
+        "stride": 0.09,
+        "lift": 0.022,
+        "approach": "cast",
+        "ink": "#123925",
+        "sound": "thorn",
+        "impactShake": false,
+        "motion": {
+          "ink": "#123925",
+          "contact": 0.44
+        },
+        "direction": "下蹲扎根，棘篱从身后向上交结，尖端内收让出胸前与状态条。",
+        "materialFile": "assets/fx/custom/xs04-atlas.webp",
+        "anchors": [
+          [
+            0.96945,
+            0.46477
+          ],
+          [
+            0.5,
+            0.92085
+          ],
+          [
+            0.5,
+            0.76206
+          ],
+          [
+            0.97957,
+            0.0214
+          ],
+          [
+            0.91356,
+            0.4011
+          ],
+          [
+            0.5,
+            0.5
+          ]
+        ],
+        "cells": [
+          [
+            4,
+            4,
+            364,
+            376
+          ],
+          [
+            388,
+            4,
+            286,
+            376
+          ],
+          [
+            4,
+            388,
+            376,
+            272
+          ],
+          [
+            388,
+            388,
+            376,
+            344
+          ],
+          [
+            4,
+            772,
+            376,
+            91
+          ],
+          [
+            388,
+            772,
+            312,
+            120
+          ]
+        ],
+        "edges": [
+          [
+            0.41896,
+            0.98537,
+            0.98489,
+            0.37633
+          ],
+          [
+            0.73077,
+            0.98537,
+            0.98077,
+            0.65559
+          ],
+          [
+            0.40027,
+            0.97978,
+            0.98537,
+            0.61213
+          ],
+          [
+            0.02527,
+            0.98401,
+            0.97473,
+            0.02471
+          ],
+          [
+            0.32713,
+            0.81868,
+            0.91356,
+            0.4011
+          ],
+          [
+            0.36699,
+            0.7875,
+            0.90865,
+            0.42083
+          ]
+        ],
+        "poses": {
+          "windup": {
+            "width": 0.591781,
+            "height": 0.731745,
+            "left": -0.286912,
+            "sole": [
+              -0.232398,
+              -0.010321
+            ],
+            "grip": [
+              0.053521,
+              -0.158217
+            ],
+            "tip": [
+              0.050708,
+              -0.093422
+            ],
+            "file": "assets/fx/custom/xs04-windup.webp"
+          },
+          "strike": {
+            "width": 0.603989,
+            "height": 0.935849,
+            "left": -0.298033,
+            "sole": [
+              -0.232389,
+              -0.012637
+            ],
+            "grip": [
+              0.202815,
+              -0.887295
+            ],
+            "tip": [
+              0.294367,
+              -0.880247
+            ],
+            "file": "assets/fx/custom/xs04-strike.webp"
+          },
+          "follow": {
+            "width": 0.595155,
+            "height": 0.933176,
+            "left": -0.317736,
+            "sole": [
+              -0.232397,
+              -0.013854
+            ],
+            "grip": [
+              0.023938,
+              -0.726538
+            ],
+            "tip": [
+              0.061967,
+              -0.718084
+            ],
+            "file": "assets/fx/custom/xs04-follow.webp"
+          }
+        },
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 283
+          },
+          {
+            "id": "hit-01",
+            "at": 685
+          },
+          {
+            "id": "recover-start",
+            "at": 775
+          },
+          {
+            "id": "recover-end",
+            "at": 1259
+          }
+        ]
+      },
+      "legacyFile": "assets/fx/sequence-v2/skill-batch06.png"
     },
     {
       "name": "荆九棘",
@@ -54,45 +584,287 @@
       "skillName": "倒棘",
       "variant": "default",
       "defaultVariant": true,
-      "mode": "sheet",
-      "slug": "xs196-ult-default",
-      "file": "assets/fx/sequence-v2/xs196-skill-2-batch06.png",
-      "columns": 8,
-      "rows": 8,
-      "frames": 64,
-      "mood": "rage",
-      "subPalette": "plant_briar_emerald",
+      "mode": "action",
+      "slug": "xs196-ultimate-default-xs04",
       "palette": {
-        "primary": "#48C97E",
-        "accent": "#D6FFE6",
-        "tone": "#122E1E",
-        "vignette": "#21593A"
+        "primary": "#79ce55",
+        "accent": "#ffc1ab",
+        "tone": "#123925",
+        "vignette": "#123925"
       },
-      "env": {
-        "theme": "astral_jade",
-        "tone": "#122E1E",
-        "vignette": "#21593A",
-        "rim": "#7CE8A8",
-        "accent": "#D6FFE6",
-        "intensity": 1.12,
-        "motes": 38,
-        "groundPool": true,
-        "shatterOnUlt": true,
-        "hitStopOnUlt": true
-      },
-      "baseDuration": 3550,
+      "baseDuration": 1581,
       "hitTimes": [
-        1850
+        901
       ],
       "playbackRate": 1,
-      "scope": "shared",
-      "sizeFactor": 0.56,
+      "scope": "targets",
       "layer": "both",
       "blend": "normal",
+      "sizeFactor": 0.7,
       "anchor": {
         "x": 0.5,
-        "y": 0.72
-      }
+        "y": 0.44
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 360
+        },
+        {
+          "id": "hit-01",
+          "at": 901
+        },
+        {
+          "id": "recover-start",
+          "at": 991
+        },
+        {
+          "id": "recover-end",
+          "at": 1581
+        }
+      ],
+      "reconstructionBatch": "xs-fx-batch04",
+      "sourceFrames": [
+        "assets/fx/custom/xs04-plate.png",
+        "assets/fx/custom/xs04-figures.png"
+      ],
+      "flight": {
+        "motif": "thornRoot",
+        "colors": [
+          "#79ce55",
+          "#ffc1ab"
+        ],
+        "hitMode": "simultaneous",
+        "releaseMs": 360,
+        "recoverMs": 991,
+        "support": false,
+        "subtitle": "踏稳上挑，黑土沿前排裂开，倒棘自下而上钩起，枝梢回弹甩出碎叶。",
+        "targetMode": "row",
+        "row": "front",
+        "tuning": {
+          "chargeMs": 360,
+          "travelMs": 631,
+          "recoveryMs": 590,
+          "scale": 1,
+          "shake": 0,
+          "flash": 0,
+          "cutin": false,
+          "particleScale": 0.72
+        }
+      },
+      "action": {
+        "cardId": "xs196",
+        "style": "thornRoot",
+        "route": "uproot",
+        "normal": false,
+        "ultimate": true,
+        "releaseMs": 360,
+        "hitTimes": [
+          901
+        ],
+        "recoveryMs": 680,
+        "mode": "simultaneous",
+        "uniqueTargets": false,
+        "sky": false,
+        "force": 1.09,
+        "stride": 0.09,
+        "lift": 0.022,
+        "approach": "cast",
+        "ink": "#123925",
+        "sound": "thorn",
+        "impactShake": false,
+        "motion": {
+          "ink": "#123925",
+          "contact": 0.44
+        },
+        "direction": "踏稳上挑，黑土沿前排裂开，倒棘自下而上钩起，枝梢回弹甩出碎叶。",
+        "materialFile": "assets/fx/custom/xs04-atlas.webp",
+        "anchors": [
+          [
+            0.96945,
+            0.46477
+          ],
+          [
+            0.5,
+            0.92085
+          ],
+          [
+            0.5,
+            0.76206
+          ],
+          [
+            0.97957,
+            0.0214
+          ],
+          [
+            0.91356,
+            0.4011
+          ],
+          [
+            0.5,
+            0.5
+          ]
+        ],
+        "cells": [
+          [
+            4,
+            4,
+            364,
+            376
+          ],
+          [
+            388,
+            4,
+            286,
+            376
+          ],
+          [
+            4,
+            388,
+            376,
+            272
+          ],
+          [
+            388,
+            388,
+            376,
+            344
+          ],
+          [
+            4,
+            772,
+            376,
+            91
+          ],
+          [
+            388,
+            772,
+            312,
+            120
+          ]
+        ],
+        "edges": [
+          [
+            0.41896,
+            0.98537,
+            0.98489,
+            0.37633
+          ],
+          [
+            0.73077,
+            0.98537,
+            0.98077,
+            0.65559
+          ],
+          [
+            0.40027,
+            0.97978,
+            0.98537,
+            0.61213
+          ],
+          [
+            0.02527,
+            0.98401,
+            0.97473,
+            0.02471
+          ],
+          [
+            0.32713,
+            0.81868,
+            0.91356,
+            0.4011
+          ],
+          [
+            0.36699,
+            0.7875,
+            0.90865,
+            0.42083
+          ]
+        ],
+        "poses": {
+          "windup": {
+            "width": 0.591781,
+            "height": 0.731745,
+            "left": -0.286912,
+            "sole": [
+              -0.232398,
+              -0.010321
+            ],
+            "grip": [
+              0.053521,
+              -0.158217
+            ],
+            "tip": [
+              0.050708,
+              -0.093422
+            ],
+            "file": "assets/fx/custom/xs04-windup.webp"
+          },
+          "strike": {
+            "width": 0.603989,
+            "height": 0.935849,
+            "left": -0.298033,
+            "sole": [
+              -0.232389,
+              -0.012637
+            ],
+            "grip": [
+              0.202815,
+              -0.887295
+            ],
+            "tip": [
+              0.294367,
+              -0.880247
+            ],
+            "file": "assets/fx/custom/xs04-strike.webp"
+          },
+          "follow": {
+            "width": 0.595155,
+            "height": 0.933176,
+            "left": -0.317736,
+            "sole": [
+              -0.232397,
+              -0.013854
+            ],
+            "grip": [
+              0.023938,
+              -0.726538
+            ],
+            "tip": [
+              0.061967,
+              -0.718084
+            ],
+            "file": "assets/fx/custom/xs04-follow.webp"
+          }
+        },
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 360
+          },
+          {
+            "id": "hit-01",
+            "at": 901
+          },
+          {
+            "id": "recover-start",
+            "at": 991
+          },
+          {
+            "id": "recover-end",
+            "at": 1581
+          }
+        ]
+      },
+      "legacyFile": "assets/fx/sequence-v2/xs196-skill-2-batch06.png"
     }
   ]
 }

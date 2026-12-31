@@ -6,7 +6,7 @@
   "role": "caster",
   "batch": 12,
   "archetype": "星穹律令（神域锁血 · 破壁终裁）",
-  "mechanic": "星穹律令（神域锁血 · 破壁终裁） · 清帐破壁",
+  "mechanic": "单体 140% 特攻，④位可驱散一个增益 / 同列各 160% 特攻，驱散服从引擎结果",
   "subPalette": {
     "key": "r5_star_clear_ledger",
     "label": "清帐破壁",
@@ -23,12 +23,97 @@
       "skillText": "本人④时对1人造成140%特攻伤害并驱散1个增益，优先数值盾，其次攻击、减伤、速度；护壁可被驱散但不转换成伤害。无增益时只造成伤害。 【星律重构】星墙专克！揭一层精准驱散护盾返怒，在「星穹神域」下令敌方护盾缩水45%！",
       "mood": "fury",
       "branchTag": "skill-fury",
-      "visualDirection": "揭一层星棱光束精准剥除敌方护盾并为全队返怒，星墙瞬间见底",
-      "durationMs": 2420,
+      "visualDirection": "琉璃薄层向一侧剥开，露出一线青光",
+      "durationMs": 2600,
       "hitTimes": [
+        1300
+      ],
+      "scope": "targets",
+      "visualMaterial": "iridescent violet mica, translucent rice paper and cyan foil",
+      "mechanicResult": "单体 140% 特攻，④位可驱散一个增益",
+      "motif": "ledger",
+      "hitMode": "simultaneous",
+      "baseDuration": 2600,
+      "releaseMs": 710,
+      "recoverMs": 1480,
+      "sourcePrefix": "skill-xs02",
+      "oldDuration": 2420,
+      "oldHits": [
         1200
       ],
-      "scope": "targets"
+      "oldManifestDuration": 900,
+      "sampleTargets": [
+        "e0"
+      ],
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 710
+        },
+        {
+          "id": "hit-01",
+          "at": 1300
+        },
+        {
+          "id": "recover-start",
+          "at": 1480
+        },
+        {
+          "id": "recover-end",
+          "at": 2600
+        }
+      ],
+      "storyboard": [
+        "one translucent folded mica page with an illuminated lifted corner",
+        "琉璃薄层向一侧剥开，露出一线青光",
+        "a paper-thin violet crystal layer peeling away in a graceful curl with a cyan cut edge",
+        "主体碎解，余迹按材质离场，最后一帧退至透明"
+      ],
+      "sourceFrames": [
+        "assets/fx/custom/skill-xs02-cast.png",
+        "assets/fx/custom/skill-xs02-impact.png",
+        "assets/fx/custom/skill-xs02-recover.png",
+        "assets/fx/custom/skill-xs02-travel.png"
+      ],
+      "peakFrames": [
+        12
+      ],
+      "actionTrack": {
+        "source": "card-fx.json#skill/action",
+        "direction": "指尖抽签，沿目标一侧挑起一层晶页",
+        "releaseMs": 188,
+        "hitTimes": [
+          558
+        ],
+        "durationMs": 1073,
+        "materialFile": "assets/fx/custom/xs02-materials.webp",
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 188
+          },
+          {
+            "id": "hit-01",
+            "at": 558
+          },
+          {
+            "id": "recover-start",
+            "at": 648
+          },
+          {
+            "id": "recover-end",
+            "at": 1073
+          }
+        ]
+      }
     },
     "ultimate": {
       "skillKey": "xs254-skill-2",
@@ -36,18 +121,170 @@
       "skillText": "对同列各造成160%特攻伤害并各驱散1增益，不解除无法驱散的私有资源、天候或阵法。 【星律重构】查同列强夺80%星墙护盾转成己方星穹盾，并降下「星穹终裁」全体穿盾轰杀+全队回血！",
       "mood": "rage",
       "branchTag": "xs254-skill-2-rage",
-      "visualDirection": "查同列星穹裁光扫过，掠夺80%星墙护盾转给己方并降下星穹终裁",
-      "durationMs": 3520,
+      "visualDirection": "两道折页反向翻开，晶屑沿整列散落",
+      "durationMs": 5000,
       "hitTimes": [
+        2422
+      ],
+      "scope": "shared",
+      "visualMaterial": "iridescent violet mica, translucent rice paper and cyan foil",
+      "mechanicResult": "同列各 160% 特攻，驱散服从引擎结果",
+      "motif": "ledger",
+      "hitMode": "simultaneous",
+      "baseDuration": 5000,
+      "releaseMs": 1220,
+      "recoverMs": 3022,
+      "sourcePrefix": "ult-xs02",
+      "oldDuration": 3520,
+      "oldHits": [
         1800
       ],
-      "scope": "shared"
+      "oldManifestDuration": 900,
+      "sampleTargets": [
+        "e3",
+        "e0"
+      ],
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 1220
+        },
+        {
+          "id": "hit-01",
+          "at": 2422
+        },
+        {
+          "id": "recover-start",
+          "at": 3022
+        },
+        {
+          "id": "recover-end",
+          "at": 5000
+        }
+      ],
+      "storyboard": [
+        "two faceted violet leaves folded together like an unmarked ledger spine",
+        "两道折页反向翻开，晶屑沿整列散落",
+        "two opalescent book-like leaves bursting open along a vertical cyan fault, crystalline pages peeling off in a cascading fan",
+        "主体碎解，余迹按材质离场，最后一帧退至透明"
+      ],
+      "sourceFrames": [
+        "assets/fx/custom/ult-xs02-cast.png",
+        "assets/fx/custom/ult-xs02-impact.png",
+        "assets/fx/custom/ult-xs02-recover.png",
+        "assets/fx/custom/ult-xs02-travel.png"
+      ],
+      "peakFrames": [
+        31
+      ],
+      "actionTrack": {
+        "source": "card-fx.json#xs254-skill-2/action",
+        "direction": "签板沿列展开，前后折页互翻，驱散结果交给状态层",
+        "releaseMs": 226,
+        "hitTimes": [
+          696
+        ],
+        "durationMs": 1336,
+        "materialFile": "assets/fx/custom/xs02-materials.webp",
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 226
+          },
+          {
+            "id": "hit-01",
+            "at": 696
+          },
+          {
+            "id": "recover-start",
+            "at": 786
+          },
+          {
+            "id": "recover-end",
+            "at": 1336
+          }
+        ]
+      }
+    },
+    "normal": {
+      "skillKey": "normal",
+      "skillName": "杜清帐·普攻",
+      "visualDirection": "翻签抛出簿角，贴身掠过",
+      "hitTimes": [
+        425
+      ],
+      "releaseMs": 155,
+      "baseDuration": 777,
+      "actionTrack": {
+        "source": "card-fx.json#normal/action",
+        "direction": "翻签抛出簿角，贴身掠过",
+        "releaseMs": 155,
+        "hitTimes": [
+          425
+        ],
+        "durationMs": 777,
+        "materialFile": "assets/fx/custom/xs02-materials.webp",
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 155
+          },
+          {
+            "id": "hit-01",
+            "at": 425
+          },
+          {
+            "id": "recover-start",
+            "at": 515
+          },
+          {
+            "id": "recover-end",
+            "at": 777
+          }
+        ]
+      }
     }
   },
   "assets": [
-    "assets/fx/custom/cast-seal.png",
-    "assets/fx/custom/skill-impact.png",
-    "assets/fx/custom/ult-impact.png"
+    "assets/fx/custom/skill-xs02-cast.png",
+    "assets/fx/custom/skill-xs02-impact.png",
+    "assets/fx/custom/skill-xs02-recover.png",
+    "assets/fx/custom/skill-xs02-travel.png",
+    "assets/fx/custom/ult-xs02-cast.png",
+    "assets/fx/custom/ult-xs02-impact.png",
+    "assets/fx/custom/ult-xs02-recover.png",
+    "assets/fx/custom/ult-xs02-travel.png",
+    "assets/fx/custom/xs02-plate.png",
+    "assets/fx/custom/xs02-materials.webp",
+    "assets/battle/windup.webp",
+    "assets/battle/strike.webp",
+    "assets/battle/follow.webp"
   ],
-  "status": "in_progress"
+  "status": "review",
+  "reconstructionBatch": "xs-fx-batch02",
+  "forbidden": [
+    "人物及身体",
+    "敌人",
+    "战场",
+    "黑白底",
+    "文字和水印",
+    "边框和网格",
+    "遮挡信息条",
+    "伪造命中或永久状态"
+  ],
+  "sampleFps": 60,
+  "activePresentation": "action",
+  "fallbackPresentation": "sheet (skill / ultimate only)"
 }

@@ -331,8 +331,19 @@ func gachaModeSquad(s *GachaGameState, mode string) []string {
 	return s.Squad
 }
 
+// Use a separate combat view for matchmaking and snapshots. Never change
+// the active home preset on the state that will be persisted.
+func arenaRoster(s *GachaGameState) *GachaGameState {
+	if len(s.ModeSquads["arena"]) == 0 {
+		return s
+	}
+	combat := *s
+	combat.Squad = slices.Clone(s.ModeSquads["arena"])
+	return &combat
+}
+
 func validateGachaModeSquad(in GachaActionIntent) error {
-	if in.Choice == nil || !slices.Contains([]string{"adventure", "voyage", "expedition", "weekly_boss", "world_boss"}, *in.Choice) || in.Squad == nil || len(*in.Squad) < 1 || len(*in.Squad) > GachaSquadLimit || in.GirlID != nil || in.ItemID != nil || in.Count != nil || in.Enabled != nil || in.Materials != nil || in.Config != nil || in.OpponentID != nil || in.StakeE != nil || in.QueueID != nil || in.RoomID != nil {
+	if in.Choice == nil || !slices.Contains([]string{"adventure", "voyage", "expedition", "weekly_boss", "world_boss", "tower", "arena"}, *in.Choice) || in.Squad == nil || len(*in.Squad) < 1 || len(*in.Squad) > GachaSquadLimit || in.GirlID != nil || in.ItemID != nil || in.Count != nil || in.Enabled != nil || in.Materials != nil || in.Config != nil || in.OpponentID != nil || in.StakeE != nil || in.QueueID != nil || in.RoomID != nil {
 		return ErrGachaIntent
 	}
 	for i, id := range *in.Squad {
@@ -351,6 +362,9 @@ func applyGachaModeSquad(s *GachaGameState, in GachaActionIntent) error {
 		if !gachaCardOwned(s.Girls[id]) {
 			return ErrGachaTeam
 		}
+	}
+	if *in.Choice == "tower" && s.Tower != nil && s.Tower.Locked != nil {
+		return ErrGachaTower
 	}
 	if s.ModeSquads == nil {
 		s.ModeSquads = map[string][]string{}

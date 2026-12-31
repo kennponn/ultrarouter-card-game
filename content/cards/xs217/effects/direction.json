@@ -49,5 +49,80 @@
     "assets/fx/custom/skill-impact.png",
     "assets/fx/custom/ult-impact.png"
   ],
-  "status": "in_progress"
+  "status": "in_progress",
+  "batch14": {
+    "group": "重点演出",
+    "cardId": "xs217",
+    "name": "陆续锋",
+    "element": "steel",
+    "role": "assault",
+    "rarity": "SR",
+    "actions": [
+      {
+        "key": "normal",
+        "skillName": "陆续锋·普攻",
+        "route": "draw",
+        "style": "xs217",
+        "direction": "腰带肩，腕随肘，刀尖贴着鞘口出一寸。",
+        "releaseMs": 119,
+        "hitTimes": [
+          344
+        ],
+        "optionalFollow": false,
+        "baseDuration": 664,
+        "materialFile": "assets/fx/custom/xs14-atlas.webp",
+        "target": "enemy",
+        "statusOnly": false,
+        "support": false,
+        "rule": "常规单体",
+        "label": "常规单体"
+      },
+      {
+        "key": "skill",
+        "skillName": "第一刀",
+        "route": "mark",
+        "style": "xs217",
+        "direction": "踏进近身距离，斜挑擦过肩甲，刀穗比刀背慢半拍。",
+        "releaseMs": 236,
+        "hitTimes": [
+          629
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1125,
+        "materialFile": "assets/fx/custom/xs14-atlas.webp",
+        "target": "enemy",
+        "statusOnly": false,
+        "support": false,
+        "rule": "敌方1人",
+        "label": "敌方1人"
+      },
+      {
+        "key": "xs217-skill-2",
+        "skillName": "接刀收束",
+        "route": "horizon",
+        "style": "xs217",
+        "direction": "拇指顶开刀镡，蓄力脚把地面踩实。人刀一线穿过，甲片在刀收回后才错开，刃缝余红渐暗。",
+        "releaseMs": 410,
+        "hitTimes": [
+          956
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1783,
+        "materialFile": "assets/fx/custom/xs14-atlas.webp",
+        "target": "enemy",
+        "statusOnly": false,
+        "support": false,
+        "rule": "敌方1人",
+        "label": "敌方1人"
+      }
+    ],
+    "spoken": "一刀，两断！",
+    "material": "drawCut",
+    "palette": {
+      "primary": "#ff4439",
+      "accent": "#fff4c9",
+      "tone": "#191d35",
+      "vignette": "#3D263D"
+    }
+  }
 }

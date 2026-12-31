@@ -191,3 +191,25 @@ test('gear material boxes show their pool and use one server request per batch',
   assert.deepEqual(calls,[['use_gear_material_box',{item_id:'gear_material_box',count:3}]]);
   pending.shift()(null);await new Promise(r=>setImmediate(r));
 });
+
+test('pass breakthrough packs preview server quantities and block overflow and repeated clicks',async t=>{
+  const {w,d,a,calls,pending}=fixture(t);
+  const id='breakthrough_pack_90';
+  a.Store.profile.items.items[id].pack_contents={training_ink:5916,break_seal:135,break_blue_leaf:72};
+  a.save.mats[id]=4;
+  a.save.mats.break_seal=1_000_000_000-270;
+  a.renderBag();
+  d.querySelector('[data-bag-item="breakthrough_pack_90"]').click();
+  const box=d.querySelector('#item-detail'),input=box.querySelector('[data-pack-quantity]');
+  assert.match(box.querySelector('.item-symbol').src,/breakthrough_pack_90\.webp$/);
+  assert.match(box.textContent,/每个礼包包含/);
+  assert.match(box.textContent,/5,?916/);
+  assert.equal(input.max,'2');
+  const open=box.querySelector('[data-bag-use-pack]');
+  input.value='3';open.click();
+  assert.equal(calls.length,0);
+  input.value='2';input.dispatchEvent(new w.Event('input',{bubbles:true}));
+  open.click();open.click();
+  assert.deepEqual(calls,[['use_breakthrough_pack',{item_id:id,count:2}]]);
+  pending.shift()(null);await new Promise(r=>setImmediate(r));
+});

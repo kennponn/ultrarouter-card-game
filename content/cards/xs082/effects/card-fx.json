@@ -8,12 +8,10 @@
       "skillName": "卸痛",
       "variant": "create",
       "defaultVariant": true,
-      "mode": "sheet",
+      "mode": "choreography",
       "slug": "xs082-skill-create",
-      "file": "assets/fx/sequence-v2/skill-batch03.png",
-      "columns": 6,
-      "rows": 4,
-      "frames": 24,
+      "file": "assets/fx/custom/strike28.webp",
+      "frames": 79,
       "mood": "calm",
       "subPalette": "star_astral_jade",
       "palette": {
@@ -22,29 +20,59 @@
         "tone": "#17383B",
         "vignette": "#246669"
       },
-      "env": {
-        "theme": "astral_jade",
-        "tone": "#17383B",
-        "vignette": "#246669",
-        "rim": "#78E3D5",
-        "accent": "#E8FFF9",
-        "intensity": 0.85,
-        "motes": 24,
-        "groundPool": true,
-        "shatterOnUlt": false,
-        "hitStopOnUlt": false
-      },
-      "baseDuration": 2400,
-      "hitTimes": [],
+      "baseDuration": 1310,
+      "hitTimes": [
+        780
+      ],
       "playbackRate": 1,
-      "scope": "targets",
-      "sizeFactor": 0.72,
-      "layer": "both",
-      "blend": "normal",
-      "anchor": {
-        "x": 0.5,
-        "y": 0.72
-      }
+      "timeScale": 1,
+      "choreography": {
+        "kind": "strike28",
+        "gesture": "palms"
+      },
+      "flight": {
+        "releaseMs": 281,
+        "recoverMs": 890,
+        "hitMode": "perTarget",
+        "targetMode": "ally",
+        "support": true,
+        "row": "front",
+        "diagonal": false,
+        "targetCount": 1,
+        "colors": [
+          "#52C7B8",
+          "#E8FFF9"
+        ],
+        "subtitle": "机关手卸下痛晶",
+        "sound": "heal",
+        "tuning": {
+          "chargeMs": 281,
+          "travelMs": 609,
+          "recoveryMs": 420
+        }
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 281
+        },
+        {
+          "id": "hit-01",
+          "at": 780
+        },
+        {
+          "id": "recover-start",
+          "at": 890
+        },
+        {
+          "id": "recover-end",
+          "at": 1310
+        }
+      ]
     },
     {
       "name": "费无恙",
@@ -52,12 +80,10 @@
       "skillName": "卸痛",
       "variant": "refill",
       "defaultVariant": false,
-      "mode": "sheet",
+      "mode": "choreography",
       "slug": "xs082-skill-refill",
-      "file": "assets/fx/sequence-v2/skill-batch03.png",
-      "columns": 6,
-      "rows": 4,
-      "frames": 24,
+      "file": "assets/fx/custom/strike28.webp",
+      "frames": 79,
       "mood": "calm",
       "subPalette": "star_astral_jade",
       "palette": {
@@ -66,29 +92,59 @@
         "tone": "#17383B",
         "vignette": "#246669"
       },
-      "env": {
-        "theme": "astral_jade",
-        "tone": "#17383B",
-        "vignette": "#246669",
-        "rim": "#78E3D5",
-        "accent": "#E8FFF9",
-        "intensity": 0.85,
-        "motes": 24,
-        "groundPool": true,
-        "shatterOnUlt": false,
-        "hitStopOnUlt": false
-      },
-      "baseDuration": 2400,
-      "hitTimes": [],
+      "baseDuration": 1310,
+      "hitTimes": [
+        780
+      ],
       "playbackRate": 1,
-      "scope": "targets",
-      "sizeFactor": 0.72,
-      "layer": "both",
-      "blend": "normal",
-      "anchor": {
-        "x": 0.5,
-        "y": 0.72
-      }
+      "timeScale": 1,
+      "choreography": {
+        "kind": "strike28",
+        "gesture": "palms"
+      },
+      "flight": {
+        "releaseMs": 281,
+        "recoverMs": 890,
+        "hitMode": "perTarget",
+        "targetMode": "ally",
+        "support": true,
+        "row": "front",
+        "diagonal": false,
+        "targetCount": 1,
+        "colors": [
+          "#52C7B8",
+          "#E8FFF9"
+        ],
+        "subtitle": "机关手卸下痛晶",
+        "sound": "heal",
+        "tuning": {
+          "chargeMs": 281,
+          "travelMs": 609,
+          "recoveryMs": 420
+        }
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 281
+        },
+        {
+          "id": "hit-01",
+          "at": 780
+        },
+        {
+          "id": "recover-start",
+          "at": 890
+        },
+        {
+          "id": "recover-end",
+          "at": 1310
+        }
+      ]
     },
     {
       "name": "费无恙",
@@ -96,12 +152,10 @@
       "skillName": "卸痛",
       "variant": "heal-only",
       "defaultVariant": false,
-      "mode": "sheet",
+      "mode": "choreography",
       "slug": "xs082-skill-heal-only",
-      "file": "assets/fx/sequence-v2/skill-batch03.png",
-      "columns": 6,
-      "rows": 4,
-      "frames": 24,
+      "file": "assets/fx/custom/strike28.webp",
+      "frames": 79,
       "mood": "calm",
       "subPalette": "star_astral_jade",
       "palette": {
@@ -110,29 +164,59 @@
         "tone": "#17383B",
         "vignette": "#246669"
       },
-      "env": {
-        "theme": "astral_jade",
-        "tone": "#17383B",
-        "vignette": "#246669",
-        "rim": "#78E3D5",
-        "accent": "#E8FFF9",
-        "intensity": 0.85,
-        "motes": 24,
-        "groundPool": true,
-        "shatterOnUlt": false,
-        "hitStopOnUlt": false
-      },
-      "baseDuration": 2400,
-      "hitTimes": [],
+      "baseDuration": 1310,
+      "hitTimes": [
+        780
+      ],
       "playbackRate": 1,
-      "scope": "targets",
-      "sizeFactor": 0.72,
-      "layer": "both",
-      "blend": "normal",
-      "anchor": {
-        "x": 0.5,
-        "y": 0.72
-      }
+      "timeScale": 1,
+      "choreography": {
+        "kind": "strike28",
+        "gesture": "palms"
+      },
+      "flight": {
+        "releaseMs": 281,
+        "recoverMs": 890,
+        "hitMode": "perTarget",
+        "targetMode": "ally",
+        "support": true,
+        "row": "front",
+        "diagonal": false,
+        "targetCount": 1,
+        "colors": [
+          "#52C7B8",
+          "#E8FFF9"
+        ],
+        "subtitle": "机关手卸下痛晶",
+        "sound": "heal",
+        "tuning": {
+          "chargeMs": 281,
+          "travelMs": 609,
+          "recoveryMs": 420
+        }
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 281
+        },
+        {
+          "id": "hit-01",
+          "at": 780
+        },
+        {
+          "id": "recover-start",
+          "at": 890
+        },
+        {
+          "id": "recover-end",
+          "at": 1310
+        }
+      ]
     },
     {
       "name": "费无恙",
@@ -140,12 +224,10 @@
       "skillName": "卸痛",
       "variant": "default",
       "defaultVariant": false,
-      "mode": "sheet",
+      "mode": "choreography",
       "slug": "xs082-skill-default",
-      "file": "assets/fx/sequence-v2/skill-batch03.png",
-      "columns": 6,
-      "rows": 4,
-      "frames": 24,
+      "file": "assets/fx/custom/strike28.webp",
+      "frames": 79,
       "mood": "calm",
       "subPalette": "star_astral_jade",
       "palette": {
@@ -154,29 +236,59 @@
         "tone": "#17383B",
         "vignette": "#246669"
       },
-      "env": {
-        "theme": "astral_jade",
-        "tone": "#17383B",
-        "vignette": "#246669",
-        "rim": "#78E3D5",
-        "accent": "#E8FFF9",
-        "intensity": 0.85,
-        "motes": 24,
-        "groundPool": true,
-        "shatterOnUlt": false,
-        "hitStopOnUlt": false
-      },
-      "baseDuration": 2400,
-      "hitTimes": [],
+      "baseDuration": 1310,
+      "hitTimes": [
+        780
+      ],
       "playbackRate": 1,
-      "scope": "targets",
-      "sizeFactor": 0.72,
-      "layer": "both",
-      "blend": "normal",
-      "anchor": {
-        "x": 0.5,
-        "y": 0.72
-      }
+      "timeScale": 1,
+      "choreography": {
+        "kind": "strike28",
+        "gesture": "palms"
+      },
+      "flight": {
+        "releaseMs": 281,
+        "recoverMs": 890,
+        "hitMode": "perTarget",
+        "targetMode": "ally",
+        "support": true,
+        "row": "front",
+        "diagonal": false,
+        "targetCount": 1,
+        "colors": [
+          "#52C7B8",
+          "#E8FFF9"
+        ],
+        "subtitle": "机关手卸下痛晶",
+        "sound": "heal",
+        "tuning": {
+          "chargeMs": 281,
+          "travelMs": 609,
+          "recoveryMs": 420
+        }
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 281
+        },
+        {
+          "id": "hit-01",
+          "at": 780
+        },
+        {
+          "id": "recover-start",
+          "at": 890
+        },
+        {
+          "id": "recover-end",
+          "at": 1310
+        }
+      ]
     },
     {
       "name": "费无恙",
@@ -184,76 +296,8 @@
       "skillName": "压球",
       "variant": "charge",
       "defaultVariant": true,
-      "mode": "keyframes",
+      "mode": "choreography",
       "slug": "xs082-ult-charge",
-      "keyframes": [
-        {
-          "id": "ult-cast",
-          "file": "assets/fx/custom/cast-seal.png",
-          "start": 0,
-          "end": 2050,
-          "anchor": "caster",
-          "layer": "back",
-          "blend": "normal",
-          "scaleFrom": 0.42,
-          "scaleTo": 1.18,
-          "rotFrom": -0.28,
-          "rotTo": 0.34,
-          "alphaIn": 0.18,
-          "alphaOut": 0.28,
-          "alphaPeak": 0.94,
-          "sizeFactor": 1.05,
-          "offsetY": -0.26,
-          "ease": "inOut",
-          "glowColor": "#52C7B8",
-          "glowBlur": 18,
-          "flipForEnemy": false
-        },
-        {
-          "id": "ult-impact",
-          "file": "assets/fx/custom/ult-impact.png",
-          "start": 1190,
-          "end": 3400,
-          "anchor": "flank",
-          "layer": "front",
-          "blend": "normal",
-          "scaleFrom": 0.42,
-          "scaleTo": 0.86,
-          "rotFrom": -0.06,
-          "rotTo": 0.08,
-          "alphaIn": 0.12,
-          "alphaOut": 0.32,
-          "alphaPeak": 0.98,
-          "sizeFactor": 1.05,
-          "offsetY": -0.32,
-          "offsetYFrom": -0.35,
-          "offsetYTo": -0.32,
-          "ease": "punch",
-          "glowColor": "#E8FFF9",
-          "glowBlur": 22,
-          "flipForEnemy": false
-        },
-        {
-          "id": "ult-bloom-echo",
-          "file": "assets/fx/custom/ult-impact.png",
-          "start": 1410,
-          "end": 2876,
-          "anchor": "flank",
-          "layer": "front",
-          "blend": "screen",
-          "scaleFrom": 0.441,
-          "scaleTo": 0.9803999999999999,
-          "rotFrom": 0.04,
-          "rotTo": -0.05,
-          "alphaIn": 0.15,
-          "alphaOut": 0.55,
-          "alphaPeak": 0.52,
-          "sizeFactor": 1.05,
-          "offsetY": -0.32,
-          "ease": "out",
-          "flipForEnemy": false
-        }
-      ],
       "mood": "rage",
       "subPalette": "star_astral_jade",
       "palette": {
@@ -262,29 +306,61 @@
         "tone": "#17383B",
         "vignette": "#246669"
       },
-      "env": {
-        "theme": "astral_jade",
-        "tone": "#17383B",
-        "vignette": "#246669",
-        "rim": "#78E3D5",
-        "accent": "#E8FFF9",
-        "intensity": 1.12,
-        "motes": 38,
-        "groundPool": true,
-        "shatterOnUlt": true,
-        "hitStopOnUlt": true
-      },
-      "baseDuration": 3400,
-      "hitTimes": [],
+      "baseDuration": 1750,
+      "hitTimes": [
+        1120
+      ],
       "playbackRate": 1,
-      "scope": "flank",
-      "sizeFactor": 0.56,
-      "layer": "both",
-      "blend": "normal",
-      "anchor": {
-        "x": 0.5,
-        "y": 0.72
-      }
+      "file": "assets/fx/custom/strike28.webp",
+      "timeScale": 1,
+      "frames": 105,
+      "choreography": {
+        "kind": "strike28",
+        "gesture": "palms"
+      },
+      "flight": {
+        "releaseMs": 470,
+        "recoverMs": 1230,
+        "hitMode": "perTarget",
+        "targetMode": "self",
+        "support": true,
+        "row": "front",
+        "diagonal": false,
+        "targetCount": 1,
+        "colors": [
+          "#52C7B8",
+          "#E8FFF9"
+        ],
+        "subtitle": "压板蓄力，下一行动冲出或直接压缩",
+        "sound": "heal",
+        "tuning": {
+          "chargeMs": 470,
+          "travelMs": 760,
+          "recoveryMs": 520
+        }
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 470
+        },
+        {
+          "id": "hit-01",
+          "at": 1120
+        },
+        {
+          "id": "recover-start",
+          "at": 1230
+        },
+        {
+          "id": "recover-end",
+          "at": 1750
+        }
+      ]
     },
     {
       "name": "费无恙",
@@ -292,12 +368,10 @@
       "skillName": "压球",
       "variant": "release",
       "defaultVariant": false,
-      "mode": "sheet",
+      "mode": "choreography",
       "slug": "xs082-ult-release",
-      "file": "assets/fx/sequence-v2/xs082-skill-2-batch03.png",
-      "columns": 8,
-      "rows": 8,
-      "frames": 64,
+      "file": "assets/fx/custom/strike28.webp",
+      "frames": 77,
       "mood": "rage",
       "subPalette": "star_astral_jade",
       "palette": {
@@ -306,31 +380,59 @@
         "tone": "#17383B",
         "vignette": "#246669"
       },
-      "env": {
-        "theme": "astral_jade",
-        "tone": "#17383B",
-        "vignette": "#246669",
-        "rim": "#78E3D5",
-        "accent": "#E8FFF9",
-        "intensity": 1.12,
-        "motes": 38,
-        "groundPool": true,
-        "shatterOnUlt": true,
-        "hitStopOnUlt": true
-      },
-      "baseDuration": 3400,
+      "baseDuration": 1280,
       "hitTimes": [
         650
       ],
       "playbackRate": 1,
-      "scope": "shared",
-      "sizeFactor": 0.56,
-      "layer": "both",
-      "blend": "normal",
-      "anchor": {
-        "x": 0.5,
-        "y": 0.72
-      }
+      "timeScale": 1,
+      "choreography": {
+        "kind": "strike28",
+        "gesture": "palms"
+      },
+      "flight": {
+        "releaseMs": 273,
+        "recoverMs": 760,
+        "hitMode": "perTarget",
+        "targetMode": "allEnemies",
+        "support": false,
+        "row": "front",
+        "diagonal": false,
+        "targetCount": 6,
+        "colors": [
+          "#52C7B8",
+          "#E8FFF9"
+        ],
+        "subtitle": "压板蓄力，下一行动冲出或直接压缩",
+        "sound": "cast",
+        "tuning": {
+          "chargeMs": 273,
+          "travelMs": 487,
+          "recoveryMs": 520
+        }
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 273
+        },
+        {
+          "id": "hit-01",
+          "at": 650
+        },
+        {
+          "id": "recover-start",
+          "at": 760
+        },
+        {
+          "id": "recover-end",
+          "at": 1280
+        }
+      ]
     },
     {
       "name": "费无恙",
@@ -338,12 +440,10 @@
       "skillName": "压球",
       "variant": "compress",
       "defaultVariant": false,
-      "mode": "sheet",
+      "mode": "choreography",
       "slug": "xs082-ult-compress",
-      "file": "assets/fx/sequence-v2/xs082-skill-2-batch03.png",
-      "columns": 8,
-      "rows": 8,
-      "frames": 64,
+      "file": "assets/fx/custom/strike28.webp",
+      "frames": 123,
       "mood": "rage",
       "subPalette": "star_astral_jade",
       "palette": {
@@ -352,32 +452,59 @@
         "tone": "#17383B",
         "vignette": "#246669"
       },
-      "env": {
-        "theme": "astral_jade",
-        "tone": "#17383B",
-        "vignette": "#246669",
-        "rim": "#78E3D5",
-        "accent": "#E8FFF9",
-        "intensity": 1.12,
-        "motes": 38,
-        "groundPool": true,
-        "shatterOnUlt": true,
-        "hitStopOnUlt": true
-      },
-      "baseDuration": 3400,
+      "baseDuration": 2050,
       "hitTimes": [
-        1850,
-        2650
+        1420
       ],
       "playbackRate": 1,
-      "scope": "shared",
-      "sizeFactor": 0.56,
-      "layer": "both",
-      "blend": "normal",
-      "anchor": {
-        "x": 0.5,
-        "y": 0.72
-      }
+      "timeScale": 1,
+      "choreography": {
+        "kind": "strike28",
+        "gesture": "palms"
+      },
+      "flight": {
+        "releaseMs": 596,
+        "recoverMs": 1530,
+        "hitMode": "perTarget",
+        "targetMode": "allEnemies",
+        "support": false,
+        "row": "front",
+        "diagonal": false,
+        "targetCount": 6,
+        "colors": [
+          "#52C7B8",
+          "#E8FFF9"
+        ],
+        "subtitle": "压板蓄力，下一行动冲出或直接压缩",
+        "sound": "cast",
+        "tuning": {
+          "chargeMs": 596,
+          "travelMs": 934,
+          "recoveryMs": 520
+        }
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 596
+        },
+        {
+          "id": "hit-01",
+          "at": 1420
+        },
+        {
+          "id": "recover-start",
+          "at": 1530
+        },
+        {
+          "id": "recover-end",
+          "at": 2050
+        }
+      ]
     },
     {
       "name": "费无恙",
@@ -385,12 +512,10 @@
       "skillName": "压球",
       "variant": "default",
       "defaultVariant": false,
-      "mode": "sheet",
+      "mode": "choreography",
       "slug": "xs082-ult-default",
-      "file": "assets/fx/sequence-v2/xs082-skill-2-batch03.png",
-      "columns": 8,
-      "rows": 8,
-      "frames": 64,
+      "file": "assets/fx/custom/strike28.webp",
+      "frames": 105,
       "mood": "rage",
       "subPalette": "star_astral_jade",
       "palette": {
@@ -399,31 +524,59 @@
         "tone": "#17383B",
         "vignette": "#246669"
       },
-      "env": {
-        "theme": "astral_jade",
-        "tone": "#17383B",
-        "vignette": "#246669",
-        "rim": "#78E3D5",
-        "accent": "#E8FFF9",
-        "intensity": 1.12,
-        "motes": 38,
-        "groundPool": true,
-        "shatterOnUlt": true,
-        "hitStopOnUlt": true
-      },
-      "baseDuration": 3400,
+      "baseDuration": 1750,
       "hitTimes": [
-        1850
+        1120
       ],
       "playbackRate": 1,
-      "scope": "shared",
-      "sizeFactor": 0.56,
-      "layer": "both",
-      "blend": "normal",
-      "anchor": {
-        "x": 0.5,
-        "y": 0.72
-      }
+      "timeScale": 1,
+      "choreography": {
+        "kind": "strike28",
+        "gesture": "palms"
+      },
+      "flight": {
+        "releaseMs": 470,
+        "recoverMs": 1230,
+        "hitMode": "perTarget",
+        "targetMode": "self",
+        "support": true,
+        "row": "front",
+        "diagonal": false,
+        "targetCount": 1,
+        "colors": [
+          "#52C7B8",
+          "#E8FFF9"
+        ],
+        "subtitle": "压板蓄力，下一行动冲出或直接压缩",
+        "sound": "heal",
+        "tuning": {
+          "chargeMs": 470,
+          "travelMs": 760,
+          "recoveryMs": 520
+        }
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 470
+        },
+        {
+          "id": "hit-01",
+          "at": 1120
+        },
+        {
+          "id": "recover-start",
+          "at": 1230
+        },
+        {
+          "id": "recover-end",
+          "at": 1750
+        }
+      ]
     }
   ]
 }

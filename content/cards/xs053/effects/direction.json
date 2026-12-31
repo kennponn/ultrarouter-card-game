@@ -21,33 +21,109 @@
       "skillKey": "skill",
       "skillName": "潜墙游痕",
       "skillText": "造成 170% 物攻；自身获得 1 层战意，受到伤害 -15% 持续 1 回合。 【霜时重构】潜墙游痕前排厚盾承伤（40%限伤）并减速高血敌人触发「绝对时滞」！",
-      "mood": "calm",
-      "branchTag": "skill-calm",
-      "visualDirection": "潜墙游痕前排厚盾承伤（40%限伤）并减速高血敌人触发绝对时滞",
-      "durationMs": 2440,
+      "ruleTarget": "常规单体",
+      "visualDirection": "屈膝没入墙脚，水脊擦地由下向上托起，砖角落回。",
+      "durationMs": 1037,
       "hitTimes": [
-        1220
+        583
       ],
-      "scope": "targets"
+      "scope": "targets",
+      "actionTrack": {
+        "route": "submerge",
+        "mode": "simultaneous",
+        "targetMode": "enemy",
+        "releaseMs": 224,
+        "recoveryMs": 454,
+        "optionalFollow": false,
+        "contactHeight": 0.31,
+        "reference": "龙焰葬送",
+        "practiceSeed": 2,
+        "practiceTargets": [
+          {
+            "uid": "e0",
+            "damage": 259
+          }
+        ],
+        "events": "按真实 UID 和段号取首触，受阻不绘制。治疗、护盾及状态独立结算，空间同拍去重。"
+      }
     },
     "ultimate": {
       "skillKey": "xs053-skill-2",
       "skillName": "抱背出水",
       "skillText": "造成 240% 物攻；自己本场累计承受直接伤害每达 25% 施放者最大生命，额外 +20% 物攻，最多 +100% 物攻。 【霜时重构】抱背出水重压高血星墙碎盾55%+抽怒冻结，瓦解敌方盾线！",
-      "mood": "rage",
-      "branchTag": "xs053-skill-2-rage",
-      "visualDirection": "抱背出水重压高血星墙碎盾55%+抽怒冻结，瓦解敌方防线",
-      "durationMs": 3520,
+      "ruleTarget": "生命最高敌人",
+      "visualDirection": "低身贴靠，合臂扣腰，借髋将对手提到浪脊。顶点短悬，反拱翻落，肩背触地后浪墙折盖，砖先落、沫后退。",
+      "durationMs": 1654,
       "hitTimes": [
-        1800
+        998
       ],
-      "scope": "shared"
+      "scope": "targets",
+      "actionTrack": {
+        "route": "breaker",
+        "mode": "simultaneous",
+        "targetMode": "enemy",
+        "releaseMs": 284,
+        "recoveryMs": 656,
+        "optionalFollow": false,
+        "contactHeight": 0.07,
+        "reference": "龙焰葬送",
+        "practiceSeed": 2,
+        "practiceTargets": [
+          {
+            "uid": "e0",
+            "damage": 366
+          }
+        ],
+        "events": "按真实 UID 和段号取首触，受阻不绘制。治疗、护盾及状态独立结算，空间同拍去重。"
+      }
+    },
+    "normal": {
+      "skillKey": "normal",
+      "skillName": "汪迎砖·普攻",
+      "skillText": "造成 100% 物攻 物理伤害，获得 30 怒气。",
+      "ruleTarget": "常规单体",
+      "visualDirection": "前脚斜滑，掌缘裹水横推，水齿沿肋下走。",
+      "durationMs": 670,
+      "hitTimes": [
+        366
+      ],
+      "scope": "targets",
+      "actionTrack": {
+        "route": "skate",
+        "mode": "simultaneous",
+        "targetMode": "enemy",
+        "releaseMs": 128,
+        "recoveryMs": 304,
+        "optionalFollow": false,
+        "contactHeight": 0.4,
+        "reference": "龙焰葬送",
+        "practiceSeed": 2,
+        "practiceTargets": [
+          {
+            "uid": "e0",
+            "damage": 152
+          }
+        ],
+        "events": "按真实 UID 和段号取首触，受阻不绘制。治疗、护盾及状态独立结算，空间同拍去重。"
+      }
     }
   },
   "assets": [
     "assets/fx/custom/cast-seal.png",
     "assets/fx/custom/skill-impact.png",
-    "assets/fx/custom/ult-impact.png"
+    "assets/fx/custom/ult-impact.png",
+    "assets/fx/custom/xs06-plate.png",
+    "assets/fx/custom/xs06-figures.png",
+    "assets/fx/custom/xs06-materials.webp"
   ],
-  "status": "in_progress"
+  "status": "review",
+  "visualRevision": "xs06",
+  "palette": [
+    "#062240",
+    "#21cddd",
+    "#ffe3b0"
+  ],
+  "concept": "水墙后抱腰起桥。把汪迎砖怕过船桥的身世写进反向拱桥，砖先崩、浪后塌。",
+  "anchors": "xs06-atlas.json 记录相对脚底的姿态、握点与尖端估计。落物取格零下缘，横向取格一右缘，破口贴地，碎屑以中心为轴。阵位左右镜像。",
+  "avoid": "无光球、几何占位、全屏闪白、假目标和伤害。人物及 UI 前保留负空间。"
 }

@@ -20,12 +20,15 @@ func guildTrainedReviewPlayer(t *testing.T, team []string, level int, band strin
 	t.Helper()
 	require.GreaterOrEqual(t, level, 50)
 	state := highSeasReviewPlayer(t, team, level, level)
-	for _, id := range team {
-		branches := GachaAwakeningBranches(id)
-		require.NotEmpty(t, branches)
-		state.Girls[id].Branch = branches[0].ID
-	}
 	validate := func() {
+		for _, id := range team {
+			card := state.Girls[id]
+			if card.Awakening > 0 {
+				branches := GachaAwakeningBranches(id)
+				require.NotEmpty(t, branches)
+				card.Branch = branches[0].ID
+			}
+		}
 		require.NoError(t, normalizeGachaArtifacts(state))
 		require.NoError(t, migrateGachaEffort(state))
 		require.NoError(t, syncGachaCaptain(state))
@@ -35,7 +38,9 @@ func guildTrainedReviewPlayer(t *testing.T, team []string, level int, band strin
 			card := state.Girls[id]
 			// The fixture includes the trial entitlement needed for its already
 			// acquired awakening; it never invents a higher historical peak.
-			state.Progression.TrialWins[id] = card.Awakening
+			if card.Awakening > 0 {
+				state.Progression.TrialWins[id] = card.Awakening
+			}
 			require.LessOrEqual(t, gachaPeakLevel(card), state.Captain.Level)
 			require.LessOrEqual(t, 30+card.Awakening*10, level)
 		}
@@ -66,12 +71,9 @@ func guildTrainedReviewPlayer(t *testing.T, team []string, level int, band strin
 		effortStage = len(gachaTraining.EffortStages) - 1
 		vigilRank, carryXP, individual, sigilQuality = len(gachaVigil.Ranks), gachaCarry.LevelXP[len(gachaCarry.LevelXP)-1], gachaCultivation.Individual.MaxValue, 3
 	}
-	// Awakening III first unlocks at level 60. Star VIII and later require
-	// that awakening, so a current captain/card level of 50 cannot use them.
-	for stars >= gachaFirstAdvancedStar && 30+gachaCultivation.AdvancedAwakening[stars-gachaFirstAdvancedStar]*10 > level {
-		stars--
-	}
-	awakening := gachaCultivation.AdvancedAwakening[stars-gachaFirstAdvancedStar]
+	// Advanced stars no longer require awakening. For this invested party
+	// choose a legal paid branch using the same gates as the trial.
+	awakening := min(3, (level-30)/10, stars-2)
 	for gearStar > 0 && gachaEquipment.StarCardStars[gearStar-1] > stars {
 		gearStar--
 	}

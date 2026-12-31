@@ -4,49 +4,482 @@
   "entries": [
     {
       "name": "贲泥城",
+      "skillKey": "normal",
+      "skillName": "贲泥城·普攻",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "action",
+      "slug": "xs086-normal-xs06",
+      "palette": {
+        "primary": "#ff8435",
+        "accent": "#ffdf8c",
+        "tone": "#321b29",
+        "vignette": "#321b29"
+      },
+      "baseDuration": 695,
+      "hitTimes": [
+        383
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "layer": "both",
+      "blend": "normal",
+      "sizeFactor": 0.65,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5900000000000001
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 148
+        },
+        {
+          "id": "hit-01",
+          "at": 383
+        },
+        {
+          "id": "recover-start",
+          "at": 473
+        },
+        {
+          "id": "recover-end",
+          "at": 695
+        }
+      ],
+      "reconstructionBatch": "xs-fx-batch06",
+      "sourceFrames": [
+        "assets/fx/custom/xs06-plate.png",
+        "assets/fx/custom/xs06-figures.png"
+      ],
+      "action": {
+        "cardId": "xs086",
+        "style": "quarry",
+        "route": "knock",
+        "normal": true,
+        "ultimate": false,
+        "releaseMs": 148,
+        "hitTimes": [
+          383
+        ],
+        "recoveryMs": 312,
+        "stride": 0.0767,
+        "lift": 0.036,
+        "force": 0.84,
+        "mode": "simultaneous",
+        "sky": false,
+        "sound": "steel",
+        "approach": "step",
+        "motion": {
+          "contact": 0.41,
+          "arc": 0.05,
+          "ink": "#321b29",
+          "shake": false
+        },
+        "direction": "蹬腿扣肘，短拳抵胸，岩粒向前跳。",
+        "materialFile": "assets/fx/custom/xs06-materials.webp",
+        "ink": "#321b29",
+        "poses": {
+          "windup": {
+            "file": "assets/battle/windup.webp",
+            "height": 0.87585,
+            "width": 0.47037,
+            "left": -0.18701,
+            "tip": [
+              0.17304,
+              -0.33108
+            ],
+            "sole": [
+              -0.14105,
+              -0.00541
+            ],
+            "grip": [
+              0.12966,
+              -0.51516
+            ]
+          },
+          "strike": {
+            "file": "assets/battle/strike.webp",
+            "height": 0.96383,
+            "width": 0.42254,
+            "left": -0.18824,
+            "tip": [
+              0.12279,
+              -0.82465
+            ],
+            "sole": [
+              -0.12951,
+              -0.00595
+            ],
+            "grip": [
+              0.09576,
+              -0.5672
+            ]
+          },
+          "follow": {
+            "file": "assets/battle/follow.webp",
+            "height": 0.67774,
+            "width": 0.39326,
+            "left": -0.17984,
+            "tip": [
+              0.19378,
+              -0.30991
+            ],
+            "sole": [
+              0.17737,
+              -0.00418
+            ],
+            "grip": [
+              0.14937,
+              -0.32793
+            ]
+          }
+        },
+        "cells": [
+          [
+            1,
+            1,
+            330,
+            382
+          ],
+          [
+            385,
+            1,
+            382,
+            245
+          ],
+          [
+            1,
+            385,
+            382,
+            210
+          ],
+          [
+            385,
+            385,
+            306,
+            382
+          ]
+        ],
+        "edges": [
+          [
+            0.3485,
+            0.9738,
+            0.9697,
+            0.7199
+          ],
+          [
+            0.7565,
+            0.9592,
+            0.9738,
+            0.4653
+          ],
+          [
+            0.2984,
+            0.9524,
+            0.9738,
+            0.9095
+          ],
+          [
+            0.2827,
+            0.9712,
+            0.9641,
+            0.4058
+          ]
+        ],
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 148
+          },
+          {
+            "id": "hit-01",
+            "at": 383
+          },
+          {
+            "id": "recover-start",
+            "at": 473
+          },
+          {
+            "id": "recover-end",
+            "at": 695
+          }
+        ]
+      },
+      "flight": {
+        "motif": "quarry",
+        "colors": [
+          "#ff8435",
+          "#ffdf8c"
+        ],
+        "hitMode": "simultaneous",
+        "releaseMs": 148,
+        "recoverMs": 473,
+        "targetMode": "enemy",
+        "row": null,
+        "diagonal": false,
+        "targetCount": 1,
+        "support": false,
+        "subtitle": "蹬腿扣肘，短拳抵胸，岩粒向前跳。",
+        "tuning": {
+          "chargeMs": 148,
+          "travelMs": 325,
+          "recoveryMs": 222,
+          "scale": 1,
+          "shake": 0,
+          "flash": 0,
+          "cutin": false,
+          "particleScale": 0.78
+        }
+      }
+    },
+    {
+      "name": "贲泥城",
       "skillKey": "skill",
       "skillName": "量重",
       "variant": "default",
       "defaultVariant": true,
-      "mode": "sheet",
-      "slug": "xs086-skill-default",
-      "file": "assets/fx/sequence-v2/skill-batch17.png",
-      "columns": 6,
-      "rows": 4,
-      "frames": 24,
-      "mood": "calm",
-      "subPalette": "r6_earth_mud_citadel",
+      "mode": "action",
+      "slug": "xs086-skill-xs06",
       "palette": {
-        "primary": "#C48E4B",
-        "accent": "#FFE8B0",
-        "tone": "#261C12",
-        "vignette": "#523B22"
+        "primary": "#ff8435",
+        "accent": "#ffdf8c",
+        "tone": "#321b29",
+        "vignette": "#321b29"
       },
-      "env": {
-        "theme": "chrono_sand",
-        "tone": "#261C12",
-        "vignette": "#523B22",
-        "rim": "#E0B075",
-        "accent": "#FFE8B0",
-        "intensity": 0.85,
-        "motes": 24,
-        "groundPool": true,
-        "shatterOnUlt": false,
-        "hitStopOnUlt": false
-      },
-      "baseDuration": 2440,
+      "baseDuration": 1108,
       "hitTimes": [
-        1220
+        595
       ],
       "playbackRate": 1,
       "scope": "targets",
-      "sizeFactor": 0.72,
       "layer": "both",
       "blend": "normal",
+      "sizeFactor": 0.91,
       "anchor": {
         "x": 0.5,
-        "y": 0.72
-      }
+        "y": 0.6799999999999999
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 242
+        },
+        {
+          "id": "hit-01",
+          "at": 595
+        },
+        {
+          "id": "recover-start",
+          "at": 685
+        },
+        {
+          "id": "recover-end",
+          "at": 1108
+        }
+      ],
+      "reconstructionBatch": "xs-fx-batch06",
+      "sourceFrames": [
+        "assets/fx/custom/xs06-plate.png",
+        "assets/fx/custom/xs06-figures.png"
+      ],
+      "action": {
+        "cardId": "xs086",
+        "style": "quarry",
+        "route": "weigh",
+        "normal": false,
+        "ultimate": false,
+        "releaseMs": 242,
+        "hitTimes": [
+          595
+        ],
+        "recoveryMs": 513,
+        "stride": 0.118,
+        "lift": 0.036,
+        "force": 1,
+        "mode": "simultaneous",
+        "sky": false,
+        "sound": "rock",
+        "approach": "step",
+        "motion": {
+          "contact": 0.32,
+          "arc": -0.32,
+          "ink": "#321b29",
+          "shake": false
+        },
+        "direction": "抽肩沉腰，用上勾试重，劈开的岩片翻出暗面。",
+        "materialFile": "assets/fx/custom/xs06-materials.webp",
+        "ink": "#321b29",
+        "poses": {
+          "windup": {
+            "file": "assets/battle/windup.webp",
+            "height": 0.87585,
+            "width": 0.47037,
+            "left": -0.18701,
+            "tip": [
+              0.17304,
+              -0.33108
+            ],
+            "sole": [
+              -0.14105,
+              -0.00541
+            ],
+            "grip": [
+              0.12966,
+              -0.51516
+            ]
+          },
+          "strike": {
+            "file": "assets/battle/strike.webp",
+            "height": 0.96383,
+            "width": 0.42254,
+            "left": -0.18824,
+            "tip": [
+              0.12279,
+              -0.82465
+            ],
+            "sole": [
+              -0.12951,
+              -0.00595
+            ],
+            "grip": [
+              0.09576,
+              -0.5672
+            ]
+          },
+          "follow": {
+            "file": "assets/battle/follow.webp",
+            "height": 0.67774,
+            "width": 0.39326,
+            "left": -0.17984,
+            "tip": [
+              0.19378,
+              -0.30991
+            ],
+            "sole": [
+              0.17737,
+              -0.00418
+            ],
+            "grip": [
+              0.14937,
+              -0.32793
+            ]
+          }
+        },
+        "cells": [
+          [
+            1,
+            1,
+            330,
+            382
+          ],
+          [
+            385,
+            1,
+            382,
+            245
+          ],
+          [
+            1,
+            385,
+            382,
+            210
+          ],
+          [
+            385,
+            385,
+            306,
+            382
+          ]
+        ],
+        "edges": [
+          [
+            0.3485,
+            0.9738,
+            0.9697,
+            0.7199
+          ],
+          [
+            0.7565,
+            0.9592,
+            0.9738,
+            0.4653
+          ],
+          [
+            0.2984,
+            0.9524,
+            0.9738,
+            0.9095
+          ],
+          [
+            0.2827,
+            0.9712,
+            0.9641,
+            0.4058
+          ]
+        ],
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 242
+          },
+          {
+            "id": "hit-01",
+            "at": 595
+          },
+          {
+            "id": "recover-start",
+            "at": 685
+          },
+          {
+            "id": "recover-end",
+            "at": 1108
+          }
+        ]
+      },
+      "flight": {
+        "motif": "quarry",
+        "colors": [
+          "#ff8435",
+          "#ffdf8c"
+        ],
+        "hitMode": "simultaneous",
+        "releaseMs": 242,
+        "recoverMs": 685,
+        "targetMode": "enemy",
+        "row": null,
+        "diagonal": false,
+        "targetCount": 1,
+        "support": false,
+        "subtitle": "抽肩沉腰，用上勾试重，劈开的岩片翻出暗面。",
+        "tuning": {
+          "chargeMs": 242,
+          "travelMs": 443,
+          "recoveryMs": 423,
+          "scale": 1,
+          "shake": 0,
+          "flash": 0,
+          "cutin": false,
+          "particleScale": 0.78
+        }
+      },
+      "legacyFile": "assets/fx/sequence-v2/skill-batch17.png"
     },
     {
       "name": "贲泥城",
@@ -54,45 +487,239 @@
       "skillName": "还山拳",
       "variant": "default",
       "defaultVariant": true,
-      "mode": "sheet",
-      "slug": "xs086-ult-default",
-      "file": "assets/fx/sequence-v2/xs086-skill-2-batch17.png",
-      "columns": 8,
-      "rows": 8,
-      "frames": 64,
-      "mood": "rage",
-      "subPalette": "r6_earth_mud_citadel",
+      "mode": "action",
+      "slug": "xs086-ultimate-xs06",
       "palette": {
-        "primary": "#C48E4B",
-        "accent": "#FFE8B0",
-        "tone": "#261C12",
-        "vignette": "#523B22"
+        "primary": "#ff8435",
+        "accent": "#ffdf8c",
+        "tone": "#321b29",
+        "vignette": "#321b29"
       },
-      "env": {
-        "theme": "chrono_sand",
-        "tone": "#261C12",
-        "vignette": "#523B22",
-        "rim": "#E0B075",
-        "accent": "#FFE8B0",
-        "intensity": 1.12,
-        "motes": 38,
-        "groundPool": true,
-        "shatterOnUlt": true,
-        "hitStopOnUlt": true
-      },
-      "baseDuration": 3520,
+      "baseDuration": 1627,
       "hitTimes": [
-        1800
+        935
       ],
       "playbackRate": 1,
-      "scope": "shared",
-      "sizeFactor": 0.58,
+      "scope": "targets",
       "layer": "both",
       "blend": "normal",
+      "sizeFactor": 1.14,
       "anchor": {
         "x": 0.5,
-        "y": 0.72
-      }
+        "y": 0.885
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 305
+        },
+        {
+          "id": "hit-01",
+          "at": 935
+        },
+        {
+          "id": "recover-start",
+          "at": 1025
+        },
+        {
+          "id": "recover-end",
+          "at": 1627
+        }
+      ],
+      "reconstructionBatch": "xs-fx-batch06",
+      "sourceFrames": [
+        "assets/fx/custom/xs06-plate.png",
+        "assets/fx/custom/xs06-figures.png"
+      ],
+      "action": {
+        "cardId": "xs086",
+        "style": "quarry",
+        "route": "mountain",
+        "normal": false,
+        "ultimate": true,
+        "releaseMs": 305,
+        "hitTimes": [
+          935
+        ],
+        "recoveryMs": 692,
+        "stride": 0.118,
+        "lift": 0.036,
+        "force": 1.43,
+        "mode": "simultaneous",
+        "sky": true,
+        "sound": "rock",
+        "approach": "cast",
+        "motion": {
+          "contact": 0.115,
+          "arc": 0,
+          "ink": "#321b29",
+          "shake": true
+        },
+        "direction": "脚底承重，沉肘引拳，整座山化作一只石拳从画外落下。拳面压地、短弹，金红裂口延迟照亮翻起的黑岩。",
+        "materialFile": "assets/fx/custom/xs06-materials.webp",
+        "ink": "#321b29",
+        "poses": {
+          "windup": {
+            "file": "assets/battle/windup.webp",
+            "height": 0.87585,
+            "width": 0.47037,
+            "left": -0.18701,
+            "tip": [
+              0.17304,
+              -0.33108
+            ],
+            "sole": [
+              -0.14105,
+              -0.00541
+            ],
+            "grip": [
+              0.12966,
+              -0.51516
+            ]
+          },
+          "strike": {
+            "file": "assets/battle/strike.webp",
+            "height": 0.96383,
+            "width": 0.42254,
+            "left": -0.18824,
+            "tip": [
+              0.12279,
+              -0.82465
+            ],
+            "sole": [
+              -0.12951,
+              -0.00595
+            ],
+            "grip": [
+              0.09576,
+              -0.5672
+            ]
+          },
+          "follow": {
+            "file": "assets/battle/follow.webp",
+            "height": 0.67774,
+            "width": 0.39326,
+            "left": -0.17984,
+            "tip": [
+              0.19378,
+              -0.30991
+            ],
+            "sole": [
+              0.17737,
+              -0.00418
+            ],
+            "grip": [
+              0.14937,
+              -0.32793
+            ]
+          }
+        },
+        "cells": [
+          [
+            1,
+            1,
+            330,
+            382
+          ],
+          [
+            385,
+            1,
+            382,
+            245
+          ],
+          [
+            1,
+            385,
+            382,
+            210
+          ],
+          [
+            385,
+            385,
+            306,
+            382
+          ]
+        ],
+        "edges": [
+          [
+            0.3485,
+            0.9738,
+            0.9697,
+            0.7199
+          ],
+          [
+            0.7565,
+            0.9592,
+            0.9738,
+            0.4653
+          ],
+          [
+            0.2984,
+            0.9524,
+            0.9738,
+            0.9095
+          ],
+          [
+            0.2827,
+            0.9712,
+            0.9641,
+            0.4058
+          ]
+        ],
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 305
+          },
+          {
+            "id": "hit-01",
+            "at": 935
+          },
+          {
+            "id": "recover-start",
+            "at": 1025
+          },
+          {
+            "id": "recover-end",
+            "at": 1627
+          }
+        ]
+      },
+      "flight": {
+        "motif": "quarry",
+        "colors": [
+          "#ff8435",
+          "#ffdf8c"
+        ],
+        "hitMode": "simultaneous",
+        "releaseMs": 305,
+        "recoverMs": 1025,
+        "targetMode": "enemy",
+        "row": null,
+        "diagonal": false,
+        "targetCount": 1,
+        "support": false,
+        "subtitle": "脚底承重，沉肘引拳，整座山化作一只石拳从画外落下。拳面压地、短弹，金红裂口延迟照亮翻起的黑岩。",
+        "tuning": {
+          "chargeMs": 305,
+          "travelMs": 720,
+          "recoveryMs": 602,
+          "scale": 1,
+          "shake": 0,
+          "flash": 0,
+          "cutin": false,
+          "particleScale": 0.78
+        }
+      },
+      "legacyFile": "assets/fx/sequence-v2/xs086-skill-2-batch17.png"
     }
   ]
 }

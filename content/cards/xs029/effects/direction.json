@@ -22,12 +22,70 @@
       "skillText": "260% 物攻；自身 +1 战意；目标 +1 层回响。",
       "mood": "fury",
       "branchTag": "skill-fury",
-      "visualDirection": "双层错拍古铜声浪环在目标周身骤然震荡，金色音纹叠起回响涟漪",
-      "durationMs": 2610,
+      "visualDirection": "屈膝托起铜槌，贴身扣地，岩缝回亮",
+      "durationMs": 1550,
       "hitTimes": [
-        1362
+        732
       ],
-      "scope": "targets"
+      "scope": "targets",
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 250
+        },
+        {
+          "id": "hit-01",
+          "at": 732
+        },
+        {
+          "id": "recover-end",
+          "at": 1550
+        }
+      ],
+      "baseDuration": 1550,
+      "mechanicResult": "260% 物攻；自身 +1 战意；目标 +1 层回响。",
+      "visualMaterial": "mallet",
+      "palette": {
+        "primary": "#D5A667",
+        "accent": "#FFF2C5",
+        "highlight": "#FFF2C5"
+      },
+      "forbidden": [
+        "character",
+        "enemy",
+        "battlefield",
+        "floor scene",
+        "text",
+        "numbers",
+        "logo",
+        "watermark",
+        "opaque background",
+        "border",
+        "grid lines"
+      ],
+      "sourceFrames": [
+        "assets/fx/custom/recon02-subject.png",
+        "assets/fx/custom/recon03-detail.png",
+        "assets/fx/custom/recon04-materials.webp",
+        "assets/fx/custom/recon04-ready.webp",
+        "assets/fx/custom/recon04-strike.webp"
+      ],
+      "choreography": {
+        "revision": 3,
+        "kind": "mallet",
+        "design": "屈膝托起铜槌，贴身扣地，岩缝回亮",
+        "support": false,
+        "detailFile": "assets/fx/custom/recon03-detail.png",
+        "materialFile": "assets/fx/custom/recon04-materials.webp",
+        "poses": {
+          "ready": "assets/fx/custom/recon04-ready.webp",
+          "strike": "assets/fx/custom/recon04-strike.webp"
+        }
+      }
     },
     "ultimate": {
       "skillKey": "xs029-skill-2",
@@ -35,18 +93,195 @@
       "skillText": "320% 物攻。消耗全部战意，每层 +25%；主目标眩晕概率 50%，每层 +5%，上限 75%。引爆主目标回响，每层追 25%。",
       "mood": "rage",
       "branchTag": "xs029-skill-2-rage",
-      "visualDirection": "五道铜金钟纹沉入大地，半透明古铜巨钟虚影拔地而起五圈声浪轰然炸裂",
-      "durationMs": 3700,
+      "visualDirection": "一柄重槌从画外加速入场，双手接柄，铜沿压地后沿列掀起五道岩脊，碎石二次弹落",
+      "durationMs": 2240,
       "hitTimes": [
-        2029
+        1129
       ],
-      "scope": "shared"
+      "scope": "shared",
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 300
+        },
+        {
+          "id": "hit-01",
+          "at": 1129
+        },
+        {
+          "id": "recover-end",
+          "at": 2240
+        }
+      ],
+      "baseDuration": 2240,
+      "mechanicResult": "320% 物攻。消耗全部战意，每层 +25%；主目标眩晕概率 50%，每层 +5%，上限 75%。引爆主目标回响，每层追 25%。",
+      "visualMaterial": "mallet",
+      "palette": {
+        "primary": "#D5A667",
+        "accent": "#FFF2C5",
+        "highlight": "#FFF2C5"
+      },
+      "forbidden": [
+        "character",
+        "enemy",
+        "battlefield",
+        "floor scene",
+        "text",
+        "numbers",
+        "logo",
+        "watermark",
+        "opaque background",
+        "border",
+        "grid lines"
+      ],
+      "sourceFrames": [
+        "assets/fx/custom/recon02-subject.png",
+        "assets/fx/custom/recon02-ultimate.png",
+        "assets/fx/custom/recon03-detail.png",
+        "assets/fx/custom/recon04-materials.webp",
+        "assets/fx/custom/recon04-ready.webp",
+        "assets/fx/custom/recon04-strike.webp"
+      ],
+      "choreography": {
+        "revision": 3,
+        "kind": "mallet",
+        "design": "一柄重槌从画外加速入场，双手接柄，铜沿压地后沿列掀起五道岩脊，碎石二次弹落",
+        "support": false,
+        "detailFile": "assets/fx/custom/recon03-detail.png",
+        "materialFile": "assets/fx/custom/recon04-materials.webp",
+        "poses": {
+          "ready": "assets/fx/custom/recon04-ready.webp",
+          "strike": "assets/fx/custom/recon04-strike.webp"
+        }
+      }
     }
   },
   "assets": [
     "assets/fx/custom/cast-seal.png",
     "assets/fx/custom/skill-impact.png",
-    "assets/fx/custom/ult-impact.png"
+    "assets/fx/custom/skill-recon01-cast.png",
+    "assets/fx/custom/skill-recon01-impact.png",
+    "assets/fx/custom/skill-recon01.gif",
+    "assets/fx/custom/ult-impact.png",
+    "assets/fx/custom/ult-recon01-cast.png",
+    "assets/fx/custom/ult-recon01-impact.png",
+    "assets/fx/custom/xs029-skill-2-recon01.gif",
+    "assets/fx/sequence-v2/skill-recon01.png",
+    "assets/fx/sequence-v2/xs029-skill-2-recon01.png",
+    "assets/fx/custom/recon02-subject.png",
+    "assets/fx/custom/recon03-detail.png",
+    "assets/fx/custom/recon02-ultimate.png",
+    "assets/fx/custom/recon04-materials.webp",
+    "assets/fx/custom/recon04-ready.webp",
+    "assets/fx/custom/recon04-strike.webp"
   ],
-  "status": "in_progress"
+  "status": "review",
+  "reconstructionBatch": "xs-fx-batch01-recon02",
+  "selectionGroup": "重点演出",
+  "selectionReason": "复核铜槌的握点、槌头与同列五道岩脊。",
+  "batchStatus": "review",
+  "prohibitedElements": [
+    "character",
+    "enemy",
+    "battlefield",
+    "floor scene",
+    "text",
+    "numbers",
+    "logo",
+    "watermark",
+    "opaque background",
+    "border",
+    "grid lines"
+  ],
+  "visualSpec": {
+    "material": "carved bronze bell resonance",
+    "primary": "#D5A667",
+    "accent": "#FFF2C5",
+    "highlight": "#FFF2C5",
+    "environmentTheme": "bronze bell chamber",
+    "transparentMargin": "minimum 10% on all sides",
+    "centerClearance": "keep caster and combat UI readable"
+  },
+  "reuseNote": "沿用第二版主材质、兼容标识和初版回放。第三版增加独立透明部件，按实际目标分别绘制角色前后景。",
+  "mechanicBreakdown": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "回槌",
+      "targetType": "常规单体",
+      "result": "260% 物攻；自身 +1 战意；目标 +1 层回响。",
+      "hitEvents": [
+        {
+          "id": "hit-01",
+          "at": 732,
+          "visualPeak": "屈膝托起铜槌，贴身扣地，岩缝回亮"
+        }
+      ],
+      "statusResult": "战意与回响看战报状态，岩脊不额外结算。",
+      "hitMode": "perTarget"
+    },
+    "ultimate": {
+      "skillKey": "xs029-skill-2",
+      "skillName": "五圈鼓地",
+      "targetType": "敌方一列",
+      "result": "320% 物攻。消耗全部战意，每层 +25%；主目标眩晕概率 50%，每层 +5%，上限 75%。引爆主目标回响，每层追 25%。",
+      "hitEvents": [
+        {
+          "id": "hit-01",
+          "at": 1129,
+          "visualPeak": "一柄重槌从画外加速入场，双手接柄，铜沿压地后沿列掀起五道岩脊，碎石二次弹落"
+        }
+      ],
+      "statusResult": "眩晕与回响追加取决于主目标和战意，五道铜纹共用一次落点。",
+      "hitMode": "perTarget"
+    }
+  },
+  "runtimeLayer": "both",
+  "visualRevision": 3,
+  "visualDesign": "屈膝托起铜槌，贴身扣地，岩缝回亮。一柄重槌从画外加速入场，双手接柄，铜沿压地后沿列掀起五道岩脊，碎石二次弹落。",
+  "forbiddenMainComposition": [
+    "统一圆环主体",
+    "圆环整体飞到目标",
+    "同一图案换色替代动作",
+    "修改战斗数值"
+  ],
+  "recon05": {
+    "motions": [
+      {
+        "skillKey": "normal",
+        "variant": "default",
+        "releaseMs": 210,
+        "hitTimes": [
+          610
+        ],
+        "baseDuration": 1220,
+        "direction": "短抬槌，槌面压地"
+      },
+      {
+        "skillKey": "skill",
+        "variant": "default",
+        "releaseMs": 250,
+        "hitTimes": [
+          732
+        ],
+        "baseDuration": 1550,
+        "direction": "屈膝托起铜槌，贴身扣地，岩缝回亮"
+      },
+      {
+        "skillKey": "xs029-skill-2",
+        "variant": "default",
+        "releaseMs": 300,
+        "hitTimes": [
+          1129
+        ],
+        "baseDuration": 2240,
+        "direction": "一柄重槌从画外加速入场，双手接柄，铜沿压地后沿列掀起五道岩脊，碎石二次弹落"
+      }
+    ],
+    "resources": "复用本卡第二版主体、第三版细节与第四版材质及双姿态。",
+    "timing": "按实际 UID 和段次接触，拦截不画实击。收势并入回位，不改变战斗结算。"
+  }
 }

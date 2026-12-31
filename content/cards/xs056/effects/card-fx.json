@@ -94,5 +94,167 @@
         "y": 0.72
       }
     }
-  ]
+  ],
+  "batch09": {
+    "mode": "fxReview=09",
+    "script": "fx/batch09-action.js",
+    "art": {
+      "cells": [
+        [
+          6,
+          6,
+          274,
+          347
+        ],
+        [
+          390,
+          6,
+          372,
+          169
+        ],
+        [
+          774,
+          6,
+          372,
+          190
+        ],
+        [
+          6,
+          390,
+          289,
+          293
+        ],
+        [
+          390,
+          390,
+          372,
+          248
+        ],
+        [
+          774,
+          390,
+          372,
+          251
+        ],
+        [
+          6,
+          774,
+          372,
+          327
+        ]
+      ],
+      "tip": [
+        0.979927,
+        0.805476
+      ],
+      "materialFile": "assets/fx/custom/xs09-atlas.webp",
+      "poses": {
+        "windup": {
+          "file": "assets/fx/custom/xs09-windup.webp",
+          "width": 0.492075,
+          "height": 0.994717,
+          "left": -0.305268,
+          "tip": [
+            0.149072,
+            -0.378868
+          ],
+          "grip": [
+            0.099072,
+            -0.358868
+          ]
+        },
+        "strike": {
+          "file": "assets/fx/custom/xs09-strike.webp",
+          "width": 0.582642,
+          "height": 1.04,
+          "left": -0.358702,
+          "tip": [
+            0.162053,
+            -0.806038
+          ],
+          "grip": [
+            0.112053,
+            -0.786038
+          ]
+        },
+        "follow": {
+          "file": "assets/fx/custom/xs09-follow.webp",
+          "width": 0.537358,
+          "height": 1.023396,
+          "left": -0.340408,
+          "tip": [
+            0.127517,
+            -0.656604
+          ],
+          "grip": [
+            0.077517,
+            -0.636604
+          ]
+        }
+      },
+      "idle": "assets/fx/custom/xs09-idle.webp"
+    },
+    "actions": [
+      {
+        "key": "normal",
+        "skillName": "宁饼炉·普攻",
+        "route": "crumb",
+        "style": "xs056",
+        "direction": "旋出硬饼，盾沿先抵住对手，碎屑再沿切线飞开。",
+        "releaseMs": 142,
+        "hitTimes": [
+          394
+        ],
+        "optionalFollow": false,
+        "baseDuration": 720,
+        "materialFile": "assets/fx/custom/xs09-atlas.webp",
+        "target": "enemy",
+        "diagonal": false,
+        "statusOnly": false,
+        "support": false,
+        "rule": "one p100",
+        "label": "常规单体"
+      },
+      {
+        "key": "skill",
+        "skillName": "硬饼请席",
+        "route": "march",
+        "style": "xs056",
+        "direction": "饼兵随踏步弹起，第二次落脚齐撞前排。",
+        "releaseMs": 258,
+        "hitTimes": [
+          664
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1142,
+        "materialFile": "assets/fx/custom/xs09-atlas.webp",
+        "target": "row",
+        "diagonal": false,
+        "statusOnly": false,
+        "support": false,
+        "rule": "front p165 brace",
+        "label": "侧翼召唤"
+      },
+      {
+        "key": "xs056-skill-2",
+        "skillName": "两席合围",
+        "route": "encircle",
+        "style": "xs056",
+        "direction": "两席分列，盾兵从两翼同时合拢，焦壳受压迸出星砂。",
+        "releaseMs": 372,
+        "hitTimes": [
+          1018
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1712,
+        "materialFile": "assets/fx/custom/xs09-atlas.webp",
+        "target": "allEnemies",
+        "diagonal": false,
+        "statusOnly": false,
+        "support": false,
+        "rule": "all p190 armor strip",
+        "label": "敌方前排"
+      }
+    ]
+  }
 }

@@ -4,6 +4,7 @@ import (
 	_ "embed"
 	"errors"
 	"fmt"
+	"reflect"
 	"slices"
 	"strconv"
 	"strings"
@@ -289,24 +290,31 @@ func towerReward(rank, floor int) map[string]int {
 	return nil
 }
 func settleGachaTower(tx *gorm.DB, now time.Time) error {
+	_, err := settleGachaTowerThrough(tx, now)
+	return err
+}
+
+// Return the boundary actually locked. Another instance may have already
+// advanced the daily rankings while this request was simulating or waiting.
+func settleGachaTowerThrough(tx *gorm.DB, now time.Time) (int64, error) {
 	boundary := gachaLadderBoundary(now, 0)
 	gate, err := lockGachaCompetition(tx, "tower", boundary)
 	if err != nil {
-		return err
+		return 0, err
 	}
 	for next := time.UnixMilli(gate.Through).In(gameZone).AddDate(0, 0, 1); !next.After(boundary); next = next.AddDate(0, 0, 1) {
 		var entries []GachaTowerEntry
 		if err := tx.Where("cleared > ?", 0).Order("cleared DESC, reached_at ASC, user_id ASC").Find(&entries).Error; err != nil {
-			return err
+			return 0, err
 		}
 		for i, entry := range entries {
 			if err := queueGachaCompetitionMail(tx, entry.UserID, "tower:"+gachaDay(next.Add(-time.Millisecond)), "试炼之塔每日排名", i+1, towerReward(i+1, entry.Cleared), next); err != nil {
-				return err
+				return 0, err
 			}
 		}
 		gate.Through = next.UnixMilli()
 	}
-	return tx.Model(gate).Update("through", gate.Through).Error
+	return gate.Through, tx.Model(gate).Update("through", gate.Through).Error
 }
 func validateGachaTowerIntent(in GachaActionIntent) error {
 	if in.GirlID != nil || in.Materials != nil || in.Config != nil || in.OpponentID != nil || in.QueueID != nil || in.RoomID != nil || in.StakeE != nil || in.Enabled != nil || in.Choice == nil || in.Count == nil {
@@ -369,6 +377,77 @@ func awardTowerChests(s *GachaGameState, through int, out *GachaActionResult, no
 	}
 	return nil
 }
+
+// Prepare on a disposable read snapshot and re-derive under the commit lock.
+// A failed simulation never persists a new route, locked party or defeat.
+func prepareTowerFight(s *GachaGameState, in GachaActionIntent, now time.Time) error {
+	if err := syncGachaTower(s, now); err != nil {
+		return err
+	}
+	t := s.Tower
+	if *in.Choice != strconv.Itoa(t.Round) {
+		return ErrGachaTower
+	}
+	if t.Failed || t.Cleared >= 500 || *in.Count != t.Cleared+1 || t.DesignVersion != gachaTowerDesign.Version || in.ItemID == nil {
+		return ErrGachaTower
+	}
+	if err := towerRouteChoice(t, *in.ItemID); err != nil {
+		return err
+	}
+	if t.Locked == nil {
+		ids := gachaModeSquad(s, "tower")
+		if in.Squad != nil {
+			ids = *in.Squad
+		}
+		if len(ids) != 6 {
+			return ErrGachaTeam
+		}
+		if err := validateGachaTeamMembers(s, ids); err != nil {
+			return err
+		}
+		copy := *s
+		copy.Squad = slices.Clone(ids)
+		snapshot := adventureDefense(&copy)
+		raw, err := common.Marshal(snapshot)
+		if err != nil {
+			return err
+		}
+		t.Locked = &GachaAdventureDefense{}
+		if err := common.Unmarshal(raw, t.Locked); err != nil {
+			return err
+		}
+	} else if in.Squad != nil && !slices.Equal(*in.Squad, t.Locked.Squad) {
+		return ErrGachaTeam
+	}
+	t.SweepAvailable = false
+	return nil
+}
+
+func settleTowerFight(s *GachaGameState, in GachaActionIntent, out *GachaActionResult, now time.Time, report *GachaBattleReport) error {
+	t := s.Tower
+	t.LastBattleID = in.RequestID
+	if report.Win {
+		t.Cleared++
+		if t.Cleared%50 == 0 {
+			t.Path = nil
+		}
+		t.Best = max(t.Best, t.Cleared)
+		t.ReachedAt = now.UnixMilli()
+		if err := grantGachaIssuedResources(s, map[string]int{"trial_coin": towerCoin(t.Cleared)}, out, now); err != nil {
+			return err
+		}
+		// Round rewards belong to the battle receipt, independent of lifetime claims.
+		if err := awardTowerChests(s, t.Cleared, out, now); err != nil {
+			return err
+		}
+	} else {
+		t.Failed = true
+		out.Drops = append(out.Drops, "本轮挑战已结束，重置后可重新挑战")
+	}
+	out.ActivityBattle = &GachaActivityBattle{Name: towerStage(*in.Count).Name, Mode: "tower", Report: report, Drops: slices.Clone(out.Drops)}
+	return nil
+}
+
 func applyTowerState(s *GachaGameState, in GachaActionIntent, out *GachaActionResult, now time.Time) error {
 	if err := syncGachaTower(s, now); err != nil {
 		return err
@@ -426,63 +505,6 @@ func applyTowerState(s *GachaGameState, in GachaActionIntent, out *GachaActionRe
 		t.Path = slices.Clone(t.SweepPath[:needed])
 		t.SweepAvailable = false
 		t.ReachedAt = now.UnixMilli()
-	case "tower_fight":
-		if t.Failed || t.Cleared >= 500 || *in.Count != t.Cleared+1 || t.DesignVersion != gachaTowerDesign.Version || in.ItemID == nil {
-			return ErrGachaTower
-		}
-		if err := towerRouteChoice(t, *in.ItemID); err != nil {
-			return err
-		}
-		if t.Locked == nil {
-			ids := s.Squad
-			if in.Squad != nil {
-				ids = *in.Squad
-			}
-			if len(ids) != 6 {
-				return ErrGachaTeam
-			}
-			if err := validateGachaTeamMembers(s, ids); err != nil {
-				return err
-			}
-			copy := *s
-			copy.Squad = slices.Clone(ids)
-			snapshot := adventureDefense(&copy)
-			raw, err := common.Marshal(snapshot)
-			if err != nil {
-				return err
-			}
-			t.Locked = &GachaAdventureDefense{}
-			if err := common.Unmarshal(raw, t.Locked); err != nil {
-				return err
-			}
-		} else if in.Squad != nil && !slices.Equal(*in.Squad, t.Locked.Squad) {
-			return ErrGachaTeam
-		}
-		t.SweepAvailable = false
-		report, err := simulateTowerRuntime(t)
-		if err != nil {
-			return err
-		}
-		t.LastBattleID = in.RequestID
-		if report.Win {
-			t.Cleared++
-			if t.Cleared%50 == 0 {
-				t.Path = nil
-			}
-			t.Best = max(t.Best, t.Cleared)
-			t.ReachedAt = now.UnixMilli()
-			if err := grantGachaIssuedResources(s, map[string]int{"trial_coin": towerCoin(t.Cleared)}, out, now); err != nil {
-				return err
-			}
-			// Round rewards belong to the battle receipt, independent of lifetime claims.
-			if err := awardTowerChests(s, t.Cleared, out, now); err != nil {
-				return err
-			}
-		} else {
-			t.Failed = true
-			out.Drops = append(out.Drops, "本轮挑战已结束，重置后可重新挑战")
-		}
-		out.ActivityBattle = &GachaActivityBattle{Name: towerStage(*in.Count).Name, Mode: "tower", Report: report, Drops: slices.Clone(out.Drops)}
 	case "tower_chest":
 		if *in.Count < 5 || *in.Count > t.Cleared || *in.Count%5 != 0 || t.Chests[*in.Count] {
 			return ErrGachaTower
@@ -534,17 +556,67 @@ func applyTowerState(s *GachaGameState, in GachaActionIntent, out *GachaActionRe
 	return nil
 }
 func applyGachaTowerAction(userID int, in GachaActionIntent, now time.Time) (*GachaActionResult, error) {
+	return runTowerAction(userID, in, now, simulateTowerRuntime)
+}
+
+func runTowerAction(userID int, in GachaActionIntent, now time.Time, simulate func(*GachaTowerState) (*GachaBattleReport, error)) (*GachaActionResult, error) {
+	started := time.Now()
 	in.RequestID = strings.ToLower(in.RequestID)
 	hash, err := gachaIntentHash(in)
 	if err != nil {
 		return nil, err
 	}
-	out := &GachaActionResult{}
+	var snapshot *GachaTowerState
+	var revision int64
+	var report *GachaBattleReport
+	if in.Action == "tower_fight" {
+		player, s, _, missing, err := loadGachaPlayerReadOnly(DB, userID, now)
+		if err != nil {
+			return nil, err
+		}
+		if missing {
+			return nil, ErrGachaTeam
+		}
+		// A replay must still work after the win advanced the floor or the
+		// player reset the run. Recheck under the lock for concurrent submits.
+		receipt := &GachaActionResult{}
+		if replay, err := gachaReplayResult(DB, userID, in.RequestID, hash, receipt); err != nil {
+			return nil, err
+		} else if replay {
+			return receipt, nil
+		}
+		if err := checkGachaAccess(s, in); err != nil {
+			return nil, err
+		}
+		if err := requireGachaRunIdle(DB, userID, now); err != nil {
+			return nil, err
+		}
+		if err := prepareTowerFight(s, in, now); err != nil {
+			return nil, err
+		}
+		revision, snapshot = player.Revision, s.Tower
+		// No player or competition lock is held here. Transaction retries
+		// below reuse this report, including its original server-selected seed.
+		report, err = simulate(snapshot)
+		if err != nil {
+			return nil, err
+		}
+		if !report.validBattleResult(6, 1, 1, 30) || len(report.Waves[0]) != 6 {
+			return nil, invalidBattleReport("tower")
+		}
+	}
+	var out *GachaActionResult
 	err = gachaTransaction(func(tx *gorm.DB) error {
-		if err := settleGachaTower(tx, now); err != nil {
+		out = &GachaActionResult{}
+		commitNow := now
+		if snapshot != nil {
+			commitNow = now.Add(time.Since(started))
+		}
+		through, err := settleGachaTowerThrough(tx, commitNow)
+		if err != nil {
 			return err
 		}
-		player, s, err := loadGachaPlayer(tx, userID, now)
+		player, s, rawRevision, err := loadGachaPlayerForUpdateWithRawRevision(tx, userID, commitNow)
 		if err != nil {
 			return err
 		}
@@ -554,12 +626,26 @@ func applyGachaTowerAction(userID int, in GachaActionIntent, now time.Time) (*Ga
 		if err := checkGachaAccess(s, in); err != nil {
 			return err
 		}
-		if in.Action == "tower_fight" {
-			if err := requireGachaRunIdle(tx, userID, now); err != nil {
+		if snapshot != nil {
+			commitNow = now.Add(time.Since(started))
+			if revision != rawRevision || gachaDay(now) != gachaDay(commitNow) || gachaWeekKey(now) != gachaWeekKey(commitNow) ||
+				through != gachaLadderBoundary(now, 0).UnixMilli() {
+				return ErrGachaTower
+			}
+			if err := requireGachaRunIdle(tx, userID, commitNow); err != nil {
 				return err
 			}
-		}
-		if err := applyTowerState(s, in, out, now); err != nil {
+			if err := prepareTowerFight(s, in, commitNow); err != nil {
+				return err
+			}
+			if s.Tower.Blessing != snapshot.Blessing || !slices.Equal(s.Tower.Path, snapshot.Path) || !reflect.DeepEqual(s.Tower.Locked, snapshot.Locked) {
+				return ErrGachaTower
+			}
+			// Preserve the acceptance time for same-floor ranking ties.
+			if err := settleTowerFight(s, in, out, now, report); err != nil {
+				return err
+			}
+		} else if err := applyTowerState(s, in, out, commitNow); err != nil {
 			return err
 		}
 		var user User
@@ -570,11 +656,11 @@ func applyGachaTowerAction(userID int, in GachaActionIntent, now time.Time) (*Ga
 		if err := tx.Clauses(clause.OnConflict{Columns: []clause.Column{{Name: "user_id"}}, DoUpdates: clause.AssignmentColumns([]string{"name", "cleared", "reached_at"})}).Create(&entry).Error; err != nil {
 			return err
 		}
-		if err := storeGachaPlayer(tx, player, s, now); err != nil {
+		if err := storeGachaPlayer(tx, player, s, commitNow); err != nil {
 			return err
 		}
 		out.Save, out.Revision = s, player.Revision
-		return recordGachaAction(tx, userID, in.RequestID, hash, out, now)
+		return recordGachaAction(tx, userID, in.RequestID, hash, out, commitNow)
 	})
 	if err != nil {
 		return nil, err

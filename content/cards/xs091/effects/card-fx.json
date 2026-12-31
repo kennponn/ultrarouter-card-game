@@ -8,45 +8,205 @@
       "skillName": "半帘雾",
       "variant": "default",
       "defaultVariant": true,
-      "mode": "sheet",
-      "slug": "xs091-skill-default",
-      "file": "assets/fx/sequence-v2/skill-batch14.png",
-      "columns": 6,
-      "rows": 4,
-      "frames": 24,
-      "mood": "calm",
-      "subPalette": "r6_plant_mist_fang",
+      "mode": "action",
+      "slug": "xs091-skill-xs03",
       "palette": {
-        "primary": "#66C95E",
-        "accent": "#D9FFA8",
-        "tone": "#152B15",
-        "vignette": "#2A5728"
+        "primary": "#a4e63f",
+        "accent": "#ff88ab",
+        "tone": "#092729",
+        "vignette": "#092729"
       },
-      "env": {
-        "theme": "abyss",
-        "tone": "#152B15",
-        "vignette": "#2A5728",
-        "rim": "#94E88C",
-        "accent": "#D9FFA8",
-        "intensity": 0.85,
-        "motes": 24,
-        "groundPool": true,
-        "shatterOnUlt": false,
-        "hitStopOnUlt": false
-      },
-      "baseDuration": 2440,
+      "baseDuration": 1103,
       "hitTimes": [
-        1220
+        563
       ],
       "playbackRate": 1,
       "scope": "targets",
-      "sizeFactor": 0.72,
       "layer": "both",
       "blend": "normal",
+      "sizeFactor": 0.87,
       "anchor": {
         "x": 0.5,
-        "y": 0.72
-      }
+        "y": 0.5
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 237
+        },
+        {
+          "id": "hit-01",
+          "at": 563
+        },
+        {
+          "id": "recover-start",
+          "at": 653
+        },
+        {
+          "id": "recover-end",
+          "at": 1103
+        }
+      ],
+      "reconstructionBatch": "xs-fx-batch03",
+      "sourceFrames": [
+        "assets/fx/custom/xs03-plate.png",
+        "assets/fx/custom/xs03-figures.png"
+      ],
+      "action": {
+        "cardId": "xs091",
+        "style": "orchid",
+        "route": "veil",
+        "normal": false,
+        "ultimate": false,
+        "releaseMs": 237,
+        "hitTimes": [
+          563
+        ],
+        "recoveryMs": 540,
+        "stride": 0.098,
+        "lift": 0.072,
+        "force": 0.74,
+        "mode": "simultaneous",
+        "direction": "袖底铺开低雾，前排各自破出一枚毒牙，孢子下坠",
+        "materialFile": "assets/fx/custom/xs03-materials.webp",
+        "ink": "#092729",
+        "poses": {
+          "windup": {
+            "file": "assets/battle/windup.webp",
+            "height": 0.87498,
+            "width": 0.68339,
+            "left": -0.30918,
+            "tip": [
+              0.26603,
+              -0.3397
+            ]
+          },
+          "strike": {
+            "file": "assets/battle/strike.webp",
+            "height": 0.9639,
+            "width": 0.67151,
+            "left": -0.31555,
+            "tip": [
+              0.3061,
+              -0.6935
+            ]
+          },
+          "follow": {
+            "file": "assets/battle/follow.webp",
+            "height": 0.92752,
+            "width": 0.67505,
+            "left": -0.31416,
+            "tip": [
+              0.2893,
+              -0.57902
+            ]
+          }
+        },
+        "cells": [
+          [
+            7,
+            7,
+            370,
+            239
+          ],
+          [
+            391,
+            7,
+            346,
+            370
+          ],
+          [
+            7,
+            391,
+            370,
+            260
+          ],
+          [
+            391,
+            391,
+            370,
+            350
+          ]
+        ],
+        "edges": [
+          [
+            0.2865,
+            0.9833,
+            0.9892,
+            0.5063
+          ],
+          [
+            0.9798,
+            0.9892,
+            0.9884,
+            0.9054
+          ],
+          [
+            0.3027,
+            0.9846,
+            0.9838,
+            0.6154
+          ],
+          [
+            0.0162,
+            0.9857,
+            0.9892,
+            0.08
+          ]
+        ],
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 237
+          },
+          {
+            "id": "hit-01",
+            "at": 563
+          },
+          {
+            "id": "recover-start",
+            "at": 653
+          },
+          {
+            "id": "recover-end",
+            "at": 1103
+          }
+        ]
+      },
+      "flight": {
+        "motif": "orchid",
+        "colors": [
+          "#a4e63f",
+          "#ff88ab"
+        ],
+        "hitMode": "simultaneous",
+        "releaseMs": 237,
+        "recoverMs": 653,
+        "targetMode": "row",
+        "row": "front",
+        "diagonal": false,
+        "support": false,
+        "subtitle": "袖底铺开低雾，前排各自破出一枚毒牙，孢子下坠",
+        "tuning": {
+          "chargeMs": 237,
+          "travelMs": 416,
+          "recoveryMs": 450,
+          "scale": 1,
+          "shake": 0,
+          "flash": 0.12,
+          "cutin": false,
+          "particleScale": 0.78
+        }
+      },
+      "legacyFile": "assets/fx/sequence-v2/skill-batch14.png"
     },
     {
       "name": "田雾牙",
@@ -54,44 +214,409 @@
       "skillName": "掀背开场",
       "variant": "default",
       "defaultVariant": true,
-      "mode": "sheet",
-      "slug": "xs091-ult-default",
-      "file": "assets/fx/sequence-v2/xs091-skill-2-batch14.png",
-      "columns": 8,
-      "rows": 8,
-      "frames": 64,
-      "mood": "rage",
-      "subPalette": "r6_plant_mist_fang",
+      "mode": "action",
+      "slug": "xs091-ultimate-xs03",
       "palette": {
-        "primary": "#66C95E",
-        "accent": "#D9FFA8",
-        "tone": "#152B15",
-        "vignette": "#2A5728"
+        "primary": "#a4e63f",
+        "accent": "#ff88ab",
+        "tone": "#092729",
+        "vignette": "#092729"
       },
-      "env": {
-        "theme": "abyss",
-        "tone": "#152B15",
-        "vignette": "#2A5728",
-        "rim": "#94E88C",
-        "accent": "#D9FFA8",
-        "intensity": 1.12,
-        "motes": 38,
-        "groundPool": true,
-        "shatterOnUlt": true,
-        "hitStopOnUlt": true
-      },
-      "baseDuration": 3520,
+      "baseDuration": 1490,
       "hitTimes": [
-        1800
+        805
       ],
       "playbackRate": 1,
-      "scope": "shared",
-      "sizeFactor": 0.58,
+      "scope": "targets",
       "layer": "both",
       "blend": "normal",
+      "sizeFactor": 1,
       "anchor": {
         "x": 0.5,
-        "y": 0.72
+        "y": 0.5
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 361
+        },
+        {
+          "id": "hit-01",
+          "at": 805
+        },
+        {
+          "id": "recover-start",
+          "at": 895
+        },
+        {
+          "id": "recover-end",
+          "at": 1490
+        }
+      ],
+      "reconstructionBatch": "xs-fx-batch03",
+      "sourceFrames": [
+        "assets/fx/custom/xs03-plate.png",
+        "assets/fx/custom/xs03-figures.png"
+      ],
+      "action": {
+        "cardId": "xs091",
+        "style": "orchid",
+        "route": "bloom",
+        "normal": false,
+        "ultimate": true,
+        "releaseMs": 361,
+        "hitTimes": [
+          805
+        ],
+        "recoveryMs": 685,
+        "stride": 0.14,
+        "lift": 0.095,
+        "force": 1.03,
+        "mode": "simultaneous",
+        "direction": "兰苞背光打开，刺种高低抛出，目标脚下雾幕向两侧揭开",
+        "materialFile": "assets/fx/custom/xs03-materials.webp",
+        "ink": "#092729",
+        "poses": {
+          "windup": {
+            "file": "assets/battle/windup.webp",
+            "height": 0.87498,
+            "width": 0.68339,
+            "left": -0.30918,
+            "tip": [
+              0.26603,
+              -0.3397
+            ]
+          },
+          "strike": {
+            "file": "assets/battle/strike.webp",
+            "height": 0.9639,
+            "width": 0.67151,
+            "left": -0.31555,
+            "tip": [
+              0.3061,
+              -0.6935
+            ]
+          },
+          "follow": {
+            "file": "assets/battle/follow.webp",
+            "height": 0.92752,
+            "width": 0.67505,
+            "left": -0.31416,
+            "tip": [
+              0.2893,
+              -0.57902
+            ]
+          }
+        },
+        "cells": [
+          [
+            7,
+            7,
+            370,
+            239
+          ],
+          [
+            391,
+            7,
+            346,
+            370
+          ],
+          [
+            7,
+            391,
+            370,
+            260
+          ],
+          [
+            391,
+            391,
+            370,
+            350
+          ]
+        ],
+        "edges": [
+          [
+            0.2865,
+            0.9833,
+            0.9892,
+            0.5063
+          ],
+          [
+            0.9798,
+            0.9892,
+            0.9884,
+            0.9054
+          ],
+          [
+            0.3027,
+            0.9846,
+            0.9838,
+            0.6154
+          ],
+          [
+            0.0162,
+            0.9857,
+            0.9892,
+            0.08
+          ]
+        ],
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 361
+          },
+          {
+            "id": "hit-01",
+            "at": 805
+          },
+          {
+            "id": "recover-start",
+            "at": 895
+          },
+          {
+            "id": "recover-end",
+            "at": 1490
+          }
+        ]
+      },
+      "flight": {
+        "motif": "orchid",
+        "colors": [
+          "#a4e63f",
+          "#ff88ab"
+        ],
+        "hitMode": "simultaneous",
+        "releaseMs": 361,
+        "recoverMs": 895,
+        "targetMode": "allEnemies",
+        "row": null,
+        "diagonal": false,
+        "support": false,
+        "subtitle": "兰苞背光打开，刺种高低抛出，目标脚下雾幕向两侧揭开",
+        "tuning": {
+          "chargeMs": 361,
+          "travelMs": 534,
+          "recoveryMs": 595,
+          "scale": 1,
+          "shake": 0,
+          "flash": 0.12,
+          "cutin": false,
+          "particleScale": 0.78
+        }
+      },
+      "legacyFile": "assets/fx/sequence-v2/xs091-skill-2-batch14.png"
+    },
+    {
+      "name": "田雾牙",
+      "skillKey": "normal",
+      "skillName": "田雾牙·普攻",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "action",
+      "slug": "xs091-normal-xs03",
+      "palette": {
+        "primary": "#a4e63f",
+        "accent": "#ff88ab",
+        "tone": "#092729",
+        "vignette": "#092729"
+      },
+      "baseDuration": 787,
+      "hitTimes": [
+        403
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "layer": "both",
+      "blend": "normal",
+      "sizeFactor": 0.64,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 170
+        },
+        {
+          "id": "hit-01",
+          "at": 403
+        },
+        {
+          "id": "recover-start",
+          "at": 493
+        },
+        {
+          "id": "recover-end",
+          "at": 787
+        }
+      ],
+      "reconstructionBatch": "xs-fx-batch03",
+      "sourceFrames": [
+        "assets/fx/custom/xs03-plate.png",
+        "assets/fx/custom/xs03-figures.png"
+      ],
+      "action": {
+        "cardId": "xs091",
+        "style": "orchid",
+        "route": "bite",
+        "normal": true,
+        "ultimate": false,
+        "releaseMs": 170,
+        "hitTimes": [
+          403
+        ],
+        "recoveryMs": 384,
+        "stride": 0.052,
+        "lift": 0.04,
+        "force": 0.42,
+        "mode": "simultaneous",
+        "direction": "压身近刺，毒牙向上挑起，窄缝甩出一粒刺种",
+        "materialFile": "assets/fx/custom/xs03-materials.webp",
+        "ink": "#092729",
+        "poses": {
+          "windup": {
+            "file": "assets/battle/windup.webp",
+            "height": 0.87498,
+            "width": 0.68339,
+            "left": -0.30918,
+            "tip": [
+              0.26603,
+              -0.3397
+            ]
+          },
+          "strike": {
+            "file": "assets/battle/strike.webp",
+            "height": 0.9639,
+            "width": 0.67151,
+            "left": -0.31555,
+            "tip": [
+              0.3061,
+              -0.6935
+            ]
+          },
+          "follow": {
+            "file": "assets/battle/follow.webp",
+            "height": 0.92752,
+            "width": 0.67505,
+            "left": -0.31416,
+            "tip": [
+              0.2893,
+              -0.57902
+            ]
+          }
+        },
+        "cells": [
+          [
+            7,
+            7,
+            370,
+            239
+          ],
+          [
+            391,
+            7,
+            346,
+            370
+          ],
+          [
+            7,
+            391,
+            370,
+            260
+          ],
+          [
+            391,
+            391,
+            370,
+            350
+          ]
+        ],
+        "edges": [
+          [
+            0.2865,
+            0.9833,
+            0.9892,
+            0.5063
+          ],
+          [
+            0.9798,
+            0.9892,
+            0.9884,
+            0.9054
+          ],
+          [
+            0.3027,
+            0.9846,
+            0.9838,
+            0.6154
+          ],
+          [
+            0.0162,
+            0.9857,
+            0.9892,
+            0.08
+          ]
+        ],
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 170
+          },
+          {
+            "id": "hit-01",
+            "at": 403
+          },
+          {
+            "id": "recover-start",
+            "at": 493
+          },
+          {
+            "id": "recover-end",
+            "at": 787
+          }
+        ]
+      },
+      "flight": {
+        "motif": "orchid",
+        "colors": [
+          "#a4e63f",
+          "#ff88ab"
+        ],
+        "hitMode": "simultaneous",
+        "releaseMs": 170,
+        "recoverMs": 493,
+        "targetMode": "enemy",
+        "row": null,
+        "diagonal": false,
+        "support": false,
+        "subtitle": "压身近刺，毒牙向上挑起，窄缝甩出一粒刺种",
+        "tuning": {
+          "chargeMs": 170,
+          "travelMs": 323,
+          "recoveryMs": 294,
+          "scale": 1,
+          "shake": 0,
+          "flash": 0.12,
+          "cutin": false,
+          "particleScale": 0.78
+        }
       }
     }
   ]

@@ -94,5 +94,165 @@
         "y": 0.72
       }
     }
-  ]
+  ],
+  "batch12": {
+    "mode": "fxReview=12",
+    "script": "fx/batch12-action.js",
+    "art": {
+      "cells": [
+        [
+          6,
+          6,
+          372,
+          335
+        ],
+        [
+          390,
+          6,
+          372,
+          279
+        ],
+        [
+          774,
+          6,
+          372,
+          352
+        ],
+        [
+          6,
+          390,
+          372,
+          334
+        ],
+        [
+          390,
+          390,
+          372,
+          253
+        ],
+        [
+          774,
+          390,
+          372,
+          312
+        ],
+        [
+          6,
+          774,
+          372,
+          369
+        ]
+      ],
+      "poses": {
+        "windup": {
+          "file": "assets/fx/custom/xs12-windup.webp",
+          "width": 0.454508,
+          "height": 1.018057,
+          "left": -0.252364,
+          "tip": [
+            0.133866,
+            -0.812204
+          ],
+          "grip": [
+            0.083866,
+            -0.792204
+          ]
+        },
+        "strike": {
+          "file": "assets/fx/custom/xs12-strike.webp",
+          "width": 0.795899,
+          "height": 0.996657,
+          "left": -0.627078,
+          "tip": [
+            0.116847,
+            -0.519729
+          ],
+          "grip": [
+            0.066847,
+            -0.499729
+          ]
+        },
+        "follow": {
+          "file": "assets/fx/custom/xs12-follow.webp",
+          "width": 0.409669,
+          "height": 1.018057,
+          "left": -0.255054,
+          "tip": [
+            0.133214,
+            -0.409669
+          ],
+          "grip": [
+            0.083214,
+            -0.389669
+          ]
+        }
+      },
+      "idle": "assets/fx/custom/xs12-idle.webp",
+      "tip": [
+        0.99328,
+        0.555224
+      ],
+      "materialFile": "assets/fx/custom/xs12-atlas.webp"
+    },
+    "actions": [
+      {
+        "key": "normal",
+        "skillName": "路眉初·普攻",
+        "route": "creaseCut",
+        "style": "xs180",
+        "direction": "拇指推过折缝，纸刺扁侧换面，擦过腕前。",
+        "releaseMs": 134,
+        "hitTimes": [
+          372
+        ],
+        "optionalFollow": false,
+        "baseDuration": 684,
+        "materialFile": "assets/fx/custom/xs12-atlas.webp",
+        "target": "enemy",
+        "statusOnly": false,
+        "support": false,
+        "rule": "one m100",
+        "label": "常规单体"
+      },
+      {
+        "key": "skill",
+        "skillName": "立纸",
+        "route": "screen",
+        "style": "xs180",
+        "direction": "纸屏从窄边翻成阔面，迎面推向前排，褶痕吃力合拢，盾值按战报生效。",
+        "releaseMs": 266,
+        "hitTimes": [
+          678
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1156,
+        "materialFile": "assets/fx/custom/xs12-atlas.webp",
+        "target": "row",
+        "row": "front",
+        "statusOnly": false,
+        "support": false,
+        "rule": "front p165 shield115",
+        "label": "与本人构成对角的一格友方位置"
+      },
+      {
+        "key": "xs180-skill-2",
+        "skillName": "对角",
+        "route": "diagonal",
+        "style": "xs180",
+        "direction": "窗扇自对角撕开，纸燕先升后俯，沿折痕斜裁同列。毒露滞在空中，纸尖穿过后才坠下。",
+        "releaseMs": 362,
+        "hitTimes": [
+          987
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1668,
+        "materialFile": "assets/fx/custom/xs12-atlas.webp",
+        "target": "column",
+        "statusOnly": false,
+        "support": false,
+        "rule": "col p215 poison2 strip",
+        "label": "旧壁与另一处可见的己方对角格"
+      }
+    ]
+  }
 }

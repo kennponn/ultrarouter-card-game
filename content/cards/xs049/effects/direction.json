@@ -23,11 +23,13 @@
       "mood": "normal",
       "branchTag": "skill-normal",
       "visualDirection": "深靛星穹在目标脚下展开重力星盘，琥珀金星轨收束重压敌列，陨砂沿星纹向心坍缩",
-      "durationMs": 2500,
+      "durationMs": 1300,
       "hitTimes": [
-        1250
+        770
       ],
-      "scope": "targets"
+      "scope": "column",
+      "baseDuration": 1300,
+      "storyboard": "横锤牵索压住一列"
     },
     "ultimate": {
       "skillKey": "xs049-skill-2",
@@ -44,9 +46,8 @@
     }
   },
   "assets": [
-    "assets/fx/custom/cast-seal.png",
-    "assets/fx/custom/skill-impact.png",
-    "assets/fx/custom/ult-impact.png"
+    "assets/fx/custom/strike28.webp",
+    "assets/fx/custom/strike28-parts.png"
   ],
-  "status": "in_progress"
+  "status": "review"
 }

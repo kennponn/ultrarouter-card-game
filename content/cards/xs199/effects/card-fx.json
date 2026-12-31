@@ -94,5 +94,164 @@
         "y": 0.72
       }
     }
-  ]
+  ],
+  "batch14": {
+    "mode": "fxReview=14",
+    "script": "fx/batch14-action.js",
+    "art": {
+      "cells": [
+        [
+          6,
+          6,
+          372,
+          221
+        ],
+        [
+          390,
+          6,
+          372,
+          366
+        ],
+        [
+          774,
+          6,
+          362,
+          372
+        ],
+        [
+          6,
+          390,
+          372,
+          339
+        ],
+        [
+          390,
+          390,
+          372,
+          354
+        ],
+        [
+          774,
+          390,
+          346,
+          372
+        ],
+        [
+          6,
+          774,
+          372,
+          338
+        ]
+      ],
+      "poses": {
+        "windup": {
+          "file": "assets/fx/custom/xs14-windup.webp",
+          "width": 0.551308,
+          "height": 1,
+          "left": -0.34495,
+          "tip": [
+            0.145996,
+            -0.331992
+          ],
+          "grip": [
+            0.095996,
+            -0.311992
+          ]
+        },
+        "strike": {
+          "file": "assets/fx/custom/xs14-strike.webp",
+          "width": 0.649899,
+          "height": 1.002012,
+          "left": -0.355473,
+          "tip": [
+            0.141509,
+            -0.334004
+          ],
+          "grip": [
+            0.091509,
+            -0.314004
+          ]
+        },
+        "follow": {
+          "file": "assets/fx/custom/xs14-follow.webp",
+          "width": 0.55332,
+          "height": 1.002012,
+          "left": -0.346781,
+          "tip": [
+            0.150201,
+            -0.334004
+          ],
+          "grip": [
+            0.100201,
+            -0.314004
+          ]
+        }
+      },
+      "idle": "assets/fx/custom/xs14-idle.webp",
+      "tip": [
+        0.990591,
+        0.635747
+      ],
+      "materialFile": "assets/fx/custom/xs14-atlas.webp"
+    },
+    "actions": [
+      {
+        "key": "normal",
+        "skillName": "祝厌胜·普攻",
+        "route": "slip",
+        "style": "xs199",
+        "direction": "指间短签翻过一面，朱绳划出弧光。",
+        "releaseMs": 136,
+        "hitTimes": [
+          385
+        ],
+        "optionalFollow": false,
+        "baseDuration": 701,
+        "materialFile": "assets/fx/custom/xs14-atlas.webp",
+        "target": "enemy",
+        "statusOnly": false,
+        "support": false,
+        "rule": "常规单体",
+        "label": "常规单体"
+      },
+      {
+        "key": "skill",
+        "skillName": "落三更",
+        "route": "watch",
+        "style": "xs199",
+        "direction": "更签先向上抛，翻到暗面才陡然下坠，一圈更火停在签尾。",
+        "releaseMs": 254,
+        "hitTimes": [
+          708
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1199,
+        "materialFile": "assets/fx/custom/xs14-atlas.webp",
+        "target": "enemy",
+        "statusOnly": false,
+        "support": false,
+        "rule": "敌方1人",
+        "label": "敌方1人"
+      },
+      {
+        "key": "xs199-skill-2",
+        "skillName": "提前收签",
+        "route": "midnight",
+        "style": "xs199",
+        "direction": "更楼悬在夜雾里，两檐的朱灯依次熄灭。黑签倒悬，金掌向中间一合，檐下只余焚尽的纸灰。",
+        "releaseMs": 433,
+        "hitTimes": [
+          1172
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1985,
+        "materialFile": "assets/fx/custom/xs14-atlas.webp",
+        "target": "enemy",
+        "statusOnly": false,
+        "support": false,
+        "rule": "带本人咒期的1名敌人",
+        "label": "带本人咒期的1名敌人"
+      }
+    ]
+  }
 }

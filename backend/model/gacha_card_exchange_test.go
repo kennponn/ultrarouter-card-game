@@ -11,6 +11,33 @@ import (
 	"github.com/stretchr/testify/require"
 )
 
+func TestGachaSummonDuplicateUnlockCost(t *testing.T) {
+	for _, rarity := range []string{"B", "A", "R", "S", "SR", "SSR"} {
+		t.Run(rarity, func(t *testing.T) {
+			girl, err := pickGachaSourceGirlWithCommon(rarity, "summon", "", nil, func(int) (int, error) { return 0, nil })
+			require.NoError(t, err)
+			own := &GachaOwnedGirl{Shards: 7}
+			state := &GachaGameState{Girls: map[string]*GachaOwnedGirl{girl.ID: own}}
+			first, err := grantGachaWholeCard(state, girl, "summon")
+			require.NoError(t, err)
+			require.True(t, first.IsNew)
+			require.Equal(t, 7, own.Shards)
+			need := gachaCatalog.Rarity[rarity].ShardToUnlock
+			for i := 1; i <= 2; i++ {
+				dup, err := grantGachaWholeCard(state, girl, "summon")
+				require.NoError(t, err)
+				require.Equal(t, GachaPullResult{GirlID: girl.ID, Dup: true, Shards: need}, dup)
+				require.Equal(t, 7+i*need, own.Shards)
+				require.Zero(t, own.Copies)
+			}
+			own.Shards = gachaMaxResource - need + 1
+			_, err = grantGachaWholeCard(state, girl, "summon")
+			require.ErrorIs(t, err, ErrGachaCapacity)
+			require.Equal(t, gachaMaxResource-need+1, own.Shards)
+		})
+	}
+}
+
 func TestGoldSummonEveryPercentAndCandidate(t *testing.T) {
 	counts := map[string]int{}
 	for roll := range 100 {
@@ -265,9 +292,10 @@ func TestGachaCardRebirthRefundsConsumedBooksAndSkillPoints(t *testing.T) {
 
 func TestGachaCardRebirthConvertsOldGoldBeforeNewSpending(t *testing.T) {
 	state, id := newGachaState(time.Now()), "c01"
-	state.CardInvestmentEdition = 1
+	// Only edition 2 recorded payments in units of 1/10,000 gold.
+	state.CardInvestmentEdition = 2
 	own := state.Girls[id]
-	own.Investment = &GachaCardInvestment{Paid: map[string]int{"gold": 500_000_000, "field_notes": 2}}
+	own.Investment = &GachaCardInvestment{Paid: map[string]int{"gold": 5_000_000, "field_notes": 2}}
 	gold, books := state.Gold, state.Mats["field_notes"]
 	require.NoError(t, initializeGachaInvestments(state))
 	require.Equal(t, gachaInvestmentEdition, state.CardInvestmentEdition)

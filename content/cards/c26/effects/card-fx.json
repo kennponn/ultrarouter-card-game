@@ -1,0 +1,31 @@
+{
+  "cardId": "c26",
+  "entries": [],
+  "review22": {
+    "palette": [
+      "#23c9e2",
+      "#ffe296",
+      "#14254d"
+    ],
+    "pull": 0.116,
+    "tilt": -0.119,
+    "normal": {
+      "route": "silk",
+      "sourceType": "hand",
+      "releaseMs": 222,
+      "hitMs": 532,
+      "recoveryMs": 528,
+      "contact": 0.48,
+      "direction": "腕先走，绡带垂成软弧。铃坠赶过绸尖敲响，绸尾顺原路回抽。"
+    },
+    "skill": {
+      "route": "dance",
+      "sourceType": "ground",
+      "releaseMs": 895,
+      "hitMs": 2150,
+      "recoveryMs": 1640,
+      "contact": 0.19,
+      "direction": "一脚踏停，水榭灯影被踩弯。披帛低垂，铃落声起，鞋边的水扇齐展，余绸越过足踝向上回旋。"
+    }
+  }
+}

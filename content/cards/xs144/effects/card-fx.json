@@ -94,5 +94,164 @@
         "y": 0.72
       }
     }
-  ]
+  ],
+  "batch12": {
+    "mode": "fxReview=12",
+    "script": "fx/batch12-action.js",
+    "art": {
+      "cells": [
+        [
+          6,
+          6,
+          372,
+          248
+        ],
+        [
+          390,
+          6,
+          372,
+          303
+        ],
+        [
+          774,
+          6,
+          372,
+          271
+        ],
+        [
+          6,
+          390,
+          372,
+          340
+        ],
+        [
+          390,
+          390,
+          372,
+          263
+        ],
+        [
+          774,
+          390,
+          372,
+          299
+        ],
+        [
+          6,
+          774,
+          372,
+          297
+        ]
+      ],
+      "poses": {
+        "windup": {
+          "file": "assets/fx/custom/xs12-windup.webp",
+          "width": 0.466515,
+          "height": 1.015,
+          "left": -0.214111,
+          "tip": [
+            0.216985,
+            -0.612238
+          ],
+          "grip": [
+            0.166985,
+            -0.592238
+          ]
+        },
+        "strike": {
+          "file": "assets/fx/custom/xs12-strike.webp",
+          "width": 0.615274,
+          "height": 0.991725,
+          "left": -0.297841,
+          "tip": [
+            0.273918,
+            -0.72659
+          ],
+          "grip": [
+            0.223918,
+            -0.70659
+          ]
+        },
+        "follow": {
+          "file": "assets/fx/custom/xs12-follow.webp",
+          "width": 0.380499,
+          "height": 1.015,
+          "left": -0.202717,
+          "tip": [
+            0.144387,
+            -0.342044
+          ],
+          "grip": [
+            0.094387,
+            -0.322044
+          ]
+        }
+      },
+      "idle": "assets/fx/custom/xs12-idle.webp",
+      "tip": [
+        0.990591,
+        0.227823
+      ],
+      "materialFile": "assets/fx/custom/xs12-atlas.webp"
+    },
+    "actions": [
+      {
+        "key": "normal",
+        "skillName": "杜团·普攻",
+        "route": "grain",
+        "style": "xs144",
+        "direction": "捻起一粒带芒的谷子，弹过碗沿。",
+        "releaseMs": 147,
+        "hitTimes": [
+          399
+        ],
+        "optionalFollow": false,
+        "baseDuration": 748,
+        "materialFile": "assets/fx/custom/xs12-atlas.webp",
+        "target": "enemy",
+        "statusOnly": false,
+        "support": false,
+        "rule": "one m100",
+        "label": "常规单体"
+      },
+      {
+        "key": "skill",
+        "skillName": "配袖",
+        "route": "sleeve",
+        "style": "xs144",
+        "direction": "双袖从腰侧展开，纱面随手腕抬升，向上拂去同伴身边的尘埃。",
+        "releaseMs": 284,
+        "hitTimes": [
+          704
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1216,
+        "materialFile": "assets/fx/custom/xs12-atlas.webp",
+        "target": "team",
+        "statusOnly": false,
+        "support": true,
+        "rule": "team shield120 cleanse",
+        "label": "队仓内两枚相容遗痕"
+      },
+      {
+        "key": "xs144-skill-2",
+        "skillName": "起衣",
+        "route": "harvest",
+        "style": "xs144",
+        "direction": "披帛从两翼铺到稻浪上，碗沿托住六处暖光，稻穗承重弯腰，再从脚边依次起伏。",
+        "releaseMs": 404,
+        "hitTimes": [
+          1061
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1834,
+        "materialFile": "assets/fx/custom/xs12-atlas.webp",
+        "target": "team",
+        "statusOnly": false,
+        "support": true,
+        "rule": "team heal165 shield130 inspire",
+        "label": "所选旧车道的空侧位"
+      }
+    ]
+  }
 }

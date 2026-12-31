@@ -8,45 +8,205 @@
       "skillName": "冲肘问墙",
       "variant": "default",
       "defaultVariant": true,
-      "mode": "sheet",
-      "slug": "xs061-skill-default",
-      "file": "assets/fx/sequence-v2/skill-batch17.png",
-      "columns": 6,
-      "rows": 4,
-      "frames": 24,
-      "mood": "fury",
-      "subPalette": "r6_earth_mountain_elbow",
+      "mode": "action",
+      "slug": "xs061-skill-xs03",
       "palette": {
-        "primary": "#D99A4E",
-        "accent": "#FFF0B8",
-        "tone": "#2B1E12",
-        "vignette": "#5E4022"
+        "primary": "#ff983b",
+        "accent": "#82e6d7",
+        "tone": "#282329",
+        "vignette": "#282329"
       },
-      "env": {
-        "theme": "magnet_forge",
-        "tone": "#2B1E12",
-        "vignette": "#5E4022",
-        "rim": "#F0BC78",
-        "accent": "#FFF0B8",
-        "intensity": 0.85,
-        "motes": 24,
-        "groundPool": true,
-        "shatterOnUlt": false,
-        "hitStopOnUlt": false
-      },
-      "baseDuration": 2440,
+      "baseDuration": 1036,
       "hitTimes": [
-        1220
+        564
       ],
       "playbackRate": 1,
       "scope": "targets",
-      "sizeFactor": 0.72,
       "layer": "both",
       "blend": "normal",
+      "sizeFactor": 0.87,
       "anchor": {
         "x": 0.5,
-        "y": 0.72
-      }
+        "y": 0.5
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 241
+        },
+        {
+          "id": "hit-01",
+          "at": 564
+        },
+        {
+          "id": "recover-start",
+          "at": 654
+        },
+        {
+          "id": "recover-end",
+          "at": 1036
+        }
+      ],
+      "reconstructionBatch": "xs-fx-batch03",
+      "sourceFrames": [
+        "assets/fx/custom/xs03-plate.png",
+        "assets/fx/custom/xs03-figures.png"
+      ],
+      "action": {
+        "cardId": "xs061",
+        "style": "peak",
+        "route": "elbow",
+        "normal": false,
+        "ultimate": false,
+        "releaseMs": 241,
+        "hitTimes": [
+          564
+        ],
+        "recoveryMs": 472,
+        "stride": 0.098,
+        "lift": 0.072,
+        "force": 0.74,
+        "mode": "simultaneous",
+        "direction": "蹬地贴近，肘铠重压敌胸，岩层沿肘尖撬起",
+        "materialFile": "assets/fx/custom/xs03-materials.webp",
+        "ink": "#282329",
+        "poses": {
+          "windup": {
+            "file": "assets/battle/windup.webp",
+            "height": 0.82846,
+            "width": 0.58895,
+            "left": -0.2599,
+            "tip": [
+              0.23758,
+              -0.31852
+            ]
+          },
+          "strike": {
+            "file": "assets/battle/strike.webp",
+            "height": 0.96458,
+            "width": 0.5844,
+            "left": -0.30821,
+            "tip": [
+              0.15628,
+              -0.40216
+            ]
+          },
+          "follow": {
+            "file": "assets/battle/follow.webp",
+            "height": 0.87263,
+            "width": 0.59128,
+            "left": -0.24399,
+            "tip": [
+              0.31609,
+              -0.45234
+            ]
+          }
+        },
+        "cells": [
+          [
+            7,
+            7,
+            353,
+            370
+          ],
+          [
+            391,
+            7,
+            335,
+            370
+          ],
+          [
+            7,
+            391,
+            370,
+            278
+          ],
+          [
+            391,
+            391,
+            363,
+            370
+          ]
+        ],
+        "edges": [
+          [
+            0.5127,
+            0.9892,
+            0.9887,
+            0.1865
+          ],
+          [
+            0.2657,
+            0.9865,
+            0.9881,
+            0.4027
+          ],
+          [
+            0.3973,
+            0.9784,
+            0.9892,
+            0.777
+          ],
+          [
+            0.0964,
+            0.9865,
+            0.9862,
+            0.2135
+          ]
+        ],
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 241
+          },
+          {
+            "id": "hit-01",
+            "at": 564
+          },
+          {
+            "id": "recover-start",
+            "at": 654
+          },
+          {
+            "id": "recover-end",
+            "at": 1036
+          }
+        ]
+      },
+      "flight": {
+        "motif": "peak",
+        "colors": [
+          "#ff983b",
+          "#82e6d7"
+        ],
+        "hitMode": "simultaneous",
+        "releaseMs": 241,
+        "recoverMs": 654,
+        "targetMode": "enemy",
+        "row": null,
+        "diagonal": false,
+        "support": false,
+        "subtitle": "蹬地贴近，肘铠重压敌胸，岩层沿肘尖撬起",
+        "tuning": {
+          "chargeMs": 241,
+          "travelMs": 413,
+          "recoveryMs": 382,
+          "scale": 1,
+          "shake": 0,
+          "flash": 0.12,
+          "cutin": false,
+          "particleScale": 0.78
+        }
+      },
+      "legacyFile": "assets/fx/sequence-v2/skill-batch17.png"
     },
     {
       "name": "廉载山",
@@ -54,44 +214,409 @@
       "skillName": "投峰",
       "variant": "default",
       "defaultVariant": true,
-      "mode": "sheet",
-      "slug": "xs061-ult-default",
-      "file": "assets/fx/sequence-v2/xs061-skill-2-batch17.png",
-      "columns": 8,
-      "rows": 8,
-      "frames": 64,
-      "mood": "rage",
-      "subPalette": "r6_earth_mountain_elbow",
+      "mode": "action",
+      "slug": "xs061-ultimate-xs03",
       "palette": {
-        "primary": "#D99A4E",
-        "accent": "#FFF0B8",
-        "tone": "#2B1E12",
-        "vignette": "#5E4022"
+        "primary": "#ff983b",
+        "accent": "#82e6d7",
+        "tone": "#282329",
+        "vignette": "#282329"
       },
-      "env": {
-        "theme": "magnet_forge",
-        "tone": "#2B1E12",
-        "vignette": "#5E4022",
-        "rim": "#F0BC78",
-        "accent": "#FFF0B8",
-        "intensity": 1.12,
-        "motes": 38,
-        "groundPool": true,
-        "shatterOnUlt": true,
-        "hitStopOnUlt": true
-      },
-      "baseDuration": 3560,
+      "baseDuration": 1700,
       "hitTimes": [
-        1840
+        967
       ],
       "playbackRate": 1,
-      "scope": "shared",
-      "sizeFactor": 0.58,
+      "scope": "targets",
       "layer": "both",
       "blend": "normal",
+      "sizeFactor": 1,
       "anchor": {
         "x": 0.5,
-        "y": 0.72
+        "y": 0.5
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 421
+        },
+        {
+          "id": "hit-01",
+          "at": 967
+        },
+        {
+          "id": "recover-start",
+          "at": 1057
+        },
+        {
+          "id": "recover-end",
+          "at": 1700
+        }
+      ],
+      "reconstructionBatch": "xs-fx-batch03",
+      "sourceFrames": [
+        "assets/fx/custom/xs03-plate.png",
+        "assets/fx/custom/xs03-figures.png"
+      ],
+      "action": {
+        "cardId": "xs061",
+        "style": "peak",
+        "route": "summit",
+        "normal": false,
+        "ultimate": true,
+        "releaseMs": 421,
+        "hitTimes": [
+          967
+        ],
+        "recoveryMs": 733,
+        "stride": 0.14,
+        "lift": 0.095,
+        "force": 1.03,
+        "mode": "simultaneous",
+        "direction": "举峰抛向画外，主峰与次峰从上缘加速砸下，辉光沿断层滞后反照",
+        "materialFile": "assets/fx/custom/xs03-materials.webp",
+        "ink": "#282329",
+        "poses": {
+          "windup": {
+            "file": "assets/battle/windup.webp",
+            "height": 0.82846,
+            "width": 0.58895,
+            "left": -0.2599,
+            "tip": [
+              0.23758,
+              -0.31852
+            ]
+          },
+          "strike": {
+            "file": "assets/battle/strike.webp",
+            "height": 0.96458,
+            "width": 0.5844,
+            "left": -0.30821,
+            "tip": [
+              0.15628,
+              -0.40216
+            ]
+          },
+          "follow": {
+            "file": "assets/battle/follow.webp",
+            "height": 0.87263,
+            "width": 0.59128,
+            "left": -0.24399,
+            "tip": [
+              0.31609,
+              -0.45234
+            ]
+          }
+        },
+        "cells": [
+          [
+            7,
+            7,
+            353,
+            370
+          ],
+          [
+            391,
+            7,
+            335,
+            370
+          ],
+          [
+            7,
+            391,
+            370,
+            278
+          ],
+          [
+            391,
+            391,
+            363,
+            370
+          ]
+        ],
+        "edges": [
+          [
+            0.5127,
+            0.9892,
+            0.9887,
+            0.1865
+          ],
+          [
+            0.2657,
+            0.9865,
+            0.9881,
+            0.4027
+          ],
+          [
+            0.3973,
+            0.9784,
+            0.9892,
+            0.777
+          ],
+          [
+            0.0964,
+            0.9865,
+            0.9862,
+            0.2135
+          ]
+        ],
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 421
+          },
+          {
+            "id": "hit-01",
+            "at": 967
+          },
+          {
+            "id": "recover-start",
+            "at": 1057
+          },
+          {
+            "id": "recover-end",
+            "at": 1700
+          }
+        ]
+      },
+      "flight": {
+        "motif": "peak",
+        "colors": [
+          "#ff983b",
+          "#82e6d7"
+        ],
+        "hitMode": "simultaneous",
+        "releaseMs": 421,
+        "recoverMs": 1057,
+        "targetMode": "column",
+        "row": null,
+        "diagonal": false,
+        "support": false,
+        "subtitle": "举峰抛向画外，主峰与次峰从上缘加速砸下，辉光沿断层滞后反照",
+        "tuning": {
+          "chargeMs": 421,
+          "travelMs": 636,
+          "recoveryMs": 643,
+          "scale": 1,
+          "shake": 0,
+          "flash": 0.12,
+          "cutin": false,
+          "particleScale": 0.78
+        }
+      },
+      "legacyFile": "assets/fx/sequence-v2/xs061-skill-2-batch17.png"
+    },
+    {
+      "name": "廉载山",
+      "skillKey": "normal",
+      "skillName": "廉载山·普攻",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "action",
+      "slug": "xs061-normal-xs03",
+      "palette": {
+        "primary": "#ff983b",
+        "accent": "#82e6d7",
+        "tone": "#282329",
+        "vignette": "#282329"
+      },
+      "baseDuration": 826,
+      "hitTimes": [
+        435
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "layer": "both",
+      "blend": "normal",
+      "sizeFactor": 0.64,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 183
+        },
+        {
+          "id": "hit-01",
+          "at": 435
+        },
+        {
+          "id": "recover-start",
+          "at": 525
+        },
+        {
+          "id": "recover-end",
+          "at": 826
+        }
+      ],
+      "reconstructionBatch": "xs-fx-batch03",
+      "sourceFrames": [
+        "assets/fx/custom/xs03-plate.png",
+        "assets/fx/custom/xs03-figures.png"
+      ],
+      "action": {
+        "cardId": "xs061",
+        "style": "peak",
+        "route": "ram",
+        "normal": true,
+        "ultimate": false,
+        "releaseMs": 183,
+        "hitTimes": [
+          435
+        ],
+        "recoveryMs": 391,
+        "stride": 0.052,
+        "lift": 0.04,
+        "force": 0.42,
+        "mode": "simultaneous",
+        "direction": "俯身顶肩，青铜铠角横击，碎石沿地滑出",
+        "materialFile": "assets/fx/custom/xs03-materials.webp",
+        "ink": "#282329",
+        "poses": {
+          "windup": {
+            "file": "assets/battle/windup.webp",
+            "height": 0.82846,
+            "width": 0.58895,
+            "left": -0.2599,
+            "tip": [
+              0.23758,
+              -0.31852
+            ]
+          },
+          "strike": {
+            "file": "assets/battle/strike.webp",
+            "height": 0.96458,
+            "width": 0.5844,
+            "left": -0.30821,
+            "tip": [
+              0.15628,
+              -0.40216
+            ]
+          },
+          "follow": {
+            "file": "assets/battle/follow.webp",
+            "height": 0.87263,
+            "width": 0.59128,
+            "left": -0.24399,
+            "tip": [
+              0.31609,
+              -0.45234
+            ]
+          }
+        },
+        "cells": [
+          [
+            7,
+            7,
+            353,
+            370
+          ],
+          [
+            391,
+            7,
+            335,
+            370
+          ],
+          [
+            7,
+            391,
+            370,
+            278
+          ],
+          [
+            391,
+            391,
+            363,
+            370
+          ]
+        ],
+        "edges": [
+          [
+            0.5127,
+            0.9892,
+            0.9887,
+            0.1865
+          ],
+          [
+            0.2657,
+            0.9865,
+            0.9881,
+            0.4027
+          ],
+          [
+            0.3973,
+            0.9784,
+            0.9892,
+            0.777
+          ],
+          [
+            0.0964,
+            0.9865,
+            0.9862,
+            0.2135
+          ]
+        ],
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 183
+          },
+          {
+            "id": "hit-01",
+            "at": 435
+          },
+          {
+            "id": "recover-start",
+            "at": 525
+          },
+          {
+            "id": "recover-end",
+            "at": 826
+          }
+        ]
+      },
+      "flight": {
+        "motif": "peak",
+        "colors": [
+          "#ff983b",
+          "#82e6d7"
+        ],
+        "hitMode": "simultaneous",
+        "releaseMs": 183,
+        "recoverMs": 525,
+        "targetMode": "enemy",
+        "row": null,
+        "diagonal": false,
+        "support": false,
+        "subtitle": "俯身顶肩，青铜铠角横击，碎石沿地滑出",
+        "tuning": {
+          "chargeMs": 183,
+          "travelMs": 342,
+          "recoveryMs": 301,
+          "scale": 1,
+          "shake": 0,
+          "flash": 0.12,
+          "cutin": false,
+          "particleScale": 0.78
+        }
       }
     }
   ]

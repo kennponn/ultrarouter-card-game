@@ -16,7 +16,32 @@
     "vignette": "#382963",
     "envTheme": "starfield"
   },
-  "skills": {
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png",
+    "assets/fx/custom/xs03-materials.webp",
+    "assets/battle/windup.webp",
+    "assets/battle/strike.webp",
+    "assets/battle/follow.webp"
+  ],
+  "status": "review",
+  "reconstructionBatch": "xs-fx-batch03",
+  "gesture": "前掌踩稳，袖口合拢再舒腕，丝带跟手回收",
+  "materials": "丝绳、梦结、缎带、月蛾",
+  "materialFile": "assets/fx/custom/xs03-materials.webp",
+  "atlas": "effects/xs03-atlas.json",
+  "environment": "#171b3b",
+  "exclusions": [
+    "圆球投掷、统一白闪、几何替图",
+    "描绘未发生的状态或伤害",
+    "遮挡名字、血条和跳字"
+  ],
+  "sourceFrames": [
+    "assets/fx/custom/xs03-plate.png",
+    "assets/fx/custom/xs03-figures.png"
+  ],
+  "previousSkills": {
     "skill": {
       "skillKey": "skill",
       "skillName": "拆梦结",
@@ -44,10 +69,495 @@
       "scope": "shared"
     }
   },
-  "assets": [
-    "assets/fx/custom/cast-seal.png",
-    "assets/fx/custom/skill-impact.png",
-    "assets/fx/custom/ult-impact.png"
-  ],
-  "status": "in_progress"
+  "skills": {
+    "normal": {
+      "skillKey": "normal",
+      "skillName": "霍幺娘·普攻",
+      "skillText": "造成 100% 特攻 特殊伤害，获得 30 怒气。",
+      "declaredTarget": "常规单体",
+      "previewTarget": "enemy",
+      "events": "同 UID 同拍合并光效，保留每条结算。状态由公共池按快照维护",
+      "visualDirection": "月蛾贴袖飞出，绕下弧掠过单人，羽粉缓落",
+      "actionTrack": {
+        "cardId": "xs070",
+        "style": "silk",
+        "route": "moth",
+        "normal": true,
+        "ultimate": false,
+        "releaseMs": 164,
+        "hitTimes": [
+          391
+        ],
+        "recoveryMs": 376,
+        "stride": 0.052,
+        "lift": 0.04,
+        "force": 0.42,
+        "mode": "simultaneous",
+        "direction": "月蛾贴袖飞出，绕下弧掠过单人，羽粉缓落",
+        "materialFile": "assets/fx/custom/xs03-materials.webp",
+        "ink": "#171b3b",
+        "poses": {
+          "windup": {
+            "file": "assets/battle/windup.webp",
+            "height": 0.96373,
+            "width": 0.35874,
+            "left": -0.19449,
+            "tip": [
+              0.1424,
+              -0.39745
+            ]
+          },
+          "strike": {
+            "file": "assets/battle/strike.webp",
+            "height": 0.96373,
+            "width": 0.3985,
+            "left": -0.19062,
+            "tip": [
+              0.14566,
+              -0.39072
+            ]
+          },
+          "follow": {
+            "file": "assets/battle/follow.webp",
+            "height": 0.96126,
+            "width": 0.41377,
+            "left": -0.20772,
+            "tip": [
+              0.16708,
+              -0.66292
+            ]
+          }
+        },
+        "cells": [
+          [
+            7,
+            7,
+            370,
+            215
+          ],
+          [
+            391,
+            7,
+            281,
+            370
+          ],
+          [
+            7,
+            391,
+            357,
+            370
+          ],
+          [
+            391,
+            391,
+            370,
+            331
+          ]
+        ],
+        "edges": [
+          [
+            0.3649,
+            0.9814,
+            0.9919,
+            0.4047
+          ],
+          [
+            0.2954,
+            0.9892,
+            0.9858,
+            0.6162
+          ],
+          [
+            0.2073,
+            0.9892,
+            0.9888,
+            0.4757
+          ],
+          [
+            0.5324,
+            0.9879,
+            0.9892,
+            0.0725
+          ]
+        ],
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 164
+          },
+          {
+            "id": "hit-01",
+            "at": 391
+          },
+          {
+            "id": "recover-start",
+            "at": 481
+          },
+          {
+            "id": "recover-end",
+            "at": 767
+          }
+        ]
+      },
+      "durationMs": 767,
+      "hitTimes": [
+        391
+      ],
+      "flight": {
+        "motif": "silk",
+        "colors": [
+          "#70e7c1",
+          "#f3daff"
+        ],
+        "hitMode": "simultaneous",
+        "releaseMs": 164,
+        "recoverMs": 481,
+        "targetMode": "enemy",
+        "row": null,
+        "diagonal": false,
+        "support": false,
+        "subtitle": "月蛾贴袖飞出，绕下弧掠过单人，羽粉缓落",
+        "tuning": {
+          "chargeMs": 164,
+          "travelMs": 317,
+          "recoveryMs": 286,
+          "scale": 1,
+          "shake": 0,
+          "flash": 0.12,
+          "cutin": false,
+          "particleScale": 0.78
+        }
+      }
+    },
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "拆梦结",
+      "skillText": "各净化 1 个减益，恢复 90% 特攻。 【毒瘴重构】A卡暗辅！拆梦结全队净化回血授梦结盾，同时催化「蚀日毒瘴」腐盾！",
+      "declaredTarget": "我方后排",
+      "previewTarget": "friends",
+      "events": "同 UID 同拍合并光效，保留每条结算。状态由公共池按快照维护",
+      "visualDirection": "掌边丝线分入己方后排，解结后月蛾贴肩升起，不施加击退",
+      "actionTrack": {
+        "cardId": "xs070",
+        "style": "silk",
+        "route": "untie",
+        "normal": false,
+        "ultimate": false,
+        "releaseMs": 251,
+        "hitTimes": [
+          650
+        ],
+        "recoveryMs": 510,
+        "stride": 0.098,
+        "lift": 0.072,
+        "force": 0,
+        "mode": "simultaneous",
+        "direction": "掌边丝线分入己方后排，解结后月蛾贴肩升起，不施加击退",
+        "materialFile": "assets/fx/custom/xs03-materials.webp",
+        "ink": "#171b3b",
+        "poses": {
+          "windup": {
+            "file": "assets/battle/windup.webp",
+            "height": 0.96373,
+            "width": 0.35874,
+            "left": -0.19449,
+            "tip": [
+              0.1424,
+              -0.39745
+            ]
+          },
+          "strike": {
+            "file": "assets/battle/strike.webp",
+            "height": 0.96373,
+            "width": 0.3985,
+            "left": -0.19062,
+            "tip": [
+              0.14566,
+              -0.39072
+            ]
+          },
+          "follow": {
+            "file": "assets/battle/follow.webp",
+            "height": 0.96126,
+            "width": 0.41377,
+            "left": -0.20772,
+            "tip": [
+              0.16708,
+              -0.66292
+            ]
+          }
+        },
+        "cells": [
+          [
+            7,
+            7,
+            370,
+            215
+          ],
+          [
+            391,
+            7,
+            281,
+            370
+          ],
+          [
+            7,
+            391,
+            357,
+            370
+          ],
+          [
+            391,
+            391,
+            370,
+            331
+          ]
+        ],
+        "edges": [
+          [
+            0.3649,
+            0.9814,
+            0.9919,
+            0.4047
+          ],
+          [
+            0.2954,
+            0.9892,
+            0.9858,
+            0.6162
+          ],
+          [
+            0.2073,
+            0.9892,
+            0.9888,
+            0.4757
+          ],
+          [
+            0.5324,
+            0.9879,
+            0.9892,
+            0.0725
+          ]
+        ],
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 251
+          },
+          {
+            "id": "hit-01",
+            "at": 650
+          },
+          {
+            "id": "recover-start",
+            "at": 740
+          },
+          {
+            "id": "recover-end",
+            "at": 1160
+          }
+        ]
+      },
+      "durationMs": 1160,
+      "hitTimes": [
+        650
+      ],
+      "flight": {
+        "motif": "silk",
+        "colors": [
+          "#70e7c1",
+          "#f3daff"
+        ],
+        "hitMode": "simultaneous",
+        "releaseMs": 251,
+        "recoverMs": 740,
+        "targetMode": "team",
+        "row": "back",
+        "diagonal": false,
+        "support": true,
+        "subtitle": "掌边丝线分入己方后排，解结后月蛾贴肩升起，不施加击退",
+        "tuning": {
+          "chargeMs": 251,
+          "travelMs": 489,
+          "recoveryMs": 420,
+          "scale": 1,
+          "shake": 0,
+          "flash": 0.12,
+          "cutin": false,
+          "particleScale": 0.78
+        }
+      }
+    },
+    "ultimate": {
+      "skillKey": "xs070-skill-2",
+      "skillName": "月下调弦",
+      "skillText": "全体小技能剩余冷却 -1；当前生命比例最低者恢复 180% 特攻，霍幺娘自己本次不获得施法回怒。 【毒瘴重构】月下调弦全队减冷却充怒并引爆75%腐盾毒瘴，无限循环压制！",
+      "declaredTarget": "我方全体",
+      "previewTarget": "team",
+      "events": "同 UID 同拍合并光效，保留每条结算。状态由公共池按快照维护",
+      "visualDirection": "从同一梦结依距离牵出丝线，同拍为己方调弦，月蛾回绕肩上",
+      "actionTrack": {
+        "cardId": "xs070",
+        "style": "silk",
+        "route": "tune",
+        "normal": false,
+        "ultimate": true,
+        "releaseMs": 324,
+        "hitTimes": [
+          784
+        ],
+        "recoveryMs": 702,
+        "stride": 0.14,
+        "lift": 0.095,
+        "force": 0,
+        "mode": "simultaneous",
+        "direction": "从同一梦结依距离牵出丝线，同拍为己方调弦，月蛾回绕肩上",
+        "materialFile": "assets/fx/custom/xs03-materials.webp",
+        "ink": "#171b3b",
+        "poses": {
+          "windup": {
+            "file": "assets/battle/windup.webp",
+            "height": 0.96373,
+            "width": 0.35874,
+            "left": -0.19449,
+            "tip": [
+              0.1424,
+              -0.39745
+            ]
+          },
+          "strike": {
+            "file": "assets/battle/strike.webp",
+            "height": 0.96373,
+            "width": 0.3985,
+            "left": -0.19062,
+            "tip": [
+              0.14566,
+              -0.39072
+            ]
+          },
+          "follow": {
+            "file": "assets/battle/follow.webp",
+            "height": 0.96126,
+            "width": 0.41377,
+            "left": -0.20772,
+            "tip": [
+              0.16708,
+              -0.66292
+            ]
+          }
+        },
+        "cells": [
+          [
+            7,
+            7,
+            370,
+            215
+          ],
+          [
+            391,
+            7,
+            281,
+            370
+          ],
+          [
+            7,
+            391,
+            357,
+            370
+          ],
+          [
+            391,
+            391,
+            370,
+            331
+          ]
+        ],
+        "edges": [
+          [
+            0.3649,
+            0.9814,
+            0.9919,
+            0.4047
+          ],
+          [
+            0.2954,
+            0.9892,
+            0.9858,
+            0.6162
+          ],
+          [
+            0.2073,
+            0.9892,
+            0.9888,
+            0.4757
+          ],
+          [
+            0.5324,
+            0.9879,
+            0.9892,
+            0.0725
+          ]
+        ],
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 324
+          },
+          {
+            "id": "hit-01",
+            "at": 784
+          },
+          {
+            "id": "recover-start",
+            "at": 874
+          },
+          {
+            "id": "recover-end",
+            "at": 1486
+          }
+        ]
+      },
+      "durationMs": 1486,
+      "hitTimes": [
+        784
+      ],
+      "flight": {
+        "motif": "silk",
+        "colors": [
+          "#70e7c1",
+          "#f3daff"
+        ],
+        "hitMode": "simultaneous",
+        "releaseMs": 324,
+        "recoverMs": 874,
+        "targetMode": "team",
+        "row": null,
+        "diagonal": false,
+        "support": true,
+        "subtitle": "从同一梦结依距离牵出丝线，同拍为己方调弦，月蛾回绕肩上",
+        "tuning": {
+          "chargeMs": 324,
+          "travelMs": 550,
+          "recoveryMs": 612,
+          "scale": 1,
+          "shake": 0,
+          "flash": 0.12,
+          "cutin": false,
+          "particleScale": 0.78
+        }
+      }
+    }
+  }
 }

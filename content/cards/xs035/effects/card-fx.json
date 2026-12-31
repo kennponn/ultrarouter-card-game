@@ -8,8 +8,203 @@
       "skillName": "送拳穿襟",
       "variant": "default",
       "defaultVariant": true,
+      "mode": "choreography",
+      "slug": "xs035-skill-recon02",
+      "file": "assets/fx/custom/recon02-subject.png",
+      "columns": 1,
+      "rows": 1,
+      "frames": 24,
+      "mood": "fury",
+      "subPalette": "r5_thunder_three_chambers",
+      "palette": {
+        "primary": "#7A70FF",
+        "accent": "#FFE680",
+        "tone": "#18183D",
+        "vignette": "#32307D"
+      },
+      "env": {
+        "theme": "thunder_storm",
+        "tone": "#18183D",
+        "vignette": "#32307D",
+        "rim": "#A69EFF",
+        "accent": "#FFE680",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 1410,
+      "hitTimes": [
+        740
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      },
+      "reconstructionBatch": "xs-fx-batch01-recon02",
+      "sourceFrames": [
+        "assets/fx/custom/recon02-subject.png",
+        "assets/fx/custom/recon03-detail.png",
+        "assets/fx/custom/recon04-materials.webp",
+        "assets/fx/custom/recon04-ready.webp",
+        "assets/fx/custom/recon04-strike.webp"
+      ],
+      "legacyFile": "assets/fx/sequence-v2/skill-batch08.png",
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 220
+        },
+        {
+          "id": "hit-01",
+          "at": 740
+        },
+        {
+          "id": "recover-end",
+          "at": 1410
+        }
+      ],
+      "choreography": {
+        "revision": 3,
+        "kind": "chambers",
+        "design": "炮身抵肩，发射坐标固定，机匣回退",
+        "support": false,
+        "detailFile": "assets/fx/custom/recon03-detail.png",
+        "materialFile": "assets/fx/custom/recon04-materials.webp",
+        "poses": {
+          "ready": "assets/fx/custom/recon04-ready.webp",
+          "strike": "assets/fx/custom/recon04-strike.webp"
+        }
+      },
+      "flight": {
+        "releaseMs": 220,
+        "recoverMs": 1000,
+        "hitMode": "perTarget",
+        "targetMode": "enemy",
+        "support": false,
+        "colors": [
+          "#7A70FF",
+          "#FFE680"
+        ]
+      },
+      "castFile": "assets/fx/custom/recon02-subject.png"
+    },
+    {
+      "name": "蒲满箱",
+      "skillKey": "xs035-skill-2",
+      "skillName": "三腔齐放",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "choreography",
+      "slug": "xs035-xs035-skill-2-recon02",
+      "file": "assets/fx/custom/recon02-ultimate.png",
+      "columns": 1,
+      "rows": 1,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "r5_thunder_three_chambers",
+      "palette": {
+        "primary": "#7A70FF",
+        "accent": "#FFE680",
+        "tone": "#18183D",
+        "vignette": "#32307D"
+      },
+      "env": {
+        "theme": "thunder_storm",
+        "tone": "#18183D",
+        "vignette": "#32307D",
+        "rim": "#A69EFF",
+        "accent": "#FFE680",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 1560,
+      "hitTimes": [
+        860
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.58,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      },
+      "reconstructionBatch": "xs-fx-batch01-recon02",
+      "sourceFrames": [
+        "assets/fx/custom/recon02-subject.png",
+        "assets/fx/custom/recon02-ultimate.png",
+        "assets/fx/custom/recon03-detail.png",
+        "assets/fx/custom/recon04-materials.webp",
+        "assets/fx/custom/recon04-ready.webp",
+        "assets/fx/custom/recon04-strike.webp"
+      ],
+      "legacyFile": "assets/fx/sequence-v2/xs035-skill-2-batch08.png",
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 260
+        },
+        {
+          "id": "hit-01",
+          "at": 860
+        },
+        {
+          "id": "recover-end",
+          "at": 1560
+        }
+      ],
+      "choreography": {
+        "revision": 3,
+        "kind": "chambers",
+        "design": "三腔依次点火，各自离膛后贯穿整列，弹道不跟随炮身回缩",
+        "support": false,
+        "detailFile": "assets/fx/custom/recon03-detail.png",
+        "materialFile": "assets/fx/custom/recon04-materials.webp",
+        "poses": {
+          "ready": "assets/fx/custom/recon04-ready.webp",
+          "strike": "assets/fx/custom/recon04-strike.webp"
+        }
+      },
+      "flight": {
+        "releaseMs": 260,
+        "recoverMs": 1120,
+        "hitMode": "perTarget",
+        "targetMode": "column",
+        "support": false,
+        "colors": [
+          "#7A70FF",
+          "#FFE680"
+        ]
+      },
+      "castFile": "assets/fx/custom/recon02-subject.png"
+    },
+    {
+      "name": "蒲满箱",
+      "skillKey": "skill",
+      "skillName": "送拳穿襟",
+      "variant": "legacy-default",
+      "defaultVariant": false,
       "mode": "sheet",
-      "slug": "xs035-skill-default",
+      "slug": "xs035-skill-default-legacy",
       "file": "assets/fx/sequence-v2/skill-batch08.png",
       "columns": 6,
       "rows": 4,
@@ -46,16 +241,17 @@
       "anchor": {
         "x": 0.5,
         "y": 0.72
-      }
+      },
+      "reconstructionBatch": "legacy"
     },
     {
       "name": "蒲满箱",
       "skillKey": "xs035-skill-2",
       "skillName": "三腔齐放",
-      "variant": "default",
-      "defaultVariant": true,
+      "variant": "legacy-default",
+      "defaultVariant": false,
       "mode": "sheet",
-      "slug": "xs035-ult-default",
+      "slug": "xs035-ult-default-legacy",
       "file": "assets/fx/sequence-v2/xs035-skill-2-batch08.png",
       "columns": 8,
       "rows": 8,
@@ -92,7 +288,154 @@
       "anchor": {
         "x": 0.5,
         "y": 0.72
-      }
+      },
+      "reconstructionBatch": "legacy"
+    },
+    {
+      "name": "蒲满箱",
+      "skillKey": "skill",
+      "skillName": "送拳穿襟",
+      "variant": "recon01-replay",
+      "defaultVariant": false,
+      "mode": "sheet",
+      "slug": "xs035-skill-default-recon01-replay",
+      "file": "assets/fx/sequence-v2/skill-recon01.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "fury",
+      "subPalette": "r5_thunder_three_chambers",
+      "palette": {
+        "primary": "#7A70FF",
+        "accent": "#FFE680",
+        "tone": "#18183D",
+        "vignette": "#32307D"
+      },
+      "env": {
+        "theme": "thunder_storm",
+        "tone": "#18183D",
+        "vignette": "#32307D",
+        "rim": "#A69EFF",
+        "accent": "#FFE680",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2330,
+      "hitTimes": [
+        1200
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "back",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      },
+      "reconstructionBatch": "xs-fx-batch01",
+      "sourceFrames": [
+        "assets/fx/custom/skill-recon01-cast.png",
+        "assets/fx/custom/skill-recon01-impact.png"
+      ],
+      "previewGif": "assets/fx/custom/skill-recon01.gif",
+      "legacyFile": "assets/fx/sequence-v2/skill-batch08.png",
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 680
+        },
+        {
+          "id": "hit-01",
+          "at": 1200
+        },
+        {
+          "id": "recover-end",
+          "at": 2400
+        }
+      ]
+    },
+    {
+      "name": "蒲满箱",
+      "skillKey": "xs035-skill-2",
+      "skillName": "三腔齐放",
+      "variant": "recon01-replay",
+      "defaultVariant": false,
+      "mode": "sheet",
+      "slug": "xs035-xs035-skill-2-default-recon01-replay",
+      "file": "assets/fx/sequence-v2/xs035-skill-2-recon01.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "r5_thunder_three_chambers",
+      "palette": {
+        "primary": "#7A70FF",
+        "accent": "#FFE680",
+        "tone": "#18183D",
+        "vignette": "#32307D"
+      },
+      "env": {
+        "theme": "thunder_storm",
+        "tone": "#18183D",
+        "vignette": "#32307D",
+        "rim": "#A69EFF",
+        "accent": "#FFE680",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3700,
+      "hitTimes": [
+        1800
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.58,
+      "layer": "back",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      },
+      "reconstructionBatch": "xs-fx-batch01",
+      "sourceFrames": [
+        "assets/fx/custom/ult-recon01-cast.png",
+        "assets/fx/custom/ult-recon01-impact.png"
+      ],
+      "previewGif": "assets/fx/custom/xs035-skill-2-recon01.gif",
+      "legacyFile": "assets/fx/sequence-v2/xs035-skill-2-batch08.png",
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 1200
+        },
+        {
+          "id": "hit-01",
+          "at": 1800
+        },
+        {
+          "id": "recover-end",
+          "at": 4800
+        }
+      ]
     }
-  ]
+  ],
+  "reconstructionBatch": "xs-fx-batch01-recon02",
+  "selectedAt": "2026-12-23",
+  "status": "review",
+  "legacyEntries": 2
 }

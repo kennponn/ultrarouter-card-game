@@ -1,14 +1,15 @@
 package controller
 
 import (
+	"bytes"
 	"encoding/json"
 	"errors"
 	"fmt"
-	"hash/fnv"
 	"github.com/QuantumNous/new-api/common"
 	"github.com/QuantumNous/new-api/middleware"
 	"github.com/QuantumNous/new-api/model"
 	"github.com/gin-gonic/gin"
+	"hash/fnv"
 	"io"
 	"net/http"
 	"slices"
@@ -96,7 +97,7 @@ func normalizePollingSaveForETag(save *model.GachaGameState) *model.GachaGameSta
 
 func writeGachaPollingJSON(c *gin.Context, data any, etagTarget any) {
 	h := fnv.New64a()
-	_ = json.NewEncoder(h).Encode(etagTarget)
+	_ = json.NewEncoder(h).Encode(model.GachaPlayerView(etagTarget))
 	etag := fmt.Sprintf(`W/"%x"`, h.Sum64())
 	c.Header("ETag", etag)
 	c.Header("Cache-Control", gachaCachePrivateRevalidate)
@@ -105,7 +106,7 @@ func writeGachaPollingJSON(c *gin.Context, data any, etagTarget any) {
 		c.Writer.WriteHeaderNow()
 		return
 	}
-	c.JSON(http.StatusOK, gin.H{"success": true, "data": data})
+	c.JSON(http.StatusOK, gin.H{"success": true, "data": model.GachaPlayerView(data)})
 }
 
 func writeGachaReplayResponse(c *gin.Context, data any, etag string, notModified bool) {
@@ -116,7 +117,7 @@ func writeGachaReplayResponse(c *gin.Context, data any, etag string, notModified
 		c.Writer.WriteHeaderNow()
 		return
 	}
-	c.JSON(http.StatusOK, gin.H{"success": true, "data": data})
+	c.JSON(http.StatusOK, gin.H{"success": true, "data": model.GachaPlayerView(data)})
 }
 
 // Game state and rewards require a dashboard session, never a manually bound PAT.
@@ -146,6 +147,22 @@ func decodeGachaIntent(c *gin.Context, body any, allowed []string) bool {
 			return false
 		}
 	}
+	// Nested intent objects also use closed schemas. Card state and
+	// derived attributes are always reconstructed from the server save.
+	for _, key := range []string{"config", "whale_order"} {
+		if nested, ok := fields[key]; ok {
+			var dst any = &model.GachaProgressionConfig{}
+			if key == "whale_order" {
+				dst = &model.WhaleOrder{}
+			}
+			decoder := json.NewDecoder(bytes.NewReader(nested))
+			decoder.DisallowUnknownFields()
+			if decoder.Decode(dst) != nil {
+				c.JSON(http.StatusBadRequest, gin.H{"success": false, "code": "GACHA_INVALID_INTENT", "message": "操作参数不正确"})
+				return false
+			}
+		}
+	}
 	if err := common.Unmarshal(raw, body); err != nil {
 		c.JSON(http.StatusBadRequest, gin.H{"success": false, "code": "GACHA_INVALID_INTENT", "message": "操作参数不正确"})
 		return false
@@ -159,6 +176,9 @@ func writeGachaError(c *gin.Context, err error) {
 	case errors.Is(err, model.ErrGachaBattleBusy):
 		c.Header("Retry-After", "1")
 		status, code, message = http.StatusServiceUnavailable, "GACHA_BATTLE_BUSY", "战斗服务繁忙，本次操作已撤回，请稍后重试"
+	case errors.Is(err, model.ErrGachaBattleInput):
+		common.SysError("gacha battle input: " + err.Error())
+		status, code, message = http.StatusConflict, "GACHA_BATTLE_INPUT", "战斗阵容数据不兼容，本场未结算，进度已保留。请刷新阵容，若仍失败请联系管理员"
 	case errors.Is(err, model.ErrGachaBattleUnavailable):
 		common.SysError("gacha battle worker: " + err.Error())
 		status, code, message = http.StatusServiceUnavailable, "GACHA_BATTLE_UNAVAILABLE", "战斗服务暂时不可用，本次操作已撤回，请稍后重试"
@@ -182,8 +202,6 @@ func writeGachaError(c *gin.Context, err error) {
 		status, code, message = http.StatusBadRequest, "GACHA_INVALID_INTENT", "操作参数不正确"
 	case errors.Is(err, model.ErrGachaStage):
 		status, code, message = http.StatusBadRequest, "GACHA_STAGE_UNKNOWN", "关卡不存在"
-	case errors.Is(err, model.ErrGachaTeamShared):
-		status, code, message = http.StatusBadRequest, "GACHA_TEAM_SHARED", "同一少女只能在一支队伍中出战，请先在本队或其他队伍中调整"
 	case errors.Is(err, model.ErrGachaTeam):
 		status, code, message = http.StatusBadRequest, "GACHA_TEAM_INVALID", "请先上阵已拥有的少女，队伍最多六人且不能重复"
 	case errors.Is(err, model.ErrGachaLocked):
@@ -344,7 +362,7 @@ func GetGachaProfile(c *gin.Context) {
 		c.Writer.WriteHeaderNow()
 		return
 	}
-	c.JSON(http.StatusOK, gin.H{"success": true, "data": profile})
+	c.JSON(http.StatusOK, gin.H{"success": true, "data": model.GachaPlayerView(profile)})
 }
 
 func GetGachaStaticCatalog(c *gin.Context) {
@@ -379,6 +397,12 @@ func decodeGachaAction(c *gin.Context) (model.GachaActionIntent, bool) {
 	return body, ok
 }
 
+func writeGachaActionResponse(c *gin.Context, result *model.GachaActionResult) {
+	statsOnly := c.GetHeader("X-Gacha-Guild-Stats") == "1"
+	c.Header("Cache-Control", "no-store")
+	c.JSON(http.StatusOK, gin.H{"success": true, "data": model.GachaActionPlayerView(result, statsOnly)})
+}
+
 func GetGachaActionReceipt(c *gin.Context) {
 	userID, ok := gachaSessionUser(c)
 	if !ok {
@@ -388,13 +412,12 @@ func GetGachaActionReceipt(c *gin.Context) {
 	if !ok {
 		return
 	}
-	result, err := model.GetGachaActionReceipt(userID, body)
+	result, err := model.LoadGachaActionReceipt(userID, body)
 	if err != nil {
 		writeGachaError(c, err)
 		return
 	}
-	c.Header("Cache-Control", "no-store")
-	c.JSON(http.StatusOK, gin.H{"success": true, "data": result})
+	writeGachaActionResponse(c, result)
 }
 
 func ApplyGachaAction(c *gin.Context) {
@@ -414,7 +437,7 @@ func ApplyGachaAction(c *gin.Context) {
 	if result.ETag != "" {
 		c.Header("ETag", result.ETag)
 	}
-	c.JSON(http.StatusOK, gin.H{"success": true, "data": result})
+	writeGachaActionResponse(c, result)
 }
 
 func GetGachaSocial(c *gin.Context) {
@@ -427,7 +450,7 @@ func GetGachaSocial(c *gin.Context) {
 		writeGachaError(c, err)
 		return
 	}
-	c.JSON(http.StatusOK, gin.H{"success": true, "data": result})
+	c.JSON(http.StatusOK, gin.H{"success": true, "data": model.GachaPlayerView(result)})
 }
 
 func GetGachaFleet(c *gin.Context) {
@@ -445,7 +468,7 @@ func GetGachaFleet(c *gin.Context) {
 		writeGachaError(c, err)
 		return
 	}
-	c.JSON(http.StatusOK, gin.H{"success": true, "data": result})
+	c.JSON(http.StatusOK, gin.H{"success": true, "data": model.GachaPlayerView(result)})
 }
 
 func GetGachaArenaReplay(c *gin.Context) {
@@ -542,7 +565,7 @@ func GetGachaGuildWarReport(c *gin.Context) {
 		writeGachaError(c, err)
 		return
 	}
-	c.JSON(http.StatusOK, gin.H{"success": true, "data": view})
+	c.JSON(http.StatusOK, gin.H{"success": true, "data": model.GachaPlayerView(view)})
 }
 func GetGachaGuildWarReplay(c *gin.Context) {
 	userID, ok := gachaSessionUser(c)
@@ -591,6 +614,17 @@ func GetGachaBounty(c *gin.Context) {
 	if err != nil {
 		writeGachaError(c, err)
 		return
+	}
+	writeBountyView(c, view)
+}
+
+func writeBountyView(c *gin.Context, view *model.GachaBountyView) {
+	// Compare after any due settlement. A stale client receives the new save
+	// in this same response. The header never participates in settlement.
+	if view.Revision >= 0 && c.GetHeader("X-Gacha-Base-Revision") == strconv.FormatInt(view.Revision, 10) {
+		slim := *view
+		slim.Save = nil
+		view = &slim
 	}
 	normalized := *view
 	normalized.ServerNow = 0
@@ -656,7 +690,7 @@ func GetGachaLadder(c *gin.Context) {
 		writeGachaError(c, err)
 		return
 	}
-	c.JSON(http.StatusOK, gin.H{"success": true, "data": result})
+	c.JSON(http.StatusOK, gin.H{"success": true, "data": model.GachaPlayerView(result)})
 }
 
 func GetGachaWorld(c *gin.Context) {
@@ -669,7 +703,7 @@ func GetGachaWorld(c *gin.Context) {
 		writeGachaError(c, err)
 		return
 	}
-	c.JSON(http.StatusOK, gin.H{"success": true, "data": view})
+	c.JSON(http.StatusOK, gin.H{"success": true, "data": model.GachaPlayerView(view)})
 }
 
 func GetGachaWorldBoss(c *gin.Context) {
@@ -681,6 +715,11 @@ func GetGachaWorldBoss(c *gin.Context) {
 	if err != nil {
 		writeGachaError(c, err)
 		return
+	}
+	if gachaOmitSave(c) {
+		slim := *view
+		slim.Save = nil
+		view = &slim
 	}
 	normalized := *view
 	normalized.ServerNow = 0
@@ -721,7 +760,7 @@ func StartGachaRun(c *gin.Context) {
 	if run.ETag != "" {
 		c.Header("ETag", run.ETag)
 	}
-	c.JSON(http.StatusOK, gin.H{"success": true, "data": run})
+	c.JSON(http.StatusOK, gin.H{"success": true, "data": model.GachaPlayerView(run)})
 }
 
 func FinishGachaRun(c *gin.Context) {
@@ -744,7 +783,7 @@ func FinishGachaRun(c *gin.Context) {
 	if result.ETag != "" {
 		c.Header("ETag", result.ETag)
 	}
-	c.JSON(http.StatusOK, gin.H{"success": true, "data": result})
+	c.JSON(http.StatusOK, gin.H{"success": true, "data": model.GachaPlayerView(result)})
 }
 
 func GetGachaWarehouse(c *gin.Context) {
@@ -789,7 +828,7 @@ func GetGachaFriends(c *gin.Context) {
 		writeGachaError(c, err)
 		return
 	}
-	c.JSON(http.StatusOK, gin.H{"success": true, "data": view})
+	c.JSON(http.StatusOK, gin.H{"success": true, "data": model.GachaPlayerView(view)})
 }
 func GetGachaDualFriends(c *gin.Context) {
 	userID, ok := gachaSessionUser(c)
@@ -801,5 +840,5 @@ func GetGachaDualFriends(c *gin.Context) {
 		writeGachaError(c, err)
 		return
 	}
-	c.JSON(http.StatusOK, gin.H{"success": true, "data": view})
+	c.JSON(http.StatusOK, gin.H{"success": true, "data": model.GachaPlayerView(view)})
 }

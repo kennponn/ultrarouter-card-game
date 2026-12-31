@@ -23,11 +23,13 @@
       "mood": "fury",
       "branchTag": "skill-fury",
       "visualDirection": "冷钢玄铁碎屑在空中磁化排布，青蓝北极与赤铜南极磁弧在敌列首尾相吸交汇，金属火花沿磁感线飞溅",
-      "durationMs": 2400,
+      "durationMs": 1250,
       "hitTimes": [
-        850
+        720
       ],
-      "scope": "targets"
+      "scope": "row",
+      "baseDuration": 1250,
+      "storyboard": "钢拳前砸，铁屑回收"
     },
     "ultimate": {
       "skillKey": "xs121-skill-2",
@@ -44,9 +46,8 @@
     }
   },
   "assets": [
-    "assets/fx/custom/cast-seal.png",
-    "assets/fx/custom/skill-impact.png",
-    "assets/fx/custom/ult-impact.png"
+    "assets/fx/custom/strike28.webp",
+    "assets/fx/custom/strike28-parts.png"
   ],
-  "status": "in_progress"
+  "status": "review"
 }

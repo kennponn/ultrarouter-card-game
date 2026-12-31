@@ -6,7 +6,7 @@
   "role": "control",
   "batch": 2,
   "upgradedToRound4Std": true,
-  "mechanic": "双桩高血捆绑流血 · 交枝笼缚敌连线",
+  "mechanic": "单体 240% 特攻，捆绑与流血按实际命中登记 / 前排各 210% 特攻，流血及连线按引擎处理",
   "subPalette": {
     "key": "b02_xs077_twin_stakes",
     "label": "交枝棘笼",
@@ -22,31 +22,269 @@
       "skillName": "双桩",
       "skillText": "240% 特攻，85% 概率捆绑，+1 层流血。\n【流血数值】每层在目标行动开始造成施加者20%物攻的物理周期伤害，持续2次目标行动；同一来源最多3层，逐层计时。使用施加时攻击快照，正常计算物防、减伤和护盾，不暴击、不回怒、不触发追加；净化移除同来源全部层。",
       "mood": "fury",
-      "visualDirection": "碧绿荆桩交错钉落，带着绯红血刺的藤蔓瞬间缠紧高血目标引发流血与捆绑",
-      "durationMs": 3400,
+      "visualDirection": "双桩错位合拢，玫红刺尖向内回钩",
+      "durationMs": 2600,
       "hitTimes": [
+        1300
+      ],
+      "scope": "targets",
+      "visualMaterial": "jade thorn bark, celadon sap and scarlet silk filaments",
+      "mechanicResult": "单体 240% 特攻，捆绑与流血按实际命中登记",
+      "motif": "briar",
+      "hitMode": "simultaneous",
+      "baseDuration": 2600,
+      "releaseMs": 710,
+      "recoverMs": 1480,
+      "sourcePrefix": "skill-xs02",
+      "oldDuration": 3400,
+      "oldHits": [
         1500,
         2300
       ],
-      "scope": "targets"
+      "oldManifestDuration": 2490,
+      "sampleTargets": [
+        "e0"
+      ],
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 710
+        },
+        {
+          "id": "hit-01",
+          "at": 1300
+        },
+        {
+          "id": "recover-start",
+          "at": 1480
+        },
+        {
+          "id": "recover-end",
+          "at": 2600
+        }
+      ],
+      "storyboard": [
+        "two curled fern shoots facing inward with one taut silk thread",
+        "双桩错位合拢，玫红刺尖向内回钩",
+        "two emerald barbed stakes pinching inward through a single crossing pink silk strand",
+        "主体碎解，余迹按材质离场，最后一帧退至透明"
+      ],
+      "sourceFrames": [
+        "assets/fx/custom/skill-xs02-cast.png",
+        "assets/fx/custom/skill-xs02-impact.png",
+        "assets/fx/custom/skill-xs02-recover.png",
+        "assets/fx/custom/skill-xs02-travel.png"
+      ],
+      "peakFrames": [
+        12
+      ],
+      "actionTrack": {
+        "source": "card-fx.json#skill/action",
+        "direction": "交剪牵丝，双桩从目标脚边错位生长，交叉收紧",
+        "releaseMs": 205,
+        "hitTimes": [
+          630
+        ],
+        "durationMs": 1185,
+        "materialFile": "assets/fx/custom/xs02-materials.webp",
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 205
+          },
+          {
+            "id": "hit-01",
+            "at": 630
+          },
+          {
+            "id": "recover-start",
+            "at": 720
+          },
+          {
+            "id": "recover-end",
+            "at": 1185
+          }
+        ]
+      }
     },
     "ultimate": {
       "skillKey": "xs077-skill-2",
       "skillName": "交枝笼",
       "skillText": "各 210% 特攻，流血 1 层；已捆绑者再 +1 层（上限 3）；被捆绑的敌人之间连丝线 2 回合。\n【流血数值】每层在目标行动开始造成施加者20%物攻的物理周期伤害，持续2次目标行动；同一来源最多3层，逐层计时。使用施加时攻击快照，正常计算物防、减伤和护盾，不暴击、不回怒、不触发追加；净化移除同来源全部层。",
       "mood": "rage",
-      "visualDirection": "漫天交枝棘笼拔地而起，翠藤红刺将受缚敌群牢牢串连切割迸溅血花",
-      "durationMs": 3450,
+      "visualDirection": "前排枝条交织成笼，花刺外翻后脱落",
+      "durationMs": 4800,
       "hitTimes": [
+        2325
+      ],
+      "scope": "shared",
+      "visualMaterial": "jade thorn bark, celadon sap and scarlet silk filaments",
+      "mechanicResult": "前排各 210% 特攻，流血及连线按引擎处理",
+      "motif": "briar",
+      "hitMode": "simultaneous",
+      "baseDuration": 4800,
+      "releaseMs": 1220,
+      "recoverMs": 2925,
+      "sourcePrefix": "ult-xs02",
+      "oldDuration": 3450,
+      "oldHits": [
         1784
       ],
-      "scope": "shared"
+      "oldManifestDuration": 3400,
+      "sampleTargets": [
+        "e0",
+        "e1",
+        "e2"
+      ],
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 1220
+        },
+        {
+          "id": "hit-01",
+          "at": 2325
+        },
+        {
+          "id": "recover-start",
+          "at": 2925
+        },
+        {
+          "id": "recover-end",
+          "at": 4800
+        }
+      ],
+      "storyboard": [
+        "braided willow shoots coiling into an incomplete cradle with closed ruby buds",
+        "前排枝条交织成笼，花刺外翻后脱落",
+        "a vaulted open cage of hooked jade brambles snapping together, thin wine-red strings under tension, exploding plum thorns",
+        "主体碎解，余迹按材质离场，最后一帧退至透明"
+      ],
+      "sourceFrames": [
+        "assets/fx/custom/ult-xs02-cast.png",
+        "assets/fx/custom/ult-xs02-impact.png",
+        "assets/fx/custom/ult-xs02-recover.png",
+        "assets/fx/custom/ult-xs02-travel.png"
+      ],
+      "peakFrames": [
+        31
+      ],
+      "actionTrack": {
+        "source": "card-fx.json#xs077-skill-2/action",
+        "direction": "剪刃对合，藤枝沿前排地线绕前穿后，同时锁笼",
+        "releaseMs": 237,
+        "hitTimes": [
+          782
+        ],
+        "durationMs": 1462,
+        "materialFile": "assets/fx/custom/xs02-materials.webp",
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 237
+          },
+          {
+            "id": "hit-01",
+            "at": 782
+          },
+          {
+            "id": "recover-start",
+            "at": 872
+          },
+          {
+            "id": "recover-end",
+            "at": 1462
+          }
+        ]
+      }
+    },
+    "normal": {
+      "skillKey": "normal",
+      "skillName": "严剪春·普攻",
+      "visualDirection": "剪梢挑开一枚棘刺，反钩带落一瓣花",
+      "hitTimes": [
+        436
+      ],
+      "releaseMs": 166,
+      "baseDuration": 788,
+      "actionTrack": {
+        "source": "card-fx.json#normal/action",
+        "direction": "剪梢挑开一枚棘刺，反钩带落一瓣花",
+        "releaseMs": 166,
+        "hitTimes": [
+          436
+        ],
+        "durationMs": 788,
+        "materialFile": "assets/fx/custom/xs02-materials.webp",
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 166
+          },
+          {
+            "id": "hit-01",
+            "at": 436
+          },
+          {
+            "id": "recover-start",
+            "at": 526
+          },
+          {
+            "id": "recover-end",
+            "at": 788
+          }
+        ]
+      }
     }
   },
   "assets": [
-    "assets/fx/custom/cast-seal.png",
-    "assets/fx/custom/skill-impact.png",
-    "assets/fx/custom/ult-impact.png"
+    "assets/fx/custom/skill-xs02-cast.png",
+    "assets/fx/custom/skill-xs02-impact.png",
+    "assets/fx/custom/skill-xs02-recover.png",
+    "assets/fx/custom/skill-xs02-travel.png",
+    "assets/fx/custom/ult-xs02-cast.png",
+    "assets/fx/custom/ult-xs02-impact.png",
+    "assets/fx/custom/ult-xs02-recover.png",
+    "assets/fx/custom/ult-xs02-travel.png",
+    "assets/fx/custom/xs02-plate.png",
+    "assets/fx/custom/xs02-materials.webp",
+    "assets/battle/windup.webp",
+    "assets/battle/strike.webp",
+    "assets/battle/follow.webp"
   ],
-  "status": "in_progress"
+  "status": "review",
+  "reconstructionBatch": "xs-fx-batch02",
+  "forbidden": [
+    "人物及身体",
+    "敌人",
+    "战场",
+    "黑白底",
+    "文字和水印",
+    "边框和网格",
+    "遮挡信息条",
+    "伪造命中或永久状态"
+  ],
+  "sampleFps": 60,
+  "activePresentation": "action",
+  "fallbackPresentation": "sheet (skill / ultimate only)"
 }

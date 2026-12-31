@@ -18,7 +18,7 @@
       "reason": "Reviewed synthetic test account, mock response or test URL; no production values or production connections."
     },
     "backend/model/gacha_lock_decouple_test.go": {
-      "sha256": "d2c737d288a26ecbbc15c1ec0135f055729cc2cd35204fc62b8f6a36ab1b3a85",
+      "sha256": "d6e5e7986e5bc248a0f7f155745b62b507727647786bb3cf334b5b2e45e57dd3",
       "categories": [
         "quoted_secret"
       ],
@@ -32,14 +32,14 @@
       "reason": "Reviewed synthetic test account, mock response or test URL; no production values or production connections."
     },
     "tests/server-authority-check.js": {
-      "sha256": "73bde51e74c98bdbddfb1eee4b7ed093d3a1c5b142f55d119fbfa698f0e8ae84",
+      "sha256": "9f91a6fe2f35bdffbc5a141adfe4e898be2d951814ac13710a23c5e60bf5c81f",
       "categories": [
         "quoted_secret"
       ],
       "reason": "Reviewed synthetic test account, mock response or test URL; no production values or production connections."
     },
     "tests/server-ui-check.js": {
-      "sha256": "89ec6130effc3ae9299e2bfe065c4e8698f54fb1dae30c16586c9196cd1c919d",
+      "sha256": "bc02788e62a7025805e5660f3d8c5df30fadd8f28ef71fc10dd0af2eaf300803",
       "categories": [
         "quoted_secret"
       ],

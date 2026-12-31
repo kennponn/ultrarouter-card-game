@@ -49,5 +49,32 @@
         "y": 0.72
       }
     }
-  ]
+  ],
+  "review22": {
+    "palette": [
+      "#ff86a8",
+      "#fffbc1",
+      "#451d46"
+    ],
+    "pull": 0.066,
+    "tilt": -0.066,
+    "normal": {
+      "route": "herb",
+      "sourceType": "hand",
+      "releaseMs": 204,
+      "hitMs": 508,
+      "recoveryMs": 422,
+      "contact": 0.53,
+      "direction": "手腕抖开，草叶束贴着弧线翻过肩头，扎绳崩开时花梗继续向前。"
+    },
+    "skill": {
+      "route": "bouquet",
+      "sourceType": "hand",
+      "releaseMs": 710,
+      "hitMs": 1810,
+      "recoveryMs": 1320,
+      "contact": 0.44,
+      "direction": "红结解开，一束铃兰飞往战报选中的同伴。花先落定，藤拱随后收拢，最后一朵白铃才垂下。"
+    }
+  }
 }

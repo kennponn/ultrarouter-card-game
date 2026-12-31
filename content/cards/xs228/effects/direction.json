@@ -1,53 +1,495 @@
 {
   "cardId": "xs228",
-  "atlasId": "xs228",
   "name": "唐回环",
-  "element": "steel",
-  "role": "assault",
-  "batch": 20,
-  "archetype": "时空劫持 · 永动轮回流（强夺回合 · 145%时债复利）",
-  "mechanic": "时空劫持 · 永动轮回流（强夺回合 · 145%时债复利） · 无限弹环",
-  "subPalette": {
-    "key": "r7_steel_infinite_ring",
-    "label": "无限弹环",
-    "primary": "#78ACD6",
-    "accent": "#FFE38A",
-    "tone": "#162433",
-    "vignette": "#2B4766",
-    "envTheme": "magnet_forge"
+  "batch": "xs-fx-batch04",
+  "style": "orbitBlade",
+  "palette": [
+    "#77dbff",
+    "#ffe4ad",
+    "#152d56"
+  ],
+  "reviewNote": "小技能与必杀的训练目标依次为e0 e1 e2 e5、e0 e1 e2 e3 e4 e5。以实时战报为准，保留原引擎的状态与护盾时限。",
+  "poses": {
+    "windup": {
+      "size": [
+        287,
+        648
+      ],
+      "mirrorX": 136.65,
+      "sole": [
+        31.09,
+        638.27
+      ],
+      "grip": [
+        175.33,
+        145.98
+      ],
+      "tip": [
+        197.89,
+        141.15
+      ]
+    },
+    "strike": {
+      "size": [
+        333,
+        648
+      ],
+      "mirrorX": 136.0,
+      "sole": [
+        31.2,
+        640.1
+      ],
+      "grip": [
+        301.6,
+        109.28
+      ],
+      "tip": [
+        325.6,
+        87.67
+      ]
+    },
+    "follow": {
+      "size": [
+        306,
+        648
+      ],
+      "mirrorX": 139.44,
+      "sole": [
+        35.68,
+        639.34
+      ],
+      "grip": [
+        269.33,
+        104.36
+      ],
+      "tip": [
+        297.05,
+        86.92
+      ]
+    }
   },
+  "sourceBoxes": [
+    [
+      15,
+      68,
+      554,
+      1273
+    ],
+    [
+      632,
+      76,
+      650,
+      1279
+    ],
+    [
+      1400,
+      63,
+      602,
+      1292
+    ]
+  ],
+  "sourceMaterial": {
+    "file": "assets/fx/custom/xs04-atlas.webp",
+    "cells": [
+      [
+        4,
+        4,
+        364,
+        376
+      ],
+      [
+        388,
+        4,
+        376,
+        222
+      ],
+      [
+        4,
+        388,
+        376,
+        126
+      ],
+      [
+        388,
+        388,
+        305,
+        226
+      ],
+      [
+        4,
+        772,
+        376,
+        106
+      ],
+      [
+        388,
+        772,
+        376,
+        100
+      ]
+    ],
+    "edges": [
+      [
+        0.61676,
+        0.98271,
+        0.9739,
+        0.49069
+      ],
+      [
+        0.14761,
+        0.97072,
+        0.98537,
+        0.84009
+      ],
+      [
+        0.85771,
+        0.87698,
+        0.97207,
+        0.4881
+      ],
+      [
+        0.26721,
+        0.97566,
+        0.97869,
+        0.47566
+      ],
+      [
+        0.47872,
+        0.82547,
+        0.9109,
+        0.49528
+      ],
+      [
+        0.54388,
+        0.825,
+        0.9109,
+        0.585
+      ]
+    ],
+    "anchors": [
+      [
+        0.9739,
+        0.49069
+      ],
+      [
+        0.97957,
+        0.86631
+      ],
+      [
+        0.93455,
+        0.49063
+      ],
+      [
+        0.5,
+        0.5
+      ],
+      [
+        0.9109,
+        0.49528
+      ],
+      [
+        0.5,
+        0.5
+      ]
+    ],
+    "sources": [
+      {
+        "file": "xs04-plate.png",
+        "box": [
+          90,
+          108,
+          839,
+          867
+        ],
+        "mirrored": false
+      },
+      {
+        "file": "xs04-plate.png",
+        "box": [
+          1083,
+          289,
+          915,
+          533
+        ],
+        "mirrored": false
+      },
+      {
+        "file": "xs04-plate.png",
+        "box": [
+          38,
+          1358,
+          961,
+          309
+        ],
+        "mirrored": false
+      },
+      {
+        "file": "xs04-plate.png",
+        "box": [
+          1391,
+          1414,
+          297,
+          218
+        ],
+        "mirrored": false
+      },
+      {
+        "file": "skill-impact.png",
+        "axis": [
+          66,
+          234,
+          251,
+          241
+        ],
+        "thickness": 49,
+        "basis": 340
+      },
+      {
+        "file": "ult-impact.png",
+        "axis": [
+          44,
+          210,
+          291,
+          165
+        ],
+        "thickness": 63,
+        "basis": 340
+      }
+    ]
+  },
+  "layers": [
+    "后层压暗和体积反照，宽面移到人物后方",
+    "前层仅保留运动刃口、接触亮面和精绘碎片"
+  ],
+  "avoid": [
+    "遮挡血条、状态与脸部",
+    "整人翻转放大",
+    "几何占位",
+    "全屏白闪",
+    "额外结算"
+  ],
   "skills": {
+    "normal": {
+      "skillKey": "normal",
+      "skillName": "唐回环·普攻",
+      "skillText": "对一名敌人造成100%物攻伤害，获得30怒气。",
+      "variant": "default",
+      "target": "single",
+      "visualDirection": "反手扣环，向前掷出，侧刃擦过后沿上弧回掌。",
+      "hitTimes": [
+        410
+      ],
+      "durationMs": 814,
+      "scope": "targets",
+      "actionTrack": {
+        "route": "return",
+        "sky": false,
+        "releaseMs": 166,
+        "hitMode": "simultaneous",
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 166
+          },
+          {
+            "id": "hit-01",
+            "at": 410
+          },
+          {
+            "id": "recover-start",
+            "at": 500
+          },
+          {
+            "id": "recover-end",
+            "at": 814
+          }
+        ],
+        "contactHeight": 0.48,
+        "actors": "支撑脚定位，局部腕角先行，随动姿态和衣摆延迟退净。",
+        "spatial": "每个有效 UID 独立定位，拦截不绘命中"
+      },
+      "trainingSample": [
+        {
+          "uid": "e0",
+          "damage": 233
+        }
+      ]
+    },
     "skill": {
       "skillKey": "skill",
       "skillName": "起环",
       "skillText": "站①时造成120%物攻伤害后，按敌方格序①②③⑥⑤④继续弹射3次，后续倍率80%、60%、40%；跳过空格，不重复命中已中者，无剩余目标即止。其他格仅首段。 【时劫重构】起环连续弹射敌方全阵并向每一名受击者刻录「时债」，回合末全屏复利二爆！",
-      "mood": "fury",
-      "branchTag": "skill-fury",
-      "visualDirection": "起环高速弹射敌方全阵为全员刻录时债，回合末全屏复利二爆",
-      "durationMs": 2400,
+      "variant": "default",
+      "target": "four",
+      "visualDirection": "旋肩甩环，一枚钢环按真实格序折返，侧刃擦出短促铁花，无下一目标即收回。",
       "hitTimes": [
-        1180
+        636,
+        822,
+        1008,
+        1194
       ],
-      "scope": "targets"
+      "durationMs": 1714,
+      "scope": "targets",
+      "actionTrack": {
+        "route": "ricochet",
+        "sky": false,
+        "releaseMs": 254,
+        "hitMode": "ordered",
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 254
+          },
+          {
+            "id": "hit-01",
+            "at": 636
+          },
+          {
+            "id": "hit-02",
+            "at": 822
+          },
+          {
+            "id": "hit-03",
+            "at": 1008
+          },
+          {
+            "id": "hit-04",
+            "at": 1194
+          },
+          {
+            "id": "recover-start",
+            "at": 1284
+          },
+          {
+            "id": "recover-end",
+            "at": 1714
+          }
+        ],
+        "contactHeight": 0.49,
+        "actors": "支撑脚定位，局部腕角先行，随动姿态和衣摆延迟退净。",
+        "spatial": "按战报出手次序逐人弹射"
+      },
+      "trainingSample": [
+        {
+          "uid": "e0",
+          "damage": 279
+        },
+        {
+          "uid": "e1",
+          "damage": 186
+        },
+        {
+          "uid": "e2",
+          "damage": 140
+        },
+        {
+          "uid": "e5",
+          "damage": 93
+        }
+      ]
     },
     "ultimate": {
       "skillKey": "xs228-skill-2",
       "skillName": "无限弹射环",
       "skillText": "【时劫重构】【觉醒必杀】无限弹射环！钢环全屏高速弹射驱散护盾、碎盾70%并引爆永动再动循环！",
-      "mood": "rage",
-      "branchTag": "xs228-skill-2-rage",
-      "visualDirection": "无限弹射环全屏疯狂弹射驱散护盾，引爆永动再动轮回",
-      "durationMs": 3560,
+      "variant": "default",
+      "target": "six",
+      "visualDirection": "跨步出环，单刃逐人弹射，最后一拍翻出钢环正面，沿外弧回手。",
       "hitTimes": [
-        1840
+        765,
+        937,
+        1109,
+        1281,
+        1453,
+        1625
       ],
-      "scope": "shared"
+      "durationMs": 2231,
+      "scope": "targets",
+      "actionTrack": {
+        "route": "cascade",
+        "sky": false,
+        "releaseMs": 333,
+        "hitMode": "ordered",
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 333
+          },
+          {
+            "id": "hit-01",
+            "at": 765
+          },
+          {
+            "id": "hit-02",
+            "at": 937
+          },
+          {
+            "id": "hit-03",
+            "at": 1109
+          },
+          {
+            "id": "hit-04",
+            "at": 1281
+          },
+          {
+            "id": "hit-05",
+            "at": 1453
+          },
+          {
+            "id": "hit-06",
+            "at": 1625
+          },
+          {
+            "id": "recover-start",
+            "at": 1715
+          },
+          {
+            "id": "recover-end",
+            "at": 2231
+          }
+        ],
+        "contactHeight": 0.49,
+        "actors": "支撑脚定位，局部腕角先行，随动姿态和衣摆延迟退净。",
+        "spatial": "按战报出手次序逐人弹射"
+      },
+      "trainingSample": [
+        {
+          "uid": "e0",
+          "damage": 454
+        },
+        {
+          "uid": "e1",
+          "damage": 1172
+        },
+        {
+          "uid": "e2",
+          "damage": 454
+        },
+        {
+          "uid": "e3",
+          "damage": 454
+        },
+        {
+          "uid": "e4",
+          "damage": 454
+        },
+        {
+          "uid": "e5",
+          "damage": 454
+        }
+      ]
     }
-  },
-  "assets": [
-    "assets/fx/custom/cast-seal.png",
-    "assets/fx/custom/skill-impact.png",
-    "assets/fx/custom/ult-impact.png"
-  ],
-  "status": "in_progress"
+  }
 }

@@ -431,12 +431,20 @@ func TestGachaReadOnlyControllerHTTP(t *testing.T) {
 		{"arena_rooms", "/api/user/gacha/arena/rooms", controller.GetGachaArenaRooms, false},
 		{"arena_queue", "/api/user/gacha/arena/queue", controller.GetGachaArenaQueue, false},
 		{"world_boss", "/api/user/gacha/world-boss", controller.GetGachaWorldBoss, false},
+		{"world_boss_omit", "/api/user/gacha/world-boss?omit_save=1", controller.GetGachaWorldBoss, true},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			r1 := gachaHTTPGet(t, user.Id, true, tc.path, "", tc.handler)
 			require.Equal(t, http.StatusOK, r1.Code)
 			if tc.noSave {
 				assert.NotContains(t, r1.Body.String(), `"save":`)
+			}
+			if tc.name == "world_boss" {
+				require.Contains(t, r1.Body.String(), `"save":`)
+				compact := gachaHTTPGet(t, user.Id, true, tc.path+"?omit_save=1", r1.Header().Get("ETag"), tc.handler)
+				require.Equal(t, http.StatusOK, compact.Code)
+				require.NotContains(t, compact.Body.String(), `"save":`)
+				require.NotEqual(t, r1.Header().Get("ETag"), compact.Header().Get("ETag"))
 			}
 			if etag := r1.Header().Get("ETag"); etag != "" {
 				r2 := gachaHTTPGet(t, user.Id, true, tc.path, etag, tc.handler)

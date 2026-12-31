@@ -49,5 +49,32 @@
         "y": 0.72
       }
     }
-  ]
+  ],
+  "review22": {
+    "palette": [
+      "#ff7891",
+      "#fff1d9",
+      "#3e1633"
+    ],
+    "pull": 0.13,
+    "tilt": 0.093,
+    "normal": {
+      "route": "ram",
+      "sourceType": "melee",
+      "releaseMs": 205,
+      "hitMs": 467,
+      "recoveryMs": 501,
+      "contact": 0.46,
+      "direction": "肩抵盾心，腿和盾缘同时向前。碰撞被前膝吃住，花瓣向敌阵一侧飞出。"
+    },
+    "skill": {
+      "route": "bastion",
+      "sourceType": "self",
+      "releaseMs": 860,
+      "hitMs": 2030,
+      "recoveryMs": 1500,
+      "contact": 0.36,
+      "direction": "盾底顿地，背后古樱枝条吃重弯下，五瓣甲从盾脚旋起扣在自己身上。枝头卸力，花雨迎敌扬开。"
+    }
+  }
 }

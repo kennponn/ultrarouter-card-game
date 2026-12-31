@@ -49,5 +49,80 @@
     "assets/fx/custom/skill-impact.png",
     "assets/fx/custom/ult-impact.png"
   ],
-  "status": "in_progress"
+  "status": "in_progress",
+  "batch11": {
+    "group": "重点演出",
+    "cardId": "xs156",
+    "name": "石绵绵",
+    "element": "dark",
+    "role": "caster",
+    "rarity": "SSR",
+    "actions": [
+      {
+        "key": "normal",
+        "skillName": "石绵绵·普攻",
+        "route": "dust",
+        "style": "xs156",
+        "direction": "鳞粉贴着斜风起伏，沿衣角沾落。",
+        "releaseMs": 156,
+        "hitTimes": [
+          432
+        ],
+        "optionalFollow": false,
+        "baseDuration": 773,
+        "materialFile": "assets/fx/custom/xs11-atlas.webp",
+        "target": "enemy",
+        "statusOnly": false,
+        "support": false,
+        "rule": "one m100",
+        "label": "常规单体"
+      },
+      {
+        "key": "skill",
+        "skillName": "系梦脚",
+        "route": "silk",
+        "style": "xs156",
+        "direction": "夜蝶贴地绕到身后，双翅拧成细丝向内勒紧。",
+        "releaseMs": 280,
+        "hitTimes": [
+          704
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1199,
+        "materialFile": "assets/fx/custom/xs11-atlas.webp",
+        "target": "enemy",
+        "statusOnly": false,
+        "support": false,
+        "rule": "highAtk m195 drain25 weaken",
+        "label": "一名已入眠且仍有应声的敌方本体"
+      },
+      {
+        "key": "xs156-skill-2",
+        "skillName": "提早收",
+        "route": "eclipse",
+        "style": "xs156",
+        "direction": "巨翅遮住远光，蝶群从深处向六人折入。合翅时梦影向内收缩，金粉逆着夜雾上升。",
+        "releaseMs": 399,
+        "hitTimes": [
+          1081
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1847,
+        "materialFile": "assets/fx/custom/xs11-atlas.webp",
+        "target": "allEnemies",
+        "statusOnly": false,
+        "support": false,
+        "rule": "all m205 pierce30 drain25",
+        "label": "自己的守夜影及其梦主"
+      }
+    ],
+    "spoken": "梦醒，蝶归！",
+    "material": "moth",
+    "palette": {
+      "primary": "#b087ff",
+      "accent": "#ffde98",
+      "tone": "#190f3d",
+      "vignette": "#332561"
+    }
+  }
 }

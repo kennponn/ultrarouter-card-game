@@ -94,5 +94,165 @@
         "y": 0.72
       }
     }
-  ]
+  ],
+  "batch08": {
+    "mode": "fxReview=08&legacy08=1",
+    "script": "fx/batch08-action.js",
+    "art": {
+      "cells": [
+        [
+          6,
+          6,
+          372,
+          264
+        ],
+        [
+          390,
+          6,
+          372,
+          251
+        ],
+        [
+          774,
+          6,
+          372,
+          321
+        ],
+        [
+          6,
+          390,
+          309,
+          289
+        ],
+        [
+          390,
+          390,
+          372,
+          268
+        ],
+        [
+          774,
+          390,
+          372,
+          308
+        ],
+        [
+          6,
+          774,
+          372,
+          341
+        ]
+      ],
+      "tip": [
+        0.990591,
+        0.895833
+      ],
+      "materialFile": "assets/fx/custom/xs08-atlas.webp",
+      "poses": {
+        "windup": {
+          "file": "assets/fx/custom/xs08-windup.webp",
+          "width": 0.487067,
+          "height": 0.849333,
+          "left": -0.191429,
+          "tip": [
+            0.245371,
+            -0.438533
+          ],
+          "grip": [
+            0.195371,
+            -0.418533
+          ]
+        },
+        "strike": {
+          "file": "assets/fx/custom/xs08-strike.webp",
+          "width": 0.544267,
+          "height": 1.04,
+          "left": -0.206613,
+          "tip": [
+            0.270053,
+            -0.346667
+          ],
+          "grip": [
+            0.220053,
+            -0.326667
+          ]
+        },
+        "follow": {
+          "file": "assets/fx/custom/xs08-follow.webp",
+          "width": 0.688133,
+          "height": 0.877067,
+          "left": -0.426123,
+          "tip": [
+            0.147611,
+            -0.728
+          ],
+          "grip": [
+            0.097611,
+            -0.708
+          ]
+        }
+      }
+    },
+    "actions": [
+      {
+        "key": "normal",
+        "skillName": "乌唤晴·普攻",
+        "route": "coal",
+        "style": "sunPitch",
+        "direction": "掌底扬起花炭。",
+        "releaseMs": 152,
+        "hitTimes": [
+          403
+        ],
+        "optionalFollow": false,
+        "baseDuration": 775,
+        "materialFile": "assets/fx/custom/xs08-atlas.webp",
+        "target": "enemy",
+        "rule": "one m100",
+        "label": "常规单体"
+      },
+      {
+        "key": "skill",
+        "skillName": "落旧畦",
+        "route": "cinder",
+        "style": "sunPitch",
+        "direction": "横泼火种，焰舌逆风卷回。",
+        "releaseMs": 281,
+        "hitTimes": [
+          711
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1245,
+        "materialFile": "assets/fx/custom/xs08-atlas.webp",
+        "target": "row",
+        "rule": "front m130 burn strip",
+        "label": "一个可见的敌方固定格"
+      },
+      {
+        "key": "xs162-skill-2",
+        "skillName": "翻盆",
+        "route": "cascade",
+        "style": "sunPitch",
+        "direction": "铜盆翻转，火瀑越过前排，焰瓣沿热流上浮。",
+        "releaseMs": 374,
+        "hitTimes": [
+          1028
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1715,
+        "materialFile": "assets/fx/custom/xs08-atlas.webp",
+        "target": "allEnemies",
+        "rule": "all m175 burn strip",
+        "label": "一层活余烬与旧畦内的一名敌方"
+      }
+    ]
+  },
+  "zenith08": {
+    "mode": "fxReview=08",
+    "config": "zenith08.json",
+    "art": "zenith-art.json",
+    "script": "fx/zenith08.js",
+    "prompts": "prompts.md",
+    "qa": "qa.md"
+  }
 }

@@ -91,7 +91,7 @@ async function recordLayout(page, viewport, label, selector = '#modal-box') {
       assert.equal(await page.locator('#page-cultivation [data-workshop-hero]').count(),2);
       assert.equal(await page.locator('#page-cultivation [data-workshop-hero]').allTextContents().then(values => values.join('')),'');
       assert.equal(await page.locator('#page-cultivation [data-workshop-module]').count(),0);
-      assert.equal(await page.locator('#page-cultivation .ws-rail [data-workshop-tab]').count(),17);
+      assert.equal(await page.locator('#page-cultivation .ws-rail [data-workshop-tab]').count(),16);
       const stats=page.locator('#page-cultivation .cp-stage [data-stat]');
       assert.equal(await stats.count(),6);
       assert.ok(await stats.evaluateAll(nodes=>nodes.every(n=>{

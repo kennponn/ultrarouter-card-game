@@ -20,33 +20,138 @@
       "skillKey": "skill",
       "skillName": "立毒影",
       "skillText": "各 170% 特攻，+2 层中毒（施毒概率 90%，每目标判定一次）；已有自己所施中毒者，再 +1 层釉裂。\n【中毒数值】每层在目标行动开始造成施加者20%特攻的特殊周期伤害，持续3次目标行动；同一来源最多3层，逐层计时。使用施加时攻击快照，正常计算特防、减伤和护盾，不暴击、不回怒、不触发追加；净化移除同来源全部层。",
-      "mood": "fury",
-      "branchTag": "skill-fury",
-      "visualDirection": "紫墨毒雾翻涌成影，翠绿毒液沿釉裂渗入敌阵激起妖冶毒泡",
-      "durationMs": 2360,
+      "ruleTarget": "敌方前排",
+      "visualDirection": "掌心按低，毒影从前排脚边抬起，下缘留紫雾。",
+      "durationMs": 1088,
       "hitTimes": [
-        1109
+        636
       ],
-      "scope": "targets"
+      "scope": "targets",
+      "actionTrack": {
+        "route": "fume",
+        "mode": "simultaneous",
+        "targetMode": "row",
+        "releaseMs": 252,
+        "recoveryMs": 452,
+        "optionalFollow": false,
+        "contactHeight": 0.26,
+        "reference": "龙焰葬送",
+        "practiceSeed": 2,
+        "practiceTargets": [
+          {
+            "uid": "e0",
+            "damage": 804
+          },
+          {
+            "uid": "e1",
+            "damage": 804
+          },
+          {
+            "uid": "e2",
+            "damage": 804
+          }
+        ],
+        "events": "按真实 UID 和段号取首触，受阻不绘制。治疗、护盾及状态独立结算，空间同拍去重。"
+      }
     },
     "ultimate": {
       "skillKey": "xs116-skill-2",
       "skillName": "三层回毒",
       "skillText": "全体 200% 特攻并中毒 1 层；自己进入巨兵 2 次行动，接触攻击者必定中毒 1 层（每轮最多 2 名）。结束后小技能冷却 +1（取消疲劳）。\n【中毒数值】每层在目标行动开始造成施加者20%特攻的特殊周期伤害，持续3次目标行动；同一来源最多3层，逐层计时。使用施加时攻击快照，正常计算特防、减伤和护盾，不暴击、不回怒、不触发追加；净化移除同来源全部层。",
-      "mood": "rage",
-      "branchTag": "xs116-skill-2-rage",
-      "visualDirection": "全屏沉入幽紫毒窑深渊，翠毒巨兵虚影破雾轰击全场并环绕剧毒反噬障壁",
-      "durationMs": 3680,
+      "ruleTarget": "自身与敌全体",
+      "visualDirection": "双臂掀窑，巨兵面甲在背后合拢，六道釉牙由地底翻起，瓷裂落下，毒雾上浮。巨兵持续交由状态池。",
+      "durationMs": 1504,
       "hitTimes": [
-        2029
+        869
       ],
-      "scope": "shared"
+      "scope": "targets",
+      "actionTrack": {
+        "route": "colossus",
+        "mode": "simultaneous",
+        "targetMode": "allEnemies",
+        "releaseMs": 354,
+        "recoveryMs": 635,
+        "optionalFollow": false,
+        "contactHeight": 0.31,
+        "reference": "龙焰葬送",
+        "practiceSeed": 2,
+        "practiceTargets": [
+          {
+            "uid": "e0",
+            "damage": 946
+          },
+          {
+            "uid": "e1",
+            "damage": 2508,
+            "crit": true
+          },
+          {
+            "uid": "e2",
+            "damage": 946
+          },
+          {
+            "uid": "e3",
+            "damage": 946
+          },
+          {
+            "uid": "e4",
+            "damage": 946
+          },
+          {
+            "uid": "e5",
+            "damage": 946
+          }
+        ],
+        "events": "按真实 UID 和段号取首触，受阻不绘制。治疗、护盾及状态独立结算，空间同拍去重。"
+      }
+    },
+    "normal": {
+      "skillKey": "normal",
+      "skillName": "鞠沉碧·普攻",
+      "skillText": "造成 100% 特攻 特殊伤害，获得 35 怒气。",
+      "ruleTarget": "常规单体",
+      "visualDirection": "指背弹出斜釉片，碎屑回勾。",
+      "durationMs": 698,
+      "hitTimes": [
+        376
+      ],
+      "scope": "targets",
+      "actionTrack": {
+        "route": "glaze",
+        "mode": "simultaneous",
+        "targetMode": "enemy",
+        "releaseMs": 141,
+        "recoveryMs": 322,
+        "optionalFollow": false,
+        "contactHeight": 0.47,
+        "reference": "龙焰葬送",
+        "practiceSeed": 2,
+        "practiceTargets": [
+          {
+            "uid": "e0",
+            "damage": 473
+          }
+        ],
+        "events": "按真实 UID 和段号取首触，受阻不绘制。治疗、护盾及状态独立结算，空间同拍去重。"
+      }
     }
   },
   "assets": [
     "assets/fx/custom/cast-seal.png",
     "assets/fx/custom/skill-impact.png",
-    "assets/fx/custom/ult-impact.png"
+    "assets/fx/custom/ult-impact.png",
+    "assets/fx/custom/xs06-plate.png",
+    "assets/fx/custom/xs06-figures.png",
+    "assets/fx/custom/xs06-materials.webp"
   ],
-  "status": "in_progress"
+  "status": "review",
+  "visualRevision": "xs06",
+  "palette": [
+    "#301543",
+    "#40daa6",
+    "#f5ff95"
+  ],
+  "concept": "窑头戴上巨兵面甲，孔雀釉沿裂纹渗出，背甲与全场六个破土毒口分别取景。",
+  "anchors": "xs06-atlas.json 记录相对脚底的姿态、握点与尖端估计。落物取格零下缘，横向取格一右缘，破口贴地，碎屑以中心为轴。阵位左右镜像。",
+  "avoid": "无光球、几何占位、全屏闪白、假目标和伤害。人物及 UI 前保留负空间。"
 }

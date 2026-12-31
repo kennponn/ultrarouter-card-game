@@ -94,5 +94,164 @@
         "y": 0.72
       }
     }
-  ]
+  ],
+  "batch14": {
+    "mode": "fxReview=14",
+    "script": "fx/batch14-action.js",
+    "art": {
+      "cells": [
+        [
+          6,
+          6,
+          372,
+          258
+        ],
+        [
+          390,
+          6,
+          372,
+          335
+        ],
+        [
+          774,
+          6,
+          372,
+          350
+        ],
+        [
+          6,
+          390,
+          355,
+          372
+        ],
+        [
+          390,
+          390,
+          372,
+          300
+        ],
+        [
+          774,
+          390,
+          372,
+          263
+        ],
+        [
+          6,
+          774,
+          372,
+          307
+        ]
+      ],
+      "poses": {
+        "windup": {
+          "file": "assets/fx/custom/xs14-windup.webp",
+          "width": 0.507874,
+          "height": 0.998031,
+          "left": -0.371772,
+          "tip": [
+            0.106575,
+            -0.395669
+          ],
+          "grip": [
+            0.056575,
+            -0.375669
+          ]
+        },
+        "strike": {
+          "file": "assets/fx/custom/xs14-strike.webp",
+          "width": 0.641732,
+          "height": 0.990157,
+          "left": -0.435472,
+          "tip": [
+            0.101929,
+            -0.805118
+          ],
+          "grip": [
+            0.051929,
+            -0.785118
+          ]
+        },
+        "follow": {
+          "file": "assets/fx/custom/xs14-follow.webp",
+          "width": 0.511811,
+          "height": 1,
+          "left": -0.347913,
+          "tip": [
+            0.142244,
+            -0.411417
+          ],
+          "grip": [
+            0.092244,
+            -0.391417
+          ]
+        }
+      },
+      "idle": "assets/fx/custom/xs14-idle.webp",
+      "tip": [
+        0.990591,
+        0.377907
+      ],
+      "materialFile": "assets/fx/custom/xs14-atlas.webp"
+    },
+    "actions": [
+      {
+        "key": "normal",
+        "skillName": "严血誓·普攻",
+        "route": "heel",
+        "style": "xs195",
+        "direction": "脚跟碾地，掌根把一枚棱石推到对手腹前。",
+        "releaseMs": 159,
+        "hitTimes": [
+          408
+        ],
+        "optionalFollow": false,
+        "baseDuration": 778,
+        "materialFile": "assets/fx/custom/xs14-atlas.webp",
+        "target": "enemy",
+        "statusOnly": false,
+        "support": false,
+        "rule": "常规单体",
+        "label": "常规单体"
+      },
+      {
+        "key": "skill",
+        "skillName": "掌心立誓",
+        "route": "vow",
+        "style": "xs195",
+        "direction": "左拳抵心，右掌震开。掌心赤纹与敌前的石楔在同一刻亮起，自己付出的生命单独跳字。",
+        "releaseMs": 290,
+        "hitTimes": [
+          748
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1287,
+        "materialFile": "assets/fx/custom/xs14-atlas.webp",
+        "target": "enemy",
+        "statusOnly": false,
+        "support": false,
+        "rule": "自身与同列敌人",
+        "label": "自身与同列敌人"
+      },
+      {
+        "key": "xs195-skill-2",
+        "skillName": "还契",
+        "route": "return",
+        "style": "xs195",
+        "direction": "两扇玄岩从肋下升起，矿脉的血色逆着裂纹流回胸口。胸甲合拢，指尖才松开。",
+        "releaseMs": 388,
+        "hitTimes": [
+          1007
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1769,
+        "materialFile": "assets/fx/custom/xs14-atlas.webp",
+        "target": "self",
+        "statusOnly": false,
+        "support": true,
+        "rule": "自身",
+        "label": "自身"
+      }
+    ]
+  }
 }

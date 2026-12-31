@@ -94,5 +94,167 @@
         "y": 0.72
       }
     }
-  ]
+  ],
+  "batch10": {
+    "mode": "fxReview=10",
+    "script": "fx/batch10-action.js",
+    "art": {
+      "cells": [
+        [
+          6,
+          6,
+          372,
+          217
+        ],
+        [
+          390,
+          6,
+          356,
+          372
+        ],
+        [
+          774,
+          6,
+          372,
+          319
+        ],
+        [
+          6,
+          390,
+          372,
+          334
+        ],
+        [
+          390,
+          390,
+          372,
+          274
+        ],
+        [
+          774,
+          390,
+          372,
+          309
+        ],
+        [
+          6,
+          774,
+          372,
+          344
+        ]
+      ],
+      "tip": [
+        0.99328,
+        0.096774
+      ],
+      "materialFile": "assets/fx/custom/xs10-atlas.webp",
+      "poses": {
+        "windup": {
+          "file": "assets/fx/custom/xs10-windup.webp",
+          "width": 0.569175,
+          "height": 1.022213,
+          "left": -0.224699,
+          "tip": [
+            0.274376,
+            -0.34004
+          ],
+          "grip": [
+            0.224376,
+            -0.32004
+          ]
+        },
+        "strike": {
+          "file": "assets/fx/custom/xs10-strike.webp",
+          "width": 0.702052,
+          "height": 1.019074,
+          "left": -0.276636,
+          "tip": [
+            0.347992,
+            -0.631952
+          ],
+          "grip": [
+            0.297992,
+            -0.611952
+          ]
+        },
+        "follow": {
+          "file": "assets/fx/custom/xs10-follow.webp",
+          "width": 0.665433,
+          "height": 1.04,
+          "left": -0.265294,
+          "tip": [
+            0.320621,
+            -0.338994
+          ],
+          "grip": [
+            0.270621,
+            -0.318994
+          ]
+        }
+      },
+      "idle": "assets/fx/custom/xs10-idle.webp"
+    },
+    "actions": [
+      {
+        "key": "normal",
+        "skillName": "何满瓯·普攻",
+        "route": "ember",
+        "style": "xs157",
+        "direction": "弹出一滴熔料，薄壳半空凝住，接触时剥落。",
+        "releaseMs": 158,
+        "hitTimes": [
+          411
+        ],
+        "optionalFollow": false,
+        "baseDuration": 767,
+        "materialFile": "assets/fx/custom/xs10-atlas.webp",
+        "target": "enemy",
+        "diagonal": false,
+        "statusOnly": false,
+        "support": false,
+        "rule": "one m100",
+        "label": "常规单体"
+      },
+      {
+        "key": "skill",
+        "skillName": "量松口",
+        "route": "breathe",
+        "style": "xs157",
+        "direction": "明火沿着吹管送到伤处，琉璃接住回流的余温。",
+        "releaseMs": 281,
+        "hitTimes": [
+          709
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1215,
+        "materialFile": "assets/fx/custom/xs10-atlas.webp",
+        "target": "ally",
+        "diagonal": false,
+        "statusOnly": false,
+        "support": true,
+        "rule": "patient cupHeal",
+        "label": "一名受伤的友方本体"
+      },
+      {
+        "key": "xs157-skill-2",
+        "skillName": "压瓯",
+        "route": "shatter",
+        "style": "xs157",
+        "direction": "悬瓯细颈拉长，内壁裂纹逆光爬升。掌心一压，红热熔心撞碎外壳，碎片落后于火流。",
+        "releaseMs": 414,
+        "hitTimes": [
+          1112
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1819,
+        "materialFile": "assets/fx/custom/xs10-atlas.webp",
+        "target": "column",
+        "diagonal": false,
+        "statusOnly": false,
+        "support": false,
+        "rule": "col crushCup",
+        "label": "敌方一列"
+      }
+    ]
+  }
 }

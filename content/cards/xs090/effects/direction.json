@@ -21,33 +21,131 @@
       "skillKey": "skill",
       "skillName": "斜剪",
       "skillText": "造成 180% 物攻，添加 1 层流血；自身物防 -15% 持续 1 回合。\n【流血数值】每层在目标行动开始造成施加者20%物攻的物理周期伤害，持续2次目标行动；同一来源最多3层，逐层计时。使用施加时攻击快照，正常计算物防、减伤和护盾，不暴击、不回怒、不触发追加；净化移除同来源全部层。 【血潮重构】A卡神狙！斜剪无视嘲讽挂流血直切敌方最高攻并剥盾55%！",
-      "mood": "fury",
-      "branchTag": "skill-fury",
-      "visualDirection": "夜影钢剪无视嘲讽斜切后排最高攻，烙下致命流血与碎盾",
-      "durationMs": 2400,
+      "ruleTarget": "固定对角",
+      "visualDirection": "腕部上下错开，双剪沿对角合刃，切口朝外翻。",
+      "durationMs": 985,
       "hitTimes": [
-        1180
+        532
       ],
-      "scope": "targets"
+      "scope": "targets",
+      "actionTrack": {
+        "route": "scissor",
+        "mode": "simultaneous",
+        "targetMode": "single",
+        "targetNote": "工坊六木桩预演按固定对角位选 enemy-4。训练种子 2、3、4 的战报均为 a3 → e2，第五批普通 6v6 种子 2 为 e2 → a3。预演站位与战报 UID 分开记录，实战只按事件目标在 532 ms 合刃。",
+        "releaseMs": 198,
+        "recoveryMs": 453,
+        "optionalFollow": false,
+        "contactHeight": 0.44,
+        "reference": "龙焰葬送",
+        "practiceSeed": 2,
+        "practiceTargets": [
+          {
+            "uid": "e2",
+            "damage": 339
+          }
+        ],
+        "events": "按真实 UID 和段号取首触，受阻不绘制。治疗、护盾及状态独立结算，空间同拍去重。"
+      }
     },
     "ultimate": {
       "skillKey": "xs090-skill-2",
       "skillName": "散爪",
       "skillText": "敌全体各受 140% 物攻；同列友方受 40% 物攻，卞剪夜自己速度 +20%1回合。友伤不能触发队友反击或怒气。 【血潮重构】散爪血刃碎盾75%+穿盾斩杀真伤，后排极限主C无处可藏！",
-      "mood": "rage",
-      "branchTag": "xs090-skill-2-rage",
-      "visualDirection": "散爪漫天寒钢绯刃倾泻敌阵，碎盾75%直斩极限流单核",
-      "durationMs": 3500,
+      "ruleTarget": "敌方全体与自身同列友方",
+      "visualDirection": "两臂张开，跨过阵列逐人对合。刃尖相交后剪口重新张开。",
+      "durationMs": 1328,
       "hitTimes": [
-        1780
+        732
       ],
-      "scope": "shared"
+      "scope": "targets",
+      "actionTrack": {
+        "route": "clasp",
+        "mode": "simultaneous",
+        "targetMode": "allEnemies",
+        "releaseMs": 288,
+        "recoveryMs": 596,
+        "optionalFollow": false,
+        "contactHeight": 0.48,
+        "reference": "龙焰葬送",
+        "practiceSeed": 2,
+        "practiceTargets": [
+          {
+            "uid": "e0",
+            "damage": 263
+          },
+          {
+            "uid": "e1",
+            "damage": 659,
+            "crit": true
+          },
+          {
+            "uid": "e2",
+            "damage": 263
+          },
+          {
+            "uid": "e3",
+            "damage": 263
+          },
+          {
+            "uid": "e4",
+            "damage": 263
+          },
+          {
+            "uid": "e5",
+            "damage": 263
+          }
+        ],
+        "events": "按真实 UID 和段号取首触，受阻不绘制。治疗、护盾及状态独立结算，空间同拍去重。"
+      }
+    },
+    "normal": {
+      "skillKey": "normal",
+      "skillName": "卞剪夜·普攻",
+      "skillText": "造成 100% 物攻 物理伤害，获得 30 怒气。",
+      "ruleTarget": "常规单体",
+      "visualDirection": "短剪向前点切，刃口抛出镜屑。",
+      "durationMs": 690,
+      "hitTimes": [
+        361
+      ],
+      "scope": "targets",
+      "actionTrack": {
+        "route": "snip",
+        "mode": "simultaneous",
+        "targetMode": "single",
+        "releaseMs": 149,
+        "recoveryMs": 329,
+        "optionalFollow": false,
+        "contactHeight": 0.51,
+        "reference": "龙焰葬送",
+        "practiceSeed": 2,
+        "practiceTargets": [
+          {
+            "uid": "e0",
+            "damage": 188
+          }
+        ],
+        "events": "按真实 UID 和段号取首触，受阻不绘制。治疗、护盾及状态独立结算，空间同拍去重。"
+      }
     }
   },
   "assets": [
     "assets/fx/custom/cast-seal.png",
     "assets/fx/custom/skill-impact.png",
-    "assets/fx/custom/ult-impact.png"
+    "assets/fx/custom/ult-impact.png",
+    "assets/fx/custom/xs05-plate.png",
+    "assets/fx/custom/xs05-figures.png",
+    "assets/fx/custom/xs05-materials.webp"
   ],
-  "status": "in_progress"
+  "status": "review",
+  "visualRevision": "xs05",
+  "palette": [
+    "#360f21",
+    "#ff385f",
+    "#bdefff"
+  ],
+  "concept": "镜钢与血槽，拉开双臂，尖端先合，铰接处滞后，余刃反向张开。",
+  "anchors": "xs05-atlas.json 记录相对脚底的姿态、握点与尖端估计。落物取格零下缘，横向取格一右缘，破口贴地，碎屑以中心为轴。阵位左右镜像。",
+  "avoid": "无光球、几何占位、全屏闪白、假目标和伤害。人物及 UI 前保留负空间。"
 }

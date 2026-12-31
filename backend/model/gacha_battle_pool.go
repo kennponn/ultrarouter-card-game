@@ -32,6 +32,7 @@ const (
 
 const battleNodePoolWorkerScript = `
 'use strict';
+` + battleSnapshotEncoder + `
 const vm = require('node:vm');
 
 const ADAPTERS = new Map([
@@ -118,6 +119,7 @@ function handleRequest(frame) {
     sandboxContext.__gachaRequest = frame.request;
     const result = dispatchScript.runInContext(sandboxContext, { timeout });
     sandboxContext.__gachaRequest = null;
+    packBattleSnapshots(result);
     runs++;
     writeFrame({
       id,
@@ -132,7 +134,7 @@ function handleRequest(frame) {
     writeFrame({
       id,
       ok: false,
-      error: err && err.message ? String(err.message) : String(err),
+      error: String(err?.message || '').slice(0, 160),
       rssBytes: process.memoryUsage().rss,
       runs,
     });
@@ -289,14 +291,14 @@ type gachaBattleWorkerReady struct {
 
 type gachaBattleWorkerResponse struct {
 	ID       uint64          `json:"id"`
-	OK       bool            `json:"ok"`
+	OK       *bool           `json:"ok"`
 	Result   json.RawMessage `json:"result"`
 	Error    string          `json:"error"`
 	RSSBytes int64           `json:"rssBytes"`
 	Runs     int             `json:"runs"`
 }
 
-func spawnGachaBattleWorker(nodeBin string, workerScript string, initScriptsJSON []byte) (*gachaBattleWorker, error) {
+func spawnGachaBattleWorker(nodeBin string, workerScript string, initScriptsJSON []byte, initTimeout time.Duration) (*gachaBattleWorker, error) {
 	cmd := exec.Command(nodeBin, "--v8-pool-size=1", "--max-old-space-size=256", "-e", workerScript)
 	stdin, err := cmd.StdinPipe()
 	if err != nil {
@@ -349,7 +351,7 @@ func spawnGachaBattleWorker(nodeBin string, workerScript string, initScriptsJSON
 		readyCh <- nil
 	}()
 
-	timer := time.NewTimer(gachaBattleWorkerInitTimeout)
+	timer := time.NewTimer(initTimeout)
 	defer timer.Stop()
 	select {
 	case err := <-readyCh:
@@ -427,8 +429,8 @@ func (w *gachaBattleWorker) execute(id uint64, mode string, requestJSON []byte, 
 			done <- execResult{err: err}
 			return
 		}
-		if resp.ID != id {
-			done <- execResult{err: errors.New("battle worker response id mismatch")}
+		if resp.ID != id || resp.OK == nil || (*resp.OK && resp.Error != "") || (!*resp.OK && len(resp.Result) != 0) {
+			done <- execResult{err: errors.New("invalid battle worker response envelope")}
 			return
 		}
 		done <- execResult{resp: resp}
@@ -524,7 +526,7 @@ func (p *gachaBattleWorkerPool) acquire(waitLimit time.Duration) (*gachaBattleWo
 			return worker, nil
 		}
 	case <-p.tokens:
-		worker, err := spawnGachaBattleWorker(nodePath, p.workerScript, p.scriptsJSON)
+		worker, err := spawnGachaBattleWorker(nodePath, p.workerScript, p.scriptsJSON, gachaBattleWorkerInitTimeout)
 		if err != nil {
 			p.tokens <- struct{}{}
 			return nil, err
@@ -541,7 +543,7 @@ func (p *gachaBattleWorkerPool) acquire(waitLimit time.Duration) (*gachaBattleWo
 			}
 			return nil, ErrGachaBattleUnavailable
 		case <-p.tokens:
-			worker, err := spawnGachaBattleWorker(nodePath, p.workerScript, p.scriptsJSON)
+			worker, err := spawnGachaBattleWorker(nodePath, p.workerScript, p.scriptsJSON, gachaBattleWorkerInitTimeout)
 			if err != nil {
 				p.tokens <- struct{}{}
 				return nil, err
@@ -594,13 +596,14 @@ func (p *gachaBattleWorkerPool) warmReplacementAsync() {
 		p.mu.Unlock()
 		return
 	}
-	p.mu.Unlock()
 	select {
 	case <-p.tokens:
+		p.activeWorkers.Add(1)
 	default:
+		p.mu.Unlock()
 		return
 	}
-	p.activeWorkers.Add(1)
+	p.mu.Unlock()
 	go func() {
 		defer p.activeWorkers.Done()
 		p.mu.Lock()
@@ -615,7 +618,7 @@ func (p *gachaBattleWorkerPool) warmReplacementAsync() {
 			p.tokens <- struct{}{}
 			return
 		}
-		worker, err := spawnGachaBattleWorker(nodePath, p.workerScript, p.scriptsJSON)
+		worker, err := spawnGachaBattleWorker(nodePath, p.workerScript, p.scriptsJSON, gachaBattleWorkerInitTimeout)
 		if err != nil {
 			p.tokens <- struct{}{}
 			return
@@ -638,26 +641,60 @@ func (p *gachaBattleWorkerPool) warmReplacementAsync() {
 	}()
 }
 
-func (p *gachaBattleWorkerPool) run(mode string, requestJSON []byte, timeout time.Duration, cfg gachaBattlePoolConfig) ([]byte, error) {
+func (p *gachaBattleWorkerPool) run(mode string, requestJSON []byte, timeout time.Duration, cfg gachaBattlePoolConfig, validate func([]byte) bool) ([]byte, error) {
 	if timeout <= 0 {
 		timeout = cfg.Timeout
 	}
 	worker, err := p.acquire(time.Second)
 	if err != nil {
-		return nil, err
+		if errors.Is(err, ErrGachaBattleBusy) {
+			return nil, err
+		}
+		return nil, fmt.Errorf("%w: mode=%s reason=worker_start", ErrGachaBattleUnavailable, mode)
 	}
-	reqID := p.nextReqID.Add(1)
-	resp, execErr := worker.execute(reqID, mode, requestJSON, timeout)
-	if execErr != nil {
-		p.releaseOrRecycle(worker, false, cfg)
-		return nil, fmt.Errorf("%w: %v", ErrGachaBattleUnavailable, execErr)
+	// A dead pipe (including a worker that exited while idle) must not cost a
+	// player a battle. Retry only the pure simulation, on a clean VM, with
+	// the same serialized input/seed, capacity token and remaining deadline.
+	deadline := time.Now().Add(timeout)
+	for attempt := 0; ; attempt++ {
+		remaining := time.Until(deadline)
+		if remaining <= 0 {
+			p.releaseOrRecycle(worker, true, cfg)
+			return nil, fmt.Errorf("%w: mode=%s reason=vm_timeout", ErrGachaBattleUnavailable, mode)
+		}
+		resp, execErr := worker.execute(p.nextReqID.Add(1), mode, requestJSON, remaining)
+		if execErr == nil {
+			if !*resp.OK {
+				failure := battleScriptFailure(mode, resp.Error)
+				p.releaseOrRecycle(worker, errors.Is(failure, ErrGachaBattleInput), cfg)
+				return nil, failure
+			}
+			// Validate before releasing the worker. A malformed battle result
+			// must never be settled or leave a broken VM in circulation.
+			if len(resp.Result) == 0 || bytes.Equal(resp.Result, []byte("null")) || !validate(resp.Result) {
+				p.releaseOrRecycle(worker, false, cfg)
+				return nil, invalidBattleReport(mode)
+			}
+			p.releaseOrRecycle(worker, true, cfg)
+			return resp.Result, nil
+		}
+		if errors.Is(execErr, context.DeadlineExceeded) {
+			p.releaseOrRecycle(worker, false, cfg)
+			return nil, fmt.Errorf("%w: mode=%s reason=vm_timeout", ErrGachaBattleUnavailable, mode)
+		}
+		if attempt > 0 || time.Until(deadline) <= 0 {
+			p.releaseOrRecycle(worker, false, cfg)
+			return nil, fmt.Errorf("%w: mode=%s reason=worker_transport", ErrGachaBattleUnavailable, mode)
+		}
+		p.killedCount.Add(1)
+		worker.kill()
+		worker, err = spawnGachaBattleWorker(worker.cmd.Path, p.workerScript, p.scriptsJSON, min(time.Until(deadline), gachaBattleWorkerInitTimeout))
+		if err != nil {
+			p.tokens <- struct{}{}
+			return nil, fmt.Errorf("%w: mode=%s reason=worker_restart", ErrGachaBattleUnavailable, mode)
+		}
+		p.spawnedCount.Add(1)
 	}
-	if !resp.OK {
-		p.releaseOrRecycle(worker, false, cfg)
-		return nil, fmt.Errorf("%w: %s", ErrGachaBattleUnavailable, resp.Error)
-	}
-	p.releaseOrRecycle(worker, true, cfg)
-	return []byte(resp.Result), nil
 }
 
 func (p *gachaBattleWorkerPool) shutdown() {

@@ -9,8 +9,8 @@
       "variant": "default",
       "defaultVariant": true,
       "mode": "sheet",
-      "slug": "xs269-skill-default",
-      "file": "assets/fx/sequence-v2/skill-batch14.png",
+      "slug": "xs269-skill-xs02",
+      "file": "assets/fx/sequence-v2/skill-xs02.png",
       "columns": 6,
       "rows": 4,
       "frames": 24,
@@ -28,24 +28,204 @@
         "vignette": "#422C61",
         "rim": "#CFA6FF",
         "accent": "#FFE8C2",
-        "intensity": 0.85,
-        "motes": 24,
+        "intensity": 0.78,
+        "motes": 17,
         "groundPool": true,
         "shatterOnUlt": false,
         "hitStopOnUlt": false
       },
-      "baseDuration": 2420,
+      "baseDuration": 2800,
       "hitTimes": [
-        1200
+        1400
       ],
       "playbackRate": 1,
-      "scope": "targets",
-      "sizeFactor": 0.72,
+      "scope": "flank",
+      "sizeFactor": 0.83,
       "layer": "both",
       "blend": "normal",
       "anchor": {
         "x": 0.5,
         "y": 0.72
+      },
+      "reconstructionBatch": "xs-fx-batch02",
+      "legacyFile": "assets/fx/sequence-v2/skill-batch14.png",
+      "frameTimes": [
+        0,
+        116.667,
+        233.333,
+        350,
+        466.667,
+        583.333,
+        700,
+        816.667,
+        933.333,
+        1050,
+        1166.667,
+        1283.333,
+        1400,
+        1516.667,
+        1633.333,
+        1750,
+        1866.667,
+        1983.333,
+        2100,
+        2216.667,
+        2333.333,
+        2450,
+        2566.667,
+        2683.333
+      ],
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 810
+        },
+        {
+          "id": "hit-01",
+          "at": 1400
+        },
+        {
+          "id": "recover-start",
+          "at": 1580
+        },
+        {
+          "id": "recover-end",
+          "at": 2800
+        }
+      ],
+      "sourceFrames": [
+        "assets/fx/custom/skill-xs02-cast.png",
+        "assets/fx/custom/skill-xs02-impact.png",
+        "assets/fx/custom/skill-xs02-recover.png",
+        "assets/fx/custom/skill-xs02-travel.png"
+      ],
+      "flight": {
+        "motif": "mirror",
+        "hitMode": "simultaneous",
+        "releaseMs": 810,
+        "recoverMs": 1580,
+        "targetMode": "self",
+        "diagonal": false,
+        "support": true,
+        "arc": 45,
+        "wave": 14,
+        "sound": "bell",
+        "subtitle": "紫绸挑起空心镜框，在己方侧翼挂住一枚灯芯",
+        "colors": [
+          "#A87AE0",
+          "#FFE8C2"
+        ],
+        "tuning": {
+          "chargeMs": 810,
+          "travelMs": 590,
+          "recoveryMs": 1220,
+          "scale": 1,
+          "shake": 0.08,
+          "flash": 0.1,
+          "cutin": false,
+          "particleScale": 0.7
+        }
+      },
+      "action": {
+        "style": "mirror",
+        "ultimate": false,
+        "releaseMs": 231,
+        "hitTimes": [
+          646
+        ],
+        "recoveryMs": 580,
+        "stride": 0.13,
+        "lift": 0.055,
+        "force": 0,
+        "mode": "simultaneous",
+        "register": "mirror",
+        "direction": "侧身掌灯，侧翼纸骨逐折展开，镜偶立起",
+        "poses": {
+          "windup": {
+            "file": "assets/battle/windup.webp",
+            "height": 0.96,
+            "width": 0.6131,
+            "left": -0.3532,
+            "tip": [
+              0.1578,
+              -0.7016
+            ]
+          },
+          "strike": {
+            "file": "assets/battle/strike.webp",
+            "height": 0.98,
+            "width": 0.83,
+            "left": -0.4019,
+            "tip": [
+              0.3816,
+              -0.934
+            ]
+          },
+          "follow": {
+            "file": "assets/battle/follow.webp",
+            "height": 0.96,
+            "width": 0.6906,
+            "left": -0.3955,
+            "tip": [
+              0.242,
+              -0.4242
+            ]
+          }
+        },
+        "materialFile": "assets/fx/custom/xs02-materials.webp",
+        "cells": [
+          [
+            4,
+            4,
+            312,
+            130
+          ],
+          [
+            324,
+            4,
+            158,
+            312
+          ],
+          [
+            4,
+            324,
+            312,
+            295
+          ],
+          [
+            324,
+            324,
+            260,
+            308
+          ]
+        ],
+        "cardId": "xs269",
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 231
+          },
+          {
+            "id": "hit-01",
+            "at": 646
+          },
+          {
+            "id": "recover-start",
+            "at": 736
+          },
+          {
+            "id": "recover-end",
+            "at": 1226
+          }
+        ]
       }
     },
     {
@@ -55,8 +235,8 @@
       "variant": "default",
       "defaultVariant": true,
       "mode": "sheet",
-      "slug": "xs269-ult-default",
-      "file": "assets/fx/sequence-v2/xs269-skill-2-batch14.png",
+      "slug": "xs269-xs269-skill-2-xs02",
+      "file": "assets/fx/sequence-v2/xs269-skill-2-xs02.png",
       "columns": 8,
       "rows": 8,
       "frames": 64,
@@ -74,25 +254,417 @@
         "vignette": "#422C61",
         "rim": "#CFA6FF",
         "accent": "#FFE8C2",
-        "intensity": 1.12,
-        "motes": 38,
+        "intensity": 0.78,
+        "motes": 32,
         "groundPool": true,
         "shatterOnUlt": false,
         "hitStopOnUlt": false
       },
-      "baseDuration": 3480,
+      "baseDuration": 4800,
       "hitTimes": [
-        1760
+        2325
       ],
       "playbackRate": 1,
       "scope": "shared",
-      "sizeFactor": 0.58,
+      "sizeFactor": 0.89,
       "layer": "both",
       "blend": "normal",
       "anchor": {
         "x": 0.5,
         "y": 0.72
+      },
+      "reconstructionBatch": "xs-fx-batch02",
+      "legacyFile": "assets/fx/sequence-v2/xs269-skill-2-batch14.png",
+      "frameTimes": [
+        0,
+        75,
+        150,
+        225,
+        300,
+        375,
+        450,
+        525,
+        600,
+        675,
+        750,
+        825,
+        900,
+        975,
+        1050,
+        1125,
+        1200,
+        1275,
+        1350,
+        1425,
+        1500,
+        1575,
+        1650,
+        1725,
+        1800,
+        1875,
+        1950,
+        2025,
+        2100,
+        2175,
+        2250,
+        2325,
+        2400,
+        2475,
+        2550,
+        2625,
+        2700,
+        2775,
+        2850,
+        2925,
+        3000,
+        3075,
+        3150,
+        3225,
+        3300,
+        3375,
+        3450,
+        3525,
+        3600,
+        3675,
+        3750,
+        3825,
+        3900,
+        3975,
+        4050,
+        4125,
+        4200,
+        4275,
+        4350,
+        4425,
+        4500,
+        4575,
+        4650,
+        4725
+      ],
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 1220
+        },
+        {
+          "id": "hit-01",
+          "at": 2325
+        },
+        {
+          "id": "recover-start",
+          "at": 2925
+        },
+        {
+          "id": "recover-end",
+          "at": 4800
+        }
+      ],
+      "sourceFrames": [
+        "assets/fx/custom/ult-xs02-cast.png",
+        "assets/fx/custom/ult-xs02-impact.png",
+        "assets/fx/custom/ult-xs02-recover.png",
+        "assets/fx/custom/ult-xs02-travel.png"
+      ],
+      "flight": {
+        "motif": "mirror",
+        "hitMode": "simultaneous",
+        "releaseMs": 1220,
+        "recoverMs": 2925,
+        "targetMode": "team",
+        "diagonal": false,
+        "support": true,
+        "arc": 45,
+        "wave": 14,
+        "sound": "bell",
+        "subtitle": "镜缘解体为暖色灯萤，烟幕向友方回收",
+        "colors": [
+          "#A87AE0",
+          "#FFE8C2"
+        ],
+        "tuning": {
+          "chargeMs": 1220,
+          "travelMs": 1105,
+          "recoveryMs": 1800,
+          "scale": 1,
+          "shake": 0.08,
+          "flash": 0.1,
+          "cutin": true,
+          "particleScale": 0.95
+        }
+      },
+      "action": {
+        "style": "mirror",
+        "ultimate": true,
+        "releaseMs": 243,
+        "hitTimes": [
+          718
+        ],
+        "recoveryMs": 625,
+        "stride": 0.15,
+        "lift": 0.06,
+        "force": 0,
+        "mode": "simultaneous",
+        "register": null,
+        "direction": "双手向内撤灯，折纸收拢，镜光分向受疗队友",
+        "poses": {
+          "windup": {
+            "file": "assets/battle/windup.webp",
+            "height": 0.96,
+            "width": 0.6131,
+            "left": -0.3532,
+            "tip": [
+              0.1578,
+              -0.7016
+            ]
+          },
+          "strike": {
+            "file": "assets/battle/strike.webp",
+            "height": 0.98,
+            "width": 0.83,
+            "left": -0.4019,
+            "tip": [
+              0.3816,
+              -0.934
+            ]
+          },
+          "follow": {
+            "file": "assets/battle/follow.webp",
+            "height": 0.96,
+            "width": 0.6906,
+            "left": -0.3955,
+            "tip": [
+              0.242,
+              -0.4242
+            ]
+          }
+        },
+        "materialFile": "assets/fx/custom/xs02-materials.webp",
+        "cells": [
+          [
+            4,
+            4,
+            312,
+            130
+          ],
+          [
+            324,
+            4,
+            158,
+            312
+          ],
+          [
+            4,
+            324,
+            312,
+            295
+          ],
+          [
+            324,
+            324,
+            260,
+            308
+          ]
+        ],
+        "cardId": "xs269",
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 243
+          },
+          {
+            "id": "hit-01",
+            "at": 718
+          },
+          {
+            "id": "recover-start",
+            "at": 808
+          },
+          {
+            "id": "recover-end",
+            "at": 1343
+          }
+        ]
       }
+    },
+    {
+      "name": "曹借面",
+      "variant": "default",
+      "defaultVariant": true,
+      "palette": {
+        "primary": "#A87AE0",
+        "accent": "#FFE8C2",
+        "tone": "#1F162E",
+        "vignette": "#422C61"
+      },
+      "reconstructionBatch": "xs-fx-batch02",
+      "layer": "both",
+      "flight": {
+        "motif": "mirror",
+        "hitMode": "simultaneous",
+        "releaseMs": 167,
+        "recoverMs": 527,
+        "targetMode": "single",
+        "diagonal": false,
+        "support": false,
+        "arc": 45,
+        "wave": 14,
+        "sound": "bell",
+        "subtitle": "侧翼纸梭快掠，留一线镜光",
+        "colors": [
+          "#A87AE0",
+          "#FFE8C2"
+        ],
+        "tuning": {
+          "chargeMs": 167,
+          "travelMs": 360,
+          "recoveryMs": 262,
+          "scale": 1,
+          "shake": 0.08,
+          "flash": 0.1,
+          "cutin": false,
+          "particleScale": 0.7
+        }
+      },
+      "action": {
+        "style": "mirror",
+        "ultimate": false,
+        "releaseMs": 167,
+        "hitTimes": [
+          437
+        ],
+        "recoveryMs": 352,
+        "stride": 0.13,
+        "lift": 0.055,
+        "force": 0.66,
+        "mode": "simultaneous",
+        "register": null,
+        "direction": "侧翼纸梭快掠，留一线镜光",
+        "poses": {
+          "windup": {
+            "file": "assets/battle/windup.webp",
+            "height": 0.96,
+            "width": 0.6131,
+            "left": -0.3532,
+            "tip": [
+              0.1578,
+              -0.7016
+            ]
+          },
+          "strike": {
+            "file": "assets/battle/strike.webp",
+            "height": 0.98,
+            "width": 0.83,
+            "left": -0.4019,
+            "tip": [
+              0.3816,
+              -0.934
+            ]
+          },
+          "follow": {
+            "file": "assets/battle/follow.webp",
+            "height": 0.96,
+            "width": 0.6906,
+            "left": -0.3955,
+            "tip": [
+              0.242,
+              -0.4242
+            ]
+          }
+        },
+        "normal": true,
+        "materialFile": "assets/fx/custom/xs02-materials.webp",
+        "cells": [
+          [
+            4,
+            4,
+            312,
+            130
+          ],
+          [
+            324,
+            4,
+            158,
+            312
+          ],
+          [
+            4,
+            324,
+            312,
+            295
+          ],
+          [
+            324,
+            324,
+            260,
+            308
+          ]
+        ],
+        "cardId": "xs269",
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 167
+          },
+          {
+            "id": "hit-01",
+            "at": 437
+          },
+          {
+            "id": "recover-start",
+            "at": 527
+          },
+          {
+            "id": "recover-end",
+            "at": 789
+          }
+        ]
+      },
+      "mode": "action",
+      "skillKey": "normal",
+      "skillName": "曹借面·普攻",
+      "slug": "xs269-normal-xs02",
+      "playbackRate": 1,
+      "baseDuration": 789,
+      "hitTimes": [
+        437
+      ],
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 167
+        },
+        {
+          "id": "hit-01",
+          "at": 437
+        },
+        {
+          "id": "recover-start",
+          "at": 527
+        },
+        {
+          "id": "recover-end",
+          "at": 789
+        }
+      ],
+      "sourceFrames": [
+        "assets/fx/custom/xs02-materials.webp"
+      ]
     }
   ]
 }

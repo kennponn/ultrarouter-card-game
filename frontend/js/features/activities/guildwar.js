@@ -13,13 +13,43 @@ function guildWarGirlById(id){
   }
   return undefined;
 }
-function guildWarCardStatsMarkup(rows){
-  if(!rows?.length)return '';
-  return `<ul class="guildwar-card-stats">${rows.map(r=>`<li><b>${esc(r.name||guildWarGirlById(r.girl_id)?.name||r.girl_id)}</b><p>有效伤害 ${r.damage||0} · 实际治疗 ${r.healing||0} · 提供护盾 ${r.shielding||0}</p><p>生命受伤 ${r.taken||0} · 护盾吸收 ${r.absorbed||0} · 怒气技能 ${r.casts||0} 次</p></li>`).join('')}</ul>`;
+function guildWarFace(id) {
+  const g=guildWarGirlById(id);
+  return g?.img ? `<img src="${esc(g.img)}" alt="" decoding="async" loading="lazy" draggable="false">` : '';
 }
-function guildWarReplayStatsMarkup(receipt){
-  if(!receipt.guildwar?.cards)return '';
-  return `<details><summary>双方逐角色战斗统计</summary>${receipt.guildwar.cards.map((rows,n)=>`<h4>${n?'右方':'左方'}</h4>${guildWarCardStatsMarkup(rows)}${receipt.guildwar.unattributed?.[n]?`<p>无法归属具体角色的持续伤害：${receipt.guildwar.unattributed[n]}</p>`:''}`).join('')}<p>有效伤害含护盾吸收，治疗只计实际恢复；自身代价不计伤害，保命生命重设不计治疗。</p></details>`;
+
+const warMetrics = [
+  ['damage','有效伤害'], ['healing','实际治疗'], ['shielding','提供护盾'],
+  ['taken','生命受伤'], ['absorbed','护盾吸收'], ['casts','怒气技能']
+];
+
+function guildWarCardStatsMarkup(rows, maxima, best) {
+  if (!rows?.length) return '';
+  // Keep the large roster's secondary stats inexpensive until the user opens them.
+  if (!maxima) return `<ul class="gw-combat-list">${rows.map(r=>`<li><b>${esc(r.name || guildWarGirlById(r.girl_id)?.name || r.girl_id)}</b> ${warMetrics.map(([key,label])=>label+' '+(Number(r[key])||0)).join(' · ')}</li>`).join('')}</ul>`;
+  return `<ul class="gw-scorecards">${rows.map(r=>`<li>
+    ${guildWarFace(r.girl_id)}<strong>${esc(r.name || guildWarGirlById(r.girl_id)?.name || r.girl_id)}</strong>
+    ${best===r?'<em title="本场最高有效伤害">MVP</em>':''}
+    ${warMetrics.map(([key,label],i)=>{
+      const value=Number(r[key])||0;
+      return `<span style="--amount:${(value*100/maxima[i]).toFixed(2)}%"><small>${label} </small>${fleetNumber(value)}</span>`;
+    }).join('')}</li>`).join('')}</ul>`;
+}
+
+function guildWarReplayStatsMarkup(receipt) {
+  const cards=receipt.guildwar?.cards;
+  if (!cards) return '';
+  const rows=cards.flat().filter(Boolean);
+  const maxima=warMetrics.map(([key])=>Math.max(1,...rows.map(r=>Number(r[key])||0)));
+  const best=rows.find(r=>r.damage===maxima[0]);
+  return `<section class="gw-settlement">
+    <h4 class="gw-stat-title">双方角色战斗统计</h4>
+    ${cards.map((team,n)=>`<section><h4>${n?'右方':'左方'}</h4>
+      ${guildWarCardStatsMarkup(team,maxima,best)}
+      ${receipt.guildwar.unattributed?.[n]?`<p>无法归属具体角色的持续伤害：${fleetNumber(receipt.guildwar.unattributed[n])}</p>`:''}
+    </section>`).join('')}
+    <p>有效伤害含护盾吸收，治疗只计实际恢复。自身代价不计伤害，保命生命重设不计治疗。</p>
+  </section>`;
 }
 function guildWarWaitingMarkup(report){
   if(!report.waiting?.length)return '';
@@ -48,7 +78,7 @@ async function startGuildWarSequence(){
   try{
     const first=await Store.api(`${SITE.ep.guildwarReport}?edition=${encodeURIComponent(match.edition)}&round=${match.round}&slot=${match.slot}&page=1`,'GET');
     if(epoch!==Store.sessionEpoch||token!==guildWarReplayRequest||document.body.dataset.page!=='page-guildwar'||guildWarUI.report?.match!==r.match)return;
-    const b=first.bouts[0];if(!b)return toast('本场没有已保存的成员战报');
+    const b=first.bouts[0];if(!b)return toast('本场暂无成员回放');
     return playGuildWarReplay({edition:match.edition,round:match.round,slot:match.slot,wave:b.wave,pair:b.pair},true,token);
   }catch(e){if(epoch===Store.sessionEpoch&&token===guildWarReplayRequest)toast(e.message);}
 }
@@ -58,7 +88,7 @@ function finishGuildWarSequence(battle){
   if(battle.guildWarAdvancing)return true;
   battle.guildWarAdvancing=true;
   c.pending={...c.cursor,...next};
-  showModal('<p role="status">正在读取下一场原始战报…</p><button class="fleet-button" onclick="leaveActivityReplay()">停止连续回放</button>');
+  showModal('<p role="status">正在读取下一场回放…</p><button class="fleet-button" onclick="leaveActivityReplay()">停止连续回放</button>');
   // Let the current playback finish cleanup before installing the next battle.
   setTimeout(()=>retryGuildWarSequence(),0);
   return true;
@@ -71,10 +101,45 @@ function retryGuildWarSequence(){
   c.loading=playGuildWarReplay(c.pending,true,c.token).finally(()=>{c.loading=null;});
   return c.loading;
 }
-function guildWarPager(kind,page){if(!page||page.total<=page.size)return '';const n=page.number,pages=Math.max(1,Math.ceil(page.total/page.size));return `<nav class="fleet-actions" aria-label="${{history:'历届记录',matches:'比赛列表',board:'排行榜',report:'成员战报'}[kind]}分页"><button class="fleet-button" data-gw-page="${kind}" data-gw-number="${n-1}" ${n<=1?'disabled':''}>上一页</button><span>第 ${n} / ${pages} 页 · 共 ${page.total} 条</span><button class="fleet-button" data-gw-page="${kind}" data-gw-number="${n+1}" ${page.more?'':'disabled'}>下一页</button></nav>`;}
+function guildWarPager(kind,page){if(!page||page.total<=page.size)return '';const n=page.number,pages=Math.max(1,Math.ceil(page.total/page.size));return `<nav class="fleet-actions" aria-label="${{history:'历届记录',matches:'比赛列表',board:'排行榜',report:'成员战果'}[kind]}分页"><button class="fleet-button" data-gw-page="${kind}" data-gw-number="${n-1}" ${n<=1?'disabled':''}>上一页</button><span>第 ${n} / ${pages} 页 · 共 ${page.total} 条</span><button class="fleet-button" data-gw-page="${kind}" data-gw-number="${n+1}" ${page.more?'':'disabled'}>下一页</button></nav>`;}
 function guildWarQueryString(){const fields=[];if(guildWarUI.edition)fields.push('edition='+encodeURIComponent(guildWarUI.edition));for(const [key,n] of Object.entries(guildWarUI.pages))if(n>1)fields.push(key+'_page='+n);if(guildWarUI.filter!=='all')fields.push('filter='+guildWarUI.filter);return fields.length?'?'+fields.join('&'):'';}
-function guildWarHealthMarkup(rows){return (rows||[]).map(h=>`${esc(guildWarGirlById(h.girl_id)?.name||h.girl_id)} ${h.hp}/${h.max_hp}${h.hp===0?'（阵亡）':''}`).join(' · ');}
-function guildWarStatsMarkup(r){if(!r.stats?.length)return '';return `<div class="guildwar-stats">${r.stats.map((s,n)=>`<section><h5>${esc(n?r.match.right_name:r.match.left_name)}</h5><p>初始 ${s.members} 人 · 可继续参战 ${s.active} · 阵亡 ${s.fallen} · 超时淘汰 ${s.eliminated}</p><p>实际剩余生命 ${s.health_complete===false?'部分早期记录缺失':`${s.hp}/${s.max_hp}`} · 有效伤害 ${s.damage}</p><details><summary>锁定成员与当前状态</summary><ul>${s.roster.map(m=>`<li><b>${esc(m.name)}</b> · ${esc(m.out||'可继续参战')}<p>${(m.squad||[]).map(id=>esc(guildWarGirlById(id)?.name||id)).join('、')}</p><small>${guildWarHealthMarkup(m.health)||'尚无已保存的生命记录'}</small><p>${m.last_wave?'最近出战：第 '+m.last_wave+' 波':'尚无出战记录'}</p>${m.combat_complete===false?'<p>早期角色统计不完整，仅显示已记录部分</p>':''}${guildWarCardStatsMarkup(m.combat)}</li>`).join('')}</ul></details></section>`).join('')}</div>`;}
+function guildWarHealthBar(hp,max) {
+  if (!(max>0)) return '';
+  const percent=Math.min(100,Math.max(0,Math.round(hp*100/max)));
+  return `<span class="gw-hp" title="${percent}%"><i style="width:${percent}%"></i></span>`;
+}
+
+function guildWarHealthMarkup(rows) {
+  return (rows||[]).map(h=>`${esc(guildWarGirlById(h.girl_id)?.name||h.girl_id)} ${Math.ceil(100*h.hp/Math.max(1,h.max_hp))}%${h.hp===0?'（阵亡）':''}`).join(' · ');
+}
+
+function guildWarCrewMember(m) {
+  const health=new Map((m.health||[]).map(h=>[h.girl_id,h]));
+  const squad=m.squad?.length?m.squad:[...health.keys()];
+  return `<article class="gw-sailor">
+    <div><strong>${esc(m.name)}</strong><b class="${m.out?'gw-eliminated':''}">${esc(m.out||'可继续参战')}</b></div>
+    <div class="gw-squad">${squad.map(id=>{
+      const h=health.get(id),name=esc(guildWarGirlById(id)?.name||id);
+      return `<span class="${h?.hp===0?'is-fallen':''}" title="${name}">${guildWarFace(id)||name}${h?guildWarHealthBar(h.hp,h.max_hp):''}</span>`;
+    }).join('')}</div>
+    <details><summary>${m.last_wave?'第 '+m.last_wave+' 波出战':'尚无出战记录'} · 角色明细</summary>
+      <p>${squad.map(id=>esc(guildWarGirlById(id)?.name||id)).join('、')}</p>
+      <p>${guildWarHealthMarkup(m.health)||'尚无已保存的生命记录'}</p>
+      ${m.combat_complete===false?'<p>早期角色统计不完整，仅显示已记录部分</p>':''}
+      ${guildWarCardStatsMarkup(m.combat)}
+    </details></article>`;
+}
+
+function guildWarStatsMarkup(r) {
+  if (!r.stats?.length) return '';
+  return `<h3 class="gw-section-label">参战成员详情</h3><div class="gw-rosters">${r.stats.map((side,n)=>`
+    <section>
+      <h4>${esc(n?r.match.right_name:r.match.left_name)}</h4>
+      <p>初始 ${side.members} 人 · 可继续参战 ${side.active} · 阵亡 ${side.fallen} · 超时淘汰 ${side.eliminated}</p>
+      <p>剩余生命比例 ${side.health_complete===false?'部分早期记录缺失':`${Math.ceil(100*side.hp/Math.max(1,side.max_hp))}%`} · 有效伤害 ${side.damage}</p>
+      ${(side.roster||[]).map(guildWarCrewMember).join('')}
+    </section>`).join('')}</div>`;
+}
 function guildWarTime(ms){return new Date(ms).toLocaleString('zh-CN',{timeZone:'Asia/Shanghai',hour12:false});}
 function guildWarResource(id) {
   const itemName = Store.profile?.items?.items?.[id]?.name;
@@ -85,7 +150,7 @@ function guildWarResource(id) {
 }
 function guildWarCurrent(v=guildWarUI.view){return !!v&&guildWarUI.next===v.next.id&&guildWarUI.version===(v.me?.version||0);}
 function guildWarEditable(v=guildWarUI.view){return !!v&&v.can_edit&&Store.serverNow()<v.next.start_at&&guildWarCurrent(v)&&guildWarUI.epoch===Store.sessionEpoch;}
-function guildWarLegal(){const ids=guildWarUI.draft.filter(Boolean);return ids.length>0&&ids.length<=6&&ids.every(id=>SAVE.girls[id]?.star>0)&&new Set(ids).size===ids.length;}
+function guildWarLegal(squad = guildWarUI.draft){const ids=squad.filter(Boolean);return ids.length>0&&ids.length<=6&&ids.every(id=>SAVE.girls[id]?.star>0)&&new Set(ids).size===ids.length;}
 function resetGuildWarDraft(v){guildWarUI.draft=Array.from({length:6},(_,i)=>(v.me?.squad||SAVE.squad)[i]||'');guildWarUI.version=v.me?.version||0;guildWarUI.next=v.next.id;guildWarUI.dirty=false;}
 function guildWarMatchKey(m){return `${m.round},${m.slot}`;}
 function guildWarMatchVisible(m,v){const code=guildWarUI.filter==='mine'?v.my_guild_code:guildWarUI.filter==='guild'?v.guild?.code:null;return guildWarUI.filter==='all'||!!code&&(m.left_code===code||m.right_code===code);}
@@ -116,7 +181,7 @@ function guildWarMatchesMarkup(matches, v) {
           </div>
           <p class="sf-desc">${m.status === "bye" ? "轮空自动晋级，不计入真实胜场" : done ? `${esc(m.decision)} · 胜方：${esc(m.winner === m.left_code ? m.left_name : m.right_name)}` : `第 ${(m.wave || 0) + 1} 波舰队接力准备中`}</p>
         </div>
-        <button type="button" class="sf-btn sf-btn-cyan" data-gw-report="${guildWarMatchKey(m)}" ${guildWarCanReport(m, v) ? "" : "disabled"}>查看战报 →</button>
+        <button type="button" class="sf-btn sf-btn-cyan" data-gw-report="${guildWarMatchKey(m)}" ${guildWarCanReport(m, v) ? "" : "disabled"}>查看战果 →</button>
       </article>
     `;
   }).join("") || `
@@ -219,27 +284,37 @@ function guildWarPowerBadge(v) {
 }
 
 function guildWarEntry(v) {
-  const busy = guildWarUI.busy, edit = guildWarEditable(v) && !busy, signed = v.me?.status === 'open';
+  const edit = guildWarEditable(v) && !guildWarUI.busy;
   const rank = v.board.find(r=>r.code === (v.my_guild_code || v.guild?.code));
   const members = v.entries.map((e,n)=>{
     const squad = (e.squad || []).map(id=>guildWarGirlById(id)).filter(Boolean);
     return `<button type="button" class="regatta-member" data-gw-roster="${n}" title="查看阵容">
-      <img src="${esc(squad[0]?.img || fleetMemberAvatar(e))}" alt=""><span><b>${esc(e.name)}</b>
-        <span>${squad.slice(0,6).map(g=>`<img src="${esc(g.img)}" alt="${esc(g.name)}">`).join('')}</span>
+      <img loading="lazy" decoding="async" src="${esc(squad[0]?.img || fleetMemberAvatar(e))}" alt=""><span><b>${esc(e.name)}</b>
+        <span>${squad.slice(0,6).map(g=>`<img loading="lazy" decoding="async" src="${esc(g.img)}" alt="${esc(g.name)}">`).join('')}</span>
         ${e.power ? `战力 ${fleetNumber(e.power)}` : '查看阵容'}</span></button>`;
   }).join('');
   return `<section class="regatta-deck port-paper">
-    <h3 class="port-label">公会战编队</h3>${guildWarPowerBadge(v)}
+    <header class="gw-deck-tools">
+      <h3>公会战出战队伍</h3><span>先选阵位，再选择角色替换</span>
+      <time>截止 ${guildWarTime(v.next.start_at)}</time>
+      <button type="button" class="gw-action" data-gw-sync-main ${edit ? '' : 'disabled'}>选择主页编队</button>
+    </header>
+    ${guildWarPowerBadge(v)}
     <div class="war-six-grid">${guildWarUI.draft.map((id,i)=>guildWarFormationSlot(id,i,true)).join('')}</div>
     ${guildWarBenchMarkup()}
   </section>
-  <aside class="regatta-side port-paper"><h3>✧ 已报名队伍 ${v.entries.length}/${v.guild?.member_limit || '—'}</h3>
+  <details class="gw-signed"><summary>已报名队伍 ${v.entries.length}/${v.guild?.member_limit || '—'}</summary>
+  <aside class="regatta-side port-paper">
     <div class="regatta-members">${members || (v.guild ? '<p>暂无报名船员</p>' : '<button class="port-btn aqua" data-nav="page-fleet">前往公会</button>')}</div>
     <h3>周奖励状态</h3><button data-gw-section="rewards" class="regatta-prize"><b>♛ 查看排名奖励</b>
     <small>${rank?.rank ? `第 ${rank.rank} 名 · ${rank.wins} 胜 ${rank.losses} 负` : '开战后按公会排名结算'}</small></button>
-    <button type="button" class="port-btn aqua" data-gw-sync-main ${edit ? '' : 'disabled'}>▶ 同步主队</button>
-  </aside>
-  <footer class="regatta-foot"><b class="port-paper">✓　已选 ${guildWarUI.draft.filter(Boolean).length}/6</b>
+  </aside></details>
+  ${guildWarDraftFooter(v)}`;
+}
+
+function guildWarDraftFooter(v) {
+  const busy=guildWarUI.busy, edit=guildWarEditable(v) && !busy, signed=v.me?.status==='open';
+  return `<footer class="regatta-foot"><b class="port-paper">✓　已选 ${guildWarUI.draft.filter(Boolean).length}/6</b>
     ${guildWarUI.dirty ? `<button class="port-btn pale" data-gw-reload ${busy?'disabled':''}>还原已保存</button>` : ''}
     ${signed ? `<button class="port-btn pale" data-gw-cancel ${edit?'':'disabled'}>取消报名</button>` : ''}
     <span role="status">${busy ? '正在提交…' : guildWarUI.dirty && !guildWarCurrent(v) ? '版本已更新，草稿已保留，请还原后调整' : guildWarUI.dirty ? '尚未保存' : !edit ? '暂不可报名' : ''}</span>
@@ -253,7 +328,7 @@ function guildWarRanking(v) {
   const island = v.islands.find(entry=>entry.edition===v.edition?.id);
   const standings = v.board.map(r=>`<article><b>${r.rank || '—'}</b><span>${esc(r.name)}${r.code === v.guild?.code ? ' · 本会':''}
     <small>${r.members} 队 · ${r.wins} 胜 ${r.losses} 负 ${r.byes ? `${r.byes} 轮空` : ''}${!r.rank ? ` · 争夺 ${r.low}–${r.high} 名`:''}</small></span>
-    <button class="port-mini" data-gw-section="reports">战报</button></article>`).join('');
+    <button class="port-mini" data-gw-section="reports">战果</button></article>`).join('');
   return `<div class="regatta-kpi port-paper"><span>已集结 ${v.entries.length}/${v.guild?.member_limit || '—'}</span>
     <span>${v.me?.status==='open'?'✓ 已报名就绪':'待报名'}</span>
     <span>资源倍率 ${island ? `×${(island.numerator/island.denominator/(island.rank_scale||1)).toFixed(2)}` : '待结算'}</span><button class="port-mini" data-gw-section="rewards">排名奖励</button></div>
@@ -277,14 +352,14 @@ function guildWarArchive(v) {
     <div class="regatta-log">${guildWarPager('matches',v.pages?.matches)}
     ${matches.length ? guildWarMatchesMarkup(matches,v) : `<div class="regatta-empty"><div></div><b>✧　${message}　✧</b><button class="port-btn aqua" data-gw-section="ranking">✦ 查看赛程</button></div>`}</div>
   </div>
-  <dialog id="guildwar-report" class="guild-dialog war-report-dialog" aria-label="公会对战战报">${guildWarReportMarkup()}</dialog>`;
+  <dialog id="guildwar-report" class="guild-dialog war-report-dialog" aria-label="公会对战战果">${guildWarReportMarkup()}</dialog>`;
 }
 
 function guildWarRules() {
   const cards = [
     ['calendar','报名与锁定','周一 20:00 截止报名，自动开战'],
     ['cup','全名次排名赛','每家公会获得唯一名次'],
-    ['blades','同场残血接力','同场继承血量，下一轮重置'],
+    ['blades','同场残血接力','同场继承血量，下一轮重置。每局满 20 回合按全队剩余生命比例裁定。'],
     ['castle','168 小时资源岛','仅当届报名并锁定参战者可收取，按名次产出金币、强化石、材料箱、努力值与潜能石，到期保留']
   ];
   return `<dialog class="port-dialog" id="gw-rules" aria-label="公会战航行须知">
@@ -297,7 +372,7 @@ function guildWarRules() {
 
 function guildWarMarkup(v) {
   const tab = guildWarUI.section || 'entry';
-  const tabs = {entry:'战备编队', ranking:'赛程与排名', reports:'对战战报', rewards:'排名奖励', islands:'资源群岛'};
+  const tabs = {entry:'战备编队', ranking:'赛程与排名', reports:'对战战果', rewards:'排名奖励', islands:'资源群岛'};
   const counts = {reports:v.pages?.matches?.total ?? v.matches.length, islands:v.islands.reduce((sum,i)=>sum+Object.values(i.available||{}).filter(n=>n>0).length,0)};
   const nav = `<nav class="regatta-tabs" role="tablist" aria-label="公会战栏目">
     ${Object.entries(tabs).map(([key,name])=>`<button type="button" role="tab" id="gw-tab-${key}" data-gw-section="${key}" aria-controls="gw-panel-${key}" aria-selected="${key===tab}" tabindex="${key===tab?0:-1}">${name}${counts[key]?`<em>${counts[key]}</em>`:''}</button>`).join('')}
@@ -313,7 +388,7 @@ function guildWarMarkup(v) {
 
 
 function guildWarOpenDialog(content){const dialog=document.querySelector('#guildwar-body .war-team-dialog');dialog.innerHTML=`<header class="g-dialog-heading"><div><span class="g-overline">GUILD WAR FORMATION</span><h2>编成你的出战队伍</h2></div><button class="g-icon-button" data-gw-close aria-label="关闭">×</button></header>${content}`;window.UI?.enhanceContainer?.(dialog);if(!dialog.open)dialog.showModal();}
-function guildWarRenderPicker(){const p=guildWarUI.picker;if(!p)return;guildWarOpenDialog(`<p class="war-muted">先选择位置，再选择角色替换。截止 ${guildWarTime(guildWarUI.view.next.start_at)}</p><div class="war-editor-toolbar"><span>独立编成你的出战队伍</span><button class="g-text-button" data-gw-copy>复制当前编队</button></div><div class="war-editor-slots">${p.squad.map((id,i)=>`<div class="war-editor-slot ${p.slot===i?'is-selected':''}">${guildWarCharacter(id,i,true)}</div>`).join('')}</div><div class="war-editor-toolbar"><h3>可上阵角色</h3><button class="g-text-button g-danger" data-gw-remove>移除所选位置</button></div><div class="war-card-picker" data-formation-bench="guildwar">${GIRLS.filter(g=>SAVE.girls[g.id]?.star>0).map(g=>`<button class="war-pick-card ${p.squad.includes(g.id)?'is-used':''}" draggable="true" data-gw-pick="${esc(g.id)}">${g.img?`<img src="${esc(g.img)}" alt="" loading="lazy">`:''}<span><strong>${esc(g.name)}</strong><small>${esc(g.rarity||'')} ${guildWarStars(g.id)}</small></span><em>${p.squad.includes(g.id)?'已上阵':'选择'}</em></button>`).join('')}</div><footer class="g-dialog-actions"><span>${p.squad.filter(Boolean).length} / 6 位</span><button class="g-button" data-gw-close>取消</button><button class="g-button g-button-primary" data-gw-apply>保存并报名</button></footer>`);}
+function guildWarRenderPicker(){const p=guildWarUI.picker;if(!p)return;guildWarOpenDialog(`<p class="war-muted">先选择位置，再选择角色替换。截止 ${guildWarTime(guildWarUI.view.next.start_at)}</p><div class="war-editor-toolbar"><span>独立编成你的出战队伍</span><button class="g-text-button" data-gw-copy>选择主页编队</button></div><div class="war-editor-slots">${p.squad.map((id,i)=>`<div class="war-editor-slot ${p.slot===i?'is-selected':''}">${guildWarCharacter(id,i,true)}</div>`).join('')}</div><div class="war-editor-toolbar"><h3>可上阵角色</h3><button class="g-text-button g-danger" data-gw-remove>移除所选位置</button></div><div class="war-card-picker" data-formation-bench="guildwar">${GIRLS.filter(g=>SAVE.girls[g.id]?.star>0).map(g=>`<button class="war-pick-card ${p.squad.includes(g.id)?'is-used':''}" draggable="true" data-gw-pick="${esc(g.id)}">${g.img?`<img src="${esc(g.img)}" alt="" loading="lazy">`:''}<span><strong>${esc(g.name)}</strong><small>${esc(g.rarity||'')} ${guildWarStars(g.id)}</small></span><em>${p.squad.includes(g.id)?'已上阵':'选择'}</em></button>`).join('')}</div><footer class="g-dialog-actions"><span>${p.squad.filter(Boolean).length} / 6 位</span><button class="g-button" data-gw-close>取消</button><button class="g-button g-button-primary" data-gw-apply>保存并报名</button></footer>`);}
 
 function guildWarPairTeams(report, bout) {
   if (!bout) return null;
@@ -332,7 +407,7 @@ function guildWarComparePair(key) {
   const offset = dialog.scrollTop;
   dialog.close();
   previewDuelTeams({title:`公会战 · 第 ${bout.wave} 波阵容对照`,...sides,
-    note:'按本场战报的左右顺序展示双方锁定的参战队伍。',back:'返回战报',
+    note:'按本场战果的左右顺序展示双方锁定的参战队伍。',back:'返回战果',
     onBack() {
       if (guildWarUI.report !== r || guildWarUI.epoch !== Store.sessionEpoch || document.body.dataset.page !== 'page-guildwar') return;
       const current = document.getElementById('guildwar-report');
@@ -340,10 +415,46 @@ function guildWarComparePair(key) {
     }});
 }
 
-function guildWarReportMarkup(){
-  const r=guildWarUI.report;if(!r)return '';
-  const waves=[...new Set(r.bouts.map(b=>b.wave))];
-  return `<header class="g-dialog-heading"><div><span class="g-overline">ROUND ${r.match.round} · GUILD WAR REPORT</span><h2>${esc(r.match.left_name||'轮空')} 对 ${esc(r.match.right_name||'轮空')}</h2></div><button class="g-icon-button" data-gw-close aria-label="关闭公会战报">×</button></header><div class="war-versus-summary"><div><h3>${esc(r.match.left_name||'轮空')}</h3><p>${r.stats?.[0]?`可继续参战 ${r.stats[0].active} / ${r.stats[0].members} 人`:'等待战况'}</p></div><strong>VS</strong><div><h3>${esc(r.match.right_name||'轮空')}</h3><p>${r.stats?.[1]?`可继续参战 ${r.stats[1].active} / ${r.stats[1].members} 人`:'等待战况'}</p></div></div><p class="war-judgment">${esc(r.match.decision||'正在进行')}</p><div class="war-report-toolbar"><span class="war-muted">按波次查看成员战斗</span>${r.match.status==='played'&&r.bouts.length?'<button class="g-button" data-gw-sequence>▶ 全场回放</button>':''}</div>${waves.map(wave=>`<details class="war-wave" open><summary>第 ${wave} 波<span>同波队伍同时作战 · 存活成员残血接力</span></summary>${r.bouts.filter(b=>b.wave===wave).map(b=>`<article class="war-pair"><div><span><strong>${esc(b.left_name)}</strong><small>${esc(b.left_out||'残血继续参战')}</small><em>${guildWarHealthMarkup(b.end_health?.[0])}</em></span><i>VS</i><span><strong>${esc(b.right_name)}</strong><small>${esc(b.right_out||'残血继续参战')}</small><em>${guildWarHealthMarkup(b.end_health?.[1])}</em></span></div><div><span class="war-muted">${esc(b.decision||'')}</span>${guildWarPairTeams(r,b) ? `<button class="g-button" data-gw-compare="${b.wave},${b.pair}">阵容对照</button>` : ''}<button class="g-button" data-gw-replay="${b.round},${b.slot},${b.wave},${b.pair}" data-gw-replay-edition="${esc(b.edition)}">▶ 战斗回放</button></div></article>`).join('')}</details>`).join('')||'<p class="war-empty">暂无成员战斗；轮空不产生虚假战报。</p>'}${guildWarPager('report',r.page)}${guildWarStatsMarkup(r)}${guildWarWaitingMarkup(r)}`;
+function guildWarDuelSide(b,n) {
+  const health=b.end_health?.[n]||[];
+  const hp=health.reduce((sum,h)=>sum+h.hp,0),max=health.reduce((sum,h)=>sum+h.max_hp,0);
+  const name=n?b.right_name:b.left_name, out=n?b.right_out:b.left_out;
+  return `<section class="gw-duelist">
+    ${guildWarFace(health[0]?.girl_id)}
+    <div><strong>${esc(name)}</strong><small>${esc(out||'残血继续参战')}</small>
+    ${max?`<details><summary>${guildWarHealthBar(hp,max)} ${Math.round(hp*100/max)}%</summary>${guildWarHealthMarkup(health)}</details>`:''}</div>
+  </section>`;
+}
+
+function guildWarReportMarkup() {
+  const r=guildWarUI.report;
+  if (!r) return '';
+  const waves=new Map();
+  for (const b of r.bouts) {
+    if (!waves.has(b.wave)) waves.set(b.wave,[]);
+    waves.get(b.wave).push(b);
+  }
+  const score=r.stats?.length===2?r.stats.map(s=>s.active).join(' : '):'';
+  return `<button class="gw-dismiss" data-gw-close aria-label="关闭公会战果">×</button>
+    <header class="gw-duel-banner">
+      <h2><span>${esc(r.match.left_name||'轮空')}</span><i>VS</i><span>${esc(r.match.right_name||'轮空')}</span></h2>
+      ${score?`<strong>${score}</strong><small>可继续参战人数</small>`:''}
+      <b>${esc(r.match.decision||'正在进行')}</b>
+    </header>
+    <div class="gw-round">第 ${r.match.round} 轮 · 同波队伍同时作战，存活成员残血接力
+      ${r.match.status==='played'&&r.bouts.length?'<button class="gw-action" data-gw-sequence>▶ 全场回放</button>':''}
+    </div>
+    ${[...waves].map(([wave,bouts])=>`<details class="war-wave" open><summary>第 ${wave} 波</summary>
+      ${bouts.map(b=>`<article class="war-pair">
+        ${guildWarDuelSide(b,0)}
+        <section class="gw-duel-actions"><b>${esc(b.decision||'VS')}</b>
+          <button class="gw-action" data-gw-replay="${b.round},${b.slot},${b.wave},${b.pair}" data-gw-replay-edition="${esc(b.edition)}">本场回放</button>
+          ${guildWarPairTeams(r,b)?`<button class="gw-action" data-gw-compare="${b.wave},${b.pair}">阵容对照</button>`:''}
+        </section>
+        ${guildWarDuelSide(b,1)}
+      </article>`).join('')}</details>`).join('')||'<p class="war-empty">暂无成员战斗，轮空不产生战果。</p>'}
+    ${guildWarPager('report',r.page)}${guildWarStatsMarkup(r)}${guildWarWaitingMarkup(r)}
+    <button class="gw-action gw-finish" data-gw-close>关闭</button>`;
 }
 function guildWarViewSig(view) {
   if (!view) return '';
@@ -456,14 +567,25 @@ function guildWarTabKey(event){
   const next=event.key==='Home'?0:event.key==='End'?tabs.length-1:(index+(event.key==='ArrowLeft'?-1:1)+tabs.length)%tabs.length;
   event.preventDefault();guildWarUI.section=tabs[next].dataset.gwSection;paintGuildWar();document.getElementById('gw-tab-'+guildWarUI.section)?.focus();
 }
-function guildWarChange(event){const el=event.target;if(el.hasAttribute('data-gw-edition')){cancelGuildWarReplay();guildWarUI.edition=el.value;guildWarUI.pages.board=1;guildWarUI.pages.matches=1;guildWarUI.report=null;guildWarUI.reportRequest++;return renderGuildWar(true);}if(el.hasAttribute('data-gw-slot')&&!el.disabled&&!guildWarUI.busy&&guildWarEditable()){guildWarUI.draft[Number(el.dataset.gwSlot)]=el.value;guildWarUI.dirty=true;paintGuildWar();}}
+function guildWarChange(event){const el=event.target;if(el.hasAttribute('data-gw-edition')){cancelGuildWarReplay();guildWarUI.edition=el.value;guildWarUI.pages.board=1;guildWarUI.pages.matches=1;guildWarUI.report=null;guildWarUI.reportRequest++;return renderGuildWar(true);}if(el.hasAttribute('data-gw-slot')&&!el.disabled&&!guildWarUI.busy&&guildWarEditable()){
+    const teams = editFormationSlots([guildWarUI.draft], 0, Number(el.dataset.gwSlot), el.value);
+    if (!teams || (el.value && !SAVE.girls[el.value]?.star)) return;
+    guildWarUI.draft = teams[0];
+    guildWarUI.dirty = true;
+    paintGuildWar();
+  }}
 async function guildWarClick(event){
   const slot=event.target.closest('[data-gw-edit]'),remove=event.target.closest('[data-gw-clear-slot]');
   if(slot && guildWarEditable() && !guildWarUI.busy && Store.ready()){
     const index=Number(slot.dataset.gwEdit);
     if(!Number.isInteger(index)||index<0||index>=6)return;
-    if(remove){guildWarUI.draft[index]='';guildWarUI.dirty=true;}
-    guildWarUI.activeSlot=index;paintGuildWar();return;
+    if (remove) {
+      const teams = editFormationSlots([guildWarUI.draft], 0, index, '');
+      if (!teams) return;
+      guildWarUI.draft = teams[0];
+      guildWarUI.dirty = true;
+    }
+    guildWarUI.activeSlot=index;refreshGuildWarDraft();return;
   }
   const islandButton=event.target.closest('[data-gw-island]');if(islandButton){const article=islandButton.closest('.resource-island'),expanded=islandButton.getAttribute('aria-expanded')!=='true';article.classList.toggle('is-expanded',expanded);islandButton.setAttribute('aria-expanded',String(expanded));return;}
   const sectionButton=event.target.closest('[data-gw-section]');
@@ -477,13 +599,34 @@ async function guildWarClick(event){
   if(b.hasAttribute('data-gw-roster')){const member=v.entries[Number(b.dataset.gwRoster)];if(member)guildWarOpenRosterDialog(member);return;}
   if(b.dataset.gwRarity){guildWarUI.benchRarity=b.dataset.gwRarity;return paintGuildWar();}
   if(b.dataset.gwReserve)return guildWarMove(b.dataset.gwReserve,guildWarUI.activeSlot||0);
-  if(b.hasAttribute('data-gw-sync-main')){if(!guildWarEditable())return;guildWarUI.draft=Array.from({length:6},(_,i)=>SAVE.squad[i]||'');guildWarUI.dirty=true;return paintGuildWar();}
+  if(b.hasAttribute('data-gw-sync-main')) return chooseHomeSquad(ids=>{
+    if(!guildWarEditable() || guildWarUI.busy)return;
+    guildWarUI.draft=Array.from({length:6},(_,i)=>ids[i]||'');
+    guildWarUI.dirty=true;refreshGuildWarDraft();
+  });
   if(b.dataset.gwPick||b.hasAttribute('data-gw-copy')||b.hasAttribute('data-gw-remove')||b.hasAttribute('data-gw-apply')){
     const p=guildWarUI.picker;if(!p||!guildWarEditable())return toast('报名已截止或阵容已更新，请关闭编队并重新读取。');
-    if(b.dataset.gwPick){const id=b.dataset.gwPick;if(!SAVE.girls[id]?.star)return;const old=p.squad.indexOf(id);if(old>=0)p.squad[old]=p.squad[p.slot];p.squad[p.slot]=id;}
-    if(b.hasAttribute('data-gw-copy'))p.squad=Array.from({length:6},(_,i)=>SAVE.squad[i]||'');
-    if(b.hasAttribute('data-gw-remove'))p.squad[p.slot]='';
-    if(b.hasAttribute('data-gw-apply')){guildWarUI.draft=p.squad;guildWarUI.dirty=true;if(!guildWarLegal())return toast('请至少选择一名已拥有的角色。');guildWarUI.picker=null;b.closest('dialog').close();paintGuildWar();return guildWarClick({target:document.querySelector('[data-gw-save]')});}
+    if (b.dataset.gwPick || b.hasAttribute('data-gw-remove')) {
+      const id = b.dataset.gwPick || '';
+      if (id && !SAVE.girls[id]?.star) return;
+      const teams = editFormationSlots([p.squad], 0, p.slot, id);
+      if (!teams) return;
+      p.squad = teams[0];
+    }
+    if (b.hasAttribute('data-gw-copy')) return chooseHomeSquad(ids=>{
+      if(!guildWarEditable() || guildWarUI.busy || p!==guildWarUI.picker)return;
+      p.squad=Array.from({length:6},(_,i)=>ids[i]||'');
+      guildWarRenderPicker();
+    });
+    if (b.hasAttribute('data-gw-apply')) {
+      if (!guildWarLegal(p.squad)) return toast('请至少选择一名已拥有的角色。');
+      guildWarUI.draft = p.squad;
+      guildWarUI.dirty = true;
+      guildWarUI.picker = null;
+      b.closest('dialog').close();
+      paintGuildWar();
+      return guildWarClick({target:document.querySelector('[data-gw-save]')});
+    }
     return guildWarRenderPicker();
   }
   if(b.dataset.gwPage){
@@ -495,9 +638,9 @@ async function guildWarClick(event){
   if(b.dataset.gwFilter){guildWarUI.filter=b.dataset.gwFilter;guildWarUI.pages.matches=1;return v.pages?renderGuildWar(true):paintGuildWar();}
   if(b.hasAttribute('data-gw-reload')){if(guildWarUI.dirty&&!window.confirm('放弃未保存的阵容修改并读取服务器配置？'))return;guildWarUI.dirty=false;return renderGuildWar();}
   if(b.dataset.gwReport){cancelGuildWarReplay();const [round,slot]=b.dataset.gwReport.split(','),edition=v.edition.id,token=++guildWarUI.reportRequest;try{const report=await Store.api(`${SITE.ep.guildwarReport}?edition=${encodeURIComponent(edition)}&round=${round}&slot=${slot}${b.dataset.gwReportPage?'&page='+b.dataset.gwReportPage:''}`,'GET');if(epoch===Store.sessionEpoch&&token===guildWarUI.reportRequest&&document.body.dataset.page==='page-guildwar'&&guildWarUI.view?.edition?.id===edition){guildWarUI.report=report;guildWarUI.section='reports';paintGuildWar();document.getElementById('guildwar-report').showModal();}}catch(e){if(epoch===Store.sessionEpoch)toast(e.message);}return;}
-  if(b.hasAttribute('data-gw-sequence'))return startGuildWarSequence();
   if(b.dataset.gwCompare)return guildWarComparePair(b.dataset.gwCompare);
-  if(b.dataset.gwReplay){const [round,slot,wave,pair]=b.dataset.gwReplay.split(',').map(Number);return playGuildWarReplay({edition:b.dataset.gwReplayEdition,round,slot,wave,pair},false);}
+  if(b.hasAttribute('data-gw-sequence'))return startGuildWarSequence();
+  if(b.dataset.gwReplay){const [round,slot,wave,pair]=b.dataset.gwReplay.split(',').map(Number);return playGuildWarReplay({edition:b.dataset.gwReplayEdition,round,slot,wave,pair});}
 
   let action,fields;
   if(b.dataset.gwClaim){action='guildwar_claim';fields={choice:b.dataset.gwClaim,count:Number(b.dataset.gwVersion)};if(b.dataset.gwResource)fields.item_id=b.dataset.gwResource;}
@@ -534,7 +677,7 @@ function guildWarBenchMarkup() {
   const filtered = rarity==='ALL' ? owned : owned.filter(g=>g.rarity===rarity);
   if (typeof modeCrewOrder === 'function') modeCrewOrder(filtered,'rarity');
   return `<div class="regatta-bench port-paper" data-gw-bench data-formation-bench="guildwar">
-    <header><h3>✧ 伙伴选择</h3><input type="search" data-gw-search aria-label="搜索伙伴" placeholder="⌕  搜索伙伴…" value="${esc(guildWarUI.search || '')}">
+    <header><h3>可选伙伴</h3><input type="search" data-gw-search aria-label="搜索伙伴" placeholder="⌕  搜索伙伴…" value="${esc(guildWarUI.search || '')}">
     ${['ALL','SSR','SR','R'].map(r=>`<button type="button" data-gw-rarity="${r}" aria-pressed="${rarity===r}">${r==='ALL'?'全部':r}</button>`).join('')}</header>
     <div class="war-bench-grid">${filtered.map(g=>{
       const used = guildWarUI.draft.includes(g.id);
@@ -546,19 +689,35 @@ function guildWarBenchMarkup() {
 
 function guildWarMove(id, slot) {
   if (!Store.ready() || !guildWarEditable() || guildWarUI.busy || !SAVE.girls[id]?.star) return;
-  const squad = guildWarUI.draft;
-  const source = squad.indexOf(id);
-  if (slot === null) {
-    if (source >= 0) squad[source] = "";
-  } else {
-    if (!Number.isInteger(slot) || slot < 0 || slot >= 6) return;
-    if (source >= 0) squad[source] = squad[slot];
-    squad[slot] = id;
+  const draft = guildWarUI.draft;
+  const target = slot === null ? draft.indexOf(id) : slot;
+  const teams = editFormationSlots([draft], 0, target, slot === null ? '' : id);
+  if (!teams) return;
+  const [squad] = teams;
+  guildWarUI.draft = squad;
+  if (slot !== null) {
     const nextEmpty = squad.findIndex(x => !x);
     guildWarUI.activeSlot = nextEmpty >= 0 ? nextEmpty : (slot + 1) % 6;
   }
   guildWarUI.dirty = true;
-  paintGuildWar();
+  refreshGuildWarDraft();
+}
+
+// Keep the bench DOM, decoded portraits, filters and scroll position during replacements.
+function refreshGuildWarDraft() {
+  const v=guildWarUI.view, entry=document.getElementById('gw-panel-entry');
+  if (!entry || !v) return paintGuildWar();
+  entry.querySelector('.war-six-grid').innerHTML=guildWarUI.draft.map((id,i)=>guildWarFormationSlot(id,i,true)).join('');
+  entry.querySelector('.regatta-power').outerHTML=guildWarPowerBadge(v);
+  entry.querySelector('.regatta-foot').outerHTML=guildWarDraftFooter(v);
+  entry.querySelectorAll('[data-gw-reserve]').forEach(button=>{
+    const active=guildWarUI.draft.includes(button.dataset.gwReserve);
+    if (active===button.matches('[aria-pressed="true"]')) return;
+    button.setAttribute('aria-pressed',String(active));
+    if (active) button.insertAdjacentHTML('beforeend','<em>✓</em>');
+    else button.querySelector('em')?.remove();
+  });
+  guildWarUI.lastViewSig=guildWarViewSig(v);
 }
 
 function guildWarOpenRosterDialog(member) {
@@ -567,17 +726,17 @@ function guildWarOpenRosterDialog(member) {
   const dialog = document.querySelector("#guildwar-body .war-team-dialog");
   if (!dialog) return;
   dialog.innerHTML = `
-    <header class="sf-dialog-head">
+    <header class="gw-roster-title">
       <div>
-        <span class="sf-kicker">公会战 · 队伍详情</span>
         <h2>${esc(member.name)} 的出战阵型</h2>
         ${Number.isFinite(member.power) ? `<strong>报名战力 ${fleetNumber(member.power)}</strong>` : ''}
       </div>
-      <button type="button" class="dialog-close-btn" data-gw-close aria-label="关闭">×</button>
+      <button type="button" class="gw-dismiss" data-gw-close aria-label="关闭">×</button>
     </header>
     <div class="war-six-grid is-readonly">
       ${Array.from({ length: 6 }, (_, i) => guildWarFormationSlot(member.squad?.[i] || "", i, false, own)).join("")}
     </div>
+    <button class="gw-action gw-finish" data-gw-close>关闭</button>
   `;
   if (!dialog.open) dialog.showModal();
 }

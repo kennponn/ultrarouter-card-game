@@ -94,5 +94,165 @@
         "y": 0.72
       }
     }
-  ]
+  ],
+  "batch11": {
+    "mode": "fxReview=11",
+    "script": "fx/batch11-action.js",
+    "art": {
+      "cells": [
+        [
+          6,
+          6,
+          372,
+          295
+        ],
+        [
+          390,
+          6,
+          372,
+          221
+        ],
+        [
+          774,
+          6,
+          372,
+          335
+        ],
+        [
+          6,
+          390,
+          284,
+          297
+        ],
+        [
+          390,
+          390,
+          372,
+          298
+        ],
+        [
+          774,
+          390,
+          372,
+          282
+        ],
+        [
+          6,
+          774,
+          372,
+          323
+        ]
+      ],
+      "poses": {
+        "windup": {
+          "file": "assets/fx/custom/xs11-windup.webp",
+          "width": 0.830917,
+          "height": 0.780375,
+          "left": -0.191869,
+          "tip": [
+            0.556159,
+            -0.620661
+          ],
+          "grip": [
+            0.506159,
+            -0.600661
+          ]
+        },
+        "strike": {
+          "file": "assets/fx/custom/xs11-strike.webp",
+          "width": 0.994675,
+          "height": 0.873373,
+          "left": -0.785126,
+          "tip": [
+            0.15092,
+            -0.553945
+          ],
+          "grip": [
+            0.10092,
+            -0.533945
+          ]
+        },
+        "follow": {
+          "file": "assets/fx/custom/xs11-follow.webp",
+          "width": 0.966371,
+          "height": 0.778353,
+          "left": -0.366594,
+          "tip": [
+            0.438041,
+            -0.268886
+          ],
+          "grip": [
+            0.388041,
+            -0.248886
+          ]
+        }
+      },
+      "idle": "assets/fx/custom/xs11-idle.webp",
+      "tip": [
+        0.987903,
+        0.315254
+      ],
+      "materialFile": "assets/fx/custom/xs11-atlas.webp"
+    },
+    "actions": [
+      {
+        "key": "normal",
+        "skillName": "叶刻湾·普攻",
+        "route": "rivet",
+        "style": "xs142",
+        "direction": "前臂崩出铆钉，压低重心抵住后坐。",
+        "releaseMs": 152,
+        "hitTimes": [
+          399
+        ],
+        "optionalFollow": false,
+        "baseDuration": 759,
+        "materialFile": "assets/fx/custom/xs11-atlas.webp",
+        "target": "enemy",
+        "statusOnly": false,
+        "support": false,
+        "rule": "one p100",
+        "label": "常规单体"
+      },
+      {
+        "key": "skill",
+        "skillName": "钝角顶舱",
+        "route": "ram",
+        "style": "xs142",
+        "direction": "肩胛顶住厚甲，从钝角切入前排，船舷卷起低浪。",
+        "releaseMs": 259,
+        "hitTimes": [
+          691
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1189,
+        "materialFile": "assets/fx/custom/xs11-atlas.webp",
+        "target": "row",
+        "row": "front",
+        "statusOnly": false,
+        "support": false,
+        "rule": "front p175 armor brace",
+        "label": "自身及常规敌人"
+      },
+      {
+        "key": "xs142-skill-2",
+        "skillName": "卸重前冲",
+        "route": "keel",
+        "style": "xs142",
+        "direction": "两块配重向后脱落，轻下来的撞角突然提速。重心压入同列，舰艏滑过半身才刹住。",
+        "releaseMs": 382,
+        "hitTimes": [
+          1010
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1758,
+        "materialFile": "assets/fx/custom/xs11-atlas.webp",
+        "target": "column",
+        "statusOnly": false,
+        "support": false,
+        "rule": "col p220 pierce30 strip",
+        "label": "敌方前排"
+      }
+    ]
+  }
 }

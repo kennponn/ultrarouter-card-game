@@ -100,6 +100,7 @@ func updateGachaGuildRow(tx *gorm.DB, row *GachaGuild, guild *GachaGuildState, n
 		return ErrGachaConcurrent
 	}
 	row.GuildRevision = nextRev
+	row.LeaderUserID = guild.LeaderID
 	row.Name = guild.Name
 	row.MemberCount = len(guild.Members)
 	row.MemberLimit = guildCapacity(guild)

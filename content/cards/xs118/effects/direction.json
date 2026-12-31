@@ -21,33 +21,152 @@
       "skillKey": "skill",
       "skillName": "入堡避难",
       "skillText": "该友方进入城内 1 次行动，不能主动行动、不被常规选中，范围伤害的 30% 由焦檐祖承担；被压制时立即出城。 【星工重构】入堡避难赋予全队坚固护壁（40%限伤）并唤醒「星工天网」反击！",
-      "mood": "calm",
-      "branchTag": "skill-calm",
-      "visualDirection": "入堡避难赋予全队坚固护壁（40%限伤）并唤醒星工天网反击",
-      "durationMs": 2440,
+      "ruleTarget": "同列另一友方",
+      "visualDirection": "双臂闭合，六扇檐窗自脚下错开升起，边角反光后退入常规盾层。",
+      "durationMs": 1127,
       "hitTimes": [
-        1220
+        630
       ],
-      "scope": "targets"
+      "scope": "targets",
+      "actionTrack": {
+        "route": "refuge",
+        "mode": "simultaneous",
+        "targetMode": "team",
+        "releaseMs": 233,
+        "recoveryMs": 497,
+        "optionalFollow": false,
+        "contactHeight": 0.19,
+        "reference": "龙焰葬送",
+        "practiceSeed": 2,
+        "practiceTargets": [
+          {
+            "uid": "a0",
+            "shield": 201
+          },
+          {
+            "uid": "a1",
+            "shield": 201
+          },
+          {
+            "uid": "a2",
+            "shield": 201
+          },
+          {
+            "uid": "a3",
+            "shield": 201
+          },
+          {
+            "uid": "a4",
+            "shield": 201
+          },
+          {
+            "uid": "a5",
+            "shield": 201
+          }
+        ],
+        "events": "按真实 UID 和段号取首触，受阻不绘制。治疗、护盾及状态独立结算，空间同拍去重。"
+      }
     },
     "ultimate": {
       "skillKey": "xs118-skill-2",
       "skillName": "窗偶还手",
       "skillText": "各 150% 物攻；每只己方召唤物额外发射 50% 继承攻击，最多 2 次。 【星工重构】窗偶还手全屏造物反射穿盾激光碎盾65%，专治极限核强攻！",
-      "mood": "fury",
-      "branchTag": "xs118-skill-2-fury",
-      "visualDirection": "窗偶还手全屏造物反射穿盾激光碎盾65%，专治极限核强攻",
-      "durationMs": 3500,
+      "ruleTarget": "敌方全体",
+      "visualDirection": "檐窗从肩后展开，按远近分路射出飞檐弩，压肩卸力。追加射击只随实际战报。",
+      "durationMs": 1673,
       "hitTimes": [
-        1780
+        770,
+        943,
+        1125
       ],
-      "scope": "shared"
+      "scope": "targets",
+      "actionTrack": {
+        "route": "salvo",
+        "mode": "perTarget",
+        "targetMode": "allEnemies",
+        "releaseMs": 298,
+        "recoveryMs": 548,
+        "optionalFollow": true,
+        "contactHeight": 0.44,
+        "reference": "龙焰葬送",
+        "practiceSeed": 2,
+        "practiceTargets": [
+          {
+            "uid": "e0",
+            "damage": 312
+          },
+          {
+            "uid": "e1",
+            "damage": 781,
+            "crit": true
+          },
+          {
+            "uid": "e2",
+            "damage": 312
+          },
+          {
+            "uid": "e3",
+            "damage": 312
+          },
+          {
+            "uid": "e4",
+            "damage": 312
+          },
+          {
+            "uid": "e5",
+            "damage": 312
+          }
+        ],
+        "events": "按真实 UID 和段号取首触，受阻不绘制。治疗、护盾及状态独立结算，空间同拍去重。"
+      }
+    },
+    "normal": {
+      "skillKey": "normal",
+      "skillName": "焦檐祖·普攻",
+      "skillText": "造成 100% 物攻 物理伤害，获得 35 怒气。",
+      "ruleTarget": "常规单体",
+      "visualDirection": "开一线窗，机簧送出窄弩。",
+      "durationMs": 713,
+      "hitTimes": [
+        401
+      ],
+      "scope": "targets",
+      "actionTrack": {
+        "route": "peg",
+        "mode": "simultaneous",
+        "targetMode": "enemy",
+        "releaseMs": 143,
+        "recoveryMs": 312,
+        "optionalFollow": false,
+        "contactHeight": 0.48,
+        "reference": "龙焰葬送",
+        "practiceSeed": 2,
+        "practiceTargets": [
+          {
+            "uid": "e0",
+            "damage": 164
+          }
+        ],
+        "events": "按真实 UID 和段号取首触，受阻不绘制。治疗、护盾及状态独立结算，空间同拍去重。"
+      }
     }
   },
   "assets": [
     "assets/fx/custom/cast-seal.png",
     "assets/fx/custom/skill-impact.png",
-    "assets/fx/custom/ult-impact.png"
+    "assets/fx/custom/ult-impact.png",
+    "assets/fx/custom/xs06-plate.png",
+    "assets/fx/custom/xs06-figures.png",
+    "assets/fx/custom/xs06-materials.webp"
   ],
-  "status": "in_progress"
+  "status": "review",
+  "visualRevision": "xs06",
+  "palette": [
+    "#1e1742",
+    "#967aff",
+    "#ffcf77"
+  ],
+  "concept": "从老屋窗缝漏出的暖黄光，先向内守护再向外齐射。",
+  "anchors": "xs06-atlas.json 记录相对脚底的姿态、握点与尖端估计。落物取格零下缘，横向取格一右缘，破口贴地，碎屑以中心为轴。阵位左右镜像。",
+  "avoid": "无光球、几何占位、全屏闪白、假目标和伤害。人物及 UI 前保留负空间。"
 }

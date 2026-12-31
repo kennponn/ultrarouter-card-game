@@ -49,5 +49,83 @@
     "assets/fx/custom/skill-impact.png",
     "assets/fx/custom/ult-impact.png"
   ],
-  "status": "in_progress"
+  "status": "in_progress",
+  "batch09": {
+    "group": "重点演出",
+    "cardId": "xs100",
+    "name": "谭滚银",
+    "element": "star",
+    "role": "tank",
+    "rarity": "A",
+    "actions": [
+      {
+        "key": "normal",
+        "skillName": "谭滚银·普攻",
+        "route": "assemble",
+        "style": "xs100",
+        "direction": "发条咬合，银梭从指间弹出。",
+        "releaseMs": 145,
+        "hitTimes": [
+          405
+        ],
+        "optionalFollow": false,
+        "baseDuration": 757,
+        "materialFile": "assets/fx/custom/xs09-atlas.webp",
+        "target": "enemy",
+        "diagonal": false,
+        "statusOnly": false,
+        "support": false,
+        "rule": "one p100",
+        "label": "常规单体"
+      },
+      {
+        "key": "skill",
+        "skillName": "腹坊",
+        "route": "salvo",
+        "style": "xs100",
+        "direction": "前排齐射，机芯在接触处解体，回弹的铜箍承接同拍护盾。",
+        "releaseMs": 261,
+        "hitTimes": [
+          684
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1179,
+        "materialFile": "assets/fx/custom/xs09-atlas.webp",
+        "target": "row",
+        "diagonal": false,
+        "statusOnly": false,
+        "support": false,
+        "rule": "front p165 shield110",
+        "label": "侧翼召唤位"
+      },
+      {
+        "key": "xs100-skill-2",
+        "skillName": "拆仆还力",
+        "route": "recast",
+        "style": "xs100",
+        "direction": "六枚旧钱绕机芯加速，在齿轮脱扣的一刻切线飞出，贯穿整阵。",
+        "releaseMs": 381,
+        "hitTimes": [
+          1034
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1740,
+        "materialFile": "assets/fx/custom/xs09-atlas.webp",
+        "target": "allEnemies",
+        "diagonal": false,
+        "statusOnly": false,
+        "support": false,
+        "rule": "all p190 armor strip",
+        "label": "敌方一列"
+      }
+    ],
+    "spoken": "拆仆，还力！",
+    "material": "ratchet",
+    "palette": {
+      "primary": "#9CB2E6",
+      "accent": "#FFF0B8",
+      "tone": "#182038",
+      "vignette": "#314270"
+    }
+  }
 }

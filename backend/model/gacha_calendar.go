@@ -135,8 +135,12 @@ func claimGachaCheckinWithRolls(s *GachaGameState, day string, out *GachaActionR
 	}
 	rewards := map[string]int{"gold": gachaCheckinGold + bonus, reward.ID: amount}
 	if pass {
+		// Fixed daily grants are independent of streaks and random supply crits.
+		rewards[gachaBreakthroughPack90]++
+		rewards["forge_ore"] += 100
 		for _, id := range gachaCheckinChests {
-			rewards[id] += checkinPassBonusAmount(5, bonus)
+			// Round the small choice-chest bonus up so day two already earns a box.
+			rewards[id] += 5 + (5*bonus+gachaCheckinGold-1)/gachaCheckinGold
 		}
 		for id, base := range map[string]int{
 			"gear_material_box": 150,

@@ -49,5 +49,83 @@
     "assets/fx/custom/skill-impact.png",
     "assets/fx/custom/ult-impact.png"
   ],
-  "status": "in_progress"
+  "status": "in_progress",
+  "batch12": {
+    "group": "回归覆盖",
+    "cardId": "xs107",
+    "name": "舒皂白",
+    "element": "water",
+    "role": "control",
+    "rarity": "S",
+    "actions": [
+      {
+        "key": "normal",
+        "skillName": "舒皂白·普攻",
+        "route": "spray",
+        "style": "xs107",
+        "direction": "翻掌掀出一滴带矿砂的重水，贴地弹起。",
+        "releaseMs": 153,
+        "hitTimes": [
+          399
+        ],
+        "optionalFollow": false,
+        "baseDuration": 743,
+        "materialFile": "assets/fx/custom/xs12-atlas.webp",
+        "target": "enemy",
+        "statusOnly": false,
+        "support": false,
+        "rule": "one m100",
+        "label": "常规单体"
+      },
+      {
+        "key": "skill",
+        "skillName": "洗力",
+        "route": "sluiceRun",
+        "style": "xs107",
+        "direction": "两掌在低处划开，三道水膜贴着前排脚踝犁过，金砂沉到浪底。",
+        "releaseMs": 262,
+        "hitTimes": [
+          684
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1156,
+        "materialFile": "assets/fx/custom/xs12-atlas.webp",
+        "target": "row",
+        "row": "front",
+        "statusOnly": false,
+        "support": false,
+        "rule": "front m110 weaken",
+        "label": "敌方前排"
+      },
+      {
+        "key": "xs107-skill-2",
+        "skillName": "金滑",
+        "route": "undertow",
+        "style": "xs107",
+        "direction": "矿沟裂成两岸，暗流没入地底再折返，水楔斜挑一人。水先跌散，金砂贴着沟底滚远。",
+        "releaseMs": 365,
+        "hitTimes": [
+          962
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1690,
+        "materialFile": "assets/fx/custom/xs12-atlas.webp",
+        "target": "enemy",
+        "statusOnly": false,
+        "support": false,
+        "rule": "highAtk m180 weaken",
+        "label": "当前物攻最高敌人"
+      }
+    ],
+    "spoken": "金沙，过隙！",
+    "material": "rill",
+    "palette": {
+      "primary": "#39e4ff",
+      "accent": "#ffd466",
+      "tone": "#082f48",
+      "vignette": "#215469"
+    },
+    "voiceFile": "content/cards/xs107/assets/audio/xs12-ultimate.mp3",
+    "voiceSha256": "1e341a462f5284018a6139ed6d0d6c200a596f0ceb85e0f671eb74b034713fb7"
+  }
 }

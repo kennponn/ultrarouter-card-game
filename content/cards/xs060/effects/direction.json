@@ -1,53 +1,435 @@
 {
   "cardId": "xs060",
-  "atlasId": "xs060",
   "name": "唐止绯",
-  "element": "fire",
-  "role": "assault",
-  "batch": 7,
-  "archetype": "焚毒爆裂（火+毒 · 裂盾融甲）",
-  "mechanic": "焚毒爆裂（火+毒 · 裂盾融甲） · 烈处落剪",
-  "subPalette": {
-    "key": "r5_fire_shears_flame",
-    "label": "烈处落剪",
-    "primary": "#FF5747",
-    "accent": "#FFE5AD",
-    "tone": "#2E1415",
-    "vignette": "#70211F",
-    "envTheme": "magnet_forge"
+  "batch": "xs-fx-batch04",
+  "style": "cinderShears",
+  "palette": [
+    "#ff5024",
+    "#ffdc86",
+    "#420e1e"
+  ],
+  "reviewNote": "小技能与必杀的训练目标依次为e0 e3、e0 e3。以实时战报为准，保留原引擎的状态与护盾时限。",
+  "poses": {
+    "windup": {
+      "size": [
+        299,
+        648
+      ],
+      "mirrorX": 147.47,
+      "sole": [
+        22.56,
+        640.15
+      ],
+      "grip": [
+        179.92,
+        130.99
+      ],
+      "tip": [
+        223.72,
+        103.42
+      ]
+    },
+    "strike": {
+      "size": [
+        348,
+        648
+      ],
+      "mirrorX": 150.5,
+      "sole": [
+        27.3,
+        639.4
+      ],
+      "grip": [
+        287.3,
+        57.0
+      ],
+      "tip": [
+        339.3,
+        12.2
+      ]
+    },
+    "follow": {
+      "size": [
+        418,
+        648
+      ],
+      "mirrorX": 171.64,
+      "sole": [
+        35.67,
+        639.37
+      ],
+      "grip": [
+        346.46,
+        296.86
+      ],
+      "tip": [
+        393.25,
+        359.53
+      ]
+    }
   },
+  "sourceBoxes": [
+    [
+      13,
+      431,
+      574,
+      1263
+    ],
+    [
+      635,
+      414,
+      680,
+      1280
+    ],
+    [
+      1293,
+      538,
+      743,
+      1160
+    ]
+  ],
+  "sourceMaterial": {
+    "file": "assets/fx/custom/xs04-atlas.webp",
+    "cells": [
+      [
+        4,
+        4,
+        101,
+        376
+      ],
+      [
+        388,
+        4,
+        376,
+        332
+      ],
+      [
+        4,
+        388,
+        376,
+        249
+      ],
+      [
+        388,
+        388,
+        356,
+        376
+      ],
+      [
+        4,
+        772,
+        376,
+        117
+      ],
+      [
+        388,
+        772,
+        376,
+        113
+      ]
+    ],
+    "edges": [
+      [
+        0.30198,
+        0.98271,
+        0.94554,
+        0.22739
+      ],
+      [
+        0.26729,
+        0.98343,
+        0.98271,
+        0.67319
+      ],
+      [
+        0.84043,
+        0.96185,
+        0.97207,
+        0.90964
+      ],
+      [
+        0.48596,
+        0.98537,
+        0.98174,
+        0.69814
+      ],
+      [
+        0.71144,
+        0.83333,
+        0.9109,
+        0.36325
+      ],
+      [
+        0.38564,
+        0.82743,
+        0.9109,
+        0.38496
+      ]
+    ],
+    "anchors": [
+      [
+        0.30198,
+        0.98271
+      ],
+      [
+        0.98271,
+        0.67319
+      ],
+      [
+        0.49021,
+        0.56775
+      ],
+      [
+        0.30449,
+        0.55872
+      ],
+      [
+        0.9109,
+        0.36325
+      ],
+      [
+        0.5,
+        0.5
+      ]
+    ],
+    "sources": [
+      {
+        "file": "xs04-plate.png",
+        "box": [
+          423,
+          19,
+          246,
+          974
+        ],
+        "mirrored": false
+      },
+      {
+        "file": "xs04-plate.png",
+        "box": [
+          1053,
+          107,
+          950,
+          836
+        ],
+        "mirrored": true
+      },
+      {
+        "file": "xs04-plate.png",
+        "box": [
+          46,
+          1324,
+          955,
+          625
+        ],
+        "mirrored": false
+      },
+      {
+        "file": "xs04-plate.png",
+        "box": [
+          1109,
+          1013,
+          903,
+          956
+        ],
+        "mirrored": false
+      },
+      {
+        "file": "skill-impact.png",
+        "axis": [
+          167,
+          166,
+          331,
+          295
+        ],
+        "thickness": 62,
+        "basis": 340
+      },
+      {
+        "file": "skill-impact.png",
+        "axis": [
+          60,
+          213,
+          292,
+          105
+        ],
+        "thickness": 73,
+        "basis": 340
+      }
+    ],
+    "pivot": [
+      0.43278,
+      0.43149
+    ]
+  },
+  "layers": [
+    "后层压暗和体积反照，宽面移到人物后方",
+    "前层仅保留运动刃口、接触亮面和精绘碎片"
+  ],
+  "avoid": [
+    "遮挡血条、状态与脸部",
+    "整人翻转放大",
+    "几何占位",
+    "全屏白闪",
+    "额外结算"
+  ],
   "skills": {
+    "normal": {
+      "skillKey": "normal",
+      "skillName": "唐止绯·普攻",
+      "skillText": "造成 100% 物攻 物理伤害，获得 30 怒气。",
+      "variant": "default",
+      "target": "single",
+      "visualDirection": "胸口收剪，逆腕切出窄焰，余丝从刃后回卷。",
+      "hitTimes": [
+        390
+      ],
+      "durationMs": 735,
+      "scope": "targets",
+      "actionTrack": {
+        "route": "snip",
+        "sky": false,
+        "releaseMs": 148,
+        "hitMode": "simultaneous",
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 148
+          },
+          {
+            "id": "hit-01",
+            "at": 390
+          },
+          {
+            "id": "recover-start",
+            "at": 480
+          },
+          {
+            "id": "recover-end",
+            "at": 735
+          }
+        ],
+        "contactHeight": 0.48,
+        "actors": "支撑脚定位，局部腕角先行，随动姿态和衣摆延迟退净。",
+        "spatial": "每个有效 UID 独立定位，拦截不绘命中"
+      },
+      "trainingSample": [
+        {
+          "uid": "e0",
+          "damage": 241
+        }
+      ]
+    },
     "skill": {
       "skillKey": "skill",
       "skillName": "平剪明焰",
       "skillText": "各造成 150% 物攻；净化自身与同列友方的灼烧。 【焚毒重构】剪焰净阵并向敌方掷出破壁烈焰（剥盾85%+灼烧），强拆星墙护壁。",
-      "mood": "fury",
-      "branchTag": "skill-fury",
-      "visualDirection": "朱红明焰双剪凌空合拢，剪碎敌方星墙护盾并烙下炽烧火痕",
-      "durationMs": 2400,
+      "variant": "default",
+      "target": "column",
+      "visualDirection": "前膝拧紧，上下两道焰弧沿同列横切，在两处剪口卷出熔丝。",
       "hitTimes": [
-        1200
+        672
       ],
-      "scope": "targets"
+      "durationMs": 1203,
+      "scope": "targets",
+      "actionTrack": {
+        "route": "crosscut",
+        "sky": false,
+        "releaseMs": 260,
+        "hitMode": "simultaneous",
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 260
+          },
+          {
+            "id": "hit-01",
+            "at": 672
+          },
+          {
+            "id": "recover-start",
+            "at": 762
+          },
+          {
+            "id": "recover-end",
+            "at": 1203
+          }
+        ],
+        "contactHeight": 0.43,
+        "actors": "支撑脚定位，局部腕角先行，随动姿态和衣摆延迟退净。",
+        "spatial": "每个有效 UID 独立定位，拦截不绘命中"
+      },
+      "trainingSample": [
+        {
+          "uid": "e0",
+          "damage": 362
+        },
+        {
+          "uid": "e3",
+          "damage": 934
+        }
+      ]
     },
     "ultimate": {
       "skillKey": "xs060-skill-2",
       "skillName": "烈处落剪",
       "skillText": "各造成 240% 物攻；本次对灼烧目标伤害 +30%，随后移除其中 1 层灼烧。\n【灼烧数值】每层在目标行动开始造成施加者30%特攻的特殊周期伤害，持续2次目标行动；同一来源最多2层，逐层计时。使用施加时攻击快照，正常计算特防、减伤和护盾，不暴击、不回怒、不触发追加；引爆只提前结算剩余跳数，不重复保留原层。 【焚毒重构】对灼烧/中毒/持盾敌人落剪重斩并粉碎85%护盾，触发「烈毒燃爆」清场。",
-      "mood": "rage",
-      "branchTag": "xs060-skill-2-rage",
-      "visualDirection": "巨型赤金烈焰神剪贯空斩落，将敌阵火毒与护盾一并剪爆焚尽",
-      "durationMs": 3480,
+      "variant": "default",
+      "target": "column",
+      "visualDirection": "扬剪开刃，两片赤钢从屏外分开落下，刃尖同拍夹合。残刃压入熔缝后金丝回弹。",
       "hitTimes": [
-        1760
+        942
       ],
-      "scope": "shared"
+      "durationMs": 1665,
+      "scope": "targets",
+      "actionTrack": {
+        "route": "shears",
+        "sky": true,
+        "releaseMs": 383,
+        "hitMode": "simultaneous",
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 383
+          },
+          {
+            "id": "hit-01",
+            "at": 942
+          },
+          {
+            "id": "recover-start",
+            "at": 1032
+          },
+          {
+            "id": "recover-end",
+            "at": 1665
+          }
+        ],
+        "contactHeight": 0.43,
+        "actors": "支撑脚定位，局部腕角先行，随动姿态和衣摆延迟退净。",
+        "spatial": "每个有效 UID 独立定位，拦截不绘命中"
+      },
+      "trainingSample": [
+        {
+          "uid": "e0",
+          "damage": 579
+        },
+        {
+          "uid": "e3",
+          "damage": 1494
+        }
+      ]
     }
-  },
-  "assets": [
-    "assets/fx/custom/cast-seal.png",
-    "assets/fx/custom/skill-impact.png",
-    "assets/fx/custom/ult-impact.png"
-  ],
-  "status": "in_progress"
+  }
 }

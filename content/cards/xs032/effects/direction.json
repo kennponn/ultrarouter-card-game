@@ -23,12 +23,70 @@
       "skillText": "造成 150% 物攻，必定添加狙击标记 2 回合；已有标记时改为 70% 概率捆绑 1 回合。 【毒瘴重构】A卡毒狙！噬鞋草无视嘲讽捆绑敌方最高攻+腐盾55%+重伤禁疗！",
       "mood": "fury",
       "branchTag": "skill-fury",
-      "visualDirection": "噬鞋草无视嘲讽捆绑敌方最高攻并腐盾挂毒，A卡精准封核",
-      "durationMs": 2400,
+      "visualDirection": "俯身送藤，根须贴地钻向足下",
+      "durationMs": 1390,
       "hitTimes": [
-        1180
+        670
       ],
-      "scope": "targets"
+      "scope": "targets",
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 220
+        },
+        {
+          "id": "hit-01",
+          "at": 670
+        },
+        {
+          "id": "recover-end",
+          "at": 1390
+        }
+      ],
+      "baseDuration": 1390,
+      "mechanicResult": "造成 150% 物攻，必定添加狙击标记 2 回合；已有标记时改为 70% 概率捆绑 1 回合。 【毒瘴重构】A卡毒狙！噬鞋草无视嘲讽捆绑敌方最高攻+腐盾55%+重伤禁疗！",
+      "visualMaterial": "vine",
+      "palette": {
+        "primary": "#4A9B68",
+        "accent": "#D5FFB2",
+        "highlight": "#D5FFB2"
+      },
+      "forbidden": [
+        "character",
+        "enemy",
+        "battlefield",
+        "floor scene",
+        "text",
+        "numbers",
+        "logo",
+        "watermark",
+        "opaque background",
+        "border",
+        "grid lines"
+      ],
+      "sourceFrames": [
+        "assets/fx/custom/recon02-subject.png",
+        "assets/fx/custom/recon03-detail.png",
+        "assets/fx/custom/recon04-materials.webp",
+        "assets/fx/custom/recon04-ready.webp",
+        "assets/fx/custom/recon04-strike.webp"
+      ],
+      "choreography": {
+        "revision": 3,
+        "kind": "vine",
+        "design": "俯身送藤，根须贴地钻向足下",
+        "support": false,
+        "detailFile": "assets/fx/custom/recon03-detail.png",
+        "materialFile": "assets/fx/custom/recon04-materials.webp",
+        "poses": {
+          "ready": "assets/fx/custom/recon04-ready.webp",
+          "strike": "assets/fx/custom/recon04-strike.webp"
+        }
+      }
     },
     "ultimate": {
       "skillKey": "xs032-skill-2",
@@ -36,18 +94,195 @@
       "skillText": "造成 220% 物攻，目标有狙击标记时清除标记并延长其小技能冷却 2（最高 5）。 【毒瘴重构】拔响忘式延长主C冷却并触发「蚀日毒瘴」腐盾75%穿防毒杀！",
       "mood": "rage",
       "branchTag": "xs032-skill-2-rage",
-      "visualDirection": "拔响忘式延长主C冷却并引爆蚀日毒瘴腐盾75%毒杀后排",
-      "durationMs": 3500,
+      "visualDirection": "提腕反扣，前后两层钩梢错时合拢，毒粉沿藤梢上浮",
+      "durationMs": 1740,
       "hitTimes": [
-        1780
+        840
       ],
-      "scope": "shared"
+      "scope": "shared",
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 260
+        },
+        {
+          "id": "hit-01",
+          "at": 840
+        },
+        {
+          "id": "recover-end",
+          "at": 1740
+        }
+      ],
+      "baseDuration": 1740,
+      "mechanicResult": "造成 220% 物攻，目标有狙击标记时清除标记并延长其小技能冷却 2（最高 5）。 【毒瘴重构】拔响忘式延长主C冷却并触发「蚀日毒瘴」腐盾75%穿防毒杀！",
+      "visualMaterial": "vine",
+      "palette": {
+        "primary": "#4A9B68",
+        "accent": "#D5FFB2",
+        "highlight": "#D5FFB2"
+      },
+      "forbidden": [
+        "character",
+        "enemy",
+        "battlefield",
+        "floor scene",
+        "text",
+        "numbers",
+        "logo",
+        "watermark",
+        "opaque background",
+        "border",
+        "grid lines"
+      ],
+      "sourceFrames": [
+        "assets/fx/custom/recon02-subject.png",
+        "assets/fx/custom/recon02-ultimate.png",
+        "assets/fx/custom/recon03-detail.png",
+        "assets/fx/custom/recon04-materials.webp",
+        "assets/fx/custom/recon04-ready.webp",
+        "assets/fx/custom/recon04-strike.webp"
+      ],
+      "choreography": {
+        "revision": 3,
+        "kind": "vine",
+        "design": "提腕反扣，前后两层钩梢错时合拢，毒粉沿藤梢上浮",
+        "support": false,
+        "detailFile": "assets/fx/custom/recon03-detail.png",
+        "materialFile": "assets/fx/custom/recon04-materials.webp",
+        "poses": {
+          "ready": "assets/fx/custom/recon04-ready.webp",
+          "strike": "assets/fx/custom/recon04-strike.webp"
+        }
+      }
     }
   },
   "assets": [
     "assets/fx/custom/cast-seal.png",
     "assets/fx/custom/skill-impact.png",
-    "assets/fx/custom/ult-impact.png"
+    "assets/fx/custom/skill-recon01-cast.png",
+    "assets/fx/custom/skill-recon01-impact.png",
+    "assets/fx/custom/skill-recon01.gif",
+    "assets/fx/custom/ult-impact.png",
+    "assets/fx/custom/ult-recon01-cast.png",
+    "assets/fx/custom/ult-recon01-impact.png",
+    "assets/fx/custom/xs032-skill-2-recon01.gif",
+    "assets/fx/sequence-v2/skill-recon01.png",
+    "assets/fx/sequence-v2/xs032-skill-2-recon01.png",
+    "assets/fx/custom/recon02-subject.png",
+    "assets/fx/custom/recon03-detail.png",
+    "assets/fx/custom/recon02-ultimate.png",
+    "assets/fx/custom/recon04-materials.webp",
+    "assets/fx/custom/recon04-ready.webp",
+    "assets/fx/custom/recon04-strike.webp"
   ],
-  "status": "in_progress"
+  "status": "review",
+  "reconstructionBatch": "xs-fx-batch01-recon02",
+  "selectionGroup": "机制代表",
+  "selectionReason": "复核单体钩藤、标记和控制转换。",
+  "batchStatus": "review",
+  "prohibitedElements": [
+    "character",
+    "enemy",
+    "battlefield",
+    "floor scene",
+    "text",
+    "numbers",
+    "logo",
+    "watermark",
+    "opaque background",
+    "border",
+    "grid lines"
+  ],
+  "visualSpec": {
+    "material": "twisted vine thread and thorn pollen",
+    "primary": "#4A9B68",
+    "accent": "#D5FFB2",
+    "highlight": "#D5FFB2",
+    "environmentTheme": "sniper thicket",
+    "transparentMargin": "minimum 10% on all sides",
+    "centerClearance": "keep caster and combat UI readable"
+  },
+  "reuseNote": "沿用第二版主材质、兼容标识和初版回放。第三版增加独立透明部件，按实际目标分别绘制角色前后景。",
+  "mechanicBreakdown": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "噬鞋草",
+      "targetType": "固定对角",
+      "result": "造成 150% 物攻，必定添加狙击标记 2 回合；已有标记时改为 70% 概率捆绑 1 回合。 【毒瘴重构】A卡毒狙！噬鞋草无视嘲讽捆绑敌方最高攻+腐盾55%+重伤禁疗！",
+      "hitEvents": [
+        {
+          "id": "hit-01",
+          "at": 670,
+          "visualPeak": "俯身送藤，根须贴地钻向足下"
+        }
+      ],
+      "statusResult": "对角与特殊选敌以实际目标为准，标记和捆绑按快照更新。",
+      "hitMode": "perTarget"
+    },
+    "ultimate": {
+      "skillKey": "xs032-skill-2",
+      "skillName": "拔响忘式",
+      "targetType": "被标记敌人；没有则对角",
+      "result": "造成 220% 物攻，目标有狙击标记时清除标记并延长其小技能冷却 2（最高 5）。 【毒瘴重构】拔响忘式延长主C冷却并触发「蚀日毒瘴」腐盾75%穿防毒杀！",
+      "hitEvents": [
+        {
+          "id": "hit-01",
+          "at": 840,
+          "visualPeak": "提腕反扣，前后两层钩梢错时合拢，毒粉沿藤梢上浮"
+        }
+      ],
+      "statusResult": "清标与冷却变化由引擎处理，五枝藤同刻合拢。",
+      "hitMode": "perTarget"
+    }
+  },
+  "runtimeLayer": "both",
+  "visualRevision": 3,
+  "visualDesign": "俯身送藤，根须贴地钻向足下。提腕反扣，前后两层钩梢错时合拢，毒粉沿藤梢上浮。",
+  "forbiddenMainComposition": [
+    "统一圆环主体",
+    "圆环整体飞到目标",
+    "同一图案换色替代动作",
+    "修改战斗数值"
+  ],
+  "recon05": {
+    "motions": [
+      {
+        "skillKey": "normal",
+        "variant": "default",
+        "releaseMs": 180,
+        "hitTimes": [
+          508
+        ],
+        "baseDuration": 1040,
+        "direction": "一根钩藤贴地回勾"
+      },
+      {
+        "skillKey": "skill",
+        "variant": "default",
+        "releaseMs": 220,
+        "hitTimes": [
+          670
+        ],
+        "baseDuration": 1390,
+        "direction": "俯身送藤，根须贴地钻向足下"
+      },
+      {
+        "skillKey": "xs032-skill-2",
+        "variant": "default",
+        "releaseMs": 260,
+        "hitTimes": [
+          840
+        ],
+        "baseDuration": 1740,
+        "direction": "提腕反扣，前后两层钩梢错时合拢，毒粉沿藤梢上浮"
+      }
+    ],
+    "resources": "复用本卡第二版主体、第三版细节与第四版材质及双姿态。",
+    "timing": "按实际 UID 和段次接触，拦截不画实击。收势并入回位，不改变战斗结算。"
+  }
 }

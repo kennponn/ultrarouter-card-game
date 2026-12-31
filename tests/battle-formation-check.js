@@ -28,15 +28,15 @@ function harness(t) {
   };
   w.requireGame = () => store.ready();
   w.__notices = notices; w.__dialogs = dialogs; w.__waits = waits;
-  w.eval(["frontend/js/data/data.js", "frontend/js/shared/ui.js", "frontend/js/features/progression/progression.js", "frontend/js/features/battle/battle.js"].map(read).join("\n;\n") + `
+  w.eval(["frontend/js/data/data.js", "frontend/js/shared/ui.js", "frontend/js/features/progression/progression.js", "frontend/js/features/activities/tower.js", "frontend/js/features/battle/battle.js"].map(read).join("\n;\n") + `
     toast = message => __notices.push(message);
     showModal = html => __dialogs.push(html);
     renderTopbar = () => {};
     nav = page => { document.body.dataset.page = page; };
     sleep = milliseconds => new Promise(resolve => __waits.push({ milliseconds, resolve }));
     window.api = { toggleSquad, selectSquadSlot, renderSquad, validBattleFormation, formationHTML,
-      mergeBattleEvent, renderBattle, resumeBattle, play: playServerBattle,
-      toggleBattlePause, stepBattle, setBattleSpeed, skipBattlePlayback,
+      mergeBattleEvent, renderBattle, resumeBattle, replaySettledBattle, play: playServerBattle,
+      toggleBattlePause, stepBattle, setBattleSpeed, skipBattlePlayback, showActivityBattle, playArenaResult, toggleBattleStats,
       growthTeamSelection, saveGrowthTeams, startGrowthRun,
       mountDual() { document.getElementById("growth-body").innerHTML = growthDualMarkup(); updateGrowthTeams(false); },
       get save() { return SAVE; }, setSave(value) { SAVE = value; }, get battle() { return BAT; },
@@ -56,6 +56,11 @@ function harness(t) {
     call.resolve({ save: clone(api.save) });
   }
   return { api, w, document: w.document, calls, notices, dialogs, waits, clock, advance, accept };
+}
+
+function mountSquad(h) {
+  h.document.body.dataset.page = "page-squad";
+  h.api.renderSquad();
 }
 
 function unit(index, side = "ally", slot = index) {
@@ -109,7 +114,7 @@ test("star-crown rings belong to the recorded fighter, persist across waves and 
   await h.advance(1000);
   await playing;
   assert.equal(h.document.querySelector(".sk-star-crown"), null);
-  assert.equal(h.document.querySelectorAll(".bl-star-crown").length, 3);
+  assert.equal(h.document.querySelectorAll(".bl-star-crown").length, 0);
   assert.ok(ring("a1"));
   assert.equal(ring("e0"), null, "reused enemy UID has a new fighter in the next wave");
   h.api.mergeBattleEvent(h.api.battle, {round:2, units:[{uid:"a1", identity:{girlId:"xs271", name:"替补"}}]});
@@ -181,6 +186,7 @@ test("monster status expiry clears omitted status snapshots and dual bosses keep
 
 test("six-member roster is server-confirmed and a seventh member sends no intent", async t => {
   const h = harness(t), before = clone(h.api.save.squad);
+  mountSquad(h);
   const addition = h.api.toggleSquad(ids[5]);
   assert.deepEqual(clone(h.api.save.squad), before);
   assert.deepEqual(h.calls[0].body, { squad: ids.slice(0, 6) });
@@ -202,6 +208,7 @@ test("six-member roster is server-confirmed and a seventh member sends no intent
 test("selecting two cards sends an ordered squad intent and waits for the server", async t => {
   const h = harness(t);
   h.api.setSave({ ...h.api.save, squad: ids.slice(0, 6) });
+  mountSquad(h);
   await h.api.selectSquadSlot(0);
   assert.equal(h.calls.length, 0);
   const pending = h.api.selectSquadSlot(5);
@@ -216,6 +223,7 @@ test("selecting two cards sends an ordered squad intent and waits for the server
 
 test("switching accounts clears a selected swap card before render or the next click", async t => {
   const h = harness(t);
+  mountSquad(h);
   await h.api.selectSquadSlot(0);
   assert.equal(h.document.querySelectorAll(".squad-pick[aria-pressed=true]").length, 1);
   h.w.Store.sessionEpoch++;
@@ -268,7 +276,7 @@ test("legacy reports infer slots while v2 rejects duplicate or out-of-range posi
     const value = run(); value.result.allies[5].slot = slot;
     await h.api.capture(value);
     assert.equal(h.api.battle, null, `v2 must reject invalid sixth slot ${slot}`);
-    assert.match(h.notices.at(-1), /战报不完整/);
+    assert.match(h.notices.at(-1), /战斗数据不完整/);
   }
   assert.equal(h.calls.length, 0, "invalid reports cannot send settlement requests");
 });
@@ -308,6 +316,19 @@ test("pause, step, speed and skip replay snapshots without bypassing ready_at or
   assert.match(h.dialogs.at(-1), /战斗失败/, "receipt outcome overrides the initial win report");
   assert.match(h.dialogs.at(-1), /服务器确认的掉落/);
   assert.equal(h.api.save.gold, 100, "replay never awards local currency");
+  assert.match(h.dialogs.at(-1), /战斗回放/);
+  const settled = h.api.battle;
+  const replay = h.api.replaySettledBattle();
+  await flush();
+  assert.notEqual(h.api.battle, settled);
+  const skip = h.document.getElementById("btn-flee");
+  assert.equal(skip.textContent, "跳过战斗");
+  skip.click();
+  await h.advance(50);
+  await replay;
+  assert.equal(h.api.battle.confirmedResult, settled.confirmedResult);
+  assert.equal(h.calls.length, 1, "watching again does not submit a second result");
+  assert.match(h.dialogs.at(-1), /服务器确认的掉落/);
 });
 
 test("skipping a settled arena replay applies snapshots immediately without a dungeon settlement", async t => {
@@ -325,6 +346,66 @@ test("skipping a settled arena replay applies snapshots immediately without a du
   assert.equal(h.clock.now, 0, "an already settled replay does not wait for a server grant");
   assert.equal(h.calls.length, 0, "replay cannot finish a dungeon or issue rewards");
   assert.equal(h.dialogs[0].ladder, true);
+});
+
+test("the quick skip control applies the final snapshot before showing arena and bounty results", async t => {
+  for (const mode of ["arena", "bounty"]) await t.test(mode, async t => {
+    const h = harness(t), report = run().result;
+    h.w.SITE = {quotaPerE:1};
+    h.w.arenaReportCompareButton = () => "";
+    report.events = [
+      { kind:"wave", wave:0, duration_ms:500, units:[] },
+      { kind:"action", wave:0, round:1, src:"e0", duration_ms:500, units:[{uid:"a0",hp:0,alive:false}] },
+    ];
+    report.stats = { cards:[[{name:"先锋",taken:100}],[{name:"守卫",damage:100}]] };
+    const receipt = { id:"match", name:"对决", mode, report, win:false, delta_quota:0 };
+    const playing = mode === "arena" ? h.api.playArenaResult(receipt) : h.api.showActivityBattle(receipt, "bout");
+    await flush();
+    const battle = h.api.battle;
+    assert.equal(battle.allies[0].alive, true);
+    h.document.getElementById("btn-flee").click();
+    await h.advance(50);
+    await playing;
+    assert.equal(battle.allies[0].alive, false);
+    assert.equal(battle.settled, true);
+    assert.equal(h.dialogs.length, 1);
+    const result = h.document.createElement("div");
+    result.innerHTML = h.dialogs[0];
+    const stats = result.querySelector(".battle-stats-switch > button");
+    const replay = result.querySelector('[onclick="replaySettledBattle()"]');
+    assert.ok(stats && replay);
+    assert.equal(result.querySelector(".battle-totals"), null);
+    h.api.toggleBattleStats(stats);
+    assert.equal(result.querySelector(".bt-taken output").textContent, "100");
+    h.api.toggleBattleStats(stats);
+    assert.equal(result.querySelector(".viewing-stats"), null);
+    assert.equal(replay.textContent, "战斗回放");
+    const second = h.api.replaySettledBattle();
+    await flush();
+    assert.notEqual(h.api.battle, battle);
+    assert.equal(h.api.battle.allies[0].alive, true);
+    h.api.skipBattlePlayback();
+    await h.advance(50);
+    await second;
+    assert.equal(h.api.battle.allies[0].alive, false);
+    assert.equal(h.dialogs.length, 2);
+    assert.deepEqual(h.calls, []);
+  });
+});
+
+test("legacy activity and arena receipts with only totals never open an empty battle", t => {
+  const h = harness(t);
+  const receipt = { mode:"bounty", name:"旧对决", report:{rounds:2, stats:{cards:[[{name:"甲",damage:52}],[{name:"乙",taken:52}]]}} };
+  h.api.showActivityBattle(receipt, "old");
+  h.api.playArenaResult({...receipt, mode:"arena"});
+  assert.equal(h.dialogs.length, 2);
+  for (const html of h.dialogs) {
+    assert.match(html, /双方战斗统计/);
+    assert.ok(html.includes("<output>52</output>"));
+    assert.doesNotMatch(html, /战斗回放/);
+  }
+  assert.equal(h.api.battle, null);
+  assert.deepEqual(h.calls, []);
 });
 
 test("an abandoned final event cannot overwrite a new account's battle controls", async t => {

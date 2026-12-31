@@ -4,49 +4,482 @@
   "entries": [
     {
       "name": "闻起蛰",
+      "skillKey": "normal",
+      "skillName": "闻起蛰·普攻",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "action",
+      "slug": "xs117-normal-xs06",
+      "palette": {
+        "primary": "#71caff",
+        "accent": "#ffe1be",
+        "tone": "#153651",
+        "vignette": "#153651"
+      },
+      "baseDuration": 700,
+      "hitTimes": [
+        410
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "layer": "both",
+      "blend": "normal",
+      "sizeFactor": 0.65,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.56
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 151
+        },
+        {
+          "id": "hit-01",
+          "at": 410
+        },
+        {
+          "id": "recover-start",
+          "at": 500
+        },
+        {
+          "id": "recover-end",
+          "at": 700
+        }
+      ],
+      "reconstructionBatch": "xs-fx-batch06",
+      "sourceFrames": [
+        "assets/fx/custom/xs06-plate.png",
+        "assets/fx/custom/xs06-figures.png"
+      ],
+      "action": {
+        "cardId": "xs117",
+        "style": "tidebird",
+        "route": "dew",
+        "normal": true,
+        "ultimate": false,
+        "releaseMs": 151,
+        "hitTimes": [
+          410
+        ],
+        "recoveryMs": 290,
+        "stride": 0.0234,
+        "lift": 0.038,
+        "force": 0.61,
+        "mode": "simultaneous",
+        "sky": false,
+        "sound": "thorn",
+        "approach": "cast",
+        "motion": {
+          "contact": 0.44,
+          "arc": 0.35,
+          "ink": "#153651",
+          "shake": false
+        },
+        "direction": "托腕送出小股清水，露珠沿前缘飞散。",
+        "materialFile": "assets/fx/custom/xs06-materials.webp",
+        "ink": "#153651",
+        "poses": {
+          "windup": {
+            "file": "assets/battle/windup.webp",
+            "height": 0.93091,
+            "width": 0.4396,
+            "left": -0.20773,
+            "tip": [
+              0.17517,
+              -0.34959
+            ],
+            "sole": [
+              0.06576,
+              -0.00575
+            ],
+            "grip": [
+              0.09362,
+              -0.49298
+            ]
+          },
+          "strike": {
+            "file": "assets/battle/strike.webp",
+            "height": 0.9316,
+            "width": 0.47427,
+            "left": -0.22853,
+            "tip": [
+              0.20669,
+              -0.67442
+            ],
+            "sole": [
+              0.08029,
+              -0.00575
+            ],
+            "grip": [
+              0.10815,
+              -0.4393
+            ]
+          },
+          "follow": {
+            "file": "assets/battle/follow.webp",
+            "height": 0.96325,
+            "width": 0.44,
+            "left": -0.23111,
+            "tip": [
+              0.15945,
+              -0.36271
+            ],
+            "sole": [
+              0.04019,
+              -0.00595
+            ],
+            "grip": [
+              0.08063,
+              -0.47551
+            ]
+          }
+        },
+        "cells": [
+          [
+            1,
+            1,
+            208,
+            382
+          ],
+          [
+            385,
+            1,
+            382,
+            306
+          ],
+          [
+            1,
+            385,
+            382,
+            223
+          ],
+          [
+            385,
+            385,
+            382,
+            242
+          ]
+        ],
+        "edges": [
+          [
+            0.5361,
+            0.9738,
+            0.9519,
+            0.6152
+          ],
+          [
+            0.9267,
+            0.9673,
+            0.9738,
+            0.5
+          ],
+          [
+            0.4424,
+            0.9552,
+            0.9738,
+            0.5202
+          ],
+          [
+            0.0314,
+            0.9545,
+            0.9712,
+            0.1322
+          ]
+        ],
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 151
+          },
+          {
+            "id": "hit-01",
+            "at": 410
+          },
+          {
+            "id": "recover-start",
+            "at": 500
+          },
+          {
+            "id": "recover-end",
+            "at": 700
+          }
+        ]
+      },
+      "flight": {
+        "motif": "tidebird",
+        "colors": [
+          "#71caff",
+          "#ffe1be"
+        ],
+        "hitMode": "simultaneous",
+        "releaseMs": 151,
+        "recoverMs": 500,
+        "targetMode": "enemy",
+        "row": null,
+        "diagonal": false,
+        "targetCount": 1,
+        "support": false,
+        "subtitle": "托腕送出小股清水，露珠沿前缘飞散。",
+        "tuning": {
+          "chargeMs": 151,
+          "travelMs": 349,
+          "recoveryMs": 200,
+          "scale": 1,
+          "shake": 0,
+          "flash": 0,
+          "cutin": false,
+          "particleScale": 0.78
+        }
+      }
+    },
+    {
+      "name": "闻起蛰",
       "skillKey": "skill",
       "skillName": "调息拍",
       "variant": "default",
       "defaultVariant": true,
-      "mode": "sheet",
-      "slug": "xs117-skill-default",
-      "file": "assets/fx/sequence-v2/skill-batch16.png",
-      "columns": 6,
-      "rows": 4,
-      "frames": 24,
-      "mood": "calm",
-      "subPalette": "r6_water_spring_wake",
+      "mode": "action",
+      "slug": "xs117-skill-xs06",
       "palette": {
-        "primary": "#4EC9B0",
-        "accent": "#FFF2C2",
-        "tone": "#122E2A",
-        "vignette": "#225950"
+        "primary": "#71caff",
+        "accent": "#ffe1be",
+        "tone": "#153651",
+        "vignette": "#153651"
       },
-      "env": {
-        "theme": "astral_jade",
-        "tone": "#122E2A",
-        "vignette": "#225950",
-        "rim": "#82E8D4",
-        "accent": "#FFF2C2",
-        "intensity": 0.85,
-        "motes": 24,
-        "groundPool": true,
-        "shatterOnUlt": false,
-        "hitStopOnUlt": false
-      },
-      "baseDuration": 2400,
+      "baseDuration": 1149,
       "hitTimes": [
-        1180
+        653
       ],
       "playbackRate": 1,
       "scope": "targets",
-      "sizeFactor": 0.72,
       "layer": "both",
       "blend": "normal",
+      "sizeFactor": 0.91,
       "anchor": {
         "x": 0.5,
-        "y": 0.72
-      }
+        "y": 0.7
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 266
+        },
+        {
+          "id": "hit-01",
+          "at": 653
+        },
+        {
+          "id": "recover-start",
+          "at": 743
+        },
+        {
+          "id": "recover-end",
+          "at": 1149
+        }
+      ],
+      "reconstructionBatch": "xs-fx-batch06",
+      "sourceFrames": [
+        "assets/fx/custom/xs06-plate.png",
+        "assets/fx/custom/xs06-figures.png"
+      ],
+      "action": {
+        "cardId": "xs117",
+        "style": "tidebird",
+        "route": "breath",
+        "normal": false,
+        "ultimate": false,
+        "releaseMs": 266,
+        "hitTimes": [
+          653
+        ],
+        "recoveryMs": 496,
+        "stride": 0.036,
+        "lift": 0.038,
+        "force": 0,
+        "mode": "simultaneous",
+        "sky": false,
+        "sound": "water",
+        "approach": "cast",
+        "motion": {
+          "contact": 0.3,
+          "arc": 0.53,
+          "ink": "#153651",
+          "shake": false
+        },
+        "direction": "两手从腰际托起，两只水鸟分路贴近受援者，翼落水莲展开。",
+        "materialFile": "assets/fx/custom/xs06-materials.webp",
+        "ink": "#153651",
+        "poses": {
+          "windup": {
+            "file": "assets/battle/windup.webp",
+            "height": 0.93091,
+            "width": 0.4396,
+            "left": -0.20773,
+            "tip": [
+              0.17517,
+              -0.34959
+            ],
+            "sole": [
+              0.06576,
+              -0.00575
+            ],
+            "grip": [
+              0.09362,
+              -0.49298
+            ]
+          },
+          "strike": {
+            "file": "assets/battle/strike.webp",
+            "height": 0.9316,
+            "width": 0.47427,
+            "left": -0.22853,
+            "tip": [
+              0.20669,
+              -0.67442
+            ],
+            "sole": [
+              0.08029,
+              -0.00575
+            ],
+            "grip": [
+              0.10815,
+              -0.4393
+            ]
+          },
+          "follow": {
+            "file": "assets/battle/follow.webp",
+            "height": 0.96325,
+            "width": 0.44,
+            "left": -0.23111,
+            "tip": [
+              0.15945,
+              -0.36271
+            ],
+            "sole": [
+              0.04019,
+              -0.00595
+            ],
+            "grip": [
+              0.08063,
+              -0.47551
+            ]
+          }
+        },
+        "cells": [
+          [
+            1,
+            1,
+            208,
+            382
+          ],
+          [
+            385,
+            1,
+            382,
+            306
+          ],
+          [
+            1,
+            385,
+            382,
+            223
+          ],
+          [
+            385,
+            385,
+            382,
+            242
+          ]
+        ],
+        "edges": [
+          [
+            0.5361,
+            0.9738,
+            0.9519,
+            0.6152
+          ],
+          [
+            0.9267,
+            0.9673,
+            0.9738,
+            0.5
+          ],
+          [
+            0.4424,
+            0.9552,
+            0.9738,
+            0.5202
+          ],
+          [
+            0.0314,
+            0.9545,
+            0.9712,
+            0.1322
+          ]
+        ],
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 266
+          },
+          {
+            "id": "hit-01",
+            "at": 653
+          },
+          {
+            "id": "recover-start",
+            "at": 743
+          },
+          {
+            "id": "recover-end",
+            "at": 1149
+          }
+        ]
+      },
+      "flight": {
+        "motif": "tidebird",
+        "colors": [
+          "#71caff",
+          "#ffe1be"
+        ],
+        "hitMode": "simultaneous",
+        "releaseMs": 266,
+        "recoverMs": 743,
+        "targetMode": "ally",
+        "row": null,
+        "diagonal": false,
+        "targetCount": 2,
+        "support": true,
+        "subtitle": "两手从腰际托起，两只水鸟分路贴近受援者，翼落水莲展开。",
+        "tuning": {
+          "chargeMs": 266,
+          "travelMs": 477,
+          "recoveryMs": 406,
+          "scale": 1,
+          "shake": 0,
+          "flash": 0,
+          "cutin": false,
+          "particleScale": 0.78
+        }
+      },
+      "legacyFile": "assets/fx/sequence-v2/skill-batch16.png"
     },
     {
       "name": "闻起蛰",
@@ -54,45 +487,239 @@
       "skillName": "借醒",
       "variant": "default",
       "defaultVariant": true,
-      "mode": "sheet",
-      "slug": "xs117-ult-default",
-      "file": "assets/fx/sequence-v2/xs117-skill-2-batch16.png",
-      "columns": 8,
-      "rows": 8,
-      "frames": 64,
-      "mood": "normal",
-      "subPalette": "r6_water_spring_wake",
+      "mode": "action",
+      "slug": "xs117-ultimate-xs06",
       "palette": {
-        "primary": "#4EC9B0",
-        "accent": "#FFF2C2",
-        "tone": "#122E2A",
-        "vignette": "#225950"
+        "primary": "#71caff",
+        "accent": "#ffe1be",
+        "tone": "#153651",
+        "vignette": "#153651"
       },
-      "env": {
-        "theme": "astral_jade",
-        "tone": "#122E2A",
-        "vignette": "#225950",
-        "rim": "#82E8D4",
-        "accent": "#FFF2C2",
-        "intensity": 1.12,
-        "motes": 38,
-        "groundPool": true,
-        "shatterOnUlt": false,
-        "hitStopOnUlt": false
-      },
-      "baseDuration": 3460,
+      "baseDuration": 1360,
       "hitTimes": [
-        1760
+        806
       ],
       "playbackRate": 1,
-      "scope": "shared",
-      "sizeFactor": 0.58,
+      "scope": "targets",
       "layer": "both",
       "blend": "normal",
+      "sizeFactor": 1.14,
       "anchor": {
         "x": 0.5,
-        "y": 0.72
-      }
+        "y": 0.47
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 326
+        },
+        {
+          "id": "hit-01",
+          "at": 806
+        },
+        {
+          "id": "recover-start",
+          "at": 896
+        },
+        {
+          "id": "recover-end",
+          "at": 1360
+        }
+      ],
+      "reconstructionBatch": "xs-fx-batch06",
+      "sourceFrames": [
+        "assets/fx/custom/xs06-plate.png",
+        "assets/fx/custom/xs06-figures.png"
+      ],
+      "action": {
+        "cardId": "xs117",
+        "style": "tidebird",
+        "route": "wakebird",
+        "normal": false,
+        "ultimate": true,
+        "releaseMs": 326,
+        "hitTimes": [
+          806
+        ],
+        "recoveryMs": 554,
+        "stride": 0.036,
+        "lift": 0.038,
+        "force": 0,
+        "mode": "simultaneous",
+        "sky": false,
+        "sound": "water",
+        "approach": "cast",
+        "motion": {
+          "contact": 0.53,
+          "arc": 0.81,
+          "ink": "#153651",
+          "shake": false
+        },
+        "direction": "掌心上翻，水鸟抬升后敛翅俯冲，在伙伴胸前收速，花瓣借下一口气升起。",
+        "materialFile": "assets/fx/custom/xs06-materials.webp",
+        "ink": "#153651",
+        "poses": {
+          "windup": {
+            "file": "assets/battle/windup.webp",
+            "height": 0.93091,
+            "width": 0.4396,
+            "left": -0.20773,
+            "tip": [
+              0.17517,
+              -0.34959
+            ],
+            "sole": [
+              0.06576,
+              -0.00575
+            ],
+            "grip": [
+              0.09362,
+              -0.49298
+            ]
+          },
+          "strike": {
+            "file": "assets/battle/strike.webp",
+            "height": 0.9316,
+            "width": 0.47427,
+            "left": -0.22853,
+            "tip": [
+              0.20669,
+              -0.67442
+            ],
+            "sole": [
+              0.08029,
+              -0.00575
+            ],
+            "grip": [
+              0.10815,
+              -0.4393
+            ]
+          },
+          "follow": {
+            "file": "assets/battle/follow.webp",
+            "height": 0.96325,
+            "width": 0.44,
+            "left": -0.23111,
+            "tip": [
+              0.15945,
+              -0.36271
+            ],
+            "sole": [
+              0.04019,
+              -0.00595
+            ],
+            "grip": [
+              0.08063,
+              -0.47551
+            ]
+          }
+        },
+        "cells": [
+          [
+            1,
+            1,
+            208,
+            382
+          ],
+          [
+            385,
+            1,
+            382,
+            306
+          ],
+          [
+            1,
+            385,
+            382,
+            223
+          ],
+          [
+            385,
+            385,
+            382,
+            242
+          ]
+        ],
+        "edges": [
+          [
+            0.5361,
+            0.9738,
+            0.9519,
+            0.6152
+          ],
+          [
+            0.9267,
+            0.9673,
+            0.9738,
+            0.5
+          ],
+          [
+            0.4424,
+            0.9552,
+            0.9738,
+            0.5202
+          ],
+          [
+            0.0314,
+            0.9545,
+            0.9712,
+            0.1322
+          ]
+        ],
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 326
+          },
+          {
+            "id": "hit-01",
+            "at": 806
+          },
+          {
+            "id": "recover-start",
+            "at": 896
+          },
+          {
+            "id": "recover-end",
+            "at": 1360
+          }
+        ]
+      },
+      "flight": {
+        "motif": "tidebird",
+        "colors": [
+          "#71caff",
+          "#ffe1be"
+        ],
+        "hitMode": "simultaneous",
+        "releaseMs": 326,
+        "recoverMs": 896,
+        "targetMode": "ally",
+        "row": null,
+        "diagonal": false,
+        "targetCount": 1,
+        "support": true,
+        "subtitle": "掌心上翻，水鸟抬升后敛翅俯冲，在伙伴胸前收速，花瓣借下一口气升起。",
+        "tuning": {
+          "chargeMs": 326,
+          "travelMs": 570,
+          "recoveryMs": 464,
+          "scale": 1,
+          "shake": 0,
+          "flash": 0,
+          "cutin": false,
+          "particleScale": 0.78
+        }
+      },
+      "legacyFile": "assets/fx/sequence-v2/xs117-skill-2-batch16.png"
     }
   ]
 }

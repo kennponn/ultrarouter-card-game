@@ -1,52 +1,582 @@
 {
   "cardId": "xs067",
   "batch": 8,
+  "reconstructionBatch": "xs-fx-batch04",
   "entries": [
+    {
+      "name": "危昙",
+      "skillKey": "normal",
+      "skillName": "危昙·普攻",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "action",
+      "slug": "xs067-normal-default-xs04",
+      "palette": {
+        "primary": "#7c82ff",
+        "accent": "#c0fbff",
+        "tone": "#1c194f",
+        "vignette": "#1c194f"
+      },
+      "baseDuration": 723,
+      "hitTimes": [
+        387
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "layer": "both",
+      "blend": "normal",
+      "sizeFactor": 0.7,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.51
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 174
+        },
+        {
+          "id": "hit-01",
+          "at": 387
+        },
+        {
+          "id": "recover-start",
+          "at": 477
+        },
+        {
+          "id": "recover-end",
+          "at": 723
+        }
+      ],
+      "reconstructionBatch": "xs-fx-batch04",
+      "sourceFrames": [
+        "assets/fx/custom/xs04-plate.png",
+        "assets/fx/custom/xs04-figures-v2.png"
+      ],
+      "flight": {
+        "motif": "stormVein",
+        "colors": [
+          "#7c82ff",
+          "#c0fbff"
+        ],
+        "hitMode": "simultaneous",
+        "releaseMs": 174,
+        "recoverMs": 477,
+        "support": false,
+        "subtitle": "拢电到指节，短电蛇斜掠，枝端反亮。",
+        "targetMode": "single",
+        "row": null,
+        "tuning": {
+          "chargeMs": 174,
+          "travelMs": 303,
+          "recoveryMs": 246,
+          "scale": 1,
+          "shake": 0,
+          "flash": 0,
+          "cutin": false,
+          "particleScale": 0.72
+        }
+      },
+      "action": {
+        "cardId": "xs067",
+        "style": "stormVein",
+        "route": "spark",
+        "normal": true,
+        "ultimate": false,
+        "releaseMs": 174,
+        "hitTimes": [
+          387
+        ],
+        "recoveryMs": 336,
+        "mode": "simultaneous",
+        "uniqueTargets": false,
+        "sky": false,
+        "force": 0.65,
+        "stride": 0.09,
+        "lift": 0.022,
+        "approach": "cast",
+        "ink": "#1c194f",
+        "sound": "tempest",
+        "impactShake": false,
+        "motion": {
+          "ink": "#1c194f",
+          "contact": 0.48
+        },
+        "direction": "拢电到指节，短电蛇斜掠，枝端反亮。",
+        "materialFile": "assets/fx/custom/xs04-atlas.webp",
+        "anchors": [
+          [
+            0.55742,
+            0.97473
+          ],
+          [
+            0.49021,
+            0.5
+          ],
+          [
+            0.52936,
+            0.72933
+          ],
+          [
+            0.95612,
+            0.6457
+          ],
+          [
+            0.91121,
+            0.49583
+          ],
+          [
+            0.5,
+            0.5
+          ]
+        ],
+        "cells": [
+          [
+            4,
+            4,
+            209,
+            376
+          ],
+          [
+            388,
+            4,
+            376,
+            218
+          ],
+          [
+            4,
+            388,
+            376,
+            180
+          ],
+          [
+            388,
+            388,
+            376,
+            151
+          ],
+          [
+            4,
+            772,
+            321,
+            120
+          ],
+          [
+            388,
+            772,
+            312,
+            120
+          ]
+        ],
+        "edges": [
+          [
+            0.55742,
+            0.97473,
+            0.94498,
+            0.23005
+          ],
+          [
+            0.58378,
+            0.94266,
+            0.97207,
+            0.4289
+          ],
+          [
+            0.34574,
+            0.94167,
+            0.97473,
+            0.41944
+          ],
+          [
+            0.31516,
+            0.92384,
+            0.95612,
+            0.6457
+          ],
+          [
+            0.67601,
+            0.82917,
+            0.91121,
+            0.49583
+          ],
+          [
+            0.58494,
+            0.82917,
+            0.90865,
+            0.5125
+          ]
+        ],
+        "poses": {
+          "windup": {
+            "width": 0.490816,
+            "height": 0.954241,
+            "left": -0.246967,
+            "sole": [
+              0.048746,
+              -0.012841
+            ],
+            "grip": [
+              0.051016,
+              -0.705579
+            ],
+            "tip": [
+              0.078224,
+              -0.742997
+            ],
+            "file": "assets/fx/custom/xs04-windup.webp"
+          },
+          "strike": {
+            "width": 0.513236,
+            "height": 1.04823,
+            "left": -0.247548,
+            "sole": [
+              0.048753,
+              -0.01299
+            ],
+            "grip": [
+              0.181401,
+              -0.994848
+            ],
+            "tip": [
+              0.20635,
+              -1.033396
+            ],
+            "file": "assets/fx/custom/xs04-strike.webp"
+          },
+          "follow": {
+            "width": 0.54853,
+            "height": 0.92339,
+            "left": -0.396572,
+            "sole": [
+              0.048748,
+              -0.015475
+            ],
+            "grip": [
+              0.103174,
+              -0.569894
+            ],
+            "tip": [
+              0.133792,
+              -0.549488
+            ],
+            "file": "assets/fx/custom/xs04-follow.webp"
+          }
+        },
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 174
+          },
+          {
+            "id": "hit-01",
+            "at": 387
+          },
+          {
+            "id": "recover-start",
+            "at": 477
+          },
+          {
+            "id": "recover-end",
+            "at": 723
+          }
+        ]
+      }
+    },
     {
       "name": "危昙",
       "skillKey": "skill",
       "skillName": "递雷",
       "variant": "default",
       "defaultVariant": true,
-      "mode": "sheet",
-      "slug": "xs067-skill-default",
-      "file": "assets/fx/sequence-v2/skill-batch08.png",
-      "columns": 6,
-      "rows": 4,
-      "frames": 24,
-      "mood": "fury",
-      "subPalette": "r5_thunder_cloud_embrace",
+      "mode": "action",
+      "slug": "xs067-skill-default-xs04",
       "palette": {
-        "primary": "#8A66F5",
-        "accent": "#E0FAFF",
-        "tone": "#1A163D",
-        "vignette": "#372B7A"
+        "primary": "#7c82ff",
+        "accent": "#c0fbff",
+        "tone": "#1c194f",
+        "vignette": "#1c194f"
       },
-      "env": {
-        "theme": "thunder_storm",
-        "tone": "#1A163D",
-        "vignette": "#372B7A",
-        "rim": "#B499FF",
-        "accent": "#E0FAFF",
-        "intensity": 0.85,
-        "motes": 24,
-        "groundPool": true,
-        "shatterOnUlt": false,
-        "hitStopOnUlt": false
-      },
-      "baseDuration": 2460,
+      "baseDuration": 1191,
       "hitTimes": [
-        1240
+        688
       ],
       "playbackRate": 1,
       "scope": "targets",
-      "sizeFactor": 0.72,
       "layer": "both",
       "blend": "normal",
+      "sizeFactor": 0.7,
       "anchor": {
         "x": 0.5,
-        "y": 0.72
-      }
+        "y": 0.51
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 295
+        },
+        {
+          "id": "hit-01",
+          "at": 688
+        },
+        {
+          "id": "recover-start",
+          "at": 778
+        },
+        {
+          "id": "recover-end",
+          "at": 1191
+        }
+      ],
+      "reconstructionBatch": "xs-fx-batch04",
+      "sourceFrames": [
+        "assets/fx/custom/xs04-plate.png",
+        "assets/fx/custom/xs04-figures-v2.png"
+      ],
+      "flight": {
+        "motif": "stormVein",
+        "colors": [
+          "#7c82ff",
+          "#c0fbff"
+        ],
+        "hitMode": "simultaneous",
+        "releaseMs": 295,
+        "recoverMs": 778,
+        "support": false,
+        "subtitle": "托云分层，六股支雷从天幕外向下先导，触地后贴地分叉。",
+        "targetMode": "allEnemies",
+        "row": null,
+        "tuning": {
+          "chargeMs": 295,
+          "travelMs": 483,
+          "recoveryMs": 413,
+          "scale": 1,
+          "shake": 0,
+          "flash": 0,
+          "cutin": false,
+          "particleScale": 0.72
+        }
+      },
+      "action": {
+        "cardId": "xs067",
+        "style": "stormVein",
+        "route": "relay",
+        "normal": false,
+        "ultimate": false,
+        "releaseMs": 295,
+        "hitTimes": [
+          688
+        ],
+        "recoveryMs": 503,
+        "mode": "simultaneous",
+        "uniqueTargets": false,
+        "sky": true,
+        "force": 0.87,
+        "stride": 0.09,
+        "lift": 0.022,
+        "approach": "cast",
+        "ink": "#1c194f",
+        "sound": "tempest",
+        "impactShake": false,
+        "motion": {
+          "ink": "#1c194f",
+          "contact": 0.51
+        },
+        "direction": "托云分层，六股支雷从天幕外向下先导，触地后贴地分叉。",
+        "materialFile": "assets/fx/custom/xs04-atlas.webp",
+        "anchors": [
+          [
+            0.55742,
+            0.97473
+          ],
+          [
+            0.49021,
+            0.5
+          ],
+          [
+            0.52936,
+            0.72933
+          ],
+          [
+            0.95612,
+            0.6457
+          ],
+          [
+            0.91121,
+            0.49583
+          ],
+          [
+            0.5,
+            0.5
+          ]
+        ],
+        "cells": [
+          [
+            4,
+            4,
+            209,
+            376
+          ],
+          [
+            388,
+            4,
+            376,
+            218
+          ],
+          [
+            4,
+            388,
+            376,
+            180
+          ],
+          [
+            388,
+            388,
+            376,
+            151
+          ],
+          [
+            4,
+            772,
+            321,
+            120
+          ],
+          [
+            388,
+            772,
+            312,
+            120
+          ]
+        ],
+        "edges": [
+          [
+            0.55742,
+            0.97473,
+            0.94498,
+            0.23005
+          ],
+          [
+            0.58378,
+            0.94266,
+            0.97207,
+            0.4289
+          ],
+          [
+            0.34574,
+            0.94167,
+            0.97473,
+            0.41944
+          ],
+          [
+            0.31516,
+            0.92384,
+            0.95612,
+            0.6457
+          ],
+          [
+            0.67601,
+            0.82917,
+            0.91121,
+            0.49583
+          ],
+          [
+            0.58494,
+            0.82917,
+            0.90865,
+            0.5125
+          ]
+        ],
+        "poses": {
+          "windup": {
+            "width": 0.490816,
+            "height": 0.954241,
+            "left": -0.246967,
+            "sole": [
+              0.048746,
+              -0.012841
+            ],
+            "grip": [
+              0.051016,
+              -0.705579
+            ],
+            "tip": [
+              0.078224,
+              -0.742997
+            ],
+            "file": "assets/fx/custom/xs04-windup.webp"
+          },
+          "strike": {
+            "width": 0.513236,
+            "height": 1.04823,
+            "left": -0.247548,
+            "sole": [
+              0.048753,
+              -0.01299
+            ],
+            "grip": [
+              0.181401,
+              -0.994848
+            ],
+            "tip": [
+              0.20635,
+              -1.033396
+            ],
+            "file": "assets/fx/custom/xs04-strike.webp"
+          },
+          "follow": {
+            "width": 0.54853,
+            "height": 0.92339,
+            "left": -0.396572,
+            "sole": [
+              0.048748,
+              -0.015475
+            ],
+            "grip": [
+              0.103174,
+              -0.569894
+            ],
+            "tip": [
+              0.133792,
+              -0.549488
+            ],
+            "file": "assets/fx/custom/xs04-follow.webp"
+          }
+        },
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 295
+          },
+          {
+            "id": "hit-01",
+            "at": 688
+          },
+          {
+            "id": "recover-start",
+            "at": 778
+          },
+          {
+            "id": "recover-end",
+            "at": 1191
+          }
+        ]
+      },
+      "legacyFile": "assets/fx/sequence-v2/skill-batch08.png"
     },
     {
       "name": "危昙",
@@ -54,45 +584,287 @@
       "skillName": "抱云",
       "variant": "default",
       "defaultVariant": true,
-      "mode": "sheet",
-      "slug": "xs067-ult-default",
-      "file": "assets/fx/sequence-v2/xs067-skill-2-batch08.png",
-      "columns": 8,
-      "rows": 8,
-      "frames": 64,
-      "mood": "rage",
-      "subPalette": "r5_thunder_cloud_embrace",
+      "mode": "action",
+      "slug": "xs067-ultimate-default-xs04",
       "palette": {
-        "primary": "#8A66F5",
-        "accent": "#E0FAFF",
-        "tone": "#1A163D",
-        "vignette": "#372B7A"
+        "primary": "#7c82ff",
+        "accent": "#c0fbff",
+        "tone": "#1c194f",
+        "vignette": "#1c194f"
       },
-      "env": {
-        "theme": "thunder_storm",
-        "tone": "#1A163D",
-        "vignette": "#372B7A",
-        "rim": "#B499FF",
-        "accent": "#E0FAFF",
-        "intensity": 1.12,
-        "motes": 38,
-        "groundPool": true,
-        "shatterOnUlt": true,
-        "hitStopOnUlt": true
-      },
-      "baseDuration": 3600,
+      "baseDuration": 1597,
       "hitTimes": [
-        1880
+        902
       ],
       "playbackRate": 1,
-      "scope": "shared",
-      "sizeFactor": 0.58,
+      "scope": "targets",
       "layer": "both",
       "blend": "normal",
+      "sizeFactor": 0.7,
       "anchor": {
         "x": 0.5,
-        "y": 0.72
-      }
+        "y": 0.51
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 433
+        },
+        {
+          "id": "hit-01",
+          "at": 902
+        },
+        {
+          "id": "recover-start",
+          "at": 992
+        },
+        {
+          "id": "recover-end",
+          "at": 1597
+        }
+      ],
+      "reconstructionBatch": "xs-fx-batch04",
+      "sourceFrames": [
+        "assets/fx/custom/xs04-plate.png",
+        "assets/fx/custom/xs04-figures-v2.png"
+      ],
+      "flight": {
+        "motif": "stormVein",
+        "colors": [
+          "#7c82ff",
+          "#c0fbff"
+        ],
+        "hitMode": "simultaneous",
+        "releaseMs": 433,
+        "recoverMs": 992,
+        "support": false,
+        "subtitle": "双臂托天，云腹冷光向内翻动，主雷由天顶向各目标急坠，落点电瓷碎开后返照云底。",
+        "targetMode": "allEnemies",
+        "row": null,
+        "tuning": {
+          "chargeMs": 433,
+          "travelMs": 559,
+          "recoveryMs": 605,
+          "scale": 1,
+          "shake": 0,
+          "flash": 0,
+          "cutin": false,
+          "particleScale": 0.72
+        }
+      },
+      "action": {
+        "cardId": "xs067",
+        "style": "stormVein",
+        "route": "thunder",
+        "normal": false,
+        "ultimate": true,
+        "releaseMs": 433,
+        "hitTimes": [
+          902
+        ],
+        "recoveryMs": 695,
+        "mode": "simultaneous",
+        "uniqueTargets": false,
+        "sky": true,
+        "force": 1.09,
+        "stride": 0.09,
+        "lift": 0.022,
+        "approach": "cast",
+        "ink": "#1c194f",
+        "sound": "tempest",
+        "impactShake": true,
+        "motion": {
+          "ink": "#1c194f",
+          "contact": 0.51
+        },
+        "direction": "双臂托天，云腹冷光向内翻动，主雷由天顶向各目标急坠，落点电瓷碎开后返照云底。",
+        "materialFile": "assets/fx/custom/xs04-atlas.webp",
+        "anchors": [
+          [
+            0.55742,
+            0.97473
+          ],
+          [
+            0.49021,
+            0.5
+          ],
+          [
+            0.52936,
+            0.72933
+          ],
+          [
+            0.95612,
+            0.6457
+          ],
+          [
+            0.91121,
+            0.49583
+          ],
+          [
+            0.5,
+            0.5
+          ]
+        ],
+        "cells": [
+          [
+            4,
+            4,
+            209,
+            376
+          ],
+          [
+            388,
+            4,
+            376,
+            218
+          ],
+          [
+            4,
+            388,
+            376,
+            180
+          ],
+          [
+            388,
+            388,
+            376,
+            151
+          ],
+          [
+            4,
+            772,
+            321,
+            120
+          ],
+          [
+            388,
+            772,
+            312,
+            120
+          ]
+        ],
+        "edges": [
+          [
+            0.55742,
+            0.97473,
+            0.94498,
+            0.23005
+          ],
+          [
+            0.58378,
+            0.94266,
+            0.97207,
+            0.4289
+          ],
+          [
+            0.34574,
+            0.94167,
+            0.97473,
+            0.41944
+          ],
+          [
+            0.31516,
+            0.92384,
+            0.95612,
+            0.6457
+          ],
+          [
+            0.67601,
+            0.82917,
+            0.91121,
+            0.49583
+          ],
+          [
+            0.58494,
+            0.82917,
+            0.90865,
+            0.5125
+          ]
+        ],
+        "poses": {
+          "windup": {
+            "width": 0.490816,
+            "height": 0.954241,
+            "left": -0.246967,
+            "sole": [
+              0.048746,
+              -0.012841
+            ],
+            "grip": [
+              0.051016,
+              -0.705579
+            ],
+            "tip": [
+              0.078224,
+              -0.742997
+            ],
+            "file": "assets/fx/custom/xs04-windup.webp"
+          },
+          "strike": {
+            "width": 0.513236,
+            "height": 1.04823,
+            "left": -0.247548,
+            "sole": [
+              0.048753,
+              -0.01299
+            ],
+            "grip": [
+              0.181401,
+              -0.994848
+            ],
+            "tip": [
+              0.20635,
+              -1.033396
+            ],
+            "file": "assets/fx/custom/xs04-strike.webp"
+          },
+          "follow": {
+            "width": 0.54853,
+            "height": 0.92339,
+            "left": -0.396572,
+            "sole": [
+              0.048748,
+              -0.015475
+            ],
+            "grip": [
+              0.103174,
+              -0.569894
+            ],
+            "tip": [
+              0.133792,
+              -0.549488
+            ],
+            "file": "assets/fx/custom/xs04-follow.webp"
+          }
+        },
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 433
+          },
+          {
+            "id": "hit-01",
+            "at": 902
+          },
+          {
+            "id": "recover-start",
+            "at": 992
+          },
+          {
+            "id": "recover-end",
+            "at": 1597
+          }
+        ]
+      },
+      "legacyFile": "assets/fx/sequence-v2/xs067-skill-2-batch08.png"
     }
   ]
 }

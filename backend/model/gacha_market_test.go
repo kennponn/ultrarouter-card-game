@@ -18,6 +18,33 @@ func runGachaMarketMatrix(t *testing.T, clock time.Time) {
 	intent := func(action, item string) model.GachaActionIntent {
 		return model.GachaActionIntent{RequestID: uuid.NewString(), Action: action, ItemID: &item}
 	}
+	t.Run("breakthrough_pack_capacity_and_replay", func(t *testing.T) {
+		user := gachaVeteran(t, clock)
+		state := gachaState(t, user.Id, clock)
+		const box = "breakthrough_pack_90"
+		act := intent("use_breakthrough_pack", box)
+		act.Count = ptrTo(2)
+		state.Mats[box], state.Mats["training_ink"], state.Mats["break_seal"] = 2, 0, 1_000_000_000
+		seedGachaState(t, user.Id, state)
+		_, err := model.ApplyGachaAction(user.Id, act, clock)
+		require.ErrorIs(t, err, model.ErrGachaCapacity)
+		require.Equal(t, state.Mats, gachaState(t, user.Id, clock).Mats)
+		state.Mats["break_seal"] = 0
+		seedGachaState(t, user.Id, state)
+		out, err := model.ApplyGachaAction(user.Id, act, clock)
+		require.NoError(t, err)
+		require.Zero(t, out.Save.Mats[box])
+		require.Equal(t, 11832, out.Save.Mats["training_ink"])
+		replay, err := model.ApplyGachaAction(user.Id, act, clock)
+		require.NoError(t, err)
+		requireGachaWireEqual(t, out, replay)
+		require.Equal(t, 270, gachaState(t, user.Id, clock).Mats["break_seal"])
+		act.Count = ptrTo(101)
+		require.ErrorIs(t, model.ValidateGachaAction(act), model.ErrGachaIntent)
+		act.Count = ptrTo(1)
+		act.ItemID = ptrTo("gear_material_box")
+		require.ErrorIs(t, model.ValidateGachaAction(act), model.ErrGachaIntent)
+	})
 	t.Run("gear_material_box_whitelist_capacity_and_replay", func(t *testing.T) {
 		user := gachaVeteran(t, clock)
 		state := gachaState(t, user.Id, clock)

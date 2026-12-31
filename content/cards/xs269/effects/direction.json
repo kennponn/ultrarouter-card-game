@@ -6,7 +6,7 @@
   "role": "support",
   "batch": 14,
   "archetype": "毒雾蚀日（剧毒+暗雾 · 腐盾成灰禁疗）",
-  "mechanic": "毒雾蚀日（剧毒+暗雾 · 腐盾成灰禁疗） · 借面撤灯",
+  "mechanic": "⑤位在有空位时建立镜偶，持续时间和改锁交给引擎 / 撤偶并全队治疗 100% 特攻，未受击镜偶触发净化",
   "subPalette": {
     "key": "r6_dark_borrowed_veil",
     "label": "借面撤灯",
@@ -23,12 +23,95 @@
       "skillText": "本人⑤时建立1具镜偶至下轮末，生命为本人最大生命15%，占1个侧翼位；无空位则失败。下一次敌方单体小技能或必杀锁定己方本体时，可把这次锁定改给镜偶，每轮1次；群攻、持续伤害和处决不能改。镜偶被击中后消失，不留零件或薪火。 【毒瘴重构】借一个影护阵回血授盾并扩散「蚀日毒瘴」腐盾55%反噬敌人！",
       "mood": "calm",
       "branchTag": "skill-calm",
-      "visualDirection": "借一个影护阵回血授盾，顺势将蚀日毒瘴扩散至敌阵",
-      "durationMs": 2420,
+      "visualDirection": "紫绸挑起空心镜框，在己方侧翼挂住一枚灯芯",
+      "durationMs": 2800,
       "hitTimes": [
+        1400
+      ],
+      "scope": "flank",
+      "visualMaterial": "smoked purple mirror glass, pale gold filigree, mulberry gauze",
+      "mechanicResult": "⑤位在有空位时建立镜偶，持续时间和改锁交给引擎",
+      "motif": "mirror",
+      "hitMode": "simultaneous",
+      "baseDuration": 2800,
+      "releaseMs": 810,
+      "recoverMs": 1580,
+      "sourcePrefix": "skill-xs02",
+      "oldDuration": 2420,
+      "oldHits": [
         1200
       ],
-      "scope": "targets"
+      "oldManifestDuration": 900,
+      "sampleTargets": [],
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 810
+        },
+        {
+          "id": "hit-01",
+          "at": 1400
+        },
+        {
+          "id": "recover-start",
+          "at": 1580
+        },
+        {
+          "id": "recover-end",
+          "at": 2800
+        }
+      ],
+      "storyboard": [
+        "a trailing purple silk knot supporting one suspended lantern wick",
+        "紫绸挑起空心镜框，在己方侧翼挂住一枚灯芯",
+        "an empty oval bronze mirror frame woven of gauze and violet smoke with a lilac lantern spark, no face or reflection",
+        "主体碎解，余迹按材质离场，最后一帧退至透明"
+      ],
+      "sourceFrames": [
+        "assets/fx/custom/skill-xs02-cast.png",
+        "assets/fx/custom/skill-xs02-impact.png",
+        "assets/fx/custom/skill-xs02-recover.png",
+        "assets/fx/custom/skill-xs02-travel.png"
+      ],
+      "peakFrames": [
+        12
+      ],
+      "actionTrack": {
+        "source": "card-fx.json#skill/action",
+        "direction": "侧身掌灯，侧翼纸骨逐折展开，镜偶立起",
+        "releaseMs": 231,
+        "hitTimes": [
+          646
+        ],
+        "durationMs": 1226,
+        "materialFile": "assets/fx/custom/xs02-materials.webp",
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 231
+          },
+          {
+            "id": "hit-01",
+            "at": 646
+          },
+          {
+            "id": "recover-start",
+            "at": 736
+          },
+          {
+            "id": "recover-end",
+            "at": 1226
+          }
+        ]
+      }
     },
     "ultimate": {
       "skillKey": "xs269-skill-2",
@@ -36,18 +119,174 @@
       "skillText": "撤去本人镜偶，治疗全体100%特攻；若确实撤去未受击镜偶，再清全队各1个减益。不会刷新镜偶改锁次数。 【毒瘴重构】拆面撤灯全队回血净化+腐盾75%剧毒爆发，攻防一体！",
       "mood": "normal",
       "branchTag": "xs269-skill-2-normal",
-      "visualDirection": "拆面撤灯全队净化续航并引爆75%腐盾毒瘴重创星墙",
-      "durationMs": 3480,
+      "visualDirection": "镜缘解体为暖色灯萤，烟幕向友方回收",
+      "durationMs": 4800,
       "hitTimes": [
+        2325
+      ],
+      "scope": "shared",
+      "visualMaterial": "smoked purple mirror glass, pale gold filigree, mulberry gauze",
+      "mechanicResult": "撤偶并全队治疗 100% 特攻，未受击镜偶触发净化",
+      "motif": "mirror",
+      "hitMode": "simultaneous",
+      "baseDuration": 4800,
+      "releaseMs": 1220,
+      "recoverMs": 2925,
+      "sourcePrefix": "ult-xs02",
+      "oldDuration": 3480,
+      "oldHits": [
         1760
       ],
-      "scope": "shared"
+      "oldManifestDuration": 900,
+      "sampleTargets": [
+        "a5",
+        "a1",
+        "a0",
+        "a3",
+        "a2",
+        "a4"
+      ],
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 1220
+        },
+        {
+          "id": "hit-01",
+          "at": 2325
+        },
+        {
+          "id": "recover-start",
+          "at": 2925
+        },
+        {
+          "id": "recover-end",
+          "at": 4800
+        }
+      ],
+      "storyboard": [
+        "a ring of suspended amethyst mirror fragments reflecting warm lantern sparks",
+        "镜缘解体为暖色灯萤，烟幕向友方回收",
+        "a dark violet mirror rim dissolving outward into pale gold fireflies and curling translucent orchid silk, gentle restorative glow",
+        "主体碎解，余迹按材质离场，最后一帧退至透明"
+      ],
+      "sourceFrames": [
+        "assets/fx/custom/ult-xs02-cast.png",
+        "assets/fx/custom/ult-xs02-impact.png",
+        "assets/fx/custom/ult-xs02-recover.png",
+        "assets/fx/custom/ult-xs02-travel.png"
+      ],
+      "peakFrames": [
+        31
+      ],
+      "actionTrack": {
+        "source": "card-fx.json#xs269-skill-2/action",
+        "direction": "双手向内撤灯，折纸收拢，镜光分向受疗队友",
+        "releaseMs": 243,
+        "hitTimes": [
+          718
+        ],
+        "durationMs": 1343,
+        "materialFile": "assets/fx/custom/xs02-materials.webp",
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 243
+          },
+          {
+            "id": "hit-01",
+            "at": 718
+          },
+          {
+            "id": "recover-start",
+            "at": 808
+          },
+          {
+            "id": "recover-end",
+            "at": 1343
+          }
+        ]
+      }
+    },
+    "normal": {
+      "skillKey": "normal",
+      "skillName": "曹借面·普攻",
+      "visualDirection": "侧翼纸梭快掠，留一线镜光",
+      "hitTimes": [
+        437
+      ],
+      "releaseMs": 167,
+      "baseDuration": 789,
+      "actionTrack": {
+        "source": "card-fx.json#normal/action",
+        "direction": "侧翼纸梭快掠，留一线镜光",
+        "releaseMs": 167,
+        "hitTimes": [
+          437
+        ],
+        "durationMs": 789,
+        "materialFile": "assets/fx/custom/xs02-materials.webp",
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 167
+          },
+          {
+            "id": "hit-01",
+            "at": 437
+          },
+          {
+            "id": "recover-start",
+            "at": 527
+          },
+          {
+            "id": "recover-end",
+            "at": 789
+          }
+        ]
+      }
     }
   },
   "assets": [
-    "assets/fx/custom/cast-seal.png",
-    "assets/fx/custom/skill-impact.png",
-    "assets/fx/custom/ult-impact.png"
+    "assets/fx/custom/skill-xs02-cast.png",
+    "assets/fx/custom/skill-xs02-impact.png",
+    "assets/fx/custom/skill-xs02-recover.png",
+    "assets/fx/custom/skill-xs02-travel.png",
+    "assets/fx/custom/ult-xs02-cast.png",
+    "assets/fx/custom/ult-xs02-impact.png",
+    "assets/fx/custom/ult-xs02-recover.png",
+    "assets/fx/custom/ult-xs02-travel.png",
+    "assets/fx/custom/xs02-plate.png",
+    "assets/fx/custom/xs02-materials.webp",
+    "assets/battle/windup.webp",
+    "assets/battle/strike.webp",
+    "assets/battle/follow.webp"
   ],
-  "status": "in_progress"
+  "status": "review",
+  "reconstructionBatch": "xs-fx-batch02",
+  "forbidden": [
+    "人物及身体",
+    "敌人",
+    "战场",
+    "黑白底",
+    "文字和水印",
+    "边框和网格",
+    "遮挡信息条",
+    "伪造命中或永久状态"
+  ],
+  "sampleFps": 60,
+  "activePresentation": "action",
+  "fallbackPresentation": "sheet (skill / ultimate only)"
 }

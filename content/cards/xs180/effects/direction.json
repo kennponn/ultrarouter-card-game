@@ -49,5 +49,83 @@
     "assets/fx/custom/skill-impact.png",
     "assets/fx/custom/ult-impact.png"
   ],
-  "status": "in_progress"
+  "status": "in_progress",
+  "batch12": {
+    "group": "机制代表",
+    "cardId": "xs180",
+    "name": "路眉初",
+    "element": "plant",
+    "role": "tank",
+    "rarity": "SR",
+    "actions": [
+      {
+        "key": "normal",
+        "skillName": "路眉初·普攻",
+        "route": "creaseCut",
+        "style": "xs180",
+        "direction": "拇指推过折缝，纸刺扁侧换面，擦过腕前。",
+        "releaseMs": 134,
+        "hitTimes": [
+          372
+        ],
+        "optionalFollow": false,
+        "baseDuration": 684,
+        "materialFile": "assets/fx/custom/xs12-atlas.webp",
+        "target": "enemy",
+        "statusOnly": false,
+        "support": false,
+        "rule": "one m100",
+        "label": "常规单体"
+      },
+      {
+        "key": "skill",
+        "skillName": "立纸",
+        "route": "screen",
+        "style": "xs180",
+        "direction": "纸屏从窄边翻成阔面，迎面推向前排，褶痕吃力合拢，盾值按战报生效。",
+        "releaseMs": 266,
+        "hitTimes": [
+          678
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1156,
+        "materialFile": "assets/fx/custom/xs12-atlas.webp",
+        "target": "row",
+        "row": "front",
+        "statusOnly": false,
+        "support": false,
+        "rule": "front p165 shield115",
+        "label": "与本人构成对角的一格友方位置"
+      },
+      {
+        "key": "xs180-skill-2",
+        "skillName": "对角",
+        "route": "diagonal",
+        "style": "xs180",
+        "direction": "窗扇自对角撕开，纸燕先升后俯，沿折痕斜裁同列。毒露滞在空中，纸尖穿过后才坠下。",
+        "releaseMs": 362,
+        "hitTimes": [
+          987
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1668,
+        "materialFile": "assets/fx/custom/xs12-atlas.webp",
+        "target": "column",
+        "statusOnly": false,
+        "support": false,
+        "rule": "col p215 poison2 strip",
+        "label": "旧壁与另一处可见的己方对角格"
+      }
+    ],
+    "spoken": "一纸，断春风！",
+    "material": "pleat",
+    "palette": {
+      "primary": "#91de56",
+      "accent": "#fff181",
+      "tone": "#123227",
+      "vignette": "#285942"
+    },
+    "voiceFile": "content/cards/xs180/assets/audio/xs12-ultimate.mp3",
+    "voiceSha256": "e8b5082f42d432f5f415a1e680dcbab25a96d9f756c3f124d2e2948397b977c6"
+  }
 }

@@ -1,52 +1,582 @@
 {
   "cardId": "xs252",
   "batch": 6,
+  "reconstructionBatch": "xs-fx-batch04",
   "entries": [
+    {
+      "name": "宋终幕",
+      "skillKey": "normal",
+      "skillName": "宋终幕·普攻",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "action",
+      "slug": "xs252-normal-default-xs04",
+      "palette": {
+        "primary": "#eb4069",
+        "accent": "#ffd19d",
+        "tone": "#37112e",
+        "vignette": "#37112e"
+      },
+      "baseDuration": 777,
+      "hitTimes": [
+        415
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "layer": "both",
+      "blend": "normal",
+      "sizeFactor": 0.7,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.45
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 156
+        },
+        {
+          "id": "hit-01",
+          "at": 415
+        },
+        {
+          "id": "recover-start",
+          "at": 505
+        },
+        {
+          "id": "recover-end",
+          "at": 777
+        }
+      ],
+      "reconstructionBatch": "xs-fx-batch04",
+      "sourceFrames": [
+        "assets/fx/custom/xs04-plate.png",
+        "assets/fx/custom/xs04-figures-v2.png"
+      ],
+      "flight": {
+        "motif": "velvet",
+        "colors": [
+          "#eb4069",
+          "#ffd19d"
+        ],
+        "hitMode": "simultaneous",
+        "releaseMs": 156,
+        "recoverMs": 505,
+        "support": false,
+        "subtitle": "捏线回袖，绸带斜擦，金边散丝。",
+        "targetMode": "single",
+        "row": null,
+        "tuning": {
+          "chargeMs": 156,
+          "travelMs": 349,
+          "recoveryMs": 272,
+          "scale": 1,
+          "shake": 0,
+          "flash": 0,
+          "cutin": false,
+          "particleScale": 0.72
+        }
+      },
+      "action": {
+        "cardId": "xs252",
+        "style": "velvet",
+        "route": "ribbon",
+        "normal": true,
+        "ultimate": false,
+        "releaseMs": 156,
+        "hitTimes": [
+          415
+        ],
+        "recoveryMs": 362,
+        "mode": "simultaneous",
+        "uniqueTargets": false,
+        "sky": false,
+        "force": 0.65,
+        "stride": 0.09,
+        "lift": 0.022,
+        "approach": "cast",
+        "ink": "#37112e",
+        "sound": "chord",
+        "impactShake": false,
+        "motion": {
+          "ink": "#37112e",
+          "contact": 0.48
+        },
+        "direction": "捏线回袖，绸带斜擦，金边散丝。",
+        "materialFile": "assets/fx/custom/xs04-atlas.webp",
+        "anchors": [
+          [
+            0.2377,
+            0.98537
+          ],
+          [
+            0.50952,
+            0.97473
+          ],
+          [
+            0.94532,
+            0.12132
+          ],
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.9109,
+            0.47881
+          ],
+          [
+            0.5,
+            0.5
+          ]
+        ],
+        "cells": [
+          [
+            4,
+            4,
+            183,
+            376
+          ],
+          [
+            388,
+            4,
+            105,
+            376
+          ],
+          [
+            4,
+            388,
+            376,
+            333
+          ],
+          [
+            388,
+            388,
+            366,
+            376
+          ],
+          [
+            4,
+            772,
+            376,
+            118
+          ],
+          [
+            388,
+            772,
+            355,
+            120
+          ]
+        ],
+        "edges": [
+          [
+            0.2377,
+            0.98537,
+            0.96995,
+            0.15293
+          ],
+          [
+            0.50952,
+            0.97473,
+            0.94762,
+            0.36303
+          ],
+          [
+            0.51197,
+            0.98348,
+            0.98537,
+            0.1006
+          ],
+          [
+            0.9194,
+            0.98537,
+            0.98497,
+            0.91223
+          ],
+          [
+            0.57314,
+            0.82627,
+            0.9109,
+            0.47881
+          ],
+          [
+            0.84789,
+            0.7625,
+            0.91127,
+            0.4375
+          ]
+        ],
+        "poses": {
+          "windup": {
+            "width": 0.415545,
+            "height": 0.936075,
+            "left": -0.206633,
+            "sole": [
+              0.059778,
+              -0.01199
+            ],
+            "grip": [
+              0.061798,
+              -0.745523
+            ],
+            "tip": [
+              0.049649,
+              -0.743486
+            ],
+            "file": "assets/fx/custom/xs04-windup.webp"
+          },
+          "strike": {
+            "width": 0.475836,
+            "height": 0.946975,
+            "left": -0.26445,
+            "sole": [
+              0.059775,
+              -0.011413
+            ],
+            "grip": [
+              0.177303,
+              -0.815874
+            ],
+            "tip": [
+              0.16008,
+              -0.823985
+            ],
+            "file": "assets/fx/custom/xs04-strike.webp"
+          },
+          "follow": {
+            "width": 0.41404,
+            "height": 0.914917,
+            "left": -0.224117,
+            "sole": [
+              0.059776,
+              -0.012481
+            ],
+            "grip": [
+              0.146908,
+              -0.5363
+            ],
+            "tip": [
+              0.133738,
+              -0.529198
+            ],
+            "file": "assets/fx/custom/xs04-follow.webp"
+          }
+        },
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 156
+          },
+          {
+            "id": "hit-01",
+            "at": 415
+          },
+          {
+            "id": "recover-start",
+            "at": 505
+          },
+          {
+            "id": "recover-end",
+            "at": 777
+          }
+        ]
+      }
+    },
     {
       "name": "宋终幕",
       "skillKey": "skill",
       "skillName": "留终句",
       "variant": "default",
       "defaultVariant": true,
-      "mode": "sheet",
-      "slug": "xs252-skill-default",
-      "file": "assets/fx/sequence-v2/skill-batch06.png",
-      "columns": 6,
-      "rows": 4,
-      "frames": 24,
-      "mood": "fury",
-      "subPalette": "dark_finale_curtain",
+      "mode": "action",
+      "slug": "xs252-skill-default-xs04",
       "palette": {
-        "primary": "#B85A8B",
-        "accent": "#FFE099",
-        "tone": "#211424",
-        "vignette": "#4F2442"
+        "primary": "#eb4069",
+        "accent": "#ffd19d",
+        "tone": "#37112e",
+        "vignette": "#37112e"
       },
-      "env": {
-        "theme": "abyss",
-        "tone": "#211424",
-        "vignette": "#4F2442",
-        "rim": "#DF87B3",
-        "accent": "#FFE099",
-        "intensity": 0.85,
-        "motes": 24,
-        "groundPool": true,
-        "shatterOnUlt": false,
-        "hitStopOnUlt": false
-      },
-      "baseDuration": 2480,
+      "baseDuration": 1239,
       "hitTimes": [
-        1240
+        715
       ],
       "playbackRate": 1,
       "scope": "targets",
-      "sizeFactor": 0.72,
       "layer": "both",
       "blend": "normal",
+      "sizeFactor": 0.7,
       "anchor": {
         "x": 0.5,
-        "y": 0.72
-      }
+        "y": 0.45
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 279
+        },
+        {
+          "id": "hit-01",
+          "at": 715
+        },
+        {
+          "id": "recover-start",
+          "at": 805
+        },
+        {
+          "id": "recover-end",
+          "at": 1239
+        }
+      ],
+      "reconstructionBatch": "xs-fx-batch04",
+      "sourceFrames": [
+        "assets/fx/custom/xs04-plate.png",
+        "assets/fx/custom/xs04-figures-v2.png"
+      ],
+      "flight": {
+        "motif": "velvet",
+        "colors": [
+          "#eb4069",
+          "#ffd19d"
+        ],
+        "hitMode": "simultaneous",
+        "releaseMs": 279,
+        "recoverMs": 805,
+        "support": false,
+        "subtitle": "提幕线，舞台短匕从上沿刺下，酒红绸带沿刃口翻飞。",
+        "targetMode": "single",
+        "row": null,
+        "tuning": {
+          "chargeMs": 279,
+          "travelMs": 526,
+          "recoveryMs": 434,
+          "scale": 1,
+          "shake": 0,
+          "flash": 0,
+          "cutin": false,
+          "particleScale": 0.72
+        }
+      },
+      "action": {
+        "cardId": "xs252",
+        "style": "velvet",
+        "route": "cue",
+        "normal": false,
+        "ultimate": false,
+        "releaseMs": 279,
+        "hitTimes": [
+          715
+        ],
+        "recoveryMs": 524,
+        "mode": "simultaneous",
+        "uniqueTargets": false,
+        "sky": true,
+        "force": 0.87,
+        "stride": 0.09,
+        "lift": 0.022,
+        "approach": "cast",
+        "ink": "#37112e",
+        "sound": "chord",
+        "impactShake": false,
+        "motion": {
+          "ink": "#37112e",
+          "contact": 0.45
+        },
+        "direction": "提幕线，舞台短匕从上沿刺下，酒红绸带沿刃口翻飞。",
+        "materialFile": "assets/fx/custom/xs04-atlas.webp",
+        "anchors": [
+          [
+            0.2377,
+            0.98537
+          ],
+          [
+            0.50952,
+            0.97473
+          ],
+          [
+            0.94532,
+            0.12132
+          ],
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.9109,
+            0.47881
+          ],
+          [
+            0.5,
+            0.5
+          ]
+        ],
+        "cells": [
+          [
+            4,
+            4,
+            183,
+            376
+          ],
+          [
+            388,
+            4,
+            105,
+            376
+          ],
+          [
+            4,
+            388,
+            376,
+            333
+          ],
+          [
+            388,
+            388,
+            366,
+            376
+          ],
+          [
+            4,
+            772,
+            376,
+            118
+          ],
+          [
+            388,
+            772,
+            355,
+            120
+          ]
+        ],
+        "edges": [
+          [
+            0.2377,
+            0.98537,
+            0.96995,
+            0.15293
+          ],
+          [
+            0.50952,
+            0.97473,
+            0.94762,
+            0.36303
+          ],
+          [
+            0.51197,
+            0.98348,
+            0.98537,
+            0.1006
+          ],
+          [
+            0.9194,
+            0.98537,
+            0.98497,
+            0.91223
+          ],
+          [
+            0.57314,
+            0.82627,
+            0.9109,
+            0.47881
+          ],
+          [
+            0.84789,
+            0.7625,
+            0.91127,
+            0.4375
+          ]
+        ],
+        "poses": {
+          "windup": {
+            "width": 0.415545,
+            "height": 0.936075,
+            "left": -0.206633,
+            "sole": [
+              0.059778,
+              -0.01199
+            ],
+            "grip": [
+              0.061798,
+              -0.745523
+            ],
+            "tip": [
+              0.049649,
+              -0.743486
+            ],
+            "file": "assets/fx/custom/xs04-windup.webp"
+          },
+          "strike": {
+            "width": 0.475836,
+            "height": 0.946975,
+            "left": -0.26445,
+            "sole": [
+              0.059775,
+              -0.011413
+            ],
+            "grip": [
+              0.177303,
+              -0.815874
+            ],
+            "tip": [
+              0.16008,
+              -0.823985
+            ],
+            "file": "assets/fx/custom/xs04-strike.webp"
+          },
+          "follow": {
+            "width": 0.41404,
+            "height": 0.914917,
+            "left": -0.224117,
+            "sole": [
+              0.059776,
+              -0.012481
+            ],
+            "grip": [
+              0.146908,
+              -0.5363
+            ],
+            "tip": [
+              0.133738,
+              -0.529198
+            ],
+            "file": "assets/fx/custom/xs04-follow.webp"
+          }
+        },
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 279
+          },
+          {
+            "id": "hit-01",
+            "at": 715
+          },
+          {
+            "id": "recover-start",
+            "at": 805
+          },
+          {
+            "id": "recover-end",
+            "at": 1239
+          }
+        ]
+      },
+      "legacyFile": "assets/fx/sequence-v2/skill-batch06.png"
     },
     {
       "name": "宋终幕",
@@ -54,45 +584,287 @@
       "skillName": "三幕落合",
       "variant": "default",
       "defaultVariant": true,
-      "mode": "sheet",
-      "slug": "xs252-ult-default",
-      "file": "assets/fx/sequence-v2/xs252-skill-2-batch06.png",
-      "columns": 8,
-      "rows": 8,
-      "frames": 64,
-      "mood": "rage",
-      "subPalette": "dark_finale_curtain",
+      "mode": "action",
+      "slug": "xs252-ultimate-default-xs04",
       "palette": {
-        "primary": "#B85A8B",
-        "accent": "#FFE099",
-        "tone": "#211424",
-        "vignette": "#4F2442"
+        "primary": "#eb4069",
+        "accent": "#ffd19d",
+        "tone": "#37112e",
+        "vignette": "#37112e"
       },
-      "env": {
-        "theme": "abyss",
-        "tone": "#211424",
-        "vignette": "#4F2442",
-        "rim": "#DF87B3",
-        "accent": "#FFE099",
-        "intensity": 1.12,
-        "motes": 38,
-        "groundPool": true,
-        "shatterOnUlt": true,
-        "hitStopOnUlt": true
-      },
-      "baseDuration": 3650,
+      "baseDuration": 1657,
       "hitTimes": [
-        1920
+        954
       ],
       "playbackRate": 1,
-      "scope": "shared",
-      "sizeFactor": 0.56,
+      "scope": "targets",
       "layer": "both",
       "blend": "normal",
+      "sizeFactor": 0.7,
       "anchor": {
         "x": 0.5,
-        "y": 0.72
-      }
+        "y": 0.45
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 393
+        },
+        {
+          "id": "hit-01",
+          "at": 954
+        },
+        {
+          "id": "recover-start",
+          "at": 1044
+        },
+        {
+          "id": "recover-end",
+          "at": 1657
+        }
+      ],
+      "reconstructionBatch": "xs-fx-batch04",
+      "sourceFrames": [
+        "assets/fx/custom/xs04-plate.png",
+        "assets/fx/custom/xs04-figures-v2.png"
+      ],
+      "flight": {
+        "motif": "velvet",
+        "colors": [
+          "#eb4069",
+          "#ffd19d"
+        ],
+        "hitMode": "simultaneous",
+        "releaseMs": 393,
+        "recoverMs": 1044,
+        "support": false,
+        "subtitle": "双手分线，帷幕从天顶分侧垂下，让出受击轮廓。六柄金匕同时落定，丝绒向两侧退场。",
+        "targetMode": "allEnemies",
+        "row": null,
+        "tuning": {
+          "chargeMs": 393,
+          "travelMs": 651,
+          "recoveryMs": 613,
+          "scale": 1,
+          "shake": 0,
+          "flash": 0,
+          "cutin": false,
+          "particleScale": 0.72
+        }
+      },
+      "action": {
+        "cardId": "xs252",
+        "style": "velvet",
+        "route": "curtain",
+        "normal": false,
+        "ultimate": true,
+        "releaseMs": 393,
+        "hitTimes": [
+          954
+        ],
+        "recoveryMs": 703,
+        "mode": "simultaneous",
+        "uniqueTargets": false,
+        "sky": true,
+        "force": 1.09,
+        "stride": 0.09,
+        "lift": 0.022,
+        "approach": "cast",
+        "ink": "#37112e",
+        "sound": "chord",
+        "impactShake": false,
+        "motion": {
+          "ink": "#37112e",
+          "contact": 0.45
+        },
+        "direction": "双手分线，帷幕从天顶分侧垂下，让出受击轮廓。六柄金匕同时落定，丝绒向两侧退场。",
+        "materialFile": "assets/fx/custom/xs04-atlas.webp",
+        "anchors": [
+          [
+            0.2377,
+            0.98537
+          ],
+          [
+            0.50952,
+            0.97473
+          ],
+          [
+            0.94532,
+            0.12132
+          ],
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.9109,
+            0.47881
+          ],
+          [
+            0.5,
+            0.5
+          ]
+        ],
+        "cells": [
+          [
+            4,
+            4,
+            183,
+            376
+          ],
+          [
+            388,
+            4,
+            105,
+            376
+          ],
+          [
+            4,
+            388,
+            376,
+            333
+          ],
+          [
+            388,
+            388,
+            366,
+            376
+          ],
+          [
+            4,
+            772,
+            376,
+            118
+          ],
+          [
+            388,
+            772,
+            355,
+            120
+          ]
+        ],
+        "edges": [
+          [
+            0.2377,
+            0.98537,
+            0.96995,
+            0.15293
+          ],
+          [
+            0.50952,
+            0.97473,
+            0.94762,
+            0.36303
+          ],
+          [
+            0.51197,
+            0.98348,
+            0.98537,
+            0.1006
+          ],
+          [
+            0.9194,
+            0.98537,
+            0.98497,
+            0.91223
+          ],
+          [
+            0.57314,
+            0.82627,
+            0.9109,
+            0.47881
+          ],
+          [
+            0.84789,
+            0.7625,
+            0.91127,
+            0.4375
+          ]
+        ],
+        "poses": {
+          "windup": {
+            "width": 0.415545,
+            "height": 0.936075,
+            "left": -0.206633,
+            "sole": [
+              0.059778,
+              -0.01199
+            ],
+            "grip": [
+              0.061798,
+              -0.745523
+            ],
+            "tip": [
+              0.049649,
+              -0.743486
+            ],
+            "file": "assets/fx/custom/xs04-windup.webp"
+          },
+          "strike": {
+            "width": 0.475836,
+            "height": 0.946975,
+            "left": -0.26445,
+            "sole": [
+              0.059775,
+              -0.011413
+            ],
+            "grip": [
+              0.177303,
+              -0.815874
+            ],
+            "tip": [
+              0.16008,
+              -0.823985
+            ],
+            "file": "assets/fx/custom/xs04-strike.webp"
+          },
+          "follow": {
+            "width": 0.41404,
+            "height": 0.914917,
+            "left": -0.224117,
+            "sole": [
+              0.059776,
+              -0.012481
+            ],
+            "grip": [
+              0.146908,
+              -0.5363
+            ],
+            "tip": [
+              0.133738,
+              -0.529198
+            ],
+            "file": "assets/fx/custom/xs04-follow.webp"
+          }
+        },
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 393
+          },
+          {
+            "id": "hit-01",
+            "at": 954
+          },
+          {
+            "id": "recover-start",
+            "at": 1044
+          },
+          {
+            "id": "recover-end",
+            "at": 1657
+          }
+        ]
+      },
+      "legacyFile": "assets/fx/sequence-v2/xs252-skill-2-batch06.png"
     }
   ]
 }

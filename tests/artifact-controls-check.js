@@ -8,7 +8,7 @@ function fixture(t,tab){
   const w=dom.window,calls=[],profile=Object.fromEntries(['cultivation','equipment','artifact_grades','items','gems','chips_v4','curios'].map(key=>[key,JSON.parse(fs.readFileSync(`backend/model/catalogs/gacha_${key}.json`,'utf8'))]));
   const state={girls:{c01:{star:6,level:60,sockets:9,gems:[],chips:[]}},squad:['c01'],mats:{gem_dust:99999,gem_shard:9999,chip_dust:99999},gem_inventory:{},chip_inventory:{},daily:{date:'2026-12-06',artifact_free:{}}};
   w.Store={profile,sessionEpoch:1,authUserId:7,ready:()=>true,serverNow:()=>Date.UTC(2026,11,6,4),mutate:async(action,fields)=>{calls.push([action,plain(fields)]);return null;}};
-  w.confirm=()=>true;
+  w.workshopConfirm=()=>true;
   w.eval(['data','atelier','workshop','gems','chips-v4','curios','reform','card-exchange','recovery'].map(name=>fs.readFileSync(scriptPath(name),'utf8')).join('\n;\n')+`
     function esc(value){return String(value).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
     function toast(){} function refreshCultivationViews(){}

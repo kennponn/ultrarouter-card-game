@@ -94,5 +94,167 @@
         "y": 0.72
       }
     }
-  ]
+  ],
+  "batch10": {
+    "mode": "fxReview=10",
+    "script": "fx/batch10-action.js",
+    "art": {
+      "cells": [
+        [
+          6,
+          6,
+          372,
+          194
+        ],
+        [
+          390,
+          6,
+          372,
+          139
+        ],
+        [
+          774,
+          6,
+          372,
+          195
+        ],
+        [
+          6,
+          390,
+          372,
+          205
+        ],
+        [
+          390,
+          390,
+          372,
+          328
+        ],
+        [
+          774,
+          390,
+          372,
+          334
+        ],
+        [
+          6,
+          774,
+          372,
+          354
+        ]
+      ],
+      "tip": [
+        0.99328,
+        0.430412
+      ],
+      "materialFile": "assets/fx/custom/xs10-atlas.webp",
+      "poses": {
+        "windup": {
+          "file": "assets/fx/custom/xs10-windup.webp",
+          "width": 0.41497,
+          "height": 1.04,
+          "left": -0.205446,
+          "tip": [
+            0.160098,
+            -0.783604
+          ],
+          "grip": [
+            0.110098,
+            -0.763604
+          ]
+        },
+        "strike": {
+          "file": "assets/fx/custom/xs10-strike.webp",
+          "width": 0.531327,
+          "height": 1.035881,
+          "left": -0.266405,
+          "tip": [
+            0.197991,
+            -0.821703
+          ],
+          "grip": [
+            0.147991,
+            -0.801703
+          ]
+        },
+        "follow": {
+          "file": "assets/fx/custom/xs10-follow.webp",
+          "width": 0.422178,
+          "height": 1.04,
+          "left": -0.231848,
+          "tip": [
+            0.160469,
+            -0.443802
+          ],
+          "grip": [
+            0.110469,
+            -0.423802
+          ]
+        }
+      },
+      "idle": "assets/fx/custom/xs10-idle.webp"
+    },
+    "actions": [
+      {
+        "key": "normal",
+        "skillName": "金粟·普攻",
+        "route": "chit",
+        "style": "xs188",
+        "direction": "时笺掠过，纸角切入后折返。",
+        "releaseMs": 137,
+        "hitTimes": [
+          381
+        ],
+        "optionalFollow": false,
+        "baseDuration": 713,
+        "materialFile": "assets/fx/custom/xs10-atlas.webp",
+        "target": "enemy",
+        "diagonal": false,
+        "statusOnly": false,
+        "support": false,
+        "rule": "one m100",
+        "label": "常规单体"
+      },
+      {
+        "key": "skill",
+        "skillName": "候令印",
+        "route": "ledger",
+        "style": "xs188",
+        "direction": "逐人发出青玉令，落至身前齐停，金色字缝向内扣紧。",
+        "releaseMs": 256,
+        "hitTimes": [
+          678
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1167,
+        "materialFile": "assets/fx/custom/xs10-atlas.webp",
+        "target": "team",
+        "diagonal": false,
+        "statusOnly": false,
+        "support": true,
+        "rule": "team heal130 shield100 inspire",
+        "label": "一名无墨印的敌方本体"
+      },
+      {
+        "key": "xs188-skill-2",
+        "skillName": "分单",
+        "route": "leaves",
+        "style": "xs188",
+        "direction": "长卷横开，一叠时笺逐页脱脊，在每个人脚边旋落，麦芒从纸页向上浮起。",
+        "releaseMs": 397,
+        "hitTimes": [
+          1058
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1760,
+        "materialFile": "assets/fx/custom/xs10-atlas.webp",
+        "target": "team",
+        "diagonal": false,
+        "statusOnly": false,
+        "support": true,
+        "rule": "team heal170 shield130 cleanse inspire",
+        "label": "自己以外一名存活的友方本体"
+      }
+    ]
+  }
 }

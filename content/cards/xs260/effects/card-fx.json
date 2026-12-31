@@ -94,5 +94,164 @@
         "y": 0.72
       }
     }
-  ]
+  ],
+  "batch14": {
+    "mode": "fxReview=14",
+    "script": "fx/batch14-action.js",
+    "art": {
+      "cells": [
+        [
+          6,
+          6,
+          372,
+          301
+        ],
+        [
+          390,
+          6,
+          372,
+          348
+        ],
+        [
+          774,
+          6,
+          372,
+          337
+        ],
+        [
+          6,
+          390,
+          372,
+          327
+        ],
+        [
+          390,
+          390,
+          372,
+          218
+        ],
+        [
+          774,
+          390,
+          372,
+          259
+        ],
+        [
+          6,
+          774,
+          372,
+          340
+        ]
+      ],
+      "poses": {
+        "windup": {
+          "file": "assets/fx/custom/xs14-windup.webp",
+          "width": 0.640159,
+          "height": 0.964215,
+          "left": -0.170099,
+          "tip": [
+            0.436262,
+            -0.347913
+          ],
+          "grip": [
+            0.386262,
+            -0.327913
+          ]
+        },
+        "strike": {
+          "file": "assets/fx/custom/xs14-strike.webp",
+          "width": 1.111332,
+          "height": 0.922465,
+          "left": -0.152187,
+          "tip": [
+            0.895527,
+            -0.73161
+          ],
+          "grip": [
+            0.845527,
+            -0.71161
+          ]
+        },
+        "follow": {
+          "file": "assets/fx/custom/xs14-follow.webp",
+          "width": 0.862823,
+          "height": 0.924453,
+          "left": -0.141233,
+          "tip": [
+            0.675865,
+            -0.467197
+          ],
+          "grip": [
+            0.625865,
+            -0.447197
+          ]
+        }
+      },
+      "idle": "assets/fx/custom/xs14-idle.webp",
+      "tip": [
+        0.987903,
+        0.325581
+      ],
+      "materialFile": "assets/fx/custom/xs14-atlas.webp"
+    },
+    "actions": [
+      {
+        "key": "normal",
+        "skillName": "高倒钩·普攻",
+        "route": "talon",
+        "style": "xs260",
+        "direction": "甩腕送出爪头，尾链滞后一截。",
+        "releaseMs": 151,
+        "hitTimes": [
+          407
+        ],
+        "optionalFollow": false,
+        "baseDuration": 762,
+        "materialFile": "assets/fx/custom/xs14-atlas.webp",
+        "target": "enemy",
+        "statusOnly": false,
+        "support": false,
+        "rule": "常规单体",
+        "label": "常规单体"
+      },
+      {
+        "key": "skill",
+        "skillName": "钩到前排",
+        "route": "haul",
+        "style": "xs260",
+        "direction": "钩索越过前排后下沉，手肘一收，铁爪回勾，绳腹一寸寸绷直。",
+        "releaseMs": 280,
+        "hitTimes": [
+          733
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1272,
+        "materialFile": "assets/fx/custom/xs14-atlas.webp",
+        "target": "enemy",
+        "statusOnly": false,
+        "support": false,
+        "rule": "敌方本人同列的前后排",
+        "label": "敌方本人同列的前后排"
+      },
+      {
+        "key": "xs260-skill-2",
+        "skillName": "拦回索",
+        "route": "brake",
+        "style": "xs260",
+        "direction": "绞盘飞转，钢索贴地扫出大弧。三爪从外向内扣死，棘轮制动，余链打在地上又弹起。",
+        "releaseMs": 417,
+        "hitTimes": [
+          1102
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1892,
+        "materialFile": "assets/fx/custom/xs14-atlas.webp",
+        "target": "enemy",
+        "statusOnly": false,
+        "support": false,
+        "rule": "被本人本轮钩到前排的人",
+        "label": "被本人本轮钩到前排的人"
+      }
+    ]
+  }
 }

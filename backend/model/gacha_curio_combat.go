@@ -276,7 +276,7 @@ func curioEquippedBonus(own *GachaOwnedGirl, team gachaGemBonus, growth ...gacha
 	}
 	curioAdd(bonus, team, 1)
 	if i, ok := parseGachaCurio(own.Curio); ok {
-		f, p := curioBonusesFor(i, own.previousEquipmentGrowth)
+		f, p := curioBonusesFor(i, own.previousEquipmentGrowth, own.previousRankGrowth)
 		flat.add(f, factors.B)
 		curioAdd(bonus, gachaStarBonus(p, factors.B), 1)
 	}

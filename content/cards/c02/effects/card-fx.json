@@ -49,5 +49,32 @@
         "y": 0.72
       }
     }
-  ]
+  ],
+  "review22": {
+    "palette": [
+      "#a5dc49",
+      "#fff2ae",
+      "#1b3026"
+    ],
+    "pull": 0.147,
+    "tilt": -0.086,
+    "normal": {
+      "route": "wicker",
+      "sourceType": "melee",
+      "releaseMs": 212,
+      "hitMs": 494,
+      "recoveryMs": 443,
+      "contact": 0.42,
+      "direction": "柳篮不脱手。胯先拧，硬编的外壁撞实，籽粒抛高后才掉回篮中。"
+    },
+    "skill": {
+      "route": "harvest",
+      "sourceType": "ground",
+      "releaseMs": 728,
+      "hitMs": 1850,
+      "recoveryMs": 1350,
+      "contact": 0.27,
+      "direction": "铃口朝下，风把梯田压弯。一粒豆从每双鞋旁顶开土皮，根须先攥住地面，两片子叶再把谷穗托起来。"
+    }
+  }
 }

@@ -28,7 +28,7 @@ function sevenDayCatalog() {
   const caption = text => {
     if (!text) return text;
     if (!open('rune')) text=text.replaceAll('专武觉醒/铭刻','专武觉醒');
-    if (!open('talent')) text=text.replaceAll('伙伴觉醒/夜巡晋阶','夜巡晋阶');
+    text=text.replaceAll('伙伴觉醒/夜巡晋阶','夜巡晋阶');
     if (!open('sigil')) text=text.replaceAll('灵印/藏具','藏具').replaceAll('灵印或藏具','藏具').replaceAll('藏具或灵印','藏具').replaceAll('藏具/灵印','藏具').replaceAll('铸印学徒','藏具学徒');
     if (!open('potential')) text=text.replaceAll('初探潜能','勤学技能');
     return text;
@@ -43,7 +43,7 @@ function sevenDayCatalog() {
         name:label || '整备任务',label,desc:label || '完成本项整备任务',alt_metric:null,alt_label:null,alt_target:0}];
     });
     const copy={...day,steps,supplies:day.supplies?.filter(s=>open(supplyKeys[s.id]))};
-    if(day.day===1 && !open('training')) copy.subtitle='伙伴升级';
+    if(day.day===1 && !open('overview')) copy.subtitle=open('training')?'伙伴升级与突破':'伙伴升级';
     if(day.day===2 && !open('gearStar')) copy.focus_track={...day.focus_track,alt_metric:null,alt_target:0,desc:'将任意 1 件装备或专武强化至 +20'};
     if(day.day===3 && !open('potential')) {
       Object.assign(copy,{theme:'技能研习',subtitle:open('effort')?'努力值与技能':'伙伴研习',jump_target:'workshop:skills'});
@@ -53,8 +53,8 @@ function sevenDayCatalog() {
     if(day.day===7 && !open('sigil')) Object.assign(copy,{theme:'藏具总检',subtitle:'随身藏具'});
     if(day.day===7) {
       copy.squad_track={...day.squad_track,desc:caption(day.squad_track.desc)};
-      if(!open('sigil')) copy.focus_track={...day.focus_track,hidden:true};
-      else if(!open('chips')) copy.focus_track={...day.focus_track,desc:day.focus_track.desc.replace('宝石或芯片','宝石')};
+      if(!open('sigil') || !open('chips')) copy.focus_track={...day.focus_track,hidden:true};
+      else if(!open('gems')) copy.focus_track={...day.focus_track,desc:day.focus_track.desc.replace('宝石或芯片','芯片')};
     }
     return copy;
   });
@@ -431,7 +431,7 @@ function sevenDayTierInfo(day, state, catalog) {
 
 function sevenDayStepTarget(step, day) {
   if (step.metric === 'sigil_or_carry_craft' && window.HarborAccess?.feature('sigil') === false) return ['jump:workshop:carry','去打造'];
-  if (step.metric === 'awake_or_vigil' && window.HarborAccess?.feature('talent') === false) return ['jump:duty:vigil','去夜巡'];
+  if (step.metric === 'awake_or_vigil') return ['jump:duty:vigil','去夜巡'];
   if (step.metric.startsWith('trial_pct_')) return ['modal:trial', '去验兵'];
   if (step.metric === 'trial_clears') return ['missing_trial', '去补打'];
   if (step.metric === 'total_steps_done') return ['tab:overview', '看总览'];
@@ -440,7 +440,7 @@ function sevenDayStepTarget(step, day) {
     card_star: ['overview','去升星'], card_break: ['training','去突破'],
     skill_up: ['skills','升技能'], skill_girls: ['skills','升技能'], effort_sessions: ['effort','去培养'],
     effort_promote: ['effort','去晋段'], potential_unlock: ['potential','去解锁'], potential_up: ['potential','升潜能'], potential_xp: ['potential','升潜能'],
-    epic_sigil_craft: ['sigil','去打造'], sigil_or_carry_craft: ['sigil','去打造'], rune_up: ['weapon','去铭纹'], awake_or_vigil: ['talent','去觉醒']
+    epic_sigil_craft: ['sigil','去打造'], sigil_or_carry_craft: ['sigil','去打造'], rune_up: ['weapon','去铭纹']
   }[step.metric];
   return dest ? ['jump:workshop:' + dest[0], dest[1]] : ['jump:' + day.jump_target, day.jump_label];
 }
@@ -700,7 +700,7 @@ function sevenDayModalOverlay(state, catalog, view) {
             <span class="sd-status-pill sd-num"><img src="assets/ui/seven-day/badge-anchor-coin.png" alt="">×${dayCfg.day === 7 && state.seals >= 6 ? trial.medals * 2 : trial.medals}</span>
           </div>
           <div class="sd-trial-cta-row">
-            ${hasReport ? `<button type="button" class="sd-btn-navy" data-sd="replay:${dayCfg.day}">观看战报</button>` : ''}
+            ${hasReport ? `<button type="button" class="sd-btn-navy" data-sd="replay:${dayCfg.day}">观看回放</button>` : ''}
             <button type="button" class="${canTrial ? 'sd-btn-gold' : 'sd-btn-muted'}" data-sd="trial:${dayCfg.day}" ${canTrial ? '' : 'disabled'}>${canTrial ? (trialState.cleared ? '再次实战验兵' : '进入实战验兵') : esc(trialStatus)}</button>
           </div>
         </section>
@@ -1139,7 +1139,7 @@ document.addEventListener('click', event => {
         const record = SAVE.seven_day.trials?.[dayNum];
         const firstClear = record?.cleared && !state.trials?.[dayNum]?.cleared;
         const result = data.activity_battle?.result_label || dayCfg.trial.name + '试锋完成';
-        toast(firstClear ? result + '　首通星火 +' + dayCfg.trial.spark : result + '　可观看战报');
+        toast(firstClear ? result + '　首通星火 +' + dayCfg.trial.spark : result + '　可观看回放');
       }
     });
   }
@@ -1151,7 +1151,7 @@ document.addEventListener('click', event => {
     const payload = entry.activityBattle
       ? { ...entry.activityBattle, mode: 'seven_day' }
       : { mode: 'seven_day', name: dayCfg.trial.name, report: entry.report, drops: entry.drops || [] };
-    showActivityBattle(payload, 'seven_day');
+    showActivityBattle(payload, 'seven-day-' + dayNum);
     return;
   }
   if (cmd === 'buy') {

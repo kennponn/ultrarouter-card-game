@@ -21,6 +21,7 @@ test('check-in history displays only the rewards received on the selected day', 
   w.SAVE.mailbox={redeemed:{'limited:star_pass_unique':true}};
   w.renderCheckinCalendar(panel);
   assert.doesNotMatch(panel.textContent,/曜星核|stellar_core/);
+  assert.match(panel.textContent,/90级专属突破礼包 ×1 · 星锻矿 ×100/);
   const today={gold:1100,gear_material_box:160,gem_xp_3:110,chip_xp_3:110,curio_xp_3:110,stellar_core:15,astral_treatise:55,potential_xp_2:33,
     gem_choice_chest_stellar:5,chip_choice_chest_origin:5,curio_choice_chest_apocalypse:5,
     season_ssr_choice:11,season_sr_choice:22,season_s_choice:22};
@@ -28,6 +29,7 @@ test('check-in history displays only the rewards received on the selected day', 
   w.renderCheckinCalendar(panel);
   const detail=()=>panel.querySelector('[data-checkin-detail]').textContent;
   assert.equal(detail(),'今日已领'+JSON.stringify(today));
+  assert.doesNotMatch(panel.textContent,/90级专属突破礼包/,'legacy receipts only show the original rewards');
   panel.querySelector('[data-checkin-day="2026-12-15"]').click();
   assert.equal(detail(),'15 日已领'+JSON.stringify(w.SAVE.checkins['2026-12-15']));
 });
@@ -38,10 +40,17 @@ test('streak rewards use the daily preview before claiming and the recorded tota
   const gold=()=>panel.querySelector('.checkin-gold strong').textContent;
   const streak=()=>panel.querySelector('.checkin-streak').textContent;
   assert.match(streak(),/1 天.*断签重计/);
+  assert.equal(panel.querySelector('.checkin-pass'),null);
+  w.SAVE.mailbox={redeemed:{'limited:star_pass_unique':true}};
+  w.SAVE.checkin_streak=1;
+  w.SAVE.daily.checkin_bonus=25;
+  w.renderCheckinCalendar(panel);
+  assert.match(panel.querySelector('.checkin-pass').textContent,/各 6 个.*连签 \+1/);
   w.SAVE.checkin_streak=99;
   w.SAVE.daily.checkin_bonus=658;
   w.renderCheckinCalendar(panel);
   assert.equal(gold(),'1,658');
+  assert.match(panel.querySelector('.checkin-pass').textContent,/各 9 个/);
   assert.match(streak(),/100 天.*658 金币/);
   assert.match(panel.querySelector('header').textContent,/本月已签 0 天/);
   w.SAVE.checkin_streak=100;

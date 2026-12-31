@@ -49,5 +49,83 @@
     "assets/fx/custom/skill-impact.png",
     "assets/fx/custom/ult-impact.png"
   ],
-  "status": "in_progress"
+  "status": "in_progress",
+  "batch09": {
+    "group": "重点演出",
+    "cardId": "xs056",
+    "name": "宁饼炉",
+    "element": "star",
+    "role": "tank",
+    "rarity": "SR",
+    "actions": [
+      {
+        "key": "normal",
+        "skillName": "宁饼炉·普攻",
+        "route": "crumb",
+        "style": "xs056",
+        "direction": "旋出硬饼，盾沿先抵住对手，碎屑再沿切线飞开。",
+        "releaseMs": 142,
+        "hitTimes": [
+          394
+        ],
+        "optionalFollow": false,
+        "baseDuration": 720,
+        "materialFile": "assets/fx/custom/xs09-atlas.webp",
+        "target": "enemy",
+        "diagonal": false,
+        "statusOnly": false,
+        "support": false,
+        "rule": "one p100",
+        "label": "常规单体"
+      },
+      {
+        "key": "skill",
+        "skillName": "硬饼请席",
+        "route": "march",
+        "style": "xs056",
+        "direction": "饼兵随踏步弹起，第二次落脚齐撞前排。",
+        "releaseMs": 258,
+        "hitTimes": [
+          664
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1142,
+        "materialFile": "assets/fx/custom/xs09-atlas.webp",
+        "target": "row",
+        "diagonal": false,
+        "statusOnly": false,
+        "support": false,
+        "rule": "front p165 brace",
+        "label": "侧翼召唤"
+      },
+      {
+        "key": "xs056-skill-2",
+        "skillName": "两席合围",
+        "route": "encircle",
+        "style": "xs056",
+        "direction": "两席分列，盾兵从两翼同时合拢，焦壳受压迸出星砂。",
+        "releaseMs": 372,
+        "hitTimes": [
+          1018
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1712,
+        "materialFile": "assets/fx/custom/xs09-atlas.webp",
+        "target": "allEnemies",
+        "diagonal": false,
+        "statusOnly": false,
+        "support": false,
+        "rule": "all p190 armor strip",
+        "label": "敌方前排"
+      }
+    ],
+    "spoken": "饼兵，列阵！",
+    "material": "crust",
+    "palette": {
+      "primary": "#E0A35C",
+      "accent": "#FFF2C2",
+      "tone": "#291E14",
+      "vignette": "#594126"
+    }
+  }
 }

@@ -49,5 +49,82 @@
     "assets/fx/custom/skill-impact.png",
     "assets/fx/custom/ult-impact.png"
   ],
-  "status": "in_progress"
+  "status": "in_progress",
+  "batch08": {
+    "group": "重点演出",
+    "cardId": "xs088",
+    "name": "喻琥珀",
+    "element": "water",
+    "role": "tank",
+    "rarity": "B",
+    "actions": [
+      {
+        "key": "normal",
+        "skillName": "喻琥珀·普攻",
+        "route": "scoop",
+        "style": "tideThrow",
+        "direction": "低身捞腕，浪爪翻起。",
+        "releaseMs": 138,
+        "hitTimes": [
+          387
+        ],
+        "optionalFollow": false,
+        "baseDuration": 724,
+        "materialFile": "assets/fx/custom/xs08-atlas.webp",
+        "target": "enemy",
+        "rule": "one p100",
+        "label": "常规单体"
+      },
+      {
+        "key": "skill",
+        "skillName": "走珠",
+        "route": "skate",
+        "style": "tideThrow",
+        "direction": "贴地推珠，白浪在前排脚边挑起。",
+        "releaseMs": 253,
+        "hitTimes": [
+          650
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1154,
+        "materialFile": "assets/fx/custom/xs08-atlas.webp",
+        "target": "row",
+        "rule": "front p160 brace",
+        "label": "自身"
+      },
+      {
+        "key": "xs088-skill-2",
+        "skillName": "回潮摔",
+        "route": "undertow",
+        "style": "tideThrow",
+        "direction": "贴身托起近位，翻髋落地。同列第二人承受卷回的潮锋。",
+        "releaseMs": 314,
+        "hitTimes": [
+          1130
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1813,
+        "materialFile": "assets/fx/custom/xs08-atlas.webp",
+        "target": "column",
+        "rule": "col p215 bleed strip",
+        "label": "自身"
+      }
+    ],
+    "spoken": "随潮，摔！",
+    "material": "surf",
+    "palette": {
+      "primary": "#4AC4D9",
+      "accent": "#FFE394",
+      "tone": "#132B33",
+      "vignette": "#265461"
+    }
+  },
+  "zenith08": {
+    "mode": "fxReview=08",
+    "config": "zenith08.json",
+    "art": "zenith-art.json",
+    "script": "fx/zenith08.js",
+    "prompts": "prompts.md",
+    "qa": "qa.md"
+  }
 }

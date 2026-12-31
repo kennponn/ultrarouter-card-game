@@ -49,5 +49,80 @@
     "assets/fx/custom/skill-impact.png",
     "assets/fx/custom/ult-impact.png"
   ],
-  "status": "in_progress"
+  "status": "in_progress",
+  "batch11": {
+    "group": "机制代表",
+    "cardId": "xs173",
+    "name": "沈借青",
+    "element": "plant",
+    "role": "support",
+    "rarity": "SSR",
+    "actions": [
+      {
+        "key": "normal",
+        "skillName": "沈借青·普攻",
+        "route": "bud",
+        "style": "xs173",
+        "direction": "腕间抖出嫩梢，受阻时枝头反卷。",
+        "releaseMs": 158,
+        "hitTimes": [
+          428
+        ],
+        "optionalFollow": false,
+        "baseDuration": 773,
+        "materialFile": "assets/fx/custom/xs11-atlas.webp",
+        "target": "enemy",
+        "statusOnly": false,
+        "support": false,
+        "rule": "one m100",
+        "label": "常规单体"
+      },
+      {
+        "key": "skill",
+        "skillName": "截中段",
+        "route": "graft",
+        "style": "xs173",
+        "direction": "藤梢向两侧分出，先弯后直，把同伴松散的线重新搭上。",
+        "releaseMs": 268,
+        "hitTimes": [
+          698
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1204,
+        "materialFile": "assets/fx/custom/xs11-atlas.webp",
+        "target": "team",
+        "statusOnly": false,
+        "support": true,
+        "rule": "team heal120 shield100 cleanse",
+        "label": "一组已辨明两端的活线"
+      },
+      {
+        "key": "xs173-skill-2",
+        "skillName": "换搭子",
+        "route": "arbor",
+        "style": "xs173",
+        "direction": "两条绞藤从两端相向攀援。绷紧时花簇承重下沉，叶柄弹回，花瓣才顺风漂走。",
+        "releaseMs": 401,
+        "hitTimes": [
+          1057
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1791,
+        "materialFile": "assets/fx/custom/xs11-atlas.webp",
+        "target": "team",
+        "statusOnly": false,
+        "support": true,
+        "rule": "team heal165 shield125 inspire",
+        "label": "本人经手的旧线与两名愿接线的友方"
+      }
+    ],
+    "spoken": "连枝，共春！",
+    "material": "tendril",
+    "palette": {
+      "primary": "#73e4ac",
+      "accent": "#ffb9ce",
+      "tone": "#0d302a",
+      "vignette": "#24593C"
+    }
+  }
 }

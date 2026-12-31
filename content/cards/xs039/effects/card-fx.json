@@ -9,9 +9,111 @@
       "skillName": "对榫换位",
       "variant": "default",
       "defaultVariant": true,
+      "mode": "choreography",
+      "slug": "xs039-skill-recon02",
+      "file": "assets/fx/custom/recon02-subject.png",
+      "columns": 1,
+      "rows": 1,
+      "frames": 24,
+      "mood": "calm",
+      "subPalette": "b02_xs039_joinery_chord",
+      "palette": {
+        "primary": "#8A98F0",
+        "accent": "#FFE6A3",
+        "tone": "#191E3B",
+        "vignette": "#333E78"
+      },
+      "env": {
+        "theme": "starfield",
+        "tone": "#191E3B",
+        "vignette": "#333E78",
+        "rim": "#B5C0FF",
+        "accent": "#FFE6A3",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2200,
+      "hitTimes": [
+        840,
+        1540
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.56,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      },
+      "reconstructionBatch": "xs-fx-batch01-recon02",
+      "sourceFrames": [
+        "assets/fx/custom/recon02-subject.png",
+        "assets/fx/custom/recon03-detail.png",
+        "assets/fx/custom/recon04-materials.webp",
+        "assets/fx/custom/recon04-ready.webp",
+        "assets/fx/custom/recon04-strike.webp"
+      ],
+      "legacyFile": "assets/fx/sequence-v2/skill-batch02.png",
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 240
+        },
+        {
+          "id": "hit-01",
+          "at": 840
+        },
+        {
+          "id": "hit-02",
+          "at": 1540
+        },
+        {
+          "id": "recover-end",
+          "at": 2200
+        }
+      ],
+      "choreography": {
+        "revision": 3,
+        "kind": "joinery",
+        "design": "切开向前穿榫，救援牵住实际换位双方",
+        "support": false,
+        "detailFile": "assets/fx/custom/recon03-detail.png",
+        "materialFile": "assets/fx/custom/recon04-materials.webp",
+        "poses": {
+          "ready": "assets/fx/custom/recon04-ready.webp",
+          "strike": "assets/fx/custom/recon04-strike.webp"
+        }
+      },
+      "flight": {
+        "releaseMs": 240,
+        "recoverMs": 1800,
+        "hitMode": "perTarget",
+        "targetMode": "enemy",
+        "support": false,
+        "colors": [
+          "#8A98F0",
+          "#FFE6A3"
+        ]
+      },
+      "castFile": "assets/fx/custom/recon02-subject.png"
+    },
+    {
+      "name": "解弦川",
+      "skillKey": "skill",
+      "skillName": "对榫换位",
+      "variant": "rescue-recon01-replay",
+      "defaultVariant": false,
       "mode": "sheet",
-      "slug": "xs039-skill-default",
-      "file": "assets/fx/sequence-v2/skill-batch02.png",
+      "slug": "xs039-skill-rescue-recon01-recon01-replay",
+      "file": "assets/fx/sequence-v2/skill-recon01.png",
       "columns": 6,
       "rows": 4,
       "frames": 24,
@@ -35,7 +137,7 @@
         "shatterOnUlt": false,
         "hitStopOnUlt": false
       },
-      "baseDuration": 3300,
+      "baseDuration": 1920,
       "hitTimes": [
         1300,
         2000
@@ -43,12 +145,41 @@
       "playbackRate": 1,
       "scope": "shared",
       "sizeFactor": 0.56,
-      "layer": "both",
+      "layer": "back",
       "blend": "normal",
       "anchor": {
         "x": 0.5,
         "y": 0.72
-      }
+      },
+      "reconstructionBatch": "xs-fx-batch01",
+      "sourceFrames": [
+        "assets/fx/custom/skill-recon01-cast.png",
+        "assets/fx/custom/skill-recon01-impact.png"
+      ],
+      "previewGif": "assets/fx/custom/skill-recon01.gif",
+      "legacyFile": "assets/fx/sequence-v2/skill-batch02.png",
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 700
+        },
+        {
+          "id": "hit-01",
+          "at": 1300
+        },
+        {
+          "id": "hit-02",
+          "at": 2000
+        },
+        {
+          "id": "recover-end",
+          "at": 2900
+        }
+      ]
     },
     {
       "name": "解弦川",
@@ -56,9 +187,112 @@
       "skillName": "对榫换位",
       "variant": "rescue",
       "defaultVariant": false,
+      "mode": "choreography",
+      "slug": "xs039-skill-recon02-rescue",
+      "file": "assets/fx/custom/recon02-subject.png",
+      "columns": 1,
+      "rows": 1,
+      "frames": 24,
+      "mood": "calm",
+      "subPalette": "b02_xs039_joinery_chord",
+      "palette": {
+        "primary": "#8A98F0",
+        "accent": "#FFE6A3",
+        "tone": "#191E3B",
+        "vignette": "#333E78"
+      },
+      "env": {
+        "theme": "starfield",
+        "tone": "#191E3B",
+        "vignette": "#333E78",
+        "rim": "#B5C0FF",
+        "accent": "#FFE6A3",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2200,
+      "hitTimes": [
+        840,
+        1540
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.56,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      },
+      "reconstructionBatch": "xs-fx-batch01-recon02",
+      "sourceFrames": [
+        "assets/fx/custom/recon02-subject.png",
+        "assets/fx/custom/recon03-detail.png",
+        "assets/fx/custom/recon04-materials.webp",
+        "assets/fx/custom/recon04-ready.webp",
+        "assets/fx/custom/recon04-strike.webp"
+      ],
+      "legacyFile": "assets/fx/sequence-v2/skill-batch02.png",
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 240
+        },
+        {
+          "id": "hit-01",
+          "at": 840
+        },
+        {
+          "id": "hit-02",
+          "at": 1540
+        },
+        {
+          "id": "recover-end",
+          "at": 2200
+        }
+      ],
+      "choreography": {
+        "revision": 3,
+        "kind": "joinery",
+        "design": "牵弦换位，护持双方，不加击退",
+        "support": true,
+        "detailFile": "assets/fx/custom/recon03-detail.png",
+        "materialFile": "assets/fx/custom/recon04-materials.webp",
+        "poses": {
+          "ready": "assets/fx/custom/recon04-ready.webp",
+          "strike": "assets/fx/custom/recon04-strike.webp"
+        }
+      },
+      "flight": {
+        "releaseMs": 240,
+        "recoverMs": 1800,
+        "hitMode": "perTarget",
+        "targetMode": "ally",
+        "support": true,
+        "colors": [
+          "#8A98F0",
+          "#FFE6A3"
+        ],
+        "targetCount": 2
+      },
+      "castFile": "assets/fx/custom/recon02-subject.png"
+    },
+    {
+      "name": "解弦川",
+      "skillKey": "skill",
+      "skillName": "对榫换位",
+      "variant": "cut-recon01-replay",
+      "defaultVariant": false,
       "mode": "sheet",
-      "slug": "xs039-skill-rescue",
-      "file": "assets/fx/sequence-v2/skill-batch02.png",
+      "slug": "xs039-skill-cut-recon01-recon01-replay",
+      "file": "assets/fx/sequence-v2/skill-recon01.png",
       "columns": 6,
       "rows": 4,
       "frames": 24,
@@ -82,7 +316,7 @@
         "shatterOnUlt": false,
         "hitStopOnUlt": false
       },
-      "baseDuration": 3300,
+      "baseDuration": 1920,
       "hitTimes": [
         1300,
         2000
@@ -90,12 +324,41 @@
       "playbackRate": 1,
       "scope": "shared",
       "sizeFactor": 0.56,
-      "layer": "both",
+      "layer": "back",
       "blend": "normal",
       "anchor": {
         "x": 0.5,
         "y": 0.72
-      }
+      },
+      "reconstructionBatch": "xs-fx-batch01",
+      "sourceFrames": [
+        "assets/fx/custom/skill-recon01-cast.png",
+        "assets/fx/custom/skill-recon01-impact.png"
+      ],
+      "previewGif": "assets/fx/custom/skill-recon01.gif",
+      "legacyFile": "assets/fx/sequence-v2/skill-batch02.png",
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 700
+        },
+        {
+          "id": "hit-01",
+          "at": 1300
+        },
+        {
+          "id": "hit-02",
+          "at": 2000
+        },
+        {
+          "id": "recover-end",
+          "at": 2900
+        }
+      ]
     },
     {
       "name": "解弦川",
@@ -103,8 +366,547 @@
       "skillName": "对榫换位",
       "variant": "cut",
       "defaultVariant": false,
+      "mode": "choreography",
+      "slug": "xs039-skill-recon02-cut",
+      "file": "assets/fx/custom/recon02-subject.png",
+      "columns": 1,
+      "rows": 1,
+      "frames": 24,
+      "mood": "calm",
+      "subPalette": "b02_xs039_joinery_chord",
+      "palette": {
+        "primary": "#8A98F0",
+        "accent": "#FFE6A3",
+        "tone": "#191E3B",
+        "vignette": "#333E78"
+      },
+      "env": {
+        "theme": "starfield",
+        "tone": "#191E3B",
+        "vignette": "#333E78",
+        "rim": "#B5C0FF",
+        "accent": "#FFE6A3",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2200,
+      "hitTimes": [
+        840,
+        1540
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.56,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      },
+      "reconstructionBatch": "xs-fx-batch01-recon02",
+      "sourceFrames": [
+        "assets/fx/custom/recon02-subject.png",
+        "assets/fx/custom/recon03-detail.png",
+        "assets/fx/custom/recon04-materials.webp",
+        "assets/fx/custom/recon04-ready.webp",
+        "assets/fx/custom/recon04-strike.webp"
+      ],
+      "legacyFile": "assets/fx/sequence-v2/skill-batch02.png",
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 240
+        },
+        {
+          "id": "hit-01",
+          "at": 840
+        },
+        {
+          "id": "hit-02",
+          "at": 1540
+        },
+        {
+          "id": "recover-end",
+          "at": 2200
+        }
+      ],
+      "choreography": {
+        "revision": 3,
+        "kind": "joinery",
+        "design": "向前切榫，缺少追击时不补第二次接触",
+        "support": false,
+        "detailFile": "assets/fx/custom/recon03-detail.png",
+        "materialFile": "assets/fx/custom/recon04-materials.webp",
+        "poses": {
+          "ready": "assets/fx/custom/recon04-ready.webp",
+          "strike": "assets/fx/custom/recon04-strike.webp"
+        }
+      },
+      "flight": {
+        "releaseMs": 240,
+        "recoverMs": 1800,
+        "hitMode": "perTarget",
+        "targetMode": "enemy",
+        "support": false,
+        "colors": [
+          "#8A98F0",
+          "#FFE6A3"
+        ]
+      },
+      "castFile": "assets/fx/custom/recon02-subject.png"
+    },
+    {
+      "name": "解弦川",
+      "skillKey": "xs039-skill-2",
+      "skillName": "空壳留震·三榫共鸣",
+      "variant": "pierce-recon01-replay",
+      "defaultVariant": false,
       "mode": "sheet",
-      "slug": "xs039-skill-cut",
+      "slug": "xs039-xs039-skill-2-pierce-recon01-recon01-replay",
+      "file": "assets/fx/sequence-v2/xs039-skill-2-recon01.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "b02_xs039_joinery_chord",
+      "palette": {
+        "primary": "#8A98F0",
+        "accent": "#FFE6A3",
+        "tone": "#191E3B",
+        "vignette": "#333E78"
+      },
+      "env": {
+        "theme": "starfield",
+        "tone": "#191E3B",
+        "vignette": "#333E78",
+        "rim": "#B5C0FF",
+        "accent": "#FFE6A3",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 2690,
+      "hitTimes": [
+        1395
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.56,
+      "layer": "back",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      },
+      "reconstructionBatch": "xs-fx-batch01",
+      "sourceFrames": [
+        "assets/fx/custom/ult-recon01-cast.png",
+        "assets/fx/custom/ult-recon01-impact.png"
+      ],
+      "previewGif": "assets/fx/custom/xs039-skill-2-recon01.gif",
+      "legacyFile": "assets/fx/sequence-v2/xs039-skill-2-batch02.png",
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 1000
+        },
+        {
+          "id": "hit-01",
+          "at": 1395
+        },
+        {
+          "id": "recover-end",
+          "at": 4800
+        }
+      ]
+    },
+    {
+      "name": "解弦川",
+      "skillKey": "xs039-skill-2",
+      "skillName": "空壳留震·三榫共鸣",
+      "variant": "pierce",
+      "defaultVariant": false,
+      "mode": "choreography",
+      "slug": "xs039-xs039-skill-2-recon02-pierce",
+      "file": "assets/fx/custom/recon02-ultimate.png",
+      "columns": 1,
+      "rows": 1,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "b02_xs039_joinery_chord",
+      "palette": {
+        "primary": "#8A98F0",
+        "accent": "#FFE6A3",
+        "tone": "#191E3B",
+        "vignette": "#333E78"
+      },
+      "env": {
+        "theme": "starfield",
+        "tone": "#191E3B",
+        "vignette": "#333E78",
+        "rim": "#B5C0FF",
+        "accent": "#FFE6A3",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 1550,
+      "hitTimes": [
+        675
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.56,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      },
+      "reconstructionBatch": "xs-fx-batch01-recon02",
+      "sourceFrames": [
+        "assets/fx/custom/recon02-subject.png",
+        "assets/fx/custom/recon02-ultimate.png",
+        "assets/fx/custom/recon03-detail.png",
+        "assets/fx/custom/recon04-materials.webp",
+        "assets/fx/custom/recon04-ready.webp",
+        "assets/fx/custom/recon04-strike.webp"
+      ],
+      "legacyFile": "assets/fx/sequence-v2/xs039-skill-2-batch02.png",
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 280
+        },
+        {
+          "id": "hit-01",
+          "at": 675
+        },
+        {
+          "id": "recover-end",
+          "at": 1550
+        }
+      ],
+      "choreography": {
+        "revision": 3,
+        "kind": "joinery",
+        "design": "榫尖贯入后沿原方向卸力",
+        "support": false,
+        "detailFile": "assets/fx/custom/recon03-detail.png",
+        "materialFile": "assets/fx/custom/recon04-materials.webp",
+        "poses": {
+          "ready": "assets/fx/custom/recon04-ready.webp",
+          "strike": "assets/fx/custom/recon04-strike.webp"
+        }
+      },
+      "flight": {
+        "releaseMs": 280,
+        "recoverMs": 935,
+        "hitMode": "perTarget",
+        "targetMode": "column",
+        "support": false,
+        "colors": [
+          "#8A98F0",
+          "#FFE6A3"
+        ]
+      },
+      "castFile": "assets/fx/custom/recon02-subject.png"
+    },
+    {
+      "name": "解弦川",
+      "skillKey": "xs039-skill-2",
+      "skillName": "空壳留震·三榫共鸣",
+      "variant": "field-recon01-replay",
+      "defaultVariant": false,
+      "mode": "sheet",
+      "slug": "xs039-xs039-skill-2-field-recon01-recon01-replay",
+      "file": "assets/fx/sequence-v2/xs039-skill-2-recon01.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "b02_xs039_joinery_chord",
+      "palette": {
+        "primary": "#8A98F0",
+        "accent": "#FFE6A3",
+        "tone": "#191E3B",
+        "vignette": "#333E78"
+      },
+      "env": {
+        "theme": "starfield",
+        "tone": "#191E3B",
+        "vignette": "#333E78",
+        "rim": "#B5C0FF",
+        "accent": "#FFE6A3",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 2690,
+      "hitTimes": [
+        1395
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.56,
+      "layer": "back",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      },
+      "reconstructionBatch": "xs-fx-batch01",
+      "sourceFrames": [
+        "assets/fx/custom/ult-recon01-cast.png",
+        "assets/fx/custom/ult-recon01-impact.png"
+      ],
+      "previewGif": "assets/fx/custom/xs039-skill-2-recon01.gif",
+      "legacyFile": "assets/fx/sequence-v2/xs039-skill-2-batch02.png",
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 1000
+        },
+        {
+          "id": "hit-01",
+          "at": 1395
+        },
+        {
+          "id": "recover-end",
+          "at": 4800
+        }
+      ]
+    },
+    {
+      "name": "解弦川",
+      "skillKey": "xs039-skill-2",
+      "skillName": "空壳留震·三榫共鸣",
+      "variant": "field",
+      "defaultVariant": false,
+      "mode": "choreography",
+      "slug": "xs039-xs039-skill-2-recon02-field",
+      "file": "assets/fx/custom/recon02-ultimate.png",
+      "columns": 1,
+      "rows": 1,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "b02_xs039_joinery_chord",
+      "palette": {
+        "primary": "#8A98F0",
+        "accent": "#FFE6A3",
+        "tone": "#191E3B",
+        "vignette": "#333E78"
+      },
+      "env": {
+        "theme": "starfield",
+        "tone": "#191E3B",
+        "vignette": "#333E78",
+        "rim": "#B5C0FF",
+        "accent": "#FFE6A3",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 1550,
+      "hitTimes": [
+        675
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.56,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      },
+      "reconstructionBatch": "xs-fx-batch01-recon02",
+      "sourceFrames": [
+        "assets/fx/custom/recon02-subject.png",
+        "assets/fx/custom/recon02-ultimate.png",
+        "assets/fx/custom/recon03-detail.png",
+        "assets/fx/custom/recon04-materials.webp",
+        "assets/fx/custom/recon04-ready.webp",
+        "assets/fx/custom/recon04-strike.webp"
+      ],
+      "legacyFile": "assets/fx/sequence-v2/xs039-skill-2-batch02.png",
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 280
+        },
+        {
+          "id": "hit-01",
+          "at": 675
+        },
+        {
+          "id": "recover-end",
+          "at": 1550
+        }
+      ],
+      "choreography": {
+        "revision": 3,
+        "kind": "joinery",
+        "design": "撑开三榫，弦面牵向战报目标",
+        "support": false,
+        "field": true,
+        "detailFile": "assets/fx/custom/recon03-detail.png",
+        "materialFile": "assets/fx/custom/recon04-materials.webp",
+        "poses": {
+          "ready": "assets/fx/custom/recon04-ready.webp",
+          "strike": "assets/fx/custom/recon04-strike.webp"
+        }
+      },
+      "flight": {
+        "releaseMs": 280,
+        "recoverMs": 935,
+        "hitMode": "perTarget",
+        "targetMode": "column",
+        "support": false,
+        "colors": [
+          "#8A98F0",
+          "#FFE6A3"
+        ]
+      },
+      "castFile": "assets/fx/custom/recon02-subject.png"
+    },
+    {
+      "name": "解弦川",
+      "skillKey": "xs039-skill-2",
+      "skillName": "空壳留震·三榫共鸣",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "choreography",
+      "slug": "xs039-xs039-skill-2-recon02",
+      "file": "assets/fx/custom/recon02-ultimate.png",
+      "columns": 1,
+      "rows": 1,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "b02_xs039_joinery_chord",
+      "palette": {
+        "primary": "#8A98F0",
+        "accent": "#FFE6A3",
+        "tone": "#191E3B",
+        "vignette": "#333E78"
+      },
+      "env": {
+        "theme": "starfield",
+        "tone": "#191E3B",
+        "vignette": "#333E78",
+        "rim": "#B5C0FF",
+        "accent": "#FFE6A3",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 1550,
+      "hitTimes": [
+        675
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.56,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      },
+      "reconstructionBatch": "xs-fx-batch01-recon02",
+      "sourceFrames": [
+        "assets/fx/custom/recon02-subject.png",
+        "assets/fx/custom/recon02-ultimate.png",
+        "assets/fx/custom/recon03-detail.png",
+        "assets/fx/custom/recon04-materials.webp",
+        "assets/fx/custom/recon04-ready.webp",
+        "assets/fx/custom/recon04-strike.webp"
+      ],
+      "legacyFile": "assets/fx/sequence-v2/xs039-skill-2-batch02.png",
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 280
+        },
+        {
+          "id": "hit-01",
+          "at": 675
+        },
+        {
+          "id": "recover-end",
+          "at": 1550
+        }
+      ],
+      "choreography": {
+        "revision": 3,
+        "kind": "joinery",
+        "design": "穿刺沿线贯入，弦场撑开三榫，收弦时保留站位",
+        "support": false,
+        "detailFile": "assets/fx/custom/recon03-detail.png",
+        "materialFile": "assets/fx/custom/recon04-materials.webp",
+        "poses": {
+          "ready": "assets/fx/custom/recon04-ready.webp",
+          "strike": "assets/fx/custom/recon04-strike.webp"
+        }
+      },
+      "flight": {
+        "releaseMs": 280,
+        "recoverMs": 935,
+        "hitMode": "perTarget",
+        "targetMode": "column",
+        "support": false,
+        "colors": [
+          "#8A98F0",
+          "#FFE6A3"
+        ]
+      },
+      "castFile": "assets/fx/custom/recon02-subject.png"
+    },
+    {
+      "name": "解弦川",
+      "skillKey": "skill",
+      "skillName": "对榫换位",
+      "variant": "legacy-default",
+      "defaultVariant": false,
+      "mode": "sheet",
+      "slug": "xs039-skill-default-legacy",
       "file": "assets/fx/sequence-v2/skill-batch02.png",
       "columns": 6,
       "rows": 4,
@@ -142,67 +944,22 @@
       "anchor": {
         "x": 0.5,
         "y": 0.72
-      }
+      },
+      "reconstructionBatch": "legacy"
     },
     {
       "name": "解弦川",
-      "skillKey": "xs039-skill-2",
-      "skillName": "空壳留震·三榫共鸣",
-      "variant": "pierce",
-      "defaultVariant": true,
-      "mode": "sheet",
-      "slug": "xs039-ult-pierce",
-      "file": "assets/fx/sequence-v2/xs039-skill-2-batch02.png",
-      "columns": 8,
-      "rows": 8,
-      "frames": 64,
-      "mood": "rage",
-      "subPalette": "b02_xs039_joinery_chord",
-      "palette": {
-        "primary": "#8A98F0",
-        "accent": "#FFE6A3",
-        "tone": "#191E3B",
-        "vignette": "#333E78"
-      },
-      "env": {
-        "theme": "starfield",
-        "tone": "#191E3B",
-        "vignette": "#333E78",
-        "rim": "#B5C0FF",
-        "accent": "#FFE6A3",
-        "intensity": 1.12,
-        "motes": 38,
-        "groundPool": true,
-        "shatterOnUlt": true,
-        "hitStopOnUlt": true
-      },
-      "baseDuration": 3100,
-      "hitTimes": [
-        1395
-      ],
-      "playbackRate": 1,
-      "scope": "shared",
-      "sizeFactor": 0.56,
-      "layer": "both",
-      "blend": "normal",
-      "anchor": {
-        "x": 0.5,
-        "y": 0.72
-      }
-    },
-    {
-      "name": "解弦川",
-      "skillKey": "xs039-skill-2",
-      "skillName": "空壳留震·三榫共鸣",
-      "variant": "field",
+      "skillKey": "skill",
+      "skillName": "对榫换位",
+      "variant": "legacy-rescue",
       "defaultVariant": false,
       "mode": "sheet",
-      "slug": "xs039-ult-field",
-      "file": "assets/fx/sequence-v2/xs039-skill-2-batch02.png",
-      "columns": 8,
-      "rows": 8,
-      "frames": 64,
-      "mood": "rage",
+      "slug": "xs039-skill-rescue-legacy",
+      "file": "assets/fx/sequence-v2/skill-batch02.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "calm",
       "subPalette": "b02_xs039_joinery_chord",
       "palette": {
         "primary": "#8A98F0",
@@ -216,15 +973,16 @@
         "vignette": "#333E78",
         "rim": "#B5C0FF",
         "accent": "#FFE6A3",
-        "intensity": 1.12,
-        "motes": 38,
+        "intensity": 0.85,
+        "motes": 24,
         "groundPool": true,
-        "shatterOnUlt": true,
-        "hitStopOnUlt": true
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
       },
-      "baseDuration": 3100,
+      "baseDuration": 3300,
       "hitTimes": [
-        1395
+        1300,
+        2000
       ],
       "playbackRate": 1,
       "scope": "shared",
@@ -234,16 +992,65 @@
       "anchor": {
         "x": 0.5,
         "y": 0.72
-      }
+      },
+      "reconstructionBatch": "legacy"
+    },
+    {
+      "name": "解弦川",
+      "skillKey": "skill",
+      "skillName": "对榫换位",
+      "variant": "legacy-cut",
+      "defaultVariant": false,
+      "mode": "sheet",
+      "slug": "xs039-skill-cut-legacy",
+      "file": "assets/fx/sequence-v2/skill-batch02.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "calm",
+      "subPalette": "b02_xs039_joinery_chord",
+      "palette": {
+        "primary": "#8A98F0",
+        "accent": "#FFE6A3",
+        "tone": "#191E3B",
+        "vignette": "#333E78"
+      },
+      "env": {
+        "theme": "starfield",
+        "tone": "#191E3B",
+        "vignette": "#333E78",
+        "rim": "#B5C0FF",
+        "accent": "#FFE6A3",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 3300,
+      "hitTimes": [
+        1300,
+        2000
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.56,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      },
+      "reconstructionBatch": "legacy"
     },
     {
       "name": "解弦川",
       "skillKey": "xs039-skill-2",
       "skillName": "空壳留震·三榫共鸣",
-      "variant": "default",
+      "variant": "legacy-pierce",
       "defaultVariant": false,
       "mode": "sheet",
-      "slug": "xs039-ult-default",
+      "slug": "xs039-ult-pierce-legacy",
       "file": "assets/fx/sequence-v2/xs039-skill-2-batch02.png",
       "columns": 8,
       "rows": 8,
@@ -280,7 +1087,253 @@
       "anchor": {
         "x": 0.5,
         "y": 0.72
-      }
+      },
+      "reconstructionBatch": "legacy"
+    },
+    {
+      "name": "解弦川",
+      "skillKey": "xs039-skill-2",
+      "skillName": "空壳留震·三榫共鸣",
+      "variant": "legacy-field",
+      "defaultVariant": false,
+      "mode": "sheet",
+      "slug": "xs039-ult-field-legacy",
+      "file": "assets/fx/sequence-v2/xs039-skill-2-batch02.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "b02_xs039_joinery_chord",
+      "palette": {
+        "primary": "#8A98F0",
+        "accent": "#FFE6A3",
+        "tone": "#191E3B",
+        "vignette": "#333E78"
+      },
+      "env": {
+        "theme": "starfield",
+        "tone": "#191E3B",
+        "vignette": "#333E78",
+        "rim": "#B5C0FF",
+        "accent": "#FFE6A3",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3100,
+      "hitTimes": [
+        1395
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.56,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      },
+      "reconstructionBatch": "legacy"
+    },
+    {
+      "name": "解弦川",
+      "skillKey": "xs039-skill-2",
+      "skillName": "空壳留震·三榫共鸣",
+      "variant": "legacy-default",
+      "defaultVariant": false,
+      "mode": "sheet",
+      "slug": "xs039-ult-default-legacy",
+      "file": "assets/fx/sequence-v2/xs039-skill-2-batch02.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "b02_xs039_joinery_chord",
+      "palette": {
+        "primary": "#8A98F0",
+        "accent": "#FFE6A3",
+        "tone": "#191E3B",
+        "vignette": "#333E78"
+      },
+      "env": {
+        "theme": "starfield",
+        "tone": "#191E3B",
+        "vignette": "#333E78",
+        "rim": "#B5C0FF",
+        "accent": "#FFE6A3",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3100,
+      "hitTimes": [
+        1395
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.56,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      },
+      "reconstructionBatch": "legacy"
+    },
+    {
+      "name": "解弦川",
+      "skillKey": "skill",
+      "skillName": "对榫换位",
+      "variant": "recon01-replay",
+      "defaultVariant": false,
+      "mode": "sheet",
+      "slug": "xs039-skill-default-recon01-replay",
+      "file": "assets/fx/sequence-v2/skill-recon01.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "calm",
+      "subPalette": "b02_xs039_joinery_chord",
+      "palette": {
+        "primary": "#8A98F0",
+        "accent": "#FFE6A3",
+        "tone": "#191E3B",
+        "vignette": "#333E78"
+      },
+      "env": {
+        "theme": "starfield",
+        "tone": "#191E3B",
+        "vignette": "#333E78",
+        "rim": "#B5C0FF",
+        "accent": "#FFE6A3",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 1920,
+      "hitTimes": [
+        1300,
+        2000
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.56,
+      "layer": "back",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      },
+      "reconstructionBatch": "xs-fx-batch01",
+      "sourceFrames": [
+        "assets/fx/custom/skill-recon01-cast.png",
+        "assets/fx/custom/skill-recon01-impact.png"
+      ],
+      "previewGif": "assets/fx/custom/skill-recon01.gif",
+      "legacyFile": "assets/fx/sequence-v2/skill-batch02.png",
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 700
+        },
+        {
+          "id": "hit-01",
+          "at": 1300
+        },
+        {
+          "id": "hit-02",
+          "at": 2000
+        },
+        {
+          "id": "recover-end",
+          "at": 2900
+        }
+      ]
+    },
+    {
+      "name": "解弦川",
+      "skillKey": "xs039-skill-2",
+      "skillName": "空壳留震·三榫共鸣",
+      "variant": "recon01-replay",
+      "defaultVariant": false,
+      "mode": "sheet",
+      "slug": "xs039-xs039-skill-2-default-recon01-replay",
+      "file": "assets/fx/sequence-v2/xs039-skill-2-recon01.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "b02_xs039_joinery_chord",
+      "palette": {
+        "primary": "#8A98F0",
+        "accent": "#FFE6A3",
+        "tone": "#191E3B",
+        "vignette": "#333E78"
+      },
+      "env": {
+        "theme": "starfield",
+        "tone": "#191E3B",
+        "vignette": "#333E78",
+        "rim": "#B5C0FF",
+        "accent": "#FFE6A3",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 2690,
+      "hitTimes": [
+        1395
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.56,
+      "layer": "back",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      },
+      "reconstructionBatch": "xs-fx-batch01",
+      "sourceFrames": [
+        "assets/fx/custom/ult-recon01-cast.png",
+        "assets/fx/custom/ult-recon01-impact.png"
+      ],
+      "previewGif": "assets/fx/custom/xs039-skill-2-recon01.gif",
+      "legacyFile": "assets/fx/sequence-v2/xs039-skill-2-batch02.png",
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 1000
+        },
+        {
+          "id": "hit-01",
+          "at": 1395
+        },
+        {
+          "id": "recover-end",
+          "at": 4800
+        }
+      ]
     }
-  ]
+  ],
+  "reconstructionBatch": "xs-fx-batch01-recon02",
+  "selectedAt": "2026-12-23",
+  "status": "review",
+  "legacyEntries": 6
 }

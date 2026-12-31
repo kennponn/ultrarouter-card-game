@@ -94,5 +94,164 @@
         "y": 0.72
       }
     }
-  ]
+  ],
+  "batch11": {
+    "mode": "fxReview=11",
+    "script": "fx/batch11-action.js",
+    "art": {
+      "cells": [
+        [
+          6,
+          6,
+          372,
+          304
+        ],
+        [
+          390,
+          6,
+          366,
+          372
+        ],
+        [
+          774,
+          6,
+          368,
+          372
+        ],
+        [
+          6,
+          390,
+          372,
+          270
+        ],
+        [
+          390,
+          390,
+          372,
+          261
+        ],
+        [
+          774,
+          390,
+          372,
+          265
+        ],
+        [
+          6,
+          774,
+          372,
+          319
+        ]
+      ],
+      "poses": {
+        "windup": {
+          "file": "assets/fx/custom/xs11-windup.webp",
+          "width": 0.489066,
+          "height": 1.022962,
+          "left": -0.311474,
+          "tip": [
+            0.140912,
+            -0.366799
+          ],
+          "grip": [
+            0.090912,
+            -0.346799
+          ]
+        },
+        "strike": {
+          "file": "assets/fx/custom/xs11-strike.webp",
+          "width": 0.868091,
+          "height": 1.018887,
+          "left": -0.295701,
+          "tip": [
+            0.492917,
+            -0.676541
+          ],
+          "grip": [
+            0.442917,
+            -0.656541
+          ]
+        },
+        "follow": {
+          "file": "assets/fx/custom/xs11-follow.webp",
+          "width": 0.50333,
+          "height": 1.014811,
+          "left": -0.3253,
+          "tip": [
+            0.118935,
+            -0.552237
+          ],
+          "grip": [
+            0.068935,
+            -0.532237
+          ]
+        }
+      },
+      "idle": "assets/fx/custom/xs11-idle.webp",
+      "tip": [
+        0.990591,
+        0.541118
+      ],
+      "materialFile": "assets/fx/custom/xs11-atlas.webp"
+    },
+    "actions": [
+      {
+        "key": "normal",
+        "skillName": "余映棠·普攻",
+        "route": "quill",
+        "style": "xs102",
+        "direction": "一根硬羽从袖间抖出，沿外弧点落。",
+        "releaseMs": 159,
+        "hitTimes": [
+          422
+        ],
+        "optionalFollow": false,
+        "baseDuration": 761,
+        "materialFile": "assets/fx/custom/xs11-atlas.webp",
+        "target": "enemy",
+        "statusOnly": false,
+        "support": false,
+        "rule": "one m100",
+        "label": "常规单体"
+      },
+      {
+        "key": "skill",
+        "skillName": "堤上换名",
+        "route": "plume",
+        "style": "xs102",
+        "direction": "鹤羽从堤岸托起，先迎风展开，再把金色倒影覆回同伴足下。",
+        "releaseMs": 284,
+        "hitTimes": [
+          709
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1199,
+        "materialFile": "assets/fx/custom/xs11-atlas.webp",
+        "target": "team",
+        "statusOnly": false,
+        "support": true,
+        "rule": "team heal130 shield100 inspire",
+        "label": "自身及最低生命友方"
+      },
+      {
+        "key": "xs102-skill-2",
+        "skillName": "鹤踵",
+        "route": "crane",
+        "style": "xs102",
+        "direction": "鹤群拔高掠过镜头，敛翼俯冲，长喙穿破星河倒影。压低的飞羽贴水挑起，雪羽缓落。",
+        "releaseMs": 410,
+        "hitTimes": [
+          1105
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1851,
+        "materialFile": "assets/fx/custom/xs11-atlas.webp",
+        "target": "allEnemies",
+        "statusOnly": false,
+        "support": false,
+        "rule": "all m195 strip armor",
+        "label": "常规单体"
+      }
+    ]
+  }
 }

@@ -94,5 +94,617 @@
         "y": 0.72
       }
     }
-  ]
+  ],
+  "batch17": {
+    "preset": "xs-fx-batch17",
+    "runtime": "fx/batch17-action.js",
+    "paint": "fx/batch17-draw.js",
+    "entries": [
+      {
+        "cardId": "xs240",
+        "skillKey": "normal",
+        "skillName": "丁延更·普攻",
+        "name": "丁延更",
+        "palette": {
+          "primary": "#e94470",
+          "accent": "#5ee6ec",
+          "tone": "#24122f",
+          "vignette": "#205759"
+        },
+        "variant": "default",
+        "defaultVariant": true,
+        "mode": "action",
+        "slug": "xs240-baton",
+        "hitTimes": [
+          347
+        ],
+        "baseDuration": 654,
+        "action": {
+          "cells": [
+            [
+              6,
+              6,
+              372,
+              140
+            ],
+            [
+              390,
+              6,
+              309,
+              372
+            ],
+            [
+              774,
+              6,
+              372,
+              255
+            ],
+            [
+              6,
+              390,
+              372,
+              295
+            ],
+            [
+              390,
+              390,
+              372,
+              327
+            ],
+            [
+              774,
+              390,
+              372,
+              333
+            ],
+            [
+              6,
+              774,
+              372,
+              370
+            ]
+          ],
+          "poses": {
+            "windup": {
+              "file": "assets/fx/custom/xs17-windup.webp",
+              "width": 0.650582,
+              "height": 1.023295,
+              "left": -0.264576,
+              "tip": [
+                0.33609,
+                -0.738769
+              ],
+              "grip": [
+                0.28609,
+                -0.718769
+              ]
+            },
+            "strike": {
+              "file": "assets/fx/custom/xs17-strike.webp",
+              "width": 0.881864,
+              "height": 1.018303,
+              "left": -0.473677,
+              "tip": [
+                0.35827,
+                -0.818636
+              ],
+              "grip": [
+                0.30827,
+                -0.798636
+              ]
+            },
+            "follow": {
+              "file": "assets/fx/custom/xs17-follow.webp",
+              "width": 0.783694,
+              "height": 0.998336,
+              "left": -0.468935,
+              "tip": [
+                0.216589,
+                -0.81198
+              ],
+              "grip": [
+                0.166589,
+                -0.79198
+              ]
+            }
+          },
+          "idle": "assets/fx/custom/xs17-idle.webp",
+          "tip": [
+            0.990591,
+            0.221429
+          ],
+          "materialFile": "assets/fx/custom/xs17-atlas.webp",
+          "style": "xs240",
+          "cardId": "xs240",
+          "normal": true,
+          "ultimate": false,
+          "route": "baton",
+          "releaseMs": 118,
+          "hitTimes": [
+            347
+          ],
+          "recoveryMs": 307,
+          "mode": "simultaneous",
+          "sourceType": "hand",
+          "sourceAnchor": "出手姿态的器尖",
+          "hitAnchor": "胸腰",
+          "hitMs": 347,
+          "endMs": 654,
+          "sky": false,
+          "approach": "cast",
+          "stride": 0.086,
+          "pull": 0.071,
+          "tilt": 0.091,
+          "lift": 0.062,
+          "support": false,
+          "direction": "更梆从握点横扫，第一拍落在目标身前。",
+          "sound": "xs240",
+          "line": "天还没亮，停！",
+          "statusOnly": false,
+          "keepReducedStances": true,
+          "force": 0.52,
+          "motion": {
+            "arc": 0.08,
+            "contact": 0.45,
+            "ink": "#24122f",
+            "shake": false
+          }
+        },
+        "scope": "targets",
+        "layer": "both",
+        "playbackRate": 1,
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 118
+          },
+          {
+            "id": "hit-01",
+            "at": 347
+          },
+          {
+            "id": "recover-start",
+            "at": 437
+          },
+          {
+            "id": "recover-end",
+            "at": 654
+          }
+        ],
+        "flight": {
+          "motif": "xs240",
+          "colors": [
+            "#e94470",
+            "#5ee6ec"
+          ],
+          "releaseMs": 118,
+          "recoverMs": 437,
+          "hitMode": "simultaneous",
+          "targetMode": "enemy",
+          "targetCount": 1,
+          "support": false,
+          "subtitle": "更梆从握点横扫，第一拍落在目标身前。",
+          "tuning": {
+            "chargeMs": 118,
+            "travelMs": 319,
+            "recoveryMs": 217,
+            "shake": 0,
+            "flash": 0,
+            "scale": 1,
+            "cutin": false,
+            "particleScale": 0.8
+          }
+        }
+      },
+      {
+        "cardId": "xs240",
+        "skillKey": "skill",
+        "skillName": "再等一更",
+        "name": "丁延更",
+        "palette": {
+          "primary": "#e94470",
+          "accent": "#5ee6ec",
+          "tone": "#24122f",
+          "vignette": "#205759"
+        },
+        "variant": "default",
+        "defaultVariant": true,
+        "mode": "action",
+        "slug": "xs240-hourglass",
+        "hitTimes": [
+          619
+        ],
+        "baseDuration": 1085,
+        "action": {
+          "cells": [
+            [
+              6,
+              6,
+              372,
+              140
+            ],
+            [
+              390,
+              6,
+              309,
+              372
+            ],
+            [
+              774,
+              6,
+              372,
+              255
+            ],
+            [
+              6,
+              390,
+              372,
+              295
+            ],
+            [
+              390,
+              390,
+              372,
+              327
+            ],
+            [
+              774,
+              390,
+              372,
+              333
+            ],
+            [
+              6,
+              774,
+              372,
+              370
+            ]
+          ],
+          "poses": {
+            "windup": {
+              "file": "assets/fx/custom/xs17-windup.webp",
+              "width": 0.650582,
+              "height": 1.023295,
+              "left": -0.264576,
+              "tip": [
+                0.33609,
+                -0.738769
+              ],
+              "grip": [
+                0.28609,
+                -0.718769
+              ]
+            },
+            "strike": {
+              "file": "assets/fx/custom/xs17-strike.webp",
+              "width": 0.881864,
+              "height": 1.018303,
+              "left": -0.473677,
+              "tip": [
+                0.35827,
+                -0.818636
+              ],
+              "grip": [
+                0.30827,
+                -0.798636
+              ]
+            },
+            "follow": {
+              "file": "assets/fx/custom/xs17-follow.webp",
+              "width": 0.783694,
+              "height": 0.998336,
+              "left": -0.468935,
+              "tip": [
+                0.216589,
+                -0.81198
+              ],
+              "grip": [
+                0.166589,
+                -0.79198
+              ]
+            }
+          },
+          "idle": "assets/fx/custom/xs17-idle.webp",
+          "tip": [
+            0.990591,
+            0.221429
+          ],
+          "materialFile": "assets/fx/custom/xs17-atlas.webp",
+          "style": "xs240",
+          "cardId": "xs240",
+          "normal": false,
+          "ultimate": false,
+          "route": "hourglass",
+          "releaseMs": 217,
+          "hitTimes": [
+            619
+          ],
+          "recoveryMs": 466,
+          "mode": "simultaneous",
+          "sourceType": "mark",
+          "sourceAnchor": "迟滞对象的更筹",
+          "hitAnchor": "胸腰",
+          "hitMs": 619,
+          "endMs": 1085,
+          "sky": false,
+          "approach": "cast",
+          "stride": 0.044,
+          "pull": 0.071,
+          "tilt": 0.091,
+          "lift": 0.062,
+          "support": false,
+          "direction": "被迟滞者身侧的更筹骤停，漏刻余水悬而未落。",
+          "sound": "xs240",
+          "line": "天还没亮，停！",
+          "statusOnly": true,
+          "register": "formation17",
+          "keepReducedStances": true,
+          "force": 0,
+          "motion": {
+            "arc": 0.49,
+            "contact": 0.38,
+            "ink": "#24122f",
+            "shake": false
+          }
+        },
+        "legacyFile": "assets/fx/sequence-v2/skill-batch20.png",
+        "scope": "targets",
+        "layer": "both",
+        "playbackRate": 1,
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 217
+          },
+          {
+            "id": "hit-01",
+            "at": 619
+          },
+          {
+            "id": "recover-start",
+            "at": 709
+          },
+          {
+            "id": "recover-end",
+            "at": 1085
+          }
+        ],
+        "flight": {
+          "motif": "xs240",
+          "colors": [
+            "#e94470",
+            "#5ee6ec"
+          ],
+          "releaseMs": 217,
+          "recoverMs": 709,
+          "hitMode": "simultaneous",
+          "targetMode": "enemy",
+          "targetCount": 1,
+          "support": false,
+          "subtitle": "被迟滞者身侧的更筹骤停，漏刻余水悬而未落。",
+          "tuning": {
+            "chargeMs": 217,
+            "travelMs": 492,
+            "recoveryMs": 376,
+            "shake": 0,
+            "flash": 0,
+            "scale": 1,
+            "cutin": false,
+            "particleScale": 0.8
+          }
+        }
+      },
+      {
+        "cardId": "xs240",
+        "skillKey": "xs240-skill-2",
+        "skillName": "五更停摆",
+        "name": "丁延更",
+        "palette": {
+          "primary": "#e94470",
+          "accent": "#5ee6ec",
+          "tone": "#24122f",
+          "vignette": "#205759"
+        },
+        "variant": "default",
+        "defaultVariant": true,
+        "mode": "action",
+        "slug": "xs240-clock",
+        "hitTimes": [
+          1114
+        ],
+        "baseDuration": 1927,
+        "action": {
+          "cells": [
+            [
+              6,
+              6,
+              372,
+              140
+            ],
+            [
+              390,
+              6,
+              309,
+              372
+            ],
+            [
+              774,
+              6,
+              372,
+              255
+            ],
+            [
+              6,
+              390,
+              372,
+              295
+            ],
+            [
+              390,
+              390,
+              372,
+              327
+            ],
+            [
+              774,
+              390,
+              372,
+              333
+            ],
+            [
+              6,
+              774,
+              372,
+              370
+            ]
+          ],
+          "poses": {
+            "windup": {
+              "file": "assets/fx/custom/xs17-windup.webp",
+              "width": 0.650582,
+              "height": 1.023295,
+              "left": -0.264576,
+              "tip": [
+                0.33609,
+                -0.738769
+              ],
+              "grip": [
+                0.28609,
+                -0.718769
+              ]
+            },
+            "strike": {
+              "file": "assets/fx/custom/xs17-strike.webp",
+              "width": 0.881864,
+              "height": 1.018303,
+              "left": -0.473677,
+              "tip": [
+                0.35827,
+                -0.818636
+              ],
+              "grip": [
+                0.30827,
+                -0.798636
+              ]
+            },
+            "follow": {
+              "file": "assets/fx/custom/xs17-follow.webp",
+              "width": 0.783694,
+              "height": 0.998336,
+              "left": -0.468935,
+              "tip": [
+                0.216589,
+                -0.81198
+              ],
+              "grip": [
+                0.166589,
+                -0.79198
+              ]
+            }
+          },
+          "idle": "assets/fx/custom/xs17-idle.webp",
+          "tip": [
+            0.990591,
+            0.221429
+          ],
+          "materialFile": "assets/fx/custom/xs17-atlas.webp",
+          "style": "xs240",
+          "cardId": "xs240",
+          "normal": false,
+          "ultimate": true,
+          "route": "clock",
+          "releaseMs": 397,
+          "hitTimes": [
+            1114
+          ],
+          "recoveryMs": 813,
+          "mode": "simultaneous",
+          "sourceType": "sky",
+          "sourceAnchor": "敌列上方漏刻",
+          "hitAnchor": "下沿",
+          "hitMs": 1114,
+          "endMs": 1927,
+          "sky": true,
+          "approach": "cast",
+          "stride": 0.044,
+          "pull": 0.071,
+          "tilt": 0.091,
+          "lift": 0.062,
+          "support": false,
+          "direction": "更楼悬在受击列上方，瀑布凝住，解冻时余水下落。",
+          "sound": "xs240",
+          "line": "天还没亮，停！",
+          "voiceFile": "content/cards/xs240/assets/audio/xs17-ultimate.mp3",
+          "statusOnly": false,
+          "register": "formation17",
+          "keepReducedStances": true,
+          "force": 1.02,
+          "motion": {
+            "arc": 0.43,
+            "contact": 0.32,
+            "ink": "#24122f",
+            "shake": true
+          }
+        },
+        "legacyFile": "assets/fx/sequence-v2/xs240-skill-2-batch20.png",
+        "scope": "targets",
+        "layer": "both",
+        "playbackRate": 1,
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 397
+          },
+          {
+            "id": "hit-01",
+            "at": 1114
+          },
+          {
+            "id": "recover-start",
+            "at": 1204
+          },
+          {
+            "id": "recover-end",
+            "at": 1927
+          }
+        ],
+        "flight": {
+          "motif": "xs240",
+          "colors": [
+            "#e94470",
+            "#5ee6ec"
+          ],
+          "releaseMs": 397,
+          "recoverMs": 1204,
+          "hitMode": "simultaneous",
+          "targetMode": "column",
+          "targetCount": 2,
+          "support": false,
+          "subtitle": "更楼悬在受击列上方，瀑布凝住，解冻时余水下落。",
+          "tuning": {
+            "chargeMs": 397,
+            "travelMs": 807,
+            "recoveryMs": 723,
+            "shake": 0,
+            "flash": 0,
+            "scale": 1,
+            "cutin": false,
+            "particleScale": 0.8
+          }
+        }
+      }
+    ]
+  }
 }

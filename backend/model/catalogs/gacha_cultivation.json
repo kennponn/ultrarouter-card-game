@@ -280,477 +280,4247 @@
       "xs271": [{"star":6,"stat":"spd","percent":4},{"star":7,"stat":"res","percent":4},{"star":8,"stat":"hp","percent":6},{"star":9,"stat":"spDef","percent":6},{"star":10,"stat":"spAtk","percent":5},{"star":11,"stat":"def","percent":5},{"star":12,"stat":"spd","percent":6}]
     },
     "scale": 1,
-    "quality": { "B": 0.40, "R": 0.40, "A": 0.55, "S": 0.70, "SR": 1.00, "SSR": 1.20 },
-    "omega_base": [0, 0.05, 0.10, 0.15, 0.20, 0.50, 0.60, 0.70, 1.10, 1.25, 1.40, 1.90],
-    "radiance_base": [0, 0.04, 0.08, 0.12, 0.16, 0.60, 0.68, 0.76, 1.30, 1.42, 1.54, 2.50]
+    "quality": {
+      "B": 0.4,
+      "R": 0.4,
+      "A": 0.55,
+      "S": 0.7,
+      "SR": 1.0,
+      "SSR": 1.2
+    },
+    "omega_base": [
+      0,
+      0.05,
+      0.1,
+      0.15,
+      0.2,
+      0.5,
+      0.6,
+      0.7,
+      1.1,
+      1.25,
+      1.4,
+      1.9
+    ],
+    "radiance_base": [
+      0,
+      0.04,
+      0.08,
+      0.12,
+      0.16,
+      0.6,
+      0.68,
+      0.76,
+      1.3,
+      1.42,
+      1.54,
+      2.5
+    ]
   },
   "role_awakening": {
     "cards": {
-      "c01":[{"skill":"skill","path":"nova","name":"万焰归灯"},{"skill":"skill","path":"ember","name":"舞火传薪"}],
-      "c02":[{"skill":"skill","path":"garden","name":"金穗满畦"},{"skill":"skill","path":"encore","name":"再熟一季"}],
-      "c03":[{"skill":"skill","path":"array","name":"藏金航线"},{"skill":"skill","path":"encore","name":"藏宝图续页"}],
-      "c04":[{"skill":"skill","path":"pierce","name":"龙牙贯日"},{"skill":"skill","path":"ember","name":"葬龙余焰"}],
-      "c05":[{"skill":"skill","path":"seal","name":"冬语噤声"},{"skill":"skill","path":"nova","name":"千霜归寂"}],
-      "c06":[{"skill":"skill","path":"pierce","name":"一矢穿云"},{"skill":"skill","path":"hunt","name":"鸣镝引羽"}],
-      "c07":[{"skill":"skill","path":"mirror","name":"星垒返照"},{"skill":"skill","path":"array","name":"群星连座"}],
-      "c08":[{"skill":"skill","path":"mirror","name":"落樱还刃"},{"skill":"skill","path":"array","name":"并蒂樱城"}],
-      "c09":[{"skill":"skill","path":"rewind","name":"逆拨生时"},{"skill":"skill","path":"encore","name":"秒针再响"}],
-      "c10":[{"skill":"skill","path":"hunt","name":"绯痕索敌"},{"skill":"skill","path":"pierce","name":"一闪裂甲"}],
-      "c11":[{"skill":"skill","path":"echo","name":"焰刃叠影"},{"skill":"skill","path":"ember","name":"双锋留火"}],
-      "c12":[{"skill":"skill","path":"garden","name":"花束成圃"},{"skill":"skill","path":"rewind","name":"枯苞重绽"}],
-      "c13":[{"skill":"skill","path":"garden","name":"圣泉润枝"},{"skill":"skill","path":"rewind","name":"祷声唤魂"}],
-      "c14":[{"skill":"skill","path":"seal","name":"锁心禁咒"},{"skill":"skill","path":"hunt","name":"循链追缉"}],
-      "c15":[{"skill":"skill","path":"nova","name":"千灯映月"},{"skill":"skill","path":"seal","name":"胧月缄灯"}],
-      "c16":[{"skill":"skill","path":"array","name":"星线织阵"},{"skill":"skill","path":"mirror","name":"梦幕回光"}],
-      "c17":[{"skill":"skill","path":"rewind","name":"潮引归舟"},{"skill":"skill","path":"mirror","name":"回澜护港"}],
-      "c18":[{"skill":"skill","path":"array","name":"四方连印"},{"skill":"skill","path":"mirror","name":"朱印反书"}],
-      "c19":[{"skill":"skill","path":"echo","name":"燕返双飞"},{"skill":"skill","path":"pierce","name":"穿林逐岚"}],
-      "c20":[{"skill":"skill","path":"encore","name":"风铃返场"},{"skill":"skill","path":"garden","name":"旅歌催芽"}],
-      "c21":[{"skill":"skill","path":"garden","name":"晴叶抽新"},{"skill":"skill","path":"encore","name":"调剂续杯"}],
-      "c22":[{"skill":"skill","path":"mirror","name":"果壳回弹"},{"skill":"skill","path":"array","name":"榛林列堡"}],
-      "c23":[{"skill":"skill","path":"echo","name":"双萤接影"},{"skill":"skill","path":"hunt","name":"夜光寻迹"}],
-      "c24":[{"skill":"skill","path":"mirror","name":"听雨还潮"},{"skill":"skill","path":"array","name":"连檐雨垒"}],
-      "c25":[{"skill":"skill","path":"seal","name":"幽兰封息"},{"skill":"skill","path":"hunt","name":"循香蚀骨"}],
-      "c26":[{"skill":"skill","path":"encore","name":"铃歌复拍"},{"skill":"skill","path":"garden","name":"踏歌生花"}],
-      "c27":[{"skill":"skill","path":"pierce","name":"破晓贯霄"},{"skill":"skill","path":"hunt","name":"雪翎追光"}],
-      "c28":[{"skill":"skill","path":"rewind","name":"沧海招魂"},{"skill":"skill","path":"mirror","name":"潮镜镇海"}],
-      "xs029":[{"skill":"skill","path":"echo","name":"回槌叠鼓"},{"skill":"ultimate","path":"nova","name":"五环震心"}],
-      "xs030":[{"skill":"skill","path":"hunt","name":"冷釉寻隙"},{"skill":"ultimate","path":"echo","name":"九影剥釉"}],
-      "xs031":[{"skill":"skill","path":"nova","name":"杖云聚电"},{"skill":"ultimate","path":"echo","name":"循迹复雷"}],
-      "xs032":[{"skill":"skill","path":"hunt","name":"噬草留踪"},{"skill":"ultimate","path":"seal","name":"拔响封式"}],
-      "xs033":[{"skill":"skill","path":"ember","name":"窑火随踵"},{"skill":"ultimate","path":"echo","name":"四拍连踏"}],
-      "xs034":[{"skill":"skill","path":"seal","name":"十指扣脉"},{"skill":"ultimate","path":"pierce","name":"百腕穿心"}],
-      "xs035":[{"skill":"skill","path":"pierce","name":"一拳透襟"},{"skill":"ultimate","path":"nova","name":"三腔聚风"}],
-      "xs036":[{"skill":"skill","path":"seal","name":"寒弓噤弦"},{"skill":"ultimate","path":"nova","name":"琉璃碎息"}],
-      "xs037":[{"skill":"skill","path":"nova","name":"湿甲汇流"},{"skill":"ultimate","path":"pierce","name":"横潮穿岸"}],
-      "xs038":[{"skill":"skill","path":"seal","name":"截声夺势"},{"skill":"ultimate","path":"nova","name":"千叩同震"}],
-      "xs039":[{"skill":"skill","path":"array","name":"亮榫易位"},{"skill":"ultimate","path":"pierce","name":"三榫穿弦"}],
-      "xs040":[{"skill":"skill","path":"seal","name":"暗井缚影"},{"skill":"ultimate","path":"nova","name":"裂墙溃潮"}],
-      "xs041":[{"skill":"skill","path":"nova","name":"海震摧骨"},{"skill":"ultimate","path":"hunt","name":"断舷递响"}],
-      "xs042":[{"skill":"skill","path":"ember","name":"双窑传焰"},{"skill":"ultimate","path":"echo","name":"远雷三奏"}],
-      "xs043":[{"skill":"skill","path":"ember","name":"三叩燃煤"},{"skill":"ultimate","path":"nova","name":"熔壳收焰"}],
-      "xs044":[{"skill":"skill","path":"seal","name":"蜡壳封心"},{"skill":"ultimate","path":"echo","name":"碎跟再踏"}],
-      "xs045":[{"skill":"skill","path":"pierce","name":"等重透甲"},{"skill":"ultimate","path":"nova","name":"分锋归一"}],
-      "xs046":[{"skill":"skill","path":"ember","name":"旧火烙釉"},{"skill":"ultimate","path":"nova","name":"红雨聚裂"}],
-      "xs047":[{"skill":"skill","path":"echo","name":"先灯三步"},{"skill":"ultimate","path":"nova","name":"八束合光"}],
-      "xs048":[{"skill":"skill","path":"mirror","name":"铜波回震"},{"skill":"ultimate","path":"encore","name":"吞钟续鸣"}],
-      "xs049":[{"skill":"skill","path":"seal","name":"重压锁线"},{"skill":"ultimate","path":"nova","name":"收穹坠星"}],
-      "xs050":[{"skill":"skill","path":"hunt","name":"干刃逐伤"},{"skill":"ultimate","path":"seal","name":"地吞封泉"}],
-      "xs051":[{"skill":"skill","path":"puppet","name":"空席借影"},{"skill":"ultimate","path":"nova","name":"众影压台"}],
-      "xs052":[{"skill":"skill","path":"rewind","name":"凉火续命"},{"skill":"ultimate","path":"ember","name":"凤翼留炎"}],
-      "xs053":[{"skill":"skill","path":"mirror","name":"潜墙返浪"},{"skill":"ultimate","path":"pierce","name":"抱背穿潮"}],
-      "xs054":[{"skill":"skill","path":"nova","name":"弧风断梁"},{"skill":"ultimate","path":"pierce","name":"贯梁长弧"}],
-      "xs055":[{"skill":"skill","path":"ember","name":"锋尖电火"},{"skill":"ultimate","path":"pierce","name":"四更贯月"}],
-      "xs056":[{"skill":"skill","path":"puppet","name":"饼炉点兵"},{"skill":"ultimate","path":"echo","name":"两席夹击"}],
-      "xs057":[{"skill":"skill","path":"encore","name":"两声接唱"},{"skill":"ultimate","path":"seal","name":"铜羽缄兵"}],
-      "xs058":[{"skill":"skill","path":"ember","name":"燃脉传炬"},{"skill":"ultimate","path":"nova","name":"破障迎曦"}],
-      "xs059":[{"skill":"skill","path":"seal","name":"扣腕落幕"},{"skill":"ultimate","path":"hunt","name":"谢幕点名"}],
-      "xs060":[{"skill":"skill","path":"array","name":"平剪护列"},{"skill":"ultimate","path":"ember","name":"剪焰留星"}],
-      "xs061":[{"skill":"skill","path":"pierce","name":"肘穿重墙"},{"skill":"ultimate","path":"nova","name":"投峰镇岳"}],
-      "xs062":[{"skill":"skill","path":"hunt","name":"悬金索价"},{"skill":"skill","path":"seal","name":"扣钱收息"}],
-      "xs063":[{"skill":"skill","path":"pierce","name":"双环穿甲"},{"skill":"skill","path":"hunt","name":"环扣寻隙"}],
-      "xs064":[{"skill":"skill","path":"seal","name":"钉影缝足"},{"skill":"ultimate","path":"hunt","name":"牵线逐步"}],
-      "xs065":[{"skill":"skill","path":"nova","name":"披脊崩盾"},{"skill":"ultimate","path":"hunt","name":"追首定魁"}],
-      "xs066":[{"skill":"skill","path":"seal","name":"滚席断势"},{"skill":"ultimate","path":"pierce","name":"截拍破列"}],
-      "xs067":[{"skill":"skill","path":"nova","name":"递雷合闪"},{"skill":"ultimate","path":"hunt","name":"抱云锁雷"}],
-      "xs068":[{"skill":"skill","path":"seal","name":"败兴消怒"},{"skill":"ultimate","path":"nova","name":"满堂凝霜"}],
-      "xs069":[{"skill":"skill","path":"rewind","name":"解网还生"},{"skill":"ultimate","path":"garden","name":"远潮生莲"}],
-      "xs070":[{"skill":"skill","path":"garden","name":"梦解花开"},{"skill":"ultimate","path":"encore","name":"月下续弦"}],
-      "xs071":[{"skill":"skill","path":"nova","name":"错影重灯"},{"skill":"ultimate","path":"seal","name":"同席噤歌"}],
-      "xs072":[{"skill":"skill","path":"seal","name":"签石封喉"},{"skill":"ultimate","path":"puppet","name":"浮岩化卫"}],
-      "xs073":[{"skill":"skill","path":"pierce","name":"白肘穿壳"},{"skill":"ultimate","path":"seal","name":"哑石沉声"}],
-      "xs074":[{"skill":"skill","path":"ember","name":"踏霜引电"},{"skill":"ultimate","path":"echo","name":"再响惊雷"}],
-      "xs075":[{"skill":"skill","path":"hunt","name":"趾书定靶"},{"skill":"ultimate","path":"pierce","name":"折返贯线"}],
-      "xs076":[{"skill":"skill","path":"echo","name":"首嗅三巡"},{"skill":"ultimate","path":"nova","name":"封足合围"}],
-      "xs077":[{"skill":"skill","path":"seal","name":"双桩缚春"},{"skill":"ultimate","path":"hunt","name":"循血交枝"}],
-      "xs078":[{"skill":"skill","path":"puppet","name":"牵梦生魇"},{"skill":"ultimate","path":"nova","name":"群魇逐强"}],
-      "xs079":[{"skill":"skill","path":"echo","name":"交锋双响"},{"skill":"ultimate","path":"pierce","name":"追根破壁"}],
-      "xs080":[{"skill":"skill","path":"seal","name":"借身约印"},{"skill":"ultimate","path":"hunt","name":"转令追魂"}],
-      "xs081":[{"skill":"skill","path":"array","name":"同袍试岁"},{"skill":"ultimate","path":"encore","name":"熟手传招"}],
-      "xs082":[{"skill":"skill","path":"rewind","name":"卸痛返生"},{"skill":"ultimate","path":"mirror","name":"压球还痛"}],
-      "xs083":[{"skill":"skill","path":"puppet","name":"三证联机"},{"skill":"ultimate","path":"encore","name":"传拍轮奏"}],
-      "xs084":[{"skill":"skill","path":"seal","name":"过梁截电"},{"skill":"ultimate","path":"nova","name":"超载束雷"}],
-      "xs085":[{"skill":"skill","path":"hunt","name":"寸心定标"},{"skill":"ultimate","path":"pierce","name":"循裂透骨"}],
-      "xs086":[{"skill":"skill","path":"hunt","name":"量重定锤"},{"skill":"ultimate","path":"pierce","name":"还山崩拳"}],
-      "xs087":[{"skill":"skill","path":"seal","name":"摊掌镇山"},{"skill":"ultimate","path":"array","name":"尾音护席"}],
-      "xs088":[{"skill":"skill","path":"mirror","name":"走珠还浪"},{"skill":"skill","path":"array","name":"串珠连壁"}],
-      "xs089":[{"skill":"skill","path":"pierce","name":"晨斧开壳"},{"skill":"skill","path":"hunt","name":"斧纹指路"}],
-      "xs090":[{"skill":"skill","path":"pierce","name":"斜剪穿夜"},{"skill":"ultimate","path":"nova","name":"散爪归锋"}],
-      "xs091":[{"skill":"skill","path":"mirror","name":"雾帘还牙"},{"skill":"ultimate","path":"nova","name":"掀帘聚瘴"}],
-      "xs092":[{"skill":"skill","path":"echo","name":"试壳双敲"},{"skill":"ultimate","path":"pierce","name":"三响穿锅"}],
-      "xs093":[{"skill":"skill","path":"hunt","name":"涌齿逐腥"},{"skill":"ultimate","path":"pierce","name":"顺潮透浪"}],
-      "xs094":[{"skill":"skill","path":"echo","name":"六落追拍"},{"skill":"ultimate","path":"nova","name":"三门齐落"}],
-      "xs095":[{"skill":"skill","path":"mirror","name":"散瓷回刃"},{"skill":"ultimate","path":"ember","name":"空壳余爆"}],
-      "xs096":[{"skill":"skill","path":"hunt","name":"短步紧逼"},{"skill":"ultimate","path":"pierce","name":"直拳穿心"}],
-      "xs097":[{"skill":"skill","path":"hunt","name":"侧切邀拳"},{"skill":"skill","path":"pierce","name":"螺锋斜贯"}],
-      "xs098":[{"skill":"skill","path":"seal","name":"刃样锁锋"},{"skill":"ultimate","path":"pierce","name":"穿针入隙"}],
-      "xs099":[{"skill":"skill","path":"seal","name":"白索缚烟"},{"skill":"ultimate","path":"echo","name":"雾杖双叩"}],
-      "xs100":[{"skill":"skill","path":"puppet","name":"腹坊造兵"},{"skill":"ultimate","path":"nova","name":"拆仆聚力"}],
-      "xs101":[{"skill":"skill","path":"mirror","name":"蜡壁映烛"},{"skill":"ultimate","path":"seal","name":"夹烛封笼"}],
-      "xs102":[{"skill":"skill","path":"mirror","name":"换名还影"},{"skill":"ultimate","path":"pierce","name":"鹤踵凌波"}],
-      "xs103":[{"skill":"skill","path":"mirror","name":"裁身返刃"},{"skill":"ultimate","path":"nova","name":"百线同碎"}],
-      "xs104":[{"skill":"skill","path":"mirror","name":"逆丛反刺"},{"skill":"ultimate","path":"pierce","name":"穿隙破盾"}],
-      "xs105":[{"skill":"skill","path":"seal","name":"疑墨缄心"},{"skill":"ultimate","path":"hunt","name":"黛绿点将"}],
-      "xs106":[{"skill":"skill","path":"seal","name":"慢潮停光"},{"skill":"ultimate","path":"echo","name":"合拍叠浪"}],
-      "xs107":[{"skill":"skill","path":"garden","name":"洗尘润芽"},{"skill":"ultimate","path":"seal","name":"金滑卸力"}],
-      "xs108":[{"skill":"skill","path":"encore","name":"退门再进"},{"skill":"ultimate","path":"array","name":"双门并渡"}],
-      "xs109":[{"skill":"skill","path":"mirror","name":"狼爪还击"},{"skill":"ultimate","path":"hunt","name":"十趾逐血"}],
-      "xs110":[{"skill":"skill","path":"hunt","name":"袖底藏标"},{"skill":"ultimate","path":"pierce","name":"暗响穿帷"}],
-      "xs111":[{"skill":"skill","path":"garden","name":"补春缀枝"},{"skill":"ultimate","path":"puppet","name":"旧偶还魂"}],
-      "xs112":[{"skill":"skill","path":"ember","name":"赊潮燃血"},{"skill":"ultimate","path":"pierce","name":"卸潮决堤"}],
-      "xs113":[{"skill":"skill","path":"ember","name":"紫牙噬火"},{"skill":"ultimate","path":"seal","name":"空座禁声"}],
-      "xs114":[{"skill":"skill","path":"mirror","name":"扣节回锋"},{"skill":"ultimate","path":"pierce","name":"连旗破雾"}],
-      "xs115":[{"skill":"skill","path":"encore","name":"迷门递雪"},{"skill":"ultimate","path":"nova","name":"宿雪压檐"}],
-      "xs116":[{"skill":"skill","path":"nova","name":"毒影聚瘴"},{"skill":"ultimate","path":"mirror","name":"巨身回毒"}],
-      "xs117":[{"skill":"skill","path":"rewind","name":"调息回蛰"},{"skill":"ultimate","path":"encore","name":"借醒惊春"}],
-      "xs118":[{"skill":"skill","path":"mirror","name":"入堡代伤"},{"skill":"ultimate","path":"nova","name":"群窗齐发"}],
-      "xs119":[{"skill":"skill","path":"mirror","name":"双禾返灾"},{"skill":"ultimate","path":"hunt","name":"星签指剑"}],
-      "xs120":[{"skill":"skill","path":"seal","name":"骨弦断音"},{"skill":"ultimate","path":"echo","name":"声痕三叠"}],
-      "xs121":[{"skill":"skill","path":"nova","name":"拾铁聚锋"},{"skill":"ultimate","path":"pierce","name":"压芯贯阵"}],
-      "xs122":[{"skill":"skill","path":"hunt","name":"旋刃标血"},{"skill":"ultimate","path":"pierce","name":"深切入髓"}],
-      "xs123":[{"skill":"skill","path":"mirror","name":"糯壁回粘"},{"skill":"ultimate","path":"pierce","name":"压糕断席"}],
-      "xs124":[{"skill":"skill","path":"seal","name":"剪月封页"},{"skill":"ultimate","path":"hunt","name":"缺页追读"}],
-      "xs125":[{"skill":"skill","path":"mirror","name":"糖丝返缠"},{"skill":"ultimate","path":"seal","name":"甜牢锁息"}],
-      "xs126":[{"skill":"skill","path":"garden","name":"揭釉生花"},{"skill":"ultimate","path":"hunt","name":"返色蝶踪"}],
-      "xs127":[{"skill":"skill","path":"seal","name":"驰灯夺息"},{"skill":"ultimate","path":"ember","name":"焰龙遗火"}],
-      "xs128":[{"skill":"skill","path":"hunt","name":"斑鼓驱猎"},{"skill":"ultimate","path":"seal","name":"铜身曲锁"}],
-      "xs129":[{"skill":"skill","path":"mirror","name":"长牙还锋"},{"skill":"ultimate","path":"nova","name":"雪足崩阵"}],
-      "xs130":[{"skill":"skill","path":"array","name":"雪牙列关"},{"skill":"ultimate","path":"mirror","name":"镜山裂甲"}],
-      "xs131":[{"skill":"skill","path":"pierce","name":"轻锋开线"},{"skill":"ultimate","path":"hunt","name":"循线猎兽"}],
-      "xs132":[{"skill":"skill","path":"hunt","name":"月指引雷"},{"skill":"ultimate","path":"nova","name":"奔电合月"}],
-      "xs133":[{"skill":"skill","path":"encore","name":"并肩疾行"},{"skill":"ultimate","path":"rewind","name":"空席留人"}],
-      "xs134":[{"skill":"skill","path":"seal","name":"墨线缄口"},{"skill":"ultimate","path":"echo","name":"迟拍复响"}],
-      "xs135":[{"skill":"skill","path":"ember","name":"双灯押焰"},{"skill":"ultimate","path":"nova","name":"万烬一摘"}],
-      "xs136":[{"skill":"skill","path":"pierce","name":"隔岭穿雷"},{"skill":"ultimate","path":"ember","name":"叠衣藏焰"}],
-      "xs137":[{"skill":"skill","path":"nova","name":"逆梳雪崩"},{"skill":"ultimate","path":"seal","name":"三叠冰封"}],
-      "xs138":[{"skill":"skill","path":"array","name":"双座并障"},{"skill":"ultimate","path":"pierce","name":"拆席破拳"}],
-      "xs139":[{"skill":"skill","path":"mirror","name":"领拳还掌"},{"skill":"ultimate","path":"nova","name":"并门同震"}],
-      "xs140":[{"skill":"skill","path":"rewind","name":"双扣解厄"},{"skill":"ultimate","path":"mirror","name":"巨身挡关"}],
-      "xs141":[{"skill":"skill","path":"seal","name":"错手缚心"},{"skill":"ultimate","path":"nova","name":"白幕卷潮"}],
-      "xs142":[{"skill":"skill","path":"mirror","name":"顶舱折角"},{"skill":"ultimate","path":"nova","name":"卸重冲锋"}],
-      "xs143":[{"skill":"skill","path":"array","name":"试肘连襟"},{"skill":"ultimate","path":"encore","name":"交趟接衣"}],
-      "xs144":[{"skill":"skill","path":"array","name":"推扶对袖"},{"skill":"ultimate","path":"puppet","name":"起衣成蜕"}],
-      "xs145":[{"skill":"skill","path":"array","name":"双钉立岩"},{"skill":"ultimate","path":"mirror","name":"认伴同守"}],
-      "xs146":[{"skill":"skill","path":"array","name":"隔岩送叩"},{"skill":"ultimate","path":"encore","name":"远端答声"}],
-      "xs147":[{"skill":"skill","path":"seal","name":"梨斑护咒"},{"skill":"ultimate","path":"hunt","name":"换枝移斑"}],
-      "xs148":[{"skill":"skill","path":"hunt","name":"扶杯听响"},{"skill":"ultimate","path":"pierce","name":"收梢穿音"}],
-      "xs149":[{"skill":"skill","path":"hunt","name":"试墨留名"},{"skill":"ultimate","path":"seal","name":"换签转印"}],
-      "xs150":[{"skill":"skill","path":"array","name":"车口联轴"},{"skill":"ultimate","path":"encore","name":"旧轮再转"}],
-      "xs151":[{"skill":"skill","path":"array","name":"尾牌系钩"},{"skill":"ultimate","path":"encore","name":"铁舌交班"}],
-      "xs152":[{"skill":"skill","path":"garden","name":"旧件逢春"},{"skill":"ultimate","path":"encore","name":"借趟复工"}],
-      "xs153":[{"skill":"skill","path":"array","name":"靴钉成阵"},{"skill":"ultimate","path":"mirror","name":"岩沿回震"}],
-      "xs154":[{"skill":"skill","path":"hunt","name":"岔铃报位"},{"skill":"ultimate","path":"seal","name":"翻列锁途"}],
-      "xs155":[{"skill":"skill","path":"hunt","name":"直道双标"},{"skill":"ultimate","path":"seal","name":"两极相噬"}],
-      "xs156":[{"skill":"skill","path":"seal","name":"系梦惊心"},{"skill":"ultimate","path":"hunt","name":"早收夜影"}],
-      "xs157":[{"skill":"skill","path":"rewind","name":"空瓯纳痛"},{"skill":"ultimate","path":"nova","name":"压瓯倾痛"}],
-      "xs158":[{"skill":"skill","path":"hunt","name":"圈地候敌"},{"skill":"ultimate","path":"seal","name":"悬石沉咒"}],
-      "xs159":[{"skill":"skill","path":"array","name":"描窝固巢"},{"skill":"ultimate","path":"rewind","name":"旧巢留命"}],
-      "xs160":[{"skill":"skill","path":"seal","name":"候印蚀怒"},{"skill":"ultimate","path":"hunt","name":"揭印追凶"}],
-      "xs161":[{"skill":"skill","path":"hunt","name":"点青寻迹"},{"skill":"ultimate","path":"seal","name":"重斑锁脉"}],
-      "xs162":[{"skill":"skill","path":"hunt","name":"旧畦待客"},{"skill":"ultimate","path":"seal","name":"翻盆种咒"}],
-      "xs163":[{"skill":"skill","path":"hunt","name":"验火寻踪"},{"skill":"ultimate","path":"seal","name":"撮烬封炉"}],
-      "xs164":[{"skill":"skill","path":"garden","name":"留火温苗"},{"skill":"ultimate","path":"mirror","name":"披肩返焰"}],
-      "xs165":[{"skill":"skill","path":"hunt","name":"钩线寻伤"},{"skill":"ultimate","path":"seal","name":"红梭移劫"}],
-      "xs166":[{"skill":"skill","path":"hunt","name":"开口留痕"},{"skill":"ultimate","path":"echo","name":"旧伤续刀"}],
-      "xs167":[{"skill":"skill","path":"hunt","name":"釉样定壳"},{"skill":"ultimate","path":"seal","name":"三纹裂印"}],
-      "xs168":[{"skill":"skill","path":"seal","name":"楝斑入釉"},{"skill":"ultimate","path":"pierce","name":"抢纹开片"}],
-      "xs169":[{"skill":"skill","path":"hunt","name":"留声索迹"},{"skill":"ultimate","path":"encore","name":"借钉对唱"}],
-      "xs170":[{"skill":"skill","path":"seal","name":"押声蚀怒"},{"skill":"ultimate","path":"pierce","name":"消印穿声"}],
-      "xs171":[{"skill":"skill","path":"hunt","name":"双星照身"},{"skill":"ultimate","path":"seal","name":"牵线连殃"}],
-      "xs172":[{"skill":"skill","path":"seal","name":"活扣缚鳞"},{"skill":"ultimate","path":"hunt","name":"着红追线"}],
-      "xs173":[{"skill":"skill","path":"garden","name":"截线解忧"},{"skill":"ultimate","path":"array","name":"换线共担"}],
-      "xs174":[{"skill":"skill","path":"seal","name":"借目遮心"},{"skill":"ultimate","path":"mirror","name":"假面替身"}],
-      "xs175":[{"skill":"skill","path":"array","name":"立柜安座"},{"skill":"ultimate","path":"mirror","name":"迟账反清"}],
-      "xs176":[{"skill":"skill","path":"seal","name":"听落蓄怒"},{"skill":"ultimate","path":"encore","name":"开匣递手"}],
-      "xs177":[{"skill":"skill","path":"puppet","name":"旧台吐釉"},{"skill":"ultimate","path":"pierce","name":"釉珠穿岸"}],
-      "xs178":[{"skill":"skill","path":"hunt","name":"水皮留迹"},{"skill":"ultimate","path":"seal","name":"寒痕凝锁"}],
-      "xs179":[{"skill":"skill","path":"hunt","name":"摸霜认人"},{"skill":"ultimate","path":"seal","name":"忍手留冰"}],
-      "xs180":[{"skill":"skill","path":"mirror","name":"纸壁回光"},{"skill":"ultimate","path":"array","name":"对角移屏"}],
-      "xs181":[{"skill":"skill","path":"array","name":"借壁双栖"},{"skill":"ultimate","path":"mirror","name":"镜前换面"}],
-      "xs182":[{"skill":"skill","path":"puppet","name":"空架点睛"},{"skill":"ultimate","path":"mirror","name":"引目木替"}],
-      "xs183":[{"skill":"skill","path":"hunt","name":"梦脚寻踪"},{"skill":"ultimate","path":"seal","name":"更点封眠"}],
-      "xs184":[{"skill":"skill","path":"rewind","name":"回息凝珠"},{"skill":"ultimate","path":"mirror","name":"还瓯成盾"}],
-      "xs185":[{"skill":"skill","path":"array","name":"邻座相托"},{"skill":"ultimate","path":"rewind","name":"舍席留君"}],
-      "xs186":[{"skill":"skill","path":"array","name":"前坡立桩"},{"skill":"ultimate","path":"mirror","name":"短钉镇场"}],
-      "xs187":[{"skill":"skill","path":"array","name":"磁极相引"},{"skill":"ultimate","path":"hunt","name":"舍牵拆盾"}],
-      "xs188":[{"skill":"skill","path":"seal","name":"候令藏墨"},{"skill":"ultimate","path":"encore","name":"分单传怒"}],
-      "xs189":[{"skill":"skill","path":"hunt","name":"验红追血"},{"skill":"ultimate","path":"seal","name":"择时剪命"}],
-      "xs190":[{"skill":"skill","path":"hunt","name":"定听寻声"},{"skill":"ultimate","path":"pierce","name":"三声穿石"}],
-      "xs191":[{"skill":"skill","path":"array","name":"举牌护席"},{"skill":"ultimate","path":"mirror","name":"迟灯返照"}],
-      "xs192":[{"skill":"skill","path":"array","name":"旧簿联机"},{"skill":"ultimate","path":"encore","name":"拆机续班"}],
-      "xs193":[{"skill":"skill","path":"ember","name":"沿线埋电"},{"skill":"ultimate","path":"nova","name":"跨街聚雷"}],
-      "xs194":[{"skill":"skill","path":"array","name":"潮汐翻面"},{"skill":"ultimate","path":"garden","name":"钟鸣净港"}],
-      "xs195":[{"skill":"skill","path":"ember","name":"掌心血焰"},{"skill":"ultimate","path":"mirror","name":"还契偿血"}],
-      "xs196":[{"skill":"skill","path":"mirror","name":"棘墙回刺"},{"skill":"ultimate","path":"nova","name":"倒棘攒锋"}],
-      "xs197":[{"skill":"skill","path":"hunt","name":"背光留痕"},{"skill":"ultimate","path":"pierce","name":"收帆穿影"}],
-      "xs198":[{"skill":"skill","path":"hunt","name":"猎灯照靶"},{"skill":"ultimate","path":"array","name":"三角合围"}],
-      "xs199":[{"skill":"skill","path":"seal","name":"三更催咒"},{"skill":"ultimate","path":"hunt","name":"收签索命"}],
-      "xs200":[{"skill":"skill","path":"seal","name":"猜拍封声"},{"skill":"ultimate","path":"nova","name":"截尾合拍"}],
-      "xs201":[{"skill":"skill","path":"seal","name":"拓谱噤音"},{"skill":"skill","path":"encore","name":"借谱重奏"}],
-      "xs202":[{"skill":"skill","path":"garden","name":"叶灰药圃"},{"skill":"ultimate","path":"rewind","name":"开炉回春"}],
-      "xs203":[{"skill":"skill","path":"array","name":"漏刻联痕"},{"skill":"ultimate","path":"rewind","name":"留息返刻"}],
-      "xs204":[{"skill":"skill","path":"hunt","name":"中门探囊"},{"skill":"ultimate","path":"array","name":"贼鹊分珍"}],
-      "xs205":[{"skill":"skill","path":"mirror","name":"留锤护身"},{"skill":"ultimate","path":"pierce","name":"落梁贯盾"}],
-      "xs206":[{"skill":"skill","path":"encore","name":"四拍接鼓"},{"skill":"ultimate","path":"garden","name":"抬梁生春"}],
-      "xs207":[{"skill":"skill","path":"seal","name":"暗桩钉足"},{"skill":"skill","path":"hunt","name":"伏桩待猎"}],
-      "xs208":[{"skill":"skill","path":"array","name":"同枝连理"},{"skill":"ultimate","path":"garden","name":"剪藤繁花"}],
-      "xs209":[{"skill":"skill","path":"array","name":"三色列窑"},{"skill":"ultimate","path":"pierce","name":"合釉穿胎"}],
-      "xs210":[{"skill":"skill","path":"encore","name":"借明日怒"},{"skill":"ultimate","path":"garden","name":"清账回甘"}],
-      "xs211":[{"skill":"skill","path":"ember","name":"添压蓄火"},{"skill":"ultimate","path":"nova","name":"熔炉喷日"}],
-      "xs212":[{"skill":"skill","path":"garden","name":"守烛留薪"},{"skill":"ultimate","path":"rewind","name":"薪尽火传"}],
-      "xs213":[{"skill":"skill","path":"hunt","name":"抢港扬旗"},{"skill":"skill","path":"pierce","name":"先风破港"}],
-      "xs214":[{"skill":"skill","path":"mirror","name":"借镜还身"},{"skill":"skill","path":"array","name":"镜面连屏"}],
-      "xs215":[{"skill":"skill","path":"array","name":"左右分疆"},{"skill":"ultimate","path":"garden","name":"重门迎春"}],
-      "xs216":[{"skill":"skill","path":"seal","name":"疫笺催命"},{"skill":"ultimate","path":"nova","name":"截疫合围"}],
-      "xs217":[{"skill":"skill","path":"hunt","name":"首刀留印"},{"skill":"ultimate","path":"pierce","name":"接刀贯阵"}],
-      "xs218":[{"skill":"skill","path":"array","name":"三岗轮值"},{"skill":"skill","path":"encore","name":"换岗接力"}],
-      "xs219":[{"skill":"skill","path":"hunt","name":"首环照准"},{"skill":"ultimate","path":"pierce","name":"三星贯靶"}],
-      "xs220":[{"skill":"skill","path":"hunt","name":"押筹定靶"},{"skill":"skill","path":"encore","name":"赢筹再押"}],
-      "xs221":[{"skill":"skill","path":"seal","name":"请战锁敌"},{"skill":"ultimate","path":"pierce","name":"明锋破局"}],
-      "xs222":[{"skill":"skill","path":"garden","name":"孤灯养芯"},{"skill":"skill","path":"encore","name":"添油续盏"}],
-      "xs223":[{"skill":"skill","path":"mirror","name":"两面还光"},{"skill":"ultimate","path":"array","name":"双镜连辉"}],
-      "xs224":[{"skill":"skill","path":"pierce","name":"长尺穿云"},{"skill":"ultimate","path":"nova","name":"量尽云端"}],
-      "xs225":[{"skill":"skill","path":"hunt","name":"斩线索命"},{"skill":"ultimate","path":"pierce","name":"落铡断影"}],
-      "xs226":[{"skill":"skill","path":"array","name":"三盘同衡"},{"skill":"ultimate","path":"rewind","name":"扶低回生"}],
-      "xs227":[{"skill":"skill","path":"mirror","name":"满瓢返流"},{"skill":"ultimate","path":"garden","name":"分瓢润野"}],
-      "xs228":[{"skill":"skill","path":"echo","name":"回环四跳"},{"skill":"skill","path":"nova","name":"绕阵归心"}],
-      "xs229":[{"skill":"skill","path":"seal","name":"东西困风"},{"skill":"ultimate","path":"nova","name":"风口汇流"}],
-      "xs230":[{"skill":"skill","path":"array","name":"三路连光"},{"skill":"skill","path":"garden","name":"光环催花"}],
-      "xs231":[{"skill":"skill","path":"array","name":"两相轮转"},{"skill":"ultimate","path":"encore","name":"整甲再战"}],
-      "xs232":[{"skill":"skill","path":"seal","name":"汲泉夺息"},{"skill":"ultimate","path":"nova","name":"余泉汇池"}],
-      "xs233":[{"skill":"skill","path":"puppet","name":"列偶提线"},{"skill":"ultimate","path":"mirror","name":"收线还击"}],
-      "xs234":[{"skill":"skill","path":"array","name":"三桩列阵"},{"skill":"skill","path":"garden","name":"绿桩生荫"}],
-      "xs235":[{"skill":"skill","path":"array","name":"三字成章"},{"skill":"ultimate","path":"encore","name":"中句重吟"}],
-      "xs236":[{"skill":"skill","path":"array","name":"烟笼后街"},{"skill":"skill","path":"mirror","name":"雾里回灯"}],
-      "xs237":[{"skill":"skill","path":"seal","name":"磨盘困心"},{"skill":"ultimate","path":"hunt","name":"易肩追债"}],
-      "xs238":[{"skill":"skill","path":"seal","name":"反律蚀印"},{"skill":"ultimate","path":"nova","name":"众响同裁"}],
-      "xs239":[{"skill":"skill","path":"array","name":"双桨同渡"},{"skill":"ultimate","path":"encore","name":"三桨接潮"}],
-      "xs240":[{"skill":"skill","path":"seal","name":"迟更停漏"},{"skill":"skill","path":"hunt","name":"守更候敌"}],
-      "xs241":[{"skill":"skill","path":"array","name":"三列护带"},{"skill":"skill","path":"mirror","name":"承伤返线"}],
-      "xs242":[{"skill":"skill","path":"array","name":"昼夜交灯"},{"skill":"ultimate","path":"garden","name":"换班迎曦"}],
-      "xs243":[{"skill":"skill","path":"mirror","name":"双门回震"},{"skill":"ultimate","path":"rewind","name":"补隙续城"}],
-      "xs244":[{"skill":"skill","path":"hunt","name":"前弦定音"},{"skill":"ultimate","path":"nova","name":"三声共振"}],
-      "xs245":[{"skill":"skill","path":"encore","name":"点将争先"},{"skill":"skill","path":"array","name":"先登领阵"}],
-      "xs246":[{"skill":"skill","path":"rewind","name":"独奏余生"},{"skill":"ultimate","path":"garden","name":"间奏清歌"}],
-      "xs247":[{"skill":"skill","path":"array","name":"四职同值"},{"skill":"skill","path":"encore","name":"当班再点"}],
-      "xs248":[{"skill":"skill","path":"mirror","name":"同袍代刃"},{"skill":"ultimate","path":"array","name":"三列并肩"}],
-      "xs249":[{"skill":"skill","path":"array","name":"同调列旗"},{"skill":"ultimate","path":"encore","name":"换调续鸣"}],
-      "xs250":[{"skill":"skill","path":"array","name":"前后分弦"},{"skill":"ultimate","path":"garden","name":"交台清音"}],
-      "xs251":[{"skill":"skill","path":"encore","name":"换挡燃灯"},{"skill":"ultimate","path":"rewind","name":"末班留灯"}],
-      "xs252":[{"skill":"skill","path":"pierce","name":"终句贯幕"},{"skill":"ultimate","path":"nova","name":"三幕齐落"}],
-      "xs253":[{"skill":"skill","path":"garden","name":"晴伞净雨"},{"skill":"skill","path":"array","name":"一伞同晴"}],
-      "xs254":[{"skill":"skill","path":"hunt","name":"揭帐点名"},{"skill":"ultimate","path":"nova","name":"同列清账"}],
-      "xs255":[{"skill":"skill","path":"seal","name":"止甘断泉"},{"skill":"ultimate","path":"nova","name":"截流收甘"}],
-      "xs256":[{"skill":"skill","path":"pierce","name":"拔闩穿门"},{"skill":"skill","path":"hunt","name":"破嘲引路"}],
-      "xs257":[{"skill":"skill","path":"seal","name":"虚盒反噬"},{"skill":"skill","path":"mirror","name":"空匣藏锋"}],
-      "xs258":[{"skill":"skill","path":"rewind","name":"回营留签"},{"skill":"ultimate","path":"array","name":"开道接班"}],
-      "xs259":[{"skill":"skill","path":"seal","name":"封格画牢"},{"skill":"ultimate","path":"hunt","name":"压界追缉"}],
-      "xs260":[{"skill":"skill","path":"hunt","name":"倒钩牵猎"},{"skill":"ultimate","path":"seal","name":"回索锁足"}],
-      "xs261":[{"skill":"skill","path":"mirror","name":"引信藏盾"},{"skill":"ultimate","path":"ember","name":"泄压留烬"}],
-      "xs262":[{"skill":"skill","path":"garden","name":"巡阵生春"},{"skill":"skill","path":"array","name":"换阵联盾"}],
-      "xs263":[{"skill":"skill","path":"ember","name":"冰桥渡电"},{"skill":"ultimate","path":"nova","name":"两岸合雷"}],
-      "xs264":[{"skill":"skill","path":"rewind","name":"刺尾回生"},{"skill":"skill","path":"garden","name":"双棘开花"}],
-      "xs265":[{"skill":"skill","path":"hunt","name":"雾灯标猎"},{"skill":"ultimate","path":"pierce","name":"追帆破雾"}],
-      "xs266":[{"skill":"skill","path":"array","name":"听丝共担"},{"skill":"ultimate","path":"pierce","name":"三响穿弦"}],
-      "xs267":[{"skill":"skill","path":"garden","name":"解方净枝"},{"skill":"skill","path":"seal","name":"守方封疫"}],
-      "xs268":[{"skill":"skill","path":"hunt","name":"磁钉引锤"},{"skill":"skill","path":"array","name":"锤钉双极"}],
-      "xs269":[{"skill":"skill","path":"puppet","name":"借影镜偶"},{"skill":"ultimate","path":"garden","name":"撤灯净面"}],
-      "xs270":[{"skill":"skill","path":"array","name":"静钉换阵"},{"skill":"skill","path":"encore","name":"双动接步"}],
-      "xs271":[{"skill":"skill","path":"array","name":"两程并轨"},{"skill":"ultimate","path":"garden","name":"交班送春"}]
+      "c01": [
+        {
+          "skill": "skill",
+          "path": "nova",
+          "name": "万焰归灯"
+        },
+        {
+          "skill": "skill",
+          "path": "ember",
+          "name": "舞火传薪"
+        }
+      ],
+      "c02": [
+        {
+          "skill": "skill",
+          "path": "garden",
+          "name": "金穗满畦"
+        },
+        {
+          "skill": "skill",
+          "path": "encore",
+          "name": "再熟一季"
+        }
+      ],
+      "c03": [
+        {
+          "skill": "skill",
+          "path": "array",
+          "name": "藏金航线"
+        },
+        {
+          "skill": "skill",
+          "path": "encore",
+          "name": "藏宝图续页"
+        }
+      ],
+      "c04": [
+        {
+          "skill": "skill",
+          "path": "pierce",
+          "name": "龙牙贯日"
+        },
+        {
+          "skill": "skill",
+          "path": "ember",
+          "name": "葬龙余焰"
+        }
+      ],
+      "c05": [
+        {
+          "skill": "skill",
+          "path": "seal",
+          "name": "冬语噤声"
+        },
+        {
+          "skill": "skill",
+          "path": "nova",
+          "name": "千霜归寂"
+        }
+      ],
+      "c06": [
+        {
+          "skill": "skill",
+          "path": "pierce",
+          "name": "一矢穿云"
+        },
+        {
+          "skill": "skill",
+          "path": "hunt",
+          "name": "鸣镝引羽"
+        }
+      ],
+      "c07": [
+        {
+          "skill": "skill",
+          "path": "mirror",
+          "name": "星垒返照"
+        },
+        {
+          "skill": "skill",
+          "path": "array",
+          "name": "群星连座"
+        }
+      ],
+      "c08": [
+        {
+          "skill": "skill",
+          "path": "mirror",
+          "name": "落樱还刃"
+        },
+        {
+          "skill": "skill",
+          "path": "array",
+          "name": "并蒂樱城"
+        }
+      ],
+      "c09": [
+        {
+          "skill": "skill",
+          "path": "rewind",
+          "name": "逆拨生时"
+        },
+        {
+          "skill": "skill",
+          "path": "encore",
+          "name": "秒针再响"
+        }
+      ],
+      "c10": [
+        {
+          "skill": "skill",
+          "path": "hunt",
+          "name": "绯痕索敌"
+        },
+        {
+          "skill": "skill",
+          "path": "pierce",
+          "name": "一闪裂甲"
+        }
+      ],
+      "c11": [
+        {
+          "skill": "skill",
+          "path": "echo",
+          "name": "焰刃叠影"
+        },
+        {
+          "skill": "skill",
+          "path": "ember",
+          "name": "双锋留火"
+        }
+      ],
+      "c12": [
+        {
+          "skill": "skill",
+          "path": "garden",
+          "name": "花束成圃"
+        },
+        {
+          "skill": "skill",
+          "path": "rewind",
+          "name": "枯苞重绽"
+        }
+      ],
+      "c13": [
+        {
+          "skill": "skill",
+          "path": "garden",
+          "name": "圣泉润枝"
+        },
+        {
+          "skill": "skill",
+          "path": "rewind",
+          "name": "祷声唤魂"
+        }
+      ],
+      "c14": [
+        {
+          "skill": "skill",
+          "path": "seal",
+          "name": "锁心禁咒"
+        },
+        {
+          "skill": "skill",
+          "path": "hunt",
+          "name": "循链追缉"
+        }
+      ],
+      "c15": [
+        {
+          "skill": "skill",
+          "path": "nova",
+          "name": "千灯映月"
+        },
+        {
+          "skill": "skill",
+          "path": "seal",
+          "name": "胧月缄灯"
+        }
+      ],
+      "c16": [
+        {
+          "skill": "skill",
+          "path": "array",
+          "name": "星线织阵"
+        },
+        {
+          "skill": "skill",
+          "path": "mirror",
+          "name": "梦幕回光"
+        }
+      ],
+      "c17": [
+        {
+          "skill": "skill",
+          "path": "rewind",
+          "name": "潮引归舟"
+        },
+        {
+          "skill": "skill",
+          "path": "mirror",
+          "name": "回澜护港"
+        }
+      ],
+      "c18": [
+        {
+          "skill": "skill",
+          "path": "array",
+          "name": "四方连印"
+        },
+        {
+          "skill": "skill",
+          "path": "mirror",
+          "name": "朱印反书"
+        }
+      ],
+      "c19": [
+        {
+          "skill": "skill",
+          "path": "echo",
+          "name": "燕返双飞"
+        },
+        {
+          "skill": "skill",
+          "path": "pierce",
+          "name": "穿林逐岚"
+        }
+      ],
+      "c20": [
+        {
+          "skill": "skill",
+          "path": "encore",
+          "name": "风铃返场"
+        },
+        {
+          "skill": "skill",
+          "path": "garden",
+          "name": "旅歌催芽"
+        }
+      ],
+      "c21": [
+        {
+          "skill": "skill",
+          "path": "garden",
+          "name": "晴叶抽新"
+        },
+        {
+          "skill": "skill",
+          "path": "encore",
+          "name": "调剂续杯"
+        }
+      ],
+      "c22": [
+        {
+          "skill": "skill",
+          "path": "mirror",
+          "name": "果壳回弹"
+        },
+        {
+          "skill": "skill",
+          "path": "array",
+          "name": "榛林列堡"
+        }
+      ],
+      "c23": [
+        {
+          "skill": "skill",
+          "path": "echo",
+          "name": "双萤接影"
+        },
+        {
+          "skill": "skill",
+          "path": "hunt",
+          "name": "夜光寻迹"
+        }
+      ],
+      "c24": [
+        {
+          "skill": "skill",
+          "path": "mirror",
+          "name": "听雨还潮"
+        },
+        {
+          "skill": "skill",
+          "path": "array",
+          "name": "连檐雨垒"
+        }
+      ],
+      "c25": [
+        {
+          "skill": "skill",
+          "path": "seal",
+          "name": "幽兰封息"
+        },
+        {
+          "skill": "skill",
+          "path": "hunt",
+          "name": "循香蚀骨"
+        }
+      ],
+      "c26": [
+        {
+          "skill": "skill",
+          "path": "encore",
+          "name": "铃歌复拍"
+        },
+        {
+          "skill": "skill",
+          "path": "garden",
+          "name": "踏歌生花"
+        }
+      ],
+      "c27": [
+        {
+          "skill": "skill",
+          "path": "pierce",
+          "name": "破晓贯霄"
+        },
+        {
+          "skill": "skill",
+          "path": "hunt",
+          "name": "雪翎追光"
+        }
+      ],
+      "c28": [
+        {
+          "skill": "skill",
+          "path": "rewind",
+          "name": "沧海招魂"
+        },
+        {
+          "skill": "skill",
+          "path": "mirror",
+          "name": "潮镜镇海"
+        }
+      ],
+      "xs029": [
+        {
+          "skill": "skill",
+          "path": "echo",
+          "name": "回槌叠鼓"
+        },
+        {
+          "skill": "ultimate",
+          "path": "nova",
+          "name": "五环震心"
+        }
+      ],
+      "xs030": [
+        {
+          "skill": "skill",
+          "path": "hunt",
+          "name": "冷釉寻隙"
+        },
+        {
+          "skill": "ultimate",
+          "path": "echo",
+          "name": "九影剥釉"
+        }
+      ],
+      "xs031": [
+        {
+          "skill": "skill",
+          "path": "nova",
+          "name": "杖云聚电"
+        },
+        {
+          "skill": "ultimate",
+          "path": "echo",
+          "name": "循迹复雷"
+        }
+      ],
+      "xs032": [
+        {
+          "skill": "skill",
+          "path": "hunt",
+          "name": "噬草留踪"
+        },
+        {
+          "skill": "ultimate",
+          "path": "seal",
+          "name": "拔响封式"
+        }
+      ],
+      "xs033": [
+        {
+          "skill": "skill",
+          "path": "ember",
+          "name": "窑火随踵"
+        },
+        {
+          "skill": "ultimate",
+          "path": "echo",
+          "name": "四拍连踏"
+        }
+      ],
+      "xs034": [
+        {
+          "skill": "skill",
+          "path": "seal",
+          "name": "十指扣脉"
+        },
+        {
+          "skill": "ultimate",
+          "path": "pierce",
+          "name": "百腕穿心"
+        }
+      ],
+      "xs035": [
+        {
+          "skill": "skill",
+          "path": "pierce",
+          "name": "一拳透襟"
+        },
+        {
+          "skill": "ultimate",
+          "path": "nova",
+          "name": "三腔聚风"
+        }
+      ],
+      "xs036": [
+        {
+          "skill": "skill",
+          "path": "seal",
+          "name": "寒弓噤弦"
+        },
+        {
+          "skill": "ultimate",
+          "path": "nova",
+          "name": "琉璃碎息"
+        }
+      ],
+      "xs037": [
+        {
+          "skill": "skill",
+          "path": "nova",
+          "name": "湿甲汇流"
+        },
+        {
+          "skill": "ultimate",
+          "path": "pierce",
+          "name": "横潮穿岸"
+        }
+      ],
+      "xs038": [
+        {
+          "skill": "skill",
+          "path": "seal",
+          "name": "截声夺势"
+        },
+        {
+          "skill": "ultimate",
+          "path": "nova",
+          "name": "千叩同震"
+        }
+      ],
+      "xs039": [
+        {
+          "skill": "skill",
+          "path": "array",
+          "name": "亮榫易位"
+        },
+        {
+          "skill": "ultimate",
+          "path": "pierce",
+          "name": "三榫穿弦"
+        }
+      ],
+      "xs040": [
+        {
+          "skill": "skill",
+          "path": "seal",
+          "name": "暗井缚影"
+        },
+        {
+          "skill": "ultimate",
+          "path": "nova",
+          "name": "裂墙溃潮"
+        }
+      ],
+      "xs041": [
+        {
+          "skill": "skill",
+          "path": "nova",
+          "name": "海震摧骨"
+        },
+        {
+          "skill": "ultimate",
+          "path": "hunt",
+          "name": "断舷递响"
+        }
+      ],
+      "xs042": [
+        {
+          "skill": "skill",
+          "path": "ember",
+          "name": "双窑传焰"
+        },
+        {
+          "skill": "ultimate",
+          "path": "echo",
+          "name": "远雷三奏"
+        }
+      ],
+      "xs043": [
+        {
+          "skill": "skill",
+          "path": "ember",
+          "name": "三叩燃煤"
+        },
+        {
+          "skill": "ultimate",
+          "path": "nova",
+          "name": "熔壳收焰"
+        }
+      ],
+      "xs044": [
+        {
+          "skill": "skill",
+          "path": "seal",
+          "name": "蜡壳封心"
+        },
+        {
+          "skill": "ultimate",
+          "path": "echo",
+          "name": "碎跟再踏"
+        }
+      ],
+      "xs045": [
+        {
+          "skill": "skill",
+          "path": "pierce",
+          "name": "等重透甲"
+        },
+        {
+          "skill": "ultimate",
+          "path": "nova",
+          "name": "分锋归一"
+        }
+      ],
+      "xs046": [
+        {
+          "skill": "skill",
+          "path": "ember",
+          "name": "旧火烙釉"
+        },
+        {
+          "skill": "ultimate",
+          "path": "nova",
+          "name": "红雨聚裂"
+        }
+      ],
+      "xs047": [
+        {
+          "skill": "skill",
+          "path": "echo",
+          "name": "先灯三步"
+        },
+        {
+          "skill": "ultimate",
+          "path": "nova",
+          "name": "八束合光"
+        }
+      ],
+      "xs048": [
+        {
+          "skill": "skill",
+          "path": "mirror",
+          "name": "铜波回震"
+        },
+        {
+          "skill": "ultimate",
+          "path": "encore",
+          "name": "吞钟续鸣"
+        }
+      ],
+      "xs049": [
+        {
+          "skill": "skill",
+          "path": "seal",
+          "name": "重压锁线"
+        },
+        {
+          "skill": "ultimate",
+          "path": "nova",
+          "name": "收穹坠星"
+        }
+      ],
+      "xs050": [
+        {
+          "skill": "skill",
+          "path": "hunt",
+          "name": "干刃逐伤"
+        },
+        {
+          "skill": "ultimate",
+          "path": "seal",
+          "name": "地吞封泉"
+        }
+      ],
+      "xs051": [
+        {
+          "skill": "skill",
+          "path": "puppet",
+          "name": "空席借影"
+        },
+        {
+          "skill": "ultimate",
+          "path": "nova",
+          "name": "众影压台"
+        }
+      ],
+      "xs052": [
+        {
+          "skill": "skill",
+          "path": "rewind",
+          "name": "凉火续命"
+        },
+        {
+          "skill": "ultimate",
+          "path": "ember",
+          "name": "凤翼留炎"
+        }
+      ],
+      "xs053": [
+        {
+          "skill": "skill",
+          "path": "mirror",
+          "name": "潜墙返浪"
+        },
+        {
+          "skill": "ultimate",
+          "path": "pierce",
+          "name": "抱背穿潮"
+        }
+      ],
+      "xs054": [
+        {
+          "skill": "skill",
+          "path": "nova",
+          "name": "弧风断梁"
+        },
+        {
+          "skill": "ultimate",
+          "path": "pierce",
+          "name": "贯梁长弧"
+        }
+      ],
+      "xs055": [
+        {
+          "skill": "skill",
+          "path": "ember",
+          "name": "锋尖电火"
+        },
+        {
+          "skill": "ultimate",
+          "path": "pierce",
+          "name": "四更贯月"
+        }
+      ],
+      "xs056": [
+        {
+          "skill": "skill",
+          "path": "puppet",
+          "name": "饼炉点兵"
+        },
+        {
+          "skill": "ultimate",
+          "path": "echo",
+          "name": "两席夹击"
+        }
+      ],
+      "xs057": [
+        {
+          "skill": "skill",
+          "path": "encore",
+          "name": "两声接唱"
+        },
+        {
+          "skill": "ultimate",
+          "path": "seal",
+          "name": "铜羽缄兵"
+        }
+      ],
+      "xs058": [
+        {
+          "skill": "skill",
+          "path": "ember",
+          "name": "燃脉传炬"
+        },
+        {
+          "skill": "ultimate",
+          "path": "nova",
+          "name": "破障迎曦"
+        }
+      ],
+      "xs059": [
+        {
+          "skill": "skill",
+          "path": "seal",
+          "name": "扣腕落幕"
+        },
+        {
+          "skill": "ultimate",
+          "path": "hunt",
+          "name": "谢幕点名"
+        }
+      ],
+      "xs060": [
+        {
+          "skill": "skill",
+          "path": "array",
+          "name": "平剪护列"
+        },
+        {
+          "skill": "ultimate",
+          "path": "ember",
+          "name": "剪焰留星"
+        }
+      ],
+      "xs061": [
+        {
+          "skill": "skill",
+          "path": "pierce",
+          "name": "肘穿重墙"
+        },
+        {
+          "skill": "ultimate",
+          "path": "nova",
+          "name": "投峰镇岳"
+        }
+      ],
+      "xs062": [
+        {
+          "skill": "skill",
+          "path": "hunt",
+          "name": "悬金索价"
+        },
+        {
+          "skill": "skill",
+          "path": "seal",
+          "name": "扣钱收息"
+        }
+      ],
+      "xs063": [
+        {
+          "skill": "skill",
+          "path": "pierce",
+          "name": "双环穿甲"
+        },
+        {
+          "skill": "skill",
+          "path": "hunt",
+          "name": "环扣寻隙"
+        }
+      ],
+      "xs064": [
+        {
+          "skill": "skill",
+          "path": "seal",
+          "name": "钉影缝足"
+        },
+        {
+          "skill": "ultimate",
+          "path": "hunt",
+          "name": "牵线逐步"
+        }
+      ],
+      "xs065": [
+        {
+          "skill": "skill",
+          "path": "nova",
+          "name": "披脊崩盾"
+        },
+        {
+          "skill": "ultimate",
+          "path": "hunt",
+          "name": "追首定魁"
+        }
+      ],
+      "xs066": [
+        {
+          "skill": "skill",
+          "path": "seal",
+          "name": "滚席断势"
+        },
+        {
+          "skill": "ultimate",
+          "path": "pierce",
+          "name": "截拍破列"
+        }
+      ],
+      "xs067": [
+        {
+          "skill": "skill",
+          "path": "nova",
+          "name": "递雷合闪"
+        },
+        {
+          "skill": "ultimate",
+          "path": "hunt",
+          "name": "抱云锁雷"
+        }
+      ],
+      "xs068": [
+        {
+          "skill": "skill",
+          "path": "seal",
+          "name": "败兴消怒"
+        },
+        {
+          "skill": "ultimate",
+          "path": "nova",
+          "name": "满堂凝霜"
+        }
+      ],
+      "xs069": [
+        {
+          "skill": "skill",
+          "path": "rewind",
+          "name": "解网还生"
+        },
+        {
+          "skill": "ultimate",
+          "path": "garden",
+          "name": "远潮生莲"
+        }
+      ],
+      "xs070": [
+        {
+          "skill": "skill",
+          "path": "garden",
+          "name": "梦解花开"
+        },
+        {
+          "skill": "ultimate",
+          "path": "encore",
+          "name": "月下续弦"
+        }
+      ],
+      "xs071": [
+        {
+          "skill": "skill",
+          "path": "nova",
+          "name": "错影重灯"
+        },
+        {
+          "skill": "ultimate",
+          "path": "seal",
+          "name": "同席噤歌"
+        }
+      ],
+      "xs072": [
+        {
+          "skill": "skill",
+          "path": "seal",
+          "name": "签石封喉"
+        },
+        {
+          "skill": "ultimate",
+          "path": "puppet",
+          "name": "浮岩化卫"
+        }
+      ],
+      "xs073": [
+        {
+          "skill": "skill",
+          "path": "pierce",
+          "name": "白肘穿壳"
+        },
+        {
+          "skill": "ultimate",
+          "path": "seal",
+          "name": "哑石沉声"
+        }
+      ],
+      "xs074": [
+        {
+          "skill": "skill",
+          "path": "ember",
+          "name": "踏霜引电"
+        },
+        {
+          "skill": "ultimate",
+          "path": "echo",
+          "name": "再响惊雷"
+        }
+      ],
+      "xs075": [
+        {
+          "skill": "skill",
+          "path": "hunt",
+          "name": "趾书定靶"
+        },
+        {
+          "skill": "ultimate",
+          "path": "pierce",
+          "name": "折返贯线"
+        }
+      ],
+      "xs076": [
+        {
+          "skill": "skill",
+          "path": "echo",
+          "name": "首嗅三巡"
+        },
+        {
+          "skill": "ultimate",
+          "path": "nova",
+          "name": "封足合围"
+        }
+      ],
+      "xs077": [
+        {
+          "skill": "skill",
+          "path": "seal",
+          "name": "双桩缚春"
+        },
+        {
+          "skill": "ultimate",
+          "path": "hunt",
+          "name": "循血交枝"
+        }
+      ],
+      "xs078": [
+        {
+          "skill": "skill",
+          "path": "puppet",
+          "name": "牵梦生魇"
+        },
+        {
+          "skill": "ultimate",
+          "path": "nova",
+          "name": "群魇逐强"
+        }
+      ],
+      "xs079": [
+        {
+          "skill": "skill",
+          "path": "echo",
+          "name": "交锋双响"
+        },
+        {
+          "skill": "ultimate",
+          "path": "pierce",
+          "name": "追根破壁"
+        }
+      ],
+      "xs080": [
+        {
+          "skill": "skill",
+          "path": "seal",
+          "name": "借身约印"
+        },
+        {
+          "skill": "ultimate",
+          "path": "hunt",
+          "name": "转令追魂"
+        }
+      ],
+      "xs081": [
+        {
+          "skill": "skill",
+          "path": "array",
+          "name": "同袍试岁"
+        },
+        {
+          "skill": "ultimate",
+          "path": "encore",
+          "name": "熟手传招"
+        }
+      ],
+      "xs082": [
+        {
+          "skill": "skill",
+          "path": "rewind",
+          "name": "卸痛返生"
+        },
+        {
+          "skill": "ultimate",
+          "path": "mirror",
+          "name": "压球还痛"
+        }
+      ],
+      "xs083": [
+        {
+          "skill": "skill",
+          "path": "puppet",
+          "name": "三证联机"
+        },
+        {
+          "skill": "ultimate",
+          "path": "encore",
+          "name": "传拍轮奏"
+        }
+      ],
+      "xs084": [
+        {
+          "skill": "skill",
+          "path": "seal",
+          "name": "过梁截电"
+        },
+        {
+          "skill": "ultimate",
+          "path": "nova",
+          "name": "超载束雷"
+        }
+      ],
+      "xs085": [
+        {
+          "skill": "skill",
+          "path": "hunt",
+          "name": "寸心定标"
+        },
+        {
+          "skill": "ultimate",
+          "path": "pierce",
+          "name": "循裂透骨"
+        }
+      ],
+      "xs086": [
+        {
+          "skill": "skill",
+          "path": "hunt",
+          "name": "量重定锤"
+        },
+        {
+          "skill": "ultimate",
+          "path": "pierce",
+          "name": "还山崩拳"
+        }
+      ],
+      "xs087": [
+        {
+          "skill": "skill",
+          "path": "seal",
+          "name": "摊掌镇山"
+        },
+        {
+          "skill": "ultimate",
+          "path": "array",
+          "name": "尾音护席"
+        }
+      ],
+      "xs088": [
+        {
+          "skill": "skill",
+          "path": "mirror",
+          "name": "走珠还浪"
+        },
+        {
+          "skill": "skill",
+          "path": "array",
+          "name": "串珠连壁"
+        }
+      ],
+      "xs089": [
+        {
+          "skill": "skill",
+          "path": "pierce",
+          "name": "晨斧开壳"
+        },
+        {
+          "skill": "skill",
+          "path": "hunt",
+          "name": "斧纹指路"
+        }
+      ],
+      "xs090": [
+        {
+          "skill": "skill",
+          "path": "pierce",
+          "name": "斜剪穿夜"
+        },
+        {
+          "skill": "ultimate",
+          "path": "nova",
+          "name": "散爪归锋"
+        }
+      ],
+      "xs091": [
+        {
+          "skill": "skill",
+          "path": "mirror",
+          "name": "雾帘还牙"
+        },
+        {
+          "skill": "ultimate",
+          "path": "nova",
+          "name": "掀帘聚瘴"
+        }
+      ],
+      "xs092": [
+        {
+          "skill": "skill",
+          "path": "echo",
+          "name": "试壳双敲"
+        },
+        {
+          "skill": "ultimate",
+          "path": "pierce",
+          "name": "三响穿锅"
+        }
+      ],
+      "xs093": [
+        {
+          "skill": "skill",
+          "path": "hunt",
+          "name": "涌齿逐腥"
+        },
+        {
+          "skill": "ultimate",
+          "path": "pierce",
+          "name": "顺潮透浪"
+        }
+      ],
+      "xs094": [
+        {
+          "skill": "skill",
+          "path": "echo",
+          "name": "六落追拍"
+        },
+        {
+          "skill": "ultimate",
+          "path": "nova",
+          "name": "三门齐落"
+        }
+      ],
+      "xs095": [
+        {
+          "skill": "skill",
+          "path": "mirror",
+          "name": "散瓷回刃"
+        },
+        {
+          "skill": "ultimate",
+          "path": "ember",
+          "name": "空壳余爆"
+        }
+      ],
+      "xs096": [
+        {
+          "skill": "skill",
+          "path": "hunt",
+          "name": "短步紧逼"
+        },
+        {
+          "skill": "ultimate",
+          "path": "pierce",
+          "name": "直拳穿心"
+        }
+      ],
+      "xs097": [
+        {
+          "skill": "skill",
+          "path": "hunt",
+          "name": "侧切邀拳"
+        },
+        {
+          "skill": "skill",
+          "path": "pierce",
+          "name": "螺锋斜贯"
+        }
+      ],
+      "xs098": [
+        {
+          "skill": "skill",
+          "path": "seal",
+          "name": "刃样锁锋"
+        },
+        {
+          "skill": "ultimate",
+          "path": "pierce",
+          "name": "穿针入隙"
+        }
+      ],
+      "xs099": [
+        {
+          "skill": "skill",
+          "path": "seal",
+          "name": "白索缚烟"
+        },
+        {
+          "skill": "ultimate",
+          "path": "echo",
+          "name": "雾杖双叩"
+        }
+      ],
+      "xs100": [
+        {
+          "skill": "skill",
+          "path": "puppet",
+          "name": "腹坊造兵"
+        },
+        {
+          "skill": "ultimate",
+          "path": "nova",
+          "name": "拆仆聚力"
+        }
+      ],
+      "xs101": [
+        {
+          "skill": "skill",
+          "path": "mirror",
+          "name": "蜡壁映烛"
+        },
+        {
+          "skill": "ultimate",
+          "path": "seal",
+          "name": "夹烛封笼"
+        }
+      ],
+      "xs102": [
+        {
+          "skill": "skill",
+          "path": "mirror",
+          "name": "换名还影"
+        },
+        {
+          "skill": "ultimate",
+          "path": "pierce",
+          "name": "鹤踵凌波"
+        }
+      ],
+      "xs103": [
+        {
+          "skill": "skill",
+          "path": "mirror",
+          "name": "裁身返刃"
+        },
+        {
+          "skill": "ultimate",
+          "path": "nova",
+          "name": "百线同碎"
+        }
+      ],
+      "xs104": [
+        {
+          "skill": "skill",
+          "path": "mirror",
+          "name": "逆丛反刺"
+        },
+        {
+          "skill": "ultimate",
+          "path": "pierce",
+          "name": "穿隙破盾"
+        }
+      ],
+      "xs105": [
+        {
+          "skill": "skill",
+          "path": "seal",
+          "name": "疑墨缄心"
+        },
+        {
+          "skill": "ultimate",
+          "path": "hunt",
+          "name": "黛绿点将"
+        }
+      ],
+      "xs106": [
+        {
+          "skill": "skill",
+          "path": "seal",
+          "name": "慢潮停光"
+        },
+        {
+          "skill": "ultimate",
+          "path": "echo",
+          "name": "合拍叠浪"
+        }
+      ],
+      "xs107": [
+        {
+          "skill": "skill",
+          "path": "garden",
+          "name": "洗尘润芽"
+        },
+        {
+          "skill": "ultimate",
+          "path": "seal",
+          "name": "金滑卸力"
+        }
+      ],
+      "xs108": [
+        {
+          "skill": "skill",
+          "path": "encore",
+          "name": "退门再进"
+        },
+        {
+          "skill": "ultimate",
+          "path": "array",
+          "name": "双门并渡"
+        }
+      ],
+      "xs109": [
+        {
+          "skill": "skill",
+          "path": "mirror",
+          "name": "狼爪还击"
+        },
+        {
+          "skill": "ultimate",
+          "path": "hunt",
+          "name": "十趾逐血"
+        }
+      ],
+      "xs110": [
+        {
+          "skill": "skill",
+          "path": "hunt",
+          "name": "袖底藏标"
+        },
+        {
+          "skill": "ultimate",
+          "path": "pierce",
+          "name": "暗响穿帷"
+        }
+      ],
+      "xs111": [
+        {
+          "skill": "skill",
+          "path": "garden",
+          "name": "补春缀枝"
+        },
+        {
+          "skill": "ultimate",
+          "path": "puppet",
+          "name": "旧偶还魂"
+        }
+      ],
+      "xs112": [
+        {
+          "skill": "skill",
+          "path": "ember",
+          "name": "赊潮燃血"
+        },
+        {
+          "skill": "ultimate",
+          "path": "pierce",
+          "name": "卸潮决堤"
+        }
+      ],
+      "xs113": [
+        {
+          "skill": "skill",
+          "path": "ember",
+          "name": "紫牙噬火"
+        },
+        {
+          "skill": "ultimate",
+          "path": "seal",
+          "name": "空座禁声"
+        }
+      ],
+      "xs114": [
+        {
+          "skill": "skill",
+          "path": "mirror",
+          "name": "扣节回锋"
+        },
+        {
+          "skill": "ultimate",
+          "path": "pierce",
+          "name": "连旗破雾"
+        }
+      ],
+      "xs115": [
+        {
+          "skill": "skill",
+          "path": "encore",
+          "name": "迷门递雪"
+        },
+        {
+          "skill": "ultimate",
+          "path": "nova",
+          "name": "宿雪压檐"
+        }
+      ],
+      "xs116": [
+        {
+          "skill": "skill",
+          "path": "nova",
+          "name": "毒影聚瘴"
+        },
+        {
+          "skill": "ultimate",
+          "path": "mirror",
+          "name": "巨身回毒"
+        }
+      ],
+      "xs117": [
+        {
+          "skill": "skill",
+          "path": "rewind",
+          "name": "调息回蛰"
+        },
+        {
+          "skill": "ultimate",
+          "path": "encore",
+          "name": "借醒惊春"
+        }
+      ],
+      "xs118": [
+        {
+          "skill": "skill",
+          "path": "mirror",
+          "name": "入堡代伤"
+        },
+        {
+          "skill": "ultimate",
+          "path": "nova",
+          "name": "群窗齐发"
+        }
+      ],
+      "xs119": [
+        {
+          "skill": "skill",
+          "path": "mirror",
+          "name": "双禾返灾"
+        },
+        {
+          "skill": "ultimate",
+          "path": "hunt",
+          "name": "星签指剑"
+        }
+      ],
+      "xs120": [
+        {
+          "skill": "skill",
+          "path": "seal",
+          "name": "骨弦断音"
+        },
+        {
+          "skill": "ultimate",
+          "path": "echo",
+          "name": "声痕三叠"
+        }
+      ],
+      "xs121": [
+        {
+          "skill": "skill",
+          "path": "nova",
+          "name": "拾铁聚锋"
+        },
+        {
+          "skill": "ultimate",
+          "path": "pierce",
+          "name": "压芯贯阵"
+        }
+      ],
+      "xs122": [
+        {
+          "skill": "skill",
+          "path": "hunt",
+          "name": "旋刃标血"
+        },
+        {
+          "skill": "ultimate",
+          "path": "pierce",
+          "name": "深切入髓"
+        }
+      ],
+      "xs123": [
+        {
+          "skill": "skill",
+          "path": "mirror",
+          "name": "糯壁回粘"
+        },
+        {
+          "skill": "ultimate",
+          "path": "pierce",
+          "name": "压糕断席"
+        }
+      ],
+      "xs124": [
+        {
+          "skill": "skill",
+          "path": "seal",
+          "name": "剪月封页"
+        },
+        {
+          "skill": "ultimate",
+          "path": "hunt",
+          "name": "缺页追读"
+        }
+      ],
+      "xs125": [
+        {
+          "skill": "skill",
+          "path": "mirror",
+          "name": "糖丝返缠"
+        },
+        {
+          "skill": "ultimate",
+          "path": "seal",
+          "name": "甜牢锁息"
+        }
+      ],
+      "xs126": [
+        {
+          "skill": "skill",
+          "path": "garden",
+          "name": "揭釉生花"
+        },
+        {
+          "skill": "ultimate",
+          "path": "hunt",
+          "name": "返色蝶踪"
+        }
+      ],
+      "xs127": [
+        {
+          "skill": "skill",
+          "path": "seal",
+          "name": "驰灯夺息"
+        },
+        {
+          "skill": "ultimate",
+          "path": "ember",
+          "name": "焰龙遗火"
+        }
+      ],
+      "xs128": [
+        {
+          "skill": "skill",
+          "path": "hunt",
+          "name": "斑鼓驱猎"
+        },
+        {
+          "skill": "ultimate",
+          "path": "seal",
+          "name": "铜身曲锁"
+        }
+      ],
+      "xs129": [
+        {
+          "skill": "skill",
+          "path": "mirror",
+          "name": "长牙还锋"
+        },
+        {
+          "skill": "ultimate",
+          "path": "nova",
+          "name": "雪足崩阵"
+        }
+      ],
+      "xs130": [
+        {
+          "skill": "skill",
+          "path": "array",
+          "name": "雪牙列关"
+        },
+        {
+          "skill": "ultimate",
+          "path": "mirror",
+          "name": "镜山裂甲"
+        }
+      ],
+      "xs131": [
+        {
+          "skill": "skill",
+          "path": "pierce",
+          "name": "轻锋开线"
+        },
+        {
+          "skill": "ultimate",
+          "path": "hunt",
+          "name": "循线猎兽"
+        }
+      ],
+      "xs132": [
+        {
+          "skill": "skill",
+          "path": "hunt",
+          "name": "月指引雷"
+        },
+        {
+          "skill": "ultimate",
+          "path": "nova",
+          "name": "奔电合月"
+        }
+      ],
+      "xs133": [
+        {
+          "skill": "skill",
+          "path": "encore",
+          "name": "并肩疾行"
+        },
+        {
+          "skill": "ultimate",
+          "path": "rewind",
+          "name": "空席留人"
+        }
+      ],
+      "xs134": [
+        {
+          "skill": "skill",
+          "path": "seal",
+          "name": "墨线缄口"
+        },
+        {
+          "skill": "ultimate",
+          "path": "echo",
+          "name": "迟拍复响"
+        }
+      ],
+      "xs135": [
+        {
+          "skill": "skill",
+          "path": "ember",
+          "name": "双灯押焰"
+        },
+        {
+          "skill": "ultimate",
+          "path": "nova",
+          "name": "万烬一摘"
+        }
+      ],
+      "xs136": [
+        {
+          "skill": "skill",
+          "path": "pierce",
+          "name": "隔岭穿雷"
+        },
+        {
+          "skill": "ultimate",
+          "path": "ember",
+          "name": "叠衣藏焰"
+        }
+      ],
+      "xs137": [
+        {
+          "skill": "skill",
+          "path": "nova",
+          "name": "逆梳雪崩"
+        },
+        {
+          "skill": "ultimate",
+          "path": "seal",
+          "name": "三叠冰封"
+        }
+      ],
+      "xs138": [
+        {
+          "skill": "skill",
+          "path": "array",
+          "name": "双座并障"
+        },
+        {
+          "skill": "ultimate",
+          "path": "pierce",
+          "name": "拆席破拳"
+        }
+      ],
+      "xs139": [
+        {
+          "skill": "skill",
+          "path": "mirror",
+          "name": "领拳还掌"
+        },
+        {
+          "skill": "ultimate",
+          "path": "nova",
+          "name": "并门同震"
+        }
+      ],
+      "xs140": [
+        {
+          "skill": "skill",
+          "path": "rewind",
+          "name": "双扣解厄"
+        },
+        {
+          "skill": "ultimate",
+          "path": "mirror",
+          "name": "巨身挡关"
+        }
+      ],
+      "xs141": [
+        {
+          "skill": "skill",
+          "path": "seal",
+          "name": "错手缚心"
+        },
+        {
+          "skill": "ultimate",
+          "path": "nova",
+          "name": "白幕卷潮"
+        }
+      ],
+      "xs142": [
+        {
+          "skill": "skill",
+          "path": "mirror",
+          "name": "顶舱折角"
+        },
+        {
+          "skill": "ultimate",
+          "path": "nova",
+          "name": "卸重冲锋"
+        }
+      ],
+      "xs143": [
+        {
+          "skill": "skill",
+          "path": "array",
+          "name": "试肘连襟"
+        },
+        {
+          "skill": "ultimate",
+          "path": "encore",
+          "name": "交趟接衣"
+        }
+      ],
+      "xs144": [
+        {
+          "skill": "skill",
+          "path": "array",
+          "name": "推扶对袖"
+        },
+        {
+          "skill": "ultimate",
+          "path": "puppet",
+          "name": "起衣成蜕"
+        }
+      ],
+      "xs145": [
+        {
+          "skill": "skill",
+          "path": "array",
+          "name": "双钉立岩"
+        },
+        {
+          "skill": "ultimate",
+          "path": "mirror",
+          "name": "认伴同守"
+        }
+      ],
+      "xs146": [
+        {
+          "skill": "skill",
+          "path": "array",
+          "name": "隔岩送叩"
+        },
+        {
+          "skill": "ultimate",
+          "path": "encore",
+          "name": "远端答声"
+        }
+      ],
+      "xs147": [
+        {
+          "skill": "skill",
+          "path": "seal",
+          "name": "梨斑护咒"
+        },
+        {
+          "skill": "ultimate",
+          "path": "hunt",
+          "name": "换枝移斑"
+        }
+      ],
+      "xs148": [
+        {
+          "skill": "skill",
+          "path": "hunt",
+          "name": "扶杯听响"
+        },
+        {
+          "skill": "ultimate",
+          "path": "pierce",
+          "name": "收梢穿音"
+        }
+      ],
+      "xs149": [
+        {
+          "skill": "skill",
+          "path": "hunt",
+          "name": "试墨留名"
+        },
+        {
+          "skill": "ultimate",
+          "path": "seal",
+          "name": "换签转印"
+        }
+      ],
+      "xs150": [
+        {
+          "skill": "skill",
+          "path": "array",
+          "name": "车口联轴"
+        },
+        {
+          "skill": "ultimate",
+          "path": "encore",
+          "name": "旧轮再转"
+        }
+      ],
+      "xs151": [
+        {
+          "skill": "skill",
+          "path": "array",
+          "name": "尾牌系钩"
+        },
+        {
+          "skill": "ultimate",
+          "path": "encore",
+          "name": "铁舌交班"
+        }
+      ],
+      "xs152": [
+        {
+          "skill": "skill",
+          "path": "garden",
+          "name": "旧件逢春"
+        },
+        {
+          "skill": "ultimate",
+          "path": "encore",
+          "name": "借趟复工"
+        }
+      ],
+      "xs153": [
+        {
+          "skill": "skill",
+          "path": "array",
+          "name": "靴钉成阵"
+        },
+        {
+          "skill": "ultimate",
+          "path": "mirror",
+          "name": "岩沿回震"
+        }
+      ],
+      "xs154": [
+        {
+          "skill": "skill",
+          "path": "hunt",
+          "name": "岔铃报位"
+        },
+        {
+          "skill": "ultimate",
+          "path": "seal",
+          "name": "翻列锁途"
+        }
+      ],
+      "xs155": [
+        {
+          "skill": "skill",
+          "path": "hunt",
+          "name": "直道双标"
+        },
+        {
+          "skill": "ultimate",
+          "path": "seal",
+          "name": "两极相噬"
+        }
+      ],
+      "xs156": [
+        {
+          "skill": "skill",
+          "path": "seal",
+          "name": "系梦惊心"
+        },
+        {
+          "skill": "ultimate",
+          "path": "hunt",
+          "name": "早收夜影"
+        }
+      ],
+      "xs157": [
+        {
+          "skill": "skill",
+          "path": "rewind",
+          "name": "空瓯纳痛"
+        },
+        {
+          "skill": "ultimate",
+          "path": "nova",
+          "name": "压瓯倾痛"
+        }
+      ],
+      "xs158": [
+        {
+          "skill": "skill",
+          "path": "hunt",
+          "name": "圈地候敌"
+        },
+        {
+          "skill": "ultimate",
+          "path": "seal",
+          "name": "悬石沉咒"
+        }
+      ],
+      "xs159": [
+        {
+          "skill": "skill",
+          "path": "array",
+          "name": "描窝固巢"
+        },
+        {
+          "skill": "ultimate",
+          "path": "rewind",
+          "name": "旧巢留命"
+        }
+      ],
+      "xs160": [
+        {
+          "skill": "skill",
+          "path": "seal",
+          "name": "候印蚀怒"
+        },
+        {
+          "skill": "ultimate",
+          "path": "hunt",
+          "name": "揭印追凶"
+        }
+      ],
+      "xs161": [
+        {
+          "skill": "skill",
+          "path": "hunt",
+          "name": "点青寻迹"
+        },
+        {
+          "skill": "ultimate",
+          "path": "seal",
+          "name": "重斑锁脉"
+        }
+      ],
+      "xs162": [
+        {
+          "skill": "skill",
+          "path": "hunt",
+          "name": "旧畦待客"
+        },
+        {
+          "skill": "ultimate",
+          "path": "seal",
+          "name": "翻盆种咒"
+        }
+      ],
+      "xs163": [
+        {
+          "skill": "skill",
+          "path": "hunt",
+          "name": "验火寻踪"
+        },
+        {
+          "skill": "ultimate",
+          "path": "seal",
+          "name": "撮烬封炉"
+        }
+      ],
+      "xs164": [
+        {
+          "skill": "skill",
+          "path": "garden",
+          "name": "留火温苗"
+        },
+        {
+          "skill": "ultimate",
+          "path": "mirror",
+          "name": "披肩返焰"
+        }
+      ],
+      "xs165": [
+        {
+          "skill": "skill",
+          "path": "hunt",
+          "name": "钩线寻伤"
+        },
+        {
+          "skill": "ultimate",
+          "path": "seal",
+          "name": "红梭移劫"
+        }
+      ],
+      "xs166": [
+        {
+          "skill": "skill",
+          "path": "hunt",
+          "name": "开口留痕"
+        },
+        {
+          "skill": "ultimate",
+          "path": "echo",
+          "name": "旧伤续刀"
+        }
+      ],
+      "xs167": [
+        {
+          "skill": "skill",
+          "path": "hunt",
+          "name": "釉样定壳"
+        },
+        {
+          "skill": "ultimate",
+          "path": "seal",
+          "name": "三纹裂印"
+        }
+      ],
+      "xs168": [
+        {
+          "skill": "skill",
+          "path": "seal",
+          "name": "楝斑入釉"
+        },
+        {
+          "skill": "ultimate",
+          "path": "pierce",
+          "name": "抢纹开片"
+        }
+      ],
+      "xs169": [
+        {
+          "skill": "skill",
+          "path": "hunt",
+          "name": "留声索迹"
+        },
+        {
+          "skill": "ultimate",
+          "path": "encore",
+          "name": "借钉对唱"
+        }
+      ],
+      "xs170": [
+        {
+          "skill": "skill",
+          "path": "seal",
+          "name": "押声蚀怒"
+        },
+        {
+          "skill": "ultimate",
+          "path": "pierce",
+          "name": "消印穿声"
+        }
+      ],
+      "xs171": [
+        {
+          "skill": "skill",
+          "path": "hunt",
+          "name": "双星照身"
+        },
+        {
+          "skill": "ultimate",
+          "path": "seal",
+          "name": "牵线连殃"
+        }
+      ],
+      "xs172": [
+        {
+          "skill": "skill",
+          "path": "seal",
+          "name": "活扣缚鳞"
+        },
+        {
+          "skill": "ultimate",
+          "path": "hunt",
+          "name": "着红追线"
+        }
+      ],
+      "xs173": [
+        {
+          "skill": "skill",
+          "path": "garden",
+          "name": "截线解忧"
+        },
+        {
+          "skill": "ultimate",
+          "path": "array",
+          "name": "换线共担"
+        }
+      ],
+      "xs174": [
+        {
+          "skill": "skill",
+          "path": "seal",
+          "name": "借目遮心"
+        },
+        {
+          "skill": "ultimate",
+          "path": "mirror",
+          "name": "假面替身"
+        }
+      ],
+      "xs175": [
+        {
+          "skill": "skill",
+          "path": "array",
+          "name": "立柜安座"
+        },
+        {
+          "skill": "ultimate",
+          "path": "mirror",
+          "name": "迟账反清"
+        }
+      ],
+      "xs176": [
+        {
+          "skill": "skill",
+          "path": "seal",
+          "name": "听落蓄怒"
+        },
+        {
+          "skill": "ultimate",
+          "path": "encore",
+          "name": "开匣递手"
+        }
+      ],
+      "xs177": [
+        {
+          "skill": "skill",
+          "path": "puppet",
+          "name": "旧台吐釉"
+        },
+        {
+          "skill": "ultimate",
+          "path": "pierce",
+          "name": "釉珠穿岸"
+        }
+      ],
+      "xs178": [
+        {
+          "skill": "skill",
+          "path": "hunt",
+          "name": "水皮留迹"
+        },
+        {
+          "skill": "ultimate",
+          "path": "seal",
+          "name": "寒痕凝锁"
+        }
+      ],
+      "xs179": [
+        {
+          "skill": "skill",
+          "path": "hunt",
+          "name": "摸霜认人"
+        },
+        {
+          "skill": "ultimate",
+          "path": "seal",
+          "name": "忍手留冰"
+        }
+      ],
+      "xs180": [
+        {
+          "skill": "skill",
+          "path": "mirror",
+          "name": "纸壁回光"
+        },
+        {
+          "skill": "ultimate",
+          "path": "array",
+          "name": "对角移屏"
+        }
+      ],
+      "xs181": [
+        {
+          "skill": "skill",
+          "path": "array",
+          "name": "借壁双栖"
+        },
+        {
+          "skill": "ultimate",
+          "path": "mirror",
+          "name": "镜前换面"
+        }
+      ],
+      "xs182": [
+        {
+          "skill": "skill",
+          "path": "puppet",
+          "name": "空架点睛"
+        },
+        {
+          "skill": "ultimate",
+          "path": "mirror",
+          "name": "引目木替"
+        }
+      ],
+      "xs183": [
+        {
+          "skill": "skill",
+          "path": "hunt",
+          "name": "梦脚寻踪"
+        },
+        {
+          "skill": "ultimate",
+          "path": "seal",
+          "name": "更点封眠"
+        }
+      ],
+      "xs184": [
+        {
+          "skill": "skill",
+          "path": "rewind",
+          "name": "回息凝珠"
+        },
+        {
+          "skill": "ultimate",
+          "path": "mirror",
+          "name": "还瓯成盾"
+        }
+      ],
+      "xs185": [
+        {
+          "skill": "skill",
+          "path": "array",
+          "name": "邻座相托"
+        },
+        {
+          "skill": "ultimate",
+          "path": "rewind",
+          "name": "舍席留君"
+        }
+      ],
+      "xs186": [
+        {
+          "skill": "skill",
+          "path": "array",
+          "name": "前坡立桩"
+        },
+        {
+          "skill": "ultimate",
+          "path": "mirror",
+          "name": "短钉镇场"
+        }
+      ],
+      "xs187": [
+        {
+          "skill": "skill",
+          "path": "array",
+          "name": "磁极相引"
+        },
+        {
+          "skill": "ultimate",
+          "path": "hunt",
+          "name": "舍牵拆盾"
+        }
+      ],
+      "xs188": [
+        {
+          "skill": "skill",
+          "path": "seal",
+          "name": "候令藏墨"
+        },
+        {
+          "skill": "ultimate",
+          "path": "encore",
+          "name": "分单传怒"
+        }
+      ],
+      "xs189": [
+        {
+          "skill": "skill",
+          "path": "hunt",
+          "name": "验红追血"
+        },
+        {
+          "skill": "ultimate",
+          "path": "seal",
+          "name": "择时剪命"
+        }
+      ],
+      "xs190": [
+        {
+          "skill": "skill",
+          "path": "hunt",
+          "name": "定听寻声"
+        },
+        {
+          "skill": "ultimate",
+          "path": "pierce",
+          "name": "三声穿石"
+        }
+      ],
+      "xs191": [
+        {
+          "skill": "skill",
+          "path": "array",
+          "name": "举牌护席"
+        },
+        {
+          "skill": "ultimate",
+          "path": "mirror",
+          "name": "迟灯返照"
+        }
+      ],
+      "xs192": [
+        {
+          "skill": "skill",
+          "path": "array",
+          "name": "旧簿联机"
+        },
+        {
+          "skill": "ultimate",
+          "path": "encore",
+          "name": "拆机续班"
+        }
+      ],
+      "xs193": [
+        {
+          "skill": "skill",
+          "path": "ember",
+          "name": "沿线埋电"
+        },
+        {
+          "skill": "ultimate",
+          "path": "nova",
+          "name": "跨街聚雷"
+        }
+      ],
+      "xs194": [
+        {
+          "skill": "skill",
+          "path": "array",
+          "name": "潮汐翻面"
+        },
+        {
+          "skill": "ultimate",
+          "path": "garden",
+          "name": "钟鸣净港"
+        }
+      ],
+      "xs195": [
+        {
+          "skill": "skill",
+          "path": "ember",
+          "name": "掌心血焰"
+        },
+        {
+          "skill": "ultimate",
+          "path": "mirror",
+          "name": "还契偿血"
+        }
+      ],
+      "xs196": [
+        {
+          "skill": "skill",
+          "path": "mirror",
+          "name": "棘墙回刺"
+        },
+        {
+          "skill": "ultimate",
+          "path": "nova",
+          "name": "倒棘攒锋"
+        }
+      ],
+      "xs197": [
+        {
+          "skill": "skill",
+          "path": "hunt",
+          "name": "背光留痕"
+        },
+        {
+          "skill": "ultimate",
+          "path": "pierce",
+          "name": "收帆穿影"
+        }
+      ],
+      "xs198": [
+        {
+          "skill": "skill",
+          "path": "hunt",
+          "name": "猎灯照靶"
+        },
+        {
+          "skill": "ultimate",
+          "path": "array",
+          "name": "三角合围"
+        }
+      ],
+      "xs199": [
+        {
+          "skill": "skill",
+          "path": "seal",
+          "name": "三更催咒"
+        },
+        {
+          "skill": "ultimate",
+          "path": "hunt",
+          "name": "收签索命"
+        }
+      ],
+      "xs200": [
+        {
+          "skill": "skill",
+          "path": "seal",
+          "name": "猜拍封声"
+        },
+        {
+          "skill": "ultimate",
+          "path": "nova",
+          "name": "截尾合拍"
+        }
+      ],
+      "xs201": [
+        {
+          "skill": "skill",
+          "path": "seal",
+          "name": "拓谱噤音"
+        },
+        {
+          "skill": "skill",
+          "path": "encore",
+          "name": "借谱重奏"
+        }
+      ],
+      "xs202": [
+        {
+          "skill": "skill",
+          "path": "garden",
+          "name": "叶灰药圃"
+        },
+        {
+          "skill": "ultimate",
+          "path": "rewind",
+          "name": "开炉回春"
+        }
+      ],
+      "xs203": [
+        {
+          "skill": "skill",
+          "path": "array",
+          "name": "漏刻联痕"
+        },
+        {
+          "skill": "ultimate",
+          "path": "rewind",
+          "name": "留息返刻"
+        }
+      ],
+      "xs204": [
+        {
+          "skill": "skill",
+          "path": "hunt",
+          "name": "中门探囊"
+        },
+        {
+          "skill": "ultimate",
+          "path": "array",
+          "name": "贼鹊分珍"
+        }
+      ],
+      "xs205": [
+        {
+          "skill": "skill",
+          "path": "mirror",
+          "name": "留锤护身"
+        },
+        {
+          "skill": "ultimate",
+          "path": "pierce",
+          "name": "落梁贯盾"
+        }
+      ],
+      "xs206": [
+        {
+          "skill": "skill",
+          "path": "encore",
+          "name": "四拍接鼓"
+        },
+        {
+          "skill": "ultimate",
+          "path": "garden",
+          "name": "抬梁生春"
+        }
+      ],
+      "xs207": [
+        {
+          "skill": "skill",
+          "path": "seal",
+          "name": "暗桩钉足"
+        },
+        {
+          "skill": "skill",
+          "path": "hunt",
+          "name": "伏桩待猎"
+        }
+      ],
+      "xs208": [
+        {
+          "skill": "skill",
+          "path": "array",
+          "name": "同枝连理"
+        },
+        {
+          "skill": "ultimate",
+          "path": "garden",
+          "name": "剪藤繁花"
+        }
+      ],
+      "xs209": [
+        {
+          "skill": "skill",
+          "path": "array",
+          "name": "三色列窑"
+        },
+        {
+          "skill": "ultimate",
+          "path": "pierce",
+          "name": "合釉穿胎"
+        }
+      ],
+      "xs210": [
+        {
+          "skill": "skill",
+          "path": "encore",
+          "name": "借明日怒"
+        },
+        {
+          "skill": "ultimate",
+          "path": "garden",
+          "name": "清账回甘"
+        }
+      ],
+      "xs211": [
+        {
+          "skill": "skill",
+          "path": "ember",
+          "name": "添压蓄火"
+        },
+        {
+          "skill": "ultimate",
+          "path": "nova",
+          "name": "熔炉喷日"
+        }
+      ],
+      "xs212": [
+        {
+          "skill": "skill",
+          "path": "garden",
+          "name": "守烛留薪"
+        },
+        {
+          "skill": "ultimate",
+          "path": "rewind",
+          "name": "薪尽火传"
+        }
+      ],
+      "xs213": [
+        {
+          "skill": "skill",
+          "path": "hunt",
+          "name": "抢港扬旗"
+        },
+        {
+          "skill": "skill",
+          "path": "pierce",
+          "name": "先风破港"
+        }
+      ],
+      "xs214": [
+        {
+          "skill": "skill",
+          "path": "mirror",
+          "name": "借镜还身"
+        },
+        {
+          "skill": "skill",
+          "path": "array",
+          "name": "镜面连屏"
+        }
+      ],
+      "xs215": [
+        {
+          "skill": "skill",
+          "path": "array",
+          "name": "左右分疆"
+        },
+        {
+          "skill": "ultimate",
+          "path": "garden",
+          "name": "重门迎春"
+        }
+      ],
+      "xs216": [
+        {
+          "skill": "skill",
+          "path": "seal",
+          "name": "疫笺催命"
+        },
+        {
+          "skill": "ultimate",
+          "path": "nova",
+          "name": "截疫合围"
+        }
+      ],
+      "xs217": [
+        {
+          "skill": "skill",
+          "path": "hunt",
+          "name": "首刀留印"
+        },
+        {
+          "skill": "ultimate",
+          "path": "pierce",
+          "name": "接刀贯阵"
+        }
+      ],
+      "xs218": [
+        {
+          "skill": "skill",
+          "path": "array",
+          "name": "三岗轮值"
+        },
+        {
+          "skill": "skill",
+          "path": "encore",
+          "name": "换岗接力"
+        }
+      ],
+      "xs219": [
+        {
+          "skill": "skill",
+          "path": "hunt",
+          "name": "首环照准"
+        },
+        {
+          "skill": "ultimate",
+          "path": "pierce",
+          "name": "三星贯靶"
+        }
+      ],
+      "xs220": [
+        {
+          "skill": "skill",
+          "path": "hunt",
+          "name": "押筹定靶"
+        },
+        {
+          "skill": "skill",
+          "path": "encore",
+          "name": "赢筹再押"
+        }
+      ],
+      "xs221": [
+        {
+          "skill": "skill",
+          "path": "seal",
+          "name": "请战锁敌"
+        },
+        {
+          "skill": "ultimate",
+          "path": "pierce",
+          "name": "明锋破局"
+        }
+      ],
+      "xs222": [
+        {
+          "skill": "skill",
+          "path": "garden",
+          "name": "孤灯养芯"
+        },
+        {
+          "skill": "skill",
+          "path": "encore",
+          "name": "添油续盏"
+        }
+      ],
+      "xs223": [
+        {
+          "skill": "skill",
+          "path": "mirror",
+          "name": "两面还光"
+        },
+        {
+          "skill": "ultimate",
+          "path": "array",
+          "name": "双镜连辉"
+        }
+      ],
+      "xs224": [
+        {
+          "skill": "skill",
+          "path": "pierce",
+          "name": "长尺穿云"
+        },
+        {
+          "skill": "ultimate",
+          "path": "nova",
+          "name": "量尽云端"
+        }
+      ],
+      "xs225": [
+        {
+          "skill": "skill",
+          "path": "hunt",
+          "name": "斩线索命"
+        },
+        {
+          "skill": "ultimate",
+          "path": "pierce",
+          "name": "落铡断影"
+        }
+      ],
+      "xs226": [
+        {
+          "skill": "skill",
+          "path": "array",
+          "name": "三盘同衡"
+        },
+        {
+          "skill": "ultimate",
+          "path": "rewind",
+          "name": "扶低回生"
+        }
+      ],
+      "xs227": [
+        {
+          "skill": "skill",
+          "path": "mirror",
+          "name": "满瓢返流"
+        },
+        {
+          "skill": "ultimate",
+          "path": "garden",
+          "name": "分瓢润野"
+        }
+      ],
+      "xs228": [
+        {
+          "skill": "skill",
+          "path": "echo",
+          "name": "回环四跳"
+        },
+        {
+          "skill": "skill",
+          "path": "nova",
+          "name": "绕阵归心"
+        }
+      ],
+      "xs229": [
+        {
+          "skill": "skill",
+          "path": "seal",
+          "name": "东西困风"
+        },
+        {
+          "skill": "ultimate",
+          "path": "nova",
+          "name": "风口汇流"
+        }
+      ],
+      "xs230": [
+        {
+          "skill": "skill",
+          "path": "array",
+          "name": "三路连光"
+        },
+        {
+          "skill": "skill",
+          "path": "garden",
+          "name": "光环催花"
+        }
+      ],
+      "xs231": [
+        {
+          "skill": "skill",
+          "path": "array",
+          "name": "两相轮转"
+        },
+        {
+          "skill": "ultimate",
+          "path": "encore",
+          "name": "整甲再战"
+        }
+      ],
+      "xs232": [
+        {
+          "skill": "skill",
+          "path": "seal",
+          "name": "汲泉夺息"
+        },
+        {
+          "skill": "ultimate",
+          "path": "nova",
+          "name": "余泉汇池"
+        }
+      ],
+      "xs233": [
+        {
+          "skill": "skill",
+          "path": "puppet",
+          "name": "列偶提线"
+        },
+        {
+          "skill": "ultimate",
+          "path": "mirror",
+          "name": "收线还击"
+        }
+      ],
+      "xs234": [
+        {
+          "skill": "skill",
+          "path": "array",
+          "name": "三桩列阵"
+        },
+        {
+          "skill": "skill",
+          "path": "garden",
+          "name": "绿桩生荫"
+        }
+      ],
+      "xs235": [
+        {
+          "skill": "skill",
+          "path": "array",
+          "name": "三字成章"
+        },
+        {
+          "skill": "ultimate",
+          "path": "encore",
+          "name": "中句重吟"
+        }
+      ],
+      "xs236": [
+        {
+          "skill": "skill",
+          "path": "array",
+          "name": "烟笼后街"
+        },
+        {
+          "skill": "skill",
+          "path": "mirror",
+          "name": "雾里回灯"
+        }
+      ],
+      "xs237": [
+        {
+          "skill": "skill",
+          "path": "seal",
+          "name": "磨盘困心"
+        },
+        {
+          "skill": "ultimate",
+          "path": "hunt",
+          "name": "易肩追债"
+        }
+      ],
+      "xs238": [
+        {
+          "skill": "skill",
+          "path": "seal",
+          "name": "反律蚀印"
+        },
+        {
+          "skill": "ultimate",
+          "path": "nova",
+          "name": "众响同裁"
+        }
+      ],
+      "xs239": [
+        {
+          "skill": "skill",
+          "path": "array",
+          "name": "双桨同渡"
+        },
+        {
+          "skill": "ultimate",
+          "path": "encore",
+          "name": "三桨接潮"
+        }
+      ],
+      "xs240": [
+        {
+          "skill": "skill",
+          "path": "seal",
+          "name": "迟更停漏"
+        },
+        {
+          "skill": "skill",
+          "path": "hunt",
+          "name": "守更候敌"
+        }
+      ],
+      "xs241": [
+        {
+          "skill": "skill",
+          "path": "array",
+          "name": "三列护带"
+        },
+        {
+          "skill": "skill",
+          "path": "mirror",
+          "name": "承伤返线"
+        }
+      ],
+      "xs242": [
+        {
+          "skill": "skill",
+          "path": "array",
+          "name": "昼夜交灯"
+        },
+        {
+          "skill": "ultimate",
+          "path": "garden",
+          "name": "换班迎曦"
+        }
+      ],
+      "xs243": [
+        {
+          "skill": "skill",
+          "path": "mirror",
+          "name": "双门回震"
+        },
+        {
+          "skill": "ultimate",
+          "path": "rewind",
+          "name": "补隙续城"
+        }
+      ],
+      "xs244": [
+        {
+          "skill": "skill",
+          "path": "hunt",
+          "name": "前弦定音"
+        },
+        {
+          "skill": "ultimate",
+          "path": "nova",
+          "name": "三声共振"
+        }
+      ],
+      "xs245": [
+        {
+          "skill": "skill",
+          "path": "encore",
+          "name": "点将争先"
+        },
+        {
+          "skill": "skill",
+          "path": "array",
+          "name": "先登领阵"
+        }
+      ],
+      "xs246": [
+        {
+          "skill": "skill",
+          "path": "rewind",
+          "name": "独奏余生"
+        },
+        {
+          "skill": "ultimate",
+          "path": "garden",
+          "name": "间奏清歌"
+        }
+      ],
+      "xs247": [
+        {
+          "skill": "skill",
+          "path": "array",
+          "name": "四职同值"
+        },
+        {
+          "skill": "skill",
+          "path": "encore",
+          "name": "当班再点"
+        }
+      ],
+      "xs248": [
+        {
+          "skill": "skill",
+          "path": "mirror",
+          "name": "同袍代刃"
+        },
+        {
+          "skill": "ultimate",
+          "path": "array",
+          "name": "三列并肩"
+        }
+      ],
+      "xs249": [
+        {
+          "skill": "skill",
+          "path": "array",
+          "name": "同调列旗"
+        },
+        {
+          "skill": "ultimate",
+          "path": "encore",
+          "name": "换调续鸣"
+        }
+      ],
+      "xs250": [
+        {
+          "skill": "skill",
+          "path": "array",
+          "name": "前后分弦"
+        },
+        {
+          "skill": "ultimate",
+          "path": "garden",
+          "name": "交台清音"
+        }
+      ],
+      "xs251": [
+        {
+          "skill": "skill",
+          "path": "encore",
+          "name": "换挡燃灯"
+        },
+        {
+          "skill": "ultimate",
+          "path": "rewind",
+          "name": "末班留灯"
+        }
+      ],
+      "xs252": [
+        {
+          "skill": "skill",
+          "path": "pierce",
+          "name": "终句贯幕"
+        },
+        {
+          "skill": "ultimate",
+          "path": "nova",
+          "name": "三幕齐落"
+        }
+      ],
+      "xs253": [
+        {
+          "skill": "skill",
+          "path": "garden",
+          "name": "晴伞净雨"
+        },
+        {
+          "skill": "skill",
+          "path": "array",
+          "name": "一伞同晴"
+        }
+      ],
+      "xs254": [
+        {
+          "skill": "skill",
+          "path": "hunt",
+          "name": "揭帐点名"
+        },
+        {
+          "skill": "ultimate",
+          "path": "nova",
+          "name": "同列清账"
+        }
+      ],
+      "xs255": [
+        {
+          "skill": "skill",
+          "path": "seal",
+          "name": "止甘断泉"
+        },
+        {
+          "skill": "ultimate",
+          "path": "nova",
+          "name": "截流收甘"
+        }
+      ],
+      "xs256": [
+        {
+          "skill": "skill",
+          "path": "pierce",
+          "name": "拔闩穿门"
+        },
+        {
+          "skill": "skill",
+          "path": "hunt",
+          "name": "破嘲引路"
+        }
+      ],
+      "xs257": [
+        {
+          "skill": "skill",
+          "path": "seal",
+          "name": "虚盒反噬"
+        },
+        {
+          "skill": "skill",
+          "path": "mirror",
+          "name": "空匣藏锋"
+        }
+      ],
+      "xs258": [
+        {
+          "skill": "skill",
+          "path": "rewind",
+          "name": "回营留签"
+        },
+        {
+          "skill": "ultimate",
+          "path": "array",
+          "name": "开道接班"
+        }
+      ],
+      "xs259": [
+        {
+          "skill": "skill",
+          "path": "seal",
+          "name": "封格画牢"
+        },
+        {
+          "skill": "ultimate",
+          "path": "hunt",
+          "name": "压界追缉"
+        }
+      ],
+      "xs260": [
+        {
+          "skill": "skill",
+          "path": "hunt",
+          "name": "倒钩牵猎"
+        },
+        {
+          "skill": "ultimate",
+          "path": "seal",
+          "name": "回索锁足"
+        }
+      ],
+      "xs261": [
+        {
+          "skill": "skill",
+          "path": "mirror",
+          "name": "引信藏盾"
+        },
+        {
+          "skill": "ultimate",
+          "path": "ember",
+          "name": "泄压留烬"
+        }
+      ],
+      "xs262": [
+        {
+          "skill": "skill",
+          "path": "garden",
+          "name": "巡阵生春"
+        },
+        {
+          "skill": "skill",
+          "path": "array",
+          "name": "换阵联盾"
+        }
+      ],
+      "xs263": [
+        {
+          "skill": "skill",
+          "path": "ember",
+          "name": "冰桥渡电"
+        },
+        {
+          "skill": "ultimate",
+          "path": "nova",
+          "name": "两岸合雷"
+        }
+      ],
+      "xs264": [
+        {
+          "skill": "skill",
+          "path": "rewind",
+          "name": "刺尾回生"
+        },
+        {
+          "skill": "skill",
+          "path": "garden",
+          "name": "双棘开花"
+        }
+      ],
+      "xs265": [
+        {
+          "skill": "skill",
+          "path": "hunt",
+          "name": "雾灯标猎"
+        },
+        {
+          "skill": "ultimate",
+          "path": "pierce",
+          "name": "追帆破雾"
+        }
+      ],
+      "xs266": [
+        {
+          "skill": "skill",
+          "path": "array",
+          "name": "听丝共担"
+        },
+        {
+          "skill": "ultimate",
+          "path": "pierce",
+          "name": "三响穿弦"
+        }
+      ],
+      "xs267": [
+        {
+          "skill": "skill",
+          "path": "garden",
+          "name": "解方净枝"
+        },
+        {
+          "skill": "skill",
+          "path": "seal",
+          "name": "守方封疫"
+        }
+      ],
+      "xs268": [
+        {
+          "skill": "skill",
+          "path": "hunt",
+          "name": "磁钉引锤"
+        },
+        {
+          "skill": "skill",
+          "path": "array",
+          "name": "锤钉双极"
+        }
+      ],
+      "xs269": [
+        {
+          "skill": "skill",
+          "path": "puppet",
+          "name": "借影镜偶"
+        },
+        {
+          "skill": "ultimate",
+          "path": "garden",
+          "name": "撤灯净面"
+        }
+      ],
+      "xs270": [
+        {
+          "skill": "skill",
+          "path": "array",
+          "name": "静钉换阵"
+        },
+        {
+          "skill": "skill",
+          "path": "encore",
+          "name": "双动接步"
+        }
+      ],
+      "xs271": [
+        {
+          "skill": "skill",
+          "path": "array",
+          "name": "两程并轨"
+        },
+        {
+          "skill": "ultimate",
+          "path": "garden",
+          "name": "交班送春"
+        }
+      ]
     },
     "unlock_star": 12,
     "node_max": 3,
     "layers": [
-      {"name": "初照", "shards": 10, "nexus_shards": 30, "nodes": ["core", "art", "nexus"]},
-      {"name": "引潮", "shards": 15, "nexus_shards": 60, "nodes": ["spark", "crest", "nexus"]},
-      {"name": "双星", "shards": 20, "nexus_shards": 90, "nodes": ["pulse", "flare", "nexus"]},
-      {"name": "天穹", "shards": 25, "nexus_shards": 100, "nodes": ["surge", "wing", "nexus"]},
-      {"name": "星冕", "shards": 30, "nexus_shards": 110, "nodes": ["light", "crown", "nexus"]}
+      {
+        "name": "初照",
+        "shards": 10,
+        "nexus_shards": 30,
+        "nodes": [
+          "core",
+          "art",
+          "nexus"
+        ]
+      },
+      {
+        "name": "引潮",
+        "shards": 15,
+        "nexus_shards": 60,
+        "nodes": [
+          "spark",
+          "crest",
+          "nexus"
+        ]
+      },
+      {
+        "name": "双星",
+        "shards": 20,
+        "nexus_shards": 90,
+        "nodes": [
+          "pulse",
+          "flare",
+          "nexus"
+        ]
+      },
+      {
+        "name": "天穹",
+        "shards": 25,
+        "nexus_shards": 100,
+        "nodes": [
+          "surge",
+          "wing",
+          "nexus"
+        ]
+      },
+      {
+        "name": "星冕",
+        "shards": 30,
+        "nexus_shards": 110,
+        "nodes": [
+          "light",
+          "crown",
+          "nexus"
+        ]
+      }
     ],
     "paths": {
       "nova": {
-        "name":"星辉", "style":"双攻·暴伤",
+        "name": "星辉",
+        "style": "双攻·暴伤",
         "nodes": {
-          "core":{"name":"星核","effects":{"atk":700}},
-          "art":{"name":"耀斑","effects":{"cd":6,"spd":100}},
-          "spark":{"name":"流光","effects":{"spd":300}},
-          "crest":{"name":"白炽","effects":{"cr":5,"atk":500}},
-          "pulse":{"name":"星衣","effects":{"hp":600,"def":500}},
-          "flare":{"name":"聚辉","effects":{"atk":800,"cd":6}},
-          "surge":{"name":"超新","effects":{"atk":800,"spd":200}},
-          "wing":{"name":"炽光","effects":{"cr":5,"cd":7}},
-          "light":{"name":"日冕","effects":{"atk":900,"def":500}},
-          "crown":{"name":"极昼","effects":{"hp":600,"cd":7}}
+          "core": {
+            "name": "星核",
+            "effects": {
+              "atk": 700
+            }
+          },
+          "art": {
+            "name": "耀斑",
+            "effects": {
+              "cd": 6,
+              "spd": 100
+            }
+          },
+          "spark": {
+            "name": "流光",
+            "effects": {
+              "spd": 300
+            }
+          },
+          "crest": {
+            "name": "白炽",
+            "effects": {
+              "cr": 5,
+              "atk": 500
+            }
+          },
+          "pulse": {
+            "name": "星衣",
+            "effects": {
+              "hp": 600,
+              "def": 500
+            }
+          },
+          "flare": {
+            "name": "聚辉",
+            "effects": {
+              "atk": 800,
+              "cd": 6
+            }
+          },
+          "surge": {
+            "name": "超新",
+            "effects": {
+              "atk": 800,
+              "spd": 200
+            }
+          },
+          "wing": {
+            "name": "炽光",
+            "effects": {
+              "cr": 5,
+              "cd": 7
+            }
+          },
+          "light": {
+            "name": "日冕",
+            "effects": {
+              "atk": 900,
+              "def": 500
+            }
+          },
+          "crown": {
+            "name": "极昼",
+            "effects": {
+              "hp": 600,
+              "cd": 7
+            }
+          }
         }
       },
       "ember": {
-        "name":"炽心", "style":"生命·双攻",
+        "name": "炽心",
+        "style": "生命·双攻",
         "nodes": {
-          "core":{"name":"火种","effects":{"hp":800}},
-          "art":{"name":"心火","effects":{"atk":600}},
-          "spark":{"name":"烛明","effects":{"ehr":4,"atk":500}},
-          "crest":{"name":"赤甲","effects":{"def":600,"hp":700}},
-          "pulse":{"name":"焚影","effects":{"hp":900}},
-          "flare":{"name":"炎翼","effects":{"atk":700,"spd":300}},
-          "surge":{"name":"淬炼","effects":{"res":4,"def":600}},
-          "wing":{"name":"燃心","effects":{"hp":900,"atk":600}},
-          "light":{"name":"薪火","effects":{"hp":850,"spd":300}},
-          "crown":{"name":"余烬","effects":{"atk":700,"ehr":4}}
+          "core": {
+            "name": "火种",
+            "effects": {
+              "hp": 800
+            }
+          },
+          "art": {
+            "name": "心火",
+            "effects": {
+              "atk": 600
+            }
+          },
+          "spark": {
+            "name": "烛明",
+            "effects": {
+              "ehr": 4,
+              "atk": 500
+            }
+          },
+          "crest": {
+            "name": "赤甲",
+            "effects": {
+              "def": 600,
+              "hp": 700
+            }
+          },
+          "pulse": {
+            "name": "焚影",
+            "effects": {
+              "hp": 900
+            }
+          },
+          "flare": {
+            "name": "炎翼",
+            "effects": {
+              "atk": 700,
+              "spd": 300
+            }
+          },
+          "surge": {
+            "name": "淬炼",
+            "effects": {
+              "res": 4,
+              "def": 600
+            }
+          },
+          "wing": {
+            "name": "燃心",
+            "effects": {
+              "hp": 900,
+              "atk": 600
+            }
+          },
+          "light": {
+            "name": "薪火",
+            "effects": {
+              "hp": 850,
+              "spd": 300
+            }
+          },
+          "crown": {
+            "name": "余烬",
+            "effects": {
+              "atk": 700,
+              "ehr": 4
+            }
+          }
         }
       },
       "pierce": {
-        "name":"锐锋", "style":"暴伤·双攻",
+        "name": "锐锋",
+        "style": "暴伤·双攻",
         "nodes": {
-          "core":{"name":"锋芒","effects":{"atk":700}},
-          "art":{"name":"鹰眼","effects":{"cr":3}},
-          "spark":{"name":"锐气","effects":{"atk":800}},
-          "crest":{"name":"利刃","effects":{"cd":7}},
-          "pulse":{"name":"裂甲","effects":{"atk":800,"spd":200}},
-          "flare":{"name":"冷锋","effects":{"cr":4,"cd":6}},
-          "surge":{"name":"贯日","effects":{"atk":900,"hp":500}},
-          "wing":{"name":"疾刃","effects":{"spd":300,"cd":7}},
-          "light":{"name":"绝锋","effects":{"atk":800,"hp":500}},
-          "crown":{"name":"星刃","effects":{"cr":3,"cd":6}}
+          "core": {
+            "name": "锋芒",
+            "effects": {
+              "atk": 700
+            }
+          },
+          "art": {
+            "name": "鹰眼",
+            "effects": {
+              "cr": 3
+            }
+          },
+          "spark": {
+            "name": "锐气",
+            "effects": {
+              "atk": 800
+            }
+          },
+          "crest": {
+            "name": "利刃",
+            "effects": {
+              "cd": 7
+            }
+          },
+          "pulse": {
+            "name": "裂甲",
+            "effects": {
+              "atk": 800,
+              "spd": 200
+            }
+          },
+          "flare": {
+            "name": "冷锋",
+            "effects": {
+              "cr": 4,
+              "cd": 6
+            }
+          },
+          "surge": {
+            "name": "贯日",
+            "effects": {
+              "atk": 900,
+              "hp": 500
+            }
+          },
+          "wing": {
+            "name": "疾刃",
+            "effects": {
+              "spd": 300,
+              "cd": 7
+            }
+          },
+          "light": {
+            "name": "绝锋",
+            "effects": {
+              "atk": 800,
+              "hp": 500
+            }
+          },
+          "crown": {
+            "name": "星刃",
+            "effects": {
+              "cr": 3,
+              "cd": 6
+            }
+          }
         }
       },
       "echo": {
-        "name":"急弦", "style":"暴击·暴伤",
+        "name": "急弦",
+        "style": "暴击·暴伤",
         "nodes": {
-          "core":{"name":"弦音","effects":{"cr":4}},
-          "art":{"name":"强音","effects":{"atk":600}},
-          "spark":{"name":"急拍","effects":{"spd":300}},
-          "crest":{"name":"高音","effects":{"atk":700,"cd":5}},
-          "pulse":{"name":"长调","effects":{"hp":800,"cr":5}},
-          "flare":{"name":"华彩","effects":{"atk":700,"spd":300}},
-          "surge":{"name":"轮唱","effects":{"cr":5,"cd":6}},
-          "wing":{"name":"叠浪","effects":{"atk":700,"hp":700}},
-          "light":{"name":"弦影","effects":{"spd":300,"cd":6}},
-          "crown":{"name":"千弦","effects":{"atk":700,"def":500}}
+          "core": {
+            "name": "弦音",
+            "effects": {
+              "cr": 4
+            }
+          },
+          "art": {
+            "name": "强音",
+            "effects": {
+              "atk": 600
+            }
+          },
+          "spark": {
+            "name": "急拍",
+            "effects": {
+              "spd": 300
+            }
+          },
+          "crest": {
+            "name": "高音",
+            "effects": {
+              "atk": 700,
+              "cd": 5
+            }
+          },
+          "pulse": {
+            "name": "长调",
+            "effects": {
+              "hp": 800,
+              "cr": 5
+            }
+          },
+          "flare": {
+            "name": "华彩",
+            "effects": {
+              "atk": 700,
+              "spd": 300
+            }
+          },
+          "surge": {
+            "name": "轮唱",
+            "effects": {
+              "cr": 5,
+              "cd": 6
+            }
+          },
+          "wing": {
+            "name": "叠浪",
+            "effects": {
+              "atk": 700,
+              "hp": 700
+            }
+          },
+          "light": {
+            "name": "弦影",
+            "effects": {
+              "spd": 300,
+              "cd": 6
+            }
+          },
+          "crown": {
+            "name": "千弦",
+            "effects": {
+              "atk": 700,
+              "def": 500
+            }
+          }
         }
       },
       "seal": {
-        "name":"明察", "style":"命中·速度",
+        "name": "明察",
+        "style": "命中·速度",
         "nodes": {
-          "core":{"name":"笔锋","effects":{"atk":500}},
-          "art":{"name":"洞察","effects":{"ehr":5}},
-          "spark":{"name":"凝神","effects":{"res":5,"atk":500}},
-          "crest":{"name":"疾书","effects":{"spd":200,"ehr":4}},
-          "pulse":{"name":"墨池","effects":{"hp":800}},
-          "flare":{"name":"玉印","effects":{"atk":600,"def":600}},
-          "surge":{"name":"失律","effects":{"spd":300,"ehr":4}},
-          "wing":{"name":"定身","effects":{"atk":700,"hp":700}},
-          "light":{"name":"裁决","effects":{"ehr":5,"res":5}},
-          "crown":{"name":"星律","effects":{"atk":700,"spd":300}}
+          "core": {
+            "name": "笔锋",
+            "effects": {
+              "atk": 500
+            }
+          },
+          "art": {
+            "name": "洞察",
+            "effects": {
+              "ehr": 5
+            }
+          },
+          "spark": {
+            "name": "凝神",
+            "effects": {
+              "res": 5,
+              "atk": 500
+            }
+          },
+          "crest": {
+            "name": "疾书",
+            "effects": {
+              "spd": 200,
+              "ehr": 4
+            }
+          },
+          "pulse": {
+            "name": "墨池",
+            "effects": {
+              "hp": 800
+            }
+          },
+          "flare": {
+            "name": "玉印",
+            "effects": {
+              "atk": 600,
+              "def": 600
+            }
+          },
+          "surge": {
+            "name": "失律",
+            "effects": {
+              "spd": 300,
+              "ehr": 4
+            }
+          },
+          "wing": {
+            "name": "定身",
+            "effects": {
+              "atk": 700,
+              "hp": 700
+            }
+          },
+          "light": {
+            "name": "裁决",
+            "effects": {
+              "ehr": 5,
+              "res": 5
+            }
+          },
+          "crown": {
+            "name": "星律",
+            "effects": {
+              "atk": 700,
+              "spd": 300
+            }
+          }
         }
       },
       "hunt": {
-        "name":"疾猎", "style":"速度·暴击",
+        "name": "疾猎",
+        "style": "速度·暴击",
         "nodes": {
-          "core":{"name":"猎心","effects":{"atk":600}},
-          "art":{"name":"疾风","effects":{"spd":300}},
-          "spark":{"name":"远视","effects":{"ehr":4,"atk":600}},
-          "crest":{"name":"锐目","effects":{"cr":4,"cd":5}},
-          "pulse":{"name":"潜息","effects":{"hp":800,"spd":300}},
-          "flare":{"name":"金隼","effects":{"atk":600,"cd":5}},
-          "surge":{"name":"逐光","effects":{"spd":400,"cr":4}},
-          "wing":{"name":"破夜","effects":{"atk":700,"ehr":4}},
-          "light":{"name":"迅影","effects":{"cr":4,"cd":5}},
-          "crown":{"name":"飞星","effects":{"atk":800,"hp":600}}
+          "core": {
+            "name": "猎心",
+            "effects": {
+              "atk": 600
+            }
+          },
+          "art": {
+            "name": "疾风",
+            "effects": {
+              "spd": 300
+            }
+          },
+          "spark": {
+            "name": "远视",
+            "effects": {
+              "ehr": 4,
+              "atk": 600
+            }
+          },
+          "crest": {
+            "name": "锐目",
+            "effects": {
+              "cr": 4,
+              "cd": 5
+            }
+          },
+          "pulse": {
+            "name": "潜息",
+            "effects": {
+              "hp": 800,
+              "spd": 300
+            }
+          },
+          "flare": {
+            "name": "金隼",
+            "effects": {
+              "atk": 600,
+              "cd": 5
+            }
+          },
+          "surge": {
+            "name": "逐光",
+            "effects": {
+              "spd": 400,
+              "cr": 4
+            }
+          },
+          "wing": {
+            "name": "破夜",
+            "effects": {
+              "atk": 700,
+              "ehr": 4
+            }
+          },
+          "light": {
+            "name": "迅影",
+            "effects": {
+              "cr": 4,
+              "cd": 5
+            }
+          },
+          "crown": {
+            "name": "飞星",
+            "effects": {
+              "atk": 800,
+              "hp": 600
+            }
+          }
         }
       },
       "mirror": {
-        "name":"坚壁", "style":"双防·生命",
+        "name": "坚壁",
+        "style": "双防·生命",
         "nodes": {
-          "core":{"name":"镜基","effects":{"hp":800}},
-          "art":{"name":"银铠","effects":{"def":800}},
-          "spark":{"name":"坚心","effects":{"res":5}},
-          "crest":{"name":"棱锋","effects":{"def":800,"atk":400}},
-          "pulse":{"name":"壁垒","effects":{"hp":1100,"def":700}},
-          "flare":{"name":"浮光","effects":{"spd":200,"res":4}},
-          "surge":{"name":"明镜","effects":{"hp":1100,"def":800}},
-          "wing":{"name":"镇岳","effects":{"res":4,"atk":400}},
-          "light":{"name":"圣盾","effects":{"hp":1200,"def":900}},
-          "crown":{"name":"返照","effects":{"spd":200,"res":5}}
+          "core": {
+            "name": "镜基",
+            "effects": {
+              "hp": 800
+            }
+          },
+          "art": {
+            "name": "银铠",
+            "effects": {
+              "def": 800
+            }
+          },
+          "spark": {
+            "name": "坚心",
+            "effects": {
+              "res": 5
+            }
+          },
+          "crest": {
+            "name": "棱锋",
+            "effects": {
+              "def": 800,
+              "atk": 400
+            }
+          },
+          "pulse": {
+            "name": "壁垒",
+            "effects": {
+              "hp": 1100,
+              "def": 700
+            }
+          },
+          "flare": {
+            "name": "浮光",
+            "effects": {
+              "spd": 200,
+              "res": 4
+            }
+          },
+          "surge": {
+            "name": "明镜",
+            "effects": {
+              "hp": 1100,
+              "def": 800
+            }
+          },
+          "wing": {
+            "name": "镇岳",
+            "effects": {
+              "res": 4,
+              "atk": 400
+            }
+          },
+          "light": {
+            "name": "圣盾",
+            "effects": {
+              "hp": 1200,
+              "def": 900
+            }
+          },
+          "crown": {
+            "name": "返照",
+            "effects": {
+              "spd": 200,
+              "res": 5
+            }
+          }
         }
       },
       "rewind": {
-        "name":"恒心", "style":"生命·抵抗",
+        "name": "恒心",
+        "style": "生命·抵抗",
         "nodes": {
-          "core":{"name":"长昼","effects":{"hp":900}},
-          "art":{"name":"恒定","effects":{"res":5}},
-          "spark":{"name":"秒针","effects":{"spd":300,"atk":500}},
-          "crest":{"name":"发条","effects":{"atk":600,"hp":600}},
-          "pulse":{"name":"铜壳","effects":{"def":600,"hp":700}},
-          "flare":{"name":"时砂","effects":{"res":4,"spd":200}},
-          "surge":{"name":"年轮","effects":{"hp":900,"atk":600}},
-          "wing":{"name":"回环","effects":{"res":4,"atk":500}},
-          "light":{"name":"生时","effects":{"hp":1000,"spd":300}},
-          "crown":{"name":"归元","effects":{"atk":700,"res":5}}
+          "core": {
+            "name": "长昼",
+            "effects": {
+              "hp": 900
+            }
+          },
+          "art": {
+            "name": "恒定",
+            "effects": {
+              "res": 5
+            }
+          },
+          "spark": {
+            "name": "秒针",
+            "effects": {
+              "spd": 300,
+              "atk": 500
+            }
+          },
+          "crest": {
+            "name": "发条",
+            "effects": {
+              "atk": 600,
+              "hp": 600
+            }
+          },
+          "pulse": {
+            "name": "铜壳",
+            "effects": {
+              "def": 600,
+              "hp": 700
+            }
+          },
+          "flare": {
+            "name": "时砂",
+            "effects": {
+              "res": 4,
+              "spd": 200
+            }
+          },
+          "surge": {
+            "name": "年轮",
+            "effects": {
+              "hp": 900,
+              "atk": 600
+            }
+          },
+          "wing": {
+            "name": "回环",
+            "effects": {
+              "res": 4,
+              "atk": 500
+            }
+          },
+          "light": {
+            "name": "生时",
+            "effects": {
+              "hp": 1000,
+              "spd": 300
+            }
+          },
+          "crown": {
+            "name": "归元",
+            "effects": {
+              "atk": 700,
+              "res": 5
+            }
+          }
         }
       },
       "garden": {
-        "name":"繁花", "style":"双攻·抵抗",
+        "name": "繁花",
+        "style": "双攻·抵抗",
         "nodes": {
-          "core":{"name":"春雨","effects":{"atk":600}},
-          "art":{"name":"凌霜","effects":{"res":5}},
-          "spark":{"name":"晨露","effects":{"spd":300,"hp":700}},
-          "crest":{"name":"深根","effects":{"hp":800,"res":4}},
-          "pulse":{"name":"冬藏","effects":{"def":600,"atk":600}},
-          "flare":{"name":"盛放","effects":{"atk":600,"hp":700}},
-          "surge":{"name":"繁枝","effects":{"spd":200,"res":4}},
-          "wing":{"name":"花信","effects":{"atk":600,"hp":800}},
-          "light":{"name":"极境","effects":{"hp":900,"res":5}},
-          "crown":{"name":"新生","effects":{"atk":700,"spd":300}}
+          "core": {
+            "name": "春雨",
+            "effects": {
+              "atk": 600
+            }
+          },
+          "art": {
+            "name": "凌霜",
+            "effects": {
+              "res": 5
+            }
+          },
+          "spark": {
+            "name": "晨露",
+            "effects": {
+              "spd": 300,
+              "hp": 700
+            }
+          },
+          "crest": {
+            "name": "深根",
+            "effects": {
+              "hp": 800,
+              "res": 4
+            }
+          },
+          "pulse": {
+            "name": "冬藏",
+            "effects": {
+              "def": 600,
+              "atk": 600
+            }
+          },
+          "flare": {
+            "name": "盛放",
+            "effects": {
+              "atk": 600,
+              "hp": 700
+            }
+          },
+          "surge": {
+            "name": "繁枝",
+            "effects": {
+              "spd": 200,
+              "res": 4
+            }
+          },
+          "wing": {
+            "name": "花信",
+            "effects": {
+              "atk": 600,
+              "hp": 800
+            }
+          },
+          "light": {
+            "name": "极境",
+            "effects": {
+              "hp": 900,
+              "res": 5
+            }
+          },
+          "crown": {
+            "name": "新生",
+            "effects": {
+              "atk": 700,
+              "spd": 300
+            }
+          }
         }
       },
       "encore": {
-        "name":"轻灵", "style":"速度·抵抗",
+        "name": "轻灵",
+        "style": "速度·抵抗",
         "nodes": {
-          "core":{"name":"轻步","effects":{"spd":300}},
-          "art":{"name":"定音","effects":{"res":5,"atk":500}},
-          "spark":{"name":"音阶","effects":{"atk":600,"hp":700}},
-          "crest":{"name":"长歌","effects":{"hp":800,"spd":200}},
-          "pulse":{"name":"舞衣","effects":{"def":600,"res":4}},
-          "flare":{"name":"合拍","effects":{"atk":400,"hp":700}},
-          "surge":{"name":"飞羽","effects":{"atk":600,"hp":700}},
-          "wing":{"name":"律动","effects":{"spd":200,"res":4}},
-          "light":{"name":"返场","effects":{"spd":300,"hp":800}},
-          "crown":{"name":"协奏","effects":{"atk":600,"res":5}}
+          "core": {
+            "name": "轻步",
+            "effects": {
+              "spd": 300
+            }
+          },
+          "art": {
+            "name": "定音",
+            "effects": {
+              "res": 5,
+              "atk": 500
+            }
+          },
+          "spark": {
+            "name": "音阶",
+            "effects": {
+              "atk": 600,
+              "hp": 700
+            }
+          },
+          "crest": {
+            "name": "长歌",
+            "effects": {
+              "hp": 800,
+              "spd": 200
+            }
+          },
+          "pulse": {
+            "name": "舞衣",
+            "effects": {
+              "def": 600,
+              "res": 4
+            }
+          },
+          "flare": {
+            "name": "合拍",
+            "effects": {
+              "atk": 400,
+              "hp": 700
+            }
+          },
+          "surge": {
+            "name": "飞羽",
+            "effects": {
+              "atk": 600,
+              "hp": 700
+            }
+          },
+          "wing": {
+            "name": "律动",
+            "effects": {
+              "spd": 200,
+              "res": 4
+            }
+          },
+          "light": {
+            "name": "返场",
+            "effects": {
+              "spd": 300,
+              "hp": 800
+            }
+          },
+          "crown": {
+            "name": "协奏",
+            "effects": {
+              "atk": 600,
+              "res": 5
+            }
+          }
         }
       },
       "array": {
-        "name":"磐石", "style":"双防·抵抗",
+        "name": "磐石",
+        "style": "双防·抵抗",
         "nodes": {
-          "core":{"name":"岩心","effects":{"def":800}},
-          "art":{"name":"不动","effects":{"res":5,"hp":700}},
-          "spark":{"name":"地脉","effects":{"hp":800}},
-          "crest":{"name":"星移","effects":{"spd":300,"def":600}},
-          "pulse":{"name":"列堡","effects":{"def":800,"hp":700}},
-          "flare":{"name":"石锋","effects":{"res":4,"atk":400}},
-          "surge":{"name":"连座","effects":{"hp":900,"spd":200}},
-          "wing":{"name":"山岳","effects":{"def":1000,"res":4}},
-          "light":{"name":"玄关","effects":{"def":1000,"hp":900}},
-          "crown":{"name":"镇域","effects":{"atk":500,"res":4}}
+          "core": {
+            "name": "岩心",
+            "effects": {
+              "def": 800
+            }
+          },
+          "art": {
+            "name": "不动",
+            "effects": {
+              "res": 5,
+              "hp": 700
+            }
+          },
+          "spark": {
+            "name": "地脉",
+            "effects": {
+              "hp": 800
+            }
+          },
+          "crest": {
+            "name": "星移",
+            "effects": {
+              "spd": 300,
+              "def": 600
+            }
+          },
+          "pulse": {
+            "name": "列堡",
+            "effects": {
+              "def": 800,
+              "hp": 700
+            }
+          },
+          "flare": {
+            "name": "石锋",
+            "effects": {
+              "res": 4,
+              "atk": 400
+            }
+          },
+          "surge": {
+            "name": "连座",
+            "effects": {
+              "hp": 900,
+              "spd": 200
+            }
+          },
+          "wing": {
+            "name": "山岳",
+            "effects": {
+              "def": 1000,
+              "res": 4
+            }
+          },
+          "light": {
+            "name": "玄关",
+            "effects": {
+              "def": 1000,
+              "hp": 900
+            }
+          },
+          "crown": {
+            "name": "镇域",
+            "effects": {
+              "atk": 500,
+              "res": 4
+            }
+          }
         }
       },
       "puppet": {
-        "name":"巧匠", "style":"双攻·双防",
+        "name": "巧匠",
+        "style": "双攻·双防",
         "nodes": {
-          "core":{"name":"木心","effects":{"atk":700}},
-          "art":{"name":"铁架","effects":{"def":600}},
-          "spark":{"name":"金线","effects":{"cr":3,"atk":600}},
-          "crest":{"name":"榫骨","effects":{"hp":800,"def":600}},
-          "pulse":{"name":"巧手","effects":{"spd":200,"atk":800}},
-          "flare":{"name":"天工","effects":{"cr":3,"def":600}},
-          "surge":{"name":"阵眼","effects":{"hp":800,"atk":800}},
-          "wing":{"name":"铁偶","effects":{"spd":300,"def":600}},
-          "light":{"name":"双星","effects":{"atk":800,"cr":4}},
-          "crown":{"name":"玄机","effects":{"hp":900,"def":600}}
+          "core": {
+            "name": "木心",
+            "effects": {
+              "atk": 700
+            }
+          },
+          "art": {
+            "name": "铁架",
+            "effects": {
+              "def": 600
+            }
+          },
+          "spark": {
+            "name": "金线",
+            "effects": {
+              "cr": 3,
+              "atk": 600
+            }
+          },
+          "crest": {
+            "name": "榫骨",
+            "effects": {
+              "hp": 800,
+              "def": 600
+            }
+          },
+          "pulse": {
+            "name": "巧手",
+            "effects": {
+              "spd": 200,
+              "atk": 800
+            }
+          },
+          "flare": {
+            "name": "天工",
+            "effects": {
+              "cr": 3,
+              "def": 600
+            }
+          },
+          "surge": {
+            "name": "阵眼",
+            "effects": {
+              "hp": 800,
+              "atk": 800
+            }
+          },
+          "wing": {
+            "name": "铁偶",
+            "effects": {
+              "spd": 300,
+              "def": 600
+            }
+          },
+          "light": {
+            "name": "双星",
+            "effects": {
+              "atk": 800,
+              "cr": 4
+            }
+          },
+          "crown": {
+            "name": "玄机",
+            "effects": {
+              "hp": 900,
+              "def": 600
+            }
+          }
         }
       }
     }
   },
-  "advanced_awakening": [0, 0, 0, 0, 0, 0, 0],
+  "advanced_awakening": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
   "advanced_mat_multiplier": [
     2,
     3,
@@ -777,8 +4547,21 @@
     32
   ],
   "potential_per_node": 1,
-  "potential_level_xp": [40, 80, 120, 160, 200, 240, 280, 320, 360],
-  "potential_stone_xp": {"potential_xp_1": 10, "potential_xp_2": 50},
+  "potential_level_xp": [
+    40,
+    80,
+    120,
+    160,
+    200,
+    240,
+    280,
+    320,
+    360
+  ],
+  "potential_stone_xp": {
+    "potential_xp_1": 10,
+    "potential_xp_2": 50
+  },
   "potential_level_bps": 50,
   "weapon_ore": [
     3,
@@ -801,8 +4584,8 @@
     10
   ],
   "weapon_awakening_gates": [
-    1,
-    3
+    0,
+    0
   ],
   "weapon_per_level": 2,
   "weapon_rage_per_awake": 10,
@@ -837,7 +4620,14 @@
   "bond_star": 6,
   "bond_cap": 30,
   "shards": {
-    "cost_to_three_stars": {"B":30, "A":40, "R":50, "S":60, "SR":70, "SSR":80},
+    "cost_to_three_stars": {
+      "B": 30,
+      "A": 40,
+      "R": 50,
+      "S": 60,
+      "SR": 70,
+      "SSR": 80
+    },
     "upgrade_growth_percent": 30,
     "per_ore": {
       "S": 10,
@@ -1108,6 +4898,32 @@
         "name": "生生回响",
         "effect": "rage_gain",
         "value": 12
+      }
+    ],
+    "assassin": [
+      {
+        "star": 3,
+        "name": "抢先一步",
+        "effect": "rage",
+        "value": 5
+      },
+      {
+        "star": 6,
+        "name": "破阵锋芒",
+        "effect": "skill",
+        "value": 8
+      },
+      {
+        "star": 9,
+        "name": "饮露归刃",
+        "effect": "leech",
+        "value": 5
+      },
+      {
+        "star": 12,
+        "name": "连星绝刃",
+        "effect": "rage_gain",
+        "value": 10
       }
     ]
   },

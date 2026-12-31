@@ -94,5 +94,617 @@
         "y": 0.72
       }
     }
-  ]
+  ],
+  "batch17": {
+    "preset": "xs-fx-batch17",
+    "runtime": "fx/batch17-action.js",
+    "paint": "fx/batch17-draw.js",
+    "entries": [
+      {
+        "cardId": "xs165",
+        "skillKey": "normal",
+        "skillName": "聂绯·普攻",
+        "name": "聂绯",
+        "palette": {
+          "primary": "#e84d65",
+          "accent": "#ffd58d",
+          "tone": "#32182d",
+          "vignette": "#2E4663"
+        },
+        "variant": "default",
+        "defaultVariant": true,
+        "mode": "action",
+        "slug": "xs165-shuttle",
+        "hitTimes": [
+          356
+        ],
+        "baseDuration": 702,
+        "action": {
+          "cells": [
+            [
+              6,
+              6,
+              372,
+              81
+            ],
+            [
+              390,
+              6,
+              372,
+              279
+            ],
+            [
+              774,
+              6,
+              372,
+              144
+            ],
+            [
+              6,
+              390,
+              372,
+              226
+            ],
+            [
+              390,
+              390,
+              372,
+              343
+            ],
+            [
+              774,
+              390,
+              372,
+              245
+            ],
+            [
+              6,
+              774,
+              372,
+              151
+            ]
+          ],
+          "poses": {
+            "windup": {
+              "file": "assets/fx/custom/xs17-windup.webp",
+              "width": 0.572,
+              "height": 0.994,
+              "left": -0.3434,
+              "tip": [
+                0.1766,
+                -0.763
+              ],
+              "grip": [
+                0.1266,
+                -0.743
+              ]
+            },
+            "strike": {
+              "file": "assets/fx/custom/xs17-strike.webp",
+              "width": 0.69,
+              "height": 0.998,
+              "left": -0.44504,
+              "tip": [
+                0.20896,
+                -0.526
+              ],
+              "grip": [
+                0.15896,
+                -0.506
+              ]
+            },
+            "follow": {
+              "file": "assets/fx/custom/xs17-follow.webp",
+              "width": 0.625,
+              "height": 0.998,
+              "left": -0.43181,
+              "tip": [
+                0.15919,
+                -0.486
+              ],
+              "grip": [
+                0.10919,
+                -0.466
+              ]
+            }
+          },
+          "idle": "assets/fx/custom/xs17-idle.webp",
+          "tip": [
+            0.990591,
+            0.41358
+          ],
+          "materialFile": "assets/fx/custom/xs17-atlas.webp",
+          "style": "xs165",
+          "cardId": "xs165",
+          "normal": true,
+          "ultimate": false,
+          "route": "shuttle",
+          "releaseMs": 135,
+          "hitTimes": [
+            356
+          ],
+          "recoveryMs": 346,
+          "mode": "simultaneous",
+          "sourceType": "hand",
+          "sourceAnchor": "出手姿态的器尖",
+          "hitAnchor": "胸腰",
+          "hitMs": 356,
+          "endMs": 702,
+          "sky": false,
+          "approach": "cast",
+          "stride": 0.086,
+          "pull": 0.105,
+          "tilt": 0.079,
+          "lift": 0.041,
+          "support": false,
+          "direction": "绣梭从握点穿出，尾线拖出一条旧伤边。",
+          "sound": "xs165",
+          "line": "红线一牵，换线！",
+          "statusOnly": false,
+          "keepReducedStances": true,
+          "force": 0.52,
+          "motion": {
+            "arc": 0.13,
+            "contact": 0.45,
+            "ink": "#32182d",
+            "shake": false
+          }
+        },
+        "scope": "targets",
+        "layer": "both",
+        "playbackRate": 1,
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 135
+          },
+          {
+            "id": "hit-01",
+            "at": 356
+          },
+          {
+            "id": "recover-start",
+            "at": 446
+          },
+          {
+            "id": "recover-end",
+            "at": 702
+          }
+        ],
+        "flight": {
+          "motif": "xs165",
+          "colors": [
+            "#e84d65",
+            "#ffd58d"
+          ],
+          "releaseMs": 135,
+          "recoverMs": 446,
+          "hitMode": "simultaneous",
+          "targetMode": "enemy",
+          "targetCount": 1,
+          "support": false,
+          "subtitle": "绣梭从握点穿出，尾线拖出一条旧伤边。",
+          "tuning": {
+            "chargeMs": 135,
+            "travelMs": 311,
+            "recoveryMs": 256,
+            "shake": 0,
+            "flash": 0,
+            "scale": 1,
+            "cutin": false,
+            "particleScale": 0.8
+          }
+        }
+      },
+      {
+        "cardId": "xs165",
+        "skillKey": "skill",
+        "skillName": "寻旧伤",
+        "name": "聂绯",
+        "palette": {
+          "primary": "#e84d65",
+          "accent": "#ffd58d",
+          "tone": "#32182d",
+          "vignette": "#2E4663"
+        },
+        "variant": "default",
+        "defaultVariant": true,
+        "mode": "action",
+        "slug": "xs165-line",
+        "hitTimes": [
+          723
+        ],
+        "baseDuration": 1269,
+        "action": {
+          "cells": [
+            [
+              6,
+              6,
+              372,
+              81
+            ],
+            [
+              390,
+              6,
+              372,
+              279
+            ],
+            [
+              774,
+              6,
+              372,
+              144
+            ],
+            [
+              6,
+              390,
+              372,
+              226
+            ],
+            [
+              390,
+              390,
+              372,
+              343
+            ],
+            [
+              774,
+              390,
+              372,
+              245
+            ],
+            [
+              6,
+              774,
+              372,
+              151
+            ]
+          ],
+          "poses": {
+            "windup": {
+              "file": "assets/fx/custom/xs17-windup.webp",
+              "width": 0.572,
+              "height": 0.994,
+              "left": -0.3434,
+              "tip": [
+                0.1766,
+                -0.763
+              ],
+              "grip": [
+                0.1266,
+                -0.743
+              ]
+            },
+            "strike": {
+              "file": "assets/fx/custom/xs17-strike.webp",
+              "width": 0.69,
+              "height": 0.998,
+              "left": -0.44504,
+              "tip": [
+                0.20896,
+                -0.526
+              ],
+              "grip": [
+                0.15896,
+                -0.506
+              ]
+            },
+            "follow": {
+              "file": "assets/fx/custom/xs17-follow.webp",
+              "width": 0.625,
+              "height": 0.998,
+              "left": -0.43181,
+              "tip": [
+                0.15919,
+                -0.486
+              ],
+              "grip": [
+                0.10919,
+                -0.466
+              ]
+            }
+          },
+          "idle": "assets/fx/custom/xs17-idle.webp",
+          "tip": [
+            0.990591,
+            0.41358
+          ],
+          "materialFile": "assets/fx/custom/xs17-atlas.webp",
+          "style": "xs165",
+          "cardId": "xs165",
+          "normal": false,
+          "ultimate": false,
+          "route": "line",
+          "releaseMs": 296,
+          "hitTimes": [
+            723
+          ],
+          "recoveryMs": 546,
+          "mode": "simultaneous",
+          "sourceType": "hand",
+          "sourceAnchor": "绣梭银尖",
+          "hitAnchor": "胸腰",
+          "hitMs": 723,
+          "endMs": 1269,
+          "sky": false,
+          "approach": "cast",
+          "stride": 0.044,
+          "pull": 0.105,
+          "tilt": 0.079,
+          "lift": 0.041,
+          "support": false,
+          "direction": "双腕拧线，红丝锁住已登记的伤线。",
+          "sound": "xs165",
+          "line": "红线一牵，换线！",
+          "statusOnly": true,
+          "register": "formation17",
+          "keepReducedStances": true,
+          "force": 0,
+          "motion": {
+            "arc": 0.15,
+            "contact": 0.45,
+            "ink": "#32182d",
+            "shake": false
+          }
+        },
+        "legacyFile": "assets/fx/sequence-v2/skill-batch05.png",
+        "scope": "targets",
+        "layer": "both",
+        "playbackRate": 1,
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 296
+          },
+          {
+            "id": "hit-01",
+            "at": 723
+          },
+          {
+            "id": "recover-start",
+            "at": 813
+          },
+          {
+            "id": "recover-end",
+            "at": 1269
+          }
+        ],
+        "flight": {
+          "motif": "xs165",
+          "colors": [
+            "#e84d65",
+            "#ffd58d"
+          ],
+          "releaseMs": 296,
+          "recoverMs": 813,
+          "hitMode": "simultaneous",
+          "targetMode": "enemy",
+          "targetCount": 1,
+          "support": false,
+          "subtitle": "双腕拧线，红丝锁住已登记的伤线。",
+          "tuning": {
+            "chargeMs": 296,
+            "travelMs": 517,
+            "recoveryMs": 456,
+            "shake": 0,
+            "flash": 0,
+            "scale": 1,
+            "cutin": false,
+            "particleScale": 0.8
+          }
+        }
+      },
+      {
+        "cardId": "xs165",
+        "skillKey": "xs165-skill-2",
+        "skillName": "走红梭",
+        "name": "聂绯",
+        "palette": {
+          "primary": "#e84d65",
+          "accent": "#ffd58d",
+          "tone": "#32182d",
+          "vignette": "#2E4663"
+        },
+        "variant": "default",
+        "defaultVariant": true,
+        "mode": "action",
+        "slug": "xs165-redThread",
+        "hitTimes": [
+          1145
+        ],
+        "baseDuration": 1961,
+        "action": {
+          "cells": [
+            [
+              6,
+              6,
+              372,
+              81
+            ],
+            [
+              390,
+              6,
+              372,
+              279
+            ],
+            [
+              774,
+              6,
+              372,
+              144
+            ],
+            [
+              6,
+              390,
+              372,
+              226
+            ],
+            [
+              390,
+              390,
+              372,
+              343
+            ],
+            [
+              774,
+              390,
+              372,
+              245
+            ],
+            [
+              6,
+              774,
+              372,
+              151
+            ]
+          ],
+          "poses": {
+            "windup": {
+              "file": "assets/fx/custom/xs17-windup.webp",
+              "width": 0.572,
+              "height": 0.994,
+              "left": -0.3434,
+              "tip": [
+                0.1766,
+                -0.763
+              ],
+              "grip": [
+                0.1266,
+                -0.743
+              ]
+            },
+            "strike": {
+              "file": "assets/fx/custom/xs17-strike.webp",
+              "width": 0.69,
+              "height": 0.998,
+              "left": -0.44504,
+              "tip": [
+                0.20896,
+                -0.526
+              ],
+              "grip": [
+                0.15896,
+                -0.506
+              ]
+            },
+            "follow": {
+              "file": "assets/fx/custom/xs17-follow.webp",
+              "width": 0.625,
+              "height": 0.998,
+              "left": -0.43181,
+              "tip": [
+                0.15919,
+                -0.486
+              ],
+              "grip": [
+                0.10919,
+                -0.466
+              ]
+            }
+          },
+          "idle": "assets/fx/custom/xs17-idle.webp",
+          "tip": [
+            0.990591,
+            0.41358
+          ],
+          "materialFile": "assets/fx/custom/xs17-atlas.webp",
+          "style": "xs165",
+          "cardId": "xs165",
+          "normal": false,
+          "ultimate": true,
+          "route": "redThread",
+          "releaseMs": 467,
+          "hitTimes": [
+            1145
+          ],
+          "recoveryMs": 816,
+          "mode": "simultaneous",
+          "sourceType": "link",
+          "sourceAnchor": "原伤线",
+          "hitAnchor": "胸腰",
+          "hitMs": 1145,
+          "endMs": 1961,
+          "sky": false,
+          "approach": "cast",
+          "stride": 0.044,
+          "pull": 0.105,
+          "tilt": 0.079,
+          "lift": 0.041,
+          "support": false,
+          "direction": "绣梭走过两名相邻者之间的伤线，婚帆吃风，旧端松弛回弹。",
+          "sound": "xs165",
+          "line": "红线一牵，换线！",
+          "voiceFile": "content/cards/xs165/assets/audio/xs17-ultimate.mp3",
+          "statusOnly": true,
+          "register": "formation17",
+          "keepReducedStances": true,
+          "force": 0,
+          "motion": {
+            "arc": -0.34,
+            "contact": 0.39,
+            "ink": "#32182d",
+            "shake": false
+          }
+        },
+        "legacyFile": "assets/fx/sequence-v2/xs165-skill-2-batch05.png",
+        "scope": "targets",
+        "layer": "both",
+        "playbackRate": 1,
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 467
+          },
+          {
+            "id": "hit-01",
+            "at": 1145
+          },
+          {
+            "id": "recover-start",
+            "at": 1235
+          },
+          {
+            "id": "recover-end",
+            "at": 1961
+          }
+        ],
+        "flight": {
+          "motif": "xs165",
+          "colors": [
+            "#e84d65",
+            "#ffd58d"
+          ],
+          "releaseMs": 467,
+          "recoverMs": 1235,
+          "hitMode": "simultaneous",
+          "targetMode": "enemy",
+          "targetCount": 2,
+          "support": false,
+          "subtitle": "绣梭走过两名相邻者之间的伤线，婚帆吃风，旧端松弛回弹。",
+          "tuning": {
+            "chargeMs": 467,
+            "travelMs": 768,
+            "recoveryMs": 726,
+            "shake": 0,
+            "flash": 0,
+            "scale": 1,
+            "cutin": false,
+            "particleScale": 0.8
+          }
+        }
+      }
+    ]
+  }
 }

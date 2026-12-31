@@ -653,17 +653,125 @@
       vfx?.spawnScreenShatter?.(dst.x, dst.y, target.crit ? fxAccent : fxColor, 0.9);
     }
 
+    function authoredAction(action) {
+      const {beats,draw}=action, duration=sequence.baseDuration;
+      const first=sequence.hitTimes[0],last=beats.at(-1)?.time??first;
+      const heavy=['mallet','kiln','hull'].includes(sequence.choreography.kind);
+      let start, previous=0;
+      async function through(end) {
+        if(!valid()) return false;
+        const from=Math.min(end,Math.max(previous,motionTime()-start));
+        // The previous paint snapped to an exact contact, possibly partway through
+        // a display frame. Spread that small remainder over the next interval so
+        // the first frame after a hit doesn't jump twice as far. Keep deadlines
+        // on the battle clock even after a stall, pause, or speed change.
+        const visibleFrom=Math.max(previous,from-(1000/60)*(battle.speed||1));
+        const result=await tween(end-from,t=>{
+          // Keep the preceding impact visible for this paint. A swap needs an
+          // immediate redraw because merge() has already moved the real buttons.
+          if(t || previous===0 || event.swapped?.length) draw(t===1?end:visibleFrom+(end-visibleFrom)*t);
+        },true);
+        previous=end;
+        return result && valid();
+      }
+      async function segments(onImpact) {
+        start=motionTime();
+        // The portrait is part of the opening motion. End it by release,
+        // without an extra cut-in clock before the character can move.
+        const release=sequence.flight.releaseMs;
+        const intro=isUltimateSkill && !battle.report?.training && !reduced
+          ? portrait(release,true) : null;
+        const [launched]=await Promise.all([through(release),intro]);
+        if(!launched || !valid()) return false;
+        if(battle.markPhase && !await battle.markPhase('release')) return false;
+        if(sequence.flight.sound) sfx?.play(sequence.flight.sound);
+        for(let i=0;i<beats.length;) {
+          const at=beats[i].time;
+          if(!await through(at)) return false;
+          let accent=null;
+          do {
+            const beat=beats[i++];
+            if(!beat.blocked && (beat.target.damage || beat.target.absorbed || beat.target.heal || beat.target.shield)) {
+              if(!accent || beat.target.crit) accent=beat.target;
+            }
+            onImpact(beat.target,beat.index,beat.last);
+          } while(i<beats.length && beats[i].time===at);
+          if(accent && !battle.report?.training) {
+            const final=at===last;
+            if(accent.damage || accent.absorbed) {
+              // One accent for the entire column, including mixed critical hits.
+              const slam=sequence.skillKey==='xs029-skill-2';
+              sfx?.play(slam?'bronze-slam':accent.crit?'crit':source.girlId==='xs029'?'bell':'hit');
+              if(!reduced) {
+                vfx?.shake((final?(isUltimateSkill?7:4):2.1)*(accent.crit?1.17:1),final?170:78,
+                  (source.side==='enemy'?-1:1)*(heavy?.22:1),heavy?1:.15);
+                // Contact compression lives in the sampled pose. Slowing only the
+                // camera here made it fall behind the cast and jump on recovery.
+              }
+            } else sfx?.play(accent.heal?'heal':'shield');
+          }
+          if (battle.markPhase && !await battle.markPhase('hit')) return false;
+        }
+        if (!beats.length) return through(first);
+        return true;
+      }
+      async function finish() {
+        if(!valid() || (battle.markPhase && !await battle.markPhase('recover'))) return;
+        await through(duration);
+      }
+      return {duration,segments,finish};
+    }
+
+    let directed=null;
     async function begin() {
-      if (!valid() || event.skipped || !["action", "summon"].includes(event.kind) || event.passive) { cancel(); return api; }
+      const reaction = !reduced && (root.Legion27FX?.reaction(source,event) || root.Resonance26FX?.reaction(source,event));
+      const fracture = event.kind === "aura" && event.skill_key === "bell-unwind";
+      if (!valid() || event.skipped || (!reaction && !fracture && (!["action", "summon"].includes(event.kind) || event.passive))) { cancel(); return api; }
       active.add(api);
       monitor = frame(watch);
       if (battle.menuPaused && !await tween(0)) return api;
 
-      if (!reduced && sequence && recipe && root.FrostSequenceBattle) {
-        sequenceAction = root.FrostSequenceBattle.begin(battle, source, event, recipe, sequence);
+      // The game uses battle.stage for the map. The painter needs its DOM plane.
+      const view = Object.create(battle, {
+        stage: {value: stage}, isCurrent: {value: valid}, playbackTime: {value: motionTime},
+        contactAt: {get: () => battle.contactAt, set: time => { battle.contactAt = time; }},
+      });
+      if (!reduced && source.bellEntry && root.FrostBellFX) {
+        directed = root.FrostBellFX.cast(view, source, event, sfx);
+        if (directed) {
+          cleanup.push(directed.destroy);
+          return api;
+        }
+      }
+      if (fracture) { cancel(); return api; }
+      if (!reduced && source.monsterId && root.MonsterMotion?.cast) {
+        const cast = root.MonsterMotion.cast(view, source, event, tween);
+        if (cast) {
+          cleanup.push(cast.destroy);
+          if (await cast.ready() && valid()) { directed=cast; return api; }
+          cast.destroy();
+          if (!valid()) return api;
+        }
+      }
+      const track = !reduced && (reaction || root.FrostActionTracks?.select(sequence));
+      if (track && root.FrostActionBattle && (event.kind === "action" || reaction)) {
+        const assets = root.FrostActionTracks.preload(source.girlId,track.action);
+        await assets?.ready;
+        if (!valid()) return api;
+        if (assets?.failures) scene.dataset.sequenceFailure = source.girlId + "/" + skillKey;
+        directed = root.FrostActionBattle.begin(view,source,event,track,reduced,sfx);
+        cleanup.push(directed.destroy);
+        return api;
+      }
+      if (!reduced && sequence && (recipe || sequence.mode === "choreography") && root.FrostSequenceBattle) {
+        sequenceAction = root.FrostSequenceBattle.begin(view, source, event, recipe, sequence);
         cleanup.push(() => sequenceAction.destroy());
         while (valid() && !sequenceAction.ready()) await new Promise(resolve => setTimeout(resolve, 16));
         if (!valid()) return api;
+        if (sequenceAction.beats) {
+          directed = authoredAction(sequenceAction);
+          return api;
+        }
         sequenceActive = sequenceAction.loaded();
         if (sequenceActive) {
           if (!battle.report?.training && !reduced) {
@@ -1071,6 +1179,7 @@
       try {
         if (valid()) {
           vfx?.resetCamera();
+          if (directed) { await directed.finish(); return; }
           if (sequenceActive) {
             await tween(Math.max(0, sequence.baseDuration - sequenceTime) * sequenceTempo, t =>
               sequenceAction.draw(sequenceTime + t * (sequence.baseDuration - sequenceTime)));
@@ -1092,8 +1201,9 @@
     }
 
     const api = {
-      battle, begin, impact, get segments() { return (sequenceActive || dream) && targets.some(t => t.parts?.length) ? segments : null; }, finish, cancel,
+      battle, begin, impact, get segments() { return directed ? directed.segments : (sequenceActive || dream) && targets.some(t => t.parts?.length) ? segments : null; }, finish, cancel,
       get durationMs() {
+        if (directed) return directed.duration;
         return sequenceActive ? sequence.baseDuration * sequenceTempo
           : dream ? dreamProfile.durationMs * dreamTempo
             : chargeMs + travelMs + recoveryMs;

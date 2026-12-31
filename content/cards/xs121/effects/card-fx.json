@@ -8,12 +8,10 @@
       "skillName": "断臂拾铁",
       "variant": "collect",
       "defaultVariant": true,
-      "mode": "sheet",
+      "mode": "choreography",
       "slug": "xs121-skill-collect",
-      "file": "assets/fx/sequence-v2/skill-batch03.png",
-      "columns": 6,
-      "rows": 4,
-      "frames": 24,
+      "file": "assets/fx/custom/strike28.webp",
+      "frames": 75,
       "mood": "fury",
       "subPalette": "earth_magnet_forge",
       "palette": {
@@ -22,31 +20,59 @@
         "tone": "#1D2B3A",
         "vignette": "#324E6B"
       },
-      "env": {
-        "theme": "magnet_forge",
-        "tone": "#1D2B3A",
-        "vignette": "#324E6B",
-        "rim": "#7EB4DB",
-        "accent": "#F08C5B",
-        "intensity": 0.85,
-        "motes": 24,
-        "groundPool": true,
-        "shatterOnUlt": false,
-        "hitStopOnUlt": false
-      },
-      "baseDuration": 2400,
+      "baseDuration": 1250,
       "hitTimes": [
-        850
+        720
       ],
       "playbackRate": 1,
-      "scope": "targets",
-      "sizeFactor": 0.72,
-      "layer": "both",
-      "blend": "normal",
-      "anchor": {
-        "x": 0.5,
-        "y": 0.72
-      }
+      "timeScale": 1,
+      "choreography": {
+        "kind": "strike28",
+        "gesture": "chambers"
+      },
+      "flight": {
+        "releaseMs": 259,
+        "recoverMs": 830,
+        "hitMode": "perTarget",
+        "targetMode": "row",
+        "support": false,
+        "row": "front",
+        "diagonal": false,
+        "targetCount": 3,
+        "colors": [
+          "#5E8CB2",
+          "#F08C5B"
+        ],
+        "subtitle": "钢拳前砸，铁屑回收",
+        "sound": "cast",
+        "tuning": {
+          "chargeMs": 259,
+          "travelMs": 571,
+          "recoveryMs": 420
+        }
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 259
+        },
+        {
+          "id": "hit-01",
+          "at": 720
+        },
+        {
+          "id": "recover-start",
+          "at": 830
+        },
+        {
+          "id": "recover-end",
+          "at": 1250
+        }
+      ]
     },
     {
       "name": "段鸣铁",
@@ -54,12 +80,10 @@
       "skillName": "断臂拾铁",
       "variant": "assign",
       "defaultVariant": false,
-      "mode": "sheet",
+      "mode": "choreography",
       "slug": "xs121-skill-assign",
-      "file": "assets/fx/sequence-v2/skill-batch03.png",
-      "columns": 6,
-      "rows": 4,
-      "frames": 24,
+      "file": "assets/fx/custom/strike28.webp",
+      "frames": 75,
       "mood": "fury",
       "subPalette": "earth_magnet_forge",
       "palette": {
@@ -68,32 +92,59 @@
         "tone": "#1D2B3A",
         "vignette": "#324E6B"
       },
-      "env": {
-        "theme": "magnet_forge",
-        "tone": "#1D2B3A",
-        "vignette": "#324E6B",
-        "rim": "#7EB4DB",
-        "accent": "#F08C5B",
-        "intensity": 0.85,
-        "motes": 24,
-        "groundPool": true,
-        "shatterOnUlt": false,
-        "hitStopOnUlt": false
-      },
-      "baseDuration": 2400,
+      "baseDuration": 1250,
       "hitTimes": [
-        1100,
-        1280
+        720
       ],
       "playbackRate": 1,
-      "scope": "targets",
-      "sizeFactor": 0.72,
-      "layer": "both",
-      "blend": "normal",
-      "anchor": {
-        "x": 0.5,
-        "y": 0.72
-      }
+      "timeScale": 1,
+      "choreography": {
+        "kind": "strike28",
+        "gesture": "chambers"
+      },
+      "flight": {
+        "releaseMs": 259,
+        "recoverMs": 830,
+        "hitMode": "perTarget",
+        "targetMode": "column",
+        "support": false,
+        "row": "front",
+        "diagonal": false,
+        "targetCount": 2,
+        "colors": [
+          "#5E8CB2",
+          "#F08C5B"
+        ],
+        "subtitle": "钢拳前砸，铁屑回收",
+        "sound": "cast",
+        "tuning": {
+          "chargeMs": 259,
+          "travelMs": 571,
+          "recoveryMs": 420
+        }
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 259
+        },
+        {
+          "id": "hit-01",
+          "at": 720
+        },
+        {
+          "id": "recover-start",
+          "at": 830
+        },
+        {
+          "id": "recover-end",
+          "at": 1250
+        }
+      ]
     },
     {
       "name": "段鸣铁",
@@ -101,12 +152,10 @@
       "skillName": "断臂拾铁",
       "variant": "default",
       "defaultVariant": false,
-      "mode": "sheet",
+      "mode": "choreography",
       "slug": "xs121-skill-default",
-      "file": "assets/fx/sequence-v2/skill-batch03.png",
-      "columns": 6,
-      "rows": 4,
-      "frames": 24,
+      "file": "assets/fx/custom/strike28.webp",
+      "frames": 75,
       "mood": "fury",
       "subPalette": "earth_magnet_forge",
       "palette": {
@@ -115,31 +164,59 @@
         "tone": "#1D2B3A",
         "vignette": "#324E6B"
       },
-      "env": {
-        "theme": "magnet_forge",
-        "tone": "#1D2B3A",
-        "vignette": "#324E6B",
-        "rim": "#7EB4DB",
-        "accent": "#F08C5B",
-        "intensity": 0.85,
-        "motes": 24,
-        "groundPool": true,
-        "shatterOnUlt": false,
-        "hitStopOnUlt": false
-      },
-      "baseDuration": 2400,
+      "baseDuration": 1250,
       "hitTimes": [
-        1100
+        720
       ],
       "playbackRate": 1,
-      "scope": "targets",
-      "sizeFactor": 0.72,
-      "layer": "both",
-      "blend": "normal",
-      "anchor": {
-        "x": 0.5,
-        "y": 0.72
-      }
+      "timeScale": 1,
+      "choreography": {
+        "kind": "strike28",
+        "gesture": "chambers"
+      },
+      "flight": {
+        "releaseMs": 259,
+        "recoverMs": 830,
+        "hitMode": "perTarget",
+        "targetMode": "row",
+        "support": false,
+        "row": "front",
+        "diagonal": false,
+        "targetCount": 3,
+        "colors": [
+          "#5E8CB2",
+          "#F08C5B"
+        ],
+        "subtitle": "钢拳前砸，铁屑回收",
+        "sound": "cast",
+        "tuning": {
+          "chargeMs": 259,
+          "travelMs": 571,
+          "recoveryMs": 420
+        }
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 259
+        },
+        {
+          "id": "hit-01",
+          "at": 720
+        },
+        {
+          "id": "recover-start",
+          "at": 830
+        },
+        {
+          "id": "recover-end",
+          "at": 1250
+        }
+      ]
     },
     {
       "name": "段鸣铁",
@@ -147,12 +224,10 @@
       "skillName": "压芯远送",
       "variant": "base",
       "defaultVariant": true,
-      "mode": "sheet",
+      "mode": "choreography",
       "slug": "xs121-ult-base",
-      "file": "assets/fx/sequence-v2/xs121-skill-2-batch03.png",
-      "columns": 8,
-      "rows": 8,
-      "frames": 64,
+      "file": "assets/fx/custom/strike28.webp",
+      "frames": 127,
       "mood": "rage",
       "subPalette": "earth_magnet_forge",
       "palette": {
@@ -161,31 +236,59 @@
         "tone": "#1D2B3A",
         "vignette": "#324E6B"
       },
-      "env": {
-        "theme": "magnet_forge",
-        "tone": "#1D2B3A",
-        "vignette": "#324E6B",
-        "rim": "#7EB4DB",
-        "accent": "#F08C5B",
-        "intensity": 1.12,
-        "motes": 38,
-        "groundPool": true,
-        "shatterOnUlt": true,
-        "hitStopOnUlt": true
-      },
-      "baseDuration": 3800,
+      "baseDuration": 2110,
       "hitTimes": [
-        2050
+        1480
       ],
       "playbackRate": 1,
-      "scope": "shared",
-      "sizeFactor": 0.56,
-      "layer": "both",
-      "blend": "normal",
-      "anchor": {
-        "x": 0.5,
-        "y": 0.72
-      }
+      "timeScale": 1,
+      "choreography": {
+        "kind": "strike28",
+        "gesture": "chambers"
+      },
+      "flight": {
+        "releaseMs": 622,
+        "recoverMs": 1590,
+        "hitMode": "perTarget",
+        "targetMode": "column",
+        "support": false,
+        "row": "front",
+        "diagonal": false,
+        "targetCount": 2,
+        "colors": [
+          "#5E8CB2",
+          "#F08C5B"
+        ],
+        "subtitle": "双轨架炮，芯弹贯列",
+        "sound": "cast",
+        "tuning": {
+          "chargeMs": 622,
+          "travelMs": 968,
+          "recoveryMs": 520
+        }
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 622
+        },
+        {
+          "id": "hit-01",
+          "at": 1480
+        },
+        {
+          "id": "recover-start",
+          "at": 1590
+        },
+        {
+          "id": "recover-end",
+          "at": 2110
+        }
+      ]
     },
     {
       "name": "段鸣铁",
@@ -193,12 +296,10 @@
       "skillName": "压芯远送",
       "variant": "charged",
       "defaultVariant": false,
-      "mode": "sheet",
+      "mode": "choreography",
       "slug": "xs121-ult-charged",
-      "file": "assets/fx/sequence-v2/xs121-skill-2-batch03.png",
-      "columns": 8,
-      "rows": 8,
-      "frames": 64,
+      "file": "assets/fx/custom/strike28.webp",
+      "frames": 127,
       "mood": "rage",
       "subPalette": "earth_magnet_forge",
       "palette": {
@@ -207,31 +308,59 @@
         "tone": "#1D2B3A",
         "vignette": "#324E6B"
       },
-      "env": {
-        "theme": "magnet_forge",
-        "tone": "#1D2B3A",
-        "vignette": "#324E6B",
-        "rim": "#7EB4DB",
-        "accent": "#F08C5B",
-        "intensity": 1.12,
-        "motes": 38,
-        "groundPool": true,
-        "shatterOnUlt": true,
-        "hitStopOnUlt": true
-      },
-      "baseDuration": 3800,
+      "baseDuration": 2110,
       "hitTimes": [
-        2050
+        1480
       ],
       "playbackRate": 1,
-      "scope": "shared",
-      "sizeFactor": 0.56,
-      "layer": "both",
-      "blend": "normal",
-      "anchor": {
-        "x": 0.5,
-        "y": 0.72
-      }
+      "timeScale": 1,
+      "choreography": {
+        "kind": "strike28",
+        "gesture": "chambers"
+      },
+      "flight": {
+        "releaseMs": 622,
+        "recoverMs": 1590,
+        "hitMode": "perTarget",
+        "targetMode": "column",
+        "support": false,
+        "row": "front",
+        "diagonal": false,
+        "targetCount": 2,
+        "colors": [
+          "#5E8CB2",
+          "#F08C5B"
+        ],
+        "subtitle": "双轨架炮，芯弹贯列",
+        "sound": "cast",
+        "tuning": {
+          "chargeMs": 622,
+          "travelMs": 968,
+          "recoveryMs": 520
+        }
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 622
+        },
+        {
+          "id": "hit-01",
+          "at": 1480
+        },
+        {
+          "id": "recover-start",
+          "at": 1590
+        },
+        {
+          "id": "recover-end",
+          "at": 2110
+        }
+      ]
     },
     {
       "name": "段鸣铁",
@@ -239,12 +368,10 @@
       "skillName": "压芯远送",
       "variant": "core",
       "defaultVariant": false,
-      "mode": "sheet",
+      "mode": "choreography",
       "slug": "xs121-ult-core",
-      "file": "assets/fx/sequence-v2/xs121-skill-2-batch03.png",
-      "columns": 8,
-      "rows": 8,
-      "frames": 64,
+      "file": "assets/fx/custom/strike28.webp",
+      "frames": 127,
       "mood": "rage",
       "subPalette": "earth_magnet_forge",
       "palette": {
@@ -253,31 +380,59 @@
         "tone": "#1D2B3A",
         "vignette": "#324E6B"
       },
-      "env": {
-        "theme": "magnet_forge",
-        "tone": "#1D2B3A",
-        "vignette": "#324E6B",
-        "rim": "#7EB4DB",
-        "accent": "#F08C5B",
-        "intensity": 1.12,
-        "motes": 38,
-        "groundPool": true,
-        "shatterOnUlt": true,
-        "hitStopOnUlt": true
-      },
-      "baseDuration": 3800,
+      "baseDuration": 2110,
       "hitTimes": [
-        2050
+        1480
       ],
       "playbackRate": 1,
-      "scope": "shared",
-      "sizeFactor": 0.56,
-      "layer": "both",
-      "blend": "normal",
-      "anchor": {
-        "x": 0.5,
-        "y": 0.72
-      }
+      "timeScale": 1,
+      "choreography": {
+        "kind": "strike28",
+        "gesture": "chambers"
+      },
+      "flight": {
+        "releaseMs": 622,
+        "recoverMs": 1590,
+        "hitMode": "perTarget",
+        "targetMode": "column",
+        "support": false,
+        "row": "front",
+        "diagonal": false,
+        "targetCount": 2,
+        "colors": [
+          "#5E8CB2",
+          "#F08C5B"
+        ],
+        "subtitle": "双轨架炮，芯弹贯列",
+        "sound": "cast",
+        "tuning": {
+          "chargeMs": 622,
+          "travelMs": 968,
+          "recoveryMs": 520
+        }
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 622
+        },
+        {
+          "id": "hit-01",
+          "at": 1480
+        },
+        {
+          "id": "recover-start",
+          "at": 1590
+        },
+        {
+          "id": "recover-end",
+          "at": 2110
+        }
+      ]
     },
     {
       "name": "段鸣铁",
@@ -285,12 +440,10 @@
       "skillName": "压芯远送",
       "variant": "default",
       "defaultVariant": false,
-      "mode": "sheet",
+      "mode": "choreography",
       "slug": "xs121-ult-default",
-      "file": "assets/fx/sequence-v2/xs121-skill-2-batch03.png",
-      "columns": 8,
-      "rows": 8,
-      "frames": 64,
+      "file": "assets/fx/custom/strike28.webp",
+      "frames": 127,
       "mood": "rage",
       "subPalette": "earth_magnet_forge",
       "palette": {
@@ -299,31 +452,59 @@
         "tone": "#1D2B3A",
         "vignette": "#324E6B"
       },
-      "env": {
-        "theme": "magnet_forge",
-        "tone": "#1D2B3A",
-        "vignette": "#324E6B",
-        "rim": "#7EB4DB",
-        "accent": "#F08C5B",
-        "intensity": 1.12,
-        "motes": 38,
-        "groundPool": true,
-        "shatterOnUlt": true,
-        "hitStopOnUlt": true
-      },
-      "baseDuration": 3800,
+      "baseDuration": 2110,
       "hitTimes": [
-        2050
+        1480
       ],
       "playbackRate": 1,
-      "scope": "shared",
-      "sizeFactor": 0.56,
-      "layer": "both",
-      "blend": "normal",
-      "anchor": {
-        "x": 0.5,
-        "y": 0.72
-      }
+      "timeScale": 1,
+      "choreography": {
+        "kind": "strike28",
+        "gesture": "chambers"
+      },
+      "flight": {
+        "releaseMs": 622,
+        "recoverMs": 1590,
+        "hitMode": "perTarget",
+        "targetMode": "column",
+        "support": false,
+        "row": "front",
+        "diagonal": false,
+        "targetCount": 2,
+        "colors": [
+          "#5E8CB2",
+          "#F08C5B"
+        ],
+        "subtitle": "双轨架炮，芯弹贯列",
+        "sound": "cast",
+        "tuning": {
+          "chargeMs": 622,
+          "travelMs": 968,
+          "recoveryMs": 520
+        }
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 622
+        },
+        {
+          "id": "hit-01",
+          "at": 1480
+        },
+        {
+          "id": "recover-start",
+          "at": 1590
+        },
+        {
+          "id": "recover-end",
+          "at": 2110
+        }
+      ]
     }
   ]
 }

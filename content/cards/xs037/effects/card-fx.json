@@ -8,8 +8,203 @@
       "skillName": "湿甲贯水",
       "variant": "default",
       "defaultVariant": true,
+      "mode": "choreography",
+      "slug": "xs037-skill-recon02",
+      "file": "assets/fx/custom/recon02-subject.png",
+      "columns": 1,
+      "rows": 1,
+      "frames": 24,
+      "mood": "calm",
+      "subPalette": "r5_water_wet_armor",
+      "palette": {
+        "primary": "#36A8E0",
+        "accent": "#DFF8FF",
+        "tone": "#10283B",
+        "vignette": "#1C4D70"
+      },
+      "env": {
+        "theme": "tide_surge",
+        "tone": "#10283B",
+        "vignette": "#1C4D70",
+        "rim": "#6CC9F5",
+        "accent": "#DFF8FF",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 1410,
+      "hitTimes": [
+        700
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      },
+      "reconstructionBatch": "xs-fx-batch01-recon02",
+      "sourceFrames": [
+        "assets/fx/custom/recon02-subject.png",
+        "assets/fx/custom/recon03-detail.png",
+        "assets/fx/custom/recon04-materials.webp",
+        "assets/fx/custom/recon04-ready.webp",
+        "assets/fx/custom/recon04-strike.webp"
+      ],
+      "legacyFile": "assets/fx/sequence-v2/skill-batch08.png",
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 230
+        },
+        {
+          "id": "hit-01",
+          "at": 700
+        },
+        {
+          "id": "recover-end",
+          "at": 1410
+        }
+      ],
+      "choreography": {
+        "revision": 3,
+        "kind": "tide",
+        "design": "推腕送浪，卷边下压，浪沫向前翻",
+        "support": false,
+        "detailFile": "assets/fx/custom/recon03-detail.png",
+        "materialFile": "assets/fx/custom/recon04-materials.webp",
+        "poses": {
+          "ready": "assets/fx/custom/recon04-ready.webp",
+          "strike": "assets/fx/custom/recon04-strike.webp"
+        }
+      },
+      "flight": {
+        "releaseMs": 230,
+        "recoverMs": 960,
+        "hitMode": "perTarget",
+        "targetMode": "row",
+        "support": false,
+        "colors": [
+          "#36A8E0",
+          "#DFF8FF"
+        ]
+      },
+      "castFile": "assets/fx/custom/recon02-subject.png"
+    },
+    {
+      "name": "瞿砥潮",
+      "skillKey": "xs037-skill-2",
+      "skillName": "横潮慢步",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "choreography",
+      "slug": "xs037-xs037-skill-2-recon02",
+      "file": "assets/fx/custom/recon02-ultimate.png",
+      "columns": 1,
+      "rows": 1,
+      "frames": 64,
+      "mood": "fury",
+      "subPalette": "r5_water_wet_armor",
+      "palette": {
+        "primary": "#36A8E0",
+        "accent": "#DFF8FF",
+        "tone": "#10283B",
+        "vignette": "#1C4D70"
+      },
+      "env": {
+        "theme": "tide_surge",
+        "tone": "#10283B",
+        "vignette": "#1C4D70",
+        "rim": "#6CC9F5",
+        "accent": "#DFF8FF",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 1700,
+      "hitTimes": [
+        840
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.58,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      },
+      "reconstructionBatch": "xs-fx-batch01-recon02",
+      "sourceFrames": [
+        "assets/fx/custom/recon02-subject.png",
+        "assets/fx/custom/recon02-ultimate.png",
+        "assets/fx/custom/recon03-detail.png",
+        "assets/fx/custom/recon04-materials.webp",
+        "assets/fx/custom/recon04-ready.webp",
+        "assets/fx/custom/recon04-strike.webp"
+      ],
+      "legacyFile": "assets/fx/sequence-v2/xs037-skill-2-batch08.png",
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 280
+        },
+        {
+          "id": "hit-01",
+          "at": 840
+        },
+        {
+          "id": "recover-end",
+          "at": 1700
+        }
+      ],
+      "choreography": {
+        "revision": 3,
+        "kind": "tide",
+        "design": "整道潮壁压向实际受击者，过点后受阻前行，回沫扫地",
+        "support": false,
+        "detailFile": "assets/fx/custom/recon03-detail.png",
+        "materialFile": "assets/fx/custom/recon04-materials.webp",
+        "poses": {
+          "ready": "assets/fx/custom/recon04-ready.webp",
+          "strike": "assets/fx/custom/recon04-strike.webp"
+        }
+      },
+      "flight": {
+        "releaseMs": 280,
+        "recoverMs": 1100,
+        "hitMode": "perTarget",
+        "targetMode": "enemy",
+        "support": false,
+        "colors": [
+          "#36A8E0",
+          "#DFF8FF"
+        ]
+      },
+      "castFile": "assets/fx/custom/recon02-subject.png"
+    },
+    {
+      "name": "瞿砥潮",
+      "skillKey": "skill",
+      "skillName": "湿甲贯水",
+      "variant": "legacy-default",
+      "defaultVariant": false,
       "mode": "sheet",
-      "slug": "xs037-skill-default",
+      "slug": "xs037-skill-default-legacy",
       "file": "assets/fx/sequence-v2/skill-batch08.png",
       "columns": 6,
       "rows": 4,
@@ -46,16 +241,17 @@
       "anchor": {
         "x": 0.5,
         "y": 0.72
-      }
+      },
+      "reconstructionBatch": "legacy"
     },
     {
       "name": "瞿砥潮",
       "skillKey": "xs037-skill-2",
       "skillName": "横潮慢步",
-      "variant": "default",
-      "defaultVariant": true,
+      "variant": "legacy-default",
+      "defaultVariant": false,
       "mode": "sheet",
-      "slug": "xs037-ult-default",
+      "slug": "xs037-ult-default-legacy",
       "file": "assets/fx/sequence-v2/xs037-skill-2-batch08.png",
       "columns": 8,
       "rows": 8,
@@ -92,7 +288,154 @@
       "anchor": {
         "x": 0.5,
         "y": 0.72
-      }
+      },
+      "reconstructionBatch": "legacy"
+    },
+    {
+      "name": "瞿砥潮",
+      "skillKey": "skill",
+      "skillName": "湿甲贯水",
+      "variant": "recon01-replay",
+      "defaultVariant": false,
+      "mode": "sheet",
+      "slug": "xs037-skill-default-recon01-replay",
+      "file": "assets/fx/sequence-v2/skill-recon01.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "calm",
+      "subPalette": "r5_water_wet_armor",
+      "palette": {
+        "primary": "#36A8E0",
+        "accent": "#DFF8FF",
+        "tone": "#10283B",
+        "vignette": "#1C4D70"
+      },
+      "env": {
+        "theme": "tide_surge",
+        "tone": "#10283B",
+        "vignette": "#1C4D70",
+        "rim": "#6CC9F5",
+        "accent": "#DFF8FF",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2540,
+      "hitTimes": [
+        1200
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "back",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      },
+      "reconstructionBatch": "xs-fx-batch01",
+      "sourceFrames": [
+        "assets/fx/custom/skill-recon01-cast.png",
+        "assets/fx/custom/skill-recon01-impact.png"
+      ],
+      "previewGif": "assets/fx/custom/skill-recon01.gif",
+      "legacyFile": "assets/fx/sequence-v2/skill-batch08.png",
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 730
+        },
+        {
+          "id": "hit-01",
+          "at": 1200
+        },
+        {
+          "id": "recover-end",
+          "at": 2540
+        }
+      ]
+    },
+    {
+      "name": "瞿砥潮",
+      "skillKey": "xs037-skill-2",
+      "skillName": "横潮慢步",
+      "variant": "recon01-replay",
+      "defaultVariant": false,
+      "mode": "sheet",
+      "slug": "xs037-xs037-skill-2-default-recon01-replay",
+      "file": "assets/fx/sequence-v2/xs037-skill-2-recon01.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "fury",
+      "subPalette": "r5_water_wet_armor",
+      "palette": {
+        "primary": "#36A8E0",
+        "accent": "#DFF8FF",
+        "tone": "#10283B",
+        "vignette": "#1C4D70"
+      },
+      "env": {
+        "theme": "tide_surge",
+        "tone": "#10283B",
+        "vignette": "#1C4D70",
+        "rim": "#6CC9F5",
+        "accent": "#DFF8FF",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 3400,
+      "hitTimes": [
+        1760
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.58,
+      "layer": "back",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      },
+      "reconstructionBatch": "xs-fx-batch01",
+      "sourceFrames": [
+        "assets/fx/custom/ult-recon01-cast.png",
+        "assets/fx/custom/ult-recon01-impact.png"
+      ],
+      "previewGif": "assets/fx/custom/xs037-skill-2-recon01.gif",
+      "legacyFile": "assets/fx/sequence-v2/xs037-skill-2-batch08.png",
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 1200
+        },
+        {
+          "id": "hit-01",
+          "at": 1760
+        },
+        {
+          "id": "recover-end",
+          "at": 4800
+        }
+      ]
     }
-  ]
+  ],
+  "reconstructionBatch": "xs-fx-batch01-recon02",
+  "selectedAt": "2026-12-23",
+  "status": "review",
+  "legacyEntries": 2
 }

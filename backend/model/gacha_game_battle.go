@@ -79,6 +79,15 @@ type GachaBattleUnit struct {
 }
 
 type GachaBattleTarget struct {
+	RiverBeat     int                 `json:"riverBeat,omitempty"`
+	Revived       bool                `json:"revived,omitempty"`
+	FerryDebt     bool                `json:"ferryDebt,omitempty"`
+	RavenBite     bool                `json:"ravenBite,omitempty"`
+	Fox19         bool                `json:"fox19,omitempty"`
+	Summon19      bool                `json:"summon19,omitempty"`
+	Stored26      bool                `json:"stored26,omitempty"`
+	Overheal      bool                `json:"overheal,omitempty"`
+	DidCleanse    bool                `json:"didCleanse,omitempty"`
 	Parts         []GachaBattleTarget `json:"parts,omitempty"`
 	ShieldRemoved int                 `json:"shield_removed,omitempty"`
 	Cost          bool                `json:"cost,omitempty"`
@@ -98,6 +107,7 @@ type GachaBattleTarget struct {
 }
 
 type GachaBattleEvent struct {
+	FXContext          map[string]any        `json:"fxContext,omitempty"`
 	Synergy            bool                  `json:"synergy,omitempty"`
 	Waited             bool                  `json:"waited,omitempty"`
 	Reason             string                `json:"reason,omitempty"`
@@ -188,6 +198,7 @@ type gachaCombat struct {
 	rng                *rand.Rand
 	formula            GachaFormula
 	report             *GachaBattleReport
+	logOnly            bool // Adventure displays the action log without an animated replay.
 	pvp                bool
 	mechanic           string
 	guildAfflictions   []string

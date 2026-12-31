@@ -1,0 +1,381 @@
+#battle-scene .unit.action-driven .u-body { animation: none !important; will-change: transform; }
+#battle-scene .unit.action-driven .u-ring { animation: none; opacity: 0; }
+/* Only the shadow needs these values. Don't invalidate the entire health, rage
+   and status subtree on every recoil frame in a six-target attack. */
+@property --action-x { syntax: '<length>'; inherits: false; initial-value: 0px; }
+@property --action-y { syntax: '<length>'; inherits: false; initial-value: 0px; }
+#battle-scene .unit.action-driven::before, #battle-scene .unit.action-driven::after {
+  --action-x: inherit;
+  --action-y: inherit;
+  translate: var(--action-x,0px) var(--action-y,0px);
+}
+#battle-scene .action-posed .u-face { visibility: hidden; }
+#battle-scene .action-flash {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain;
+  object-position: center bottom; opacity: 0; will-change: opacity; pointer-events: none;
+}
+#battle-scene .action-stance {
+  position: absolute; bottom: 3%; max-width: none; max-height: none; pointer-events: none;
+  /* The transformed .u-body isolates the weighted poses from the battlefield. */
+  mix-blend-mode: plus-lighter;
+  filter: drop-shadow(0 4px 5px #08091799);
+}
+
+/* fx/standard-standing.css */
+/* Opening-card presentation. Every source portrait is authored in one neutral
+   standing pose facing right. The enemy .u-body mirror supplies the opposing
+   direction, while the face itself stays upright and centered. Action tracks
+   continue to animate .u-body and action overlays after the opening beat. */
+#battle-scene .unit[data-girl-id] .u-face {
+  --foot-x: 0%;
+  --spine: 0deg;
+  --look: 1;
+}
+
+/* A small depth cue keeps the six cards readable without baking a floor or
+   shadow into the artwork. It is intentionally limited to the resting face. */
+#battle-scene .unit[data-girl-id] .u-face:not(.action-flash) {
+  image-rendering: auto;
+  backface-visibility: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #battle-scene .unit[data-girl-id] .u-face {
+    transition: none !important;
+  }
+}
+
+/* fx/batch11-light.css */
+/* The source img still sizes the flex item and carries all dynamic filters.
+   The cached pixels live in the same mirrored, breathing body. */
+#battle-scene .xs11-rest {
+  display: none;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: none;
+  pointer-events: none;
+}
+#battle-scene .unit.lit-portrait:not(:is(.acting, .impacted, .bm-target, .victory, .action-posed,
+    .healed, .shielded, .shield-broken, .dot-tick-poison, .dot-tick-burn, .dot-tick-bleed)) {
+  &:not(.has-shield) .u-face:has(+ .xs11-rest[data-light="plain"]),
+  &.has-shield .u-face:has(+ .xs11-rest[data-light="shield"]) { visibility: hidden; }
+  &:not(.has-shield) .xs11-rest[data-light="plain"],
+  &.has-shield .xs11-rest[data-light="shield"] { display: block; }
+}
+#battle-scene .svfx-shield-wrap.xs11-halo { filter: none; }
+#battle-scene .svfx-shield-wrap.xs11-halo > canvas { inset: -30%; width: 160%; height: 160%; }
+#battle-scene .unit.shielded .xs11-halo { animation-name: xs11-shield-cast; }
+#battle-scene .unit.shield-hit .xs11-halo { animation-name: xs11-shield-ripple; }
+@keyframes xs11-shield-cast {
+  0% { transform: scale(.52); opacity: 0; filter: brightness(1.8); }
+  55% { transform: scale(1.09); opacity: 1; filter: brightness(1.35); }
+  100% { transform: scale(1); opacity: var(--sh-op, .9); }
+}
+@keyframes xs11-shield-ripple {
+  0% { transform: scale(1); filter: brightness(1.75); }
+  45% { transform: scale(1.08,.95); filter: brightness(1.4); }
+  100% { transform: scale(1); }
+}
+
+/* fx/tide11.css */
+/* Obsidian lip, brushed bronze bevel, refracted inner edge. The top stays level. */
+:is(.tide11 #battle-scene, #battle-scene .tide11) .unit.lit-portrait .xs18-base {
+  background:
+    radial-gradient(ellipse 34% 34% at 50% 49%, #030513f5 6%,#091634ab 58%, transparent),
+    radial-gradient(ellipse closest-side,#111a38 11%,#224664 44%,#8bddd8 48%,#163547 54%,#0a1022 59%,#354262 64%,#14192e 70%,#efb975 71%,#0b1024 74%,transparent 80%),
+    conic-gradient(from 12deg,#694033,#d99558 9%,#ffecac 14%,#724630 24%,#33253a 32%,#4895a4 42%,#fff2bd 50%,#ad6845 57%,#171629 71%,#c18e52 85%,#fff9d4 94%,#694033);
+  box-shadow:inset 0 1px 1px #fdfbd4df,0 1px #e8be85,0 2px #805231,0 4px #060c1c,0 5px #445467,1px 8px 6px #030716b8;
+}
+:is(.tide11 #battle-scene, #battle-scene .tide11) .unit.lit-portrait .xs18-base::after {
+  content:"";
+  position:absolute;
+  inset:12% 14%;
+  border-radius:50%;
+  background:linear-gradient(160deg,#9fe8ff40,transparent 43%,#0716373d 76%,#a2fff961);
+  pointer-events:none;
+}
+
+/* fx/batch16-relief.css */
+/* A short grounded umbra at the sole and a much softer spill on the floor.
+   Keep the original shadow coordinates for jump, recoil and swap tracks. */
+:is(.xs16-relief #battle-scene, #battle-scene .xs16-relief) .unit.lit-portrait[data-girl-id]::before {
+  background:
+    radial-gradient(ellipse 24% 24% at 50% 59%, #020511fa 15%, #060918c4 50%, transparent),
+    radial-gradient(ellipse 43% 45% at 50% 57%, #04081aac, #08112559 62%, transparent),
+    radial-gradient(ellipse 50% 48% at 50% 55%, color-mix(in srgb, var(--fx-c) 32%, transparent), transparent);
+}
+:is(.xs16-relief #battle-scene, #battle-scene .xs16-relief) .unit.lit-portrait[data-girl-id]:not(.enter)::after {
+  mask-image: linear-gradient(transparent 5%, #0003 32%, #0009 68%, #000 94%);
+}
+/* No duplicate planted silhouette while an impact moves the portrait. */
+:is(.xs16-relief #battle-scene, #battle-scene .xs16-relief) .unit.lit-portrait:is(.bm-target, .impacted, .action-posed, .victory)::after {
+  visibility: hidden;
+}
+
+/* fx/batch18-relief.css */
+/* The cut-out stays planar. Perspective is confined to the small metal shoe
+   underneath the unit. --action-x controls the independently moving inset. */
+:is(.xs18-relief #battle-scene, #battle-scene .xs18-relief) .xs18-base {
+  position:absolute;
+  pointer-events:none;
+  width:68%;
+  height:12%;
+  left:16%;
+  bottom:-4.5%;
+  border-radius:50%;
+  z-index:0;
+  transform:perspective(290px) rotateX(14deg);
+  background:
+    radial-gradient(ellipse 34% 29% at 50% 50%, #030815e0 26%, transparent 100%),
+    radial-gradient(ellipse closest-side, #101426 23%, #222939 69%, #09152a 82%, transparent 86%),
+    conic-gradient(from 58deg,#cfb984,#604428 16%,#fff2bd 33%, #766344 47%,#181826 60%,#987452 74%, #fce3a8 93%, #cfb984);
+  box-shadow:0 1px #68502d,0 3px #14131c,0 5px 5px #050910a8;
+}
+:is(.xs18-relief #battle-scene, #battle-scene .xs18-relief) .xs18-base::before,
+:is(.xs18-relief #battle-scene, #battle-scene .xs18-relief) .xs18-base::after {
+  content:"";
+  position:absolute;
+  inset:6% 5%;
+  border-radius:inherit;
+  box-shadow:inset 0 -1px 1px var(--fx-c);
+  background:radial-gradient(ellipse at 50% 91%,color-mix(in srgb,var(--fx-c) 37%,transparent), transparent 58%);
+}
+:is(.xs18-relief #battle-scene, #battle-scene .xs18-relief) .xs18-base::after {
+  inset:-125% -18% 0;
+  background:radial-gradient(ellipse at 50% 74%,color-mix(in srgb,var(--fx-c) 17%,transparent),transparent 66%);
+  box-shadow:none;
+  transform:translateX(clamp(-3px,calc(var(--action-x,0px) * .22),3px));
+}
+:is(.xs18-relief #battle-scene, #battle-scene .xs18-relief) .unit.lit-portrait:not(:is(.acting,.bm-target,.victory,.impacted,.action-driven)) .u-body {
+  animation:none;
+}
+.xs18-relief .battle-audio-options { flex-wrap:wrap; gap:5px; }
+.xs18-relief .battle-menu-actions .battle-audio-options button { flex:1 0 27%; white-space:nowrap; }
+@media(prefers-reduced-motion:reduce),(max-width:600px) {
+  :is(.xs18-relief #battle-scene, #battle-scene .xs18-relief) .xs18-base::after { display:none; }
+  :is(.xs18-relief #battle-scene, #battle-scene .xs18-relief) .xs18-base { transform:none; }
+}
+/* The moving highlight inherits only the local displacement of the support foot. */
+:is(.xs17-relief #battle-scene, #battle-scene .xs17-relief) .xs18-base,
+:is(.xs17-relief #battle-scene, #battle-scene .xs17-relief) .xs18-base::after { --action-x:inherit; }
+:is(.xs17-relief #battle-scene, #battle-scene .xs17-relief) .xs18-base {
+  box-shadow: inset 0 1px 1px #fff1b9a6,0 1px #ae8748,0 3px #302636,0 4px #111521,2px 6px 6px #0609139e;
+}
+:is(.xs17-relief #battle-scene, #battle-scene .xs17-relief) .xs18-base::before {
+  background:radial-gradient(ellipse at 40% 44%,#040713eb 12%,transparent 53%),
+    linear-gradient(138deg,#ffedbc54,transparent 38%,color-mix(in srgb,var(--fx-c) 45%,transparent));
+}
+:is(.xs17-relief #battle-scene, #battle-scene .xs17-relief) .unit.lit-portrait .u-face { --spine:0deg; --foot-x:0%; --look:1; }
+
+/* fx/batch19-relief.css */
+/* Resting figures keep their real vertical. Only the footplate has perspective. */
+:is(.xs19-relief #battle-scene, #battle-scene .xs19-relief) .unit .xs18-base {
+  background:
+    radial-gradient(ellipse 32% 36% at 50% 46%,#050414 5%,transparent 97%),
+    radial-gradient(ellipse closest-side,#171d34 21%,#283042 68%,#070e20 78%,transparent 81%),
+    conic-gradient(from 22deg,#20142c,#f8ca89 14%,#473530 23%,#fff4bf 31%,#7d5738 48%,#241727 64%,#eda56c 82%,#fff3bf 89%,#624139);
+  box-shadow:inset 0 1px 1px #fff2c7a8,0 1px #6b4936,0 3px #171524,0 4px #493630,0 7px 6px #08051691;
+}
+.xs19-relief .rift19 { position:absolute; inset:0; pointer-events:none; z-index:0; }
+.xs19-relief .enemy .rift19 { transform:scaleX(-1); }
+.xs19-relief .rift19 i { position:absolute; width:78%; bottom:0; left:42%; background-repeat:no-repeat; }
+.xs19-relief .rift19 i[data-kind="狐伴"] { width:62%; bottom:1%; left:51%; }
+.xs19-relief .rift19 i[data-kind="刃相"] { width:112%; bottom:29%; left:-19%; }
+.xs19-relief .rift19 i[data-kind="甲相"] { width:57%; bottom:9%; left:-8%; }
+.xs19-relief .rift19 i[data-kind="烬狼"] { width:68%; bottom:15%; left:-15%; }
+.xs19-relief .rift19 i[data-kind="校射"] { width:94%; bottom:-8%; left:3%; transform:scaleY(.47); }
+.xs19-relief .rift19 i[data-kind="日蚀"] { width:42%; bottom:63%; left:6%; }
+.xs19-relief .unit:is(.dead,.acting,.action-driven) .rift19 { visibility:hidden; }
+
+/* fx/batch20-relief.css */
+/* The metallic rim sits below the sole. The figure itself stays upright. */
+:is(.xs20-relief #battle-scene, #battle-scene .xs20-relief) .unit .xs18-base {
+  background:
+    radial-gradient(ellipse 34% 39% at 50% 42%,#050516ef 5%,transparent 99%),
+    radial-gradient(ellipse closest-side,#15192d 24%,#29455c 61%,#081828 76%,transparent 81%),
+    conic-gradient(from 18deg,#19324a,#d7f6ff 12%,#476278 20%,#fff6cc 31%,#b17b40 48%,#262336 64%,#ffe3a3 85%,#486687);
+  box-shadow:inset 0 1px 1px #ffefbecc,0 1px #996c45,0 3px #0a1329,0 4px #4c5e74,0 5px #1c263f,1px 8px 7px #080516a0;
+}
+.xs20-relief .rift20 {position:absolute;inset:0;pointer-events:none;z-index:0}
+.xs20-relief .enemy .rift20 {transform:scaleX(-1)}
+.xs20-relief .rift20 i {position:absolute;width:42%;bottom:57%;left:61%;background-repeat:no-repeat;transform:rotate(-33deg)}
+.xs20-relief .rift20 i[data-kind="钟鸣"] {width:43%;bottom:10%;left:-6%;transform:none}
+.xs20-relief .rift20 i[data-kind="火路"] {width:102%;bottom:-2%;left:0;transform:scaleY(.49)}
+.xs20-relief .rift20 i[data-kind="借肩"] {width:61%;bottom:8%;left:-14%;transform:rotate(-22deg)}
+.xs20-relief .rift20 i[data-kind="城闩"] {width:93%;bottom:19%;left:11%;transform:rotate(-14deg)}
+.xs20-relief .rift20 i[data-kind="隼羽"] {width:47%;bottom:53%;left:0;transform:none}
+.xs20-relief .unit:is(.dead,.acting,.action-driven) .rift20 {visibility:hidden}
+
+/* fx/batch21-relief.css */
+/* Dark enamel, brushed metal lip and a separate contact occlusion. The
+   perspective belongs to the plinth. A figure's vertical axis never tilts. */
+:is(.bridge21 #battle-scene, #battle-scene .bridge21) .unit.lit-portrait .xs18-base {
+  background:
+    radial-gradient(ellipse 36% 38% at 50% 46%,#060818fa 14%,transparent 96%),
+    radial-gradient(ellipse closest-side,#101329 26%,#303b57 57%,#52627a 69%,#0b1329 76%,transparent 81%),
+    conic-gradient(from 48deg,#301d34,#ffdda1 14%,#795259 25%,#161831 34%,#b07a55 48%,#fff1bd 58%,#4c3043 76%,#daae73 94%,#301d34);
+  box-shadow:inset 0 1px 1px #fff1b791,0 1px #6c483b,0 3px #181326,0 4px #5e4851,1px 7px 6px #050717a6;
+}
+:is(.bridge21 #battle-scene, #battle-scene .bridge21) .unit.lit-portrait .xs18-base::before {
+  background:radial-gradient(ellipse at 50% 92%, color-mix(in srgb,var(--fx-c) 49%,transparent),transparent 59%);
+  box-shadow:inset 0 -1px 1px var(--fx-c),inset 0 1px 2px #050916af;
+}
+:is(.bridge21 #battle-scene, #battle-scene .bridge21) .unit.lit-portrait .xs18-base::after { --action-x:inherit; }
+@media(prefers-reduced-motion:reduce) {
+  :is(.bridge21 #battle-scene, #battle-scene .bridge21) .unit.lit-portrait .xs18-base::after { display:none; }
+}
+
+/* fx/batch22-relief.css */
+/* Bronze undercut, a brushed shell inlay and a local pool of reflected light.
+   The foot stays on the same plane. Only the glint is displaced by the step. */
+:is(.tide22 #battle-scene, #battle-scene .tide22) .unit.lit-portrait .xs18-base {
+  background:
+    radial-gradient(ellipse 37% 38% at 50% 48%,#04051afd 5%,#09132c99 50%,transparent 96%),
+    radial-gradient(ellipse closest-side,#112444 31%,#193652 56%,#477790 64%,#16324b 69%,#080e22 76%,transparent 82%),
+    conic-gradient(from 30deg,#663b2d,#ffe9b0 17%,#ca8051 23%,#403042 34%,#8cd4d7 43%,#fff1d4 56%,#99704b 72%,#23263b 80%,#d7a578 96%,#663b2d);
+  box-shadow:inset 0 1px 1px #fff6d18f,0 1px #bb8155,0 2px #573744,0 4px #0a1125,0 5px #805744,2px 7px 7px #020419a6;
+}
+:is(.tide22 #battle-scene, #battle-scene .tide22) .unit.lit-portrait .xs18-base::before {
+  background:radial-gradient(ellipse at 48% 92%,color-mix(in srgb,var(--fx-c) 54%,transparent),transparent 57%);
+  box-shadow:inset 0 -1px 1px #b2ecffab,inset 0 1px 2px #070e1cce;
+}
+:is(.tide22 #battle-scene, #battle-scene .tide22) .unit.lit-portrait .xs18-base::after {
+  background:
+    radial-gradient(ellipse 11% 6% at 47% 96%,#fff1badd,transparent),
+    radial-gradient(ellipse at 50% 74%,color-mix(in srgb,var(--fx-c) 26%,transparent),transparent 65%);
+}
+
+/* fx/batch05-forge.css */
+:is(.forge05 #battle-scene, #battle-scene .forge05) .unit.lit-portrait .xs18-base {
+  background:
+    radial-gradient(ellipse 33% 30% at 50% 51%,#020716 11%,#071325a3 48%,transparent 98%),
+    radial-gradient(ellipse closest-side,#162639 27%,#2b465e 60%,#73949f 64%,#20304a 69%,#0f1629 76%,transparent 82%),
+    conic-gradient(from 34deg,#573940,#ffda8c 19%,#885437 23%,#34253a 32%,#96d1dd 42%,#fffad4 55%,#85533c 74%,#292638 81%,#fbca84 94%,#573940);
+  box-shadow:inset 0 1px #fff8dbb0,0 1px #ae825b,0 2px #694233,0 4px #111328,0 5px #775547,1px 8px 8px #01091a99;
+}
+:is(.forge05 #battle-scene, #battle-scene .forge05) .unit.lit-portrait .xs18-base::before {
+  background:radial-gradient(ellipse at 54% 93%,color-mix(in srgb,var(--fx-c) 56%,transparent),transparent 67%);
+  box-shadow:inset 0 -1px 1px #b2ecffaf,inset 0 1px 2px #060916ed;
+}
+:is(.forge05 #battle-scene, #battle-scene .forge05) .unit.lit-portrait .xs18-base::after {
+  background:radial-gradient(ellipse 13% 6% at 45% 96%,#fff5bfed,transparent),
+             radial-gradient(ellipse at 50% 73%,color-mix(in srgb,var(--fx-c) 26%,transparent),transparent 68%);
+}
+
+/* fx/breakwater.css */
+/* Keep the portrait's axis vertical. Perspective belongs to the metal and glass plinth. */
+:is(.breakwater #battle-scene, #battle-scene .breakwater) .unit.lit-portrait .u-face {
+  --spine:0deg;
+  --foot-x:0%;
+  --look:1;
+}
+:is(.breakwater #battle-scene, #battle-scene .breakwater) .unit.lit-portrait .xs18-base {
+  --ore:color-mix(in srgb,var(--fx-c) 54%,#8db8cf);
+  background:
+    radial-gradient(ellipse closest-side,#030719 20%,#0c1c32 50%,#3c5269 63%,#0f2236 67%,#090f1b 77%,transparent 82%),
+    conic-gradient(from 53deg,#e2b777,#74482e 15%,#ffedb6 25%,#715337 38%,#38405a 47%,#f2cb88 65%,#fff5d5 68%,#534432 83%,#efc888);
+  box-shadow:inset 0 1px 1px #ffe6b8a8,0 1px #a68259,0 2px #564656,0 4px #0d1226,0 5px #544457,2px 7px 6px #03081bc4;
+}
+:is(.breakwater #battle-scene, #battle-scene .breakwater) .unit.lit-portrait .xs18-base::before {
+  background:radial-gradient(ellipse at 50% 100%,var(--ore),transparent 55%);
+  box-shadow:inset 0 -1px 1px #b4ecffac,inset 0 2px 2px #0a112b;
+}
+:is(.breakwater #battle-scene, #battle-scene .breakwater) .unit.lit-portrait .xs18-base::after {
+  background:radial-gradient(ellipse 12% 6% at 46% 96%,#fff4cdde,transparent),
+    radial-gradient(ellipse at 50% 74%,color-mix(in srgb,var(--ore) 35%,transparent),transparent 67%);
+}
+@media (prefers-reduced-motion:reduce) {
+  :is(.breakwater #battle-scene, #battle-scene .breakwater) .unit.lit-portrait .xs18-base::after { display:none; }
+}
+
+/* fx/surge06.css */
+/* A polished brass lip over midnight enamel. Only the foot reflection moves. */
+:is(:is(.surge06, .prism07, .veil24, .rift23, .eclipse12, .zenith08, .vigil09, .abyss10) #battle-scene, #battle-scene :is(.surge06, .prism07, .veil24, .rift23, .eclipse12, .zenith08, .vigil09, .abyss10)) .unit.lit-portrait .xs18-base {
+  background:
+    radial-gradient(ellipse 36% 32% at 50% 49%, #010612fa 10%, #06122ba6 55%, transparent),
+    radial-gradient(ellipse closest-side,#111632 17%,#244358 54%,#6ea7b0 60%,#0e203b 66%,#091021 76%,transparent 82%),
+    conic-gradient(from 28deg,#322539,#da9c5a 8%,#ffeecd 14%,#7a5239 21%,#242538 30%,#7cacae 39%,#ffe7b6 51%,#986335 58%,#241a29 75%,#db9662 87%,#fff7cc 94%,#322539);
+  box-shadow:inset 0 1px 1px #fff4cac9,0 1px #bb8854,0 2px #743d2e,0 4px #091028,0 5px #705042,2px 8px 7px #040817ba;
+}
+:is(:is(.surge06, .prism07, .veil24, .rift23, .eclipse12, .zenith08, .vigil09, .abyss10) #battle-scene, #battle-scene :is(.surge06, .prism07, .veil24, .rift23, .eclipse12, .zenith08, .vigil09, .abyss10)) .unit.lit-portrait .xs18-base::before {
+  background:radial-gradient(ellipse at 51% 98%,color-mix(in srgb,var(--fx-c) 57%,transparent),transparent 61%);
+  box-shadow:inset 0 -1px 1px #c7f8f7c7,inset 0 1px 2px #09152ac7;
+}
+:is(:is(.surge06, .prism07, .veil24, .rift23, .eclipse12, .zenith08, .vigil09, .abyss10) #battle-scene, #battle-scene :is(.surge06, .prism07, .veil24, .rift23, .eclipse12, .zenith08, .vigil09, .abyss10)) .unit.lit-portrait .xs18-base::after {
+  background:radial-gradient(ellipse 13% 5% at 44% 96%,#fff3c8f2,transparent),
+    radial-gradient(ellipse at 50% 75%,color-mix(in srgb,var(--fx-c) 32%,transparent),transparent 65%);
+}
+:is(:is(.surge06, .prism07, .veil24, .rift23, .eclipse12, .zenith08, .vigil09, .abyss10) #battle-scene, #battle-scene :is(.surge06, .prism07, .veil24, .rift23, .eclipse12, .zenith08, .vigil09, .abyss10)) .unit.lit-portrait:not(.acting,.action-driven,.impacted,.bm-target,.victory) .u-face {
+  transform:none;
+}
+/* Unit-local light on the projected figure. Leave the upright body matrix untouched. */
+:is(.rift23 #battle-scene, #battle-scene .rift23) .unit.lit-portrait .xs18-base {
+  filter: drop-shadow(0 3px 2px #050922bf) drop-shadow(1px -1px 1px #ffdc914d);
+}
+#battle-scene .rift-companion {
+  position:absolute; pointer-events:none; z-index:3; background:no-repeat center/contain;
+  filter:drop-shadow(1px 3px 2px #070f2dba) drop-shadow(0 -1px 2px var(--fx-c));
+}
+#battle-scene .rift-companion[data-kind="form"] {
+  left:50%; bottom:3%; transform:translateX(-50%); background-position:center bottom;
+}
+#battle-scene .rift-companion[data-kind="companion"] { width:65%; left:-33%; bottom:15%; }
+#battle-scene .rift-shaped :is(.u-face,.xs11-rest) { visibility:hidden !important; }
+#battle-scene .unit.acting.action-driven .rift-companion { display:none; }
+@media (prefers-reduced-motion:no-preference) {
+  #battle-scene .rift-companion[data-kind="companion"] { animation:rift-hover 2.6s ease-in-out infinite alternate; }
+  @keyframes rift-hover { to { transform:translateY(-7%) rotate(-3deg); } }
+}
+
+/* The figure stays vertical. Highlights follow the depth of the enamel foot. */
+:is(.veil24 #battle-scene, #battle-scene .veil24) .lit-portrait .xs18-base {
+  border:1px solid #e5b88788;
+  filter:drop-shadow(0 3px 2px #040721ca) drop-shadow(0 -1px 2px var(--fx-c));
+}
+:is(.veil24 #battle-scene, #battle-scene .veil24) .veil-companion {
+  pointer-events:none;position:absolute;z-index:3;left:50%;bottom:3%;transform:translateX(-50%);
+  background:no-repeat center bottom/contain;
+  filter:drop-shadow(1px 3px 2px #070f2dba) drop-shadow(0 -1px 2px var(--fx-c));
+}
+:is(.veil24 #battle-scene, #battle-scene .veil24) .veil-shaped :is(.u-face,.xs11-rest) {visibility:hidden!important}
+:is(.veil24 #battle-scene, #battle-scene .veil24) .unit.acting.action-driven .veil-companion {display:none}
+
+/* fx/vigil09.css */
+/* A cut-glass well, a brass bevel and a lower oxidised wall. The figure stays upright. */
+:is(.vigil09 #battle-scene, #battle-scene .vigil09) .unit.lit-portrait .xs18-base {
+  background:
+    radial-gradient(ellipse 35% 33% at 50% 48%, #030619f2 7%, #0a142dba 48%, transparent),
+    radial-gradient(ellipse closest-side,#070c28 15%,#1d3853 52%,#89d3d3 56%,#15213e 62%,#31304a 68%,#0a1128 73%,transparent 79%),
+    conic-gradient(from 25deg,#654031,#fdce88 10%,#fbffff 14%,#75452d 22%,#1d1631 33%,#669eb1 42%,#fff1c6 50%,#a97042 57%,#1a1424 71%,#cf8547 83%,#fff3b1 92%,#654031);
+  box-shadow:inset 0 1px 1px #fff7c9da,0 1px #d7b978,0 2px #825037,0 4px #070d23,0 5px #684841,1px 9px 7px #030716bd;
+}
+#battle-scene .unit.vigil-soul .u-body {
+  filter:grayscale(.52) sepia(.48) hue-rotate(113deg) saturate(1.7) drop-shadow(0 0 5px #47ffec);
+  opacity:.84;
+}
+#battle-scene .unit.vigil-soul .xs18-base {
+  box-shadow:inset 0 0 5px #fdffe6,0 2px #70efea,0 3px #382e6a,0 4px 14px #21d7eb;
+}
+
+/* fx/abyss10.css */
+/* A cut-glass well, a brass bevel and a lower oxidised wall. The figure stays upright. */
+:is(.abyss10 #battle-scene, #battle-scene .abyss10) .unit.lit-portrait .xs18-base {
+  background:
+    radial-gradient(ellipse 35% 33% at 50% 48%, #030619f2 7%, #0a142dba 48%, transparent),
+    radial-gradient(ellipse closest-side,#070c28 15%,#1d3853 52%,#90edef 56%,#15213e 62%,#31304a 68%,#0a1128 73%,transparent 79%),
+    conic-gradient(from 25deg,#654031,#fdce88 10%,#fbffff 14%,#75452d 22%,#1d1631 33%,#669eb1 42%,#fff1c6 50%,#a97042 57%,#1a1424 71%,#cf8547 83%,#fff3b1 92%,#654031);
+  box-shadow:inset 0 1px 1px #fff7c9da,0 1px #d7b978,0 2px #61325d,0 4px #070d23,0 5px #684841,1px 9px 7px #030716bd;
+}
+#battle-scene .unit.abyss-away .u-body,
+#battle-scene .unit.abyss-away .xs11-rest { opacity:0 !important; visibility:hidden !important; }
+#battle-scene .unit.abyss-away .xs18-base {
+  background: radial-gradient(ellipse closest-side,#030315 27%,#3b1871 56%,#bb8aff 67%,#111629 73%,#9bfaee 82%,#251749 86%);
+  box-shadow:0 2px 6px #050217,0 0 18px #6840ac;
+}
+#battle-scene .unit.abyss-away::after {
+  content:"放逐 · 第" attr(data-return-turn) "回合末归界";
+  position:absolute; bottom:15%; left:50%; transform:translateX(-50%); z-index:5;
+  padding:.23em .5em; white-space:nowrap; color:#d5fff8; font-size:clamp(10px,1.05vw,13px);
+  border:1px solid #977cca; border-radius:5px; background:#160b31ee; pointer-events:none;
+}

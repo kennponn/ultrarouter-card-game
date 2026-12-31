@@ -21,33 +21,109 @@
       "skillKey": "skill",
       "skillName": "月影剪",
       "skillText": "造成 110% 特攻，减少 25 怒气，小技能剩余冷却 +1（上限 5）。 【控锁重构】月影剪延长敌方最高攻冷却、沉默抽怒并叠加「断拍处决」条件。",
-      "mood": "fury",
-      "branchTag": "skill-fury",
-      "visualDirection": "月影银剪剪断敌方最高攻技能页，延长冷却并沉默抽怒",
-      "durationMs": 2420,
+      "ruleTarget": "当前攻击最高敌人",
+      "visualDirection": "侧腕翻页，薄月在斜切中转动，切口向下合起。",
+      "durationMs": 1085,
       "hitTimes": [
-        1200
+        596
       ],
-      "scope": "targets"
+      "scope": "targets",
+      "actionTrack": {
+        "route": "turn",
+        "mode": "simultaneous",
+        "targetMode": "single",
+        "releaseMs": 235,
+        "recoveryMs": 489,
+        "optionalFollow": false,
+        "contactHeight": 0.48,
+        "reference": "龙焰葬送",
+        "practiceSeed": 2,
+        "practiceTargets": [
+          {
+            "uid": "e0",
+            "damage": 260
+          }
+        ],
+        "events": "按真实 UID 和段号取首触，受阻不绘制。治疗、护盾及状态独立结算，空间同拍去重。"
+      }
     },
     "ultimate": {
       "skillKey": "xs124-skill-2",
       "skillName": "错后一页",
       "skillText": "其小技能剩余冷却变为3（已有更长则保留），减少30怒气；造成150%特攻，不倒退真实养成记录。 【控锁重构】错后一页重剪敌核怒气32点+剥盾65%，引爆「断拍处决」彻底断绝敌方爆发！",
-      "mood": "rage",
-      "branchTag": "xs124-skill-2-rage",
-      "visualDirection": "错后一页将敌核大招彻底剪空，剥盾65%并降下断拍处决真伤",
-      "durationMs": 3520,
+      "ruleTarget": "最高攻击敌人",
+      "visualDirection": "掌面压下一页，纸面侧翻露出月刃，越过对手后断为纸屑。",
+      "durationMs": 1457,
       "hitTimes": [
-        1800
+        806
       ],
-      "scope": "shared"
+      "scope": "targets",
+      "actionTrack": {
+        "route": "fold",
+        "mode": "simultaneous",
+        "targetMode": "single",
+        "releaseMs": 337,
+        "recoveryMs": 651,
+        "optionalFollow": false,
+        "contactHeight": 0.5,
+        "reference": "龙焰葬送",
+        "practiceSeed": 2,
+        "practiceTargets": [
+          {
+            "uid": "e0",
+            "damage": 355
+          }
+        ],
+        "events": "按真实 UID 和段号取首触，受阻不绘制。治疗、护盾及状态独立结算，空间同拍去重。"
+      }
+    },
+    "normal": {
+      "skillKey": "normal",
+      "skillName": "游缺页·普攻",
+      "skillText": "造成 100% 特攻 特殊伤害，获得 30 怒气。",
+      "ruleTarget": "常规单体",
+      "visualDirection": "指尖横抹，弯月沿纸口飞出。",
+      "durationMs": 731,
+      "hitTimes": [
+        387
+      ],
+      "scope": "targets",
+      "actionTrack": {
+        "route": "dart",
+        "mode": "simultaneous",
+        "targetMode": "single",
+        "releaseMs": 153,
+        "recoveryMs": 344,
+        "optionalFollow": false,
+        "contactHeight": 0.51,
+        "reference": "龙焰葬送",
+        "practiceSeed": 2,
+        "practiceTargets": [
+          {
+            "uid": "e1",
+            "damage": 237
+          }
+        ],
+        "events": "按真实 UID 和段号取首触，受阻不绘制。治疗、护盾及状态独立结算，空间同拍去重。"
+      }
     }
   },
   "assets": [
     "assets/fx/custom/cast-seal.png",
     "assets/fx/custom/skill-impact.png",
-    "assets/fx/custom/ult-impact.png"
+    "assets/fx/custom/ult-impact.png",
+    "assets/fx/custom/xs05-plate.png",
+    "assets/fx/custom/xs05-figures.png",
+    "assets/fx/custom/xs05-materials.webp"
   ],
-  "status": "in_progress"
+  "status": "review",
+  "visualRevision": "xs05",
+  "palette": [
+    "#29163e",
+    "#ad91ff",
+    "#e1eaff"
+  ],
+  "concept": "梅墨银纸，指节在颊侧挑起，掌面压合时翻折半页，碎纸上浮。",
+  "anchors": "xs05-atlas.json 记录相对脚底的姿态、握点与尖端估计。落物取格零下缘，横向取格一右缘，破口贴地，碎屑以中心为轴。阵位左右镜像。",
+  "avoid": "无光球、几何占位、全屏闪白、假目标和伤害。人物及 UI 前保留负空间。"
 }

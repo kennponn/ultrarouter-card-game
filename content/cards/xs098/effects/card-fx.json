@@ -94,5 +94,165 @@
         "y": 0.72
       }
     }
-  ]
+  ],
+  "batch13": {
+    "mode": "fxReview=13",
+    "script": "fx/batch13-action.js",
+    "art": {
+      "cells": [
+        [
+          6,
+          6,
+          372,
+          133
+        ],
+        [
+          390,
+          6,
+          371,
+          372
+        ],
+        [
+          774,
+          6,
+          372,
+          266
+        ],
+        [
+          6,
+          390,
+          372,
+          259
+        ],
+        [
+          390,
+          390,
+          372,
+          313
+        ],
+        [
+          774,
+          390,
+          372,
+          266
+        ],
+        [
+          6,
+          774,
+          372,
+          321
+        ]
+      ],
+      "poses": {
+        "windup": {
+          "file": "assets/fx/custom/xs13-windup.webp",
+          "width": 0.473344,
+          "height": 1.003231,
+          "left": -0.263829,
+          "tip": [
+            0.169128,
+            -0.33441
+          ],
+          "grip": [
+            0.119128,
+            -0.31441
+          ]
+        },
+        "strike": {
+          "file": "assets/fx/custom/xs13-strike.webp",
+          "width": 0.764136,
+          "height": 0.993538,
+          "left": -0.54567,
+          "tip": [
+            0.119919,
+            -0.626817
+          ],
+          "grip": [
+            0.069919,
+            -0.606817
+          ]
+        },
+        "follow": {
+          "file": "assets/fx/custom/xs13-follow.webp",
+          "width": 0.565428,
+          "height": 1,
+          "left": -0.309208,
+          "tip": [
+            0.228756,
+            -0.605816
+          ],
+          "grip": [
+            0.178756,
+            -0.585816
+          ]
+        }
+      },
+      "idle": "assets/fx/custom/xs13-idle.webp",
+      "tip": [
+        0.987903,
+        0.244361
+      ],
+      "materialFile": "assets/fx/custom/xs13-atlas.webp"
+    },
+    "actions": [
+      {
+        "key": "normal",
+        "skillName": "万同纸·普攻",
+        "route": "thread",
+        "style": "xs098",
+        "direction": "指端抖落一枚绣针，线尾慢半拍绷直。",
+        "releaseMs": 121,
+        "hitTimes": [
+          352
+        ],
+        "optionalFollow": false,
+        "baseDuration": 667,
+        "materialFile": "assets/fx/custom/xs13-atlas.webp",
+        "target": "enemy",
+        "statusOnly": false,
+        "support": false,
+        "rule": "one p100",
+        "label": "常规单体"
+      },
+      {
+        "key": "skill",
+        "skillName": "留刃样",
+        "route": "seam",
+        "style": "xs098",
+        "direction": "贴肋绕出一线红，针尖沿甲片搭口反挑。",
+        "releaseMs": 242,
+        "hitTimes": [
+          649
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1087,
+        "materialFile": "assets/fx/custom/xs13-atlas.webp",
+        "target": "enemy",
+        "statusOnly": false,
+        "support": false,
+        "rule": "highAtk strip p160",
+        "label": "当前攻击最高敌人"
+      },
+      {
+        "key": "xs098-skill-2",
+        "skillName": "沿针透隙",
+        "route": "needle",
+        "style": "xs098",
+        "direction": "针悬在掌前一息，骤然穿过甲隙。百缕红丝追着针眼绷成一线，背后锦缎翻裂。",
+        "releaseMs": 392,
+        "hitTimes": [
+          924
+        ],
+        "optionalFollow": false,
+        "voiceFile": "content/cards/xs098/assets/audio/xs13-ultimate.mp3",
+        "baseDuration": 1603,
+        "materialFile": "assets/fx/custom/xs13-atlas.webp",
+        "target": "enemy",
+        "statusOnly": false,
+        "support": false,
+        "rule": "highAtk strip p250",
+        "label": "敌方物攻最高者"
+      }
+    ]
+  }
 }

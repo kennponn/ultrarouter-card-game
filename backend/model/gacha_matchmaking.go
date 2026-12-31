@@ -534,7 +534,8 @@ func applyGachaQueueAction(userID int, intent GachaActionIntent, now time.Time) 
 			if state.Daily.ArenaPlayed >= GachaArenaDailyLimit {
 				return ErrGachaArenaLimit
 			}
-			power, err := GachaSquadPower(state)
+			roster := arenaRoster(state)
+			power, err := GachaSquadPower(roster)
 			if err != nil || power <= 0 {
 				return ErrGachaTeam
 			}
@@ -548,7 +549,7 @@ func applyGachaQueueAction(userID int, intent GachaActionIntent, now time.Time) 
 				return ErrGachaArenaFunds
 			}
 			deltas[userID] -= amount
-			snapshot, err := freezeGachaRoster(state)
+			snapshot, err := freezeGachaRoster(roster)
 			if err != nil {
 				return err
 			}
@@ -643,11 +644,28 @@ func gachaArenaResult(tx *gorm.DB, userID int, id string) (*GachaArenaResult, er
 			report.Waves[0][i].UID = flip(report.Waves[0][i].UID)
 			report.Waves[0][i].Side = "enemy"
 		}
+		var flipHits func([]GachaBattleTarget)
+		flipHits = func(hits []GachaBattleTarget) {
+			for i := range hits {
+				hits[i].UID = flip(hits[i].UID)
+				flipHits(hits[i].Parts)
+			}
+		}
 		for i := range report.Events {
 			e := &report.Events[i]
 			e.Src = flip(e.Src)
-			for j := range e.Targets {
-				e.Targets[j].UID = flip(e.Targets[j].UID)
+			flipHits(e.Targets)
+			for _, ids := range [][]string{e.Order, e.FXHeals, e.FXMarked} {
+				for j := range ids {
+					ids[j] = flip(ids[j])
+				}
+			}
+			if len(e.FXOutcomes) > 0 {
+				outcomes := make(map[string]string, len(e.FXOutcomes))
+				for id, value := range e.FXOutcomes {
+					outcomes[flip(id)] = value
+				}
+				e.FXOutcomes = outcomes
 			}
 			for j := range e.Units {
 				e.Units[j].UID = flip(e.Units[j].UID)
@@ -763,7 +781,7 @@ func GetGachaArenaReplayIfModified(userID int, id, ifNoneMatch string) (*GachaAr
 		return nil, "", false, ErrGachaIntent
 	}
 	normID := strings.ToLower(id)
-	etag := fmt.Sprintf(`"arena-replay-%d-%s"`, userID, normID)
+	etag := fmt.Sprintf(`"arena-replay-v4-%d-%s"`, userID, normID)
 	if ifNoneMatch != "" && gachaETagMatches(ifNoneMatch, etag) {
 		var duel struct{ ID string }
 		if err := DB.Model(&GachaArenaDuel{}).Select("id").Where("id = ? AND (left_id = ? OR right_id = ?)", normID, userID, userID).Take(&duel).Error; err != nil {

@@ -49,5 +49,83 @@
     "assets/fx/custom/skill-impact.png",
     "assets/fx/custom/ult-impact.png"
   ],
-  "status": "in_progress"
+  "status": "in_progress",
+  "batch09": {
+    "group": "回归覆盖",
+    "cardId": "xs159",
+    "name": "奚逢雨",
+    "element": "plant",
+    "role": "support",
+    "rarity": "SSR",
+    "actions": [
+      {
+        "key": "normal",
+        "skillName": "奚逢雨·普攻",
+        "route": "nest",
+        "style": "xs159",
+        "direction": "一枚绳结弹出，叶片旋开。",
+        "releaseMs": 165,
+        "hitTimes": [
+          438
+        ],
+        "optionalFollow": false,
+        "baseDuration": 784,
+        "materialFile": "assets/fx/custom/xs09-atlas.webp",
+        "target": "enemy",
+        "diagonal": false,
+        "statusOnly": false,
+        "support": false,
+        "rule": "one m100",
+        "label": "常规单体"
+      },
+      {
+        "key": "skill",
+        "skillName": "描窝",
+        "route": "weaveNest",
+        "style": "xs159",
+        "direction": "吊索两端交织，单人窝底承重下坠，拉紧后轻轻回升。",
+        "releaseMs": 279,
+        "hitTimes": [
+          698
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1190,
+        "materialFile": "assets/fx/custom/xs09-atlas.webp",
+        "target": "ally",
+        "diagonal": false,
+        "statusOnly": false,
+        "support": true,
+        "rule": "patient heal180 shield130 cleanse",
+        "label": "一个己方固定格"
+      },
+      {
+        "key": "xs159-skill-2",
+        "skillName": "预紧",
+        "route": "canopy",
+        "style": "xs159",
+        "direction": "藤索构成高低错落的承重网，全队落入绳兜，叶脉沿张力逐一泛金。",
+        "releaseMs": 389,
+        "hitTimes": [
+          1042
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1756,
+        "materialFile": "assets/fx/custom/xs09-atlas.webp",
+        "target": "team",
+        "diagonal": false,
+        "statusOnly": false,
+        "support": true,
+        "rule": "team heal150 shield110 inspire",
+        "label": "已描好的旧窝"
+      }
+    ],
+    "spoken": "收绳，稳住！",
+    "material": "leaves",
+    "palette": {
+      "primary": "#3BBF8C",
+      "accent": "#C9FFE6",
+      "tone": "#112E25",
+      "vignette": "#1D5946"
+    }
+  }
 }

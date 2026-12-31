@@ -40,7 +40,7 @@ function choiceChestOption(spec, choice, slot = 1) {
   }
   if (spec.kind === 'materials') {
     const info = itemInfo(choice);
-    return {id:choice,name:info.name,quality:info.quality,detail:Store.profile.items.items[choice]?.use || '用于技能觉醒，每份增加1枚契约印。'};
+    return {id:choice,name:info.name,quality:info.quality,detail:Store.profile.items.items[choice]?.use || '可兑换碎片与外观，每份增加1枚契约印。'};
   }
   if (spec.kind === 'boxes') {
     const info = itemInfo(choice);

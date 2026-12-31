@@ -395,13 +395,16 @@ test("conversion always loses points within each material cap, and batch quotes 
 test("skill descriptions and exact next-rank coefficients remain visible, including awakened skills and fixed joinery effects", context => {
   const {view,state,document} = setup(context);
   view.openWorkshop("c01","training"); view.selectTrainingPanel("skills");
-  assert.match(document.querySelector('[data-skill-line="normal"] [data-skill-description]').textContent,/对单体造成100%攻击伤害/);
-  assert.match(document.querySelector('[data-skill-comparison="normal"]').textContent,/100%100\.5%/);
+  const normal = JSON.parse(read("content/cards/c01/card.json")).skills.normal;
+  assert.equal(document.querySelector('[data-skill-line="normal"] [data-skill-description]').textContent,normal.desc);
+  // Formation attacks apply training separately from their scripted damage.
+  assert.match(document.querySelector('[data-skill-comparison="normal"]').textContent,/研修倍率加成0%0\.5%/);
   state.girls.c01.awakening = 1; state.girls.c01.branch = "focus";
   view.paintWorkshop();
   assert.match(document.querySelector('[data-skill-comparison="rage"]').textContent,/256%257\.28%/);
   state.girls.xs039 = {star:5,level:30,training:{skills:{rage:4,passive:3}}};
   view.openWorkshop("xs039","training"); view.selectTrainingPanel("skills");
+  assert.match(document.querySelector('[data-skill-comparison="normal"]').textContent,/伤害倍率100%100\.5%/);
   assert.match(document.querySelector('[data-skill-comparison="rage"]').textContent,/163\.2%164%.*275\.4%276\.75%.*必杀施放回怒01/);
   assert.match(document.querySelector('[data-skill-comparison="passive"]').textContent,/普攻额外回怒01.*3536/);
   assert.match(document.querySelector('.tr-fixed-skill').textContent,/必杀穿刺210%.*保持固定/);

@@ -1,0 +1,243 @@
+{
+  "cardId": "c21",
+  "name": "柚芽",
+  "element": "plant",
+  "role": "support",
+  "review22": {
+    "batch": "xs-fx-batch22",
+    "cardId": "c21",
+    "name": "柚芽",
+    "standingPose": "assets/fx/custom/c22-idle.webp",
+    "palette": [
+      "#79e3aa",
+      "#ffea85",
+      "#153638"
+    ],
+    "base": {
+      "atk": 140,
+      "spAtk": 154
+    },
+    "actions": [
+      {
+        "skillKey": "normal",
+        "name": "药瓶轻投",
+        "text": "对单体造成90%特攻伤害",
+        "channel": "spAtk",
+        "target": "enemy",
+        "route": "phial",
+        "sourceType": "hand",
+        "releaseMs": 211,
+        "hitMs": 542,
+        "recoveryMs": 430,
+        "contact": 0.47,
+        "direction": "小瓶由肩上抛出，先翻底，再斜落，药液沿碰撞反方向起泡。",
+        "baseDuration": 972,
+        "markers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 211
+          },
+          {
+            "id": "hit-01",
+            "at": 542
+          },
+          {
+            "id": "recover-start",
+            "at": 632
+          },
+          {
+            "id": "recover-end",
+            "at": 972
+          }
+        ],
+        "videoStartSeconds": 22.93
+      },
+      {
+        "skillKey": "skill",
+        "name": "晴叶调剂",
+        "text": "治疗全队（100%物攻），全队物攻和特攻提升8%（2回合）",
+        "channel": "atk",
+        "target": "team",
+        "route": "distil",
+        "sourceType": "environment",
+        "releaseMs": 686,
+        "hitMs": 1780,
+        "recoveryMs": 1310,
+        "contact": 0.52,
+        "direction": "杵底磨出晨雾，温室玻璃逐格亮起。叶面凝出一颗沉甸甸的露，叶尖低头交出水珠，随后弹回。",
+        "baseDuration": 3090,
+        "markers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 686
+          },
+          {
+            "id": "hit-01",
+            "at": 1780
+          },
+          {
+            "id": "recover-start",
+            "at": 1870
+          },
+          {
+            "id": "recover-end",
+            "at": 3090
+          }
+        ],
+        "videoStartSeconds": 23.97
+      }
+    ],
+    "material": "assets/fx/custom/c22-atlas.webp",
+    "poses": {
+      "windup": {
+        "file": "assets/fx/custom/c22-windup.webp",
+        "width": 0.352239,
+        "height": 1.00995,
+        "left": -0.192438,
+        "tip": [
+          0.136915,
+          -0.615771
+        ],
+        "grip": [
+          0.083915,
+          -0.605771
+        ]
+      },
+      "strike": {
+        "file": "assets/fx/custom/c22-strike.webp",
+        "width": 0.756219,
+        "height": 0.98607,
+        "left": -0.401771,
+        "tip": [
+          0.091761,
+          -0.78791
+        ],
+        "grip": [
+          0.038761,
+          -0.77791
+        ]
+      },
+      "follow": {
+        "file": "assets/fx/custom/c22-follow.webp",
+        "width": 0.40597,
+        "height": 0.989055,
+        "left": -0.208697,
+        "tip": [
+          0.167423,
+          -0.782935
+        ],
+        "grip": [
+          0.114423,
+          -0.772935
+        ]
+      }
+    },
+    "anchors": {
+      "idle": {
+        "crop": [
+          360,
+          1005
+        ],
+        "foot": [
+          180,
+          1004
+        ]
+      },
+      "windup": {
+        "crop": [
+          354,
+          1015
+        ],
+        "foot": [
+          197,
+          1014
+        ],
+        "tip": [
+          331,
+          366
+        ],
+        "pivot": 193
+      },
+      "strike": {
+        "crop": [
+          760,
+          991
+        ],
+        "foot": [
+          409,
+          990
+        ],
+        "tip": [
+          496,
+          169
+        ],
+        "pivot": 404
+      },
+      "follow": {
+        "crop": [
+          408,
+          994
+        ],
+        "foot": [
+          211,
+          993
+        ],
+        "tip": [
+          378,
+          177
+        ],
+        "pivot": 210
+      }
+    },
+    "cells": [
+      [
+        8,
+        8,
+        360,
+        496
+      ],
+      [
+        520,
+        8,
+        496,
+        343
+      ],
+      [
+        8,
+        520,
+        496,
+        447
+      ],
+      [
+        520,
+        520,
+        496,
+        486
+      ]
+    ],
+    "depthLayers": [
+      "远景",
+      "主体",
+      "接触",
+      "余势"
+    ],
+    "audio": {
+      "bgm": false,
+      "voice": false,
+      "combatSfx": "shared"
+    },
+    "sources": [
+      "content/cards/c21/assets/fx/custom/c22-poses.png",
+      "content/cards/c21/assets/fx/custom/c22-plate.png"
+    ],
+    "status": "review"
+  }
+}

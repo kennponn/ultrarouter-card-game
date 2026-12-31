@@ -68,6 +68,7 @@ type GachaGuildWarSideStats struct {
 
 // Statistics are read from stored events, never from a fresh simulation.
 type GachaGuildWarCardStats struct {
+	Wave      int    `json:"wave,omitempty"`
 	UID       string `json:"uid"`
 	GirlID    string `json:"girl_id"`
 	Name      string `json:"name"`
@@ -99,29 +100,41 @@ type GachaGuildWarWaiting struct {
 func guildWarCombatStats(report *GachaBattleReport) *GachaGuildWarReplayDetails {
 	result := &GachaGuildWarReplayDetails{Cards: [2][]GachaGuildWarCardStats{{}, {}}}
 	type location struct{ side, index int }
-	units := map[string]location{}
-	add := func(u GachaBattleUnit, side int) {
-		if _, exists := units[u.UID]; exists {
+	type unitKey struct {
+		wave int
+		uid  string
+	}
+	units := map[unitKey]location{}
+	add := func(u GachaBattleUnit, side, wave int) {
+		key := unitKey{wave, u.UID}
+		if _, ok := units[key]; ok {
 			return
 		}
-		units[u.UID] = location{side, len(result.Cards[side])}
-		result.Cards[side] = append(result.Cards[side], GachaGuildWarCardStats{UID: u.UID, GirlID: u.GirlID, Name: u.Name})
+		units[key] = location{side, len(result.Cards[side])}
+		result.Cards[side] = append(result.Cards[side], GachaGuildWarCardStats{Wave: wave, UID: u.UID, GirlID: u.GirlID, Name: u.Name})
 	}
 	for _, u := range report.Allies {
-		add(u, 0)
+		add(u, 0, 0)
 	}
-	for _, wave := range report.Waves {
+	for i, wave := range report.Waves {
 		for _, u := range wave {
-			add(u, 1)
+			add(u, 1, i+1)
 		}
 	}
 	for _, event := range report.Events {
-		source, knownSource := units[event.Src]
+		locate := func(uid string) (location, bool) {
+			if ally, ok := units[unitKey{0, uid}]; ok {
+				return ally, true
+			}
+			enemy, ok := units[unitKey{event.Wave + 1, uid}]
+			return enemy, ok
+		}
+		source, knownSource := locate(event.Src)
 		if knownSource && event.Kind == "action" && event.Skill && !event.Skipped {
 			result.Cards[source.side][source.index].Casts++
 		}
 		for _, target := range event.Targets {
-			dest, knownDest := units[target.UID]
+			dest, knownDest := locate(target.UID)
 			if !knownDest || target.Cost {
 				continue
 			}

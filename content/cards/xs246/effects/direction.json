@@ -48,5 +48,80 @@
     "assets/fx/custom/skill-impact.png",
     "assets/fx/custom/ult-impact.png"
   ],
-  "status": "in_progress"
+  "status": "in_progress",
+  "batch14": {
+    "group": "机制代表",
+    "cardId": "xs246",
+    "name": "季独奏",
+    "element": "star",
+    "role": "support",
+    "rarity": "SSR",
+    "actions": [
+      {
+        "key": "normal",
+        "skillName": "季独奏·普攻",
+        "route": "pluck",
+        "style": "xs246",
+        "direction": "食指离弦，白金拨片贴着弦声飞出。",
+        "releaseMs": 131,
+        "hitTimes": [
+          387
+        ],
+        "optionalFollow": false,
+        "baseDuration": 708,
+        "materialFile": "assets/fx/custom/xs14-atlas.webp",
+        "target": "enemy",
+        "statusOnly": false,
+        "support": false,
+        "rule": "常规单体",
+        "label": "常规单体"
+      },
+      {
+        "key": "skill",
+        "skillName": "独奏一曲",
+        "route": "chord",
+        "style": "xs246",
+        "direction": "双手一开，琴弦把一瓣花送到伤者胸前，花心和护沿同时亮起。",
+        "releaseMs": 271,
+        "hitTimes": [
+          722
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1236,
+        "materialFile": "assets/fx/custom/xs14-atlas.webp",
+        "target": "ally",
+        "statusOnly": false,
+        "support": true,
+        "rule": "②④⑥或对角友方1人",
+        "label": "②④⑥或对角友方1人"
+      },
+      {
+        "key": "xs246-skill-2",
+        "skillName": "换气间奏",
+        "route": "breath",
+        "style": "xs246",
+        "direction": "静了一息，竖琴从足下水光中升起。长弦由低到高颤动，莲花随六人的呼吸一齐张开，浮瓣顺气流上旋。",
+        "releaseMs": 430,
+        "hitTimes": [
+          1135
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1979,
+        "materialFile": "assets/fx/custom/xs14-atlas.webp",
+        "target": "team",
+        "statusOnly": false,
+        "support": true,
+        "rule": "友方全体",
+        "label": "友方全体"
+      }
+    ],
+    "spoken": "随我，换气。",
+    "material": "breath",
+    "palette": {
+      "primary": "#ff91c3",
+      "accent": "#fff0ae",
+      "tone": "#28204a",
+      "vignette": "#453470"
+    }
+  }
 }

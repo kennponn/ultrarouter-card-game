@@ -94,5 +94,165 @@
         "y": 0.72
       }
     }
-  ]
+  ],
+  "batch12": {
+    "mode": "fxReview=12",
+    "script": "fx/batch12-action.js",
+    "art": {
+      "cells": [
+        [
+          6,
+          6,
+          372,
+          269
+        ],
+        [
+          390,
+          6,
+          372,
+          307
+        ],
+        [
+          774,
+          6,
+          372,
+          281
+        ],
+        [
+          6,
+          390,
+          372,
+          293
+        ],
+        [
+          390,
+          390,
+          372,
+          196
+        ],
+        [
+          774,
+          390,
+          372,
+          224
+        ],
+        [
+          6,
+          774,
+          372,
+          322
+        ]
+      ],
+      "poses": {
+        "windup": {
+          "file": "assets/fx/custom/xs12-windup.webp",
+          "width": 0.649885,
+          "height": 0.994659,
+          "left": -0.130282,
+          "tip": [
+            0.482989,
+            -0.76481
+          ],
+          "grip": [
+            0.432989,
+            -0.74481
+          ]
+        },
+        "strike": {
+          "file": "assets/fx/custom/xs12-strike.webp",
+          "width": 0.950927,
+          "height": 0.899058,
+          "left": -0.686234,
+          "tip": [
+            0.136547,
+            -0.738367
+          ],
+          "grip": [
+            0.086547,
+            -0.718367
+          ]
+        },
+        "follow": {
+          "file": "assets/fx/custom/xs12-follow.webp",
+          "width": 0.620391,
+          "height": 0.969233,
+          "left": -0.476664,
+          "tip": [
+            0.086773,
+            -0.41495
+          ],
+          "grip": [
+            0.036773,
+            -0.39495
+          ]
+        }
+      },
+      "idle": "assets/fx/custom/xs12-idle.webp",
+      "tip": [
+        0.99328,
+        0.576208
+      ],
+      "materialFile": "assets/fx/custom/xs12-atlas.webp"
+    },
+    "actions": [
+      {
+        "key": "normal",
+        "skillName": "晏向隅·普攻",
+        "route": "knuckle",
+        "style": "xs138",
+        "direction": "进步短桥，拳顶一寸，袖下星砂向外震开。",
+        "releaseMs": 161,
+        "hitTimes": [
+          415
+        ],
+        "optionalFollow": false,
+        "baseDuration": 760,
+        "materialFile": "assets/fx/custom/xs12-atlas.webp",
+        "target": "enemy",
+        "statusOnly": false,
+        "support": false,
+        "rule": "one p100",
+        "label": "常规单体"
+      },
+      {
+        "key": "skill",
+        "skillName": "双座窄障",
+        "route": "shoulder",
+        "style": "xs138",
+        "direction": "以肩撞开前排，半座石台横推。碎岩沿肩后脱落，护盾按战报显形。",
+        "releaseMs": 285,
+        "hitTimes": [
+          734
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1269,
+        "materialFile": "assets/fx/custom/xs12-atlas.webp",
+        "target": "row",
+        "row": "front",
+        "statusOnly": false,
+        "support": false,
+        "rule": "front p175 shield130 brace",
+        "label": "自身与开场固定对角友方格"
+      },
+      {
+        "key": "xs138-skill-2",
+        "skillName": "拆席一拳",
+        "route": "skybreak",
+        "style": "xs138",
+        "direction": "沉胯、蹬地、转肩。天阙倒悬，巨拳把山腹打成两爿。六处拳压同时抵身，岩脊迟半拍向两边错滑。",
+        "releaseMs": 438,
+        "hitTimes": [
+          1116
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1910,
+        "materialFile": "assets/fx/custom/xs12-atlas.webp",
+        "target": "allEnemies",
+        "statusOnly": false,
+        "support": false,
+        "rule": "all p215 strip stun60",
+        "label": "常规单体"
+      }
+    ]
+  }
 }

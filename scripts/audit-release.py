@@ -38,6 +38,7 @@ SCOPED_FILES = {
         'backend/model/catalogs/gacha_daily_dungeons.json', 'backend/model/catalogs/gacha_tower_design.json',
         'backend/model/gacha_tower_shop_test.go', 'backend/model/gacha_tower_shop_database_test.go',
         'backend/model/gacha_battle_runtime.go', 'backend/model/gacha_battle_runtime_test.go',
+        'backend/model/gacha_month_test.go',
         'backend/runtime/combat.js', 'backend/runtime/battle-report.js', 'backend/runtime/cultivation.js', 'backend/runtime/star-growth.js',
         'backend/COUNTERPLAY.md', 'backend/model/gacha_counterplay.go', 'backend/model/gacha_counterplay_test.go',
         'backend/runtime/equipment-counterplay.js',
@@ -79,7 +80,8 @@ SCOPED_FILES = {
         'backend/model/gacha_high_seas_playable_test.go',
         'backend/AGENTS.md', 'backend/model/README.md', 'backend/INTEGRATION.md',
         'backend/model/gacha_unlocks.go', 'backend/model/gacha_unlocks_test.go',
-        'backend/model/gacha_world_boss.go', 'backend/model/gacha_world_boss_combat.go', 'backend/model/catalogs/gacha_world_boss.json',
+        'backend/model/gacha_world_boss.go', 'backend/model/gacha_world_boss_combat.go', 'backend/model/gacha_world_boss_test.go',
+        'backend/model/gacha_player_view.go', 'backend/model/gacha_player_view_test.go', 'backend/model/gacha_public_battle.go', 'backend/model/catalogs/gacha_world_boss.json',
         'backend/model/gacha.go', 'backend/model/gacha_builds.go',
         'backend/model/gacha_models.go', 'backend/model/gacha_state.go', 'backend/model/gacha_catalog.go', 'backend/model/gacha_errors.go', 'backend/model/gacha_protocol.go', 'backend/model/gacha_repository.go', 'backend/model/gacha_random.go', 'backend/model/gacha_actions.go', 'backend/model/gacha_runs.go', 'backend/model/gacha_rewards.go', 'backend/model/gacha_settlement.go', 'backend/model/gacha_game_battle.go',
         'backend/model/gacha_joinery.go', 'backend/model/gacha_joinery_test.go',
@@ -122,6 +124,7 @@ SCOPED_FILES = {
         'backend/model/gacha_patch.go', 'backend/model/gacha_patch_test.go',
         'backend/model/gacha_lock_decouple_test.go', 'backend/model/gacha_perf_benchmark_test.go', 'backend/model/gacha_replay_cleanup.go',
         'backend/model/gacha_cleanup_test.go', 'backend/model/gacha_guilds_migration.go', 'backend/model/gacha_guilds_migration_test.go',
+        'backend/model/gacha_guild_succession.go', 'backend/model/gacha_guild_succession_test.go',
         'backend/model/gacha_guild_progression.go', 'backend/model/gacha_guild_progression_test.go',
         'backend/model/gacha_guild_activity.go', 'backend/model/gacha_guild_activity_test.go',
         'backend/model/gacha_guild_growth_repair_test.go', 'backend/model/gacha_guild_growth_repair_database_test.go',
@@ -138,8 +141,8 @@ SCOPED_FILES = {
         'backend/integration/gacha-ladder-worker.go.example',
     },
     'scripts': {
-        'scripts/slice-gold-lottery.py', 'scripts/slice-item-icons.py',
-        'scripts/sync-battle-source.py', 'scripts/star_growth_runtime.py', 'scripts/sync-equipment-quality.py',
+        'scripts/slice-gold-lottery.py', 'scripts/slice-item-icons.py', 'scripts/bounty-portraits.py',
+        'scripts/sync-battle-source.py', 'scripts/workbench-media.py', 'scripts/workbench-effects.py', 'scripts/resolve-battle-cards.cjs', 'scripts/star_growth_runtime.py', 'scripts/sync-equipment-quality.py',
         'scripts/audit-release.py', 'scripts/package-release.py',
         'scripts/build-half-cpu.sh', 'scripts/check-battle-image.sh', 'scripts/pull-ci-image.sh', 'scripts/preview.py', 'scripts/sync-catalog.py', 'scripts/sync-migration.cjs', 'scripts/sync-counterplay-runtime.py',
         'scripts/simulate-economy.js', 'scripts/analyze-expansion-evidence.py',
@@ -157,10 +160,10 @@ SCOPED_FILES = {
         'tests/gold-draw-check.js', 'tests/harbor-duty-check.js', 'tests/item-icons-browser.cjs',
         'tests/optimization-check.js', 'tests/summon-reference-browser.cjs',
         'tests/tower-formation-browser.cjs', 'tests/tower-runtime-check.js',
-        'tests/tower-simulation-check.cjs', 'tests/workshop-browser.cjs', 'tests/workshop-shell-check.js',
+        'tests/tower-simulation-check.cjs', 'tests/workshop-browser.cjs', 'tests/workshop-gallery-browser.cjs', 'tests/workshop-shell-check.js',
         'tests/bag-reference-check.js', 'tests/adventure-reference-check.js', 'tests/summon-reference-check.js',
         'tests/player-feedback-check.js',
-        'tests/battle-source-sync-check.js', 'tests/battle-balance-sync-check.js',
+        'tests/battle-source-sync-check.js', 'tests/battle-balance-sync-check.js', 'tests/workbench-parity.cjs',
         'tests/counterplay-check.js',
         'tests/artifact-rank-picker-check.js', 'tests/migration-check.js',
         'tests/tower-check.js', 'tests/bounty-check.js', 'tests/guildwar-check.js',
@@ -171,7 +174,7 @@ SCOPED_FILES = {
         'tests/curios-check.js',
         'tests/reform-check.js', 'tests/star-growth-check.js',
         'tests/navigation-check.js', 'tests/helpers/game-source.cjs', 'tests/layout-check.js', 'tests/stage3-check.js',
-        'tests/unlocks-check.js', 'tests/world-boss-check.js', 'tests/market-check.js', 'tests/seven-day-check.js',
+        'tests/unlocks-check.js', 'tests/world-boss-check.js', 'tests/world-boss-native-check.js', 'tests/battle-totals-check.js', 'tests/market-check.js', 'tests/seven-day-check.js',
         'tests/server-ui-check.js', 'tests/server-authority-check.js',
         'tests/detail-contrast-check.js', 'tests/cultivation-check.js',
         'tests/refinement-check.js', 'tests/training-check.js',
@@ -186,10 +189,13 @@ SCOPED_FILES = {
         'tests/delta-patch-swr-check.js', 'tests/perf-cache-e2e-check.cjs',
         'tests/request-storm-check.js', 'tests/runtime-dom-opt-check.js',
     },
-    'frontend': set(FRONTEND['styles'] + FRONTEND['scripts']) | {'frontend/manifest.json', 'frontend/README.md'},
+    'frontend': set(FRONTEND['styles'] + FRONTEND['scripts']) | {'frontend/manifest.json', 'frontend/README.md', 'frontend/js/data/atlas-stories.json'},
     '.github': {'.github/workflows/game-checks.yml'},
 }
 IGNORED_PARTS = {'node_modules', 'dist', '__pycache__', '.git', '.local', '.cache'}
+# This host-side helper is deliberately kept out of the published card-game
+# source. It is ignored locally and contains private service paths.
+LOCAL_ONLY_FILES = {'scripts/update-local.ps1'}
 PRIVATE_SUFFIXES = {'.pem', '.key', '.pfx', '.p12', '.db', '.sqlite', '.sqlite3', '.dump', '.log'}
 PATTERNS = {
     'private_key': re.compile(r'-----BEGIN (?:RSA |EC |OPENSSH |DSA )?PRIVATE KEY-----'),
@@ -211,6 +217,8 @@ def release_files():
         relative = path.relative_to(ROOT)
         if IGNORED_PARTS.intersection(relative.parts):
             continue
+        if relative.as_posix() in LOCAL_ONLY_FILES:
+            continue
         if relative.as_posix() in NON_GAME_ROOT_FILES:
             raise RuntimeError('File is not card-game source: '+relative.as_posix())
         if relative.parts[0] not in ROOT_DIRECTORIES and relative.as_posix() not in ROOT_FILES:
@@ -225,6 +233,7 @@ def release_files():
         if relative.parts[0] == 'assets' and path.suffix.lower() != '.webp':
             generated_png = path.suffix == '.png' and (
                 relative.parts[:2] == ('assets', 'gen')
+                or re.fullmatch(r'assets/battle/shield-parts/[a-z0-9-]+\.png', relative.as_posix())
                 or relative.as_posix() in {'assets/battle/status-atlas.png', 'assets/battle/shield-barriers.png'}
                 or relative.parts[:3] == ('assets', 'maps', 'migration')
                 or relative.parts[:4] == ('assets', 'ui', 'module-replica', 'bounty')
@@ -252,11 +261,11 @@ def release_files():
                 raise RuntimeError('File is not card-game source: '+relative.as_posix())
         if relative.parts[0] == 'content':
             unit_source = re.fullmatch(r'content/(cards|enemies|bosses)/[a-z][a-z0-9-]*/(card|enemy|boss)\.json', relative.as_posix())
-            unit_art = re.fullmatch(r'content/(cards|enemies|bosses)/[a-z][a-z0-9-]*/assets/(?:fx/[a-z][a-z0-9-]*/)?[a-z][a-z0-9-]*\.webp', relative.as_posix())
+            unit_art = re.fullmatch(r'content/(cards|enemies|bosses)/[a-z][a-z0-9-]*/assets/(?:fx/[a-z][a-z0-9-]*/|battle/)?[a-z][a-z0-9-]*\.webp', relative.as_posix())
             unit_fx = re.fullmatch(r'content/cards/[a-z][a-z0-9-]*/assets/fx/[a-z][a-z0-9-]*/[a-z0-9-]+\.(?:png|webp|gif|jpg)', relative.as_posix())
             fx_config = re.fullmatch(r'content/cards/[a-z][a-z0-9-]*/effects/(?:card-fx|direction|presentation)\.json', relative.as_posix())
             unit_index = relative.as_posix() in {'content/README.md', 'content/ART-SPEC.md', 'content/cards/index.json', 'content/enemies/index.json', 'content/bosses/index.json'}
-            monster_art = re.fullmatch(r'content/monsters/m\d{3}/(?:portrait\.(?:png|webp)|sequence/actions\.(?:png|webp))', relative.as_posix())
+            monster_art = re.fullmatch(r'content/monsters/m\d{3}/(?:portrait\.(?:png|webp)|sequence/actions\.(?:png|webp)|effects/(?:rain|glint|estuary|night|tide)-[0-3]\.webp)', relative.as_posix())
             monster_index = relative.as_posix() in {'content/monsters/catalog.js', 'content/monsters/sequences.js'}
             if not (unit_source or unit_art or unit_fx or fx_config or unit_index or monster_art or monster_index or relative.as_posix() == 'content/shared/training-dummy.svg'):
                 raise RuntimeError('File is not card-game content: '+relative.as_posix())

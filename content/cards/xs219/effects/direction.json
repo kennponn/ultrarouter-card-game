@@ -5,7 +5,7 @@
   "element": "star",
   "role": "caster",
   "batch": 6,
-  "mechanic": "阵位⑥照准一环叠瞄准 · 三环落星必暴狙杀",
+  "mechanic": "⑥位锁定一名敌人并登记瞄准，不造成伤害 / 消耗三层瞄准，单体 280% 特攻必暴，沿用引擎锁定目标",
   "subPalette": {
     "key": "star_observatory_gold",
     "label": "三环落星",
@@ -22,12 +22,95 @@
       "skillText": "站⑥时选择敌方1人并获得1层瞄准，上限3；这次不造成伤害、不回怒。下一轮仍选同人可继续叠层，换目标清空后从1层开始。目标换位默认清空，阵亡也清空。",
       "mood": "normal",
       "branchTag": "skill-normal",
-      "visualDirection": "观星铜金准星在敌影胸前逐层锁定，靛紫星轨收束刻下璀璨瞄准环",
-      "durationMs": 2420,
+      "visualDirection": "薄环调焦在登记目标，不产生受击闪白",
+      "durationMs": 2600,
       "hitTimes": [
+        1300
+      ],
+      "scope": "targets",
+      "visualMaterial": "blue-violet nebula glass, chased gold astronomical brass, icy starlight",
+      "mechanicResult": "⑥位锁定一名敌人并登记瞄准，不造成伤害",
+      "motif": "star",
+      "hitMode": "simultaneous",
+      "baseDuration": 2600,
+      "releaseMs": 710,
+      "recoverMs": 1480,
+      "sourcePrefix": "skill-xs02",
+      "oldDuration": 2420,
+      "oldHits": [
         1200
       ],
-      "scope": "targets"
+      "oldManifestDuration": 900,
+      "sampleTargets": [],
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 710
+        },
+        {
+          "id": "hit-01",
+          "at": 1300
+        },
+        {
+          "id": "recover-start",
+          "at": 1480
+        },
+        {
+          "id": "recover-end",
+          "at": 2600
+        }
+      ],
+      "storyboard": [
+        "a tilted delicate brass sight with one pinhead of violet light",
+        "薄环调焦在登记目标，不产生受击闪白",
+        "a single hollow astronomical focusing lens coming into alignment, thin gold tangencies, quiet and precise, no burst",
+        "主体碎解，余迹按材质离场，最后一帧退至透明"
+      ],
+      "sourceFrames": [
+        "assets/fx/custom/skill-xs02-cast.png",
+        "assets/fx/custom/skill-xs02-impact.png",
+        "assets/fx/custom/skill-xs02-recover.png",
+        "assets/fx/custom/skill-xs02-travel.png"
+      ],
+      "peakFrames": [
+        12
+      ],
+      "actionTrack": {
+        "source": "card-fx.json#skill/action",
+        "direction": "抵肩抬镜，按真实瞄准层数对焦，空登记不造命中",
+        "releaseMs": 179,
+        "hitTimes": [
+          499
+        ],
+        "durationMs": 964,
+        "materialFile": "assets/fx/custom/xs02-materials.webp",
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 179
+          },
+          {
+            "id": "hit-01",
+            "at": 499
+          },
+          {
+            "id": "recover-start",
+            "at": 589
+          },
+          {
+            "id": "recover-end",
+            "at": 964
+          }
+        ]
+      }
     },
     "ultimate": {
       "skillKey": "xs219-skill-2",
@@ -35,18 +118,169 @@
       "skillText": "至少3层瞄准时消耗全部层数，对该目标造成280%特攻伤害并必定暴击；可越过前排但仍受嘲讽。不足3层时不能使用，不扣怒气。",
       "mood": "rage",
       "branchTag": "xs219-skill-2-rage",
-      "visualDirection": "全屏沉入深空观星台，三道星环同轴对齐，一颗耀眼金紫坠星贯空直落精准必暴",
-      "durationMs": 3650,
+      "visualDirection": "三圈星轨依次共轴，陨星贯穿后留下细长尾迹",
+      "durationMs": 5120,
       "hitTimes": [
+        2480
+      ],
+      "scope": "targets",
+      "visualMaterial": "blue-violet nebula glass, chased gold astronomical brass, icy starlight",
+      "mechanicResult": "消耗三层瞄准，单体 280% 特攻必暴，沿用引擎锁定目标",
+      "motif": "star",
+      "hitMode": "simultaneous",
+      "baseDuration": 5120,
+      "releaseMs": 1220,
+      "recoverMs": 3080,
+      "sourcePrefix": "ult-xs02",
+      "oldDuration": 3650,
+      "oldHits": [
         1950
       ],
-      "scope": "shared"
+      "oldManifestDuration": 900,
+      "sampleTargets": [
+        "e0"
+      ],
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 1220
+        },
+        {
+          "id": "hit-01",
+          "at": 2480
+        },
+        {
+          "id": "recover-start",
+          "at": 3080
+        },
+        {
+          "id": "recover-end",
+          "at": 5120
+        }
+      ],
+      "storyboard": [
+        "three thin nested astronomical orbits inclined at different angles around a cold blue star",
+        "三圈星轨依次共轴，陨星贯穿后留下细长尾迹",
+        "a faceted diamond star plunging vertically through three perfectly aligned golden orbital hoops, violet comet tail, fine stardust spray",
+        "主体碎解，余迹按材质离场，最后一帧退至透明"
+      ],
+      "sourceFrames": [
+        "assets/fx/custom/ult-xs02-cast.png",
+        "assets/fx/custom/ult-xs02-impact.png",
+        "assets/fx/custom/ult-xs02-recover.png",
+        "assets/fx/custom/ult-xs02-travel.png"
+      ],
+      "peakFrames": [
+        31
+      ],
+      "actionTrack": {
+        "source": "card-fx.json#xs219-skill-2/action",
+        "direction": "定身屏息，三镜同轴，对最终目标一线穿出，枪托后坐",
+        "releaseMs": 246,
+        "hitTimes": [
+          771
+        ],
+        "durationMs": 1481,
+        "materialFile": "assets/fx/custom/xs02-materials.webp",
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 246
+          },
+          {
+            "id": "hit-01",
+            "at": 771
+          },
+          {
+            "id": "recover-start",
+            "at": 861
+          },
+          {
+            "id": "recover-end",
+            "at": 1481
+          }
+        ]
+      }
+    },
+    "normal": {
+      "skillKey": "normal",
+      "skillName": "隋望远·普攻",
+      "visualDirection": "架镜轻击，单针直穿",
+      "hitTimes": [
+        413
+      ],
+      "releaseMs": 143,
+      "baseDuration": 765,
+      "actionTrack": {
+        "source": "card-fx.json#normal/action",
+        "direction": "架镜轻击，单针直穿",
+        "releaseMs": 143,
+        "hitTimes": [
+          413
+        ],
+        "durationMs": 765,
+        "materialFile": "assets/fx/custom/xs02-materials.webp",
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 143
+          },
+          {
+            "id": "hit-01",
+            "at": 413
+          },
+          {
+            "id": "recover-start",
+            "at": 503
+          },
+          {
+            "id": "recover-end",
+            "at": 765
+          }
+        ]
+      }
     }
   },
   "assets": [
-    "assets/fx/custom/cast-seal.png",
-    "assets/fx/custom/skill-impact.png",
-    "assets/fx/custom/ult-impact.png"
+    "assets/fx/custom/skill-xs02-cast.png",
+    "assets/fx/custom/skill-xs02-impact.png",
+    "assets/fx/custom/skill-xs02-recover.png",
+    "assets/fx/custom/skill-xs02-travel.png",
+    "assets/fx/custom/ult-xs02-cast.png",
+    "assets/fx/custom/ult-xs02-impact.png",
+    "assets/fx/custom/ult-xs02-recover.png",
+    "assets/fx/custom/ult-xs02-travel.png",
+    "assets/fx/custom/xs02-plate.png",
+    "assets/fx/custom/xs02-materials.webp",
+    "assets/battle/windup.webp",
+    "assets/battle/strike.webp",
+    "assets/battle/follow.webp"
   ],
-  "status": "in_progress"
+  "status": "review",
+  "reconstructionBatch": "xs-fx-batch02",
+  "forbidden": [
+    "人物及身体",
+    "敌人",
+    "战场",
+    "黑白底",
+    "文字和水印",
+    "边框和网格",
+    "遮挡信息条",
+    "伪造命中或永久状态"
+  ],
+  "sampleFps": 60,
+  "activePresentation": "action",
+  "fallbackPresentation": "sheet (skill / ultimate only)"
 }

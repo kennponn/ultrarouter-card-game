@@ -410,6 +410,7 @@ func SettleGachaLadder(ctx context.Context, now time.Time) error {
 }
 
 func gachaLadderDefense(entry *GachaLadderEntry, state *GachaGameState) error {
+	state = arenaRoster(state)
 	power, err := GachaSquadPower(state)
 	if err != nil || power <= 0 {
 		return ErrGachaTeam
@@ -494,7 +495,7 @@ func loadGachaLadderBoardCached(db *gorm.DB, now time.Time) (gachaLadderBoardSna
 				ids = append(ids, entry.ID)
 			}
 		}
-		guilds, err := gachaGuildMemberships(db, ids, now)
+		guilds, err := loadGachaGuildMemberships(db, ids, now, true)
 		if err != nil {
 			return snap, err
 		}
@@ -577,7 +578,7 @@ func buildGachaLadderView(tx *gorm.DB, userID int, now time.Time, useBoardCache 
 			ids = append(ids, entry.ID)
 		}
 	}
-	guilds, err := gachaGuildMemberships(tx, ids, now)
+	guilds, err := loadGachaGuildMemberships(tx, ids, now, true)
 	if err != nil {
 		return nil, err
 	}
@@ -868,7 +869,7 @@ func applyGachaLadderAction(userID int, intent GachaActionIntent, now time.Time)
 	return result, err
 }
 
-var gachaLadderSimulateFn = SimulateGachaArena
+var gachaLadderSimulateFn = simulateGachaLadder
 
 func applyGachaLadderChallengeAction(userID int, intent GachaActionIntent, now time.Time) (*GachaActionResult, error) {
 	intent.RequestID = strings.ToLower(intent.RequestID)
@@ -980,7 +981,7 @@ func applyGachaLadderChallengeAction(userID int, intent GachaActionIntent, now t
 	defenderDefense := opponent.Defense
 
 	// Phase B: simulate combat outside GachaLadderGate and any DB transaction.
-	report, err := gachaLadderSimulateFn(state, defense)
+	report, err := gachaLadderSimulateFn(arenaRoster(state), defense)
 	if err != nil {
 		return nil, err
 	}
@@ -1055,7 +1056,7 @@ func applyGachaLadderChallengeAction(userID int, intent GachaActionIntent, now t
 			DefenderName:   lockedOpponent.Name,
 			AttackerBefore: lockedMe.Rank,
 			DefenderBefore: lockedOpponent.Rank,
-			AttackWin:      report.Win && !report.TimedOut,
+			AttackWin:      report.Win,
 			PlayedAt:       commitNow.UnixMilli(),
 			Report:         GachaDocument(reportJSON),
 		}
@@ -1154,13 +1155,13 @@ func challengeGachaLadder(tx *gorm.DB, me *GachaLadderEntry, attack *GachaGameSt
 	if err != nil {
 		return nil, err
 	}
-	report, err := SimulateGachaArena(attack, defense)
+	report, err := simulateGachaLadder(arenaRoster(attack), defense)
 	if err != nil {
 		return nil, err
 	}
 	battle := GachaLadderBattle{ID: uuid.NewString(), AttackerID: me.ID, DefenderID: opponent.ID,
 		AttackerName: me.Name, DefenderName: opponent.Name, AttackerBefore: me.Rank, DefenderBefore: opponent.Rank,
-		AttackWin: report.Win && !report.TimedOut, PlayedAt: now.UnixMilli()}
+		AttackWin: report.Win, PlayedAt: now.UnixMilli()}
 	if battle.AttackWin && opponent.Rank < me.Rank {
 		// Temporary rank zero avoids unique-index collisions in every dialect.
 		if err := tx.Model(&GachaLadderEntry{}).Where("id = ?", me.ID).Update("position", 0).Error; err != nil {
@@ -1230,7 +1231,7 @@ func GetGachaLadderReplayIfModified(userID int, id, ifNoneMatch string) (*GachaL
 		return nil, "", false, err
 	}
 	normID := strings.ToLower(id)
-	etag := fmt.Sprintf(`"ladder-replay-%d-%s"`, userID, normID)
+	etag := fmt.Sprintf(`"ladder-replay-v4-%d-%s"`, userID, normID)
 	if ifNoneMatch != "" && gachaETagMatches(ifNoneMatch, etag) {
 		var battle struct{ ID string }
 		if err := DB.Model(&GachaLadderBattle{}).Select("id").Where("id = ? AND (attacker_id = ? OR defender_id = ?)", normID, userID, userID).Take(&battle).Error; err != nil {

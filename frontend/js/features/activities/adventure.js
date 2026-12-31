@@ -23,8 +23,34 @@
   const actionQuote = day => `${SAVE.daily.date}/${day.round}/${day.turn}`;
   const opponent = (day, i) => day.opponents?.[day.route?.[i]];
   const sailing = day => day.round > 0 && day.cleared < 15;
-  const canFight = day => modeSquadIds("adventure").some(id => !day.crew?.[id] || day.crew[id].hp > 0);
-  let busy = false;
+  function teamProblem(day) {
+    const ids = modeSquadIds("adventure");
+    if (!ids.length) return '请先选择至少一名出战伙伴';
+    if (ids.length > 6 || new Set(ids).size !== ids.length || ids.some(id => !SAVE.girls[id]?.star))
+      return '编队中有重复或已离队的伙伴，请调整队伍或一键补位';
+    if (ids.some(id => !day.crew?.[id] || day.crew[id].hp > 0)) return '';
+    if (Object.keys(SAVE.girls).some(id => SAVE.girls[id]?.star && day.crew?.[id]?.hp !== 0))
+      return '当前队伍已全部退场，请换上存活的替补伙伴';
+    if (day.round === 1) return '伙伴已全部退场，可返回海图重新启程，恢复全队生命';
+    return day.first_clear ? '伙伴已全部退场，可返回海图一键扫荡' : '本轮已无存活伙伴，可补充新伙伴或明日再出航';
+  }
+  const canFight = day => !teamProblem(day);
+  const offerById = id => rules().offers.find(item => item.id === id);
+  const buyLimit = offer => Math.min(offer.limit - (today().bought?.[offer.id] || 0), Math.floor(balance() / offer.price));
+  let busyEpoch = null;
+
+  // Bind the confirmation to what the player actually saw. A refreshed save
+  // must never silently retarget an old button to the next island or day.
+  const confirmations = new WeakMap();
+  function bindActions(panel) {
+    panel.onclick = onClick;
+    const day = today();
+    const snapshot = {epoch:Store.sessionEpoch, date:SAVE.daily.date, quote:actionQuote(day), island:day.cleared};
+    for (const button of panel.querySelectorAll('[data-adv]')) {
+      const offer = button.dataset.offer && offerById(button.dataset.offer);
+      confirmations.set(button, offer ? {...snapshot, price:offer.price, amount:offer.amount, resource:offer.resource} : snapshot);
+    }
+  }
 
   function actButton(label, action, fields = "") {
     return `<button type="button" class="adv-button" data-adv="${action}" ${fields}>${esc(label)}</button>`;
@@ -68,9 +94,9 @@
     if (adventurePageUI.epoch !== Store.sessionEpoch) {adventurePageUI.epoch=Store.sessionEpoch;adventurePageUI.view='map';}
     if(adventurePageUI.view==='map')delete root.dataset.returnIsland;
     root.dataset.view=adventurePageUI.view;
-    root.onclick=onClick;
     mapObserver?.disconnect();
     if (root.dataset.view==='crew') {
+      root.onclick=onClick;
       root.innerHTML = '<div class="stage-launch is-preparing">' + stagePreparationHTML('adventure','冒险之路','data-adv="view-map"') +
         `<button class="sea-btn" data-stage-confirm data-adv="view-map">${root.dataset.returnIsland===undefined?'返回海图':'返回岛屿'}</button></div>`;
       window.UI?.enhanceContainer?.(root);
@@ -80,6 +106,7 @@
       <button class="adv-purse" data-adv="shop"><img src="assets/ui/items/adventure_coin.webp" alt="冒险币">${balance().toLocaleString('zh-CN')}　|　冒险商店</button></header>
       <div class="isle-scroll" role="region" aria-label="十五岛蛇形航线" tabindex="0"><div class="isle-chart"><svg class="isle-route" aria-hidden="true"><path class="adv-route-base"/><path class="adv-route-done"/></svg>${spec.islands.map((name,i)=>island(i,day,name)).join('')}</div></div>
       <div class="isle-navigate"><button data-adv="prev" aria-label="前一段航线">▲</button><button data-adv="locate">回到当前岛</button><button data-adv="next" aria-label="后一段航线">▼</button></div>${expeditionParty(day)}`;
+    bindActions(root);
     window.UI?.enhanceContainer?.(root);
     if(typeof ResizeObserver!=='undefined') {
       mapObserver=new ResizeObserver(()=>drawRoute(root));
@@ -130,7 +157,7 @@
     showModal(`<h3>${esc(title)}</h3><section class="adv-dialog">${body}</section>`);
     const panel=document.querySelector("#modal-box .adv-dialog");
     if(!panel)return;
-    panel.onclick=onClick;
+    bindActions(panel);
     const box=panel.closest('#modal-box'),titleNode=box?.querySelector('h3');
     if(titleNode){titleNode.id='adventure-dialog-title';box.setAttribute('aria-labelledby',titleNode.id);}
     box?.querySelector('.mb-close')?.focus({preventScroll:true});
@@ -161,7 +188,7 @@
       note:`<p>另获随机培养材料。${chest?`必得 ${esc(chest.rarity)} 碎片 ×${chest.amount}，从${esc(pool)}。`:''}${day.champion?'当前为榜首，本轮迎战最接近你的排名对手。':''}</p>`
     }));
     const panel=document.querySelector('#modal-box [data-isle-detail]');
-    panel.onclick=onClick;
+    bindActions(panel);
     panel.querySelector('[data-adv="fight"],[data-adv="start"],[data-adv="squad"]')?.focus({preventScroll:true});
   }
   function offerName(offer) {
@@ -185,37 +212,77 @@
       <div class="adv-result-emblem ${report&&!report.win?'is-loss':''}">${uiIcon(report&&!report.win?'flag':'chest')}</div>
       ${report?`<p>第 ${r.island} 岛 · ${report.rounds} 回合 · 我方 ${report.alive_n}/${report.total_n} 存活</p>`:""}
       ${detail?`<ul class="adv-loot">${detail}</ul>`:"<p>已保存双方生命和怒气，可调整队伍后再次挑战。</p>"}
-      ${report?`<details><summary>查看本场战报</summary><ol class="adv-log">${battleLog(report)}</ol></details>`:""}
+      ${report?.events?.length ? '<button class="home-squad-btn" type="button" data-island-replay>战斗回放</button>' : ""}
+      ${report?.stats ? battleStatsMarkup(report) : ""}
       <div class="adv-modal-actions">${lost?richButton(needsCrew?'换上替补伙伴':'再次挑战守军',needsCrew?'squad':'fight',needsCrew?'crew':'arrow','','adv-primary'):report&&today().cleared<15?richButton(`继续挑战第 ${today().cleared+1} 岛`,'fight','arrow','','adv-primary'):richButton('收好宝藏，返回海图','close','check','','adv-primary')}${report&&(lost||today().cleared<15)?actButton('先回海图','close'):''}</div>`);
+    const replay = document.querySelector("[data-island-replay]"), epoch = Store.sessionEpoch;
+    if (replay) replay.onclick = () => {
+      if (epoch !== Store.sessionEpoch || !Store.ready()) return;
+      closeModal(true);
+      showActivityBattle({mode:"adventure",name:`第 ${r.island} 岛`,report,drops:result.drops}, "adventure-"+r.island);
+    };
   }
-  function battleLog(report) {
-    const units=new Map([...(report.allies||[]),...(report.waves||[]).flat()].map(u=>[u.uid,(u.side==="enemy"?"守军·":"")+u.name]));
-    return (report.events||[]).filter(e=>e.src&&e.skill_name).map(e=>{
-      const target=(e.targets||[]).map(t=>`${units.get(t.uid)||""}${t.damage?` −${t.damage}`:t.heal?` +${t.heal}`:t.shield?` 护盾 ${t.shield}`:""}`).join("、");
-      return `<li>第 ${e.round} 回合　${esc(units.get(e.src))} · ${esc(e.skill_name)} ${esc(target)}</li>`;
-    }).join("");
+  function rejectAction(message, view = 'map') {
+    closeModal();
+    switchView(view === 'crew' ? 'crew' : 'map');
+    if (view === 'shop') shop();
+    toast(message);
+  }
+  function checkAction(button, action) {
+    const seen = confirmations.get(button), day = today();
+    if (!seen || seen.epoch !== Store.sessionEpoch || seen.date !== SAVE.daily.date)
+      return rejectAction('账号或日期已变化，请查看当前海图后重新选择');
+    if (action === 'buy' || action === 'quote') {
+      const offer = offerById(button.dataset.offer);
+      if (!offer || offer.price !== seen.price || offer.amount !== seen.amount || offer.resource !== seen.resource)
+        return rejectAction('商品已变化，请重新选择', 'shop');
+      return true;
+    }
+    if (seen.quote !== actionQuote(day) || seen.island !== day.cleared)
+      return rejectAction('航程进度已变化，请确认当前岛屿后再操作');
+    if (action === 'start' && day.round !== 0) return rejectAction('本日已启程，请挑战当前岛屿');
+    if (action === 'reset' && day.round !== 1) return rejectAction('仅第一轮航程可以重置');
+    if (action === 'sweep' && (day.round !== 2 || !day.first_clear || !sailing(day)))
+      return rejectAction('首轮通关后，可在第二轮扫荡剩余岛屿');
+    if (action === 'fight') {
+      if (!sailing(day)) return rejectAction(day.round ? '本轮已通关，请返回海图' : '请先开始冒险');
+      const problem = teamProblem(day);
+      if (problem) return rejectAction(problem, 'crew');
+    }
+    return true;
   }
   async function send(action,fields={}) {
-    if (busy || !active()) return;
-    busy=true;
     const epoch=Store.sessionEpoch, quote=action==="buy"?SAVE.daily.date:actionQuote(today());
+    busyEpoch=epoch;
     try {
       const result=await Store.mutate("adventure_"+action,{choice:quote,...fields});
       if (!active() || epoch!==Store.sessionEpoch) return;
       if (!result) {
-        if (!Store.pendingAction) {await Store.refresh();if (active()&&epoch===Store.sessionEpoch){closeModal();showMap();renderTopbar();}}
+        // Store already starts a sync on a stale quote. A rollback needs no
+        // extra GET, and an uncertain result owns the original retry dialog.
+        if (Store.pendingAction) return;
+        if (Store.profilePromise) await Store.profilePromise;
+        if (active() && epoch===Store.sessionEpoch && !Store.pendingAction) {
+          closeModal(); showMap(); renderTopbar();
+        }
         return;
       }
       closeModal();showMap();renderTopbar();
       if (result.adventure) showResult(result);
       if (action==="buy") {shop();toast((result.drops||[]).join(" · ")||"兑换成功");}
-    } finally {busy=false;}
+    } finally {if (busyEpoch===epoch) busyEpoch=null;}
   }
   function onClick(event) {
     const button=event.target.closest("[data-adv]");
-    if (!button || button.disabled || !active() || busy) return;
+    if (!button || button.disabled || !active()) return;
+    if (busyEpoch===Store.sessionEpoch) return toast('正在处理航程，请稍候');
     if (modeSquadUI.busy) return toast('正在保存编队，请稍候');
     const action=button.dataset.adv, day=today(), root=document.getElementById("adventure-body");
+    if (['start','reset','sweep','fight','buy','quote','confirm-reset','confirm-sweep'].includes(action)) {
+      if (Store.pendingAction) return showPendingAction('请先确认上次操作结果');
+      if (Store.mutationBusy || Store.isHydrating) return toast('正在同步档案，请稍候再操作');
+      if (!checkAction(button, action.replace('confirm-', ''))) return;
+    }
     switch(action) {
       case "view-map":{
         const index=root.dataset.returnIsland;
@@ -239,16 +306,18 @@
       }
       case "shop":return shop();
       case "quote":{
-        const offer=rules().offers.find(item=>item.id===button.dataset.offer);
-        if (!offer) return;
+        const offer=offerById(button.dataset.offer);
         const girl=offer.resource.startsWith("card:")&&partner(offer.resource.slice(5)), dup=girl&&SAVE.girls[girl.id]?.star>0;
-        const max=Math.min(offer.limit-(day.bought?.[offer.id]||0),Math.floor(balance()/offer.price));
-        if(max<1)return;
+        const max=buyLimit(offer);
+        if(max<1)return rejectAction('冒险币不足或今日已兑完，请重新选择','shop');
         const quantity=max>1?`<p><label>兑换份数 <select id="adventure-buy-count">${Array.from({length:max},(_,i)=>`<option value="${i+1}">${i+1} 份 · 共 ${offer.amount*(i+1)} 件 · ${offer.price*(i+1)} 冒险币</option>`).join("")}</select></label></p>`:"";
-        return modal("确认兑换",`<p>每份使用 ${offer.price} 冒险币兑换${esc(offerName(offer))} ×${offer.amount}。${dup?`已拥有该伙伴，将转为 ${girl.dupGain} 枚同名碎片。`:""}</p>${quantity}${actButton("确认购买","buy",`data-offer="${esc(offer.id)}"`)} ${actButton("返回商店","shop")}`);
+        return modal("确认兑换",`<p>每份使用 ${offer.price} 冒险币兑换${esc(offerName(offer))} ×${offer.amount}。${dup?`已拥有该伙伴，将转为 ${RARITY[girl.rarity].shardToUnlock} 枚同名碎片。`:""}</p>${quantity}${actButton("确认购买","buy",`data-offer="${esc(offer.id)}"`)} ${actButton("返回商店","shop")}`);
       }
       case "buy":{
-        const count=Number(document.getElementById("adventure-buy-count")?.value||1);
+        const count=Number(document.getElementById("adventure-buy-count")?.value ?? 1);
+        const max=buyLimit(offerById(button.dataset.offer));
+        if (!Number.isSafeInteger(count) || count<1 || count>max)
+          return rejectAction(max>0 ? `当前最多可兑换 ${max} 份，请重新选择数量` : '冒险币不足或今日已兑完，请重新选择','shop');
         return send("buy",{item_id:button.dataset.offer,...(count>1?{count}:{})});
       }
       case "confirm-reset":return modal("重置航程",`<p>今日剩余 1 次重置。全队恢复，重新匹配第 1 岛的守军。${day.first_clear?"首轮已通关，可扫荡第二轮。":"首轮尚未通关，第二轮需要亲自挑战。"}</p>${actButton("确认重置","reset")} ${actButton("保留当前航程","close")}`);
@@ -256,6 +325,8 @@
       case "start":case "reset":case "sweep":case "fight":return send(action);
       case "close":return closeModal();
       case "squad":{
+        const problem = sailing(day) && teamProblem(day);
+        if (problem) toast(problem);
         const index = button.closest('[data-isle-detail]')?.dataset.isleDetail;
         closeModal();
         if(index!==undefined)root.dataset.returnIsland=index;

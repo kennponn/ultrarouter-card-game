@@ -21,33 +21,109 @@
       "skillKey": "skill",
       "skillName": "量重",
       "skillText": "造成190%物攻；下一次普攻锁定敌方最高生命者并额外50%物攻，2回合内有效。 【破壁重构】量重立起还山岩壁+38%单次限伤，反手破甲碎盾触发「破壁贯星」！",
-      "mood": "calm",
-      "branchTag": "skill-calm",
-      "visualDirection": "量重立起还山岩壁（38%单次限伤），反手破甲碎盾触发破壁贯星",
-      "durationMs": 2440,
+      "ruleTarget": "常规单体",
+      "visualDirection": "抽肩沉腰，用上勾试重，劈开的岩片翻出暗面。",
+      "durationMs": 1108,
       "hitTimes": [
-        1220
+        595
       ],
-      "scope": "targets"
+      "scope": "targets",
+      "actionTrack": {
+        "route": "weigh",
+        "mode": "simultaneous",
+        "targetMode": "enemy",
+        "releaseMs": 242,
+        "recoveryMs": 513,
+        "optionalFollow": false,
+        "contactHeight": 0.32,
+        "reference": "龙焰葬送",
+        "practiceSeed": 2,
+        "practiceTargets": [
+          {
+            "uid": "e0",
+            "damage": 290
+          }
+        ],
+        "events": "按真实 UID 和段号取首触，受阻不绘制。治疗、护盾及状态独立结算，空间同拍去重。"
+      }
     },
     "ultimate": {
       "skillKey": "xs086-skill-2",
       "skillName": "还山拳",
       "skillText": "造成 260% 物攻；若贲泥城上一轮被击退／捆绑，额外 80% 物攻并消耗这个记忆标记。 【破壁重构】还山拳重轰星墙解除嘲讽并引爆「星壁崩塌」穿盾溅射全队！",
-      "mood": "rage",
-      "branchTag": "xs086-skill-2-rage",
-      "visualDirection": "还山拳重轰星墙解除嘲讽并引爆星壁崩塌穿盾溅射全队",
-      "durationMs": 3520,
+      "ruleTarget": "生命最高敌人",
+      "visualDirection": "脚底承重，沉肘引拳，整座山化作一只石拳从画外落下。拳面压地、短弹，金红裂口延迟照亮翻起的黑岩。",
+      "durationMs": 1627,
       "hitTimes": [
-        1800
+        935
       ],
-      "scope": "shared"
+      "scope": "targets",
+      "actionTrack": {
+        "route": "mountain",
+        "mode": "simultaneous",
+        "targetMode": "enemy",
+        "releaseMs": 305,
+        "recoveryMs": 692,
+        "optionalFollow": false,
+        "contactHeight": 0.115,
+        "reference": "第十三声钟",
+        "practiceSeed": 2,
+        "practiceTargets": [
+          {
+            "uid": "e0",
+            "damage": 396
+          }
+        ],
+        "events": "按真实 UID 和段号取首触，受阻不绘制。治疗、护盾及状态独立结算，空间同拍去重。"
+      }
+    },
+    "normal": {
+      "skillKey": "normal",
+      "skillName": "贲泥城·普攻",
+      "skillText": "造成 100% 物攻 物理伤害，获得 30 怒气。",
+      "ruleTarget": "常规单体",
+      "visualDirection": "蹬腿扣肘，短拳抵胸，岩粒向前跳。",
+      "durationMs": 695,
+      "hitTimes": [
+        383
+      ],
+      "scope": "targets",
+      "actionTrack": {
+        "route": "knock",
+        "mode": "simultaneous",
+        "targetMode": "enemy",
+        "releaseMs": 148,
+        "recoveryMs": 312,
+        "optionalFollow": false,
+        "contactHeight": 0.41,
+        "reference": "龙焰葬送",
+        "practiceSeed": 2,
+        "practiceTargets": [
+          {
+            "uid": "e0",
+            "damage": 152
+          }
+        ],
+        "events": "按真实 UID 和段号取首触，受阻不绘制。治疗、护盾及状态独立结算，空间同拍去重。"
+      }
     }
   },
   "assets": [
     "assets/fx/custom/cast-seal.png",
     "assets/fx/custom/skill-impact.png",
-    "assets/fx/custom/ult-impact.png"
+    "assets/fx/custom/ult-impact.png",
+    "assets/fx/custom/xs06-plate.png",
+    "assets/fx/custom/xs06-figures.png",
+    "assets/fx/custom/xs06-materials.webp"
   ],
-  "status": "in_progress"
+  "status": "review",
+  "visualRevision": "xs06",
+  "palette": [
+    "#321b29",
+    "#ff8435",
+    "#ffdf8c"
+  ],
+  "concept": "抬石人让山还给地。石指缝中只透一线炭火，重岩有明确的承压面与一次短回弹。",
+  "anchors": "xs06-atlas.json 记录相对脚底的姿态、握点与尖端估计。落物取格零下缘，横向取格一右缘，破口贴地，碎屑以中心为轴。阵位左右镜像。",
+  "avoid": "无光球、几何占位、全屏闪白、假目标和伤害。人物及 UI 前保留负空间。"
 }

@@ -8,8 +8,220 @@
       "skillName": "点窑踵",
       "variant": "default",
       "defaultVariant": true,
+      "mode": "choreography",
+      "slug": "xs033-skill-recon02",
+      "file": "assets/fx/custom/recon02-subject.png",
+      "columns": 1,
+      "rows": 1,
+      "frames": 24,
+      "mood": "fury",
+      "subPalette": "r5_fire_kiln_heel",
+      "palette": {
+        "primary": "#E63946",
+        "accent": "#FFD199",
+        "tone": "#2B1218",
+        "vignette": "#661828"
+      },
+      "env": {
+        "theme": "cool_ember",
+        "tone": "#2B1218",
+        "vignette": "#661828",
+        "rim": "#FF6B78",
+        "accent": "#FFD199",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 1410,
+      "hitTimes": [
+        620
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      },
+      "reconstructionBatch": "xs-fx-batch01-recon02",
+      "sourceFrames": [
+        "assets/fx/custom/recon02-subject.png",
+        "assets/fx/custom/recon03-detail.png",
+        "assets/fx/custom/recon04-materials.webp",
+        "assets/fx/custom/recon04-ready.webp",
+        "assets/fx/custom/recon04-strike.webp"
+      ],
+      "legacyFile": "assets/fx/sequence-v2/skill-batch07.png",
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 230
+        },
+        {
+          "id": "hit-01",
+          "at": 620
+        },
+        {
+          "id": "recover-end",
+          "at": 1410
+        }
+      ],
+      "choreography": {
+        "revision": 3,
+        "kind": "kiln",
+        "design": "踏焰跃起，脚跟落定后收步",
+        "support": false,
+        "detailFile": "assets/fx/custom/recon03-detail.png",
+        "materialFile": "assets/fx/custom/recon04-materials.webp",
+        "poses": {
+          "ready": "assets/fx/custom/recon04-ready.webp",
+          "strike": "assets/fx/custom/recon04-strike.webp"
+        }
+      },
+      "flight": {
+        "releaseMs": 230,
+        "recoverMs": 880,
+        "hitMode": "perTarget",
+        "targetMode": "enemy",
+        "support": false,
+        "colors": [
+          "#E63946",
+          "#FFD199"
+        ],
+        "selection": "far"
+      },
+      "castFile": "assets/fx/custom/recon02-subject.png"
+    },
+    {
+      "name": "邱旋踵",
+      "skillKey": "xs033-skill-2",
+      "skillName": "四拍火步",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "choreography",
+      "slug": "xs033-xs033-skill-2-recon02",
+      "file": "assets/fx/custom/recon02-ultimate.png",
+      "columns": 1,
+      "rows": 1,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "r5_fire_kiln_heel",
+      "palette": {
+        "primary": "#E63946",
+        "accent": "#FFD199",
+        "tone": "#2B1218",
+        "vignette": "#661828"
+      },
+      "env": {
+        "theme": "cool_ember",
+        "tone": "#2B1218",
+        "vignette": "#661828",
+        "rim": "#FF6B78",
+        "accent": "#FFD199",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 1920,
+      "hitTimes": [
+        480,
+        660,
+        840,
+        1020
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.58,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      },
+      "reconstructionBatch": "xs-fx-batch01-recon02",
+      "sourceFrames": [
+        "assets/fx/custom/recon02-subject.png",
+        "assets/fx/custom/recon02-ultimate.png",
+        "assets/fx/custom/recon03-detail.png",
+        "assets/fx/custom/recon04-materials.webp",
+        "assets/fx/custom/recon04-ready.webp",
+        "assets/fx/custom/recon04-strike.webp"
+      ],
+      "legacyFile": "assets/fx/sequence-v2/xs033-skill-2-batch07.png",
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 300
+        },
+        {
+          "id": "hit-01",
+          "at": 480
+        },
+        {
+          "id": "hit-02",
+          "at": 660
+        },
+        {
+          "id": "hit-03",
+          "at": 840
+        },
+        {
+          "id": "hit-04",
+          "at": 1020
+        },
+        {
+          "id": "recover-end",
+          "at": 1920
+        }
+      ],
+      "choreography": {
+        "revision": 3,
+        "kind": "kiln",
+        "design": "借落地反弹跨排，按战报接四拍火步，末拍地裂",
+        "support": false,
+        "detailFile": "assets/fx/custom/recon03-detail.png",
+        "materialFile": "assets/fx/custom/recon04-materials.webp",
+        "poses": {
+          "ready": "assets/fx/custom/recon04-ready.webp",
+          "strike": "assets/fx/custom/recon04-strike.webp"
+        }
+      },
+      "flight": {
+        "releaseMs": 300,
+        "recoverMs": 1280,
+        "hitMode": "ordered",
+        "targetMode": "enemy",
+        "support": false,
+        "colors": [
+          "#E63946",
+          "#FFD199"
+        ],
+        "selection": "far"
+      },
+      "castFile": "assets/fx/custom/recon02-subject.png"
+    },
+    {
+      "name": "邱旋踵",
+      "skillKey": "skill",
+      "skillName": "点窑踵",
+      "variant": "legacy-default",
+      "defaultVariant": false,
       "mode": "sheet",
-      "slug": "xs033-skill-default",
+      "slug": "xs033-skill-default-legacy",
       "file": "assets/fx/sequence-v2/skill-batch07.png",
       "columns": 6,
       "rows": 4,
@@ -46,16 +258,17 @@
       "anchor": {
         "x": 0.5,
         "y": 0.72
-      }
+      },
+      "reconstructionBatch": "legacy"
     },
     {
       "name": "邱旋踵",
       "skillKey": "xs033-skill-2",
       "skillName": "四拍火步",
-      "variant": "default",
-      "defaultVariant": true,
+      "variant": "legacy-default",
+      "defaultVariant": false,
       "mode": "sheet",
-      "slug": "xs033-ult-default",
+      "slug": "xs033-ult-default-legacy",
       "file": "assets/fx/sequence-v2/xs033-skill-2-batch07.png",
       "columns": 8,
       "rows": 8,
@@ -92,7 +305,169 @@
       "anchor": {
         "x": 0.5,
         "y": 0.72
-      }
+      },
+      "reconstructionBatch": "legacy"
+    },
+    {
+      "name": "邱旋踵",
+      "skillKey": "skill",
+      "skillName": "点窑踵",
+      "variant": "recon01-replay",
+      "defaultVariant": false,
+      "mode": "sheet",
+      "slug": "xs033-skill-default-recon01-replay",
+      "file": "assets/fx/sequence-v2/skill-recon01.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "fury",
+      "subPalette": "r5_fire_kiln_heel",
+      "palette": {
+        "primary": "#E63946",
+        "accent": "#FFD199",
+        "tone": "#2B1218",
+        "vignette": "#661828"
+      },
+      "env": {
+        "theme": "cool_ember",
+        "tone": "#2B1218",
+        "vignette": "#661828",
+        "rim": "#FF6B78",
+        "accent": "#FFD199",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2480,
+      "hitTimes": [
+        1220
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "back",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      },
+      "reconstructionBatch": "xs-fx-batch01",
+      "sourceFrames": [
+        "assets/fx/custom/skill-recon01-cast.png",
+        "assets/fx/custom/skill-recon01-impact.png"
+      ],
+      "previewGif": "assets/fx/custom/skill-recon01.gif",
+      "legacyFile": "assets/fx/sequence-v2/skill-batch07.png",
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 830
+        },
+        {
+          "id": "hit-01",
+          "at": 1220
+        },
+        {
+          "id": "recover-end",
+          "at": 2480
+        }
+      ]
+    },
+    {
+      "name": "邱旋踵",
+      "skillKey": "xs033-skill-2",
+      "skillName": "四拍火步",
+      "variant": "recon01-replay",
+      "defaultVariant": false,
+      "mode": "sheet",
+      "slug": "xs033-xs033-skill-2-default-recon01-replay",
+      "file": "assets/fx/sequence-v2/xs033-skill-2-recon01.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "r5_fire_kiln_heel",
+      "palette": {
+        "primary": "#E63946",
+        "accent": "#FFD199",
+        "tone": "#2B1218",
+        "vignette": "#661828"
+      },
+      "env": {
+        "theme": "cool_ember",
+        "tone": "#2B1218",
+        "vignette": "#661828",
+        "rim": "#FF6B78",
+        "accent": "#FFD199",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3250,
+      "hitTimes": [
+        1240,
+        1420,
+        1600,
+        1780
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.58,
+      "layer": "back",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      },
+      "reconstructionBatch": "xs-fx-batch01",
+      "sourceFrames": [
+        "assets/fx/custom/ult-recon01-cast.png",
+        "assets/fx/custom/ult-recon01-impact.png"
+      ],
+      "previewGif": "assets/fx/custom/xs033-skill-2-recon01.gif",
+      "legacyFile": "assets/fx/sequence-v2/xs033-skill-2-batch07.png",
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 1100
+        },
+        {
+          "id": "hit-01",
+          "at": 1240
+        },
+        {
+          "id": "hit-02",
+          "at": 1420
+        },
+        {
+          "id": "hit-03",
+          "at": 1600
+        },
+        {
+          "id": "hit-04",
+          "at": 1780
+        },
+        {
+          "id": "recover-end",
+          "at": 4800
+        }
+      ]
     }
-  ]
+  ],
+  "reconstructionBatch": "xs-fx-batch01-recon02",
+  "selectedAt": "2026-12-23",
+  "status": "review",
+  "legacyEntries": 2
 }

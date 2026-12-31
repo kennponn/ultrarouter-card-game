@@ -61,7 +61,17 @@ for(const chapter of chapters.filter(c=>c.level>=105)){
 }
 const manifest={version:'migration-1',title:'百骸迁居录',atlas:'assets/maps/migration/chapters-atlas.webp',columns:5,rows:4,chapters,monsters:Object.fromEntries(monsters.map(m=>[m.id,{...m,rank:ranks.find(r=>r.id===m.id)?.rank,portrait:m.battleImg}]))};
 output('backend/model/catalogs/gacha_migration.json',manifest);
-write('frontend/js/data/migration.js',`/* Generated text catalog; server still owns unlocks, formations and results. */\nglobalThis.MigrationCatalog = ${JSON.stringify(manifest)};\n`);
+// The voyage popover only displays the active move (or a normal attack).
+// Keep the full monster definition and artwork notes out of startup JS.
+function migrationDisplay(book) {
+  const monsters = Object.fromEntries(Object.entries(book.monsters).map(([id, m]) => {
+    const active = m.skills.find(s => s.type === '主动') || m.skills.find(s => s.type === '普攻');
+    const skills = active ? [{name:active.name, type:active.type, description:active.description || active.text}] : [];
+    return [id, {id, name:m.name, portrait:m.portrait, rank:m.rank, mechanic:m.mechanic, skills}];
+  }));
+  return {...book, monsters};
+}
+write('frontend/js/data/migration.js',`/* Generated text catalog; server still owns unlocks, formations and results. */\nglobalThis.MigrationCatalog = ${JSON.stringify(migrationDisplay(manifest))};\n`);
 for(const f of ['catalog.js','sequences.js'])write('content/monsters/'+f,read(path.join(source,'content/monsters',f)));
 write('frontend/js/data/monster-sequences.js',read(path.join(source,'content/monsters/sequences.js')));
 const used=new Set(chapters.flatMap(c=>Object.values(c.nodes).flatMap(n=>n.team)));

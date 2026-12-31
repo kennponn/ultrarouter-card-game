@@ -58,7 +58,7 @@ test(`growth uses the five native flat equipment pieces`,()=>{
   assert.equal(G.gearFlat({id:'c11'},10).spd,4);
 });
 test(`imported text and final script fingerprints are current`,()=>{
-  const b=bundle;assert.equal(b.sourceCombatVersion,'workbench-20261212');
+  const b=bundle;assert.equal(b.sourceCombatVersion,'workbench-20261229');
   assert.ok(b.hashes['battle/round5-synergies.js']);
   assert.deepEqual(b.scriptHashes,b.scripts.map(s=>crypto.createHash('sha256').update(s).digest('hex')));
 });

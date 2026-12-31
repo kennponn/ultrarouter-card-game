@@ -87,14 +87,16 @@ test("pause opens an accessible dialog immediately, traps focus and preserves th
   for (const speed of [2, 4, 1]) { api.cycleBattleSpeed(); assert.equal(api.battle.speed, speed); }
 });
 
-test("competition timeout notices survive skipped playback and remain plain text", async context => {
+test("skipping an arena replay does not reveal internal notices or recreate the battle log", async context => {
   const h = await harness(context, true), battle = h.api.battle;
   h.w.showLadderResult = () => {};
   battle.report.events.push({kind:"notice",skill_name:"生命比例裁定：<script>左方</script>获胜",duration_ms:0,units:[],targets:[]});
   battle.skip=true;
   let done=false;const playing=h.api.playServerBattle(battle).then(()=>done=true);
   await h.until(()=>done);await playing;
-  assert.ok(h.document.body.textContent.includes("生命比例裁定：<script>左方</script>获胜"));
+  assert.equal(h.document.body.textContent.includes("生命比例裁定：<script>左方</script>获胜"),false);
+  assert.equal(h.document.querySelector("#battle-log"),null);
+  assert.equal(battle.settled,true);
   assert.equal(h.document.querySelector('#battle-log script'),null);
 });
 

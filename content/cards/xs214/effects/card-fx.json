@@ -94,5 +94,605 @@
         "y": 0.72
       }
     }
-  ]
+  ],
+  "batch16": {
+    "preset": "xs-fx-batch16",
+    "runtime": "fx/batch16-action.js",
+    "entries": [
+      {
+        "cardId": "xs214",
+        "skillKey": "normal",
+        "skillName": "石反照·普攻",
+        "name": "石反照",
+        "palette": {
+          "primary": "#53d8da",
+          "accent": "#ffe4af",
+          "tone": "#142845",
+          "vignette": "#524429"
+        },
+        "variant": "default",
+        "defaultVariant": true,
+        "mode": "action",
+        "slug": "xs214-glint",
+        "hitTimes": [
+          391
+        ],
+        "baseDuration": 713,
+        "action": {
+          "cells": [
+            [
+              6,
+              6,
+              372,
+              133
+            ],
+            [
+              390,
+              6,
+              351,
+              372
+            ],
+            [
+              774,
+              6,
+              203,
+              372
+            ],
+            [
+              6,
+              390,
+              372,
+              334
+            ],
+            [
+              390,
+              390,
+              372,
+              357
+            ],
+            [
+              774,
+              390,
+              372,
+              330
+            ],
+            [
+              6,
+              774,
+              372,
+              319
+            ]
+          ],
+          "poses": {
+            "windup": {
+              "file": "assets/fx/custom/xs16-windup.webp",
+              "width": 0.549342,
+              "height": 1,
+              "left": -0.359638,
+              "tip": [
+                0.168322,
+                -0.537829
+              ],
+              "grip": [
+                0.118322,
+                -0.517829
+              ]
+            },
+            "strike": {
+              "file": "assets/fx/custom/xs16-strike.webp",
+              "width": 0.820724,
+              "height": 0.996711,
+              "left": -0.300444,
+              "tip": [
+                0.411727,
+                -0.807566
+              ],
+              "grip": [
+                0.361727,
+                -0.787566
+              ]
+            },
+            "follow": {
+              "file": "assets/fx/custom/xs16-follow.webp",
+              "width": 0.611842,
+              "height": 0.991776,
+              "left": -0.367961,
+              "tip": [
+                0.192895,
+                -0.726974
+              ],
+              "grip": [
+                0.142895,
+                -0.706974
+              ]
+            }
+          },
+          "idle": "assets/fx/custom/xs16-idle.webp",
+          "tip": [
+            0.990591,
+            0.548872
+          ],
+          "materialFile": "assets/fx/custom/xs16-atlas.webp",
+          "style": "xs214",
+          "cardId": "xs214",
+          "normal": true,
+          "ultimate": false,
+          "route": "glint",
+          "releaseMs": 144,
+          "hitTimes": [
+            391
+          ],
+          "recoveryMs": 322,
+          "mode": "simultaneous",
+          "sky": false,
+          "approach": "cast",
+          "stride": 0.032,
+          "pull": 0.085,
+          "tilt": -0.085,
+          "lift": 0.045,
+          "support": false,
+          "direction": "手背一转，镜棱折出一线天光。",
+          "sound": "xs214",
+          "line": "照见，山河！",
+          "optionalFollow": false,
+          "statusOnly": false,
+          "mixed": false,
+          "force": 0.52,
+          "motion": {
+            "arc": 0.18,
+            "contact": 0.46,
+            "ink": "#142845",
+            "shake": false
+          }
+        },
+        "legacyFile": "assets/fx/sequence-v2/skill-batch19.png",
+        "scope": "targets",
+        "layer": "both",
+        "playbackRate": 1,
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 144
+          },
+          {
+            "id": "hit-01",
+            "at": 391
+          },
+          {
+            "id": "recover-start",
+            "at": 481
+          },
+          {
+            "id": "recover-end",
+            "at": 713
+          }
+        ],
+        "flight": {
+          "motif": "xs214",
+          "colors": [
+            "#53d8da",
+            "#ffe4af"
+          ],
+          "releaseMs": 144,
+          "recoverMs": 481,
+          "hitMode": "simultaneous",
+          "targetMode": "enemy",
+          "targetCount": 1,
+          "support": false,
+          "subtitle": "手背一转，镜棱折出一线天光。",
+          "tuning": {
+            "chargeMs": 144,
+            "travelMs": 337,
+            "recoveryMs": 232,
+            "shake": 0,
+            "flash": 0,
+            "scale": 1,
+            "cutin": false,
+            "particleScale": 0.8
+          }
+        }
+      },
+      {
+        "cardId": "xs214",
+        "skillKey": "skill",
+        "skillName": "借镜面",
+        "name": "石反照",
+        "palette": {
+          "primary": "#53d8da",
+          "accent": "#ffe4af",
+          "tone": "#142845",
+          "vignette": "#524429"
+        },
+        "variant": "default",
+        "defaultVariant": true,
+        "mode": "action",
+        "slug": "xs214-mirror",
+        "hitTimes": [
+          672
+        ],
+        "baseDuration": 1182,
+        "action": {
+          "cells": [
+            [
+              6,
+              6,
+              372,
+              133
+            ],
+            [
+              390,
+              6,
+              351,
+              372
+            ],
+            [
+              774,
+              6,
+              203,
+              372
+            ],
+            [
+              6,
+              390,
+              372,
+              334
+            ],
+            [
+              390,
+              390,
+              372,
+              357
+            ],
+            [
+              774,
+              390,
+              372,
+              330
+            ],
+            [
+              6,
+              774,
+              372,
+              319
+            ]
+          ],
+          "poses": {
+            "windup": {
+              "file": "assets/fx/custom/xs16-windup.webp",
+              "width": 0.549342,
+              "height": 1,
+              "left": -0.359638,
+              "tip": [
+                0.168322,
+                -0.537829
+              ],
+              "grip": [
+                0.118322,
+                -0.517829
+              ]
+            },
+            "strike": {
+              "file": "assets/fx/custom/xs16-strike.webp",
+              "width": 0.820724,
+              "height": 0.996711,
+              "left": -0.300444,
+              "tip": [
+                0.411727,
+                -0.807566
+              ],
+              "grip": [
+                0.361727,
+                -0.787566
+              ]
+            },
+            "follow": {
+              "file": "assets/fx/custom/xs16-follow.webp",
+              "width": 0.611842,
+              "height": 0.991776,
+              "left": -0.367961,
+              "tip": [
+                0.192895,
+                -0.726974
+              ],
+              "grip": [
+                0.142895,
+                -0.706974
+              ]
+            }
+          },
+          "idle": "assets/fx/custom/xs16-idle.webp",
+          "tip": [
+            0.990591,
+            0.548872
+          ],
+          "materialFile": "assets/fx/custom/xs16-atlas.webp",
+          "style": "xs214",
+          "cardId": "xs214",
+          "normal": false,
+          "ultimate": false,
+          "route": "mirror",
+          "releaseMs": 253,
+          "hitTimes": [
+            672
+          ],
+          "recoveryMs": 510,
+          "mode": "simultaneous",
+          "sky": false,
+          "approach": "cast",
+          "stride": 0.032,
+          "pull": 0.085,
+          "tilt": -0.085,
+          "lift": 0.045,
+          "support": true,
+          "direction": "前臂交叠，镜背沉下，亮面由侧向正。回敬留给真正的来招。",
+          "sound": "xs214",
+          "line": "照见，山河！",
+          "optionalFollow": false,
+          "statusOnly": true,
+          "register": "formation16",
+          "mixed": false,
+          "force": 0,
+          "motion": {
+            "arc": 0.22,
+            "contact": 0.36,
+            "ink": "#142845",
+            "shake": false
+          }
+        },
+        "legacyFile": "assets/fx/sequence-v2/skill-batch19.png",
+        "scope": "targets",
+        "layer": "both",
+        "playbackRate": 1,
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 253
+          },
+          {
+            "id": "hit-01",
+            "at": 672
+          },
+          {
+            "id": "recover-start",
+            "at": 762
+          },
+          {
+            "id": "recover-end",
+            "at": 1182
+          }
+        ],
+        "flight": {
+          "motif": "xs214",
+          "colors": [
+            "#53d8da",
+            "#ffe4af"
+          ],
+          "releaseMs": 253,
+          "recoverMs": 762,
+          "hitMode": "simultaneous",
+          "targetMode": "self",
+          "targetCount": 1,
+          "support": true,
+          "subtitle": "前臂交叠，镜背沉下，亮面由侧向正。回敬留给真正的来招。",
+          "tuning": {
+            "chargeMs": 253,
+            "travelMs": 509,
+            "recoveryMs": 420,
+            "shake": 0,
+            "flash": 0,
+            "scale": 1,
+            "cutin": false,
+            "particleScale": 0.8
+          }
+        }
+      },
+      {
+        "cardId": "xs214",
+        "skillKey": "xs214-skill-2",
+        "skillName": "天镜覆界",
+        "name": "石反照",
+        "palette": {
+          "primary": "#53d8da",
+          "accent": "#ffe4af",
+          "tone": "#142845",
+          "vignette": "#524429"
+        },
+        "variant": "default",
+        "defaultVariant": true,
+        "mode": "action",
+        "slug": "xs214-summit",
+        "hitTimes": [
+          1212
+        ],
+        "baseDuration": 2063,
+        "action": {
+          "cells": [
+            [
+              6,
+              6,
+              372,
+              133
+            ],
+            [
+              390,
+              6,
+              351,
+              372
+            ],
+            [
+              774,
+              6,
+              203,
+              372
+            ],
+            [
+              6,
+              390,
+              372,
+              334
+            ],
+            [
+              390,
+              390,
+              372,
+              357
+            ],
+            [
+              774,
+              390,
+              372,
+              330
+            ],
+            [
+              6,
+              774,
+              372,
+              319
+            ]
+          ],
+          "poses": {
+            "windup": {
+              "file": "assets/fx/custom/xs16-windup.webp",
+              "width": 0.549342,
+              "height": 1,
+              "left": -0.359638,
+              "tip": [
+                0.168322,
+                -0.537829
+              ],
+              "grip": [
+                0.118322,
+                -0.517829
+              ]
+            },
+            "strike": {
+              "file": "assets/fx/custom/xs16-strike.webp",
+              "width": 0.820724,
+              "height": 0.996711,
+              "left": -0.300444,
+              "tip": [
+                0.411727,
+                -0.807566
+              ],
+              "grip": [
+                0.361727,
+                -0.787566
+              ]
+            },
+            "follow": {
+              "file": "assets/fx/custom/xs16-follow.webp",
+              "width": 0.611842,
+              "height": 0.991776,
+              "left": -0.367961,
+              "tip": [
+                0.192895,
+                -0.726974
+              ],
+              "grip": [
+                0.142895,
+                -0.706974
+              ]
+            }
+          },
+          "idle": "assets/fx/custom/xs16-idle.webp",
+          "tip": [
+            0.990591,
+            0.548872
+          ],
+          "materialFile": "assets/fx/custom/xs16-atlas.webp",
+          "style": "xs214",
+          "cardId": "xs214",
+          "normal": false,
+          "ultimate": true,
+          "route": "summit",
+          "releaseMs": 463,
+          "hitTimes": [
+            1212
+          ],
+          "recoveryMs": 851,
+          "mode": "simultaneous",
+          "sky": false,
+          "approach": "cast",
+          "stride": 0.032,
+          "pull": 0.085,
+          "tilt": -0.085,
+          "lift": 0.045,
+          "support": false,
+          "direction": "雪山倒映进悬镜，镜面立起，将一束光折成两面。敌侧刃棱崩解，友侧琉璃自下而上咬合。",
+          "sound": "xs214",
+          "line": "照见，山河！",
+          "optionalFollow": false,
+          "statusOnly": false,
+          "mixed": true,
+          "voiceFile": "content/cards/xs214/assets/audio/xs16-ultimate.mp3",
+          "force": 1.02,
+          "motion": {
+            "arc": 0.28,
+            "contact": 0.46,
+            "ink": "#142845",
+            "shake": false
+          }
+        },
+        "legacyFile": "assets/fx/sequence-v2/xs214-skill-2-batch19.png",
+        "scope": "targets",
+        "layer": "both",
+        "playbackRate": 1,
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 463
+          },
+          {
+            "id": "hit-01",
+            "at": 1212
+          },
+          {
+            "id": "recover-start",
+            "at": 1302
+          },
+          {
+            "id": "recover-end",
+            "at": 2063
+          }
+        ],
+        "flight": {
+          "motif": "xs214",
+          "colors": [
+            "#53d8da",
+            "#ffe4af"
+          ],
+          "releaseMs": 463,
+          "recoverMs": 1302,
+          "hitMode": "simultaneous",
+          "targetMode": "row",
+          "targetCount": 3,
+          "row": "front",
+          "support": false,
+          "subtitle": "雪山倒映进悬镜，镜面立起，将一束光折成两面。敌侧刃棱崩解，友侧琉璃自下而上咬合。",
+          "tuning": {
+            "chargeMs": 463,
+            "travelMs": 839,
+            "recoveryMs": 761,
+            "shake": 0,
+            "flash": 0,
+            "scale": 1,
+            "cutin": false,
+            "particleScale": 0.8
+          }
+        }
+      }
+    ]
+  }
 }

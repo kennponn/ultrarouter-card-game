@@ -59,7 +59,7 @@ test('shared drag supports main roster replacement, removal and stale session re
 test('full automatic lineup preserves all members; partial lineup fills only vacancies by server power',async t => {
   const {a,ids,calls}=fixture(t);
   await a.autoBuildSquad();
-  assert.deepEqual(calls[0],['squad',{squad:[...ids.slice(0,3),ids[8],ids[7],ids[6]]}]);
+  assert.deepEqual(calls[0],['squad',{squad:[...ids.slice(0,3),ids[9],ids[8],ids[7]]}]);
   a.save.squad=ids.slice(0,6);a.save.teams[0]=a.save.squad;
   await a.autoBuildSquad();assert.equal(calls.length,1);
 });
@@ -86,8 +86,9 @@ test('shared tournament drag swaps across teams, adds reserves and removes witho
 test('touch drag can change front/back rows directly without selecting first',t => {
   const {w,d,ids,calls}=fixture(t),node=d.querySelector('[data-squad-id]'),target=d.querySelector('[data-squad-slot="2"]');
   d.elementFromPoint=()=>target;
-  for(const [type,y] of [['pointerdown',20],['pointermove',120],['pointerup',120]]) {
-    const e=new w.MouseEvent(type,{bubbles:true,cancelable:true,button:0,clientX:20,clientY:y});
+  // Initiate horizontally so a vertical swipe can still scroll the page.
+  for(const [type,x,y] of [['pointerdown',20,20],['pointermove',40,20],['pointermove',40,120],['pointerup',40,120]]) {
+    const e=new w.MouseEvent(type,{bubbles:true,cancelable:true,button:0,clientX:x,clientY:y});
     Object.defineProperties(e,{pointerType:{value:'touch'},pointerId:{value:1},isPrimary:{value:true}});node.dispatchEvent(e);
   }
   assert.deepEqual(calls,[['squad',{squad:[ids[2],ids[1],ids[0]]}]]);
@@ -97,8 +98,8 @@ test('touch drag can change front/back rows directly without selecting first',t 
 test('moving touch capture from a nested caption to its card does not cancel the drag',t => {
   const {w,d,ids,calls}=fixture(t),node=d.querySelector('[data-squad-id]'),caption=node.querySelector('.tn-name'),target=d.querySelector('[data-squad-slot="2"]');
   d.elementFromPoint=()=>target;
-  const send=(element,type,y)=>{const e=new w.MouseEvent(type,{bubbles:true,cancelable:true,button:0,clientX:20,clientY:y});Object.defineProperties(e,{pointerType:{value:'touch'},pointerId:{value:7},isPrimary:{value:true}});element.dispatchEvent(e);};
-  send(caption,'pointerdown',20);send(caption,'pointermove',120);
+  const send=(element,type,y,x=40)=>{const e=new w.MouseEvent(type,{bubbles:true,cancelable:true,button:0,clientX:x,clientY:y});Object.defineProperties(e,{pointerType:{value:'touch'},pointerId:{value:7},isPrimary:{value:true}});element.dispatchEvent(e);};
+  send(caption,'pointerdown',20,20);send(caption,'pointermove',20);send(caption,'pointermove',120);
   send(caption,'lostpointercapture',120);
   assert.ok(d.querySelector('.formation-ghost'),'child capture loss is a normal handoff');
   send(node,'pointerup',120);

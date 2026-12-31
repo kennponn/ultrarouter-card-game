@@ -2,7 +2,7 @@
 import re
 from pathlib import Path
 import json
-import hashlib
+import runpy
 from star_growth_runtime import patch as patch_star_growth
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -36,8 +36,9 @@ def sync():
     else:
         scripts.insert(-1, role)
     scripts[-1] = extension
-    bundle['scriptHashes'] = [hashlib.sha256(s.encode()).hexdigest() for s in scripts]
-    path.write_text(json.dumps(bundle, ensure_ascii=False, indent=2)+'\n', encoding='utf-8')
+    runtime = runpy.run_path(str(Path(__file__).with_name('sync-battle-source.py')))
+    runtime['apply_battle_contract'](bundle)
+    path.write_text(runtime['encode_compact'](bundle), encoding='utf-8')
     print('Synced counterplay hooks and catalogs for all battles.')
 
 

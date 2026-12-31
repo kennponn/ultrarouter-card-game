@@ -7,7 +7,7 @@ let SITE_ACCOUNT = null;   // 仅内存保存当前登录账号，不保存访�
 
 function gachaOutcomeUncertain(error) {
   if (["AUTH", "AUTH_SESSION_CHANGED"].includes(error.message) ||
-      ["GACHA_BATTLE_BUSY", "GACHA_BATTLE_UNAVAILABLE"].includes(error.code)) return false;
+      ["GACHA_BATTLE_BUSY", "GACHA_BATTLE_UNAVAILABLE", "GACHA_BATTLE_INPUT"].includes(error.code)) return false;
   return !error.status || error.status < 400 || error.status >= 500 || error.status === 408 ||
     error.code === "GACHA_STATE_CONFLICT" || (error.status === 429 && error.code !== "GACHA_REST");
 }
@@ -30,6 +30,7 @@ const Store = {
   mutationBusy: false,
   pendingAction: null,
   pendingStart: null,
+  startingRun: false,
   serverClock: null,
   runRestUntil: 0,
   lastProfileSyncAt: 0,
@@ -39,6 +40,7 @@ const Store = {
   staticCatalogVersion: "",
   staticCatalogPromise: null,
   staticCatalogPromiseVersion: "",
+  coldCatalog: false,
   etag: "",
   isHydrating: false,
   swrSnapshotUid: 0,
@@ -70,6 +72,13 @@ const Store = {
       try { localStorage.removeItem(key); } catch (e) {}
     }
     SAVE = null;
+    const idb = typeof window !== "undefined" ? window.StarfrostIDB : null;
+    const epoch = this.sessionEpoch;
+    if (this.compactEnabled && idb?.hasStaticCatalog) {
+      void idb.hasStaticCatalog().then(hit => {
+        if (epoch === this.sessionEpoch && !this.sessionId) this.coldCatalog = hit === false;
+      }).catch(() => {});
+    }
   },
 
   ready() {
@@ -155,6 +164,11 @@ const Store = {
   stripStaticFromProfileForSnapshot(profile) {
     if (!profile || typeof profile !== "object") return null;
     const slim = Object.assign({}, profile);
+    if (slim.active_run) {
+      // The outer snapshot already holds the applied revision and full save.
+      slim.active_run = { ...slim.active_run };
+      for (const key of ["save", "patch", "deleted", "base_revision", "full_save", "etag"]) delete slim.active_run[key];
+    }
     const staticKeys = [
       "feature_levels", "adventure_rules", "captain_rules", "voyage", "difficulty",
       "dispatch", "vigil", "cases", "stage_rewards", "cultivation", "training",
@@ -226,14 +240,15 @@ const Store = {
       const uidNum = Number(snapshot.uid);
       if (!Number.isInteger(uidNum) || uidNum <= 0) return false;
       const profile = Object.assign({}, snapshot.profile);
-      if (snapshot.catalogVersion && typeof idb.getStaticCatalog === "function") {
+      if (snapshot.catalogVersion) {
+        if (typeof idb.getStaticCatalog !== "function" ||
+            (profile.catalog_version && profile.catalog_version !== snapshot.catalogVersion)) return false;
         const bundle = await idb.getStaticCatalog(snapshot.catalogVersion);
         if (epoch !== this.sessionEpoch || this.serverOK || this.sessionId) return false;
-        if (bundle) {
-          this.staticCatalog = bundle;
-          this.staticCatalogVersion = snapshot.catalogVersion;
-          this.mergeStaticCatalog(profile, bundle);
-        }
+        if (bundle?.catalog_version !== snapshot.catalogVersion) return false;
+        this.staticCatalog = bundle;
+        this.staticCatalogVersion = snapshot.catalogVersion;
+        this.mergeStaticCatalog(profile, bundle);
       }
       this.isHydrating = true;
       this.swrSnapshotUid = uidNum;
@@ -358,6 +373,7 @@ const Store = {
     }
     const previousUid = this.authUserId;
     this.sessionEpoch++;
+    this.coldCatalog = false;
     this.accessToken = "";
     this.accessExpiresAt = 0;
     this.sessionId = "";
@@ -367,6 +383,7 @@ const Store = {
     this.activeRun = null;
     this.pendingAction = null;
     this.pendingStart = null;
+    this.startingRun = false;
     this.runRestUntil = 0;
     this.lastProfileSyncAt = 0;
     this.lastTodayKey = "";
@@ -604,7 +621,7 @@ const Store = {
     return profile;
   },
 
-  async loadStaticCatalog(version) {
+  async loadStaticCatalog(version, prefetch = null) {
     if (!version || typeof version !== "string") return null;
     if (this.staticCatalogVersion === version && this.staticCatalog) {
       return this.staticCatalog;
@@ -614,18 +631,24 @@ const Store = {
     }
     const idb = typeof window !== "undefined" ? window.StarfrostIDB : null;
     const endpoint = (SITE.ep && SITE.ep.staticCatalog) || "/api/user/gacha/static-catalog";
+    const epoch = this.sessionEpoch;
     const load = (async () => {
-      if (idb && typeof idb.getStaticCatalog === "function") {
+      if (!prefetch && idb && typeof idb.getStaticCatalog === "function") {
         const cached = await idb.getStaticCatalog(version);
-        if (cached && (!cached.catalog_version || cached.catalog_version === version)) {
+        if (epoch !== this.sessionEpoch) throw new Error("AUTH_SESSION_CHANGED");
+        if (cached?.catalog_version === version) {
           this.staticCatalog = cached;
           this.staticCatalogVersion = version;
           return cached;
         }
       }
-      const fetched = await this.api(endpoint + "?v=" + encodeURIComponent(version), "GET");
-      if (!fetched || typeof fetched !== "object") {
-        throw new Error("静态规则目录不完整");
+      const candidate = prefetch && await prefetch;
+      if (epoch !== this.sessionEpoch) throw new Error("AUTH_SESSION_CHANGED");
+      const fetched = candidate?.catalog_version === version ? candidate
+        : await this.api(endpoint + "?v=" + encodeURIComponent(version), "GET");
+      if (epoch !== this.sessionEpoch) throw new Error("AUTH_SESSION_CHANGED");
+      if (fetched?.catalog_version !== version) {
+        throw new Error("静态规则目录版本不匹配，请重新读取");
       }
       this.staticCatalog = fetched;
       this.staticCatalogVersion = version;
@@ -645,6 +668,7 @@ const Store = {
   },
 
   async fetchReplay(path) {
+    path += (path.includes("?") ? "&" : "?") + "view=play4";
     const epoch = this.sessionEpoch;
     const uid = this.authUserId;
     const idb = typeof window !== "undefined" ? window.StarfrostIDB : null;
@@ -689,6 +713,12 @@ const Store = {
       const canConditional = !bypassEtag && Boolean(this.etag && this.profile && SAVE &&
         (this.swrSnapshotUid === this.authUserId || this.serverOK));
       const reqHeaders = canConditional ? { "If-None-Match": this.etag } : null;
+      // The catalog route returns the current version without a query. Race
+      // it only after login, on a known empty cache. The profile chooses v.
+      const prefetch = this.coldCatalog && this.compactEnabled && !this.staticCatalog &&
+        !this.profile && !canConditional && SITE.ep.staticCatalog
+        ? this.api(SITE.ep.staticCatalog, "GET").catch(() => null) : null;
+      this.coldCatalog = false;
       let resp;
       try {
         resp = await this.apiWithMeta(profilePath, "GET", null, reqHeaders);
@@ -714,7 +744,7 @@ const Store = {
       if (!d || d.user_id !== this.authUserId) throw new Error("站点账号信息不匹配");
       const activeEpoch = this.sessionEpoch;
       if (d.catalog_version && (!d.cultivation || !d.items || !d.progression || !d.progression.branches)) {
-        const bundle = await this.loadStaticCatalog(d.catalog_version);
+        const bundle = await this.loadStaticCatalog(d.catalog_version, activeEpoch === epoch ? prefetch : null);
         if (activeEpoch !== this.sessionEpoch) throw new Error("AUTH_SESSION_CHANGED");
         this.mergeStaticCatalog(d, bundle);
       }
@@ -777,7 +807,15 @@ const Store = {
     }
     if (this.profilePromise) await this.profilePromise;
     if (epoch !== this.sessionEpoch) { this.lastError = "AUTH_SESSION_CHANGED"; return null; }
-    if (!this.ready()) return null;
+    if (!this.ready() || this.startingRun) return null;
+    // A previous attempt with an unknown outcome must keep its request ID.
+    if (!this.pendingStart) {
+      const access = globalThis.HarborAccess;
+      const reason = access?.runProblem ? access.runProblem(stageId) :
+        (access?.stageOpen?.(stageId) === false && "该挑战尚未开放");
+      if (reason) { this.lastError = reason; return null; }
+    }
+    this.startingRun = true;
     try {
       if (this.pendingStart && this.pendingStart.stage !== stageId) {
         throw new Error("上一局开局结果未确认，请先重新同步");
@@ -798,6 +836,8 @@ const Store = {
       if (!gachaOutcomeUncertain(e) && this.pendingStart?.stage === stageId) this.pendingStart = null;
       this.lastError = e.message;
       return null;
+    } finally {
+      if (epoch === this.sessionEpoch) this.startingRun = false;
     }
   },
 
@@ -856,13 +896,19 @@ const Store = {
   },
 
   /* 只提交操作意图；重试未确认的操作沿用同一幂等键。 */
-  async mutate(action, fields) {
+  async mutate(action, fields, options) {
     if (this.isHydrating) {
       if (typeof toast === "function") toast("正在同步最新档案，请稍候");
       return null;
     }
     if (!this.ready()) return null;
     if (this.mutationBusy) { toast("操作正在处理，请稍候"); return null; }
+    if (!this.pendingAction) {
+      const access = globalThis.HarborAccess;
+      if (access?.actionOpen?.(action, fields) === false) return null;
+      const reason = access?.actionProblem?.(action, fields);
+      if (reason) { this.lastError = reason; toast(reason); return null; }
+    }
     const fingerprint = JSON.stringify({ action, ...fields });
     if (this.pendingAction && this.pendingAction.fingerprint !== fingerprint) {
       showPendingAction("上一操作结果未确认，请先重试原操作");
@@ -872,16 +918,16 @@ const Store = {
       fingerprint,
       body: { action, ...fields, request_id: crypto.randomUUID() },
     };
-    return this.retryPendingAction();
+    return this.retryPendingAction(options);
   },
 
-  async retryPendingAction() {
+  async retryPendingAction(options) {
     if (!this.ready() || this.mutationBusy || !this.pendingAction) return null;
     const pending = this.pendingAction;
     const receiptPage = document.body.dataset.page;
     this.mutationBusy = true;
     try {
-      const d = await this.submitPendingAction(pending);
+      const d = await this.submitPendingAction(pending, options);
       if (this.pendingAction !== pending) return null;
       const previous = SAVE;
       const accepted = this.applyState(d);
@@ -898,6 +944,9 @@ const Store = {
       }
       if (accepted && this.profile && d.sweep?.today) this.profile.today = d.sweep.today;
       this.pendingAction = null;
+      if (accepted && (pending.body.action === "gacha" || pending.body.action === "voyage_sweep")) {
+        try { globalThis.UnlockGuide?.onReceipt?.(pending.body, d); } catch (_) { /* A guide cannot invalidate a receipt. */ }
+      }
       if (accepted && typeof playRewardReceipt === "function") {
         try { playRewardReceipt(pending.body.action, d, {previous, page:receiptPage}); } catch (_) { /* Presentation must not change an accepted receipt. */ }
       }
@@ -919,8 +968,11 @@ const Store = {
     }
   },
 
-  async submitPendingAction(pending) {
-    const headers = this.patchRequestHeaders();
+  async submitPendingAction(pending, options) {
+    // A batch has no animation player. Keep the response preference outside the intent.
+    const summary = pending.body.action === "guild_attack" && options?.guildStatsOnly;
+    const viewHeaders = summary ? {"X-Gacha-Guild-Stats":"1"} : undefined;
+    const headers = summary ? {...this.patchRequestHeaders(), ...viewHeaders} : this.patchRequestHeaders();
     try {
       const resp = await this.apiWithMeta(SITE.ep.action, "POST", pending.body, headers);
       if (resp.data && resp.etag && !resp.data.etag) resp.data.etag = resp.etag;
@@ -929,7 +981,7 @@ const Store = {
       if (!gachaOutcomeUncertain(error) || this.pendingAction !== pending) throw error;
       let receipt;
       try {
-        receipt = await this.api(SITE.ep.actionReceipt, "POST", pending.body);
+        receipt = await this.api(SITE.ep.actionReceipt, "POST", pending.body, viewHeaders);
       } catch (lookupError) {
         if (lookupError.code === "GACHA_REQUEST_REUSED" || this.pendingAction !== pending) throw lookupError;
         throw error;

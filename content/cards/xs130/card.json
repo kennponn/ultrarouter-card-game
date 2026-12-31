@@ -36,8 +36,8 @@
     "skill": {
       "atlasSkillId": "xs130-skill-1",
       "name": "雪牙守门",
-      "desc": "各 200% 特攻，+1 层寒意；自身获得 20% 最大生命的护盾。",
-      "targetDescription": "敌方一列及自身",
+      "desc": "一列各210%特攻并加1层寒意。命中后获得自身最大生命20%的盾至第二个后续轮末，召出雪狼。回55怒。",
+      "targetDescription": "一列各210%特攻并加1层寒意。命中后获得自身最大生命20%的盾至第二个后续轮末，召出雪狼。回55怒。",
       "cooldown": 3,
       "rage": 0,
       "upgrade": "",
@@ -58,13 +58,15 @@
           "unit": "%"
         }
       ],
-      "numericStatus": "specified"
+      "numericStatus": "specified",
+      "text": "一列各210%特攻并加1层寒意。命中后获得自身最大生命20%的盾至第二个后续轮末，召出雪狼。回55怒。",
+      "rageGain": 55
     },
     "ultimate": {
       "atlasSkillId": "xs130-skill-2",
       "name": "镜山冰甲",
-      "desc": "生成冰甲 2 回合，吸收 260% 特攻伤害；被击破时对攻击者造成 180% 物攻并 +1 层寒意（每份冰甲反击一次）。冰甲存在期间，首次受到的硬控时长缩短为 0。",
-      "targetDescription": "自身",
+      "desc": "自身获得320%特攻护盾和短暂免控，重铸雪狼。雪狼持续至第二个后续轮末，替同列友军分担30%直接伤害，最多承受自身生命值。每轮首次分担后若雪狼仍在，扑咬攻击者，造成150%物攻。",
+      "targetDescription": "自身获得320%特攻护盾和短暂免控，重铸雪狼。雪狼持续至第二个后续轮末，替同列友军分担30%直接伤害，最多承受自身生命值。每轮首次分担后若雪狼仍在，扑咬攻击者，造成150%物攻。",
       "cooldown": 0,
       "rage": 100,
       "upgrade": "裂面认寒：攻击者此前已有寒意时，反击倍率由 180% 提高至 195% 物攻。",
@@ -89,7 +91,8 @@
           "unit": "层"
         }
       ],
-      "numericStatus": "specified"
+      "numericStatus": "specified",
+      "text": "自身获得320%特攻护盾和短暂免控，重铸雪狼。雪狼持续至第二个后续轮末，替同列友军分担30%直接伤害，最多承受自身生命值。每轮首次分担后若雪狼仍在，扑咬攻击者，造成150%物攻。"
     },
     "passives": [
       {
@@ -161,7 +164,7 @@
           255,
           255
         ],
-        "transparentFraction": 0.0,
+        "transparentFraction": 0,
         "visibleBounds": [
           0,
           0,
@@ -183,7 +186,7 @@
           255,
           255
         ],
-        "transparentFraction": 0.0,
+        "transparentFraction": 0,
         "visibleBounds": [
           0,
           0,
@@ -241,11 +244,11 @@
         "name": "雪牙守门",
         "type": "小技能",
         "target": "敌方一列及自身",
-        "text": "各 200% 特攻，+1 层寒意；自身获得 20% 最大生命的护盾。",
+        "text": "一列各210%特攻并加1层寒意。命中后获得自身最大生命20%的盾至第二个后续轮末，召出雪狼。回55怒。",
         "cooldown": 3,
         "rage": 0,
         "upgrade": "",
-        "visual": "她双脚踏住门槛，身躯拔高成仍用两足站立的白牙冰兽。铁杖在身侧带过一道寒息，前臂、肩头、宽阔的背便依次结上护冰。起手的细光沿受力方向连成轨迹，命中处展开一瞬的星霜余辉。",
+        "visual": "镜山裂出一道竖缝，白狼蹬碎冰甲跃到身前，低身护住背后的同伴。",
         "tags": [
           "异能"
         ],
@@ -264,18 +267,19 @@
             "unit": "%"
           }
         ],
-        "numericStatus": "specified"
+        "numericStatus": "specified",
+        "desc": "一列各210%特攻并加1层寒意。命中后获得自身最大生命20%的盾至第二个后续轮末，召出雪狼。回55怒。"
       },
       {
         "id": "xs130-skill-2",
         "name": "镜山冰甲",
         "type": "必杀",
         "target": "自身",
-        "text": "生成冰甲 2 回合，吸收 260% 特攻伤害；被击破时对攻击者造成 180% 物攻并 +1 层寒意（每份冰甲反击一次）。冰甲存在期间，首次受到的硬控时长缩短为 0。",
+        "text": "自身获得320%特攻护盾和短暂免控，重铸雪狼。雪狼持续至第二个后续轮末，替同列友军分担30%直接伤害，最多承受自身生命值。每轮首次分担后若雪狼仍在，扑咬攻击者，造成150%物攻。",
         "cooldown": 0,
         "rage": 100,
         "upgrade": "裂面认寒：攻击者此前已有寒意时，反击倍率由 180% 提高至 195% 物攻。",
-        "visual": "护冰从肩头铺成映得见眉眼的镜山，裂纹经过时只闪不响；整片冰甲被打碎的一刻，每道裂面都映出攻击者，寒光沿这些倒影折回成一束碎镜长虹。",
+        "visual": "镜山裂出一道竖缝，白狼蹬碎冰甲跃到身前，低身护住背后的同伴。",
         "tags": [
           "异能"
         ],
@@ -299,7 +303,8 @@
             "unit": "层"
           }
         ],
-        "numericStatus": "specified"
+        "numericStatus": "specified",
+        "desc": "自身获得320%特攻护盾和短暂免控，重铸雪狼。雪狼持续至第二个后续轮末，替同列友军分担30%直接伤害，最多承受自身生命值。每轮首次分担后若雪狼仍在，扑咬攻击者，造成150%物攻。"
       },
       {
         "id": "xs130-skill-3",
@@ -728,10 +733,12 @@
   "battleEdition": {
     "revision": 6,
     "normal": "one p100",
-    "small": "col m200 chill",
-    "ultimate": "self shield260 immune"
+    "small": "col m210 chill",
+    "ultimate": "self shield320 immune"
   },
   "combatProfile": "company",
+  "resonance26": true,
+  "sentry26": true,
   "cultivationRole": "tank",
   "cultivationSkill": {
     "name": "星座壁垒",
@@ -745,6 +752,6 @@
   "sources": [
     "summon"
   ],
-  "matBonus": 0,
-  "dupGain": 25
+  "dupGain": 25,
+  "matBonus": 0
 }

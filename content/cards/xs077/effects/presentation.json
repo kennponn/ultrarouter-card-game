@@ -5,14 +5,13 @@
   "skills": {
     "normal": {
       "style": "poison",
-      "label": "严剪春·普攻",
-      "subtitle": "生长枝络 · 一式起落",
       "colors": [
         "#7db886",
         "#ddefb9"
       ],
+      "label": "严剪春·普攻",
+      "subtitle": "生长枝络 · 一式起落",
       "tuning": {
-        "cutin": false,
         "chargeMs": 300,
         "travelMs": 450,
         "recoveryMs": 550,
@@ -20,7 +19,8 @@
         "particleScale": 0.65,
         "lunge": 0.7,
         "shake": 0.28,
-        "flash": 0.28
+        "flash": 0.28,
+        "cutin": false
       },
       "layers": [
         {
@@ -187,22 +187,22 @@
     },
     "skill": {
       "style": "poison",
-      "label": "双桩",
-      "subtitle": "生长枝络 · 引势成形",
       "colors": [
-        "#7db886",
-        "#ddefb9"
+        "#4AC47A",
+        "#FF8599"
       ],
+      "label": "双桩",
+      "subtitle": "双桩错位合拢，玫红刺尖向内回钩",
       "tuning": {
-        "cutin": false,
-        "chargeMs": 680,
-        "travelMs": 810,
-        "recoveryMs": 1000,
+        "chargeMs": 710,
+        "travelMs": 590,
+        "recoveryMs": 1120,
         "scale": 1,
-        "particleScale": 1,
+        "particleScale": 0.7,
         "lunge": 1.2,
-        "shake": 0.52,
-        "flash": 0.42
+        "shake": 0.43,
+        "flash": 0.22,
+        "cutin": false
       },
       "layers": [
         {
@@ -385,22 +385,22 @@
     },
     "xs077-skill-2": {
       "style": "poison",
-      "label": "交枝笼",
-      "subtitle": "生长枝络 · 蓄势展开",
       "colors": [
-        "#7db886",
-        "#ddefb9"
+        "#4AC47A",
+        "#FF8599"
       ],
+      "label": "交枝笼",
+      "subtitle": "前排枝条交织成笼，花刺外翻后脱落",
       "tuning": {
-        "cutin": true,
-        "chargeMs": 1170,
-        "travelMs": 930,
-        "recoveryMs": 1300,
-        "scale": 1.22,
-        "particleScale": 1.35,
+        "chargeMs": 1220,
+        "travelMs": 1105,
+        "recoveryMs": 1800,
+        "scale": 1,
+        "particleScale": 0.95,
         "lunge": 1.2,
-        "shake": 0.85,
-        "flash": 0.62
+        "shake": 0.78,
+        "flash": 0.34,
+        "cutin": true
       },
       "layers": [
         {
@@ -615,14 +615,14 @@
     },
     "xs077-skill-3": {
       "style": "impact",
-      "label": "红线",
-      "subtitle": "",
       "colors": [
         "#95bb80",
         "#fff4db"
       ],
+      "label": "红线",
+      "subtitle": "",
+      "layers": [],
       "tuning": {
-        "cutin": false,
         "chargeMs": 450,
         "travelMs": 270,
         "recoveryMs": 180,
@@ -630,20 +630,20 @@
         "particleScale": 1,
         "lunge": 1,
         "shake": 0.65,
-        "flash": 0.85
-      },
-      "layers": []
+        "flash": 0.85,
+        "cutin": false
+      }
     },
     "xs077-skill-4": {
       "style": "impact",
-      "label": "抽根",
-      "subtitle": "",
       "colors": [
         "#95bb80",
         "#fff4db"
       ],
+      "label": "抽根",
+      "subtitle": "",
+      "layers": [],
       "tuning": {
-        "cutin": false,
         "chargeMs": 450,
         "travelMs": 270,
         "recoveryMs": 180,
@@ -651,9 +651,9 @@
         "particleScale": 1,
         "lunge": 1,
         "shake": 0.65,
-        "flash": 0.85
-      },
-      "layers": []
+        "flash": 0.85,
+        "cutin": false
+      }
     }
   }
 }

@@ -21,33 +21,162 @@
       "skillKey": "skill",
       "skillName": "揭活釉",
       "skillText": "移除所有中毒层，每层恢复 45% 特攻，最多 225% 特攻；无中毒者时治疗最低生命者 100% 特攻。 【毒瘴重构】揭活釉净化群疗并展开「蚀日毒瘴」腐盾55%转为剧毒真伤反噬敌阵！",
-      "mood": "calm",
-      "branchTag": "skill-calm",
-      "visualDirection": "揭活釉彩蝶净毒回血，同步将敌方星墙护盾腐蚀为剧毒真伤",
-      "durationMs": 2420,
+      "ruleTarget": "中毒层数最多友方",
+      "visualDirection": "双掌剥开，釉翼从队友身侧升起，半透明釉皮向上揭离。",
+      "durationMs": 1254,
       "hitTimes": [
-        1200
+        697
       ],
-      "scope": "targets"
+      "scope": "targets",
+      "actionTrack": {
+        "route": "peel",
+        "mode": "simultaneous",
+        "targetMode": "team",
+        "releaseMs": 243,
+        "recoveryMs": 557,
+        "optionalFollow": false,
+        "contactHeight": 0.43,
+        "reference": "龙焰葬送",
+        "practiceSeed": 2,
+        "practiceTargets": [
+          {
+            "uid": "a0"
+          },
+          {
+            "uid": "a0"
+          },
+          {
+            "uid": "a1"
+          },
+          {
+            "uid": "a1"
+          },
+          {
+            "uid": "a2"
+          },
+          {
+            "uid": "a2"
+          },
+          {
+            "uid": "a3"
+          },
+          {
+            "uid": "a3"
+          },
+          {
+            "uid": "a4"
+          },
+          {
+            "uid": "a4"
+          },
+          {
+            "uid": "a5"
+          },
+          {
+            "uid": "a5"
+          }
+        ],
+        "events": "按真实 UID 和段号取首触，受阻不绘制。治疗、护盾及状态独立结算，空间同拍去重。"
+      }
     },
     "ultimate": {
       "skillKey": "xs126-skill-2",
       "skillName": "返色蝶",
       "skillText": "各造成180%特攻；消耗最多3点毒储，每点给主目标中毒1层，无毒储时不添加毒。\n【中毒数值】每层在目标行动开始造成施加者20%特攻的特殊周期伤害，持续3次目标行动；同一来源最多3层，逐层计时。使用施加时攻击快照，正常计算特防、减伤和护盾，不暴击、不回怒、不触发追加；净化移除同来源全部层。 【毒瘴重构】返色蝶毒翼漫天腐盾75%+全屏重伤禁疗，星墙越厚炸得越惨！",
-      "mood": "rage",
-      "branchTag": "xs126-skill-2-rage",
-      "visualDirection": "返色蝶漫天紫碧毒翼齐振，腐盾75%化作致命毒雨反噬敌阵",
-      "durationMs": 3540,
+      "ruleTarget": "敌方一列",
+      "visualDirection": "松指放蝶，六路曲线按纵深错开振翅，薄翼切过后散作欧泊屑。",
+      "durationMs": 1571,
       "hitTimes": [
-        1820
+        874
       ],
-      "scope": "shared"
+      "scope": "targets",
+      "actionTrack": {
+        "route": "wing",
+        "mode": "simultaneous",
+        "targetMode": "allEnemies",
+        "releaseMs": 328,
+        "recoveryMs": 697,
+        "optionalFollow": false,
+        "contactHeight": 0.49,
+        "reference": "龙焰葬送",
+        "practiceSeed": 2,
+        "practiceTargets": [
+          {
+            "uid": "e0",
+            "damage": 366
+          },
+          {
+            "uid": "e1",
+            "damage": 914,
+            "crit": true
+          },
+          {
+            "uid": "e2",
+            "damage": 366
+          },
+          {
+            "uid": "e3",
+            "damage": 366
+          },
+          {
+            "uid": "e4",
+            "damage": 366
+          },
+          {
+            "uid": "e5",
+            "damage": 366
+          }
+        ],
+        "events": "按真实 UID 和段号取首触，受阻不绘制。治疗、护盾及状态独立结算，空间同拍去重。"
+      }
+    },
+    "normal": {
+      "skillKey": "normal",
+      "skillName": "颜晚汀·普攻",
+      "skillText": "造成 100% 特攻 特殊伤害，获得 30 怒气。",
+      "ruleTarget": "常规单体",
+      "visualDirection": "弹出一片薄釉，釉脉随风扫过。",
+      "durationMs": 780,
+      "hitTimes": [
+        421
+      ],
+      "scope": "targets",
+      "actionTrack": {
+        "route": "dart",
+        "mode": "simultaneous",
+        "targetMode": "single",
+        "releaseMs": 157,
+        "recoveryMs": 359,
+        "optionalFollow": false,
+        "contactHeight": 0.49,
+        "reference": "龙焰葬送",
+        "practiceSeed": 2,
+        "practiceTargets": [
+          {
+            "uid": "e0",
+            "damage": 198
+          }
+        ],
+        "events": "按真实 UID 和段号取首触，受阻不绘制。治疗、护盾及状态独立结算，空间同拍去重。"
+      }
     }
   },
   "assets": [
     "assets/fx/custom/cast-seal.png",
     "assets/fx/custom/skill-impact.png",
-    "assets/fx/custom/ult-impact.png"
+    "assets/fx/custom/ult-impact.png",
+    "assets/fx/custom/xs05-plate.png",
+    "assets/fx/custom/xs05-figures.png",
+    "assets/fx/custom/xs05-materials.webp"
   ],
-  "status": "in_progress"
+  "status": "review",
+  "visualRevision": "xs05",
+  "palette": [
+    "#27174a",
+    "#29e6dc",
+    "#ff97ec"
+  ],
+  "concept": "孔雀釉与洋红脉。掌心捧起，指尖外翻，薄翼开合先于手腕归位。",
+  "anchors": "xs05-atlas.json 记录相对脚底的姿态、握点与尖端估计。落物取格零下缘，横向取格一右缘，破口贴地，碎屑以中心为轴。阵位左右镜像。",
+  "avoid": "无光球、几何占位、全屏闪白、假目标和伤害。人物及 UI 前保留负空间。"
 }

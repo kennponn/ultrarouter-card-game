@@ -1,52 +1,619 @@
 {
   "cardId": "xs228",
   "batch": 20,
+  "reconstructionBatch": "xs-fx-batch04",
   "entries": [
+    {
+      "name": "唐回环",
+      "skillKey": "normal",
+      "skillName": "唐回环·普攻",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "action",
+      "slug": "xs228-normal-default-xs04",
+      "palette": {
+        "primary": "#77dbff",
+        "accent": "#ffe4ad",
+        "tone": "#152d56",
+        "vignette": "#152d56"
+      },
+      "baseDuration": 814,
+      "hitTimes": [
+        410
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "layer": "both",
+      "blend": "normal",
+      "sizeFactor": 0.7,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.49
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 166
+        },
+        {
+          "id": "hit-01",
+          "at": 410
+        },
+        {
+          "id": "recover-start",
+          "at": 500
+        },
+        {
+          "id": "recover-end",
+          "at": 814
+        }
+      ],
+      "reconstructionBatch": "xs-fx-batch04",
+      "sourceFrames": [
+        "assets/fx/custom/xs04-plate.png",
+        "assets/fx/custom/xs04-figures.png"
+      ],
+      "flight": {
+        "motif": "orbitBlade",
+        "colors": [
+          "#77dbff",
+          "#ffe4ad"
+        ],
+        "hitMode": "simultaneous",
+        "releaseMs": 166,
+        "recoverMs": 500,
+        "support": false,
+        "subtitle": "反手扣环，向前掷出，侧刃擦过后沿上弧回掌。",
+        "targetMode": "single",
+        "row": null,
+        "tuning": {
+          "chargeMs": 166,
+          "travelMs": 334,
+          "recoveryMs": 314,
+          "scale": 1,
+          "shake": 0,
+          "flash": 0,
+          "cutin": false,
+          "particleScale": 0.72
+        }
+      },
+      "action": {
+        "cardId": "xs228",
+        "style": "orbitBlade",
+        "route": "return",
+        "normal": true,
+        "ultimate": false,
+        "releaseMs": 166,
+        "hitTimes": [
+          410
+        ],
+        "recoveryMs": 404,
+        "mode": "simultaneous",
+        "uniqueTargets": false,
+        "sky": false,
+        "force": 0.65,
+        "stride": 0.09,
+        "lift": 0.022,
+        "approach": "cast",
+        "ink": "#152d56",
+        "sound": "steel",
+        "impactShake": false,
+        "motion": {
+          "ink": "#152d56",
+          "contact": 0.48
+        },
+        "direction": "反手扣环，向前掷出，侧刃擦过后沿上弧回掌。",
+        "materialFile": "assets/fx/custom/xs04-atlas.webp",
+        "anchors": [
+          [
+            0.9739,
+            0.49069
+          ],
+          [
+            0.97957,
+            0.86631
+          ],
+          [
+            0.93455,
+            0.49063
+          ],
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.9109,
+            0.49528
+          ],
+          [
+            0.5,
+            0.5
+          ]
+        ],
+        "cells": [
+          [
+            4,
+            4,
+            364,
+            376
+          ],
+          [
+            388,
+            4,
+            376,
+            222
+          ],
+          [
+            4,
+            388,
+            376,
+            126
+          ],
+          [
+            388,
+            388,
+            305,
+            226
+          ],
+          [
+            4,
+            772,
+            376,
+            106
+          ],
+          [
+            388,
+            772,
+            376,
+            100
+          ]
+        ],
+        "edges": [
+          [
+            0.61676,
+            0.98271,
+            0.9739,
+            0.49069
+          ],
+          [
+            0.14761,
+            0.97072,
+            0.98537,
+            0.84009
+          ],
+          [
+            0.85771,
+            0.87698,
+            0.97207,
+            0.4881
+          ],
+          [
+            0.26721,
+            0.97566,
+            0.97869,
+            0.47566
+          ],
+          [
+            0.47872,
+            0.82547,
+            0.9109,
+            0.49528
+          ],
+          [
+            0.54388,
+            0.825,
+            0.9109,
+            0.585
+          ]
+        ],
+        "poses": {
+          "windup": {
+            "width": 0.4094,
+            "height": 0.925943,
+            "left": -0.19493,
+            "sole": [
+              -0.150581,
+              -0.013903
+            ],
+            "grip": [
+              0.055175,
+              -0.717349
+            ],
+            "tip": [
+              0.087356,
+              -0.72425
+            ],
+            "file": "assets/fx/custom/xs04-windup.webp"
+          },
+          "strike": {
+            "width": 0.478448,
+            "height": 0.930307,
+            "left": -0.195402,
+            "sole": [
+              -0.150575,
+              -0.011342
+            ],
+            "grip": [
+              0.237931,
+              -0.773418
+            ],
+            "tip": [
+              0.272414,
+              -0.804443
+            ],
+            "file": "assets/fx/custom/xs04-strike.webp"
+          },
+          "follow": {
+            "width": 0.444081,
+            "height": 0.939763,
+            "left": -0.202357,
+            "sole": [
+              -0.150576,
+              -0.012559
+            ],
+            "grip": [
+              0.188507,
+              -0.788415
+            ],
+            "tip": [
+              0.228736,
+              -0.813707
+            ],
+            "file": "assets/fx/custom/xs04-follow.webp"
+          }
+        },
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 166
+          },
+          {
+            "id": "hit-01",
+            "at": 410
+          },
+          {
+            "id": "recover-start",
+            "at": 500
+          },
+          {
+            "id": "recover-end",
+            "at": 814
+          }
+        ]
+      }
+    },
     {
       "name": "唐回环",
       "skillKey": "skill",
       "skillName": "起环",
       "variant": "default",
       "defaultVariant": true,
-      "mode": "sheet",
-      "slug": "xs228-skill-default",
-      "file": "assets/fx/sequence-v2/skill-batch20.png",
-      "columns": 6,
-      "rows": 4,
-      "frames": 24,
-      "mood": "fury",
-      "subPalette": "r7_steel_infinite_ring",
+      "mode": "action",
+      "slug": "xs228-skill-default-xs04",
       "palette": {
-        "primary": "#78ACD6",
-        "accent": "#FFE38A",
-        "tone": "#162433",
-        "vignette": "#2B4766"
+        "primary": "#77dbff",
+        "accent": "#ffe4ad",
+        "tone": "#152d56",
+        "vignette": "#152d56"
       },
-      "env": {
-        "theme": "magnet_forge",
-        "tone": "#162433",
-        "vignette": "#2B4766",
-        "rim": "#A6CEF0",
-        "accent": "#FFE38A",
-        "intensity": 0.88,
-        "motes": 24,
-        "groundPool": true,
-        "shatterOnUlt": false,
-        "hitStopOnUlt": false
-      },
-      "baseDuration": 2400,
+      "baseDuration": 1714,
       "hitTimes": [
-        1180
+        636,
+        822,
+        1008,
+        1194
       ],
       "playbackRate": 1,
       "scope": "targets",
-      "sizeFactor": 0.72,
       "layer": "both",
       "blend": "normal",
+      "sizeFactor": 0.7,
       "anchor": {
         "x": 0.5,
-        "y": 0.72
-      }
+        "y": 0.49
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 254
+        },
+        {
+          "id": "hit-01",
+          "at": 636
+        },
+        {
+          "id": "hit-02",
+          "at": 822
+        },
+        {
+          "id": "hit-03",
+          "at": 1008
+        },
+        {
+          "id": "hit-04",
+          "at": 1194
+        },
+        {
+          "id": "recover-start",
+          "at": 1284
+        },
+        {
+          "id": "recover-end",
+          "at": 1714
+        }
+      ],
+      "reconstructionBatch": "xs-fx-batch04",
+      "sourceFrames": [
+        "assets/fx/custom/xs04-plate.png",
+        "assets/fx/custom/xs04-figures.png"
+      ],
+      "flight": {
+        "motif": "orbitBlade",
+        "colors": [
+          "#77dbff",
+          "#ffe4ad"
+        ],
+        "hitMode": "ordered",
+        "releaseMs": 254,
+        "recoverMs": 1284,
+        "support": false,
+        "subtitle": "旋肩甩环，一枚钢环按真实格序折返，侧刃擦出短促铁花，无下一目标即收回。",
+        "targetMode": "single",
+        "row": null,
+        "tuning": {
+          "chargeMs": 254,
+          "travelMs": 1030,
+          "recoveryMs": 430,
+          "scale": 1,
+          "shake": 0,
+          "flash": 0,
+          "cutin": false,
+          "particleScale": 0.72
+        },
+        "targetSlots": [
+          0,
+          1,
+          2,
+          5
+        ],
+        "targetCount": 4
+      },
+      "action": {
+        "cardId": "xs228",
+        "style": "orbitBlade",
+        "route": "ricochet",
+        "normal": false,
+        "ultimate": false,
+        "releaseMs": 254,
+        "hitTimes": [
+          636,
+          822,
+          1008,
+          1194
+        ],
+        "recoveryMs": 520,
+        "mode": "ordered",
+        "uniqueTargets": true,
+        "sky": false,
+        "force": 0.87,
+        "stride": 0.09,
+        "lift": 0.022,
+        "approach": "cast",
+        "ink": "#152d56",
+        "sound": "steel",
+        "impactShake": false,
+        "motion": {
+          "ink": "#152d56",
+          "contact": 0.49
+        },
+        "direction": "旋肩甩环，一枚钢环按真实格序折返，侧刃擦出短促铁花，无下一目标即收回。",
+        "materialFile": "assets/fx/custom/xs04-atlas.webp",
+        "anchors": [
+          [
+            0.9739,
+            0.49069
+          ],
+          [
+            0.97957,
+            0.86631
+          ],
+          [
+            0.93455,
+            0.49063
+          ],
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.9109,
+            0.49528
+          ],
+          [
+            0.5,
+            0.5
+          ]
+        ],
+        "cells": [
+          [
+            4,
+            4,
+            364,
+            376
+          ],
+          [
+            388,
+            4,
+            376,
+            222
+          ],
+          [
+            4,
+            388,
+            376,
+            126
+          ],
+          [
+            388,
+            388,
+            305,
+            226
+          ],
+          [
+            4,
+            772,
+            376,
+            106
+          ],
+          [
+            388,
+            772,
+            376,
+            100
+          ]
+        ],
+        "edges": [
+          [
+            0.61676,
+            0.98271,
+            0.9739,
+            0.49069
+          ],
+          [
+            0.14761,
+            0.97072,
+            0.98537,
+            0.84009
+          ],
+          [
+            0.85771,
+            0.87698,
+            0.97207,
+            0.4881
+          ],
+          [
+            0.26721,
+            0.97566,
+            0.97869,
+            0.47566
+          ],
+          [
+            0.47872,
+            0.82547,
+            0.9109,
+            0.49528
+          ],
+          [
+            0.54388,
+            0.825,
+            0.9109,
+            0.585
+          ]
+        ],
+        "poses": {
+          "windup": {
+            "width": 0.4094,
+            "height": 0.925943,
+            "left": -0.19493,
+            "sole": [
+              -0.150581,
+              -0.013903
+            ],
+            "grip": [
+              0.055175,
+              -0.717349
+            ],
+            "tip": [
+              0.087356,
+              -0.72425
+            ],
+            "file": "assets/fx/custom/xs04-windup.webp"
+          },
+          "strike": {
+            "width": 0.478448,
+            "height": 0.930307,
+            "left": -0.195402,
+            "sole": [
+              -0.150575,
+              -0.011342
+            ],
+            "grip": [
+              0.237931,
+              -0.773418
+            ],
+            "tip": [
+              0.272414,
+              -0.804443
+            ],
+            "file": "assets/fx/custom/xs04-strike.webp"
+          },
+          "follow": {
+            "width": 0.444081,
+            "height": 0.939763,
+            "left": -0.202357,
+            "sole": [
+              -0.150576,
+              -0.012559
+            ],
+            "grip": [
+              0.188507,
+              -0.788415
+            ],
+            "tip": [
+              0.228736,
+              -0.813707
+            ],
+            "file": "assets/fx/custom/xs04-follow.webp"
+          }
+        },
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 254
+          },
+          {
+            "id": "hit-01",
+            "at": 636
+          },
+          {
+            "id": "hit-02",
+            "at": 822
+          },
+          {
+            "id": "hit-03",
+            "at": 1008
+          },
+          {
+            "id": "hit-04",
+            "at": 1194
+          },
+          {
+            "id": "recover-start",
+            "at": 1284
+          },
+          {
+            "id": "recover-end",
+            "at": 1714
+          }
+        ]
+      },
+      "legacyFile": "assets/fx/sequence-v2/skill-batch20.png"
     },
     {
       "name": "唐回环",
@@ -54,45 +621,346 @@
       "skillName": "无限弹射环",
       "variant": "default",
       "defaultVariant": true,
-      "mode": "sheet",
-      "slug": "xs228-ult-default",
-      "file": "assets/fx/sequence-v2/xs228-skill-2-batch20.png",
-      "columns": 8,
-      "rows": 8,
-      "frames": 64,
-      "mood": "rage",
-      "subPalette": "r7_steel_infinite_ring",
+      "mode": "action",
+      "slug": "xs228-ultimate-default-xs04",
       "palette": {
-        "primary": "#78ACD6",
-        "accent": "#FFE38A",
-        "tone": "#162433",
-        "vignette": "#2B4766"
+        "primary": "#77dbff",
+        "accent": "#ffe4ad",
+        "tone": "#152d56",
+        "vignette": "#152d56"
       },
-      "env": {
-        "theme": "magnet_forge",
-        "tone": "#162433",
-        "vignette": "#2B4766",
-        "rim": "#A6CEF0",
-        "accent": "#FFE38A",
-        "intensity": 1.15,
-        "motes": 42,
-        "groundPool": true,
-        "shatterOnUlt": true,
-        "hitStopOnUlt": true
-      },
-      "baseDuration": 3560,
+      "baseDuration": 2231,
       "hitTimes": [
-        1840
+        765,
+        937,
+        1109,
+        1281,
+        1453,
+        1625
       ],
       "playbackRate": 1,
-      "scope": "shared",
-      "sizeFactor": 0.58,
+      "scope": "targets",
       "layer": "both",
       "blend": "normal",
+      "sizeFactor": 0.7,
       "anchor": {
         "x": 0.5,
-        "y": 0.72
-      }
+        "y": 0.49
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 333
+        },
+        {
+          "id": "hit-01",
+          "at": 765
+        },
+        {
+          "id": "hit-02",
+          "at": 937
+        },
+        {
+          "id": "hit-03",
+          "at": 1109
+        },
+        {
+          "id": "hit-04",
+          "at": 1281
+        },
+        {
+          "id": "hit-05",
+          "at": 1453
+        },
+        {
+          "id": "hit-06",
+          "at": 1625
+        },
+        {
+          "id": "recover-start",
+          "at": 1715
+        },
+        {
+          "id": "recover-end",
+          "at": 2231
+        }
+      ],
+      "reconstructionBatch": "xs-fx-batch04",
+      "sourceFrames": [
+        "assets/fx/custom/xs04-plate.png",
+        "assets/fx/custom/xs04-figures.png"
+      ],
+      "flight": {
+        "motif": "orbitBlade",
+        "colors": [
+          "#77dbff",
+          "#ffe4ad"
+        ],
+        "hitMode": "ordered",
+        "releaseMs": 333,
+        "recoverMs": 1715,
+        "support": false,
+        "subtitle": "跨步出环，单刃逐人弹射，最后一拍翻出钢环正面，沿外弧回手。",
+        "targetMode": "allEnemies",
+        "row": null,
+        "tuning": {
+          "chargeMs": 333,
+          "travelMs": 1382,
+          "recoveryMs": 516,
+          "scale": 1,
+          "shake": 0,
+          "flash": 0,
+          "cutin": false,
+          "particleScale": 0.72
+        },
+        "targetSlots": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "targetCount": 6
+      },
+      "action": {
+        "cardId": "xs228",
+        "style": "orbitBlade",
+        "route": "cascade",
+        "normal": false,
+        "ultimate": true,
+        "releaseMs": 333,
+        "hitTimes": [
+          765,
+          937,
+          1109,
+          1281,
+          1453,
+          1625
+        ],
+        "recoveryMs": 606,
+        "mode": "ordered",
+        "uniqueTargets": true,
+        "sky": false,
+        "force": 1.09,
+        "stride": 0.09,
+        "lift": 0.022,
+        "approach": "cast",
+        "ink": "#152d56",
+        "sound": "steel",
+        "impactShake": false,
+        "motion": {
+          "ink": "#152d56",
+          "contact": 0.49
+        },
+        "direction": "跨步出环，单刃逐人弹射，最后一拍翻出钢环正面，沿外弧回手。",
+        "materialFile": "assets/fx/custom/xs04-atlas.webp",
+        "anchors": [
+          [
+            0.9739,
+            0.49069
+          ],
+          [
+            0.97957,
+            0.86631
+          ],
+          [
+            0.93455,
+            0.49063
+          ],
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.9109,
+            0.49528
+          ],
+          [
+            0.5,
+            0.5
+          ]
+        ],
+        "cells": [
+          [
+            4,
+            4,
+            364,
+            376
+          ],
+          [
+            388,
+            4,
+            376,
+            222
+          ],
+          [
+            4,
+            388,
+            376,
+            126
+          ],
+          [
+            388,
+            388,
+            305,
+            226
+          ],
+          [
+            4,
+            772,
+            376,
+            106
+          ],
+          [
+            388,
+            772,
+            376,
+            100
+          ]
+        ],
+        "edges": [
+          [
+            0.61676,
+            0.98271,
+            0.9739,
+            0.49069
+          ],
+          [
+            0.14761,
+            0.97072,
+            0.98537,
+            0.84009
+          ],
+          [
+            0.85771,
+            0.87698,
+            0.97207,
+            0.4881
+          ],
+          [
+            0.26721,
+            0.97566,
+            0.97869,
+            0.47566
+          ],
+          [
+            0.47872,
+            0.82547,
+            0.9109,
+            0.49528
+          ],
+          [
+            0.54388,
+            0.825,
+            0.9109,
+            0.585
+          ]
+        ],
+        "poses": {
+          "windup": {
+            "width": 0.4094,
+            "height": 0.925943,
+            "left": -0.19493,
+            "sole": [
+              -0.150581,
+              -0.013903
+            ],
+            "grip": [
+              0.055175,
+              -0.717349
+            ],
+            "tip": [
+              0.087356,
+              -0.72425
+            ],
+            "file": "assets/fx/custom/xs04-windup.webp"
+          },
+          "strike": {
+            "width": 0.478448,
+            "height": 0.930307,
+            "left": -0.195402,
+            "sole": [
+              -0.150575,
+              -0.011342
+            ],
+            "grip": [
+              0.237931,
+              -0.773418
+            ],
+            "tip": [
+              0.272414,
+              -0.804443
+            ],
+            "file": "assets/fx/custom/xs04-strike.webp"
+          },
+          "follow": {
+            "width": 0.444081,
+            "height": 0.939763,
+            "left": -0.202357,
+            "sole": [
+              -0.150576,
+              -0.012559
+            ],
+            "grip": [
+              0.188507,
+              -0.788415
+            ],
+            "tip": [
+              0.228736,
+              -0.813707
+            ],
+            "file": "assets/fx/custom/xs04-follow.webp"
+          }
+        },
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 333
+          },
+          {
+            "id": "hit-01",
+            "at": 765
+          },
+          {
+            "id": "hit-02",
+            "at": 937
+          },
+          {
+            "id": "hit-03",
+            "at": 1109
+          },
+          {
+            "id": "hit-04",
+            "at": 1281
+          },
+          {
+            "id": "hit-05",
+            "at": 1453
+          },
+          {
+            "id": "hit-06",
+            "at": 1625
+          },
+          {
+            "id": "recover-start",
+            "at": 1715
+          },
+          {
+            "id": "recover-end",
+            "at": 2231
+          }
+        ]
+      },
+      "legacyFile": "assets/fx/sequence-v2/xs228-skill-2-batch20.png"
     }
   ]
 }

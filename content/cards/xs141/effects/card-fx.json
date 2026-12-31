@@ -8,12 +8,10 @@
       "skillName": "错手活扣",
       "variant": "control",
       "defaultVariant": true,
-      "mode": "sheet",
+      "mode": "choreography",
       "slug": "xs141-skill-control",
-      "file": "assets/fx/sequence-v2/skill-batch03.png",
-      "columns": 6,
-      "rows": 4,
-      "frames": 24,
+      "file": "assets/fx/custom/strike28.webp",
+      "frames": 77,
       "mood": "fury",
       "subPalette": "dark_puppet_lilac",
       "palette": {
@@ -22,31 +20,59 @@
         "tone": "#22172E",
         "vignette": "#483063"
       },
-      "env": {
-        "theme": "abyss",
-        "tone": "#22172E",
-        "vignette": "#483063",
-        "rim": "#C5A8EA",
-        "accent": "#F1E8FF",
-        "intensity": 0.85,
-        "motes": 24,
-        "groundPool": true,
-        "shatterOnUlt": false,
-        "hitStopOnUlt": false
-      },
-      "baseDuration": 2400,
+      "baseDuration": 1270,
       "hitTimes": [
-        1150
+        740
       ],
       "playbackRate": 1,
-      "scope": "targets",
-      "sizeFactor": 0.72,
-      "layer": "both",
-      "blend": "normal",
-      "anchor": {
-        "x": 0.5,
-        "y": 0.72
-      }
+      "timeScale": 1,
+      "choreography": {
+        "kind": "strike28",
+        "gesture": "joinery"
+      },
+      "flight": {
+        "releaseMs": 266,
+        "recoverMs": 850,
+        "hitMode": "perTarget",
+        "targetMode": "single",
+        "support": false,
+        "row": "back",
+        "diagonal": false,
+        "targetCount": 1,
+        "colors": [
+          "#9E78C4",
+          "#F1E8FF"
+        ],
+        "subtitle": "金梭牵线",
+        "sound": "cast",
+        "tuning": {
+          "chargeMs": 266,
+          "travelMs": 584,
+          "recoveryMs": 420
+        }
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 266
+        },
+        {
+          "id": "hit-01",
+          "at": 740
+        },
+        {
+          "id": "recover-start",
+          "at": 850
+        },
+        {
+          "id": "recover-end",
+          "at": 1270
+        }
+      ]
     },
     {
       "name": "黎梭音",
@@ -54,12 +80,10 @@
       "skillName": "错手活扣",
       "variant": "resisted",
       "defaultVariant": false,
-      "mode": "sheet",
+      "mode": "choreography",
       "slug": "xs141-skill-resisted",
-      "file": "assets/fx/sequence-v2/skill-batch03.png",
-      "columns": 6,
-      "rows": 4,
-      "frames": 24,
+      "file": "assets/fx/custom/strike28.webp",
+      "frames": 77,
       "mood": "fury",
       "subPalette": "dark_puppet_lilac",
       "palette": {
@@ -68,31 +92,59 @@
         "tone": "#22172E",
         "vignette": "#483063"
       },
-      "env": {
-        "theme": "abyss",
-        "tone": "#22172E",
-        "vignette": "#483063",
-        "rim": "#C5A8EA",
-        "accent": "#F1E8FF",
-        "intensity": 0.85,
-        "motes": 24,
-        "groundPool": true,
-        "shatterOnUlt": false,
-        "hitStopOnUlt": false
-      },
-      "baseDuration": 2400,
+      "baseDuration": 1270,
       "hitTimes": [
-        1150
+        740
       ],
       "playbackRate": 1,
-      "scope": "targets",
-      "sizeFactor": 0.72,
-      "layer": "both",
-      "blend": "normal",
-      "anchor": {
-        "x": 0.5,
-        "y": 0.72
-      }
+      "timeScale": 1,
+      "choreography": {
+        "kind": "strike28",
+        "gesture": "joinery"
+      },
+      "flight": {
+        "releaseMs": 266,
+        "recoverMs": 850,
+        "hitMode": "perTarget",
+        "targetMode": "single",
+        "support": false,
+        "row": "back",
+        "diagonal": false,
+        "targetCount": 1,
+        "colors": [
+          "#9E78C4",
+          "#F1E8FF"
+        ],
+        "subtitle": "金梭牵线",
+        "sound": "cast",
+        "tuning": {
+          "chargeMs": 266,
+          "travelMs": 584,
+          "recoveryMs": 420
+        }
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 266
+        },
+        {
+          "id": "hit-01",
+          "at": 740
+        },
+        {
+          "id": "recover-start",
+          "at": 850
+        },
+        {
+          "id": "recover-end",
+          "at": 1270
+        }
+      ]
     },
     {
       "name": "黎梭音",
@@ -100,12 +152,10 @@
       "skillName": "错手活扣",
       "variant": "default",
       "defaultVariant": false,
-      "mode": "sheet",
+      "mode": "choreography",
       "slug": "xs141-skill-default",
-      "file": "assets/fx/sequence-v2/skill-batch03.png",
-      "columns": 6,
-      "rows": 4,
-      "frames": 24,
+      "file": "assets/fx/custom/strike28.webp",
+      "frames": 77,
       "mood": "fury",
       "subPalette": "dark_puppet_lilac",
       "palette": {
@@ -114,31 +164,59 @@
         "tone": "#22172E",
         "vignette": "#483063"
       },
-      "env": {
-        "theme": "abyss",
-        "tone": "#22172E",
-        "vignette": "#483063",
-        "rim": "#C5A8EA",
-        "accent": "#F1E8FF",
-        "intensity": 0.85,
-        "motes": 24,
-        "groundPool": true,
-        "shatterOnUlt": false,
-        "hitStopOnUlt": false
-      },
-      "baseDuration": 2400,
+      "baseDuration": 1270,
       "hitTimes": [
-        1150
+        740
       ],
       "playbackRate": 1,
-      "scope": "targets",
-      "sizeFactor": 0.72,
-      "layer": "both",
-      "blend": "normal",
-      "anchor": {
-        "x": 0.5,
-        "y": 0.72
-      }
+      "timeScale": 1,
+      "choreography": {
+        "kind": "strike28",
+        "gesture": "joinery"
+      },
+      "flight": {
+        "releaseMs": 266,
+        "recoverMs": 850,
+        "hitMode": "perTarget",
+        "targetMode": "single",
+        "support": false,
+        "row": "back",
+        "diagonal": false,
+        "targetCount": 1,
+        "colors": [
+          "#9E78C4",
+          "#F1E8FF"
+        ],
+        "subtitle": "金梭牵线",
+        "sound": "cast",
+        "tuning": {
+          "chargeMs": 266,
+          "travelMs": 584,
+          "recoveryMs": 420
+        }
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 266
+        },
+        {
+          "id": "hit-01",
+          "at": 740
+        },
+        {
+          "id": "recover-start",
+          "at": 850
+        },
+        {
+          "id": "recover-end",
+          "at": 1270
+        }
+      ]
     },
     {
       "name": "黎梭音",
@@ -146,12 +224,10 @@
       "skillName": "倒卷白幕",
       "variant": "retain",
       "defaultVariant": true,
-      "mode": "sheet",
+      "mode": "choreography",
       "slug": "xs141-ult-retain",
-      "file": "assets/fx/sequence-v2/xs141-skill-2-batch03.png",
-      "columns": 8,
-      "rows": 8,
-      "frames": 64,
+      "file": "assets/fx/custom/strike28.webp",
+      "frames": 122,
       "mood": "rage",
       "subPalette": "dark_puppet_lilac",
       "palette": {
@@ -160,32 +236,59 @@
         "tone": "#22172E",
         "vignette": "#483063"
       },
-      "env": {
-        "theme": "abyss",
-        "tone": "#22172E",
-        "vignette": "#483063",
-        "rim": "#C5A8EA",
-        "accent": "#F1E8FF",
-        "intensity": 1.12,
-        "motes": 38,
-        "groundPool": true,
-        "shatterOnUlt": true,
-        "hitStopOnUlt": true
-      },
-      "baseDuration": 3800,
+      "baseDuration": 2020,
       "hitTimes": [
-        1650,
-        2250
+        1390
       ],
       "playbackRate": 1,
-      "scope": "shared",
-      "sizeFactor": 0.56,
-      "layer": "both",
-      "blend": "normal",
-      "anchor": {
-        "x": 0.5,
-        "y": 0.72
-      }
+      "timeScale": 1,
+      "choreography": {
+        "kind": "strike28",
+        "gesture": "joinery"
+      },
+      "flight": {
+        "releaseMs": 584,
+        "recoverMs": 1500,
+        "hitMode": "perTarget",
+        "targetMode": "row",
+        "support": false,
+        "row": "back",
+        "diagonal": false,
+        "targetCount": 3,
+        "colors": [
+          "#9E78C4",
+          "#F1E8FF"
+        ],
+        "subtitle": "绸浪沿后排卷过",
+        "sound": "cast",
+        "tuning": {
+          "chargeMs": 584,
+          "travelMs": 916,
+          "recoveryMs": 520
+        }
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 584
+        },
+        {
+          "id": "hit-01",
+          "at": 1390
+        },
+        {
+          "id": "recover-start",
+          "at": 1500
+        },
+        {
+          "id": "recover-end",
+          "at": 2020
+        }
+      ]
     },
     {
       "name": "黎梭音",
@@ -193,12 +296,10 @@
       "skillName": "倒卷白幕",
       "variant": "one",
       "defaultVariant": false,
-      "mode": "sheet",
+      "mode": "choreography",
       "slug": "xs141-ult-one",
-      "file": "assets/fx/sequence-v2/xs141-skill-2-batch03.png",
-      "columns": 8,
-      "rows": 8,
-      "frames": 64,
+      "file": "assets/fx/custom/strike28.webp",
+      "frames": 122,
       "mood": "rage",
       "subPalette": "dark_puppet_lilac",
       "palette": {
@@ -207,33 +308,59 @@
         "tone": "#22172E",
         "vignette": "#483063"
       },
-      "env": {
-        "theme": "abyss",
-        "tone": "#22172E",
-        "vignette": "#483063",
-        "rim": "#C5A8EA",
-        "accent": "#F1E8FF",
-        "intensity": 1.12,
-        "motes": 38,
-        "groundPool": true,
-        "shatterOnUlt": true,
-        "hitStopOnUlt": true
-      },
-      "baseDuration": 3800,
+      "baseDuration": 2020,
       "hitTimes": [
-        1650,
-        2250,
-        2820
+        1390
       ],
       "playbackRate": 1,
-      "scope": "shared",
-      "sizeFactor": 0.56,
-      "layer": "both",
-      "blend": "normal",
-      "anchor": {
-        "x": 0.5,
-        "y": 0.72
-      }
+      "timeScale": 1,
+      "choreography": {
+        "kind": "strike28",
+        "gesture": "joinery"
+      },
+      "flight": {
+        "releaseMs": 584,
+        "recoverMs": 1500,
+        "hitMode": "perTarget",
+        "targetMode": "row",
+        "support": false,
+        "row": "back",
+        "diagonal": false,
+        "targetCount": 3,
+        "colors": [
+          "#9E78C4",
+          "#F1E8FF"
+        ],
+        "subtitle": "绸浪沿后排卷过",
+        "sound": "cast",
+        "tuning": {
+          "chargeMs": 584,
+          "travelMs": 916,
+          "recoveryMs": 520
+        }
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 584
+        },
+        {
+          "id": "hit-01",
+          "at": 1390
+        },
+        {
+          "id": "recover-start",
+          "at": 1500
+        },
+        {
+          "id": "recover-end",
+          "at": 2020
+        }
+      ]
     },
     {
       "name": "黎梭音",
@@ -241,12 +368,10 @@
       "skillName": "倒卷白幕",
       "variant": "two",
       "defaultVariant": false,
-      "mode": "sheet",
+      "mode": "choreography",
       "slug": "xs141-ult-two",
-      "file": "assets/fx/sequence-v2/xs141-skill-2-batch03.png",
-      "columns": 8,
-      "rows": 8,
-      "frames": 64,
+      "file": "assets/fx/custom/strike28.webp",
+      "frames": 122,
       "mood": "rage",
       "subPalette": "dark_puppet_lilac",
       "palette": {
@@ -255,34 +380,59 @@
         "tone": "#22172E",
         "vignette": "#483063"
       },
-      "env": {
-        "theme": "abyss",
-        "tone": "#22172E",
-        "vignette": "#483063",
-        "rim": "#C5A8EA",
-        "accent": "#F1E8FF",
-        "intensity": 1.12,
-        "motes": 38,
-        "groundPool": true,
-        "shatterOnUlt": true,
-        "hitStopOnUlt": true
-      },
-      "baseDuration": 3800,
+      "baseDuration": 2020,
       "hitTimes": [
-        1650,
-        2250,
-        2800,
-        3080
+        1390
       ],
       "playbackRate": 1,
-      "scope": "shared",
-      "sizeFactor": 0.56,
-      "layer": "both",
-      "blend": "normal",
-      "anchor": {
-        "x": 0.5,
-        "y": 0.72
-      }
+      "timeScale": 1,
+      "choreography": {
+        "kind": "strike28",
+        "gesture": "joinery"
+      },
+      "flight": {
+        "releaseMs": 584,
+        "recoverMs": 1500,
+        "hitMode": "perTarget",
+        "targetMode": "row",
+        "support": false,
+        "row": "back",
+        "diagonal": false,
+        "targetCount": 3,
+        "colors": [
+          "#9E78C4",
+          "#F1E8FF"
+        ],
+        "subtitle": "绸浪沿后排卷过",
+        "sound": "cast",
+        "tuning": {
+          "chargeMs": 584,
+          "travelMs": 916,
+          "recoveryMs": 520
+        }
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 584
+        },
+        {
+          "id": "hit-01",
+          "at": 1390
+        },
+        {
+          "id": "recover-start",
+          "at": 1500
+        },
+        {
+          "id": "recover-end",
+          "at": 2020
+        }
+      ]
     },
     {
       "name": "黎梭音",
@@ -290,12 +440,10 @@
       "skillName": "倒卷白幕",
       "variant": "default",
       "defaultVariant": false,
-      "mode": "sheet",
+      "mode": "choreography",
       "slug": "xs141-ult-default",
-      "file": "assets/fx/sequence-v2/xs141-skill-2-batch03.png",
-      "columns": 8,
-      "rows": 8,
-      "frames": 64,
+      "file": "assets/fx/custom/strike28.webp",
+      "frames": 122,
       "mood": "rage",
       "subPalette": "dark_puppet_lilac",
       "palette": {
@@ -304,32 +452,59 @@
         "tone": "#22172E",
         "vignette": "#483063"
       },
-      "env": {
-        "theme": "abyss",
-        "tone": "#22172E",
-        "vignette": "#483063",
-        "rim": "#C5A8EA",
-        "accent": "#F1E8FF",
-        "intensity": 1.12,
-        "motes": 38,
-        "groundPool": true,
-        "shatterOnUlt": true,
-        "hitStopOnUlt": true
-      },
-      "baseDuration": 3800,
+      "baseDuration": 2020,
       "hitTimes": [
-        1650,
-        2250
+        1390
       ],
       "playbackRate": 1,
-      "scope": "shared",
-      "sizeFactor": 0.56,
-      "layer": "both",
-      "blend": "normal",
-      "anchor": {
-        "x": 0.5,
-        "y": 0.72
-      }
+      "timeScale": 1,
+      "choreography": {
+        "kind": "strike28",
+        "gesture": "joinery"
+      },
+      "flight": {
+        "releaseMs": 584,
+        "recoverMs": 1500,
+        "hitMode": "perTarget",
+        "targetMode": "row",
+        "support": false,
+        "row": "back",
+        "diagonal": false,
+        "targetCount": 3,
+        "colors": [
+          "#9E78C4",
+          "#F1E8FF"
+        ],
+        "subtitle": "绸浪沿后排卷过",
+        "sound": "cast",
+        "tuning": {
+          "chargeMs": 584,
+          "travelMs": 916,
+          "recoveryMs": 520
+        }
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 584
+        },
+        {
+          "id": "hit-01",
+          "at": 1390
+        },
+        {
+          "id": "recover-start",
+          "at": 1500
+        },
+        {
+          "id": "recover-end",
+          "at": 2020
+        }
+      ]
     }
   ]
 }

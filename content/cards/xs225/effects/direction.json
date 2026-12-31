@@ -16,7 +16,32 @@
     "vignette": "#591F2E",
     "envTheme": "magnet_forge"
   },
-  "skills": {
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png",
+    "assets/fx/custom/xs03-materials.webp",
+    "assets/battle/windup.webp",
+    "assets/battle/strike.webp",
+    "assets/battle/follow.webp"
+  ],
+  "status": "review",
+  "reconstructionBatch": "xs-fx-batch03",
+  "gesture": "两足开立，双臂举刃，髋部先下沉再垂直劈落",
+  "materials": "铡剑、锁爪、绯绸、断链",
+  "materialFile": "assets/fx/custom/xs03-materials.webp",
+  "atlas": "effects/xs03-atlas.json",
+  "environment": "#250e22",
+  "exclusions": [
+    "圆球投掷、统一白闪、几何替图",
+    "描绘未发生的状态或伤害",
+    "遮挡名字、血条和跳字"
+  ],
+  "sourceFrames": [
+    "assets/fx/custom/xs03-plate.png",
+    "assets/fx/custom/xs03-figures.png"
+  ],
+  "previousSkills": {
     "skill": {
       "skillKey": "skill",
       "skillName": "压线",
@@ -44,10 +69,495 @@
       "scope": "shared"
     }
   },
-  "assets": [
-    "assets/fx/custom/cast-seal.png",
-    "assets/fx/custom/skill-impact.png",
-    "assets/fx/custom/ult-impact.png"
-  ],
-  "status": "in_progress"
+  "skills": {
+    "normal": {
+      "skillKey": "normal",
+      "skillName": "卫铡影·普攻",
+      "skillText": "对一名敌人造成100%物攻伤害，获得35怒气。",
+      "declaredTarget": "常规单体",
+      "previewTarget": "enemy",
+      "events": "同 UID 同拍合并光效，保留每条结算。状态由公共池按快照维护",
+      "visualDirection": "向前踏切，绯刃由侧上压过，断链偏飞",
+      "actionTrack": {
+        "cardId": "xs225",
+        "style": "gallows",
+        "route": "cut",
+        "normal": true,
+        "ultimate": false,
+        "releaseMs": 176,
+        "hitTimes": [
+          411
+        ],
+        "recoveryMs": 410,
+        "stride": 0.052,
+        "lift": 0.04,
+        "force": 0.42,
+        "mode": "simultaneous",
+        "direction": "向前踏切，绯刃由侧上压过，断链偏飞",
+        "materialFile": "assets/fx/custom/xs03-materials.webp",
+        "ink": "#250e22",
+        "poses": {
+          "windup": {
+            "file": "assets/battle/windup.webp",
+            "height": 0.88662,
+            "width": 0.6446,
+            "left": -0.29401,
+            "tip": [
+              0.27746,
+              -0.33326
+            ]
+          },
+          "strike": {
+            "file": "assets/battle/strike.webp",
+            "height": 0.96477,
+            "width": 0.61888,
+            "left": -0.33638,
+            "tip": [
+              0.10312,
+              -0.84924
+            ]
+          },
+          "follow": {
+            "file": "assets/battle/follow.webp",
+            "height": 0.87698,
+            "width": 0.65686,
+            "left": -0.28641,
+            "tip": [
+              0.24975,
+              -0.33796
+            ]
+          }
+        },
+        "cells": [
+          [
+            7,
+            7,
+            89,
+            370
+          ],
+          [
+            391,
+            7,
+            301,
+            370
+          ],
+          [
+            7,
+            391,
+            370,
+            233
+          ],
+          [
+            391,
+            391,
+            370,
+            337
+          ]
+        ],
+        "edges": [
+          [
+            0.4944,
+            0.9892,
+            0.9663,
+            0.2446
+          ],
+          [
+            0.7774,
+            0.9892,
+            0.9867,
+            0.8581
+          ],
+          [
+            0.9486,
+            0.9785,
+            0.9892,
+            0.6996
+          ],
+          [
+            0.173,
+            0.9852,
+            0.9838,
+            0.2878
+          ]
+        ],
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 176
+          },
+          {
+            "id": "hit-01",
+            "at": 411
+          },
+          {
+            "id": "recover-start",
+            "at": 501
+          },
+          {
+            "id": "recover-end",
+            "at": 821
+          }
+        ]
+      },
+      "durationMs": 821,
+      "hitTimes": [
+        411
+      ],
+      "flight": {
+        "motif": "gallows",
+        "colors": [
+          "#ed3357",
+          "#ffd6bc"
+        ],
+        "hitMode": "simultaneous",
+        "releaseMs": 176,
+        "recoverMs": 501,
+        "targetMode": "enemy",
+        "row": null,
+        "diagonal": false,
+        "support": false,
+        "subtitle": "向前踏切，绯刃由侧上压过，断链偏飞",
+        "tuning": {
+          "chargeMs": 176,
+          "travelMs": 325,
+          "recoveryMs": 320,
+          "scale": 1,
+          "shake": 0,
+          "flash": 0.12,
+          "cutin": false,
+          "particleScale": 0.78
+        }
+      }
+    },
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "压线",
+      "skillText": "造成150%物攻伤害并令其受疗降低50%持续1轮。本人②时，再挂斩线3轮；目标生命不高于30%才在线内，按处决前即时生命比例检查。 【逆衡重构】压线封疗并触发「逆衡裁决」无视嘲讽直击极限主C，破盾窃盾双管齐下！",
+      "declaredTarget": "敌方1人",
+      "previewTarget": "enemy",
+      "events": "同 UID 同拍合并光效，保留每条结算。状态由公共池按快照维护",
+      "visualDirection": "锁爪先悬停，细刃从天顶压下，绯绸横断后归暗",
+      "actionTrack": {
+        "cardId": "xs225",
+        "style": "gallows",
+        "route": "press",
+        "normal": false,
+        "ultimate": false,
+        "releaseMs": 267,
+        "hitTimes": [
+          605
+        ],
+        "recoveryMs": 530,
+        "stride": 0.098,
+        "lift": 0.072,
+        "force": 0.74,
+        "mode": "simultaneous",
+        "direction": "锁爪先悬停，细刃从天顶压下，绯绸横断后归暗",
+        "materialFile": "assets/fx/custom/xs03-materials.webp",
+        "ink": "#250e22",
+        "poses": {
+          "windup": {
+            "file": "assets/battle/windup.webp",
+            "height": 0.88662,
+            "width": 0.6446,
+            "left": -0.29401,
+            "tip": [
+              0.27746,
+              -0.33326
+            ]
+          },
+          "strike": {
+            "file": "assets/battle/strike.webp",
+            "height": 0.96477,
+            "width": 0.61888,
+            "left": -0.33638,
+            "tip": [
+              0.10312,
+              -0.84924
+            ]
+          },
+          "follow": {
+            "file": "assets/battle/follow.webp",
+            "height": 0.87698,
+            "width": 0.65686,
+            "left": -0.28641,
+            "tip": [
+              0.24975,
+              -0.33796
+            ]
+          }
+        },
+        "cells": [
+          [
+            7,
+            7,
+            89,
+            370
+          ],
+          [
+            391,
+            7,
+            301,
+            370
+          ],
+          [
+            7,
+            391,
+            370,
+            233
+          ],
+          [
+            391,
+            391,
+            370,
+            337
+          ]
+        ],
+        "edges": [
+          [
+            0.4944,
+            0.9892,
+            0.9663,
+            0.2446
+          ],
+          [
+            0.7774,
+            0.9892,
+            0.9867,
+            0.8581
+          ],
+          [
+            0.9486,
+            0.9785,
+            0.9892,
+            0.6996
+          ],
+          [
+            0.173,
+            0.9852,
+            0.9838,
+            0.2878
+          ]
+        ],
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 267
+          },
+          {
+            "id": "hit-01",
+            "at": 605
+          },
+          {
+            "id": "recover-start",
+            "at": 695
+          },
+          {
+            "id": "recover-end",
+            "at": 1135
+          }
+        ]
+      },
+      "durationMs": 1135,
+      "hitTimes": [
+        605
+      ],
+      "flight": {
+        "motif": "gallows",
+        "colors": [
+          "#ed3357",
+          "#ffd6bc"
+        ],
+        "hitMode": "simultaneous",
+        "releaseMs": 267,
+        "recoverMs": 695,
+        "targetMode": "enemy",
+        "row": null,
+        "diagonal": false,
+        "support": false,
+        "subtitle": "锁爪先悬停，细刃从天顶压下，绯绸横断后归暗",
+        "tuning": {
+          "chargeMs": 267,
+          "travelMs": 428,
+          "recoveryMs": 440,
+          "scale": 1,
+          "shake": 0,
+          "flash": 0.12,
+          "cutin": false,
+          "particleScale": 0.78
+        }
+      }
+    },
+    "ultimate": {
+      "skillKey": "xs225-skill-2",
+      "skillName": "落铡",
+      "skillText": "先造成250%物攻伤害；本人②且目标带本人斩线、伤后仍存活且生命不高于30%时，若无数值盾且非无敌，追加相当于其剩余生命的真实伤害，上限本人200%物攻。该追加致命时阻止1次致命救助；未致命则不阻止。BOSS只受普通伤害。每场最多成功阻救1次。 【逆衡重构】落铡绝杀粉碎75%护盾并执行真实斩首，彻底终结极限核的一切免死与护盾保命！",
+      "declaredTarget": "敌方1人",
+      "previewTarget": "enemy",
+      "events": "同 UID 同拍合并光效，保留每条结算。状态由公共池按快照维护",
+      "visualDirection": "开锁放铡，整剑自画外斜入，剑尖贯入后沉向地面，链节反弹后落地",
+      "actionTrack": {
+        "cardId": "xs225",
+        "style": "gallows",
+        "route": "verdict",
+        "normal": false,
+        "ultimate": true,
+        "releaseMs": 400,
+        "hitTimes": [
+          949
+        ],
+        "recoveryMs": 739,
+        "stride": 0.14,
+        "lift": 0.095,
+        "force": 1.03,
+        "mode": "simultaneous",
+        "direction": "开锁放铡，整剑自画外斜入，剑尖贯入后沉向地面，链节反弹后落地",
+        "materialFile": "assets/fx/custom/xs03-materials.webp",
+        "ink": "#250e22",
+        "poses": {
+          "windup": {
+            "file": "assets/battle/windup.webp",
+            "height": 0.88662,
+            "width": 0.6446,
+            "left": -0.29401,
+            "tip": [
+              0.27746,
+              -0.33326
+            ]
+          },
+          "strike": {
+            "file": "assets/battle/strike.webp",
+            "height": 0.96477,
+            "width": 0.61888,
+            "left": -0.33638,
+            "tip": [
+              0.10312,
+              -0.84924
+            ]
+          },
+          "follow": {
+            "file": "assets/battle/follow.webp",
+            "height": 0.87698,
+            "width": 0.65686,
+            "left": -0.28641,
+            "tip": [
+              0.24975,
+              -0.33796
+            ]
+          }
+        },
+        "cells": [
+          [
+            7,
+            7,
+            89,
+            370
+          ],
+          [
+            391,
+            7,
+            301,
+            370
+          ],
+          [
+            7,
+            391,
+            370,
+            233
+          ],
+          [
+            391,
+            391,
+            370,
+            337
+          ]
+        ],
+        "edges": [
+          [
+            0.4944,
+            0.9892,
+            0.9663,
+            0.2446
+          ],
+          [
+            0.7774,
+            0.9892,
+            0.9867,
+            0.8581
+          ],
+          [
+            0.9486,
+            0.9785,
+            0.9892,
+            0.6996
+          ],
+          [
+            0.173,
+            0.9852,
+            0.9838,
+            0.2878
+          ]
+        ],
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 400
+          },
+          {
+            "id": "hit-01",
+            "at": 949
+          },
+          {
+            "id": "recover-start",
+            "at": 1039
+          },
+          {
+            "id": "recover-end",
+            "at": 1688
+          }
+        ]
+      },
+      "durationMs": 1688,
+      "hitTimes": [
+        949
+      ],
+      "flight": {
+        "motif": "gallows",
+        "colors": [
+          "#ed3357",
+          "#ffd6bc"
+        ],
+        "hitMode": "simultaneous",
+        "releaseMs": 400,
+        "recoverMs": 1039,
+        "targetMode": "enemy",
+        "row": null,
+        "diagonal": false,
+        "support": false,
+        "subtitle": "开锁放铡，整剑自画外斜入，剑尖贯入后沉向地面，链节反弹后落地",
+        "tuning": {
+          "chargeMs": 400,
+          "travelMs": 639,
+          "recoveryMs": 649,
+          "scale": 1,
+          "shake": 0,
+          "flash": 0.12,
+          "cutin": false,
+          "particleScale": 0.78
+        }
+      }
+    }
+  }
 }

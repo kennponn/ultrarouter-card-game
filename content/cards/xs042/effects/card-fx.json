@@ -9,12 +9,10 @@
       "skillName": "双窑领唱",
       "variant": "default",
       "defaultVariant": true,
-      "mode": "sheet",
+      "mode": "choreography",
       "slug": "xs042-skill-default",
-      "file": "assets/fx/sequence-v2/skill-batch02.png",
-      "columns": 6,
-      "rows": 4,
-      "frames": 24,
+      "file": "assets/fx/custom/strike28.webp",
+      "frames": 77,
       "mood": "fury",
       "subPalette": "b02_xs042_twin_kiln",
       "palette": {
@@ -23,32 +21,59 @@
         "tone": "#2B1829",
         "vignette": "#5E2942"
       },
-      "env": {
-        "theme": "thunder_storm",
-        "tone": "#2B1829",
-        "vignette": "#5E2942",
-        "rim": "#FF9875",
-        "accent": "#B88CFF",
-        "intensity": 0.85,
-        "motes": 24,
-        "groundPool": true,
-        "shatterOnUlt": false,
-        "hitStopOnUlt": false
-      },
-      "baseDuration": 3400,
+      "baseDuration": 1270,
       "hitTimes": [
-        1600,
-        2200
+        740
       ],
       "playbackRate": 1,
-      "scope": "targets",
-      "sizeFactor": 0.72,
-      "layer": "both",
-      "blend": "normal",
-      "anchor": {
-        "x": 0.5,
-        "y": 0.72
-      }
+      "timeScale": 1,
+      "choreography": {
+        "kind": "strike28",
+        "gesture": "acoustic"
+      },
+      "flight": {
+        "releaseMs": 266,
+        "recoverMs": 850,
+        "hitMode": "perTarget",
+        "targetMode": "column",
+        "support": false,
+        "row": "front",
+        "diagonal": false,
+        "targetCount": 2,
+        "colors": [
+          "#FF6B3D",
+          "#B88CFF"
+        ],
+        "subtitle": "按窑灵分火羽、雷羽",
+        "sound": "cast",
+        "tuning": {
+          "chargeMs": 266,
+          "travelMs": 584,
+          "recoveryMs": 420
+        }
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 266
+        },
+        {
+          "id": "hit-01",
+          "at": 740
+        },
+        {
+          "id": "recover-start",
+          "at": 850
+        },
+        {
+          "id": "recover-end",
+          "at": 1270
+        }
+      ]
     },
     {
       "name": "祁炊娘",
@@ -56,12 +81,10 @@
       "skillName": "双窑领唱",
       "variant": "fire",
       "defaultVariant": false,
-      "mode": "sheet",
+      "mode": "choreography",
       "slug": "xs042-skill-fire",
-      "file": "assets/fx/sequence-v2/skill-batch02.png",
-      "columns": 6,
-      "rows": 4,
-      "frames": 24,
+      "file": "assets/fx/custom/strike28.webp",
+      "frames": 77,
       "mood": "fury",
       "subPalette": "b02_xs042_twin_kiln",
       "palette": {
@@ -70,32 +93,59 @@
         "tone": "#2B1829",
         "vignette": "#5E2942"
       },
-      "env": {
-        "theme": "thunder_storm",
-        "tone": "#2B1829",
-        "vignette": "#5E2942",
-        "rim": "#FF9875",
-        "accent": "#B88CFF",
-        "intensity": 0.85,
-        "motes": 24,
-        "groundPool": true,
-        "shatterOnUlt": false,
-        "hitStopOnUlt": false
-      },
-      "baseDuration": 3400,
+      "baseDuration": 1270,
       "hitTimes": [
-        1600,
-        2200
+        740
       ],
       "playbackRate": 1,
-      "scope": "targets",
-      "sizeFactor": 0.72,
-      "layer": "both",
-      "blend": "normal",
-      "anchor": {
-        "x": 0.5,
-        "y": 0.72
-      }
+      "timeScale": 1,
+      "choreography": {
+        "kind": "strike28",
+        "gesture": "acoustic"
+      },
+      "flight": {
+        "releaseMs": 266,
+        "recoverMs": 850,
+        "hitMode": "perTarget",
+        "targetMode": "column",
+        "support": false,
+        "row": "front",
+        "diagonal": false,
+        "targetCount": 2,
+        "colors": [
+          "#FF6B3D",
+          "#B88CFF"
+        ],
+        "subtitle": "按窑灵分火羽、雷羽",
+        "sound": "cast",
+        "tuning": {
+          "chargeMs": 266,
+          "travelMs": 584,
+          "recoveryMs": 420
+        }
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 266
+        },
+        {
+          "id": "hit-01",
+          "at": 740
+        },
+        {
+          "id": "recover-start",
+          "at": 850
+        },
+        {
+          "id": "recover-end",
+          "at": 1270
+        }
+      ]
     },
     {
       "name": "祁炊娘",
@@ -103,12 +153,10 @@
       "skillName": "双窑领唱",
       "variant": "thunder",
       "defaultVariant": false,
-      "mode": "sheet",
+      "mode": "choreography",
       "slug": "xs042-skill-thunder",
-      "file": "assets/fx/sequence-v2/skill-batch02.png",
-      "columns": 6,
-      "rows": 4,
-      "frames": 24,
+      "file": "assets/fx/custom/strike28.webp",
+      "frames": 77,
       "mood": "fury",
       "subPalette": "b02_xs042_twin_kiln",
       "palette": {
@@ -117,32 +165,59 @@
         "tone": "#2B1829",
         "vignette": "#5E2942"
       },
-      "env": {
-        "theme": "thunder_storm",
-        "tone": "#2B1829",
-        "vignette": "#5E2942",
-        "rim": "#FF9875",
-        "accent": "#B88CFF",
-        "intensity": 0.85,
-        "motes": 24,
-        "groundPool": true,
-        "shatterOnUlt": false,
-        "hitStopOnUlt": false
-      },
-      "baseDuration": 3400,
+      "baseDuration": 1270,
       "hitTimes": [
-        1600,
-        2200
+        740
       ],
       "playbackRate": 1,
-      "scope": "targets",
-      "sizeFactor": 0.72,
-      "layer": "both",
-      "blend": "normal",
-      "anchor": {
-        "x": 0.5,
-        "y": 0.72
-      }
+      "timeScale": 1,
+      "choreography": {
+        "kind": "strike28",
+        "gesture": "acoustic"
+      },
+      "flight": {
+        "releaseMs": 266,
+        "recoverMs": 850,
+        "hitMode": "perTarget",
+        "targetMode": "column",
+        "support": false,
+        "row": "front",
+        "diagonal": false,
+        "targetCount": 2,
+        "colors": [
+          "#FF6B3D",
+          "#B88CFF"
+        ],
+        "subtitle": "按窑灵分火羽、雷羽",
+        "sound": "cast",
+        "tuning": {
+          "chargeMs": 266,
+          "travelMs": 584,
+          "recoveryMs": 420
+        }
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 266
+        },
+        {
+          "id": "hit-01",
+          "at": 740
+        },
+        {
+          "id": "recover-start",
+          "at": 850
+        },
+        {
+          "id": "recover-end",
+          "at": 1270
+        }
+      ]
     },
     {
       "name": "祁炊娘",
@@ -150,12 +225,10 @@
       "skillName": "借排远雷",
       "variant": "plain",
       "defaultVariant": true,
-      "mode": "sheet",
+      "mode": "choreography",
       "slug": "xs042-ult-plain",
-      "file": "assets/fx/sequence-v2/xs042-skill-2-batch02.png",
-      "columns": 8,
-      "rows": 8,
-      "frames": 64,
+      "file": "assets/fx/custom/strike28.webp",
+      "frames": 152,
       "mood": "rage",
       "subPalette": "b02_xs042_twin_kiln",
       "palette": {
@@ -164,33 +237,69 @@
         "tone": "#2B1829",
         "vignette": "#5E2942"
       },
-      "env": {
-        "theme": "thunder_storm",
-        "tone": "#2B1829",
-        "vignette": "#5E2942",
-        "rim": "#FF9875",
-        "accent": "#B88CFF",
-        "intensity": 1.12,
-        "motes": 38,
-        "groundPool": true,
-        "shatterOnUlt": true,
-        "hitStopOnUlt": true
-      },
-      "baseDuration": 3800,
+      "baseDuration": 2520,
       "hitTimes": [
-        1400,
-        2050,
-        2800
+        970,
+        1410,
+        1890
       ],
       "playbackRate": 1,
-      "scope": "shared",
-      "sizeFactor": 0.56,
-      "layer": "both",
-      "blend": "normal",
-      "anchor": {
-        "x": 0.5,
-        "y": 0.72
-      }
+      "timeScale": 1,
+      "choreography": {
+        "kind": "strike28",
+        "gesture": "acoustic"
+      },
+      "flight": {
+        "releaseMs": 407,
+        "recoverMs": 2000,
+        "hitMode": "perTarget",
+        "targetMode": "column",
+        "support": false,
+        "row": "front",
+        "diagonal": false,
+        "targetCount": 2,
+        "colors": [
+          "#FF6B3D",
+          "#B88CFF"
+        ],
+        "subtitle": "斩勺、火羽、雷鸟三段合击",
+        "sound": "cast",
+        "tuning": {
+          "chargeMs": 407,
+          "travelMs": 1593,
+          "recoveryMs": 520
+        }
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 407
+        },
+        {
+          "id": "hit-01",
+          "at": 970
+        },
+        {
+          "id": "hit-02",
+          "at": 1410
+        },
+        {
+          "id": "hit-03",
+          "at": 1890
+        },
+        {
+          "id": "recover-start",
+          "at": 2000
+        },
+        {
+          "id": "recover-end",
+          "at": 2520
+        }
+      ]
     },
     {
       "name": "祁炊娘",
@@ -198,12 +307,10 @@
       "skillName": "借排远雷",
       "variant": "slash",
       "defaultVariant": false,
-      "mode": "sheet",
+      "mode": "choreography",
       "slug": "xs042-ult-slash",
-      "file": "assets/fx/sequence-v2/xs042-skill-2-batch02.png",
-      "columns": 8,
-      "rows": 8,
-      "frames": 64,
+      "file": "assets/fx/custom/strike28.webp",
+      "frames": 152,
       "mood": "rage",
       "subPalette": "b02_xs042_twin_kiln",
       "palette": {
@@ -212,33 +319,69 @@
         "tone": "#2B1829",
         "vignette": "#5E2942"
       },
-      "env": {
-        "theme": "thunder_storm",
-        "tone": "#2B1829",
-        "vignette": "#5E2942",
-        "rim": "#FF9875",
-        "accent": "#B88CFF",
-        "intensity": 1.12,
-        "motes": 38,
-        "groundPool": true,
-        "shatterOnUlt": true,
-        "hitStopOnUlt": true
-      },
-      "baseDuration": 3800,
+      "baseDuration": 2520,
       "hitTimes": [
-        1400,
-        2050,
-        2800
+        970,
+        1410,
+        1890
       ],
       "playbackRate": 1,
-      "scope": "shared",
-      "sizeFactor": 0.56,
-      "layer": "both",
-      "blend": "normal",
-      "anchor": {
-        "x": 0.5,
-        "y": 0.72
-      }
+      "timeScale": 1,
+      "choreography": {
+        "kind": "strike28",
+        "gesture": "acoustic"
+      },
+      "flight": {
+        "releaseMs": 407,
+        "recoverMs": 2000,
+        "hitMode": "perTarget",
+        "targetMode": "column",
+        "support": false,
+        "row": "front",
+        "diagonal": false,
+        "targetCount": 2,
+        "colors": [
+          "#FF6B3D",
+          "#B88CFF"
+        ],
+        "subtitle": "斩勺、火羽、雷鸟三段合击",
+        "sound": "cast",
+        "tuning": {
+          "chargeMs": 407,
+          "travelMs": 1593,
+          "recoveryMs": 520
+        }
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 407
+        },
+        {
+          "id": "hit-01",
+          "at": 970
+        },
+        {
+          "id": "hit-02",
+          "at": 1410
+        },
+        {
+          "id": "hit-03",
+          "at": 1890
+        },
+        {
+          "id": "recover-start",
+          "at": 2000
+        },
+        {
+          "id": "recover-end",
+          "at": 2520
+        }
+      ]
     },
     {
       "name": "祁炊娘",
@@ -246,12 +389,10 @@
       "skillName": "借排远雷",
       "variant": "fire",
       "defaultVariant": false,
-      "mode": "sheet",
+      "mode": "choreography",
       "slug": "xs042-ult-fire",
-      "file": "assets/fx/sequence-v2/xs042-skill-2-batch02.png",
-      "columns": 8,
-      "rows": 8,
-      "frames": 64,
+      "file": "assets/fx/custom/strike28.webp",
+      "frames": 152,
       "mood": "rage",
       "subPalette": "b02_xs042_twin_kiln",
       "palette": {
@@ -260,33 +401,69 @@
         "tone": "#2B1829",
         "vignette": "#5E2942"
       },
-      "env": {
-        "theme": "thunder_storm",
-        "tone": "#2B1829",
-        "vignette": "#5E2942",
-        "rim": "#FF9875",
-        "accent": "#B88CFF",
-        "intensity": 1.12,
-        "motes": 38,
-        "groundPool": true,
-        "shatterOnUlt": true,
-        "hitStopOnUlt": true
-      },
-      "baseDuration": 3800,
+      "baseDuration": 2520,
       "hitTimes": [
-        1400,
-        2050,
-        2800
+        970,
+        1410,
+        1890
       ],
       "playbackRate": 1,
-      "scope": "shared",
-      "sizeFactor": 0.56,
-      "layer": "both",
-      "blend": "normal",
-      "anchor": {
-        "x": 0.5,
-        "y": 0.72
-      }
+      "timeScale": 1,
+      "choreography": {
+        "kind": "strike28",
+        "gesture": "acoustic"
+      },
+      "flight": {
+        "releaseMs": 407,
+        "recoverMs": 2000,
+        "hitMode": "perTarget",
+        "targetMode": "column",
+        "support": false,
+        "row": "front",
+        "diagonal": false,
+        "targetCount": 2,
+        "colors": [
+          "#FF6B3D",
+          "#B88CFF"
+        ],
+        "subtitle": "斩勺、火羽、雷鸟三段合击",
+        "sound": "cast",
+        "tuning": {
+          "chargeMs": 407,
+          "travelMs": 1593,
+          "recoveryMs": 520
+        }
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 407
+        },
+        {
+          "id": "hit-01",
+          "at": 970
+        },
+        {
+          "id": "hit-02",
+          "at": 1410
+        },
+        {
+          "id": "hit-03",
+          "at": 1890
+        },
+        {
+          "id": "recover-start",
+          "at": 2000
+        },
+        {
+          "id": "recover-end",
+          "at": 2520
+        }
+      ]
     },
     {
       "name": "祁炊娘",
@@ -294,12 +471,10 @@
       "skillName": "借排远雷",
       "variant": "thunder",
       "defaultVariant": false,
-      "mode": "sheet",
+      "mode": "choreography",
       "slug": "xs042-ult-thunder",
-      "file": "assets/fx/sequence-v2/xs042-skill-2-batch02.png",
-      "columns": 8,
-      "rows": 8,
-      "frames": 64,
+      "file": "assets/fx/custom/strike28.webp",
+      "frames": 152,
       "mood": "rage",
       "subPalette": "b02_xs042_twin_kiln",
       "palette": {
@@ -308,33 +483,69 @@
         "tone": "#2B1829",
         "vignette": "#5E2942"
       },
-      "env": {
-        "theme": "thunder_storm",
-        "tone": "#2B1829",
-        "vignette": "#5E2942",
-        "rim": "#FF9875",
-        "accent": "#B88CFF",
-        "intensity": 1.12,
-        "motes": 38,
-        "groundPool": true,
-        "shatterOnUlt": true,
-        "hitStopOnUlt": true
-      },
-      "baseDuration": 3800,
+      "baseDuration": 2520,
       "hitTimes": [
-        1400,
-        2050,
-        2800
+        970,
+        1410,
+        1890
       ],
       "playbackRate": 1,
-      "scope": "shared",
-      "sizeFactor": 0.56,
-      "layer": "both",
-      "blend": "normal",
-      "anchor": {
-        "x": 0.5,
-        "y": 0.72
-      }
+      "timeScale": 1,
+      "choreography": {
+        "kind": "strike28",
+        "gesture": "acoustic"
+      },
+      "flight": {
+        "releaseMs": 407,
+        "recoverMs": 2000,
+        "hitMode": "perTarget",
+        "targetMode": "column",
+        "support": false,
+        "row": "front",
+        "diagonal": false,
+        "targetCount": 2,
+        "colors": [
+          "#FF6B3D",
+          "#B88CFF"
+        ],
+        "subtitle": "斩勺、火羽、雷鸟三段合击",
+        "sound": "cast",
+        "tuning": {
+          "chargeMs": 407,
+          "travelMs": 1593,
+          "recoveryMs": 520
+        }
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 407
+        },
+        {
+          "id": "hit-01",
+          "at": 970
+        },
+        {
+          "id": "hit-02",
+          "at": 1410
+        },
+        {
+          "id": "hit-03",
+          "at": 1890
+        },
+        {
+          "id": "recover-start",
+          "at": 2000
+        },
+        {
+          "id": "recover-end",
+          "at": 2520
+        }
+      ]
     },
     {
       "name": "祁炊娘",
@@ -342,12 +553,10 @@
       "skillName": "借排远雷",
       "variant": "default",
       "defaultVariant": false,
-      "mode": "sheet",
+      "mode": "choreography",
       "slug": "xs042-ult-default",
-      "file": "assets/fx/sequence-v2/xs042-skill-2-batch02.png",
-      "columns": 8,
-      "rows": 8,
-      "frames": 64,
+      "file": "assets/fx/custom/strike28.webp",
+      "frames": 152,
       "mood": "rage",
       "subPalette": "b02_xs042_twin_kiln",
       "palette": {
@@ -356,33 +565,69 @@
         "tone": "#2B1829",
         "vignette": "#5E2942"
       },
-      "env": {
-        "theme": "thunder_storm",
-        "tone": "#2B1829",
-        "vignette": "#5E2942",
-        "rim": "#FF9875",
-        "accent": "#B88CFF",
-        "intensity": 1.12,
-        "motes": 38,
-        "groundPool": true,
-        "shatterOnUlt": true,
-        "hitStopOnUlt": true
-      },
-      "baseDuration": 3800,
+      "baseDuration": 2520,
       "hitTimes": [
-        1400,
-        2050,
-        2800
+        970,
+        1410,
+        1890
       ],
       "playbackRate": 1,
-      "scope": "shared",
-      "sizeFactor": 0.56,
-      "layer": "both",
-      "blend": "normal",
-      "anchor": {
-        "x": 0.5,
-        "y": 0.72
-      }
+      "timeScale": 1,
+      "choreography": {
+        "kind": "strike28",
+        "gesture": "acoustic"
+      },
+      "flight": {
+        "releaseMs": 407,
+        "recoverMs": 2000,
+        "hitMode": "perTarget",
+        "targetMode": "column",
+        "support": false,
+        "row": "front",
+        "diagonal": false,
+        "targetCount": 2,
+        "colors": [
+          "#FF6B3D",
+          "#B88CFF"
+        ],
+        "subtitle": "斩勺、火羽、雷鸟三段合击",
+        "sound": "cast",
+        "tuning": {
+          "chargeMs": 407,
+          "travelMs": 1593,
+          "recoveryMs": 520
+        }
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 407
+        },
+        {
+          "id": "hit-01",
+          "at": 970
+        },
+        {
+          "id": "hit-02",
+          "at": 1410
+        },
+        {
+          "id": "hit-03",
+          "at": 1890
+        },
+        {
+          "id": "recover-start",
+          "at": 2000
+        },
+        {
+          "id": "recover-end",
+          "at": 2520
+        }
+      ]
     }
   ]
 }

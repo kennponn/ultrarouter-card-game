@@ -8,8 +8,205 @@
       "skillName": "寒弓刃",
       "variant": "default",
       "defaultVariant": true,
+      "mode": "choreography",
+      "slug": "xs036-skill-recon02",
+      "file": "assets/fx/custom/recon02-subject.png",
+      "columns": 1,
+      "rows": 1,
+      "frames": 24,
+      "mood": "fury",
+      "subPalette": "r5_ice_glass_bow",
+      "palette": {
+        "primary": "#78B9F0",
+        "accent": "#E8F7FF",
+        "tone": "#16243B",
+        "vignette": "#2A4670"
+      },
+      "env": {
+        "theme": "frost_mirror",
+        "tone": "#16243B",
+        "vignette": "#2A4670",
+        "rim": "#A8D4FF",
+        "accent": "#E8F7FF",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 1410,
+      "hitTimes": [
+        600
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      },
+      "reconstructionBatch": "xs-fx-batch01-recon02",
+      "sourceFrames": [
+        "assets/fx/custom/recon02-subject.png",
+        "assets/fx/custom/recon03-detail.png",
+        "assets/fx/custom/recon04-materials.webp",
+        "assets/fx/custom/recon04-ready.webp",
+        "assets/fx/custom/recon04-strike.webp"
+      ],
+      "legacyFile": "assets/fx/sequence-v2/skill-batch08.png",
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 260
+        },
+        {
+          "id": "hit-01",
+          "at": 600
+        },
+        {
+          "id": "recover-end",
+          "at": 1410
+        }
+      ],
+      "choreography": {
+        "revision": 3,
+        "kind": "arrows",
+        "design": "松弦后三矢分束，箭尖沿切线穿出",
+        "support": false,
+        "detailFile": "assets/fx/custom/recon03-detail.png",
+        "materialFile": "assets/fx/custom/recon04-materials.webp",
+        "poses": {
+          "ready": "assets/fx/custom/recon04-ready.webp",
+          "strike": "assets/fx/custom/recon04-strike.webp"
+        }
+      },
+      "flight": {
+        "releaseMs": 260,
+        "sound": "arrow",
+        "recoverMs": 860,
+        "hitMode": "perTarget",
+        "targetMode": "column",
+        "support": false,
+        "colors": [
+          "#78B9F0",
+          "#E8F7FF"
+        ]
+      },
+      "castFile": "assets/fx/custom/recon02-subject.png"
+    },
+    {
+      "name": "房晚墨",
+      "skillKey": "xs036-skill-2",
+      "skillName": "玻璃走息",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "choreography",
+      "slug": "xs036-xs036-skill-2-recon02",
+      "file": "assets/fx/custom/recon02-ultimate.png",
+      "columns": 1,
+      "rows": 1,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "r5_ice_glass_bow",
+      "palette": {
+        "primary": "#78B9F0",
+        "accent": "#E8F7FF",
+        "tone": "#16243B",
+        "vignette": "#2A4670"
+      },
+      "env": {
+        "theme": "frost_mirror",
+        "tone": "#16243B",
+        "vignette": "#2A4670",
+        "rim": "#A8D4FF",
+        "accent": "#E8F7FF",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 1860,
+      "hitTimes": [
+        900
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.58,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      },
+      "reconstructionBatch": "xs-fx-batch01-recon02",
+      "sourceFrames": [
+        "assets/fx/custom/recon02-subject.png",
+        "assets/fx/custom/recon02-ultimate.png",
+        "assets/fx/custom/recon03-detail.png",
+        "assets/fx/custom/recon04-materials.webp",
+        "assets/fx/custom/recon04-ready.webp",
+        "assets/fx/custom/recon04-strike.webp"
+      ],
+      "legacyFile": "assets/fx/sequence-v2/xs036-skill-2-batch08.png",
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 300
+        },
+        {
+          "id": "hit-01",
+          "at": 900
+        },
+        {
+          "id": "recover-end",
+          "at": 1860
+        }
+      ],
+      "choreography": {
+        "revision": 3,
+        "kind": "arrows",
+        "design": "脚下起晶脊，齐射按原切线减速穿胸，飞霜碎晶分层剥落",
+        "support": false,
+        "detailFile": "assets/fx/custom/recon03-detail.png",
+        "materialFile": "assets/fx/custom/recon04-materials.webp",
+        "poses": {
+          "ready": "assets/fx/custom/recon04-ready.webp",
+          "strike": "assets/fx/custom/recon04-strike.webp"
+        }
+      },
+      "flight": {
+        "releaseMs": 300,
+        "sound": "arrow",
+        "recoverMs": 1160,
+        "hitMode": "perTarget",
+        "targetMode": "allEnemies",
+        "support": false,
+        "colors": [
+          "#78B9F0",
+          "#E8F7FF"
+        ]
+      },
+      "castFile": "assets/fx/custom/recon02-subject.png"
+    },
+    {
+      "name": "房晚墨",
+      "skillKey": "skill",
+      "skillName": "寒弓刃",
+      "variant": "legacy-default",
+      "defaultVariant": false,
       "mode": "sheet",
-      "slug": "xs036-skill-default",
+      "slug": "xs036-skill-default-legacy",
       "file": "assets/fx/sequence-v2/skill-batch08.png",
       "columns": 6,
       "rows": 4,
@@ -46,16 +243,17 @@
       "anchor": {
         "x": 0.5,
         "y": 0.72
-      }
+      },
+      "reconstructionBatch": "legacy"
     },
     {
       "name": "房晚墨",
       "skillKey": "xs036-skill-2",
       "skillName": "玻璃走息",
-      "variant": "default",
-      "defaultVariant": true,
+      "variant": "legacy-default",
+      "defaultVariant": false,
       "mode": "sheet",
-      "slug": "xs036-ult-default",
+      "slug": "xs036-ult-default-legacy",
       "file": "assets/fx/sequence-v2/xs036-skill-2-batch08.png",
       "columns": 8,
       "rows": 8,
@@ -92,7 +290,154 @@
       "anchor": {
         "x": 0.5,
         "y": 0.72
-      }
+      },
+      "reconstructionBatch": "legacy"
+    },
+    {
+      "name": "房晚墨",
+      "skillKey": "skill",
+      "skillName": "寒弓刃",
+      "variant": "recon01-replay",
+      "defaultVariant": false,
+      "mode": "sheet",
+      "slug": "xs036-skill-default-recon01-replay",
+      "file": "assets/fx/sequence-v2/skill-recon01.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "fury",
+      "subPalette": "r5_ice_glass_bow",
+      "palette": {
+        "primary": "#78B9F0",
+        "accent": "#E8F7FF",
+        "tone": "#16243B",
+        "vignette": "#2A4670"
+      },
+      "env": {
+        "theme": "frost_mirror",
+        "tone": "#16243B",
+        "vignette": "#2A4670",
+        "rim": "#A8D4FF",
+        "accent": "#E8F7FF",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2690,
+      "hitTimes": [
+        1220
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "back",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      },
+      "reconstructionBatch": "xs-fx-batch01",
+      "sourceFrames": [
+        "assets/fx/custom/skill-recon01-cast.png",
+        "assets/fx/custom/skill-recon01-impact.png"
+      ],
+      "previewGif": "assets/fx/custom/skill-recon01.gif",
+      "legacyFile": "assets/fx/sequence-v2/skill-batch08.png",
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 880
+        },
+        {
+          "id": "hit-01",
+          "at": 1220
+        },
+        {
+          "id": "recover-end",
+          "at": 2690
+        }
+      ]
+    },
+    {
+      "name": "房晚墨",
+      "skillKey": "xs036-skill-2",
+      "skillName": "玻璃走息",
+      "variant": "recon01-replay",
+      "defaultVariant": false,
+      "mode": "sheet",
+      "slug": "xs036-xs036-skill-2-default-recon01-replay",
+      "file": "assets/fx/sequence-v2/xs036-skill-2-recon01.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "r5_ice_glass_bow",
+      "palette": {
+        "primary": "#78B9F0",
+        "accent": "#E8F7FF",
+        "tone": "#16243B",
+        "vignette": "#2A4670"
+      },
+      "env": {
+        "theme": "frost_mirror",
+        "tone": "#16243B",
+        "vignette": "#2A4670",
+        "rim": "#A8D4FF",
+        "accent": "#E8F7FF",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3700,
+      "hitTimes": [
+        1800
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.58,
+      "layer": "back",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      },
+      "reconstructionBatch": "xs-fx-batch01",
+      "sourceFrames": [
+        "assets/fx/custom/ult-recon01-cast.png",
+        "assets/fx/custom/ult-recon01-impact.png"
+      ],
+      "previewGif": "assets/fx/custom/xs036-skill-2-recon01.gif",
+      "legacyFile": "assets/fx/sequence-v2/xs036-skill-2-batch08.png",
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 1200
+        },
+        {
+          "id": "hit-01",
+          "at": 1800
+        },
+        {
+          "id": "recover-end",
+          "at": 4800
+        }
+      ]
     }
-  ]
+  ],
+  "reconstructionBatch": "xs-fx-batch01-recon02",
+  "selectedAt": "2026-12-23",
+  "status": "review",
+  "legacyEntries": 2
 }

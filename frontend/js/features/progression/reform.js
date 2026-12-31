@@ -302,7 +302,7 @@ function openArtifactRankPicker() {
   const ctx=artifactRankContext();if(!ctx)return;
   if(activeArtifactRankPicker())return;
   closeArtifactRankPicker();
-  const {view,item,count,target}=ctx,pane=[...document.querySelectorAll('[data-rank-target]')].find(node=>node.dataset.rankTarget===target);
+  const {view,item,count,target}=ctx,pane=[...document.querySelectorAll('[data-rank-target]')].reverse().find(node=>node.dataset.rankTarget===target);
   if(!pane)return;
   const candidates=artifactRankCandidates(view.tab,item),chosen=artifactRankDraft(view.tab,item,count),dialog=document.createElement('dialog');
   Object.assign(dialog.dataset,{rankPicker:view.id,epoch:String(Store.sessionEpoch),tab:view.tab,slot:String(view.slot),target});
@@ -354,7 +354,7 @@ function refreshArtifactRankSlot() {
   for(const button of document.querySelectorAll('[data-workshop-action$="_rank"],[data-gem-rank],[data-chip-rank],[data-curio-rank]'))button.disabled=!ready;
 }
 function confirmArtifactMaterials(materials,verb) {
-  return window.confirm(`确认${verb}？\n${Object.entries(materials).map(([key,n])=>`${artifactMaterialName(key)} ×${n}`).join('\n')}\n升阶材料的培养不继承；升级吞噬获得基础经验和已投入经验的7%（向下取整），阶位不转为经验。`);
+  return window.workshopConfirm(`确认${verb}？\n${Object.entries(materials).map(([key,n])=>`${artifactMaterialName(key)} ×${n}`).join('\n')}\n升阶材料的培养不继承；升级吞噬获得基础经验和已投入经验的7%（向下取整），阶位不转为经验。`);
 }
 function powerDetailsPanel(id) {
   const rating=SAVE.card_power?.[id];if(!rating)return "";
@@ -380,9 +380,23 @@ function refreshArtifactFeedButtons() {
   }
 }
 
-const modeSquadUI={selection:{},busy:false,touch:null};
-function usesActiveSquad(mode) { return ['arena','tower','cultivation'].includes(mode); }
+const modeSquadUI = {
+  selection:{}, epoch:null, mutation:null,
+  get busy() { return !!this.mutation && this.mutation.epoch === Store.sessionEpoch; }
+};
+const dedicatedSquadModes = new Set(['adventure','voyage','expedition','weekly_boss','world_boss','arena','tower']);
+function modeSquadEditable(mode) {
+  return Store.ready() && !modeSquadUI.busy && !Store.mutationBusy &&
+    (dedicatedSquadModes.has(mode) || usesActiveSquad(mode)) &&
+    !(mode === 'tower' && SAVE.tower?.locked);
+}
+function usesActiveSquad(mode) { return mode === 'cultivation'; }
 function modeSquadIds(mode) {
+  if (modeSquadUI.epoch !== Store.sessionEpoch) {
+    modeSquadUI.epoch = Store.sessionEpoch;
+    modeSquadUI.selection = {};
+  }
+  if (mode === 'tower' && SAVE.tower?.locked) return SAVE.tower.locked.squad || [];
   return usesActiveSquad(mode) ? SAVE.squad : SAVE.mode_squads?.[mode] || SAVE.squad || [];
 }
 function adventureMemberAlive(id) { return SAVE.daily?.adventure?.crew?.[id]?.hp !== 0; }
@@ -391,9 +405,13 @@ function rememberAdventureFormation(ids) {
   if (modeSquadUI.adventureOrigin?.key !== key) modeSquadUI.adventureOrigin = {key,ids:[...ids]};
 }
 function autofillAdventureFormation() {
-  const ids=modeSquadIds('adventure').filter(id=>SAVE.girls[id]?.star&&adventureMemberAlive(id));
+  if (!modeSquadEditable('adventure')) return;
+  const ids=[...new Set(modeSquadIds('adventure').filter(id=>SAVE.girls[id]?.star&&adventureMemberAlive(id)))];
   const reserves=GIRLS.filter(g=>SAVE.girls[g.id]?.star&&adventureMemberAlive(g.id)&&!ids.includes(g.id)).sort((a,b)=>powerOf(b.id)-powerOf(a.id));
-  return saveModeSquad('adventure',[...ids,...reserves.map(g=>g.id)].slice(0,6));
+  const next=[...ids,...reserves.map(g=>g.id)].slice(0,6);
+  if (!next.length) return toast('暂无存活伙伴，请返回海图查看剩余航程或补充新伙伴');
+  if (next.join() === modeSquadIds('adventure').join()) return toast('当前队伍已补齐可用伙伴');
+  return saveModeSquad('adventure',next);
 }
 function resetAdventureFormation() {
   const origin=modeSquadUI.adventureOrigin,key=`${Store.sessionEpoch}:${SAVE.daily?.date}:${SAVE.daily?.adventure?.round||0}`;
@@ -411,10 +429,21 @@ function modeCrewOrder(own, order) {
   return own.sort((a,b) => rank(b) - rank(a) || modeCrewPower(b.id) - modeCrewPower(a.id) || SAVE.girls[b.id].level - SAVE.girls[a.id].level);
 }
 
+function pickHomeSquadForMode(mode) {
+  if (!modeSquadEditable(mode) || !dedicatedSquadModes.has(mode)) return;
+  return chooseHomeSquad(ids => {
+    if (!modeSquadEditable(mode)) return;
+    if (mode === 'adventure' && ids.some(id => !adventureMemberAlive(id))) {
+      return toast('该队有本轮已退场的伙伴，请换一支队伍或手动补位');
+    }
+    if (SAVE.mode_squads?.[mode]?.join() === ids.join()) return toast('当前已是该阵容');
+    return saveModeSquad(mode, ids);
+  });
+}
 function recommendModeCrew(mode) {
-  if (modeSquadUI.busy || Store.mutationBusy) return;
+  if (!modeSquadEditable(mode)) return;
   const crew = modeCrewOrder(GIRLS.filter(g => SAVE.girls[g.id]?.star && (mode !== 'adventure' || adventureMemberAlive(g.id))),'power').slice(0,6);
-  if (!crew.length) return;
+  if (!crew.length) return toast(mode === 'adventure' ? '暂无存活伙伴，请返回海图查看剩余航程或补充新伙伴' : '暂无可用伙伴');
   crew.sort((a,b) => Number(b.role === 'tank') - Number(a.role === 'tank'));
   const ids = crew.map(g => g.id);
   if (ids.join() === modeSquadIds(mode).join()) return toast('已是推荐阵容');
@@ -423,6 +452,7 @@ function recommendModeCrew(mode) {
 }
 
 function pickModeCrew(mode,id) {
+  if (!modeSquadEditable(mode)) return;
   const ids = modeSquadIds(mode);
   if (!Number.isInteger(modeSquadUI.selection[mode])) {
     if (ids.includes(id)) return selectModeSquadSlot(mode,ids.indexOf(id));
@@ -460,88 +490,110 @@ function modeCrewHero(girl,slot,adventure) {
 }
 function modeCrewSlots(mode,preview = false) {
   const adventure = mode === 'adventure', ids = modeSquadIds(mode), selected = preview ? null : modeSquadUI.selection[mode];
-  const disabled = modeSquadUI.busy ? 'disabled' : '';
   return Array.from({length:6},(_,i) => {
     const girl = GIRLS_BY_ID.get(ids[i]);
-    return `<button type="button" draggable="${!!girl && !preview}" ${adventure ? `class="adv-slot" data-zone="${i<3?'front':'back'}"` : ''} data-mode-slot="${i}" aria-pressed="${selected === i}" ${disabled}
+    return `<button type="button" draggable="${!!girl && !preview}" ${adventure ? `class="adv-slot" data-zone="${i<3?'front':'back'}"` : ''} data-mode-slot="${i}" aria-pressed="${selected === i}"
       title="${i < 3 ? '前排' : '后排'} ${i%3+1} · ${esc(girl?.name || '空位')}" onclick="${preview ? `Expedition.open('formation','${mode}')` : `selectModeSquadSlot('${mode}',${i})`}">${modeCrewHero(girl,true,adventure)}</button>`;
   }).join('');
 }
 function modeSquadPanel(mode) {
   const adventure = mode === 'adventure';
   if (adventure) rememberAdventureFormation(modeSquadIds(mode));
-  const ids = modeSquadIds(mode), selected = modeSquadUI.selection[mode];
-  const disabled = modeSquadUI.busy ? 'disabled' : '';
+  const ids = modeSquadIds(mode);
   const owned = modeCrewOrder(GIRLS.filter(g => SAVE.girls[g.id]?.star),'rarity');
   const slots = modeCrewSlots(mode);
   const reserves = owned.map(g => `<button type="button" draggable="${!adventure || adventureMemberAlive(g.id)}" ${adventure && !adventureMemberAlive(g.id)?'disabled':''} data-mode-reserve="${g.id}" aria-pressed="${ids.includes(g.id)}" title="${esc(g.name)} · ${g.rarity}"
-    onclick="pickModeCrew('${mode}','${g.id}')" ${disabled}>${modeCrewHero(g,false,adventure)}</button>`).join('');
+    onclick="pickModeCrew('${mode}','${g.id}')">${modeCrewHero(g,false,adventure)}</button>`).join('');
   const filters = [...new Set(owned.map(g => g.elem))].map(elem => `<option value="${elem}">${esc(ELEM[elem]?.name || elem)}系</option>`).join('');
-  const power = ids.every(id => SAVE.card_power?.[id]) ? ids.reduce((sum,id) => sum + modeCrewPower(id),0) : null;
-  return `<section class="mode-formation sea-formation" data-mode-formation="${mode}">
-    ${adventure ? `<div class="crew-tools-extra"><button class="sea-btn ivory" onclick="autofillAdventureFormation()" ${disabled}>一键补位</button><button class="sea-btn ivory" onclick="resetAdventureFormation()" ${disabled}>还原编队</button></div>` : ''}
+
+  return `<section class="mode-formation sea-formation" data-mode-formation="${mode}" aria-busy="${modeSquadUI.busy}" ${modeSquadUI.busy || (mode === 'tower' && SAVE.tower?.locked) ? 'inert' : ''}>
+    ${adventure ? `<div class="crew-tools-extra"><button class="sea-btn ivory" onclick="autofillAdventureFormation()">一键补位</button><button class="sea-btn ivory" onclick="resetAdventureFormation()">还原编队</button></div>` : ''}
     <div class="mode-slots ${adventure?'adv-slots':''}">${slots}</div>
-    <div class="sea-paper crew-book"><div class="crew-tools">
+    <div class="sea-paper crew-book"><div class="crew-tools ${dedicatedSquadModes.has(mode) ? 'with-home-squad' : ''}">
+      ${dedicatedSquadModes.has(mode) ? `<button class="home-squad-btn" type="button" onclick="pickHomeSquadForMode('${mode}')">主页编队</button>` : ''}
       <select data-crew-element aria-label="筛选元素" onchange="filterModeCrew(this)"><option value="">筛选 ▾</option>${filters}</select>
       <input type="search" placeholder="搜索伙伴…" aria-label="搜索伙伴" oninput="filterModeCrew(this)">
       <select data-crew-order aria-label="排序方式" onchange="filterModeCrew(this)"><option value="rarity">品质 ▾</option><option value="level">等级</option><option value="power">战力</option></select>
     </div><div class="mode-reserves${adventure ? ' adv-bench' : ''}" data-formation-bench="mode">${reserves}<p ${owned.length ? 'hidden' : ''}>没有符合条件的伙伴</p></div></div>
-    <div class="crew-summary"><button type="button" class="sea-btn ivory" onclick="recommendModeCrew('${mode}')" ${disabled}><i class="sea-icon si-helm"></i>推荐阵容</button>
-      <span>已上阵 <b>${ids.length}/6</b><i class="sea-icon si-blades"></i>队伍战力 <b>${power ?? '—'}</b></span></div>
-    ${modeSquadUI.busy ? '<div class="crew-note" role="status">正在保存编队…</div>' : ids[selected] && ids.length>1 ? `<button class="crew-note" type="button" onclick="setModeSquadCard('${mode}','')">${esc(GIRLS_BY_ID.get(ids[selected])?.name)} · 下阵</button>` : ''}
+    <div class="crew-summary"><button type="button" class="sea-btn ivory" onclick="recommendModeCrew('${mode}')"><i class="sea-icon si-helm"></i>推荐阵容</button>
+      <span>${modeCrewSummary(ids)}</span></div>
+    ${modeCrewNote(mode, ids)}
   </section>`;
 }
 
-function repaintModeSquad(mode) {
-  document.querySelectorAll(`[data-mode-formation="${mode}"]`).forEach(el => {
-    const list = el.querySelector('.crew-book .mode-reserves');
-    const scroll = list?.scrollTop;
-    const controls = [...el.querySelectorAll('.crew-tools :is(select,input)')];
-    const next = document.createElement('template');
-    next.innerHTML = modeSquadPanel(mode);
-    const root = next.content.firstElementChild;
-    el.replaceWith(root);
-    window.UI?.enhanceContainer?.(root);
-    if (list) {
-      root.querySelectorAll('.crew-tools :is(select,input)').forEach((node,i) => node.value = controls[i].value);
-      filterModeCrew(root);
-      root.querySelector('.mode-reserves').scrollTop = scroll;
+function modeCrewSummary(ids) {
+  const power = ids.every(id => SAVE.card_power?.[id]) ? ids.reduce((sum,id) => sum + modeCrewPower(id),0) : null;
+  return `已上阵 <b>${ids.length}/6</b><i class="sea-icon si-blades"></i>队伍战力 <b>${power ?? '—'}</b>`;
+}
+function modeCrewNote(mode, ids) {
+  if (modeSquadUI.busy) return '<div class="crew-note" role="status">正在保存编队…</div>';
+  const girl = GIRLS_BY_ID.get(ids[modeSquadUI.selection[mode]]);
+  return girl && ids.length > 1 ? `<button class="crew-note" type="button" onclick="setModeSquadCard('${mode}','')">${esc(girl.name)} · 下阵</button>` : '';
+}
+
+// Keep the book, search, focus and scroll position intact throughout a mutation.
+function repaintModeSquad(mode, saved = false) {
+  const ids = modeSquadIds(mode), selected = modeSquadUI.selection[mode];
+  document.querySelectorAll(`[data-mode-formation="${mode}"]`).forEach(root => {
+    root.setAttribute('aria-busy', String(modeSquadUI.busy));
+    root.inert = modeSquadUI.busy || (mode === 'tower' && !!SAVE.tower?.locked);
+    if (saved) {
+      const slots = root.querySelector('.mode-slots');
+      slots.innerHTML = modeCrewSlots(mode);
+      window.UI?.enhanceContainer?.(slots);
+      root.querySelector('.crew-summary > span').innerHTML = modeCrewSummary(ids);
+      root.querySelectorAll('[data-mode-reserve]').forEach(button => {
+        const next = String(ids.includes(button.dataset.modeReserve));
+        if (button.getAttribute('aria-pressed') !== next) button.setAttribute('aria-pressed', next);
+      });
+    } else {
+      root.querySelectorAll('[data-mode-slot]').forEach(button => {
+        button.setAttribute('aria-pressed', String(Number(button.dataset.modeSlot) === selected));
+      });
     }
+    root.querySelector('.crew-note')?.remove();
+    root.insertAdjacentHTML('beforeend',modeCrewNote(mode,ids));
   });
 }
 function selectModeSquadSlot(mode,i) {
-  if(modeSquadUI.busy||!Number.isInteger(i)||i<0||i>=6)return;
-  const previous=modeSquadUI.selection[mode];
-  if(Number.isInteger(previous) && previous!==i) { delete modeSquadUI.selection[mode];return swapModeSquad(mode,previous,i); }
-  modeSquadUI.selection[mode]=previous===i ? undefined : i;repaintModeSquad(mode);
-}
-function finishModeTouch(event,mode) {
-  const start=modeSquadUI.touch;modeSquadUI.touch=null;
-  if(event.pointerType!=="touch" || !start || Math.hypot(event.clientX-start.x,event.clientY-start.y)<12)return;
-  const end=document.elementFromPoint(event.clientX,event.clientY)?.closest('[data-mode-slot]');
-  if(end?.closest('[data-mode-formation]')?.dataset.modeFormation===mode) { event.preventDefault();swapModeSquad(mode,start.slot,Number(end.dataset.modeSlot)); }
+  if (!modeSquadEditable(mode) || !Number.isInteger(i) || i < 0 || i >= 6) return;
+  const ids = modeSquadIds(mode), previous = modeSquadUI.selection[mode];
+  if (Number.isInteger(previous) && previous !== i && (ids[previous] || ids[i])) {
+    return ids[previous] ? swapModeSquad(mode,previous,i) : swapModeSquad(mode,i,previous);
+  }
+  modeSquadUI.selection[mode] = previous === i ? undefined : i;
+  repaintModeSquad(mode);
 }
 async function saveModeSquad(mode,ids) {
-  if(!Store.ready() || modeSquadUI.busy || !ids.length || ids.length>6 || ids.some(id=>!SAVE.girls[id]?.star) || new Set(ids).size!==ids.length || ids.join(",")===modeSquadIds(mode).join(","))return;
+  if (!modeSquadEditable(mode)) return;
+  if (!ids.length || ids.length>6) return toast('请安排 1 至 6 名出战伙伴');
+  if (ids.some(id=>!SAVE.girls[id]?.star)) return toast('请换下已离队的伙伴');
+  if (new Set(ids).size!==ids.length) return toast('伙伴不能重复上阵，请选择其他伙伴');
+  if ((usesActiveSquad(mode) || SAVE.mode_squads?.[mode]) && ids.join()===modeSquadIds(mode).join()) return;
   const launch = mode === 'voyage' ? document.querySelector('.stage-launch [data-mode-formation="voyage"]')?.closest('.stage-launch') : null;
-  const epoch=Store.sessionEpoch;modeSquadUI.busy=true;repaintModeSquad(mode);
+  const epoch = Store.sessionEpoch, mutation = modeSquadUI.mutation = {epoch};
+  repaintModeSquad(mode);
   if (launch) updateStageRunLimits();
   let saved = false;
   try {
-    // Tower locks the active squad at launch. Ladder also uses this squad.
+    // Explicitly applying the current home squad also creates a separate copy.
     const result = usesActiveSquad(mode) ? await persistSquad(ids,epoch) : await Store.mutate('mode_squad',{choice:mode,squad:ids});
-    saved = !!result && epoch === Store.sessionEpoch;
+    saved = !!result && epoch === Store.sessionEpoch && Store.ready();
+    if (saved) delete modeSquadUI.selection[mode];
     if (saved && mode === 'cultivation' && document.body.dataset.page === 'page-cultivation') paintWorkshop();
     if (saved && mode === 'tower' && document.body.dataset.page === 'page-tower') refreshTowerDeck();
     if (saved && mode === 'arena' && document.body.dataset.page === 'page-arena') {
       paintLadderSummary();
-      updateLadderChallengeControls();
+      if (arenaTab === 'queue') paintArenaQueue();
+      else if (arenaTab === 'rooms') paintArenaRooms();
+      else if (arenaTab === 'ladder' && !ladderData?.me) paintLadder();
+      else updateLadderChallengeControls();
       toast('出战编队已保存');
     } else if (saved) toast(mode === 'cultivation' ? '出战编队已保存' : '本活动编队已保存');
   } finally {
-    modeSquadUI.busy = false;
+    if (modeSquadUI.mutation === mutation) modeSquadUI.mutation = null;
     if (epoch === Store.sessionEpoch && Store.ready()) {
-      repaintModeSquad(mode);
+      repaintModeSquad(mode, saved);
       if (launch?.isConnected) {
         if (saved || launch.querySelector('[data-stage-skip]').checked) delete launch.dataset.saveFailed;
         else launch.dataset.saveFailed = 'true';
@@ -550,26 +602,49 @@ async function saveModeSquad(mode,ids) {
     }
   }
 }
+// Clicks and drops use the same eligibility rules before saving an ordered squad.
+function editModeSquadSlot(mode, slot, id) {
+  if (!modeSquadEditable(mode) || !Number.isInteger(slot) || slot < 0 || slot >= 6) return;
+  const ids = modeSquadIds(mode);
+  if (id && !SAVE.girls[id]?.star) return toast('请选择已拥有的伙伴');
+  if (!id && ids.length <= 1) return toast('本活动至少保留一名伙伴');
+  if (mode === 'adventure' && id) {
+    if (!adventureMemberAlive(id)) return toast('已退场的伙伴本轮不能上阵');
+    if (ids.includes(id) && ids[slot] && !adventureMemberAlive(ids[slot])) return toast('请从替补席换下已退场伙伴');
+  }
+  return editSingleSquad(ids, slot, id, next => saveModeSquad(mode,next));
+}
 function swapModeSquad(mode,from,to) {
-  if(!Number.isInteger(from)||!Number.isInteger(to)||from<0||to<0||from>=6||to>=6)return;
-  const ids=[...modeSquadIds(mode)];if(!ids[from])return;
-  if(mode==='adventure'&&(!adventureMemberAlive(ids[from])||ids[to]&&!adventureMemberAlive(ids[to])))return toast('倒下的伙伴不能换到其它阵位，请用替补换下');
-  [ids[from],ids[to]]=[ids[to],ids[from]];return saveModeSquad(mode,ids.filter(Boolean));
+  if (!Number.isInteger(from) || from < 0 || from >= 6) return;
+  const id = modeSquadIds(mode)[from];
+  if (id) return editModeSquadSlot(mode, to, id);
 }
 function setModeSquadCard(mode,id) {
-  const ids=[...modeSquadIds(mode)], index=modeSquadUI.selection[mode];
-  if(!Number.isInteger(index)||index<0||index>=6){toast('先选择一个阵位');return;}
-  if(id&&(!SAVE.girls[id]?.star||mode==='adventure'&&!adventureMemberAlive(id))){toast('请选择已拥有且本轮存活的伙伴');return;}
-  const prior=ids.indexOf(id);if(id && prior>=0)return swapModeSquad(mode,prior,index);
-  ids[index]=id;return saveModeSquad(mode,ids.filter(Boolean));
+  modeSquadIds(mode); // Reset selections on account changes before reading the slot.
+  const slot = modeSquadUI.selection[mode];
+  if (!Number.isInteger(slot)) return toast('先选择一个阵位');
+  return editModeSquadSlot(mode, slot, id);
 }
 
-
+function canReformRune(action, id, choice, count) {
+  const own = SAVE.girls?.[id], mats = SAVE.mats || {}, engravings = cultivationRules()?.engravings;
+  if (!own?.star || !engravings || globalThis.HarborAccess?.feature("rune") === false) return false;
+  if (action === 'rune_craft') {
+    return Object.hasOwn(engravings, choice) && count == null && mats.rune_matrix >= 5 && mats.gear_rivet >= 40 &&
+      SAVE.gold >= GOLD_COSTS.runeCraft && (mats['rune_'+choice] || 0) < GAME_RESOURCE_LIMIT;
+  }
+  if (!Object.hasOwn(engravings, own.weapon_rune) || choice != null) return false;
+  if (action === 'rune_feed') return (own.rune_level || 1) < 150 && Number.isInteger(count) &&
+    count > 0 && count <= 100 && mats.rune_ink >= count;
+  const rank = own.rune_rank || 1, cost = Store.profile.artifact_grades?.rank_rivets?.[rank-1];
+  return action === 'rune_rank' && count == null && rank < 60 && cost > 0 && mats['rune_'+own.weapon_rune] >= cost;
+}
 function runeReformPanel(id,own) {
   const name=cultivationRules().engravings[own.weapon_rune]?.name;
-  return `<section class="ws-paper"><h4>铭纹研修 ${name?esc(name):'尚未铭刻'}</h4><p>Lv.${own.rune_level||1}/150 · ${own.rune_rank||1}/60阶 · 经验${own.rune_xp||0}/${artifactXPNeed(own.rune_level||1)}</p><p>每级基础主属性增加；每阶额外提升百分比。换铭纹保留研修，重生按实际投入返还。</p><button class="ws-command" onclick="reformRuneAction('rune_feed','${id}')" ${!name||!(SAVE.mats.rune_ink>0)?'disabled':''}>使用1份星纹墨髓 · 100经验</button><button class="ws-command" onclick="reformRuneAction('rune_rank','${id}')" ${!name||(own.rune_rank||1)>=60?'disabled':''}>升阶 · 同名铭纹 ×${Store.profile.artifact_grades.rank_rivets[(own.rune_rank||1)-1] || 0}</button><p>刻制1枚：铭纹母版5、辉星铆钉40、金币${formatCurrency(GOLD_COSTS.runeCraft)}。</p>${Object.entries(cultivationRules().engravings).map(([key,rune])=>`<button class="ws-command" onclick="reformRuneAction('rune_craft','${id}','${key}')">刻制${esc(rune.name)} · 持有${SAVE.mats['rune_'+key]||0}</button>`).join('')}</section>`;
+  return `<section class="ws-paper"><h4>铭纹研修 ${name?esc(name):'尚未铭刻'}</h4><p>Lv.${own.rune_level||1}/150 · ${own.rune_rank||1}/60阶 · 经验${own.rune_xp||0}/${artifactXPNeed(own.rune_level||1)}</p><p>每级基础主属性增加；每阶额外提升百分比。换铭纹保留研修，重生按实际投入返还。</p><button class="ws-command" onclick="reformRuneAction('rune_feed','${id}')" ${!canReformRune('rune_feed',id,null,1)?'disabled':''}>使用1份星纹墨髓 · 100经验</button><button class="ws-command" onclick="reformRuneAction('rune_rank','${id}')" ${!canReformRune('rune_rank',id)?'disabled':''}>升阶 · 同名铭纹 ×${Store.profile.artifact_grades.rank_rivets[(own.rune_rank||1)-1] || 0}</button><p>刻制1枚：铭纹母版5、辉星铆钉40、金币${formatCurrency(GOLD_COSTS.runeCraft)}。</p>${Object.entries(cultivationRules().engravings).map(([key,rune])=>`<button class="ws-command" onclick="reformRuneAction('rune_craft','${id}','${key}')" ${canReformRune('rune_craft',id,key)?'':'disabled'}>刻制${esc(rune.name)} · 持有${SAVE.mats['rune_'+key]||0}</button>`).join('')}</section>`;
 }
 async function reformRuneAction(action,id,choice) {
   const fields={girl_id:id};if(action==='rune_feed')fields.count=1;if(choice)fields.choice=choice;
+  if (!canReformRune(action,id,fields.choice,fields.count)) return;
   const result=await Store.mutate(action,fields);if(result){refreshCultivationViews(id);toast(result.drops.join(' · '));}
 }

@@ -80,13 +80,13 @@ function recoveryCardPreview(id, rebirth) {
 }
 
 function openWorkshopRecovery() {
-  if (!requireGame()) return;
+  if (!requireGame() || window.HarborAccess?.feature("recovery") === false) return;
   const view = currentWorkshop();
   const epoch = Store.sessionEpoch;
-  let tab = Object.hasOwn(RECOVERY_TABS,view?.tab) ? view.tab : "cards";
+  let tab = Object.hasOwn(RECOVERY_TABS,view?.tab) && window.HarborAccess?.feature(view.tab) !== false ? view.tab : "cards";
   let selected = "", rows = [], count = 1, rebirth = true, pending = false, confirmation = null;
   showModal(`<h3>分解与重生</h3><section class="recovery" data-recovery>
-    <nav aria-label="物品类别">${Object.entries(RECOVERY_TABS).map(([id,label]) =>
+    <nav aria-label="物品类别">${Object.entries(RECOVERY_TABS).filter(([id]) => window.HarborAccess?.feature(id) !== false).map(([id,label]) =>
       `<button type="button" data-recovery-tab="${id}"><img src="${workshopSectionIcon(id === 'cards' ? 'archive' : id)}" alt="">${label}</button>`).join("")}</nav>
     <div class="recovery-stock">
       <input type="search" aria-label="搜索卡牌或装备" placeholder="搜索名称或品质" autocomplete="off">

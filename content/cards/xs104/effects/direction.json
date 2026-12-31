@@ -21,33 +21,123 @@
       "skillKey": "skill",
       "skillName": "逆丛",
       "skillText": "造成 150% 物攻，添加 1 层流血；自身下次反击 +30% 物攻，2 回合内有效。\n【流血数值】每层在目标行动开始造成施加者20%物攻的物理周期伤害，持续2次目标行动；同一来源最多3层，逐层计时。使用施加时攻击快照，正常计算物防、减伤和护盾，不暴击、不回怒、不触发追加；净化移除同来源全部层。 【血潮重构】A卡流血手！逆丛铺满流血与重伤并触发「血潮溃堤」碎盾55%！",
-      "mood": "fury",
-      "branchTag": "skill-fury",
-      "visualDirection": "逆丛血棘钻入护盾缝隙挂满流血重伤，削减星墙厚度",
-      "durationMs": 2420,
+      "ruleTarget": "常规单体",
+      "visualDirection": "握拳引根，地表由近及远开口，钩藤贴足反扣。",
+      "durationMs": 1076,
       "hitTimes": [
-        1200
+        591
       ],
-      "scope": "targets"
+      "scope": "targets",
+      "actionTrack": {
+        "route": "hook",
+        "mode": "simultaneous",
+        "targetMode": "row",
+        "releaseMs": 212,
+        "recoveryMs": 485,
+        "optionalFollow": false,
+        "contactHeight": 0.38,
+        "reference": "龙焰葬送",
+        "practiceSeed": 2,
+        "practiceTargets": [
+          {
+            "uid": "e0",
+            "damage": 341
+          },
+          {
+            "uid": "e1",
+            "damage": 853,
+            "crit": true
+          },
+          {
+            "uid": "e2",
+            "damage": 341
+          }
+        ],
+        "events": "按真实 UID 和段号取首触，受阻不绘制。治疗、护盾及状态独立结算，空间同拍去重。"
+      }
     },
     "ultimate": {
       "skillKey": "xs104-skill-2",
       "skillName": "穿隙",
       "skillText": "造成 240% 物攻，目标有数值护盾时无视其 25% 吸收量；不绕过技能无效。 【血潮重构】穿隙血藤穿透防线碎盾75%，协同全队血潮狂意集火收割！",
-      "mood": "rage",
-      "branchTag": "xs104-skill-2-rage",
-      "visualDirection": "穿隙千藤化作翡翠绯雨贯阵爆发，血潮溃堤收割全场",
-      "durationMs": 3500,
+      "ruleTarget": "常规单体",
+      "visualDirection": "前刺开缝，倒钩由地底窜到胸胁，叶刃越过受力点，赤刺翻向两侧。",
+      "durationMs": 1380,
       "hitTimes": [
-        1780
+        747
       ],
-      "scope": "shared"
+      "scope": "targets",
+      "actionTrack": {
+        "route": "sting",
+        "mode": "simultaneous",
+        "targetMode": "column",
+        "releaseMs": 295,
+        "recoveryMs": 633,
+        "optionalFollow": false,
+        "contactHeight": 0.59,
+        "reference": "龙焰葬送",
+        "practiceSeed": 2,
+        "practiceTargets": [
+          {
+            "uid": "e1",
+            "damage": 445
+          },
+          {
+            "uid": "e4",
+            "damage": 1112,
+            "crit": true
+          }
+        ],
+        "events": "按真实 UID 和段号取首触，受阻不绘制。治疗、护盾及状态独立结算，空间同拍去重。"
+      }
+    },
+    "normal": {
+      "skillKey": "normal",
+      "skillName": "芒织雨·普攻",
+      "skillText": "造成 100% 物攻 物理伤害，获得 30 怒气。",
+      "ruleTarget": "常规单体",
+      "visualDirection": "短步弹出锯齿叶，叶尖斜挑。",
+      "durationMs": 702,
+      "hitTimes": [
+        373
+      ],
+      "scope": "targets",
+      "actionTrack": {
+        "route": "dart",
+        "mode": "simultaneous",
+        "targetMode": "single",
+        "releaseMs": 147,
+        "recoveryMs": 329,
+        "optionalFollow": false,
+        "contactHeight": 0.42,
+        "reference": "龙焰葬送",
+        "practiceSeed": 2,
+        "practiceTargets": [
+          {
+            "uid": "e1",
+            "damage": 207
+          }
+        ],
+        "events": "按真实 UID 和段号取首触，受阻不绘制。治疗、护盾及状态独立结算，空间同拍去重。"
+      }
     }
   },
   "assets": [
     "assets/fx/custom/cast-seal.png",
     "assets/fx/custom/skill-impact.png",
-    "assets/fx/custom/ult-impact.png"
+    "assets/fx/custom/ult-impact.png",
+    "assets/fx/custom/xs05-plate.png",
+    "assets/fx/custom/xs05-figures.png",
+    "assets/fx/custom/xs05-materials.webp"
   ],
-  "status": "in_progress"
+  "status": "review",
+  "visualRevision": "xs05",
+  "palette": [
+    "#112f28",
+    "#eb2359",
+    "#c6ff79"
+  ],
+  "concept": "翡翠暗叶与胭脂荆棘。伏低刺出，倒刺由脚边反钩，腰先拧回。",
+  "anchors": "xs05-atlas.json 记录相对脚底的姿态、握点与尖端估计。落物取格零下缘，横向取格一右缘，破口贴地，碎屑以中心为轴。阵位左右镜像。",
+  "avoid": "无光球、几何占位、全屏闪白、假目标和伤害。人物及 UI 前保留负空间。"
 }

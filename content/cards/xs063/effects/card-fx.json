@@ -94,5 +94,165 @@
         "y": 0.72
       }
     }
-  ]
+  ],
+  "batch13": {
+    "mode": "fxReview=13",
+    "script": "fx/batch13-action.js",
+    "art": {
+      "cells": [
+        [
+          6,
+          6,
+          365,
+          372
+        ],
+        [
+          390,
+          6,
+          372,
+          361
+        ],
+        [
+          774,
+          6,
+          372,
+          336
+        ],
+        [
+          6,
+          390,
+          372,
+          221
+        ],
+        [
+          390,
+          390,
+          372,
+          261
+        ],
+        [
+          774,
+          390,
+          372,
+          264
+        ],
+        [
+          6,
+          774,
+          372,
+          310
+        ]
+      ],
+      "poses": {
+        "windup": {
+          "file": "assets/fx/custom/xs13-windup.webp",
+          "width": 0.379538,
+          "height": 0.983498,
+          "left": -0.09099,
+          "tip": [
+            0.252244,
+            -0.445545
+          ],
+          "grip": [
+            0.202244,
+            -0.425545
+          ]
+        },
+        "strike": {
+          "file": "assets/fx/custom/xs13-strike.webp",
+          "width": 0.924092,
+          "height": 0.912541,
+          "left": -0.116997,
+          "tip": [
+            0.681683,
+            -0.722772
+          ],
+          "grip": [
+            0.631683,
+            -0.702772
+          ]
+        },
+        "follow": {
+          "file": "assets/fx/custom/xs13-follow.webp",
+          "width": 0.39934,
+          "height": 0.990099,
+          "left": -0.071122,
+          "tip": [
+            0.288614,
+            -0.759076
+          ],
+          "grip": [
+            0.238614,
+            -0.739076
+          ]
+        }
+      },
+      "idle": "assets/fx/custom/xs13-idle.webp",
+      "tip": [
+        0.990411,
+        0.326613
+      ],
+      "materialFile": "assets/fx/custom/xs13-atlas.webp"
+    },
+    "actions": [
+      {
+        "key": "normal",
+        "skillName": "芮扣·普攻",
+        "route": "catch",
+        "style": "xs063",
+        "direction": "反手一勾，薄刃贴着腕骨翻出。",
+        "releaseMs": 129,
+        "hitTimes": [
+          366
+        ],
+        "optionalFollow": false,
+        "baseDuration": 675,
+        "materialFile": "assets/fx/custom/xs13-atlas.webp",
+        "target": "enemy",
+        "statusOnly": false,
+        "support": false,
+        "rule": "one p100",
+        "label": "常规单体"
+      },
+      {
+        "key": "skill",
+        "skillName": "双环破甲",
+        "route": "shear",
+        "style": "xs063",
+        "direction": "双钩一高一低错身咬入甲缝，再向两侧撬开。",
+        "releaseMs": 235,
+        "hitTimes": [
+          634
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1058,
+        "materialFile": "assets/fx/custom/xs13-atlas.webp",
+        "target": "enemy",
+        "statusOnly": false,
+        "support": false,
+        "rule": "highAtk p165 armor",
+        "label": "常规单体"
+      },
+      {
+        "key": "xs063-skill-2",
+        "skillName": "初缚解扣",
+        "route": "unlace",
+        "style": "xs063",
+        "direction": "锁刃由两翼兜住整阵。绯穗拉直，六处锁舌同时脱扣，碎甲沿切线翻起。",
+        "releaseMs": 370,
+        "hitTimes": [
+          1018
+        ],
+        "optionalFollow": false,
+        "voiceFile": "content/cards/xs063/assets/audio/xs13-ultimate.mp3",
+        "baseDuration": 1699,
+        "materialFile": "assets/fx/custom/xs13-atlas.webp",
+        "target": "allEnemies",
+        "statusOnly": false,
+        "support": false,
+        "rule": "all p200 armor strip",
+        "label": "商笃或同列友方"
+      }
+    ]
+  }
 }

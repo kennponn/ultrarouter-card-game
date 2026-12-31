@@ -254,10 +254,8 @@ func applyGachaBountyAction(userID int, in GachaActionIntent, now time.Time) (*G
 		return nil, err
 	}
 	out := &GachaActionResult{}
-	err = gachaTransaction(func(tx *gorm.DB) error {
-		if err := settleGachaBounty(tx, now); err != nil {
-			return err
-		}
+	err = gachaBountyTransaction(now, func(tx *gorm.DB) error {
+		*out = GachaActionResult{}
 		p, s, err := loadGachaPlayer(tx, userID, now)
 		if err != nil {
 			return err
@@ -394,19 +392,22 @@ func GetGachaBounty(userID int, now time.Time) (*GachaBountyView, error) {
 }
 
 func hasDueGachaBountySettlement(db *gorm.DB, now time.Time) (bool, error) {
-	var gate GachaCompetitionGate
-	if err := db.Where("kind = ?", "bounty").First(&gate).Error; err != nil {
+	cutoffDay := bountyRetentionCutoffDay(now)
+	// Cleanup deliberately keeps the latest champion board, but not its
+	// expired replay blobs. That board alone must never force a write on GET.
+	expired := db.Model(&GachaBountyDay{}).Select("1").
+		Where("day < ? AND day <> COALESCE((?), '')", cutoffDay, latestBountyBoardDay(db, gachaDay(now)))
+	replays := db.Model(&GachaBountyMatch{}).Select("1").Where("day < ?", cutoffDay)
+	var gate struct{ NeedsCleanup bool }
+	if err := db.Model(&GachaCompetitionGate{}).Select("(EXISTS (?) OR EXISTS (?)) AS needs_cleanup", expired, replays).
+		Where("kind = ?", "bounty").Take(&gate).Error; err != nil {
 		if errors.Is(err, gorm.ErrRecordNotFound) {
 			return true, nil
 		}
 		return false, err
 	}
-	cutoffDay := bountyRetentionCutoffDay(now)
-	var oldRow struct{ Day string }
-	if err := db.Model(&GachaBountyDay{}).Select("day").Where("day < ?", cutoffDay).Limit(1).Take(&oldRow).Error; err == nil {
+	if gate.NeedsCleanup {
 		return true, nil
-	} else if !errors.Is(err, gorm.ErrRecordNotFound) {
-		return false, err
 	}
 	var days []GachaBountyDay
 	if err := db.Where("status <> ? AND day >= ? AND day <= ?", "settled", cutoffDay, gachaDay(now)).Order("day ASC").Find(&days).Error; err != nil {
@@ -430,7 +431,7 @@ func hasDueGachaBountySettlement(db *gorm.DB, now time.Time) (bool, error) {
 				return true, nil
 			}
 		case "completed":
-			if !now.Before(settlement) || d.CompletedAt > 0 && nowMs >= d.CompletedAt {
+			if !now.Before(settlement) {
 				return true, nil
 			}
 		default:
@@ -511,10 +512,7 @@ func GetGachaBountyWithOptions(userID int, omitSave bool, now time.Time) (*Gacha
 	}
 
 	v := &GachaBountyView{}
-	err = gachaTransaction(func(tx *gorm.DB) error {
-		if err := settleGachaBounty(tx, now); err != nil {
-			return err
-		}
+	err = gachaBountyTransaction(now, func(tx *gorm.DB) error {
 		p, s, err := loadGachaPlayer(tx, userID, now)
 		if err != nil {
 			return err
@@ -535,12 +533,16 @@ func GetGachaBountyWithOptions(userID int, omitSave bool, now time.Time) (*Gacha
 	return v, err
 }
 
+func latestBountyBoardDay(tx *gorm.DB, today string) *gorm.DB {
+	finished := tx.Model(&GachaBountyDay{}).Select("day").Where("day <= ? AND status IN ?", today, []string{"completed", "settled"})
+	return tx.Model(&GachaBountyEntry{}).Select("day").Where("day IN (?) AND status = ?", finished, "champion").
+		Order("day DESC").Limit(1)
+}
+
 func loadGachaBountyBoard(tx *gorm.DB, v *GachaBountyView) error {
 	// A tournament only replaces the public board once it has a champion.
-	finished := tx.Model(&GachaBountyDay{}).Select("day").Where("day <= ? AND status IN ?", v.Day.Day, []string{"completed", "settled"})
 	var days []string
-	if err := tx.Model(&GachaBountyEntry{}).Where("day IN (?) AND status = ?", finished, "champion").
-		Order("day DESC").Limit(1).Pluck("day", &days).Error; err != nil || len(days) == 0 {
+	if err := latestBountyBoardDay(tx, v.Day.Day).Pluck("day", &days).Error; err != nil || len(days) == 0 {
 		return err
 	}
 	v.BoardDay = days[0]
@@ -560,7 +562,7 @@ func GetGachaBountyReplayIfModified(userID int, day string, round, bout int, ifN
 	if _, err := gachaCalendarDay(day); err != nil || userID <= 0 || round < 1 || round > 64 || bout < 1 || bout > 3 {
 		return nil, "", false, ErrGachaIntent
 	}
-	etag := fmt.Sprintf(`"bounty-replay-%d-%s-%d-%d"`, userID, day, round, bout)
+	etag := fmt.Sprintf(`"bounty-replay-v4-%d-%s-%d-%d"`, userID, day, round, bout)
 	if ifNoneMatch != "" && gachaETagMatches(ifNoneMatch, etag) {
 		var m GachaBountyMatch
 		if err := DB.Select("day", "round", "left_id", "left_score", "right_score").Where("day = ? AND round = ? AND (left_id = ? OR right_id = ?) AND status = ?", day, round, userID, userID, "played").First(&m).Error; err != nil {

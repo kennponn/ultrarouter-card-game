@@ -46,6 +46,37 @@ func TestGachaRedeemCodeLengthAndCatalogLookup(t *testing.T) {
 	}
 }
 
+func TestGachaWelcomeAfterFirstClear(t *testing.T) {
+	now := time.Now()
+	for _, action := range []string{"mail_claim", "mail_all"} {
+		state := newGachaState(now)
+		state.Progression = &GachaProgressionState{}
+		require.NoError(t, syncGachaCaptain(state))
+		require.NoError(t, sendGachaMail(state, "welcome:v1", "启航赠礼", "", map[string]int{"permits": 50}, 0, now))
+		msg := state.Mailbox.Messages[0]
+		first := gachaVoyage.Chapters[0].Routes["story"][0]
+		state.Captain.XP = gachaVoyage.Stages[first].Cost
+		require.NoError(t, syncGachaMailbox(state))
+		require.Zero(t, msg.CaptainXP)
+		state.Cleared[first] = true
+		require.NoError(t, syncGachaMailbox(state))
+		require.Equal(t, gachaCaptainCost(1)+gachaCaptainCost(2)-state.Captain.XP, msg.CaptainXP)
+		intent := mailTestIntent(action, "")
+		if action == "mail_claim" {
+			intent.ItemID = &msg.ID
+		}
+		require.NoError(t, applyGachaMail(state, 1, intent, &GachaActionResult{}, now))
+		require.Equal(t, 50, state.Progression.Permits)
+		require.Equal(t, gachaFeatureLevels["gacha"], state.Captain.Level)
+		require.Zero(t, state.Captain.XP)
+		require.NoError(t, checkGachaAccess(state, GachaActionIntent{Action: "gacha"}))
+		require.ErrorIs(t, applyGachaMail(state, 1, intent, &GachaActionResult{}, now), ErrGachaMailUnavailable)
+		msg.CaptainXP, state.Captain.Level = 0, 1
+		require.NoError(t, syncGachaMailbox(state))
+		require.Zero(t, msg.CaptainXP)
+	}
+}
+
 func TestGachaMailClaimAllIsAtomicAndUnreadAttachmentsCannotBeDeleted(t *testing.T) {
 	now := time.Date(2026, 11, 27, 12, 0, 0, 0, gameZone)
 	state := newGachaState(now)

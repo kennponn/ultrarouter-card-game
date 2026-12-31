@@ -16,11 +16,122 @@ function valid(result){
   const final=result.final.filter(u=>u.wave===-1);assert.equal(r.alive_n,final.filter(u=>u.state.alive).length);
   for(const f of result.final)assert.equal(f.state.alive,f.state.hp>0);
 }
+test('adventure log and replay agree on actions, wounds, rage, carry and outcome',()=>{
+  const h=context();
+  const team=side=>['xs039','c06','xs048','c12','xs043','xs056'].map((id,i)=>row(h,id,i,side,i===2?{hp:0,alive:false}:{}));
+  const input=request(team('ally'),team('enemy'),{roundLimit:8});
+  const full=plain(h.FrostNativeBattle.simulate(plain(input)));
+  const log=plain(h.FrostNativeBattle.simulate({...plain(input),logOnly:true}));
+  assert(full.report.events.some(e=>e.kind==='action'&&e.units.length));
+  for(const e of full.report.events)if(!['wave','state'].includes(e.kind))e.units=[];
+  assert.deepEqual(log,full);
+});
 test('all 271 cards are playable and use the source combat definitions',()=>{
   const h=context(),catalog=JSON.parse(read('backend/model/catalogs/gacha_catalog.json'));
   assert.equal(catalog.GIRLS.length,271);assert.equal(h.STARFROST_CARD_CATALOG.cards.length,271);
   for(const c of catalog.GIRLS){const source=h.STARFROST_CARD_CATALOG.cards.find(x=>x.id===c.id);assert(source,c.id);for(const k of ['base','skills','combatProfile','battleEdition','role','statProfile','initialStars'])assert.deepEqual(c[k],plain(source[k]??null)??undefined,`${c.id}.${k}`);assert.notEqual(c.availability,'preview');}
 });
+test('trained legacy skills keep the monster-facing description and omit empty Go slots', () => {
+  const h = context(), card = h.FrostRoster.getCard('c23');
+  const trained = h.FrostNativeBattle.trainedSkills(card, {
+    normal: {mult:1.8}, skill: {mult:7.35}, ultimate: {name:'', mult:0}
+  });
+  assert.deepEqual(Object.keys(trained), ['normal','skill']);
+  for (const key of Object.keys(trained)) {
+    assert.ok(card.skills[key].desc);
+    assert.equal(trained[key].desc, card.skills[key].desc);
+  }
+  assert.equal(trained.normal.mult, 1.8);
+  assert.equal(trained.skill.mult, 7.35);
+  assert.equal(card.skills.normal.mult, 1.2);
+});
+
+test('training scales each reworked and legacy attack once in native, campaign and tower battles', () => {
+  const h = context();
+  function firstStrike(id, rage, mode, trained) {
+    const team = [id,'c12','c23','c05','c14','c26'];
+    const allies = team.map((v,slot) => row(h,v,slot,'ally',{rage:0}));
+    const actor = allies[0];
+    Object.assign(actor.unit, {spd:9999, rage, atk:150, spAtk:150, cr:0});
+    // Go projects legacy multipliers after training. Formation kits instead
+    // calculate their own hit power and read the separate training rates.
+    actor.normalTraining = trained ? .25 : 0;
+    actor.rageTraining = trained ? .50 : 0;
+    actor.skills = {
+      normal:{mult:id === 'c06' ? 1 + actor.normalTraining : 0},
+      skill:{mult:id === 'c06' ? 3.2 * (1 + actor.rageTraining) : 0}
+    };
+    const input = {team, nativeUnits:allies, seed:196613, starRound:12, equipment:{}};
+    let report;
+    if (mode === 'tower') {
+      report = h.FrostTowerServer.simulate({...input, floor:1, path:['blade'], blessing:'edge'});
+    } else if (mode === 'campaign') {
+      const enemies = Array.from({length:6}, (_,i) => row(h,'c12',i,'enemy',
+        {girlId:'m0'+(32+i), maxHp:2000, rage:0, spd:10}));
+      report = h.FrostMigrationServer.simulate({...input, enemies, environment:'daylight'});
+    } else {
+      const enemy = row(h,'c12',0,'enemy',{rage:0});
+      report = h.FrostNativeBattle.simulate(request(allies,[enemy],{roundLimit:1})).report;
+    }
+    const cast = report.events.find(e => e.src === 'a0' && e.kind === 'action' && !e.passive);
+    const hit = cast.targets[0];
+    // The tower's opening shield can absorb the entire strike.
+    return [cast.skill_key, hit.damage + (hit.absorbed || 0)];
+  }
+  for (const mode of ['native','campaign','tower']) {
+    for (const [id,rage,key] of [['c24',0,'skill'],['c24',100,'c24-skill-2'],['c06',0,'normal'],['c06',100,'skill']]) {
+      const [before,base] = firstStrike(id,rage,mode,false);
+      const [after,boosted] = firstStrike(id,rage,mode,true);
+      assert.equal(before, key);
+      assert.equal(after, key);
+      assert.ok(base > 0);
+      assert.ok(Math.abs(boosted - base * (key === 'normal' ? 1.25 : 1.5)) <= 1,
+        `${mode} ${id} ${key} damage ${base} -> ${boosted}`);
+    }
+  }
+});
+
+test('xs128 staff guard still reduces the original pulse detonation by 35 percent', () => {
+  const h = context();
+  const result = h.FrostEngine.simulateVersus({
+    team:['c15','c16','c27','c28','xs039','xs078'],
+    enemyTeam:['xs125','xs126','xs127','xs128','xs129','xs130'],
+    seed:100009, roundLimit:6, statMode:'base'
+  });
+  const pulse = result.events.find(e => e.src === 'a4' && e.skill_name === '留震 · 原生脉冲');
+  assert.equal(pulse.targets.find(t => t.uid === 'e3').damage, 222);
+});
+
+test('fresh server rows gain the source tank shield once and retain host shields on continuation', () => {
+  const h = context();
+  for (const continuing of [false,true]) {
+    const tank = row(h,'c07',0,'ally',{hp:2501,maxHp:2501,shield:37});
+    tank.carry = {continuing};
+    const enemy = row(h,'c06',0,'enemy',{rage:0});
+    const {report} = h.FrostNativeBattle.simulate(request([tank],[enemy],{roundLimit:1}));
+    assert.equal(report.allies[0].shield, continuing ? 37 : 137);
+    assert.equal(report.waves[0][0].shield, 0);
+  }
+});
+
+test('xs049 adds opening resistance after native equipment restoration in all three battle modes', () => {
+  const h = context();
+  const team = ['xs049','c12','c23','c05','c14','c26'];
+  const nativeUnits = team.map((id,i) => row(h,id,i,'ally',{rage:0,res:25}));
+  const enemies = Array.from({length:6},(_,i) => row(h,'c12',i,'enemy',
+    {girlId:'m0'+(32+i),maxHp:2000,rage:0,spd:10}));
+  const input = {team,nativeUnits,seed:196613,starRound:12,equipment:{}};
+  const reports = [
+    h.FrostNativeBattle.simulate(request(nativeUnits,[row(h,'c06',0,'enemy')],{roundLimit:1})).report,
+    h.FrostMigrationServer.simulate({...input,enemies,environment:'daylight'}),
+    h.FrostTowerServer.simulate({...input,floor:1,path:['blade'],blessing:'edge'})
+  ];
+  for (const report of reports) {
+    assert.equal(report.allies[0].res, 45);
+    assert.equal(report.allies[1].res, 25);
+  }
+});
+
 test('every card executes on both sides with its original mechanics and replay-safe final state',()=>{
   const h=context();
   for(const c of h.FrostRoster.cards){
@@ -88,7 +199,14 @@ test('silence preserves full rage until the following extra action', () => {
   }
 });
 test('a teammate receives an extra action immediately and keeps their own turn', () => {
-  const actions = openingActions(context(), 'c09');
+  // C09 was replaced by a formation kit. Use a legacy support fixture to test
+  // the shared extra-turn scheduler independently of its current roster slot.
+  const h=context();
+  const support=JSON.parse(JSON.stringify(h.FrostRoster.getCard('c02')));
+  support.skills.skill={name:'回溯指针',target:'ally',extraTurn:true,healMult:1};
+  const roster=h.FrostRoster;
+  h.FrostRoster={...roster,getCard:id=>id==='c02'?support:roster.getCard(id)};
+  const actions = openingActions(h, 'c02');
   assert.deepEqual(Array.from(actions, action => action.src), ['a0','a1','e0','a1','e1']);
 });
 test('same seed is deterministic, equipment cuts reach replay, dead carried units stay dead',()=>{
@@ -137,8 +255,9 @@ test('paid awakening routes cast the native branch and retain the original sourc
 test('an awakened legacy rage skill keeps its 300% hit and three-turn defense break on both branches',()=>{
   const h=context();
   for (const branch of ['focus','sweep']) {
-    const a=row(h,'c19',0,'ally',{awakening:2,branch,spd:300}), e=row(h,'c06',0,'enemy',{hp:90000,maxHp:90000});
-    a.skills={normal:{mult:1},skill:{name:'破甲斩',mult:3,target:'enemy',defBreak:30,defBreakTurns:3}};
+    const a=row(h,'c11',0,'ally',{awakening:2,branch,spd:300}), e=row(h,'c06',0,'enemy',{hp:90000,maxHp:90000});
+    // Override c11's native two-hit count as well as the damage multiplier.
+    a.skills={normal:{mult:1},skill:{name:'破甲斩',mult:3,hits:1,target:'enemy',defBreak:30,defBreakTurns:3}};
     const base=h.FrostNativeBattle.simulate(request([a],[e],{roundLimit:1})).report.events.find(x=>x.src==='a0'&&x.skill);
     a.awakeningSkill={name:branch,target:branch==='focus'?'enemy':'allEnemies',mult:.8};
     const cast=h.FrostNativeBattle.simulate(request([a],[e],{roundLimit:1})).report.events.find(x=>x.src==='a0'&&x.skill);
@@ -205,9 +324,10 @@ test('new role effects enter the same campaign and tower battle bridge as ordina
 test('role nexuses produce real hits, rage, healing, rescue and extra turns', () => {
   const h = context();
   function simulate(path, {foe={},actor={},ally={},tier=5,rounds=1,extraEnemy=false} = {}) {
-    const unit = (slot,side,overrides) => row(h,'c01',slot,side,{
+    // Fixed, single-hit legacy fixture. C01 now uses a formation skill.
+    const unit = (slot,side,overrides) => ({...row(h,'c06',slot,side,{
       hp:10000,maxHp:10000,atk:1000,spAtk:1000,cr:0,def:0,spDef:0,spd:50,elem:'fire',...overrides
-    });
+    }),skills:{normal:{name:'打击',mult:1,target:'enemy'},skill:{name:'横扫',mult:1.6,target:'allEnemies'}}});
     const a = unit(0,'ally',{spd:500,...actor});
     a.roleAwakening = {path,tier};
     const friend = unit(1,'ally',{spd:300,...ally});
@@ -303,7 +423,8 @@ test('role mirror replay spends the shield on hit and changes both health bars o
   const h = context();
   const tank = roleFighter(h, 'c08', 'ally', 0, {hp:7500});
   tank.roleAwakening = {path:'mirror', tier:3};
-  const enemy = roleFighter(h, 'c01', 'enemy', 0, {spd:500});
+  const enemy = roleFighter(h, 'c06', 'enemy', 0, {spd:500});
+  enemy.skills = {normal:{name:'打击',mult:1,target:'enemy'},skill:{name:'横扫',mult:1.6,target:'allEnemies'}};
   const {events} = h.FrostNativeBattle.simulate(request([tank], [enemy], {roundLimit:1})).report;
   const attack = events.find(e => e.kind === 'action' && e.src === 'e0');
   const reaction = events.find(e => e.skill_name === '坚壁反震');
@@ -410,7 +531,7 @@ test('role rewind revives a teammate once and shields them from damage until the
 
 test('role nova earns exactly one energy stack per teammate ultimate across legacy and keyed skills', () => {
   const h = context();
-  for (const id of ['c04', 'xs039', 'xs078', 'xs193']) {
+  for (const id of ['c06', 'xs039', 'xs078', 'xs193']) {
     for (const rage of [0, 100]) {
       const observer = roleFighter(h, 'c01', 'ally', 0);
       observer.roleAwakening = {path:'nova', tier:3};
@@ -419,8 +540,8 @@ test('role nova earns exactly one energy stack per teammate ultimate across lega
       const {events} = h.FrostNativeBattle.simulate(request([observer, caster], [enemy], {roundLimit:1})).report;
       const cast = events.find(e => e.src === 'a1' && e.kind === 'action');
       const stacks = events.filter(e => e.src === 'a0' && e.skill_name.startsWith('星能·'));
-      const basic = id === 'c04' ? 'normal' : 'skill';
-      const ultimate = id === 'c04' ? 'skill' : `${id}-skill-2`;
+      const basic = id === 'c06' ? 'normal' : 'skill';
+      const ultimate = id === 'c06' ? 'skill' : `${id}-skill-2`;
       assert.equal(cast.skill_key, rage ? ultimate : basic, id);
       assert.equal(stacks.length, rage ? 1 : 0, `${id} ${cast.skill_key}`);
       if (rage) assert.ok(stacks[0].seq > cast.seq);

@@ -4,49 +4,480 @@
   "entries": [
     {
       "name": "芒织雨",
+      "skillKey": "normal",
+      "skillName": "芒织雨·普攻",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "action",
+      "slug": "xs104-normal-xs05",
+      "palette": {
+        "primary": "#eb2359",
+        "accent": "#c6ff79",
+        "tone": "#112f28",
+        "vignette": "#112f28"
+      },
+      "baseDuration": 702,
+      "hitTimes": [
+        373
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "layer": "both",
+      "blend": "normal",
+      "sizeFactor": 0.65,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5800000000000001
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 147
+        },
+        {
+          "id": "hit-01",
+          "at": 373
+        },
+        {
+          "id": "recover-start",
+          "at": 463
+        },
+        {
+          "id": "recover-end",
+          "at": 702
+        }
+      ],
+      "reconstructionBatch": "xs-fx-batch05",
+      "sourceFrames": [
+        "assets/fx/custom/xs05-plate.png",
+        "assets/fx/custom/xs05-figures.png"
+      ],
+      "action": {
+        "cardId": "xs104",
+        "style": "bramble",
+        "route": "dart",
+        "normal": true,
+        "ultimate": false,
+        "releaseMs": 147,
+        "hitTimes": [
+          373
+        ],
+        "recoveryMs": 329,
+        "stride": 0.0696,
+        "lift": 0.029,
+        "force": 0.52,
+        "mode": "simultaneous",
+        "sky": false,
+        "sound": "thorn",
+        "approach": "cast",
+        "motion": {
+          "contact": 0.42,
+          "arc": 0.03,
+          "ink": "#112f28",
+          "shake": false
+        },
+        "direction": "短步弹出锯齿叶，叶尖斜挑。",
+        "materialFile": "assets/fx/custom/xs05-materials.webp",
+        "ink": "#112f28",
+        "poses": {
+          "windup": {
+            "file": "assets/battle/windup.webp",
+            "height": 0.85605,
+            "width": 0.57982,
+            "left": -0.24011,
+            "tip": [
+              0.29897,
+              -0.45695
+            ],
+            "sole": [
+              -0.12844,
+              -0.00528
+            ],
+            "grip": [
+              0.19258,
+              -0.41309
+            ]
+          },
+          "strike": {
+            "file": "assets/battle/strike.webp",
+            "height": 0.88723,
+            "width": 0.69872,
+            "left": -0.29583,
+            "tip": [
+              0.30503,
+              -0.40769
+            ],
+            "sole": [
+              0.24344,
+              -0.00548
+            ],
+            "grip": [
+              0.20705,
+              -0.40675
+            ]
+          },
+          "follow": {
+            "file": "assets/battle/follow.webp",
+            "height": 0.96376,
+            "width": 0.57369,
+            "left": -0.36118,
+            "tip": [
+              0.18416,
+              -0.3783
+            ],
+            "sole": [
+              -0.00528,
+              -0.00595
+            ],
+            "grip": [
+              0.10764,
+              -0.47535
+            ]
+          }
+        },
+        "cells": [
+          [
+            7,
+            7,
+            198,
+            370
+          ],
+          [
+            391,
+            7,
+            370,
+            187
+          ],
+          [
+            7,
+            391,
+            370,
+            351
+          ],
+          [
+            391,
+            391,
+            302,
+            370
+          ]
+        ],
+        "edges": [
+          [
+            0.7727,
+            0.9892,
+            0.9798,
+            0.1649
+          ],
+          [
+            0.4676,
+            0.9786,
+            0.9892,
+            0.5936
+          ],
+          [
+            0.7784,
+            0.9886,
+            0.9892,
+            0.8006
+          ],
+          [
+            0.0563,
+            0.9865,
+            0.9834,
+            0.0243
+          ]
+        ],
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 147
+          },
+          {
+            "id": "hit-01",
+            "at": 373
+          },
+          {
+            "id": "recover-start",
+            "at": 463
+          },
+          {
+            "id": "recover-end",
+            "at": 702
+          }
+        ]
+      },
+      "flight": {
+        "motif": "bramble",
+        "colors": [
+          "#eb2359",
+          "#c6ff79"
+        ],
+        "hitMode": "simultaneous",
+        "releaseMs": 147,
+        "recoverMs": 463,
+        "targetMode": "single",
+        "row": null,
+        "diagonal": false,
+        "support": false,
+        "subtitle": "短步弹出锯齿叶，叶尖斜挑。",
+        "tuning": {
+          "chargeMs": 147,
+          "travelMs": 316,
+          "recoveryMs": 239,
+          "scale": 1,
+          "shake": 0,
+          "flash": 0,
+          "cutin": false,
+          "particleScale": 0.78
+        }
+      }
+    },
+    {
+      "name": "芒织雨",
       "skillKey": "skill",
       "skillName": "逆丛",
       "variant": "default",
       "defaultVariant": true,
-      "mode": "sheet",
-      "slug": "xs104-skill-default",
-      "file": "assets/fx/sequence-v2/skill-batch13.png",
-      "columns": 6,
-      "rows": 4,
-      "frames": 24,
-      "mood": "fury",
-      "subPalette": "r6_plant_briar_rain",
+      "mode": "action",
+      "slug": "xs104-skill-xs05",
       "palette": {
-        "primary": "#42BF78",
-        "accent": "#FF7A8F",
-        "tone": "#122B1E",
-        "vignette": "#2D4A3B"
+        "primary": "#eb2359",
+        "accent": "#c6ff79",
+        "tone": "#112f28",
+        "vignette": "#112f28"
       },
-      "env": {
-        "theme": "astral_jade",
-        "tone": "#122B1E",
-        "vignette": "#2D4A3B",
-        "rim": "#73E0A0",
-        "accent": "#FF7A8F",
-        "intensity": 0.85,
-        "motes": 24,
-        "groundPool": true,
-        "shatterOnUlt": false,
-        "hitStopOnUlt": false
-      },
-      "baseDuration": 2420,
+      "baseDuration": 1076,
       "hitTimes": [
-        1200
+        591
       ],
       "playbackRate": 1,
       "scope": "targets",
-      "sizeFactor": 0.72,
       "layer": "both",
       "blend": "normal",
+      "sizeFactor": 0.91,
       "anchor": {
         "x": 0.5,
-        "y": 0.72
-      }
+        "y": 0.62
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 212
+        },
+        {
+          "id": "hit-01",
+          "at": 591
+        },
+        {
+          "id": "recover-start",
+          "at": 681
+        },
+        {
+          "id": "recover-end",
+          "at": 1076
+        }
+      ],
+      "reconstructionBatch": "xs-fx-batch05",
+      "sourceFrames": [
+        "assets/fx/custom/xs05-plate.png",
+        "assets/fx/custom/xs05-figures.png"
+      ],
+      "action": {
+        "cardId": "xs104",
+        "style": "bramble",
+        "route": "hook",
+        "normal": false,
+        "ultimate": false,
+        "releaseMs": 212,
+        "hitTimes": [
+          591
+        ],
+        "recoveryMs": 485,
+        "stride": 0.107,
+        "lift": 0.029,
+        "force": 0.75,
+        "mode": "simultaneous",
+        "sky": false,
+        "sound": "briar",
+        "approach": "cast",
+        "motion": {
+          "contact": 0.38,
+          "arc": -0.23,
+          "ink": "#112f28",
+          "shake": false
+        },
+        "direction": "握拳引根，地表由近及远开口，钩藤贴足反扣。",
+        "materialFile": "assets/fx/custom/xs05-materials.webp",
+        "ink": "#112f28",
+        "poses": {
+          "windup": {
+            "file": "assets/battle/windup.webp",
+            "height": 0.85605,
+            "width": 0.57982,
+            "left": -0.24011,
+            "tip": [
+              0.29897,
+              -0.45695
+            ],
+            "sole": [
+              -0.12844,
+              -0.00528
+            ],
+            "grip": [
+              0.19258,
+              -0.41309
+            ]
+          },
+          "strike": {
+            "file": "assets/battle/strike.webp",
+            "height": 0.88723,
+            "width": 0.69872,
+            "left": -0.29583,
+            "tip": [
+              0.30503,
+              -0.40769
+            ],
+            "sole": [
+              0.24344,
+              -0.00548
+            ],
+            "grip": [
+              0.20705,
+              -0.40675
+            ]
+          },
+          "follow": {
+            "file": "assets/battle/follow.webp",
+            "height": 0.96376,
+            "width": 0.57369,
+            "left": -0.36118,
+            "tip": [
+              0.18416,
+              -0.3783
+            ],
+            "sole": [
+              -0.00528,
+              -0.00595
+            ],
+            "grip": [
+              0.10764,
+              -0.47535
+            ]
+          }
+        },
+        "cells": [
+          [
+            7,
+            7,
+            198,
+            370
+          ],
+          [
+            391,
+            7,
+            370,
+            187
+          ],
+          [
+            7,
+            391,
+            370,
+            351
+          ],
+          [
+            391,
+            391,
+            302,
+            370
+          ]
+        ],
+        "edges": [
+          [
+            0.7727,
+            0.9892,
+            0.9798,
+            0.1649
+          ],
+          [
+            0.4676,
+            0.9786,
+            0.9892,
+            0.5936
+          ],
+          [
+            0.7784,
+            0.9886,
+            0.9892,
+            0.8006
+          ],
+          [
+            0.0563,
+            0.9865,
+            0.9834,
+            0.0243
+          ]
+        ],
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 212
+          },
+          {
+            "id": "hit-01",
+            "at": 591
+          },
+          {
+            "id": "recover-start",
+            "at": 681
+          },
+          {
+            "id": "recover-end",
+            "at": 1076
+          }
+        ]
+      },
+      "flight": {
+        "motif": "bramble",
+        "colors": [
+          "#eb2359",
+          "#c6ff79"
+        ],
+        "hitMode": "simultaneous",
+        "releaseMs": 212,
+        "recoverMs": 681,
+        "targetMode": "row",
+        "row": "front",
+        "diagonal": false,
+        "support": false,
+        "subtitle": "握拳引根，地表由近及远开口，钩藤贴足反扣。",
+        "tuning": {
+          "chargeMs": 212,
+          "travelMs": 469,
+          "recoveryMs": 395,
+          "scale": 1,
+          "shake": 0,
+          "flash": 0,
+          "cutin": false,
+          "particleScale": 0.78
+        }
+      },
+      "legacyFile": "assets/fx/sequence-v2/skill-batch13.png"
     },
     {
       "name": "芒织雨",
@@ -54,45 +485,283 @@
       "skillName": "穿隙",
       "variant": "default",
       "defaultVariant": true,
-      "mode": "sheet",
-      "slug": "xs104-ult-default",
-      "file": "assets/fx/sequence-v2/xs104-skill-2-batch13.png",
-      "columns": 8,
-      "rows": 8,
-      "frames": 64,
-      "mood": "rage",
-      "subPalette": "r6_plant_briar_rain",
+      "mode": "action",
+      "slug": "xs104-ultimate-xs05",
       "palette": {
-        "primary": "#42BF78",
-        "accent": "#FF7A8F",
-        "tone": "#122B1E",
-        "vignette": "#2D4A3B"
+        "primary": "#eb2359",
+        "accent": "#c6ff79",
+        "tone": "#112f28",
+        "vignette": "#112f28"
       },
-      "env": {
-        "theme": "astral_jade",
-        "tone": "#122B1E",
-        "vignette": "#2D4A3B",
-        "rim": "#73E0A0",
-        "accent": "#FF7A8F",
-        "intensity": 1.12,
-        "motes": 38,
-        "groundPool": true,
-        "shatterOnUlt": true,
-        "hitStopOnUlt": true
-      },
-      "baseDuration": 3500,
+      "baseDuration": 1380,
       "hitTimes": [
-        1780
+        747
       ],
       "playbackRate": 1,
-      "scope": "shared",
-      "sizeFactor": 0.58,
+      "scope": "targets",
       "layer": "both",
       "blend": "normal",
+      "sizeFactor": 1.14,
       "anchor": {
         "x": 0.5,
-        "y": 0.72
-      }
+        "y": 0.41000000000000003
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 295
+        },
+        {
+          "id": "hit-01",
+          "at": 747
+        },
+        {
+          "id": "recover-start",
+          "at": 837
+        },
+        {
+          "id": "recover-end",
+          "at": 1380
+        }
+      ],
+      "reconstructionBatch": "xs-fx-batch05",
+      "sourceFrames": [
+        "assets/fx/custom/xs05-plate.png",
+        "assets/fx/custom/xs05-figures.png"
+      ],
+      "action": {
+        "cardId": "xs104",
+        "style": "bramble",
+        "route": "sting",
+        "normal": false,
+        "ultimate": true,
+        "releaseMs": 295,
+        "hitTimes": [
+          747
+        ],
+        "recoveryMs": 633,
+        "stride": 0.107,
+        "lift": 0.029,
+        "force": 0.94,
+        "mode": "simultaneous",
+        "sky": false,
+        "sound": "briar",
+        "approach": "cast",
+        "motion": {
+          "contact": 0.59,
+          "arc": -0.38,
+          "ink": "#112f28",
+          "shake": false
+        },
+        "direction": "前刺开缝，倒钩由地底窜到胸胁，叶刃越过受力点，赤刺翻向两侧。",
+        "materialFile": "assets/fx/custom/xs05-materials.webp",
+        "ink": "#112f28",
+        "poses": {
+          "windup": {
+            "file": "assets/battle/windup.webp",
+            "height": 0.85605,
+            "width": 0.57982,
+            "left": -0.24011,
+            "tip": [
+              0.29897,
+              -0.45695
+            ],
+            "sole": [
+              -0.12844,
+              -0.00528
+            ],
+            "grip": [
+              0.19258,
+              -0.41309
+            ]
+          },
+          "strike": {
+            "file": "assets/battle/strike.webp",
+            "height": 0.88723,
+            "width": 0.69872,
+            "left": -0.29583,
+            "tip": [
+              0.30503,
+              -0.40769
+            ],
+            "sole": [
+              0.24344,
+              -0.00548
+            ],
+            "grip": [
+              0.20705,
+              -0.40675
+            ]
+          },
+          "follow": {
+            "file": "assets/battle/follow.webp",
+            "height": 0.96376,
+            "width": 0.57369,
+            "left": -0.36118,
+            "tip": [
+              0.18416,
+              -0.3783
+            ],
+            "sole": [
+              -0.00528,
+              -0.00595
+            ],
+            "grip": [
+              0.10764,
+              -0.47535
+            ]
+          }
+        },
+        "cells": [
+          [
+            7,
+            7,
+            198,
+            370
+          ],
+          [
+            391,
+            7,
+            370,
+            187
+          ],
+          [
+            7,
+            391,
+            370,
+            351
+          ],
+          [
+            391,
+            391,
+            302,
+            370
+          ]
+        ],
+        "edges": [
+          [
+            0.7727,
+            0.9892,
+            0.9798,
+            0.1649
+          ],
+          [
+            0.4676,
+            0.9786,
+            0.9892,
+            0.5936
+          ],
+          [
+            0.7784,
+            0.9886,
+            0.9892,
+            0.8006
+          ],
+          [
+            0.0563,
+            0.9865,
+            0.9834,
+            0.0243
+          ]
+        ],
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 295
+          },
+          {
+            "id": "hit-01",
+            "at": 747
+          },
+          {
+            "id": "recover-start",
+            "at": 837
+          },
+          {
+            "id": "recover-end",
+            "at": 1380
+          }
+        ]
+      },
+      "flight": {
+        "motif": "bramble",
+        "colors": [
+          "#eb2359",
+          "#c6ff79"
+        ],
+        "hitMode": "simultaneous",
+        "releaseMs": 295,
+        "recoverMs": 837,
+        "targetMode": "column",
+        "row": null,
+        "diagonal": false,
+        "support": false,
+        "subtitle": "前刺开缝，倒钩由地底窜到胸胁，叶刃越过受力点，赤刺翻向两侧。",
+        "tuning": {
+          "chargeMs": 295,
+          "travelMs": 542,
+          "recoveryMs": 543,
+          "scale": 1,
+          "shake": 0,
+          "flash": 0,
+          "cutin": false,
+          "particleScale": 0.78
+        }
+      },
+      "legacyFile": "assets/fx/sequence-v2/xs104-skill-2-batch13.png"
     }
-  ]
+  ],
+  "forge05": {
+    "palette": [
+      "#29dfbf",
+      "#ffda77",
+      "#04332f"
+    ],
+    "pull": 0.118,
+    "tilt": 0.086,
+    "slot": 3,
+    "job": "翎刀游刺",
+    "look": "古铜皮肤、乌黑冠辫高马尾，孔雀蓝翎羽发扣、翡翠绿扫羽披肩与深墨紧身劲装，反握一对孔雀翎形短弯刀",
+    "materials": [
+      "锋尖朝右的孔雀翎弯匕",
+      "一道带羽枝纹理的锋利青金色上挑斩弧",
+      "巨大孔雀尾屏扇形打开，墨绿色雾中金翠羽眼，暗部通透",
+      "一小束飘飞的断羽和金色短绒"
+    ],
+    "normal": {
+      "route": "barb",
+      "sourceType": "melee",
+      "releaseMs": 158,
+      "hitMs": 394,
+      "recoveryMs": 297,
+      "count": 1,
+      "direction": "收肩擦肋，尾羽向后甩"
+    },
+    "skill": {
+      "route": "cover",
+      "sourceType": "melee",
+      "releaseMs": 239,
+      "hitMs": 552,
+      "recoveryMs": 413,
+      "count": 1,
+      "direction": "绕过前列低伏，翎尖挑开背甲"
+    },
+    "ultimate": {
+      "route": "peacock",
+      "sourceType": "melee",
+      "releaseMs": 342,
+      "hitMs": 785,
+      "recoveryMs": 564,
+      "count": 1,
+      "direction": "借翎屏遮步，越背反切，碎羽沿反向风道回流"
+    }
+  }
 }

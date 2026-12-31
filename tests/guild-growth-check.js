@@ -59,6 +59,14 @@ function harness(context) {
   return {w,Store,document:w.document,calls,reads,notices,click,forged};
 }
 
+test('the member roster explains automatic succession without a manual control',async context=>{
+  const h=harness(context);
+  await h.w.renderFleet();
+  await h.click('[data-fleet-tab="members"]');
+  assert.match(h.document.getElementById('fleet-pane').textContent,/北京时间 00:00.*超过 72 小时.*长老自动接任.*夺冠次数、近期夺冠和连冠/);
+  assert.equal(h.calls.length,0);
+});
+
 test('elder reviews applications and edits notices without controlling the admission mode',async context=>{
   const h=harness(context),guild=h.Store.profile.guild;
   Object.assign(guild,{role:'elder',can_manage:false,can_assign:false,can_review:true,manual_approval:true,applicants:[{id:'a1',user_id:91,name:'<申请人>'}]});

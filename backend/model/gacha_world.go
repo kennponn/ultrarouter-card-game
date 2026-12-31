@@ -108,34 +108,11 @@ func grantGachaSourceShards(state *GachaGameState, girl *GachaGirl, source strin
 }
 
 func grantGachaWholeCard(state *GachaGameState, girl *GachaGirl, source string) (GachaPullResult, error) {
-	var pull GachaPullResult
 	standardWorld := source == "world_standard" && gachaCardHasSource(girl, "summon")
 	if !standardWorld && (!slices.Contains([]string{"summon", "starter", "world"}, source) || !gachaCardHasSource(girl, source) || source == "world" && girl.Rarity != "R") {
-		return pull, ErrGachaCardSource
+		return GachaPullResult{}, ErrGachaCardSource
 	}
-	own := state.Girls[girl.ID]
-	pull.GirlID, pull.IsNew = girl.ID, !gachaCardOwned(own)
-	if pull.IsNew {
-		if own == nil {
-			own = &GachaOwnedGirl{Gems: newGachaGemSlots()}
-			state.Girls[girl.ID] = own
-		}
-		own.Level, own.Star = 1, gachaInitialStars(girl)
-		return pull, nil
-	}
-	pull.Dup = true
-	if source == "world" || standardWorld {
-		if own.Copies >= gachaMaxResource {
-			return pull, ErrGachaCapacity
-		}
-		own.Copies++
-	} else {
-		if err := grantGachaSourceShards(state, girl, source, girl.DupGain); err != nil {
-			return pull, err
-		}
-		pull.Shards = girl.DupGain
-	}
-	return pull, nil
+	return grantGachaExchangeCard(state, girl)
 }
 
 func recycleGachaWholeCopy(state *GachaGameState, id string, result *GachaActionResult) error {
@@ -143,11 +120,12 @@ func recycleGachaWholeCopy(state *GachaGameState, id string, result *GachaAction
 	if !gachaCardOwned(own) || own.Copies <= 0 || girl == nil || !gachaCardHasSource(girl, "summon") {
 		return ErrGachaFunds
 	}
-	if err := grantGachaSourceShards(state, girl, "summon", girl.DupGain); err != nil {
+	shards := gachaCatalog.Rarity[girl.Rarity].ShardToUnlock
+	if err := grantGachaSourceShards(state, girl, "summon", shards); err != nil {
 		return err
 	}
 	own.Copies--
-	result.Drops = append(result.Drops, fmt.Sprintf("%s重复整卡 −1，专属碎片 +%d", girl.Name, girl.DupGain))
+	result.Drops = append(result.Drops, fmt.Sprintf("%s重复整卡 −1，专属碎片 +%d", girl.Name, shards))
 	return nil
 }
 
@@ -447,9 +425,10 @@ func (rules gachaWorldRules) roll(state *GachaGameState, hero *GachaGirl, count 
 		if err != nil {
 			return err
 		}
+		receipt.Results = append(receipt.Results, outcome)
 		label := "整卡 ×1（新伙伴）"
 		if outcome.Dup {
-			label = "整卡 ×1（重复整卡已留存）"
+			label = fmt.Sprintf("专属碎片 ×%d（重复整卡 ×1 转化）", outcome.Shards)
 		}
 		receipt.Drops = append(receipt.Drops, girl.Name+label)
 	}

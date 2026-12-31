@@ -23,12 +23,13 @@
       "skillText": "【约印】造成150%特攻，并留下可净化约印2次目标行动；同时最多标记1人，新印替换旧印。随后以60%基础概率混乱1次行动；与所有硬控共用控制保护，不延长已有混乱。\n【契约加注】出手前可消耗1契约点，使本次混乱基础概率增加15个百分点，仍受95%成功率上限；默认目标怒气不低于75且没有控制保护时加注。没有契约仍能使用基础技能，一次技能无效会阻止伤害、约印和混乱，不退已付契约。\n【提案来源】本版用特殊能力标签管理契约，不因未证实的异能分类自动套用元素化免疫；可被净化的约印、控制保护与意志反制是明确的游戏规则。",
       "mood": "fury",
       "visualDirection": "绯紫幻影契约环绕敌身旋转，迷离双影漩涡触发混乱并烙下约印",
-      "durationMs": 3300,
+      "durationMs": 1290,
       "hitTimes": [
-        1300,
-        2100
+        760
       ],
-      "scope": "targets"
+      "scope": "single",
+      "baseDuration": 1290,
+      "storyboard": "青铜蛇首探出，契印随行"
     },
     "ultimate": {
       "skillKey": "xs080-skill-2",
@@ -45,9 +46,8 @@
     }
   },
   "assets": [
-    "assets/fx/custom/cast-seal.png",
-    "assets/fx/custom/skill-impact.png",
-    "assets/fx/custom/ult-impact.png"
+    "assets/fx/custom/strike28.webp",
+    "assets/fx/custom/strike28-parts.png"
   ],
-  "status": "in_progress"
+  "status": "review"
 }

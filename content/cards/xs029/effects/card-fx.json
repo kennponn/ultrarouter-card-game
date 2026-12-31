@@ -8,8 +8,203 @@
       "skillName": "回槌",
       "variant": "default",
       "defaultVariant": true,
+      "mode": "choreography",
+      "slug": "xs029-skill-recon02",
+      "file": "assets/fx/custom/recon02-subject.png",
+      "columns": 1,
+      "rows": 1,
+      "frames": 24,
+      "mood": "fury",
+      "subPalette": "earth_bronze_bell",
+      "palette": {
+        "primary": "#D5A667",
+        "accent": "#FFF2C5",
+        "tone": "#292218",
+        "vignette": "#59472C"
+      },
+      "env": {
+        "theme": "chrono_sand",
+        "tone": "#292218",
+        "vignette": "#59472C",
+        "rim": "#EDC78A",
+        "accent": "#FFF2C5",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 1550,
+      "hitTimes": [
+        732
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      },
+      "reconstructionBatch": "xs-fx-batch01-recon02",
+      "sourceFrames": [
+        "assets/fx/custom/recon02-subject.png",
+        "assets/fx/custom/recon03-detail.png",
+        "assets/fx/custom/recon04-materials.webp",
+        "assets/fx/custom/recon04-ready.webp",
+        "assets/fx/custom/recon04-strike.webp"
+      ],
+      "legacyFile": "assets/fx/sequence-v2/skill-batch05.png",
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 250
+        },
+        {
+          "id": "hit-01",
+          "at": 732
+        },
+        {
+          "id": "recover-end",
+          "at": 1550
+        }
+      ],
+      "choreography": {
+        "revision": 3,
+        "kind": "mallet",
+        "design": "屈膝托起铜槌，贴身扣地，岩缝回亮",
+        "support": false,
+        "detailFile": "assets/fx/custom/recon03-detail.png",
+        "materialFile": "assets/fx/custom/recon04-materials.webp",
+        "poses": {
+          "ready": "assets/fx/custom/recon04-ready.webp",
+          "strike": "assets/fx/custom/recon04-strike.webp"
+        }
+      },
+      "flight": {
+        "releaseMs": 250,
+        "recoverMs": 992,
+        "hitMode": "perTarget",
+        "targetMode": "enemy",
+        "support": false,
+        "colors": [
+          "#D5A667",
+          "#FFF2C5"
+        ]
+      },
+      "castFile": "assets/fx/custom/recon02-subject.png"
+    },
+    {
+      "name": "贺紬",
+      "skillKey": "xs029-skill-2",
+      "skillName": "五圈鼓地",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "choreography",
+      "slug": "xs029-xs029-skill-2-recon02",
+      "file": "assets/fx/custom/recon02-ultimate.png",
+      "columns": 1,
+      "rows": 1,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "earth_bronze_bell",
+      "palette": {
+        "primary": "#D5A667",
+        "accent": "#FFF2C5",
+        "tone": "#292218",
+        "vignette": "#59472C"
+      },
+      "env": {
+        "theme": "chrono_sand",
+        "tone": "#292218",
+        "vignette": "#59472C",
+        "rim": "#EDC78A",
+        "accent": "#FFF2C5",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 2240,
+      "hitTimes": [
+        1129
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.56,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      },
+      "reconstructionBatch": "xs-fx-batch01-recon02",
+      "sourceFrames": [
+        "assets/fx/custom/recon02-subject.png",
+        "assets/fx/custom/recon02-ultimate.png",
+        "assets/fx/custom/recon03-detail.png",
+        "assets/fx/custom/recon04-materials.webp",
+        "assets/fx/custom/recon04-ready.webp",
+        "assets/fx/custom/recon04-strike.webp"
+      ],
+      "legacyFile": "assets/fx/sequence-v2/xs029-skill-2-batch05.png",
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 300
+        },
+        {
+          "id": "hit-01",
+          "at": 1129
+        },
+        {
+          "id": "recover-end",
+          "at": 2240
+        }
+      ],
+      "choreography": {
+        "revision": 3,
+        "kind": "mallet",
+        "design": "一柄重槌从画外加速入场，双手接柄，铜沿压地后沿列掀起五道岩脊，碎石二次弹落",
+        "support": false,
+        "detailFile": "assets/fx/custom/recon03-detail.png",
+        "materialFile": "assets/fx/custom/recon04-materials.webp",
+        "poses": {
+          "ready": "assets/fx/custom/recon04-ready.webp",
+          "strike": "assets/fx/custom/recon04-strike.webp"
+        }
+      },
+      "flight": {
+        "releaseMs": 300,
+        "recoverMs": 1389,
+        "hitMode": "perTarget",
+        "targetMode": "column",
+        "support": false,
+        "colors": [
+          "#D5A667",
+          "#FFF2C5"
+        ]
+      },
+      "castFile": "assets/fx/custom/recon02-subject.png"
+    },
+    {
+      "name": "贺紬",
+      "skillKey": "skill",
+      "skillName": "回槌",
+      "variant": "legacy-default",
+      "defaultVariant": false,
       "mode": "sheet",
-      "slug": "xs029-skill-default",
+      "slug": "xs029-skill-default-legacy",
       "file": "assets/fx/sequence-v2/skill-batch05.png",
       "columns": 6,
       "rows": 4,
@@ -46,16 +241,17 @@
       "anchor": {
         "x": 0.5,
         "y": 0.72
-      }
+      },
+      "reconstructionBatch": "legacy"
     },
     {
       "name": "贺紬",
       "skillKey": "xs029-skill-2",
       "skillName": "五圈鼓地",
-      "variant": "default",
-      "defaultVariant": true,
+      "variant": "legacy-default",
+      "defaultVariant": false,
       "mode": "sheet",
-      "slug": "xs029-ult-default",
+      "slug": "xs029-ult-default-legacy",
       "file": "assets/fx/sequence-v2/xs029-skill-2-batch05.png",
       "columns": 8,
       "rows": 8,
@@ -92,7 +288,154 @@
       "anchor": {
         "x": 0.5,
         "y": 0.72
-      }
+      },
+      "reconstructionBatch": "legacy"
+    },
+    {
+      "name": "贺紬",
+      "skillKey": "skill",
+      "skillName": "回槌",
+      "variant": "recon01-replay",
+      "defaultVariant": false,
+      "mode": "sheet",
+      "slug": "xs029-skill-default-recon01-replay",
+      "file": "assets/fx/sequence-v2/skill-recon01.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "fury",
+      "subPalette": "earth_bronze_bell",
+      "palette": {
+        "primary": "#D5A667",
+        "accent": "#FFF2C5",
+        "tone": "#292218",
+        "vignette": "#59472C"
+      },
+      "env": {
+        "theme": "chrono_sand",
+        "tone": "#292218",
+        "vignette": "#59472C",
+        "rim": "#EDC78A",
+        "accent": "#FFF2C5",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2610,
+      "hitTimes": [
+        1362
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "back",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      },
+      "reconstructionBatch": "xs-fx-batch01",
+      "sourceFrames": [
+        "assets/fx/custom/skill-recon01-cast.png",
+        "assets/fx/custom/skill-recon01-impact.png"
+      ],
+      "previewGif": "assets/fx/custom/skill-recon01.gif",
+      "legacyFile": "assets/fx/sequence-v2/skill-batch05.png",
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 880
+        },
+        {
+          "id": "hit-01",
+          "at": 1362
+        },
+        {
+          "id": "recover-end",
+          "at": 2610
+        }
+      ]
+    },
+    {
+      "name": "贺紬",
+      "skillKey": "xs029-skill-2",
+      "skillName": "五圈鼓地",
+      "variant": "recon01-replay",
+      "defaultVariant": false,
+      "mode": "sheet",
+      "slug": "xs029-xs029-skill-2-default-recon01-replay",
+      "file": "assets/fx/sequence-v2/xs029-skill-2-recon01.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "earth_bronze_bell",
+      "palette": {
+        "primary": "#D5A667",
+        "accent": "#FFF2C5",
+        "tone": "#292218",
+        "vignette": "#59472C"
+      },
+      "env": {
+        "theme": "chrono_sand",
+        "tone": "#292218",
+        "vignette": "#59472C",
+        "rim": "#EDC78A",
+        "accent": "#FFF2C5",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3700,
+      "hitTimes": [
+        2029
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.56,
+      "layer": "back",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      },
+      "reconstructionBatch": "xs-fx-batch01",
+      "sourceFrames": [
+        "assets/fx/custom/ult-recon01-cast.png",
+        "assets/fx/custom/ult-recon01-impact.png"
+      ],
+      "previewGif": "assets/fx/custom/xs029-skill-2-recon01.gif",
+      "legacyFile": "assets/fx/sequence-v2/xs029-skill-2-batch05.png",
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 1200
+        },
+        {
+          "id": "hit-01",
+          "at": 2029
+        },
+        {
+          "id": "recover-end",
+          "at": 4800
+        }
+      ]
     }
-  ]
+  ],
+  "reconstructionBatch": "xs-fx-batch01-recon02",
+  "selectedAt": "2026-12-23",
+  "status": "review",
+  "legacyEntries": 2
 }

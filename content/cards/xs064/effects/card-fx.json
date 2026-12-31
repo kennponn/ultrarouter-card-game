@@ -4,49 +4,480 @@
   "entries": [
     {
       "name": "庄钉月",
+      "skillKey": "normal",
+      "skillName": "庄钉月·普攻",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "action",
+      "slug": "xs064-normal-xs05",
+      "palette": {
+        "primary": "#ad76ff",
+        "accent": "#ffdcfa",
+        "tone": "#2a103c",
+        "vignette": "#2a103c"
+      },
+      "baseDuration": 784,
+      "hitTimes": [
+        426
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "layer": "both",
+      "blend": "normal",
+      "sizeFactor": 0.65,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.52
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 166
+        },
+        {
+          "id": "hit-01",
+          "at": 426
+        },
+        {
+          "id": "recover-start",
+          "at": 516
+        },
+        {
+          "id": "recover-end",
+          "at": 784
+        }
+      ],
+      "reconstructionBatch": "xs-fx-batch05",
+      "sourceFrames": [
+        "assets/fx/custom/xs05-plate.png",
+        "assets/fx/custom/xs05-figures.png"
+      ],
+      "action": {
+        "cardId": "xs064",
+        "style": "seam",
+        "route": "thread",
+        "normal": true,
+        "ultimate": false,
+        "releaseMs": 166,
+        "hitTimes": [
+          426
+        ],
+        "recoveryMs": 358,
+        "stride": 0.0286,
+        "lift": 0.018,
+        "force": 0.43,
+        "mode": "simultaneous",
+        "sky": false,
+        "sound": "thorn",
+        "approach": "cast",
+        "motion": {
+          "contact": 0.48,
+          "arc": 0.18,
+          "ink": "#2a103c",
+          "shake": false
+        },
+        "direction": "反腕穿针，短线轻弹。",
+        "materialFile": "assets/fx/custom/xs05-materials.webp",
+        "ink": "#2a103c",
+        "poses": {
+          "windup": {
+            "file": "assets/battle/windup.webp",
+            "height": 0.96483,
+            "width": 0.33519,
+            "left": -0.16805,
+            "tip": [
+              0.14543,
+              -0.40043
+            ],
+            "sole": [
+              0.06373,
+              -0.00596
+            ],
+            "grip": [
+              0.09466,
+              -0.49846
+            ]
+          },
+          "strike": {
+            "file": "assets/battle/strike.webp",
+            "height": 0.96069,
+            "width": 0.36082,
+            "left": -0.16057,
+            "tip": [
+              0.17273,
+              -0.60697
+            ],
+            "sole": [
+              0.09337,
+              -0.00593
+            ],
+            "grip": [
+              0.10445,
+              -0.4465
+            ]
+          },
+          "follow": {
+            "file": "assets/battle/follow.webp",
+            "height": 0.96187,
+            "width": 0.34916,
+            "left": -0.17451,
+            "tip": [
+              0.15296,
+              -0.4185
+            ],
+            "sole": [
+              0.10569,
+              -0.00594
+            ],
+            "grip": [
+              0.10452,
+              -0.5107
+            ]
+          }
+        },
+        "cells": [
+          [
+            7,
+            7,
+            96,
+            370
+          ],
+          [
+            391,
+            7,
+            370,
+            263
+          ],
+          [
+            7,
+            391,
+            370,
+            271
+          ],
+          [
+            391,
+            391,
+            259,
+            370
+          ]
+        ],
+        "edges": [
+          [
+            0.4271,
+            0.9811,
+            0.9583,
+            0.1405
+          ],
+          [
+            0.7189,
+            0.9848,
+            0.9865,
+            0.0152
+          ],
+          [
+            0.8838,
+            0.9815,
+            0.9892,
+            0.3911
+          ],
+          [
+            0.5946,
+            0.9865,
+            0.9807,
+            0.5622
+          ]
+        ],
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 166
+          },
+          {
+            "id": "hit-01",
+            "at": 426
+          },
+          {
+            "id": "recover-start",
+            "at": 516
+          },
+          {
+            "id": "recover-end",
+            "at": 784
+          }
+        ]
+      },
+      "flight": {
+        "motif": "seam",
+        "colors": [
+          "#ad76ff",
+          "#ffdcfa"
+        ],
+        "hitMode": "simultaneous",
+        "releaseMs": 166,
+        "recoverMs": 516,
+        "targetMode": "single",
+        "row": null,
+        "diagonal": false,
+        "support": false,
+        "subtitle": "反腕穿针，短线轻弹。",
+        "tuning": {
+          "chargeMs": 166,
+          "travelMs": 350,
+          "recoveryMs": 268,
+          "scale": 1,
+          "shake": 0,
+          "flash": 0,
+          "cutin": false,
+          "particleScale": 0.78
+        }
+      }
+    },
+    {
+      "name": "庄钉月",
       "skillKey": "skill",
       "skillName": "沿影缝底",
       "variant": "default",
       "defaultVariant": true,
-      "mode": "sheet",
-      "slug": "xs064-skill-default",
-      "file": "assets/fx/sequence-v2/skill-batch16.png",
-      "columns": 6,
-      "rows": 4,
-      "frames": 24,
-      "mood": "fury",
-      "subPalette": "r6_dark_nail_moon",
+      "mode": "action",
+      "slug": "xs064-skill-xs05",
       "palette": {
-        "primary": "#7D78D9",
-        "accent": "#D9EEFF",
-        "tone": "#161733",
-        "vignette": "#2E3066"
+        "primary": "#ad76ff",
+        "accent": "#ffdcfa",
+        "tone": "#2a103c",
+        "vignette": "#2a103c"
       },
-      "env": {
-        "theme": "frost_mirror",
-        "tone": "#161733",
-        "vignette": "#2E3066",
-        "rim": "#ABA6F5",
-        "accent": "#D9EEFF",
-        "intensity": 0.85,
-        "motes": 24,
-        "groundPool": true,
-        "shatterOnUlt": false,
-        "hitStopOnUlt": false
-      },
-      "baseDuration": 2420,
+      "baseDuration": 1147,
       "hitTimes": [
-        1200
+        614
       ],
       "playbackRate": 1,
       "scope": "targets",
-      "sizeFactor": 0.72,
       "layer": "both",
       "blend": "normal",
+      "sizeFactor": 0.91,
       "anchor": {
         "x": 0.5,
-        "y": 0.72
-      }
+        "y": 0.78
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 243
+        },
+        {
+          "id": "hit-01",
+          "at": 614
+        },
+        {
+          "id": "recover-start",
+          "at": 704
+        },
+        {
+          "id": "recover-end",
+          "at": 1147
+        }
+      ],
+      "reconstructionBatch": "xs-fx-batch05",
+      "sourceFrames": [
+        "assets/fx/custom/xs05-plate.png",
+        "assets/fx/custom/xs05-figures.png"
+      ],
+      "action": {
+        "cardId": "xs064",
+        "style": "seam",
+        "route": "thread",
+        "normal": false,
+        "ultimate": false,
+        "releaseMs": 243,
+        "hitTimes": [
+          614
+        ],
+        "recoveryMs": 533,
+        "stride": 0.044,
+        "lift": 0.018,
+        "force": 0.59,
+        "mode": "simultaneous",
+        "sky": false,
+        "sound": "silk",
+        "approach": "cast",
+        "motion": {
+          "contact": 0.22,
+          "arc": -0.29,
+          "ink": "#2a103c",
+          "shake": false
+        },
+        "direction": "绷线掠低，由靴边穿出，影丝收口。",
+        "materialFile": "assets/fx/custom/xs05-materials.webp",
+        "ink": "#2a103c",
+        "poses": {
+          "windup": {
+            "file": "assets/battle/windup.webp",
+            "height": 0.96483,
+            "width": 0.33519,
+            "left": -0.16805,
+            "tip": [
+              0.14543,
+              -0.40043
+            ],
+            "sole": [
+              0.06373,
+              -0.00596
+            ],
+            "grip": [
+              0.09466,
+              -0.49846
+            ]
+          },
+          "strike": {
+            "file": "assets/battle/strike.webp",
+            "height": 0.96069,
+            "width": 0.36082,
+            "left": -0.16057,
+            "tip": [
+              0.17273,
+              -0.60697
+            ],
+            "sole": [
+              0.09337,
+              -0.00593
+            ],
+            "grip": [
+              0.10445,
+              -0.4465
+            ]
+          },
+          "follow": {
+            "file": "assets/battle/follow.webp",
+            "height": 0.96187,
+            "width": 0.34916,
+            "left": -0.17451,
+            "tip": [
+              0.15296,
+              -0.4185
+            ],
+            "sole": [
+              0.10569,
+              -0.00594
+            ],
+            "grip": [
+              0.10452,
+              -0.5107
+            ]
+          }
+        },
+        "cells": [
+          [
+            7,
+            7,
+            96,
+            370
+          ],
+          [
+            391,
+            7,
+            370,
+            263
+          ],
+          [
+            7,
+            391,
+            370,
+            271
+          ],
+          [
+            391,
+            391,
+            259,
+            370
+          ]
+        ],
+        "edges": [
+          [
+            0.4271,
+            0.9811,
+            0.9583,
+            0.1405
+          ],
+          [
+            0.7189,
+            0.9848,
+            0.9865,
+            0.0152
+          ],
+          [
+            0.8838,
+            0.9815,
+            0.9892,
+            0.3911
+          ],
+          [
+            0.5946,
+            0.9865,
+            0.9807,
+            0.5622
+          ]
+        ],
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 243
+          },
+          {
+            "id": "hit-01",
+            "at": 614
+          },
+          {
+            "id": "recover-start",
+            "at": 704
+          },
+          {
+            "id": "recover-end",
+            "at": 1147
+          }
+        ]
+      },
+      "flight": {
+        "motif": "seam",
+        "colors": [
+          "#ad76ff",
+          "#ffdcfa"
+        ],
+        "hitMode": "simultaneous",
+        "releaseMs": 243,
+        "recoverMs": 704,
+        "targetMode": "single",
+        "row": null,
+        "diagonal": false,
+        "support": false,
+        "subtitle": "绷线掠低，由靴边穿出，影丝收口。",
+        "tuning": {
+          "chargeMs": 243,
+          "travelMs": 461,
+          "recoveryMs": 443,
+          "scale": 1,
+          "shake": 0,
+          "flash": 0,
+          "cutin": false,
+          "particleScale": 0.78
+        }
+      },
+      "legacyFile": "assets/fx/sequence-v2/skill-batch16.png"
     },
     {
       "name": "庄钉月",
@@ -54,45 +485,283 @@
       "skillName": "同线拖步",
       "variant": "default",
       "defaultVariant": true,
-      "mode": "sheet",
-      "slug": "xs064-ult-default",
-      "file": "assets/fx/sequence-v2/xs064-skill-2-batch16.png",
-      "columns": 8,
-      "rows": 8,
-      "frames": 64,
-      "mood": "rage",
-      "subPalette": "r6_dark_nail_moon",
+      "mode": "action",
+      "slug": "xs064-ultimate-xs05",
       "palette": {
-        "primary": "#7D78D9",
-        "accent": "#D9EEFF",
-        "tone": "#161733",
-        "vignette": "#2E3066"
+        "primary": "#ad76ff",
+        "accent": "#ffdcfa",
+        "tone": "#2a103c",
+        "vignette": "#2a103c"
       },
-      "env": {
-        "theme": "frost_mirror",
-        "tone": "#161733",
-        "vignette": "#2E3066",
-        "rim": "#ABA6F5",
-        "accent": "#D9EEFF",
-        "intensity": 1.12,
-        "motes": 38,
-        "groundPool": true,
-        "shatterOnUlt": true,
-        "hitStopOnUlt": true
-      },
-      "baseDuration": 3520,
+      "baseDuration": 1403,
       "hitTimes": [
-        1800
+        778
       ],
       "playbackRate": 1,
-      "scope": "shared",
-      "sizeFactor": 0.58,
+      "scope": "targets",
       "layer": "both",
       "blend": "normal",
+      "sizeFactor": 1.14,
       "anchor": {
         "x": 0.5,
-        "y": 0.72
-      }
+        "y": 0.77
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 326
+        },
+        {
+          "id": "hit-01",
+          "at": 778
+        },
+        {
+          "id": "recover-start",
+          "at": 868
+        },
+        {
+          "id": "recover-end",
+          "at": 1403
+        }
+      ],
+      "reconstructionBatch": "xs-fx-batch05",
+      "sourceFrames": [
+        "assets/fx/custom/xs05-plate.png",
+        "assets/fx/custom/xs05-figures.png"
+      ],
+      "action": {
+        "cardId": "xs064",
+        "style": "seam",
+        "route": "pin",
+        "normal": false,
+        "ultimate": true,
+        "releaseMs": 326,
+        "hitTimes": [
+          778
+        ],
+        "recoveryMs": 625,
+        "stride": 0.044,
+        "lift": 0.018,
+        "force": 0.78,
+        "mode": "simultaneous",
+        "sky": true,
+        "sound": "silk",
+        "approach": "cast",
+        "motion": {
+          "contact": 0.23,
+          "arc": 0,
+          "ink": "#2a103c",
+          "shake": false
+        },
+        "direction": "针尖离开画布上缘后逐一入画，钉入影缝。低处的弯钩沿拖线收紧。",
+        "materialFile": "assets/fx/custom/xs05-materials.webp",
+        "ink": "#2a103c",
+        "poses": {
+          "windup": {
+            "file": "assets/battle/windup.webp",
+            "height": 0.96483,
+            "width": 0.33519,
+            "left": -0.16805,
+            "tip": [
+              0.14543,
+              -0.40043
+            ],
+            "sole": [
+              0.06373,
+              -0.00596
+            ],
+            "grip": [
+              0.09466,
+              -0.49846
+            ]
+          },
+          "strike": {
+            "file": "assets/battle/strike.webp",
+            "height": 0.96069,
+            "width": 0.36082,
+            "left": -0.16057,
+            "tip": [
+              0.17273,
+              -0.60697
+            ],
+            "sole": [
+              0.09337,
+              -0.00593
+            ],
+            "grip": [
+              0.10445,
+              -0.4465
+            ]
+          },
+          "follow": {
+            "file": "assets/battle/follow.webp",
+            "height": 0.96187,
+            "width": 0.34916,
+            "left": -0.17451,
+            "tip": [
+              0.15296,
+              -0.4185
+            ],
+            "sole": [
+              0.10569,
+              -0.00594
+            ],
+            "grip": [
+              0.10452,
+              -0.5107
+            ]
+          }
+        },
+        "cells": [
+          [
+            7,
+            7,
+            96,
+            370
+          ],
+          [
+            391,
+            7,
+            370,
+            263
+          ],
+          [
+            7,
+            391,
+            370,
+            271
+          ],
+          [
+            391,
+            391,
+            259,
+            370
+          ]
+        ],
+        "edges": [
+          [
+            0.4271,
+            0.9811,
+            0.9583,
+            0.1405
+          ],
+          [
+            0.7189,
+            0.9848,
+            0.9865,
+            0.0152
+          ],
+          [
+            0.8838,
+            0.9815,
+            0.9892,
+            0.3911
+          ],
+          [
+            0.5946,
+            0.9865,
+            0.9807,
+            0.5622
+          ]
+        ],
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 326
+          },
+          {
+            "id": "hit-01",
+            "at": 778
+          },
+          {
+            "id": "recover-start",
+            "at": 868
+          },
+          {
+            "id": "recover-end",
+            "at": 1403
+          }
+        ]
+      },
+      "flight": {
+        "motif": "seam",
+        "colors": [
+          "#ad76ff",
+          "#ffdcfa"
+        ],
+        "hitMode": "simultaneous",
+        "releaseMs": 326,
+        "recoverMs": 868,
+        "targetMode": "column",
+        "row": null,
+        "diagonal": false,
+        "support": false,
+        "subtitle": "针尖离开画布上缘后逐一入画，钉入影缝。低处的弯钩沿拖线收紧。",
+        "tuning": {
+          "chargeMs": 326,
+          "travelMs": 542,
+          "recoveryMs": 535,
+          "scale": 1,
+          "shake": 0,
+          "flash": 0,
+          "cutin": false,
+          "particleScale": 0.78
+        }
+      },
+      "legacyFile": "assets/fx/sequence-v2/xs064-skill-2-batch16.png"
     }
-  ]
+  ],
+  "forge05": {
+    "palette": [
+      "#d875ef",
+      "#ffe5fe",
+      "#251342"
+    ],
+    "pull": 0.078,
+    "tilt": 0.084,
+    "slot": 3,
+    "job": "缝影奇袭者",
+    "look": "灰紫卷发高髻、月白线轴簪、浅紫泡袖与紫黑刺客短衣，软底靴，手指绕绷紧的玫紫缝线与冰银长针",
+    "materials": [
+      "横置穿影银针，针尖向右，针眼拖紫红丝线",
+      "从地表暗影中绷紧拱起的三条玫紫丝带，缝线形尖钩",
+      "月光下倾倒的巨大古典提花织机，垂下一排极细紫纱经线",
+      "一小簇逆向回弹的断丝和月白针片"
+    ],
+    "normal": {
+      "route": "pin",
+      "sourceType": "melee",
+      "releaseMs": 160,
+      "hitMs": 406,
+      "recoveryMs": 325,
+      "count": 1,
+      "direction": "藏针进身，贴紧一线"
+    },
+    "skill": {
+      "route": "baste",
+      "sourceType": "ground",
+      "releaseMs": 282,
+      "hitMs": 593,
+      "recoveryMs": 416,
+      "count": 1,
+      "direction": "从脚边捉影，银针穿过暗面"
+    },
+    "ultimate": {
+      "route": "loom",
+      "sourceType": "ground",
+      "releaseMs": 423,
+      "hitMs": 901,
+      "recoveryMs": 622,
+      "count": 2,
+      "direction": "织机倒转，鞋底影线绷紧，将同列穿在一梭"
+    }
+  }
 }

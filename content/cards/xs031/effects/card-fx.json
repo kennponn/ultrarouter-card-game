@@ -8,8 +8,205 @@
       "skillName": "杖顶养云",
       "variant": "default",
       "defaultVariant": true,
+      "mode": "choreography",
+      "slug": "xs031-skill-recon02",
+      "file": "assets/fx/custom/recon02-subject.png",
+      "columns": 1,
+      "rows": 1,
+      "frames": 24,
+      "mood": "fury",
+      "subPalette": "r5_thunder_porcelain_cloud",
+      "palette": {
+        "primary": "#5EB2FF",
+        "accent": "#FFF199",
+        "tone": "#142342",
+        "vignette": "#264480"
+      },
+      "env": {
+        "theme": "thunder_storm",
+        "tone": "#142342",
+        "vignette": "#264480",
+        "rim": "#8FD0FF",
+        "accent": "#FFF199",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 1350,
+      "hitTimes": [
+        680
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      },
+      "reconstructionBatch": "xs-fx-batch01-recon02",
+      "sourceFrames": [
+        "assets/fx/custom/recon02-subject.png",
+        "assets/fx/custom/recon03-detail.png",
+        "assets/fx/custom/recon04-materials.webp",
+        "assets/fx/custom/recon04-ready.webp",
+        "assets/fx/custom/recon04-strike.webp"
+      ],
+      "legacyFile": "assets/fx/sequence-v2/skill-batch08.png",
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 240
+        },
+        {
+          "id": "hit-01",
+          "at": 680
+        },
+        {
+          "id": "recover-end",
+          "at": 1350
+        }
+      ],
+      "choreography": {
+        "revision": 3,
+        "kind": "storm",
+        "design": "举杖引云，从可见上沿之外引落青雷",
+        "support": false,
+        "detailFile": "assets/fx/custom/recon03-detail.png",
+        "materialFile": "assets/fx/custom/recon04-materials.webp",
+        "poses": {
+          "ready": "assets/fx/custom/recon04-ready.webp",
+          "strike": "assets/fx/custom/recon04-strike.webp"
+        }
+      },
+      "flight": {
+        "releaseMs": 240,
+        "recoverMs": 940,
+        "hitMode": "perTarget",
+        "targetMode": "row",
+        "support": false,
+        "colors": [
+          "#5EB2FF",
+          "#FFF199"
+        ],
+        "row": "back"
+      },
+      "castFile": "assets/fx/custom/recon02-subject.png"
+    },
+    {
+      "name": "费青瓷",
+      "skillKey": "xs031-skill-2",
+      "skillName": "雷循足迹",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "choreography",
+      "slug": "xs031-xs031-skill-2-recon02",
+      "file": "assets/fx/custom/recon02-ultimate.png",
+      "columns": 1,
+      "rows": 1,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "r5_thunder_porcelain_cloud",
+      "palette": {
+        "primary": "#5EB2FF",
+        "accent": "#FFF199",
+        "tone": "#142342",
+        "vignette": "#264480"
+      },
+      "env": {
+        "theme": "thunder_storm",
+        "tone": "#142342",
+        "vignette": "#264480",
+        "rim": "#8FD0FF",
+        "accent": "#FFF199",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 1670,
+      "hitTimes": [
+        920
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.58,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      },
+      "reconstructionBatch": "xs-fx-batch01-recon02",
+      "sourceFrames": [
+        "assets/fx/custom/recon02-subject.png",
+        "assets/fx/custom/recon02-ultimate.png",
+        "assets/fx/custom/recon03-detail.png",
+        "assets/fx/custom/recon04-materials.webp",
+        "assets/fx/custom/recon04-ready.webp",
+        "assets/fx/custom/recon04-strike.webp"
+      ],
+      "legacyFile": "assets/fx/sequence-v2/xs031-skill-2-batch08.png",
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 280
+        },
+        {
+          "id": "hit-01",
+          "at": 920
+        },
+        {
+          "id": "recover-end",
+          "at": 1670
+        }
+      ],
+      "choreography": {
+        "revision": 3,
+        "kind": "storm",
+        "design": "依站位由远及近开叉，雷尖同拍触胸，后排沿实际目标接电入地",
+        "support": false,
+        "detailFile": "assets/fx/custom/recon03-detail.png",
+        "materialFile": "assets/fx/custom/recon04-materials.webp",
+        "poses": {
+          "ready": "assets/fx/custom/recon04-ready.webp",
+          "strike": "assets/fx/custom/recon04-strike.webp"
+        }
+      },
+      "flight": {
+        "releaseMs": 280,
+        "recoverMs": 1180,
+        "hitMode": "perTarget",
+        "targetMode": "row",
+        "support": false,
+        "colors": [
+          "#5EB2FF",
+          "#FFF199"
+        ],
+        "row": "back"
+      },
+      "castFile": "assets/fx/custom/recon02-subject.png"
+    },
+    {
+      "name": "费青瓷",
+      "skillKey": "skill",
+      "skillName": "杖顶养云",
+      "variant": "legacy-default",
+      "defaultVariant": false,
       "mode": "sheet",
-      "slug": "xs031-skill-default",
+      "slug": "xs031-skill-default-legacy",
       "file": "assets/fx/sequence-v2/skill-batch08.png",
       "columns": 6,
       "rows": 4,
@@ -46,16 +243,17 @@
       "anchor": {
         "x": 0.5,
         "y": 0.72
-      }
+      },
+      "reconstructionBatch": "legacy"
     },
     {
       "name": "费青瓷",
       "skillKey": "xs031-skill-2",
       "skillName": "雷循足迹",
-      "variant": "default",
-      "defaultVariant": true,
+      "variant": "legacy-default",
+      "defaultVariant": false,
       "mode": "sheet",
-      "slug": "xs031-ult-default",
+      "slug": "xs031-ult-default-legacy",
       "file": "assets/fx/sequence-v2/xs031-skill-2-batch08.png",
       "columns": 8,
       "rows": 8,
@@ -92,7 +290,154 @@
       "anchor": {
         "x": 0.5,
         "y": 0.72
-      }
+      },
+      "reconstructionBatch": "legacy"
+    },
+    {
+      "name": "费青瓷",
+      "skillKey": "skill",
+      "skillName": "杖顶养云",
+      "variant": "recon01-replay",
+      "defaultVariant": false,
+      "mode": "sheet",
+      "slug": "xs031-skill-default-recon01-replay",
+      "file": "assets/fx/sequence-v2/skill-recon01.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "fury",
+      "subPalette": "r5_thunder_porcelain_cloud",
+      "palette": {
+        "primary": "#5EB2FF",
+        "accent": "#FFF199",
+        "tone": "#142342",
+        "vignette": "#264480"
+      },
+      "env": {
+        "theme": "thunder_storm",
+        "tone": "#142342",
+        "vignette": "#264480",
+        "rim": "#8FD0FF",
+        "accent": "#FFF199",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2510,
+      "hitTimes": [
+        1220
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "back",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      },
+      "reconstructionBatch": "xs-fx-batch01",
+      "sourceFrames": [
+        "assets/fx/custom/skill-recon01-cast.png",
+        "assets/fx/custom/skill-recon01-impact.png"
+      ],
+      "previewGif": "assets/fx/custom/skill-recon01.gif",
+      "legacyFile": "assets/fx/sequence-v2/skill-batch08.png",
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 780
+        },
+        {
+          "id": "hit-01",
+          "at": 1220
+        },
+        {
+          "id": "recover-end",
+          "at": 2510
+        }
+      ]
+    },
+    {
+      "name": "费青瓷",
+      "skillKey": "xs031-skill-2",
+      "skillName": "雷循足迹",
+      "variant": "recon01-replay",
+      "defaultVariant": false,
+      "mode": "sheet",
+      "slug": "xs031-xs031-skill-2-default-recon01-replay",
+      "file": "assets/fx/sequence-v2/xs031-skill-2-recon01.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "r5_thunder_porcelain_cloud",
+      "palette": {
+        "primary": "#5EB2FF",
+        "accent": "#FFF199",
+        "tone": "#142342",
+        "vignette": "#264480"
+      },
+      "env": {
+        "theme": "thunder_storm",
+        "tone": "#142342",
+        "vignette": "#264480",
+        "rim": "#8FD0FF",
+        "accent": "#FFF199",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3400,
+      "hitTimes": [
+        1840
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.58,
+      "layer": "back",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      },
+      "reconstructionBatch": "xs-fx-batch01",
+      "sourceFrames": [
+        "assets/fx/custom/ult-recon01-cast.png",
+        "assets/fx/custom/ult-recon01-impact.png"
+      ],
+      "previewGif": "assets/fx/custom/xs031-skill-2-recon01.gif",
+      "legacyFile": "assets/fx/sequence-v2/xs031-skill-2-batch08.png",
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 1200
+        },
+        {
+          "id": "hit-01",
+          "at": 1840
+        },
+        {
+          "id": "recover-end",
+          "at": 4800
+        }
+      ]
     }
-  ]
+  ],
+  "reconstructionBatch": "xs-fx-batch01-recon02",
+  "selectedAt": "2026-12-23",
+  "status": "review",
+  "legacyEntries": 2
 }

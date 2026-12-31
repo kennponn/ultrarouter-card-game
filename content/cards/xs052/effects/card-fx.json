@@ -8,12 +8,10 @@
       "skillName": "凉火熨伤",
       "variant": "heal",
       "defaultVariant": true,
-      "mode": "sheet",
+      "mode": "choreography",
       "slug": "xs052-skill-heal",
-      "file": "assets/fx/sequence-v2/skill-batch03.png",
-      "columns": 6,
-      "rows": 4,
-      "frames": 24,
+      "file": "assets/fx/custom/strike28.webp",
+      "frames": 80,
       "mood": "calm",
       "subPalette": "fire_cool_ember",
       "palette": {
@@ -22,29 +20,59 @@
         "tone": "#17393D",
         "vignette": "#29696E"
       },
-      "env": {
-        "theme": "cool_ember",
-        "tone": "#17393D",
-        "vignette": "#29696E",
-        "rim": "#92EFE6",
-        "accent": "#F8CA82",
-        "intensity": 0.85,
-        "motes": 24,
-        "groundPool": true,
-        "shatterOnUlt": false,
-        "hitStopOnUlt": false
-      },
-      "baseDuration": 2300,
-      "hitTimes": [],
+      "baseDuration": 1330,
+      "hitTimes": [
+        800
+      ],
       "playbackRate": 1,
-      "scope": "targets",
-      "sizeFactor": 0.72,
-      "layer": "both",
-      "blend": "normal",
-      "anchor": {
-        "x": 0.5,
-        "y": 0.72
-      }
+      "timeScale": 1,
+      "choreography": {
+        "kind": "strike28",
+        "gesture": "arrows"
+      },
+      "flight": {
+        "releaseMs": 288,
+        "recoverMs": 910,
+        "hitMode": "perTarget",
+        "targetMode": "ally",
+        "support": true,
+        "row": "front",
+        "diagonal": false,
+        "targetCount": 1,
+        "colors": [
+          "#68DFD4",
+          "#F8CA82"
+        ],
+        "subtitle": "薄荷翎穿过伤处",
+        "sound": "heal",
+        "tuning": {
+          "chargeMs": 288,
+          "travelMs": 622,
+          "recoveryMs": 420
+        }
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 288
+        },
+        {
+          "id": "hit-01",
+          "at": 800
+        },
+        {
+          "id": "recover-start",
+          "at": 910
+        },
+        {
+          "id": "recover-end",
+          "at": 1330
+        }
+      ]
     },
     {
       "name": "苗燧白",
@@ -52,12 +80,10 @@
       "skillName": "凉火熨伤",
       "variant": "low",
       "defaultVariant": false,
-      "mode": "sheet",
+      "mode": "choreography",
       "slug": "xs052-skill-low",
-      "file": "assets/fx/sequence-v2/skill-batch03.png",
-      "columns": 6,
-      "rows": 4,
-      "frames": 24,
+      "file": "assets/fx/custom/strike28.webp",
+      "frames": 80,
       "mood": "calm",
       "subPalette": "fire_cool_ember",
       "palette": {
@@ -66,29 +92,59 @@
         "tone": "#17393D",
         "vignette": "#29696E"
       },
-      "env": {
-        "theme": "cool_ember",
-        "tone": "#17393D",
-        "vignette": "#29696E",
-        "rim": "#92EFE6",
-        "accent": "#F8CA82",
-        "intensity": 0.85,
-        "motes": 24,
-        "groundPool": true,
-        "shatterOnUlt": false,
-        "hitStopOnUlt": false
-      },
-      "baseDuration": 2300,
-      "hitTimes": [],
+      "baseDuration": 1330,
+      "hitTimes": [
+        800
+      ],
       "playbackRate": 1,
-      "scope": "targets",
-      "sizeFactor": 0.72,
-      "layer": "both",
-      "blend": "normal",
-      "anchor": {
-        "x": 0.5,
-        "y": 0.72
-      }
+      "timeScale": 1,
+      "choreography": {
+        "kind": "strike28",
+        "gesture": "arrows"
+      },
+      "flight": {
+        "releaseMs": 288,
+        "recoverMs": 910,
+        "hitMode": "perTarget",
+        "targetMode": "ally",
+        "support": true,
+        "row": "front",
+        "diagonal": false,
+        "targetCount": 1,
+        "colors": [
+          "#68DFD4",
+          "#F8CA82"
+        ],
+        "subtitle": "薄荷翎穿过伤处",
+        "sound": "heal",
+        "tuning": {
+          "chargeMs": 288,
+          "travelMs": 622,
+          "recoveryMs": 420
+        }
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 288
+        },
+        {
+          "id": "hit-01",
+          "at": 800
+        },
+        {
+          "id": "recover-start",
+          "at": 910
+        },
+        {
+          "id": "recover-end",
+          "at": 1330
+        }
+      ]
     },
     {
       "name": "苗燧白",
@@ -96,12 +152,10 @@
       "skillName": "凉火熨伤",
       "variant": "default",
       "defaultVariant": false,
-      "mode": "sheet",
+      "mode": "choreography",
       "slug": "xs052-skill-default",
-      "file": "assets/fx/sequence-v2/skill-batch03.png",
-      "columns": 6,
-      "rows": 4,
-      "frames": 24,
+      "file": "assets/fx/custom/strike28.webp",
+      "frames": 80,
       "mood": "calm",
       "subPalette": "fire_cool_ember",
       "palette": {
@@ -110,29 +164,59 @@
         "tone": "#17393D",
         "vignette": "#29696E"
       },
-      "env": {
-        "theme": "cool_ember",
-        "tone": "#17393D",
-        "vignette": "#29696E",
-        "rim": "#92EFE6",
-        "accent": "#F8CA82",
-        "intensity": 0.85,
-        "motes": 24,
-        "groundPool": true,
-        "shatterOnUlt": false,
-        "hitStopOnUlt": false
-      },
-      "baseDuration": 2300,
-      "hitTimes": [],
+      "baseDuration": 1330,
+      "hitTimes": [
+        800
+      ],
       "playbackRate": 1,
-      "scope": "targets",
-      "sizeFactor": 0.72,
-      "layer": "both",
-      "blend": "normal",
-      "anchor": {
-        "x": 0.5,
-        "y": 0.72
-      }
+      "timeScale": 1,
+      "choreography": {
+        "kind": "strike28",
+        "gesture": "arrows"
+      },
+      "flight": {
+        "releaseMs": 288,
+        "recoverMs": 910,
+        "hitMode": "perTarget",
+        "targetMode": "ally",
+        "support": true,
+        "row": "front",
+        "diagonal": false,
+        "targetCount": 1,
+        "colors": [
+          "#68DFD4",
+          "#F8CA82"
+        ],
+        "subtitle": "薄荷翎穿过伤处",
+        "sound": "heal",
+        "tuning": {
+          "chargeMs": 288,
+          "travelMs": 622,
+          "recoveryMs": 420
+        }
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 288
+        },
+        {
+          "id": "hit-01",
+          "at": 800
+        },
+        {
+          "id": "recover-start",
+          "at": 910
+        },
+        {
+          "id": "recover-end",
+          "at": 1330
+        }
+      ]
     },
     {
       "name": "苗燧白",
@@ -140,12 +224,10 @@
       "skillName": "张翼托担",
       "variant": "chase",
       "defaultVariant": true,
-      "mode": "sheet",
+      "mode": "choreography",
       "slug": "xs052-ult-chase",
-      "file": "assets/fx/sequence-v2/xs052-skill-2-batch03.png",
-      "columns": 8,
-      "rows": 8,
-      "frames": 64,
+      "file": "assets/fx/custom/strike28.webp",
+      "frames": 130,
       "mood": "fury",
       "subPalette": "fire_cool_ember",
       "palette": {
@@ -154,31 +236,64 @@
         "tone": "#17393D",
         "vignette": "#29696E"
       },
-      "env": {
-        "theme": "cool_ember",
-        "tone": "#17393D",
-        "vignette": "#29696E",
-        "rim": "#92EFE6",
-        "accent": "#F8CA82",
-        "intensity": 1.12,
-        "motes": 38,
-        "groundPool": true,
-        "shatterOnUlt": false,
-        "hitStopOnUlt": true
-      },
-      "baseDuration": 3600,
+      "baseDuration": 2160,
       "hitTimes": [
-        1750
+        1260,
+        1530
       ],
       "playbackRate": 1,
-      "scope": "shared",
-      "sizeFactor": 0.56,
-      "layer": "both",
-      "blend": "normal",
-      "anchor": {
-        "x": 0.5,
-        "y": 0.72
-      }
+      "timeScale": 1,
+      "choreography": {
+        "kind": "strike28",
+        "gesture": "arrows"
+      },
+      "flight": {
+        "releaseMs": 529,
+        "recoverMs": 1640,
+        "hitMode": "perTarget",
+        "targetMode": "single",
+        "support": false,
+        "row": "front",
+        "diagonal": true,
+        "targetCount": 1,
+        "colors": [
+          "#68DFD4",
+          "#F8CA82"
+        ],
+        "subtitle": "凤爪斜踢，羽翼护送受援者",
+        "sound": "cast",
+        "tuning": {
+          "chargeMs": 529,
+          "travelMs": 1111,
+          "recoveryMs": 520
+        }
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 529
+        },
+        {
+          "id": "hit-01",
+          "at": 1260
+        },
+        {
+          "id": "hit-02",
+          "at": 1530
+        },
+        {
+          "id": "recover-start",
+          "at": 1640
+        },
+        {
+          "id": "recover-end",
+          "at": 2160
+        }
+      ]
     },
     {
       "name": "苗燧白",
@@ -186,12 +301,10 @@
       "skillName": "张翼托担",
       "variant": "escort",
       "defaultVariant": false,
-      "mode": "sheet",
+      "mode": "choreography",
       "slug": "xs052-ult-escort",
-      "file": "assets/fx/sequence-v2/xs052-skill-2-batch03.png",
-      "columns": 8,
-      "rows": 8,
-      "frames": 64,
+      "file": "assets/fx/custom/strike28.webp",
+      "frames": 130,
       "mood": "fury",
       "subPalette": "fire_cool_ember",
       "palette": {
@@ -200,31 +313,64 @@
         "tone": "#17393D",
         "vignette": "#29696E"
       },
-      "env": {
-        "theme": "cool_ember",
-        "tone": "#17393D",
-        "vignette": "#29696E",
-        "rim": "#92EFE6",
-        "accent": "#F8CA82",
-        "intensity": 1.12,
-        "motes": 38,
-        "groundPool": true,
-        "shatterOnUlt": false,
-        "hitStopOnUlt": true
-      },
-      "baseDuration": 3600,
+      "baseDuration": 2160,
       "hitTimes": [
-        1750
+        1260,
+        1530
       ],
       "playbackRate": 1,
-      "scope": "shared",
-      "sizeFactor": 0.56,
-      "layer": "both",
-      "blend": "normal",
-      "anchor": {
-        "x": 0.5,
-        "y": 0.72
-      }
+      "timeScale": 1,
+      "choreography": {
+        "kind": "strike28",
+        "gesture": "arrows"
+      },
+      "flight": {
+        "releaseMs": 529,
+        "recoverMs": 1640,
+        "hitMode": "perTarget",
+        "targetMode": "single",
+        "support": false,
+        "row": "front",
+        "diagonal": true,
+        "targetCount": 1,
+        "colors": [
+          "#68DFD4",
+          "#F8CA82"
+        ],
+        "subtitle": "凤爪斜踢，羽翼护送受援者",
+        "sound": "cast",
+        "tuning": {
+          "chargeMs": 529,
+          "travelMs": 1111,
+          "recoveryMs": 520
+        }
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 529
+        },
+        {
+          "id": "hit-01",
+          "at": 1260
+        },
+        {
+          "id": "hit-02",
+          "at": 1530
+        },
+        {
+          "id": "recover-start",
+          "at": 1640
+        },
+        {
+          "id": "recover-end",
+          "at": 2160
+        }
+      ]
     },
     {
       "name": "苗燧白",
@@ -232,12 +378,10 @@
       "skillName": "张翼托担",
       "variant": "basic",
       "defaultVariant": false,
-      "mode": "sheet",
+      "mode": "choreography",
       "slug": "xs052-ult-basic",
-      "file": "assets/fx/sequence-v2/xs052-skill-2-batch03.png",
-      "columns": 8,
-      "rows": 8,
-      "frames": 64,
+      "file": "assets/fx/custom/strike28.webp",
+      "frames": 114,
       "mood": "fury",
       "subPalette": "fire_cool_ember",
       "palette": {
@@ -246,31 +390,59 @@
         "tone": "#17393D",
         "vignette": "#29696E"
       },
-      "env": {
-        "theme": "cool_ember",
-        "tone": "#17393D",
-        "vignette": "#29696E",
-        "rim": "#92EFE6",
-        "accent": "#F8CA82",
-        "intensity": 1.12,
-        "motes": 38,
-        "groundPool": true,
-        "shatterOnUlt": false,
-        "hitStopOnUlt": true
-      },
-      "baseDuration": 3600,
+      "baseDuration": 1890,
       "hitTimes": [
-        1750
+        1260
       ],
       "playbackRate": 1,
-      "scope": "shared",
-      "sizeFactor": 0.56,
-      "layer": "both",
-      "blend": "normal",
-      "anchor": {
-        "x": 0.5,
-        "y": 0.72
-      }
+      "timeScale": 1,
+      "choreography": {
+        "kind": "strike28",
+        "gesture": "arrows"
+      },
+      "flight": {
+        "releaseMs": 529,
+        "recoverMs": 1370,
+        "hitMode": "perTarget",
+        "targetMode": "single",
+        "support": false,
+        "row": "front",
+        "diagonal": true,
+        "targetCount": 1,
+        "colors": [
+          "#68DFD4",
+          "#F8CA82"
+        ],
+        "subtitle": "凤爪斜踢，羽翼护送受援者",
+        "sound": "cast",
+        "tuning": {
+          "chargeMs": 529,
+          "travelMs": 841,
+          "recoveryMs": 520
+        }
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 529
+        },
+        {
+          "id": "hit-01",
+          "at": 1260
+        },
+        {
+          "id": "recover-start",
+          "at": 1370
+        },
+        {
+          "id": "recover-end",
+          "at": 1890
+        }
+      ]
     },
     {
       "name": "苗燧白",
@@ -278,12 +450,10 @@
       "skillName": "张翼托担",
       "variant": "default",
       "defaultVariant": false,
-      "mode": "sheet",
+      "mode": "choreography",
       "slug": "xs052-ult-default",
-      "file": "assets/fx/sequence-v2/xs052-skill-2-batch03.png",
-      "columns": 8,
-      "rows": 8,
-      "frames": 64,
+      "file": "assets/fx/custom/strike28.webp",
+      "frames": 130,
       "mood": "fury",
       "subPalette": "fire_cool_ember",
       "palette": {
@@ -292,31 +462,64 @@
         "tone": "#17393D",
         "vignette": "#29696E"
       },
-      "env": {
-        "theme": "cool_ember",
-        "tone": "#17393D",
-        "vignette": "#29696E",
-        "rim": "#92EFE6",
-        "accent": "#F8CA82",
-        "intensity": 1.12,
-        "motes": 38,
-        "groundPool": true,
-        "shatterOnUlt": false,
-        "hitStopOnUlt": true
-      },
-      "baseDuration": 3600,
+      "baseDuration": 2160,
       "hitTimes": [
-        1750
+        1260,
+        1530
       ],
       "playbackRate": 1,
-      "scope": "shared",
-      "sizeFactor": 0.56,
-      "layer": "both",
-      "blend": "normal",
-      "anchor": {
-        "x": 0.5,
-        "y": 0.72
-      }
+      "timeScale": 1,
+      "choreography": {
+        "kind": "strike28",
+        "gesture": "arrows"
+      },
+      "flight": {
+        "releaseMs": 529,
+        "recoverMs": 1640,
+        "hitMode": "perTarget",
+        "targetMode": "single",
+        "support": false,
+        "row": "front",
+        "diagonal": true,
+        "targetCount": 1,
+        "colors": [
+          "#68DFD4",
+          "#F8CA82"
+        ],
+        "subtitle": "凤爪斜踢，羽翼护送受援者",
+        "sound": "cast",
+        "tuning": {
+          "chargeMs": 529,
+          "travelMs": 1111,
+          "recoveryMs": 520
+        }
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 529
+        },
+        {
+          "id": "hit-01",
+          "at": 1260
+        },
+        {
+          "id": "hit-02",
+          "at": 1530
+        },
+        {
+          "id": "recover-start",
+          "at": 1640
+        },
+        {
+          "id": "recover-end",
+          "at": 2160
+        }
+      ]
     }
   ]
 }

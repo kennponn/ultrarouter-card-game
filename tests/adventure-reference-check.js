@@ -25,14 +25,15 @@ function fixture(day = {}) {
   w.GAME_GOLD_UNIT=1;
   w.modeSquadPanel=mode=>`<section data-mode-formation="${mode}"></section>`;
   const state = {daily:{date:'2026-12-07',adventure:{round:1,cleared:2,turn:4,crew:{},...day}},mats:{adventure_coin:1000},girls:{c01:{star:2,level:10}},squad:['c01']};
-  const calls=[];
+  const calls=[], notices=[];
+  let refreshes=0;
   Object.assign(w,{SAVE:state,GIRLS:[{id:'c01',name:'测试伙伴',rarity:'SR',img:'portrait.webp'}],
-    Store:{ready:()=>true,sessionEpoch:1,profile:{adventure_rules:rules},mutate:async(action,fields)=>{calls.push({action,fields});return null;},refresh:async()=>null},
+    Store:{ready:()=>true,sessionEpoch:1,profile:{adventure_rules:rules},mutate:async(action,fields)=>{calls.push({action,fields});return null;},refresh:async()=>{refreshes++;return null;}},
     esc:value=>String(value).replaceAll('<','&lt;'),modeSquadIds:()=>state.squad,modeSquadUI:{selection:{},busy:false},adventureMemberAlive:id=>state.daily.adventure.crew[id]?.hp!==0,
-    showModal:html=>{w.document.getElementById('modal-box').innerHTML=html;},closeModal:()=>{w.document.getElementById('modal-box').innerHTML='';},renderTopbar:()=>{},toast:()=>{},requestAnimationFrame:()=>0});
+    showModal:html=>{w.document.getElementById('modal-box').innerHTML=html;},closeModal:()=>{w.document.getElementById('modal-box').innerHTML='';},renderTopbar:()=>{},toast:msg=>notices.push(msg),requestAnimationFrame:()=>0});
   w.eval(fs.readFileSync(path.join(root,'frontend/js/shared/sunlit-art.js'),'utf8')+'\n'+source);w.renderAdventure();
   const click=selector=>w.document.querySelector(selector).click();
-  return {dom,w,state,calls,click};
+  return {dom,w,state,calls,click,notices,refreshes:()=>refreshes};
 }
 test('island details use the matched defense, current HP and shared preparation with a round trip',t=>{
   const defense={squad:['c01'],girls:{c01:{level:87,star:4}}};
@@ -65,6 +66,78 @@ test('a recovered adventure receipt can be opened after a retry',t=>{
 });
 
 const tick=()=>new Promise(resolve=>setImmediate(resolve));
+
+test('a defeated or invalid party stays local until repaired, with a fallen member allowed beside a living reserve',async t=>{
+  for(const problem of ['defeated','missing','duplicate','empty']){
+    const {dom,w,state,calls,click,notices,refreshes}=fixture(); t.after(()=>dom.window.close());
+    click('.adv-next');
+    state.girls.c06={star:2,level:30};
+    state.daily.adventure.crew.c01={hp:0,max_hp:20};
+    if(problem==='missing')state.squad=['c06','missing'];
+    if(problem==='duplicate')state.squad=['c06','c06'];
+    if(problem==='empty')state.squad=[];
+    click('[data-isle-detail] [data-adv=fight]'); await tick();
+    assert.equal(calls.length,0); assert.equal(refreshes(),0);
+    assert.match(notices.at(-1),/退场|编队|选择/);
+    assert.ok(w.document.querySelector('[data-mode-formation=adventure]'));
+    state.squad=['c01','c06'];
+    click('[data-stage-confirm]'); click('.adv-map-actions [data-adv=fight]'); await tick();
+    assert.equal(calls.length,1);assert.equal(calls[0].action,'adventure_fight');
+    assert.equal(refreshes(),0,'a confirmed failure does not issue a redundant profile request');
+  }
+});
+
+test('old map, result, reset and sweep controls cannot submit for a newer island, round, day or account',async t=>{
+  for(const action of ['map','detail','result','reset','sweep','account']){
+    const {dom,w,state,calls,click,notices,refreshes}=fixture(action==='sweep'?{round:2,first_clear:true}:{});
+    t.after(()=>dom.window.close());
+    const day=state.daily.adventure;
+    let button='.adv-map-actions [data-adv=fight]';
+    if(action==='detail'||action==='account'){click('.adv-next');button='[data-isle-detail] [data-adv=fight]';}
+    if(action==='result'){
+      w.showAdventureResult({adventure:{island:2,report:{win:true,rounds:1,alive_n:1,total_n:1}}});
+      button='.adv-dialog [data-adv=fight]';
+    }
+    if(action==='reset'||action==='sweep'){
+      click('[data-adv=confirm-'+action+']');button='[data-adv='+action+']';
+    }
+    if(action==='account')w.Store.sessionEpoch++;
+    else if(action==='reset')state.daily.date='2026-12-08';
+    else if(action==='sweep')day.first_clear=false;
+    else {day.turn++;day.cleared++;}
+    click(button);await tick();
+    assert.equal(calls.length,0,action);assert.equal(refreshes(),0);assert.ok(notices.length);
+    click('.adv-map-actions [data-adv=fight]');await tick();
+    assert.equal(calls.length,1);
+    assert.equal(calls[0].fields.choice,[state.daily.date,day.round,day.turn].join('/'));
+  }
+});
+
+test('stale balance, exhausted stock and an empty selection never become a one-item purchase',async t=>{
+  for(const reason of ['balance','stock','empty','date']){
+    const {dom,w,state,calls,click,refreshes,notices}=fixture();t.after(()=>dom.window.close());
+    const choose=()=>{click('.adv-purse');click('[data-adv=quote][data-offer=ink]');};
+    choose();w.document.querySelector('#adventure-buy-count').value=reason==='empty'?'':'3';
+    if(reason==='balance')state.mats.adventure_coin=36;
+    if(reason==='stock')state.daily.adventure.bought={ink:3};
+    if(reason==='date')state.daily.date='2026-12-08';
+    click('[data-adv=buy]');await tick();
+    assert.equal(calls.length,0);assert.equal(refreshes(),0);assert.ok(notices.length);
+    state.daily.adventure.bought={};state.mats.adventure_coin=36;
+    w.closeModal();choose();click('[data-adv=buy]');await tick();
+    assert.equal(calls.length,1);assert.equal(calls[0].fields.choice,state.daily.date);
+  }
+});
+
+test('a new account can act while the old request finishes, without unlocking the new request',async t=>{
+  const {dom,w,calls,click}=fixture();t.after(()=>dom.window.close());
+  w.Store.mutate=()=>new Promise(resolve=>calls.push(resolve));
+  const fight=()=>click('.adv-map-actions [data-adv=fight]');
+  fight();w.Store.sessionEpoch++;w.renderAdventure();fight();
+  assert.equal(calls.length,2);
+  calls[0](null);await tick();fight();assert.equal(calls.length,2);
+  calls[1](null);await tick();fight();assert.equal(calls.length,3);calls[2](null);await tick();
+});
 
 test('adventure supply orders combine the remaining daily stock in one purchase',async t=>{
   const {dom,w,state,calls,click}=fixture({bought:{ink:1}});

@@ -42,7 +42,7 @@ function rewardReceiptItems(receipt, previous) {
 
   // Older claim endpoints expose a text receipt. Resolve names against the same
   // server item catalog used by the bag, preserving unrecognised receipt notes.
-  const aliases = {'金币':'gold','代币':'token','游戏代币':'token','体力':'stamina','招募券':'permits','契约印':'marks','双倍卡':'multi'};
+  const aliases = {'公会经验':'guild_xp','公会币':'guild_coin','研训墨':'training_ink','金币':'gold','代币':'token','游戏代币':'token','体力':'stamina','招募券':'permits','契约印':'marks','双倍卡':'multi'};
   for (const line of receipt.drops || []) {
     if (typeof line !== 'string') continue;
     for (const part of line.split(/[、；;，]|\s+·\s+/)) {
@@ -91,7 +91,7 @@ function rewardReceiptItems(receipt, previous) {
 }
 
 function rewardItemMarkup(item, index = 0) {
-  const icon = item.card ? `<span class="reward-character r-${esc(item.rarity)}"><img src="${esc(item.portrait)}" alt="" decoding="async"><small>${esc(item.rarity || '')}</small></span>`
+  const icon = item.id === 'guild_xp' ? '<img class="reward-fallback-icon" src="assets/guild-day/crest.webp" alt="">' : item.card ? `<span class="reward-character r-${esc(item.rarity)}"><img src="${esc(item.portrait)}" alt="" decoding="async"><small>${esc(item.rarity || '')}</small></span>`
     : typeof itemIcon === 'function' ? itemIcon(item.iconId || item.id, {name:item.name,quality:item.quality}) : `<img class="reward-fallback-icon" src="assets/ui/items/${['gold','token','stamina'].includes(item.id)?item.id:'chest'}.webp" alt="">`;
   return `<li class="reward-reveal-item" style="--reward-order:${Math.min(index,12)}">${icon}<b>${esc(item.name)}</b><strong>×${item.count.toLocaleString()}</strong>${item.fresh?'<small class="reward-new">新伙伴</small>':''}</li>`;
 }
@@ -126,20 +126,21 @@ function rewardRevealContent(entry) {
   const items = entry.drawCards || entry.items || [];
   return `<ul class="reward-reveal-grid">${items.map(rewardItemMarkup).join('')}</ul>
     ${items.length ? '' : '<img class="reward-empty-icon" src="assets/ui/items/chest.webp" alt="奖励已领取">'}
-    ${entry.drops?.length ? `<details class="reward-reveal-details" ${items.length ? '' : 'open'}><summary>查看收获明细</summary><ul>${entry.drops.map(drop => `<li>${esc(drop)}</li>`).join('')}</ul></details>` : ''}`;
+    ${entry.drops?.length ? `<details class="reward-reveal-details" ${items.length && !entry.guildHarvest ? '' : 'open'}><summary>查看收获明细</summary><ul>${entry.drops.map(drop => `<li>${esc(drop)}</li>`).join('')}</ul></details>` : ''}`;
 }
 
 function showRewardReveal(entry) {
   closeRewardReveal(false);
   const dialog = document.createElement('dialog');
   dialog.id = 'reward-reveal';
+  if (entry.guildHarvest) dialog.classList.add('guild-harvest');
   if (entry.drawCards) dialog.classList.add('summon-spread');
   dialog.setAttribute('aria-labelledby','reward-reveal-title');
   dialog._rewardPrevious = document.activeElement;
   dialog.innerHTML = `<div class="reward-reveal-sparkles" aria-hidden="true">✦<i>✧</i><i>✦</i><i>✧</i></div>
     <header><span>✦ ${entry.starPass ? '传说' : '收获时刻'} ✦</span><h2 id="reward-reveal-title">${esc(entry.title)}</h2><button type="button" class="reward-reveal-close" aria-label="关闭奖励展示">×</button></header>
     <div class="reward-reveal-body" tabindex="0">${rewardRevealContent(entry)}</div>
-    <footer><p>奖励已到账 · 可在最近收获中回看</p><button type="button" class="reward-reveal-done">收下啦</button></footer>`;
+    <footer><p>奖励已到账 · 可在最近收获中回看</p><button type="button" class="reward-reveal-done">${entry.guildHarvest ? '完成' : '收下啦'}</button></footer>`;
   dialog.querySelector('.reward-reveal-close').addEventListener('click',()=>closeRewardReveal());
   dialog.querySelector('.reward-reveal-done').addEventListener('click',()=>closeRewardReveal());
   dialog.addEventListener('cancel',event=>{event.preventDefault();closeRewardReveal();});
@@ -155,7 +156,7 @@ function showRewardReveal(entry) {
 
 function flushRewardReveals() {
   clearTimeout(rewardRevealTimer); rewardRevealTimer = 0;
-  if (activeUISequences.has('summon')) return;
+  if (activeUISequences.has('summon') || closeSummonSpotlight) return;
   const ready = rewardRevealQueue.filter(entry => Store.ready() && !document.hidden && entry.epoch === Store.sessionEpoch && entry.owner === Store.authUserId && entry.page === document.body.dataset.page);
   rewardRevealQueue = [];
   if (!ready.length) return;
@@ -182,7 +183,8 @@ function finishRewardReceiptBatch(batch) {
   if (!Store.ready() || batch.epoch !== Store.sessionEpoch || batch.owner !== Store.authUserId || !batch.entries.length) return;
   const drops = batch.entries.flatMap(entry => entry.drops);
   const items = mergeRewardItems(batch.entries);
-  recordRewardReceipt({title:`${batch.title} · ${batch.entries.length} 项`, drops, items}, batch.page === document.body.dataset.page);
+  const guildHarvest = batch.page === 'page-fleet' && batch.title === '福利已收入仓库';
+  recordRewardReceipt({title:`${batch.title} · ${batch.entries.length} 项`, drops, items, guildHarvest}, batch.page === document.body.dataset.page);
 }
 
 function recordRewardReceipt(entry, reveal = true) {
@@ -212,7 +214,8 @@ function showRewardHistory() {
   panel.classList.remove('hidden');
 }
 
-function cancelUISequences() {
+function cancelUISequences(keepSummon = false) {
+  if (keepSummon !== true) closeSummonSpotlight?.();
   clearTimeout(rewardRevealTimer); rewardRevealTimer = 0;
   rewardRevealQueue = [];
   closeRewardReveal(false);
@@ -283,6 +286,71 @@ function playCardSummonAnimation() {
   return playUISequence("summon");
 }
 
+// Only accepted whole-card receipts enter the spotlight. Keep the draw lock
+// until the player has acknowledged each SSR in the server's original order.
+let closeSummonSpotlight = null;
+function revealSummonSSRs(results, isCurrent) {
+  const queue = results.filter(r => r.g?.rarity === "SSR");
+  if (!queue.length || !Store.ready() || !isCurrent()) return Promise.resolve();
+  closeSummonSpotlight?.();
+  const stage = document.createElement("dialog");
+  stage.className = "ssr-spotlight";
+  stage.setAttribute("aria-labelledby", "ssr-name");
+  stage.addEventListener("cancel", event => event.preventDefault());
+  const previousFocus = document.activeElement;
+  const sparks = Array.from({length: 36}, (_, i) =>
+    `<i style="--x:${(i*37)%100}%;--delay:-${i*0.31}s;--size:${2+i%4}px"></i>`).join("");
+  let index = 0;
+  return new Promise(resolve => {
+    const finish = () => {
+      if (closeSummonSpotlight !== finish) return;
+      closeSummonSpotlight = null;
+      if (stage.open && stage.close) stage.close();
+      stage.remove();
+      if (previousFocus?.isConnected && isCurrent()) previousFocus.focus({preventScroll:true});
+      // Store queues the full receipt before the draw animation starts.
+      // Present it only after the final SSR has been acknowledged.
+      if (rewardRevealQueue.length) {
+        clearTimeout(rewardRevealTimer);
+        rewardRevealTimer = setTimeout(flushRewardReveals, 0);
+      }
+      resolve();
+    };
+    closeSummonSpotlight = finish;
+    function showCard() {
+      if (!Store.ready() || !isCurrent() || index >= queue.length) return finish();
+      const {g, dup, shards} = queue[index++];
+      const color = /^#[0-9a-f]{6}$/i.test(g.fxColor) ? g.fxColor : "#7be9ff";
+      stage.style.setProperty("--aura", color);
+      const role = g.roleName || ({tank:"守护",assault:"强攻",caster:"术师",heal:"治疗",support:"辅助",adps:"群攻",sdps:"单攻"})[g.role];
+      const tags = [ELEM[g.elem]?.name, role].filter(Boolean).map(esc).join("　·　");
+      stage.innerHTML = `<div class="ssr-sky" aria-hidden="true"></div>
+        <div class="ssr-orbit" aria-hidden="true"><b></b><i></i><i></i></div>
+        <div class="ssr-particles" aria-hidden="true">${sparks}</div>
+        <img class="ssr-hero" src="${esc(g.battleImg || g.img)}" alt="" fetchpriority="high">
+        <div class="ssr-copy" aria-live="polite">
+          <span class="ssr-kicker">✦　星 海 召 唤　✦</span>
+          <strong class="ssr-grade" aria-label="SSR">SSR</strong>
+          <h2 id="ssr-name">${esc(g.name)}</h2>
+          <div class="ssr-traits">${tags}</div>
+          <div class="ssr-award">${dup ? `专属碎片 <b>+${esc(shards)}</b>` : "初次相遇 · 新伙伴"}</div>
+        </div>
+        <button type="button" class="ssr-continue" autofocus>继续${queue.length>1?` <small>${index} / ${queue.length}</small>`:""} <span aria-hidden="true">❯</span></button>`;
+      const hero = stage.querySelector("img");
+      if (g.img && g.battleImg && g.img !== g.battleImg) {
+        hero.addEventListener("error", () => { hero.src = g.img; }, {once:true});
+      }
+      const next = stage.querySelector("button");
+      next.addEventListener("click", showCard, {once:true});
+      if (stage.open) next.focus({preventScroll:true});
+    }
+    showCard();
+    document.body.append(stage);
+    if (stage.showModal) stage.showModal();
+    else stage.setAttribute("open", "");
+  });
+}
+
 // Called only after a server receipt has been accepted. No reward computation.
 function playRewardReceipt(action, receipt, context = {}) {
   const claims = new Set([
@@ -290,7 +358,7 @@ function playRewardReceipt(action, receipt, context = {}) {
     "summon_chest", "world_chest", "world_rank", "mail_claim", "mail_claim_all",
     "festival_claim", "daily_permits", "daily_contract_claim", "weekly_claim",
     "seven_claim", "seven_day_claim_all", "mainline_claim", "tower_chest", "battle_loot",
-    "tower_sweep", "use_stamina_pack", "use_gold_pouch", "use_gear_material_box", "guildwar_claim", "guild_task_claim",
+    "tower_sweep", "use_stamina_pack", "use_gold_pouch", "use_gear_material_box", "use_breakthrough_pack", "guildwar_claim", "guild_task_claim",
     "guild_raid_claim", "guild_weekly_claim", "dispatch_claim", "bounty_claim",
     "guild_activity_claim", "guild_claim", "guild_mission_claim", "guild_supply_claim",
     "contract_letter_claim", "contract_triple_claim", "dispatch_contract_claim",
@@ -332,6 +400,6 @@ document.addEventListener('keydown', event => {
 });
 
 document.addEventListener("visibilitychange", () => {
-  if (document.hidden) cancelUISequences();
+  if (document.hidden) cancelUISequences(true);
 });
 window.addEventListener("pagehide", cancelUISequences);

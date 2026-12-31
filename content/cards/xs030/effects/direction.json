@@ -22,33 +22,299 @@
       "skillName": "冷壳开眼",
       "skillText": "160% 物攻；+1 层釉裂；对破甲或冰冻目标追 50%（仅一次）。\n【破甲数值】物防与特防降低20%，持续2次目标行动；同名只刷新时间，不叠加比例。",
       "mood": "fury",
-      "visualDirection": "靛蓝冷瓷刃光破壳开眼，在敌列刻下冰裂釉纹与绯红破口",
-      "durationMs": 3100,
+      "visualDirection": "贴地挑斩，按追击记录反向切入",
+      "durationMs": 2180,
       "hitTimes": [
-        1400,
-        2000
+        840,
+        1440
       ],
-      "scope": "targets"
+      "scope": "targets",
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 220
+        },
+        {
+          "id": "hit-01",
+          "at": 840
+        },
+        {
+          "id": "hit-02",
+          "at": 1440
+        },
+        {
+          "id": "recover-end",
+          "at": 2180
+        }
+      ],
+      "baseDuration": 2180,
+      "mechanicResult": "160% 物攻；+1 层釉裂；对破甲或冰冻目标追 50%（仅一次）。\n【破甲数值】物防与特防降低20%，持续2次目标行动；同名只刷新时间，不叠加比例。",
+      "visualMaterial": "porcelain",
+      "palette": {
+        "primary": "#6F7CE0",
+        "accent": "#FF6B85",
+        "highlight": "#FF6B85"
+      },
+      "forbidden": [
+        "character",
+        "enemy",
+        "battlefield",
+        "floor scene",
+        "text",
+        "numbers",
+        "logo",
+        "watermark",
+        "opaque background",
+        "border",
+        "grid lines"
+      ],
+      "sourceFrames": [
+        "assets/fx/custom/recon02-subject.png",
+        "assets/fx/custom/recon03-detail.png",
+        "assets/fx/custom/recon04-materials.webp",
+        "assets/fx/custom/recon04-ready.webp",
+        "assets/fx/custom/recon04-strike.webp"
+      ],
+      "choreography": {
+        "revision": 3,
+        "kind": "porcelain",
+        "design": "贴地挑斩，按追击记录反向切入",
+        "support": false,
+        "detailFile": "assets/fx/custom/recon03-detail.png",
+        "materialFile": "assets/fx/custom/recon04-materials.webp",
+        "poses": {
+          "ready": "assets/fx/custom/recon04-ready.webp",
+          "strike": "assets/fx/custom/recon04-strike.webp"
+        }
+      }
     },
     "ultimate": {
       "skillKey": "xs030-skill-2",
       "skillName": "九影拆面",
       "skillText": "3 段各 115% 物攻；每段 +1 层流血（上限 3）；目标有釉裂时，第三段引爆，每层 +20%。\n【流血数值】每层在目标行动开始造成施加者20%物攻的物理周期伤害，持续2次目标行动；同一来源最多3层，逐层计时。使用施加时攻击快照，正常计算物防、减伤和护盾，不暴击、不回怒、不触发追加；净化移除同来源全部层。",
       "mood": "rage",
-      "visualDirection": "九道靛银暗影连环拆面斩击，绯红流血痕与碎裂釉片随三段斩势齐爆",
-      "durationMs": 3550,
+      "visualDirection": "三拍交替斜切，每次回刀带起下一道釉光，末拍放宽刀锋",
+      "durationMs": 2090,
       "hitTimes": [
-        1350,
-        1750,
-        2150
+        460,
+        860,
+        1260
       ],
-      "scope": "shared"
+      "scope": "shared",
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 280
+        },
+        {
+          "id": "hit-01",
+          "at": 460
+        },
+        {
+          "id": "hit-02",
+          "at": 860
+        },
+        {
+          "id": "hit-03",
+          "at": 1260
+        },
+        {
+          "id": "recover-end",
+          "at": 2090
+        }
+      ],
+      "baseDuration": 2090,
+      "mechanicResult": "3 段各 115% 物攻；每段 +1 层流血（上限 3）；目标有釉裂时，第三段引爆，每层 +20%。\n【流血数值】每层在目标行动开始造成施加者20%物攻的物理周期伤害，持续2次目标行动；同一来源最多3层，逐层计时。使用施加时攻击快照，正常计算物防、减伤和护盾，不暴击、不回怒、不触发追加；净化移除同来源全部层。",
+      "visualMaterial": "porcelain",
+      "palette": {
+        "primary": "#6F7CE0",
+        "accent": "#FF6B85",
+        "highlight": "#FF6B85"
+      },
+      "forbidden": [
+        "character",
+        "enemy",
+        "battlefield",
+        "floor scene",
+        "text",
+        "numbers",
+        "logo",
+        "watermark",
+        "opaque background",
+        "border",
+        "grid lines"
+      ],
+      "sourceFrames": [
+        "assets/fx/custom/recon02-subject.png",
+        "assets/fx/custom/recon02-ultimate.png",
+        "assets/fx/custom/recon03-detail.png",
+        "assets/fx/custom/recon04-materials.webp",
+        "assets/fx/custom/recon04-ready.webp",
+        "assets/fx/custom/recon04-strike.webp"
+      ],
+      "choreography": {
+        "revision": 3,
+        "kind": "porcelain",
+        "design": "三拍交替斜切，每次回刀带起下一道釉光，末拍放宽刀锋",
+        "support": false,
+        "detailFile": "assets/fx/custom/recon03-detail.png",
+        "materialFile": "assets/fx/custom/recon04-materials.webp",
+        "poses": {
+          "ready": "assets/fx/custom/recon04-ready.webp",
+          "strike": "assets/fx/custom/recon04-strike.webp"
+        }
+      }
     }
   },
   "assets": [
     "assets/fx/custom/cast-seal.png",
     "assets/fx/custom/skill-impact.png",
-    "assets/fx/custom/ult-impact.png"
+    "assets/fx/custom/skill-recon01-cast.png",
+    "assets/fx/custom/skill-recon01-impact.png",
+    "assets/fx/custom/skill-recon01.gif",
+    "assets/fx/custom/ult-impact.png",
+    "assets/fx/custom/ult-recon01-cast.png",
+    "assets/fx/custom/ult-recon01-impact.png",
+    "assets/fx/custom/xs030-skill-2-recon01.gif",
+    "assets/fx/sequence-v2/skill-recon01.png",
+    "assets/fx/sequence-v2/xs030-skill-2-recon01.png",
+    "assets/fx/custom/recon02-subject.png",
+    "assets/fx/custom/recon03-detail.png",
+    "assets/fx/custom/recon02-ultimate.png",
+    "assets/fx/custom/recon04-materials.webp",
+    "assets/fx/custom/recon04-ready.webp",
+    "assets/fx/custom/recon04-strike.webp"
   ],
-  "status": "in_progress"
+  "status": "review",
+  "reconstructionBatch": "xs-fx-batch01-recon02",
+  "selectionGroup": "重点演出",
+  "selectionReason": "复核一列条件追击与单体三段交替斩。",
+  "batchStatus": "review",
+  "prohibitedElements": [
+    "character",
+    "enemy",
+    "battlefield",
+    "floor scene",
+    "text",
+    "numbers",
+    "logo",
+    "watermark",
+    "opaque background",
+    "border",
+    "grid lines"
+  ],
+  "visualSpec": {
+    "material": "glazed obsidian blade and bleeding lacquer",
+    "primary": "#6F7CE0",
+    "accent": "#FF6B85",
+    "highlight": "#FF6B85",
+    "environmentTheme": "split glaze corridor",
+    "transparentMargin": "minimum 10% on all sides",
+    "centerClearance": "keep caster and combat UI readable"
+  },
+  "reuseNote": "沿用第二版主材质、兼容标识和初版回放。第三版增加独立透明部件，按实际目标分别绘制角色前后景。",
+  "mechanicBreakdown": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "冷壳开眼",
+      "targetType": "敌方一列",
+      "result": "160% 物攻；+1 层釉裂；对破甲或冰冻目标追 50%（仅一次）。\n【破甲数值】物防与特防降低20%，持续2次目标行动；同名只刷新时间，不叠加比例。",
+      "hitEvents": [
+        {
+          "id": "hit-01",
+          "at": 840,
+          "visualPeak": "青瓷挑斩"
+        },
+        {
+          "id": "hit-02",
+          "at": 1440,
+          "visualPeak": "条件成立时对该目标反向追击",
+          "conditional": true
+        }
+      ],
+      "statusResult": "仅在战报出现同一目标的第二段时反向追击。",
+      "hitMode": "perTarget"
+    },
+    "ultimate": {
+      "skillKey": "xs030-skill-2",
+      "skillName": "九影拆面",
+      "targetType": "当前生命最高敌人",
+      "result": "3 段各 115% 物攻；每段 +1 层流血（上限 3）；目标有釉裂时，第三段引爆，每层 +20%。\n【流血数值】每层在目标行动开始造成施加者20%物攻的物理周期伤害，持续2次目标行动；同一来源最多3层，逐层计时。使用施加时攻击快照，正常计算物防、减伤和护盾，不暴击、不回怒、不触发追加；净化移除同来源全部层。",
+      "hitEvents": [
+        {
+          "id": "hit-01",
+          "at": 460,
+          "visualPeak": "首斩"
+        },
+        {
+          "id": "hit-02",
+          "at": 860,
+          "visualPeak": "反手回切"
+        },
+        {
+          "id": "hit-03",
+          "at": 1260,
+          "visualPeak": "终斩碎釉"
+        }
+      ],
+      "statusResult": "三段分别检查受击与跳字，流血及釉裂由战报决定。",
+      "hitMode": "perTarget"
+    }
+  },
+  "runtimeLayer": "both",
+  "visualRevision": 3,
+  "visualDesign": "贴地挑斩，按追击记录反向切入。三拍交替斜切，每次回刀带起下一道釉光，末拍放宽刀锋。",
+  "forbiddenMainComposition": [
+    "统一圆环主体",
+    "圆环整体飞到目标",
+    "同一图案换色替代动作",
+    "修改战斗数值"
+  ],
+  "recon05": {
+    "motions": [
+      {
+        "skillKey": "normal",
+        "variant": "default",
+        "releaseMs": 180,
+        "hitTimes": [
+          530
+        ],
+        "baseDuration": 1090,
+        "direction": "贴地切入，青瓷斜挑"
+      },
+      {
+        "skillKey": "skill",
+        "variant": "default",
+        "releaseMs": 220,
+        "hitTimes": [
+          840,
+          1440
+        ],
+        "baseDuration": 2180,
+        "direction": "贴地挑斩，按追击记录反向切入"
+      },
+      {
+        "skillKey": "xs030-skill-2",
+        "variant": "default",
+        "releaseMs": 280,
+        "hitTimes": [
+          460,
+          860,
+          1260
+        ],
+        "baseDuration": 2090,
+        "direction": "三拍交替斜切，每次回刀带起下一道釉光，末拍放宽刀锋"
+      }
+    ],
+    "resources": "复用本卡第二版主体、第三版细节与第四版材质及双姿态。",
+    "timing": "按实际 UID 和段次接触，拦截不画实击。收势并入回位，不改变战斗结算。"
+  }
 }

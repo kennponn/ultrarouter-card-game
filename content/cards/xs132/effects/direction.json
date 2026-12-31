@@ -16,7 +16,32 @@
     "vignette": "#363075",
     "envTheme": "starfield"
   },
-  "skills": {
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png",
+    "assets/fx/custom/xs03-materials.webp",
+    "assets/battle/windup.webp",
+    "assets/battle/strike.webp",
+    "assets/battle/follow.webp"
+  ],
+  "status": "review",
+  "reconstructionBatch": "xs-fx-batch03",
+  "gesture": "支撑脚固定，前臂斜举，弓手后张，松弦后逐渐放低",
+  "materials": "雷矢、月弓、电羽、飞羽",
+  "materialFile": "assets/fx/custom/xs03-materials.webp",
+  "atlas": "effects/xs03-atlas.json",
+  "environment": "#111735",
+  "exclusions": [
+    "圆球投掷、统一白闪、几何替图",
+    "描绘未发生的状态或伤害",
+    "遮挡名字、血条和跳字"
+  ],
+  "sourceFrames": [
+    "assets/fx/custom/xs03-plate.png",
+    "assets/fx/custom/xs03-figures.png"
+  ],
+  "previousSkills": {
     "skill": {
       "skillKey": "skill",
       "skillName": "月夜指电",
@@ -44,10 +69,495 @@
       "scope": "shared"
     }
   },
-  "assets": [
-    "assets/fx/custom/cast-seal.png",
-    "assets/fx/custom/skill-impact.png",
-    "assets/fx/custom/ult-impact.png"
-  ],
-  "status": "in_progress"
+  "skills": {
+    "normal": {
+      "skillKey": "normal",
+      "skillName": "魏月醒·普攻",
+      "skillText": "造成 100% 物攻 物理伤害，获得 30 怒气。",
+      "declaredTarget": "常规单体",
+      "previewTarget": "enemy",
+      "events": "同 UID 同拍合并光效，保留每条结算。状态由公共池按快照维护",
+      "visualDirection": "弦响后银箭平射，箭簇先触，细羽飘离",
+      "actionTrack": {
+        "cardId": "xs132",
+        "style": "moonshot",
+        "route": "dart",
+        "normal": true,
+        "ultimate": false,
+        "releaseMs": 161,
+        "hitTimes": [
+          386
+        ],
+        "recoveryMs": 369,
+        "stride": 0.052,
+        "lift": 0.04,
+        "force": 0.42,
+        "mode": "simultaneous",
+        "direction": "弦响后银箭平射，箭簇先触，细羽飘离",
+        "materialFile": "assets/fx/custom/xs03-materials.webp",
+        "ink": "#111735",
+        "poses": {
+          "windup": {
+            "file": "assets/battle/windup.webp",
+            "height": 0.96326,
+            "width": 0.41484,
+            "left": -0.19664,
+            "tip": [
+              0.1583,
+              -0.44372
+            ]
+          },
+          "strike": {
+            "file": "assets/battle/strike.webp",
+            "height": 0.96395,
+            "width": 0.44695,
+            "left": -0.23088,
+            "tip": [
+              0.17187,
+              -0.89107
+            ]
+          },
+          "follow": {
+            "file": "assets/battle/follow.webp",
+            "height": 0.96118,
+            "width": 0.38135,
+            "left": -0.17953,
+            "tip": [
+              0.17062,
+              -0.57689
+            ]
+          }
+        },
+        "cells": [
+          [
+            7,
+            7,
+            69,
+            370
+          ],
+          [
+            391,
+            7,
+            195,
+            370
+          ],
+          [
+            7,
+            391,
+            370,
+            316
+          ],
+          [
+            391,
+            391,
+            329,
+            370
+          ]
+        ],
+        "edges": [
+          [
+            0.4928,
+            0.9892,
+            0.942,
+            0.6811
+          ],
+          [
+            0.7333,
+            0.9865,
+            0.9795,
+            0.0243
+          ],
+          [
+            0.9568,
+            0.9842,
+            0.9838,
+            0.6899
+          ],
+          [
+            0.0243,
+            0.9838,
+            0.9818,
+            0.0946
+          ]
+        ],
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 161
+          },
+          {
+            "id": "hit-01",
+            "at": 386
+          },
+          {
+            "id": "recover-start",
+            "at": 476
+          },
+          {
+            "id": "recover-end",
+            "at": 755
+          }
+        ]
+      },
+      "durationMs": 755,
+      "hitTimes": [
+        386
+      ],
+      "flight": {
+        "motif": "moonshot",
+        "colors": [
+          "#84aaff",
+          "#e3faff"
+        ],
+        "hitMode": "simultaneous",
+        "releaseMs": 161,
+        "recoverMs": 476,
+        "targetMode": "enemy",
+        "row": null,
+        "diagonal": false,
+        "support": false,
+        "subtitle": "弦响后银箭平射，箭簇先触，细羽飘离",
+        "tuning": {
+          "chargeMs": 161,
+          "travelMs": 315,
+          "recoveryMs": 279,
+          "scale": 1,
+          "shake": 0,
+          "flash": 0.12,
+          "cutin": false,
+          "particleScale": 0.78
+        }
+      }
+    },
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "月夜指电",
+      "skillText": "造成 170% 物攻 雷伤；第三回合起本技能附加感电 2 回合。 【沧雷重构】月夜雷矢精准标定敌方最高攻挂感电，触发「沧雷超导」绕过星墙定点爆杀。",
+      "declaredTarget": "固定对角",
+      "previewTarget": "diagonal",
+      "events": "同 UID 同拍合并光效，保留每条结算。状态由公共池按快照维护",
+      "visualDirection": "提弓锁对角，雷矢斜射，接触后电羽沿箭锋向外拉开",
+      "actionTrack": {
+        "cardId": "xs132",
+        "style": "moonshot",
+        "route": "aimed",
+        "normal": false,
+        "ultimate": false,
+        "releaseMs": 255,
+        "hitTimes": [
+          580
+        ],
+        "recoveryMs": 480,
+        "stride": 0.098,
+        "lift": 0.072,
+        "force": 0.74,
+        "mode": "simultaneous",
+        "direction": "提弓锁对角，雷矢斜射，接触后电羽沿箭锋向外拉开",
+        "materialFile": "assets/fx/custom/xs03-materials.webp",
+        "ink": "#111735",
+        "poses": {
+          "windup": {
+            "file": "assets/battle/windup.webp",
+            "height": 0.96326,
+            "width": 0.41484,
+            "left": -0.19664,
+            "tip": [
+              0.1583,
+              -0.44372
+            ]
+          },
+          "strike": {
+            "file": "assets/battle/strike.webp",
+            "height": 0.96395,
+            "width": 0.44695,
+            "left": -0.23088,
+            "tip": [
+              0.17187,
+              -0.89107
+            ]
+          },
+          "follow": {
+            "file": "assets/battle/follow.webp",
+            "height": 0.96118,
+            "width": 0.38135,
+            "left": -0.17953,
+            "tip": [
+              0.17062,
+              -0.57689
+            ]
+          }
+        },
+        "cells": [
+          [
+            7,
+            7,
+            69,
+            370
+          ],
+          [
+            391,
+            7,
+            195,
+            370
+          ],
+          [
+            7,
+            391,
+            370,
+            316
+          ],
+          [
+            391,
+            391,
+            329,
+            370
+          ]
+        ],
+        "edges": [
+          [
+            0.4928,
+            0.9892,
+            0.942,
+            0.6811
+          ],
+          [
+            0.7333,
+            0.9865,
+            0.9795,
+            0.0243
+          ],
+          [
+            0.9568,
+            0.9842,
+            0.9838,
+            0.6899
+          ],
+          [
+            0.0243,
+            0.9838,
+            0.9818,
+            0.0946
+          ]
+        ],
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 255
+          },
+          {
+            "id": "hit-01",
+            "at": 580
+          },
+          {
+            "id": "recover-start",
+            "at": 670
+          },
+          {
+            "id": "recover-end",
+            "at": 1060
+          }
+        ]
+      },
+      "durationMs": 1060,
+      "hitTimes": [
+        580
+      ],
+      "flight": {
+        "motif": "moonshot",
+        "colors": [
+          "#84aaff",
+          "#e3faff"
+        ],
+        "hitMode": "simultaneous",
+        "releaseMs": 255,
+        "recoverMs": 670,
+        "targetMode": "enemy",
+        "row": null,
+        "diagonal": true,
+        "support": false,
+        "subtitle": "提弓锁对角，雷矢斜射，接触后电羽沿箭锋向外拉开",
+        "tuning": {
+          "chargeMs": 255,
+          "travelMs": 415,
+          "recoveryMs": 390,
+          "scale": 1,
+          "shake": 0,
+          "flash": 0.12,
+          "cutin": false,
+          "particleScale": 0.78
+        }
+      }
+    },
+    "ultimate": {
+      "skillKey": "xs132-skill-2",
+      "skillName": "满月追奔",
+      "skillText": "各造成210%物攻雷伤；第4回合前伤害降为150%物攻，电月状态下可额外给最高攻击者感电。 【沧雷重构】满月追奔连射高压穿盾雷箭，借「沧雷超导」剥盾55%并抽干敌方主C怒气！",
+      "declaredTarget": "敌方后排",
+      "previewTarget": "back",
+      "events": "同 UID 同拍合并光效，保留每条结算。状态由公共池按快照维护",
+      "visualDirection": "月弓向天射出引矢，银电按后排实数从画外俯冲，箭羽延迟坠落",
+      "actionTrack": {
+        "cardId": "xs132",
+        "style": "moonshot",
+        "route": "shower",
+        "normal": false,
+        "ultimate": true,
+        "releaseMs": 372,
+        "hitTimes": [
+          925
+        ],
+        "recoveryMs": 656,
+        "stride": 0.14,
+        "lift": 0.095,
+        "force": 1.03,
+        "mode": "simultaneous",
+        "direction": "月弓向天射出引矢，银电按后排实数从画外俯冲，箭羽延迟坠落",
+        "materialFile": "assets/fx/custom/xs03-materials.webp",
+        "ink": "#111735",
+        "poses": {
+          "windup": {
+            "file": "assets/battle/windup.webp",
+            "height": 0.96326,
+            "width": 0.41484,
+            "left": -0.19664,
+            "tip": [
+              0.1583,
+              -0.44372
+            ]
+          },
+          "strike": {
+            "file": "assets/battle/strike.webp",
+            "height": 0.96395,
+            "width": 0.44695,
+            "left": -0.23088,
+            "tip": [
+              0.17187,
+              -0.89107
+            ]
+          },
+          "follow": {
+            "file": "assets/battle/follow.webp",
+            "height": 0.96118,
+            "width": 0.38135,
+            "left": -0.17953,
+            "tip": [
+              0.17062,
+              -0.57689
+            ]
+          }
+        },
+        "cells": [
+          [
+            7,
+            7,
+            69,
+            370
+          ],
+          [
+            391,
+            7,
+            195,
+            370
+          ],
+          [
+            7,
+            391,
+            370,
+            316
+          ],
+          [
+            391,
+            391,
+            329,
+            370
+          ]
+        ],
+        "edges": [
+          [
+            0.4928,
+            0.9892,
+            0.942,
+            0.6811
+          ],
+          [
+            0.7333,
+            0.9865,
+            0.9795,
+            0.0243
+          ],
+          [
+            0.9568,
+            0.9842,
+            0.9838,
+            0.6899
+          ],
+          [
+            0.0243,
+            0.9838,
+            0.9818,
+            0.0946
+          ]
+        ],
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 372
+          },
+          {
+            "id": "hit-01",
+            "at": 925
+          },
+          {
+            "id": "recover-start",
+            "at": 1015
+          },
+          {
+            "id": "recover-end",
+            "at": 1581
+          }
+        ]
+      },
+      "durationMs": 1581,
+      "hitTimes": [
+        925
+      ],
+      "flight": {
+        "motif": "moonshot",
+        "colors": [
+          "#84aaff",
+          "#e3faff"
+        ],
+        "hitMode": "simultaneous",
+        "releaseMs": 372,
+        "recoverMs": 1015,
+        "targetMode": "row",
+        "row": "back",
+        "diagonal": false,
+        "support": false,
+        "subtitle": "月弓向天射出引矢，银电按后排实数从画外俯冲，箭羽延迟坠落",
+        "tuning": {
+          "chargeMs": 372,
+          "travelMs": 643,
+          "recoveryMs": 566,
+          "scale": 1,
+          "shake": 0,
+          "flash": 0.12,
+          "cutin": false,
+          "particleScale": 0.78
+        }
+      }
+    }
+  }
 }

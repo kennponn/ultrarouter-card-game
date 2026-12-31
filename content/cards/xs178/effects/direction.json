@@ -48,5 +48,83 @@
     "assets/fx/custom/skill-impact.png",
     "assets/fx/custom/ult-impact.png"
   ],
-  "status": "in_progress"
+  "status": "in_progress",
+  "batch09": {
+    "group": "回归覆盖",
+    "cardId": "xs178",
+    "name": "孟凫青",
+    "element": "ice",
+    "role": "control",
+    "rarity": "SSR",
+    "actions": [
+      {
+        "key": "normal",
+        "skillName": "孟凫青·普攻",
+        "route": "skin",
+        "style": "xs178",
+        "direction": "薄冰擦过，冰屑在背光处变蓝。",
+        "releaseMs": 148,
+        "hitTimes": [
+          413
+        ],
+        "optionalFollow": false,
+        "baseDuration": 767,
+        "materialFile": "assets/fx/custom/xs09-atlas.webp",
+        "target": "enemy",
+        "diagonal": false,
+        "statusOnly": false,
+        "support": false,
+        "rule": "one m100",
+        "label": "常规单体"
+      },
+      {
+        "key": "skill",
+        "skillName": "认水皮",
+        "route": "frostStep",
+        "style": "xs178",
+        "direction": "水膜从脚下爬上衣摆，只留下潮湿，不震退。",
+        "releaseMs": 263,
+        "hitTimes": [
+          689
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1180,
+        "materialFile": "assets/fx/custom/xs09-atlas.webp",
+        "target": "enemy",
+        "diagonal": false,
+        "statusOnly": true,
+        "support": false,
+        "rule": "one wet",
+        "label": "一名可直接触及的敌方本体"
+      },
+      {
+        "key": "xs178-skill-2",
+        "skillName": "凝痕",
+        "route": "iceMirror",
+        "style": "xs178",
+        "direction": "霜线沿潮湿处向上生长，薄膜先结晶，棱面依次翻出冷光。",
+        "releaseMs": 382,
+        "hitTimes": [
+          1026
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1730,
+        "materialFile": "assets/fx/custom/xs09-atlas.webp",
+        "target": "enemy",
+        "diagonal": false,
+        "statusOnly": true,
+        "support": false,
+        "rule": "wet freezeWet",
+        "label": "一名当前仍潮湿的敌方"
+      }
+    ],
+    "spoken": "霜，沿水生！",
+    "material": "ice",
+    "palette": {
+      "primary": "#4CC5F0",
+      "accent": "#E8FCFF",
+      "tone": "#112E42",
+      "vignette": "#1F5678"
+    }
+  }
 }

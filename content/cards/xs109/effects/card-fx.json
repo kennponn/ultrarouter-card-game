@@ -4,49 +4,482 @@
   "entries": [
     {
       "name": "鄂夜行",
+      "skillKey": "normal",
+      "skillName": "鄂夜行·普攻",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "action",
+      "slug": "xs109-normal-xs06",
+      "palette": {
+        "primary": "#f34559",
+        "accent": "#cbeaff",
+        "tone": "#151632",
+        "vignette": "#151632"
+      },
+      "baseDuration": 653,
+      "hitTimes": [
+        338
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "layer": "both",
+      "blend": "normal",
+      "sizeFactor": 0.65,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.52
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 135
+        },
+        {
+          "id": "hit-01",
+          "at": 338
+        },
+        {
+          "id": "recover-start",
+          "at": 428
+        },
+        {
+          "id": "recover-end",
+          "at": 653
+        }
+      ],
+      "reconstructionBatch": "xs-fx-batch06",
+      "sourceFrames": [
+        "assets/fx/custom/xs06-plate.png",
+        "assets/fx/custom/xs06-figures.png"
+      ],
+      "action": {
+        "cardId": "xs109",
+        "style": "packhunt",
+        "route": "paw",
+        "normal": true,
+        "ultimate": false,
+        "releaseMs": 135,
+        "hitTimes": [
+          338
+        ],
+        "recoveryMs": 315,
+        "stride": 0.0793,
+        "lift": 0.096,
+        "force": 0.72,
+        "mode": "simultaneous",
+        "sky": false,
+        "sound": "steel",
+        "approach": "step",
+        "motion": {
+          "contact": 0.48,
+          "arc": 0.08,
+          "ink": "#151632",
+          "shake": false
+        },
+        "direction": "伏肩出爪，以腕为轴斜掠。",
+        "materialFile": "assets/fx/custom/xs06-materials.webp",
+        "ink": "#151632",
+        "poses": {
+          "windup": {
+            "file": "assets/battle/windup.webp",
+            "height": 0.71169,
+            "width": 0.64179,
+            "left": -0.30128,
+            "tip": [
+              0.24457,
+              -0.28004
+            ],
+            "sole": [
+              0.10871,
+              -0.00439
+            ],
+            "grip": [
+              0.17664,
+              -0.38636
+            ]
+          },
+          "strike": {
+            "file": "assets/battle/strike.webp",
+            "height": 0.96586,
+            "width": 0.72369,
+            "left": -0.35413,
+            "tip": [
+              0.33111,
+              -0.40664
+            ],
+            "sole": [
+              0.25826,
+              -0.00596
+            ],
+            "grip": [
+              0.23266,
+              -0.47161
+            ]
+          },
+          "follow": {
+            "file": "assets/battle/follow.webp",
+            "height": 0.92799,
+            "width": 0.67498,
+            "left": -0.36988,
+            "tip": [
+              0.26983,
+              -0.35816
+            ],
+            "sole": [
+              -0.28835,
+              -0.00573
+            ],
+            "grip": [
+              0.13496,
+              -0.43594
+            ]
+          }
+        },
+        "cells": [
+          [
+            1,
+            1,
+            325,
+            382
+          ],
+          [
+            385,
+            1,
+            382,
+            307
+          ],
+          [
+            1,
+            385,
+            382,
+            364
+          ],
+          [
+            385,
+            385,
+            289,
+            382
+          ]
+        ],
+        "edges": [
+          [
+            0.4769,
+            0.9738,
+            0.9262,
+            0.6806
+          ],
+          [
+            0.4712,
+            0.9642,
+            0.9738,
+            0.3502
+          ],
+          [
+            0.2435,
+            0.9698,
+            0.9738,
+            0.4203
+          ],
+          [
+            0.1003,
+            0.9712,
+            0.9619,
+            0.2173
+          ]
+        ],
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 135
+          },
+          {
+            "id": "hit-01",
+            "at": 338
+          },
+          {
+            "id": "recover-start",
+            "at": 428
+          },
+          {
+            "id": "recover-end",
+            "at": 653
+          }
+        ]
+      },
+      "flight": {
+        "motif": "packhunt",
+        "colors": [
+          "#f34559",
+          "#cbeaff"
+        ],
+        "hitMode": "simultaneous",
+        "releaseMs": 135,
+        "recoverMs": 428,
+        "targetMode": "enemy",
+        "row": null,
+        "diagonal": false,
+        "targetCount": 1,
+        "support": false,
+        "subtitle": "伏肩出爪，以腕为轴斜掠。",
+        "tuning": {
+          "chargeMs": 135,
+          "travelMs": 293,
+          "recoveryMs": 225,
+          "scale": 1,
+          "shake": 0,
+          "flash": 0,
+          "cutin": false,
+          "particleScale": 0.78
+        }
+      }
+    },
+    {
+      "name": "鄂夜行",
       "skillKey": "skill",
       "skillName": "沿势狼爪",
       "variant": "default",
       "defaultVariant": true,
-      "mode": "sheet",
-      "slug": "xs109-skill-default",
-      "file": "assets/fx/sequence-v2/skill-batch13.png",
-      "columns": 6,
-      "rows": 4,
-      "frames": 24,
-      "mood": "fury",
-      "subPalette": "r6_steel_wolf_talon",
+      "mode": "action",
+      "slug": "xs109-skill-xs06",
       "palette": {
-        "primary": "#7896B5",
-        "accent": "#FF6678",
-        "tone": "#17202B",
-        "vignette": "#3E2133"
+        "primary": "#f34559",
+        "accent": "#cbeaff",
+        "tone": "#151632",
+        "vignette": "#151632"
       },
-      "env": {
-        "theme": "magnet_forge",
-        "tone": "#17202B",
-        "vignette": "#3E2133",
-        "rim": "#A3C0DE",
-        "accent": "#FF6678",
-        "intensity": 0.85,
-        "motes": 24,
-        "groundPool": true,
-        "shatterOnUlt": false,
-        "hitStopOnUlt": false
-      },
-      "baseDuration": 2440,
+      "baseDuration": 992,
       "hitTimes": [
-        1220
+        536
       ],
       "playbackRate": 1,
       "scope": "targets",
-      "sizeFactor": 0.72,
       "layer": "both",
       "blend": "normal",
+      "sizeFactor": 0.91,
       "anchor": {
         "x": 0.5,
-        "y": 0.72
-      }
+        "y": 0.63
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 206
+        },
+        {
+          "id": "hit-01",
+          "at": 536
+        },
+        {
+          "id": "recover-start",
+          "at": 626
+        },
+        {
+          "id": "recover-end",
+          "at": 992
+        }
+      ],
+      "reconstructionBatch": "xs-fx-batch06",
+      "sourceFrames": [
+        "assets/fx/custom/xs06-plate.png",
+        "assets/fx/custom/xs06-figures.png"
+      ],
+      "action": {
+        "cardId": "xs109",
+        "style": "packhunt",
+        "route": "flank",
+        "normal": false,
+        "ultimate": false,
+        "releaseMs": 206,
+        "hitTimes": [
+          536
+        ],
+        "recoveryMs": 456,
+        "stride": 0.122,
+        "lift": 0.096,
+        "force": 1,
+        "mode": "simultaneous",
+        "sky": false,
+        "sound": "steel",
+        "approach": "step",
+        "motion": {
+          "contact": 0.37,
+          "arc": -0.27,
+          "ink": "#151632",
+          "shake": false
+        },
+        "direction": "扭髋换边，狼吻先低后挑，红屑沿抓痕甩开。",
+        "materialFile": "assets/fx/custom/xs06-materials.webp",
+        "ink": "#151632",
+        "poses": {
+          "windup": {
+            "file": "assets/battle/windup.webp",
+            "height": 0.71169,
+            "width": 0.64179,
+            "left": -0.30128,
+            "tip": [
+              0.24457,
+              -0.28004
+            ],
+            "sole": [
+              0.10871,
+              -0.00439
+            ],
+            "grip": [
+              0.17664,
+              -0.38636
+            ]
+          },
+          "strike": {
+            "file": "assets/battle/strike.webp",
+            "height": 0.96586,
+            "width": 0.72369,
+            "left": -0.35413,
+            "tip": [
+              0.33111,
+              -0.40664
+            ],
+            "sole": [
+              0.25826,
+              -0.00596
+            ],
+            "grip": [
+              0.23266,
+              -0.47161
+            ]
+          },
+          "follow": {
+            "file": "assets/battle/follow.webp",
+            "height": 0.92799,
+            "width": 0.67498,
+            "left": -0.36988,
+            "tip": [
+              0.26983,
+              -0.35816
+            ],
+            "sole": [
+              -0.28835,
+              -0.00573
+            ],
+            "grip": [
+              0.13496,
+              -0.43594
+            ]
+          }
+        },
+        "cells": [
+          [
+            1,
+            1,
+            325,
+            382
+          ],
+          [
+            385,
+            1,
+            382,
+            307
+          ],
+          [
+            1,
+            385,
+            382,
+            364
+          ],
+          [
+            385,
+            385,
+            289,
+            382
+          ]
+        ],
+        "edges": [
+          [
+            0.4769,
+            0.9738,
+            0.9262,
+            0.6806
+          ],
+          [
+            0.4712,
+            0.9642,
+            0.9738,
+            0.3502
+          ],
+          [
+            0.2435,
+            0.9698,
+            0.9738,
+            0.4203
+          ],
+          [
+            0.1003,
+            0.9712,
+            0.9619,
+            0.2173
+          ]
+        ],
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 206
+          },
+          {
+            "id": "hit-01",
+            "at": 536
+          },
+          {
+            "id": "recover-start",
+            "at": 626
+          },
+          {
+            "id": "recover-end",
+            "at": 992
+          }
+        ]
+      },
+      "flight": {
+        "motif": "packhunt",
+        "colors": [
+          "#f34559",
+          "#cbeaff"
+        ],
+        "hitMode": "simultaneous",
+        "releaseMs": 206,
+        "recoverMs": 626,
+        "targetMode": "enemy",
+        "row": null,
+        "diagonal": false,
+        "targetCount": 1,
+        "support": false,
+        "subtitle": "扭髋换边，狼吻先低后挑，红屑沿抓痕甩开。",
+        "tuning": {
+          "chargeMs": 206,
+          "travelMs": 420,
+          "recoveryMs": 366,
+          "scale": 1,
+          "shake": 0,
+          "flash": 0,
+          "cutin": false,
+          "particleScale": 0.78
+        }
+      },
+      "legacyFile": "assets/fx/sequence-v2/skill-batch13.png"
     },
     {
       "name": "鄂夜行",
@@ -54,45 +487,251 @@
       "skillName": "十趾合锋",
       "variant": "default",
       "defaultVariant": true,
-      "mode": "sheet",
-      "slug": "xs109-ult-default",
-      "file": "assets/fx/sequence-v2/xs109-skill-2-batch13.png",
-      "columns": 8,
-      "rows": 8,
-      "frames": 64,
-      "mood": "rage",
-      "subPalette": "r6_steel_wolf_talon",
+      "mode": "action",
+      "slug": "xs109-ultimate-xs06",
       "palette": {
-        "primary": "#7896B5",
-        "accent": "#FF6678",
-        "tone": "#17202B",
-        "vignette": "#3E2133"
+        "primary": "#f34559",
+        "accent": "#cbeaff",
+        "tone": "#151632",
+        "vignette": "#151632"
       },
-      "env": {
-        "theme": "magnet_forge",
-        "tone": "#17202B",
-        "vignette": "#3E2133",
-        "rim": "#A3C0DE",
-        "accent": "#FF6678",
-        "intensity": 1.12,
-        "motes": 38,
-        "groundPool": true,
-        "shatterOnUlt": true,
-        "hitStopOnUlt": true
-      },
-      "baseDuration": 3520,
+      "baseDuration": 1350,
       "hitTimes": [
-        1800
+        650,
+        846
       ],
       "playbackRate": 1,
-      "scope": "shared",
-      "sizeFactor": 0.58,
+      "scope": "targets",
       "layer": "both",
       "blend": "normal",
+      "sizeFactor": 1.14,
       "anchor": {
         "x": 0.5,
-        "y": 0.72
-      }
+        "y": 0.5800000000000001
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 237
+        },
+        {
+          "id": "hit-01",
+          "at": 650
+        },
+        {
+          "id": "hit-02",
+          "at": 846
+        },
+        {
+          "id": "recover-start",
+          "at": 936
+        },
+        {
+          "id": "recover-end",
+          "at": 1350
+        }
+      ],
+      "reconstructionBatch": "xs-fx-batch06",
+      "sourceFrames": [
+        "assets/fx/custom/xs06-plate.png",
+        "assets/fx/custom/xs06-figures.png"
+      ],
+      "action": {
+        "cardId": "xs109",
+        "style": "packhunt",
+        "route": "pincer",
+        "normal": false,
+        "ultimate": true,
+        "releaseMs": 237,
+        "hitTimes": [
+          650,
+          846
+        ],
+        "recoveryMs": 504,
+        "stride": 0.122,
+        "lift": 0.096,
+        "force": 1.16,
+        "mode": "perTarget",
+        "sky": false,
+        "sound": "steel",
+        "approach": "step",
+        "motion": {
+          "contact": 0.42,
+          "arc": 0.32,
+          "ink": "#151632",
+          "shake": false
+        },
+        "direction": "前爪张开成剪，两排钢爪沿上下两弧合锋。若战报有追击，借收腕再反撕一次。",
+        "materialFile": "assets/fx/custom/xs06-materials.webp",
+        "ink": "#151632",
+        "poses": {
+          "windup": {
+            "file": "assets/battle/windup.webp",
+            "height": 0.71169,
+            "width": 0.64179,
+            "left": -0.30128,
+            "tip": [
+              0.24457,
+              -0.28004
+            ],
+            "sole": [
+              0.10871,
+              -0.00439
+            ],
+            "grip": [
+              0.17664,
+              -0.38636
+            ]
+          },
+          "strike": {
+            "file": "assets/battle/strike.webp",
+            "height": 0.96586,
+            "width": 0.72369,
+            "left": -0.35413,
+            "tip": [
+              0.33111,
+              -0.40664
+            ],
+            "sole": [
+              0.25826,
+              -0.00596
+            ],
+            "grip": [
+              0.23266,
+              -0.47161
+            ]
+          },
+          "follow": {
+            "file": "assets/battle/follow.webp",
+            "height": 0.92799,
+            "width": 0.67498,
+            "left": -0.36988,
+            "tip": [
+              0.26983,
+              -0.35816
+            ],
+            "sole": [
+              -0.28835,
+              -0.00573
+            ],
+            "grip": [
+              0.13496,
+              -0.43594
+            ]
+          }
+        },
+        "cells": [
+          [
+            1,
+            1,
+            325,
+            382
+          ],
+          [
+            385,
+            1,
+            382,
+            307
+          ],
+          [
+            1,
+            385,
+            382,
+            364
+          ],
+          [
+            385,
+            385,
+            289,
+            382
+          ]
+        ],
+        "edges": [
+          [
+            0.4769,
+            0.9738,
+            0.9262,
+            0.6806
+          ],
+          [
+            0.4712,
+            0.9642,
+            0.9738,
+            0.3502
+          ],
+          [
+            0.2435,
+            0.9698,
+            0.9738,
+            0.4203
+          ],
+          [
+            0.1003,
+            0.9712,
+            0.9619,
+            0.2173
+          ]
+        ],
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 237
+          },
+          {
+            "id": "hit-01",
+            "at": 650
+          },
+          {
+            "id": "hit-02",
+            "at": 846
+          },
+          {
+            "id": "recover-start",
+            "at": 936
+          },
+          {
+            "id": "recover-end",
+            "at": 1350
+          }
+        ],
+        "optionalFollow": true,
+        "primaryFollow": false
+      },
+      "flight": {
+        "motif": "packhunt",
+        "colors": [
+          "#f34559",
+          "#cbeaff"
+        ],
+        "hitMode": "perTarget",
+        "releaseMs": 237,
+        "recoverMs": 936,
+        "targetMode": "enemy",
+        "row": null,
+        "diagonal": false,
+        "targetCount": 1,
+        "support": false,
+        "subtitle": "前爪张开成剪，两排钢爪沿上下两弧合锋。若战报有追击，借收腕再反撕一次。",
+        "tuning": {
+          "chargeMs": 237,
+          "travelMs": 699,
+          "recoveryMs": 414,
+          "scale": 1,
+          "shake": 0,
+          "flash": 0,
+          "cutin": false,
+          "particleScale": 0.78
+        }
+      },
+      "legacyFile": "assets/fx/sequence-v2/xs109-skill-2-batch13.png"
     }
   ]
 }

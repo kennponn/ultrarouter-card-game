@@ -94,5 +94,164 @@
         "y": 0.72
       }
     }
-  ]
+  ],
+  "batch12": {
+    "mode": "fxReview=12",
+    "script": "fx/batch12-action.js",
+    "art": {
+      "cells": [
+        [
+          6,
+          6,
+          337,
+          372
+        ],
+        [
+          390,
+          6,
+          365,
+          372
+        ],
+        [
+          774,
+          6,
+          361,
+          372
+        ],
+        [
+          6,
+          390,
+          330,
+          372
+        ],
+        [
+          390,
+          390,
+          372,
+          252
+        ],
+        [
+          774,
+          390,
+          372,
+          314
+        ],
+        [
+          6,
+          774,
+          370,
+          372
+        ]
+      ],
+      "poses": {
+        "windup": {
+          "file": "assets/fx/custom/xs12-windup.webp",
+          "width": 0.568196,
+          "height": 0.957874,
+          "left": -0.432665,
+          "tip": [
+            0.062083,
+            -0.50291
+          ],
+          "grip": [
+            0.012083,
+            -0.48291
+          ]
+        },
+        "strike": {
+          "file": "assets/fx/custom/xs12-strike.webp",
+          "width": 0.880347,
+          "height": 0.972156,
+          "left": -0.733269,
+          "tip": [
+            0.030787,
+            -0.744673
+          ],
+          "grip": [
+            -0.019213,
+            -0.724673
+          ]
+        },
+        "follow": {
+          "file": "assets/fx/custom/xs12-follow.webp",
+          "width": 0.428442,
+          "height": 1.01398,
+          "left": -0.287832,
+          "tip": [
+            0.114088,
+            -0.345814
+          ],
+          "grip": [
+            0.064088,
+            -0.325814
+          ]
+        }
+      },
+      "idle": "assets/fx/custom/xs12-idle.webp",
+      "tip": [
+        0.992582,
+        0.918011
+      ],
+      "materialFile": "assets/fx/custom/xs12-atlas.webp"
+    },
+    "actions": [
+      {
+        "key": "normal",
+        "skillName": "马双星·普攻",
+        "route": "joint",
+        "style": "xs171",
+        "direction": "绷指松线，木珠偏向侧翼，再被牵回。",
+        "releaseMs": 131,
+        "hitTimes": [
+          376
+        ],
+        "optionalFollow": false,
+        "baseDuration": 704,
+        "materialFile": "assets/fx/custom/xs12-atlas.webp",
+        "target": "enemy",
+        "statusOnly": false,
+        "support": false,
+        "rule": "one p100",
+        "label": "常规单体"
+      },
+      {
+        "key": "skill",
+        "skillName": "对身",
+        "route": "rig",
+        "style": "xs171",
+        "direction": "左手提、右手放，红绳反绕一人，两端同时收短。",
+        "releaseMs": 246,
+        "hitTimes": [
+          658
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1121,
+        "materialFile": "assets/fx/custom/xs12-atlas.webp",
+        "target": "enemy",
+        "statusOnly": false,
+        "support": false,
+        "rule": "highAtk m165 bind80 wound",
+        "label": "同阵营两名在各自格内的本体"
+      },
+      {
+        "key": "xs171-skill-2",
+        "skillName": "挂一组",
+        "route": "puppet",
+        "style": "xs171",
+        "direction": "错步收线，戏架从暗处升起。两组吊偶先错肩荡过，再被同一记牵扯锁住，枝梢逆摆。",
+        "releaseMs": 375,
+        "hitTimes": [
+          1022
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1765,
+        "materialFile": "assets/fx/custom/xs12-atlas.webp",
+        "target": "allEnemies",
+        "statusOnly": false,
+        "support": false,
+        "rule": "all m180 confuse70 slow armor",
+        "label": "仍站在所记原格的两名本体"
+      }
+    ]
+  }
 }

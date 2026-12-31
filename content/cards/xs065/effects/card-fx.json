@@ -94,5 +94,167 @@
         "y": 0.72
       }
     }
-  ]
+  ],
+  "batch10": {
+    "mode": "fxReview=10",
+    "script": "fx/batch10-action.js",
+    "art": {
+      "cells": [
+        [
+          6,
+          6,
+          372,
+          236
+        ],
+        [
+          390,
+          6,
+          372,
+          166
+        ],
+        [
+          774,
+          6,
+          372,
+          341
+        ],
+        [
+          6,
+          390,
+          372,
+          173
+        ],
+        [
+          390,
+          390,
+          372,
+          214
+        ],
+        [
+          774,
+          390,
+          372,
+          301
+        ],
+        [
+          6,
+          774,
+          372,
+          354
+        ]
+      ],
+      "tip": [
+        0.99328,
+        0.152542
+      ],
+      "materialFile": "assets/fx/custom/xs10-atlas.webp",
+      "poses": {
+        "windup": {
+          "file": "assets/fx/custom/xs10-windup.webp",
+          "width": 0.642532,
+          "height": 0.920516,
+          "left": -0.393469,
+          "tip": [
+            0.17591,
+            -0.291395
+          ],
+          "grip": [
+            0.12591,
+            -0.271395
+          ]
+        },
+        "strike": {
+          "file": "assets/fx/custom/xs10-strike.webp",
+          "width": 0.922954,
+          "height": 1.04,
+          "left": -0.56616,
+          "tip": [
+            0.204391,
+            -0.431606
+          ],
+          "grip": [
+            0.154391,
+            -0.411606
+          ]
+        },
+        "follow": {
+          "file": "assets/fx/custom/xs10-follow.webp",
+          "width": 0.74007,
+          "height": 0.986354,
+          "left": -0.255257,
+          "tip": [
+            0.44214,
+            -0.338945
+          ],
+          "grip": [
+            0.39214,
+            -0.318945
+          ]
+        }
+      },
+      "idle": "assets/fx/custom/xs10-idle.webp"
+    },
+    "actions": [
+      {
+        "key": "normal",
+        "skillName": "禾阙·普攻",
+        "route": "spur",
+        "style": "xs065",
+        "direction": "踏步顶肘，骨钉斜挑，沿着护甲侧面滑开。",
+        "releaseMs": 127,
+        "hitTimes": [
+          360
+        ],
+        "optionalFollow": false,
+        "baseDuration": 665,
+        "materialFile": "assets/fx/custom/xs10-atlas.webp",
+        "target": "enemy",
+        "diagonal": false,
+        "statusOnly": false,
+        "support": false,
+        "rule": "one p100",
+        "label": "常规单体"
+      },
+      {
+        "key": "skill",
+        "skillName": "披脊",
+        "route": "rib",
+        "style": "xs065",
+        "direction": "铆接的背脊从前排足边接续翻起，冷钢反光沿骨缝奔走。",
+        "releaseMs": 252,
+        "hitTimes": [
+          663
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1137,
+        "materialFile": "assets/fx/custom/xs10-atlas.webp",
+        "target": "row",
+        "diagonal": false,
+        "statusOnly": false,
+        "support": false,
+        "rule": "front p160",
+        "label": "敌方前排"
+      },
+      {
+        "key": "xs065-skill-2",
+        "skillName": "追首震",
+        "route": "ram",
+        "style": "xs065",
+        "direction": "巨兽脊骨向后逐节压短，角尖随蹬腿弹射，撞穿一列后骨节仍向前咬合。",
+        "releaseMs": 352,
+        "hitTimes": [
+          932
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1627,
+        "materialFile": "assets/fx/custom/xs10-atlas.webp",
+        "target": "column",
+        "diagonal": false,
+        "statusOnly": false,
+        "support": false,
+        "rule": "col p250 siege",
+        "label": "敌方一列"
+      }
+    ]
+  }
 }

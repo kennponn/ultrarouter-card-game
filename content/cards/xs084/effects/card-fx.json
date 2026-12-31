@@ -4,49 +4,482 @@
   "entries": [
     {
       "name": "桑厘",
+      "skillKey": "normal",
+      "skillName": "桑厘·普攻",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "action",
+      "slug": "xs084-normal-xs06",
+      "palette": {
+        "primary": "#56dfff",
+        "accent": "#fff5c4",
+        "tone": "#1a1648",
+        "vignette": "#1a1648"
+      },
+      "baseDuration": 650,
+      "hitTimes": [
+        346
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "layer": "both",
+      "blend": "normal",
+      "sizeFactor": 0.65,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 134
+        },
+        {
+          "id": "hit-01",
+          "at": 346
+        },
+        {
+          "id": "recover-start",
+          "at": 436
+        },
+        {
+          "id": "recover-end",
+          "at": 650
+        }
+      ],
+      "reconstructionBatch": "xs-fx-batch06",
+      "sourceFrames": [
+        "assets/fx/custom/xs06-plate.png",
+        "assets/fx/custom/xs06-figures.png"
+      ],
+      "action": {
+        "cardId": "xs084",
+        "style": "arcwire",
+        "route": "spark",
+        "normal": true,
+        "ultimate": false,
+        "releaseMs": 134,
+        "hitTimes": [
+          346
+        ],
+        "recoveryMs": 304,
+        "stride": 0.0468,
+        "lift": 0.028,
+        "force": 0.64,
+        "mode": "simultaneous",
+        "sky": false,
+        "sound": "thorn",
+        "approach": "cast",
+        "motion": {
+          "contact": 0.5,
+          "arc": 0.03,
+          "ink": "#1a1648",
+          "shake": false
+        },
+        "direction": "短促合闸，电针向前窜。",
+        "materialFile": "assets/fx/custom/xs06-materials.webp",
+        "ink": "#1a1648",
+        "poses": {
+          "windup": {
+            "file": "assets/battle/windup.webp",
+            "height": 0.81022,
+            "width": 0.39802,
+            "left": -0.19734,
+            "tip": [
+              0.1715,
+              -0.50742
+            ],
+            "sole": [
+              -0.14694,
+              -0.005
+            ],
+            "grip": [
+              0.11017,
+              -0.36884
+            ]
+          },
+          "strike": {
+            "file": "assets/battle/strike.webp",
+            "height": 0.96426,
+            "width": 0.41054,
+            "left": -0.21727,
+            "tip": [
+              0.06053,
+              -0.90996
+            ],
+            "sole": [
+              -0.17947,
+              -0.00595
+            ],
+            "grip": [
+              0.04284,
+              -0.61275
+            ]
+          },
+          "follow": {
+            "file": "assets/battle/follow.webp",
+            "height": 0.82813,
+            "width": 0.40237,
+            "left": -0.25664,
+            "tip": [
+              0.12706,
+              -0.52758
+            ],
+            "sole": [
+              -0.12356,
+              -0.00511
+            ],
+            "grip": [
+              0.08106,
+              -0.39195
+            ]
+          }
+        },
+        "cells": [
+          [
+            1,
+            1,
+            225,
+            382
+          ],
+          [
+            385,
+            1,
+            382,
+            120
+          ],
+          [
+            1,
+            385,
+            382,
+            153
+          ],
+          [
+            385,
+            385,
+            344,
+            382
+          ]
+        ],
+        "edges": [
+          [
+            0.44,
+            0.9738,
+            0.9422,
+            0.7173
+          ],
+          [
+            0.373,
+            0.875,
+            0.9738,
+            0.4917
+          ],
+          [
+            0.5825,
+            0.915,
+            0.9712,
+            0.5621
+          ],
+          [
+            0.0465,
+            0.966,
+            0.9622,
+            0.1885
+          ]
+        ],
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 134
+          },
+          {
+            "id": "hit-01",
+            "at": 346
+          },
+          {
+            "id": "recover-start",
+            "at": 436
+          },
+          {
+            "id": "recover-end",
+            "at": 650
+          }
+        ]
+      },
+      "flight": {
+        "motif": "arcwire",
+        "colors": [
+          "#56dfff",
+          "#fff5c4"
+        ],
+        "hitMode": "simultaneous",
+        "releaseMs": 134,
+        "recoverMs": 436,
+        "targetMode": "enemy",
+        "row": null,
+        "diagonal": false,
+        "targetCount": 1,
+        "support": false,
+        "subtitle": "短促合闸，电针向前窜。",
+        "tuning": {
+          "chargeMs": 134,
+          "travelMs": 302,
+          "recoveryMs": 214,
+          "scale": 1,
+          "shake": 0,
+          "flash": 0,
+          "cutin": false,
+          "particleScale": 0.78
+        }
+      }
+    },
+    {
+      "name": "桑厘",
       "skillKey": "skill",
       "skillName": "过梁",
       "variant": "default",
       "defaultVariant": true,
-      "mode": "sheet",
-      "slug": "xs084-skill-default",
-      "file": "assets/fx/sequence-v2/skill-batch11.png",
-      "columns": 6,
-      "rows": 4,
-      "frames": 24,
-      "mood": "fury",
-      "subPalette": "r5_thunder_overload_beam",
+      "mode": "action",
+      "slug": "xs084-skill-xs06",
       "palette": {
-        "primary": "#6E94FF",
-        "accent": "#FFE678",
-        "tone": "#151E3D",
-        "vignette": "#2A3C7A"
+        "primary": "#56dfff",
+        "accent": "#fff5c4",
+        "tone": "#1a1648",
+        "vignette": "#1a1648"
       },
-      "env": {
-        "theme": "thunder_storm",
-        "tone": "#151E3D",
-        "vignette": "#2A3C7A",
-        "rim": "#9CB8FF",
-        "accent": "#FFE678",
-        "intensity": 0.85,
-        "motes": 24,
-        "groundPool": true,
-        "shatterOnUlt": false,
-        "hitStopOnUlt": false
-      },
-      "baseDuration": 2440,
+      "baseDuration": 917,
       "hitTimes": [
-        1220
+        505
       ],
       "playbackRate": 1,
       "scope": "targets",
-      "sizeFactor": 0.72,
       "layer": "both",
       "blend": "normal",
+      "sizeFactor": 0.91,
       "anchor": {
         "x": 0.5,
-        "y": 0.72
-      }
+        "y": 0.56
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 194
+        },
+        {
+          "id": "hit-01",
+          "at": 505
+        },
+        {
+          "id": "recover-start",
+          "at": 595
+        },
+        {
+          "id": "recover-end",
+          "at": 917
+        }
+      ],
+      "reconstructionBatch": "xs-fx-batch06",
+      "sourceFrames": [
+        "assets/fx/custom/xs06-plate.png",
+        "assets/fx/custom/xs06-figures.png"
+      ],
+      "action": {
+        "cardId": "xs084",
+        "style": "arcwire",
+        "route": "conduit",
+        "normal": false,
+        "ultimate": false,
+        "releaseMs": 194,
+        "hitTimes": [
+          505
+        ],
+        "recoveryMs": 412,
+        "stride": 0.072,
+        "lift": 0.028,
+        "force": 0.92,
+        "mode": "simultaneous",
+        "sky": false,
+        "sound": "bolt",
+        "approach": "cast",
+        "motion": {
+          "contact": 0.44,
+          "arc": 0.22,
+          "ink": "#1a1648",
+          "shake": false
+        },
+        "direction": "肘带前臂越过横梁，电束沿两路拉开。",
+        "materialFile": "assets/fx/custom/xs06-materials.webp",
+        "ink": "#1a1648",
+        "poses": {
+          "windup": {
+            "file": "assets/battle/windup.webp",
+            "height": 0.81022,
+            "width": 0.39802,
+            "left": -0.19734,
+            "tip": [
+              0.1715,
+              -0.50742
+            ],
+            "sole": [
+              -0.14694,
+              -0.005
+            ],
+            "grip": [
+              0.11017,
+              -0.36884
+            ]
+          },
+          "strike": {
+            "file": "assets/battle/strike.webp",
+            "height": 0.96426,
+            "width": 0.41054,
+            "left": -0.21727,
+            "tip": [
+              0.06053,
+              -0.90996
+            ],
+            "sole": [
+              -0.17947,
+              -0.00595
+            ],
+            "grip": [
+              0.04284,
+              -0.61275
+            ]
+          },
+          "follow": {
+            "file": "assets/battle/follow.webp",
+            "height": 0.82813,
+            "width": 0.40237,
+            "left": -0.25664,
+            "tip": [
+              0.12706,
+              -0.52758
+            ],
+            "sole": [
+              -0.12356,
+              -0.00511
+            ],
+            "grip": [
+              0.08106,
+              -0.39195
+            ]
+          }
+        },
+        "cells": [
+          [
+            1,
+            1,
+            225,
+            382
+          ],
+          [
+            385,
+            1,
+            382,
+            120
+          ],
+          [
+            1,
+            385,
+            382,
+            153
+          ],
+          [
+            385,
+            385,
+            344,
+            382
+          ]
+        ],
+        "edges": [
+          [
+            0.44,
+            0.9738,
+            0.9422,
+            0.7173
+          ],
+          [
+            0.373,
+            0.875,
+            0.9738,
+            0.4917
+          ],
+          [
+            0.5825,
+            0.915,
+            0.9712,
+            0.5621
+          ],
+          [
+            0.0465,
+            0.966,
+            0.9622,
+            0.1885
+          ]
+        ],
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 194
+          },
+          {
+            "id": "hit-01",
+            "at": 505
+          },
+          {
+            "id": "recover-start",
+            "at": 595
+          },
+          {
+            "id": "recover-end",
+            "at": 917
+          }
+        ]
+      },
+      "flight": {
+        "motif": "arcwire",
+        "colors": [
+          "#56dfff",
+          "#fff5c4"
+        ],
+        "hitMode": "simultaneous",
+        "releaseMs": 194,
+        "recoverMs": 595,
+        "targetMode": "column",
+        "row": null,
+        "diagonal": false,
+        "targetCount": 1,
+        "support": false,
+        "subtitle": "肘带前臂越过横梁，电束沿两路拉开。",
+        "tuning": {
+          "chargeMs": 194,
+          "travelMs": 401,
+          "recoveryMs": 322,
+          "scale": 1,
+          "shake": 0,
+          "flash": 0,
+          "cutin": false,
+          "particleScale": 0.78
+        }
+      },
+      "legacyFile": "assets/fx/sequence-v2/skill-batch11.png"
     },
     {
       "name": "桑厘",
@@ -54,45 +487,239 @@
       "skillName": "超载束",
       "variant": "default",
       "defaultVariant": true,
-      "mode": "sheet",
-      "slug": "xs084-ult-default",
-      "file": "assets/fx/sequence-v2/xs084-skill-2-batch11.png",
-      "columns": 8,
-      "rows": 8,
-      "frames": 64,
-      "mood": "rage",
-      "subPalette": "r5_thunder_overload_beam",
+      "mode": "action",
+      "slug": "xs084-ultimate-xs06",
       "palette": {
-        "primary": "#6E94FF",
-        "accent": "#FFE678",
-        "tone": "#151E3D",
-        "vignette": "#2A3C7A"
+        "primary": "#56dfff",
+        "accent": "#fff5c4",
+        "tone": "#1a1648",
+        "vignette": "#1a1648"
       },
-      "env": {
-        "theme": "thunder_storm",
-        "tone": "#151E3D",
-        "vignette": "#2A3C7A",
-        "rim": "#9CB8FF",
-        "accent": "#FFE678",
-        "intensity": 1.12,
-        "motes": 38,
-        "groundPool": true,
-        "shatterOnUlt": true,
-        "hitStopOnUlt": true
-      },
-      "baseDuration": 3560,
+      "baseDuration": 1201,
       "hitTimes": [
-        1840
+        704
       ],
       "playbackRate": 1,
-      "scope": "shared",
-      "sizeFactor": 0.58,
+      "scope": "targets",
       "layer": "both",
       "blend": "normal",
+      "sizeFactor": 1.14,
       "anchor": {
         "x": 0.5,
-        "y": 0.72
-      }
+        "y": 0.6599999999999999
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 311
+        },
+        {
+          "id": "hit-01",
+          "at": 704
+        },
+        {
+          "id": "recover-start",
+          "at": 794
+        },
+        {
+          "id": "recover-end",
+          "at": 1201
+        }
+      ],
+      "reconstructionBatch": "xs-fx-batch06",
+      "sourceFrames": [
+        "assets/fx/custom/xs06-plate.png",
+        "assets/fx/custom/xs06-figures.png"
+      ],
+      "action": {
+        "cardId": "xs084",
+        "style": "arcwire",
+        "route": "overload",
+        "normal": false,
+        "ultimate": true,
+        "releaseMs": 311,
+        "hitTimes": [
+          704
+        ],
+        "recoveryMs": 497,
+        "stride": 0.072,
+        "lift": 0.028,
+        "force": 1.14,
+        "mode": "simultaneous",
+        "sky": true,
+        "sound": "bolt",
+        "approach": "cast",
+        "motion": {
+          "contact": 0.34,
+          "arc": 0,
+          "ink": "#1a1648",
+          "shake": false
+        },
+        "direction": "举手切断供能，双路雷尖从画外加速劈落，导体续穿，细丝沿电弧短暂返照。",
+        "materialFile": "assets/fx/custom/xs06-materials.webp",
+        "ink": "#1a1648",
+        "poses": {
+          "windup": {
+            "file": "assets/battle/windup.webp",
+            "height": 0.81022,
+            "width": 0.39802,
+            "left": -0.19734,
+            "tip": [
+              0.1715,
+              -0.50742
+            ],
+            "sole": [
+              -0.14694,
+              -0.005
+            ],
+            "grip": [
+              0.11017,
+              -0.36884
+            ]
+          },
+          "strike": {
+            "file": "assets/battle/strike.webp",
+            "height": 0.96426,
+            "width": 0.41054,
+            "left": -0.21727,
+            "tip": [
+              0.06053,
+              -0.90996
+            ],
+            "sole": [
+              -0.17947,
+              -0.00595
+            ],
+            "grip": [
+              0.04284,
+              -0.61275
+            ]
+          },
+          "follow": {
+            "file": "assets/battle/follow.webp",
+            "height": 0.82813,
+            "width": 0.40237,
+            "left": -0.25664,
+            "tip": [
+              0.12706,
+              -0.52758
+            ],
+            "sole": [
+              -0.12356,
+              -0.00511
+            ],
+            "grip": [
+              0.08106,
+              -0.39195
+            ]
+          }
+        },
+        "cells": [
+          [
+            1,
+            1,
+            225,
+            382
+          ],
+          [
+            385,
+            1,
+            382,
+            120
+          ],
+          [
+            1,
+            385,
+            382,
+            153
+          ],
+          [
+            385,
+            385,
+            344,
+            382
+          ]
+        ],
+        "edges": [
+          [
+            0.44,
+            0.9738,
+            0.9422,
+            0.7173
+          ],
+          [
+            0.373,
+            0.875,
+            0.9738,
+            0.4917
+          ],
+          [
+            0.5825,
+            0.915,
+            0.9712,
+            0.5621
+          ],
+          [
+            0.0465,
+            0.966,
+            0.9622,
+            0.1885
+          ]
+        ],
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 311
+          },
+          {
+            "id": "hit-01",
+            "at": 704
+          },
+          {
+            "id": "recover-start",
+            "at": 794
+          },
+          {
+            "id": "recover-end",
+            "at": 1201
+          }
+        ]
+      },
+      "flight": {
+        "motif": "arcwire",
+        "colors": [
+          "#56dfff",
+          "#fff5c4"
+        ],
+        "hitMode": "simultaneous",
+        "releaseMs": 311,
+        "recoverMs": 794,
+        "targetMode": "column",
+        "row": null,
+        "diagonal": false,
+        "targetCount": 1,
+        "support": false,
+        "subtitle": "举手切断供能，双路雷尖从画外加速劈落，导体续穿，细丝沿电弧短暂返照。",
+        "tuning": {
+          "chargeMs": 311,
+          "travelMs": 483,
+          "recoveryMs": 407,
+          "scale": 1,
+          "shake": 0,
+          "flash": 0,
+          "cutin": false,
+          "particleScale": 0.78
+        }
+      },
+      "legacyFile": "assets/fx/sequence-v2/xs084-skill-2-batch11.png"
     }
   ]
 }

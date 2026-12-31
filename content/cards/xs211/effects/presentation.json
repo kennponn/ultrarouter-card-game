@@ -1,0 +1,195 @@
+{
+  "type": "frost-card-effects",
+  "version": 1,
+  "cardId": "xs211",
+  "skills": {
+    "normal": {
+      "style": "impact",
+      "colors": [
+        "#ee9265",
+        "#fff4db"
+      ],
+      "label": "焦熔芯·普攻",
+      "subtitle": "",
+      "layers": [
+        {
+          "phase": "hit",
+          "shape": "flare",
+          "anchor": "targets",
+          "color": "#ee9265",
+          "radius": 0.6,
+          "life": 0.5,
+          "delay": 0,
+          "offsetX": 0,
+          "offsetY": 0,
+          "angle": 0,
+          "squash": 1,
+          "x": 0.5,
+          "y": 0.5,
+          "branches": 7
+        }
+      ],
+      "tuning": {
+        "chargeMs": 180,
+        "travelMs": 180,
+        "recoveryMs": 90,
+        "scale": 1,
+        "particleScale": 1,
+        "lunge": 1,
+        "shake": 0.35,
+        "flash": 0.85,
+        "cutin": false
+      }
+    },
+    "skill": {
+      "style": "impact",
+      "colors": [
+        "#FF6B2B",
+        "#FFF1A8"
+      ],
+      "label": "添压",
+      "subtitle": "风门向内收紧，炽红压力点从缝隙迸出",
+      "layers": [
+        {
+          "phase": "charge",
+          "shape": "seal",
+          "anchor": "caster",
+          "color": "#ee9265",
+          "radius": 0.6,
+          "life": 0.5,
+          "delay": 0,
+          "offsetX": 0,
+          "offsetY": 0,
+          "angle": 0,
+          "squash": 0.45,
+          "x": 0.5,
+          "y": 0.5,
+          "branches": 7
+        },
+        {
+          "phase": "hit",
+          "shape": "ring",
+          "anchor": "targets",
+          "color": "#ee9265",
+          "radius": 0.6,
+          "life": 0.5,
+          "delay": 0,
+          "offsetX": 0,
+          "offsetY": 0,
+          "angle": 0,
+          "squash": 1,
+          "x": 0.5,
+          "y": 0.5,
+          "branches": 7
+        }
+      ],
+      "tuning": {
+        "chargeMs": 810,
+        "travelMs": 590,
+        "recoveryMs": 1220,
+        "scale": 1,
+        "particleScale": 0.7,
+        "lunge": 1,
+        "shake": 0.43,
+        "flash": 0.22,
+        "cutin": false
+      }
+    },
+    "xs211-skill-2": {
+      "style": "impact",
+      "colors": [
+        "#FF6B2B",
+        "#FFF1A8"
+      ],
+      "label": "开炉喷焰",
+      "subtitle": "炉芯开裂喷焰，落火随压力消散",
+      "layers": [
+        {
+          "phase": "charge",
+          "shape": "seal",
+          "anchor": "caster",
+          "color": "#ee9265",
+          "radius": 0.6,
+          "life": 0.5,
+          "delay": 0,
+          "offsetX": 0,
+          "offsetY": 0,
+          "angle": 0,
+          "squash": 0.45,
+          "x": 0.5,
+          "y": 0.5,
+          "branches": 7
+        },
+        {
+          "phase": "hit",
+          "shape": "ring",
+          "anchor": "targets",
+          "color": "#ee9265",
+          "radius": 0.6,
+          "life": 0.5,
+          "delay": 0,
+          "offsetX": 0,
+          "offsetY": 0,
+          "angle": 0,
+          "squash": 1,
+          "x": 0.5,
+          "y": 0.5,
+          "branches": 7
+        }
+      ],
+      "tuning": {
+        "chargeMs": 1220,
+        "travelMs": 1260,
+        "recoveryMs": 1800,
+        "scale": 1,
+        "particleScale": 0.95,
+        "lunge": 1,
+        "shake": 0.78,
+        "flash": 0.34,
+        "cutin": true
+      }
+    },
+    "xs211-skill-3": {
+      "style": "impact",
+      "colors": [
+        "#ee9265",
+        "#fff4db"
+      ],
+      "label": "散热席",
+      "subtitle": "",
+      "layers": [],
+      "tuning": {
+        "chargeMs": 450,
+        "travelMs": 270,
+        "recoveryMs": 180,
+        "scale": 1,
+        "particleScale": 1,
+        "lunge": 1,
+        "shake": 0.65,
+        "flash": 0.85,
+        "cutin": false
+      }
+    },
+    "xs211-skill-4": {
+      "style": "impact",
+      "colors": [
+        "#ee9265",
+        "#fff4db"
+      ],
+      "label": "隔热板",
+      "subtitle": "",
+      "layers": [],
+      "tuning": {
+        "chargeMs": 450,
+        "travelMs": 270,
+        "recoveryMs": 180,
+        "scale": 1,
+        "particleScale": 1,
+        "lunge": 1,
+        "shake": 0.65,
+        "flash": 0.85,
+        "cutin": false
+      }
+    }
+  }
+}

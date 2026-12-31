@@ -94,5 +94,164 @@
         "y": 0.72
       }
     }
-  ]
+  ],
+  "batch14": {
+    "mode": "fxReview=14",
+    "script": "fx/batch14-action.js",
+    "art": {
+      "cells": [
+        [
+          6,
+          6,
+          372,
+          251
+        ],
+        [
+          390,
+          6,
+          372,
+          347
+        ],
+        [
+          774,
+          6,
+          260,
+          372
+        ],
+        [
+          6,
+          390,
+          337,
+          328
+        ],
+        [
+          390,
+          390,
+          372,
+          260
+        ],
+        [
+          774,
+          390,
+          372,
+          303
+        ],
+        [
+          6,
+          774,
+          372,
+          345
+        ]
+      ],
+      "poses": {
+        "windup": {
+          "file": "assets/fx/custom/xs14-windup.webp",
+          "width": 0.614458,
+          "height": 0.961847,
+          "left": -0.358273,
+          "tip": [
+            0.212008,
+            -0.554217
+          ],
+          "grip": [
+            0.162008,
+            -0.534217
+          ]
+        },
+        "strike": {
+          "file": "assets/fx/custom/xs14-strike.webp",
+          "width": 0.753012,
+          "height": 0.907631,
+          "left": -0.133635,
+          "tip": [
+            0.575201,
+            -0.548193
+          ],
+          "grip": [
+            0.525201,
+            -0.528193
+          ]
+        },
+        "follow": {
+          "file": "assets/fx/custom/xs14-follow.webp",
+          "width": 0.590361,
+          "height": 0.997992,
+          "left": -0.38739,
+          "tip": [
+            0.162811,
+            -0.552209
+          ],
+          "grip": [
+            0.112811,
+            -0.532209
+          ]
+        }
+      },
+      "idle": "assets/fx/custom/xs14-idle.webp",
+      "tip": [
+        0.987903,
+        0.249004
+      ],
+      "materialFile": "assets/fx/custom/xs14-atlas.webp"
+    },
+    "actions": [
+      {
+        "key": "normal",
+        "skillName": "葛磨暮·普攻",
+        "route": "gnomon",
+        "style": "xs237",
+        "direction": "拨出日晷指针，尖端扫过一段弧。",
+        "releaseMs": 154,
+        "hitTimes": [
+          400
+        ],
+        "optionalFollow": false,
+        "baseDuration": 742,
+        "materialFile": "assets/fx/custom/xs14-atlas.webp",
+        "target": "enemy",
+        "statusOnly": false,
+        "support": false,
+        "rule": "常规单体",
+        "label": "常规单体"
+      },
+      {
+        "key": "skill",
+        "skillName": "磨两转",
+        "route": "mill",
+        "style": "xs237",
+        "direction": "两掌错开推磨，青铜重轮转过两圈，金砂从轴孔漏下。",
+        "releaseMs": 271,
+        "hitTimes": [
+          701
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1199,
+        "materialFile": "assets/fx/custom/xs14-atlas.webp",
+        "target": "enemy",
+        "statusOnly": false,
+        "support": false,
+        "rule": "敌方1人",
+        "label": "敌方1人"
+      },
+      {
+        "key": "xs237-skill-2",
+        "skillName": "换累的人",
+        "route": "dusk",
+        "style": "xs237",
+        "direction": "日轮贴住地平线，齿环先转，盘心迟一步咬住。最后一齿骤停，悬在空中的暮砂沿切线甩出。",
+        "releaseMs": 429,
+        "hitTimes": [
+          1168
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1944,
+        "materialFile": "assets/fx/custom/xs14-atlas.webp",
+        "target": "enemy",
+        "statusOnly": false,
+        "support": false,
+        "rule": "敌方2人",
+        "label": "敌方2人"
+      }
+    ]
+  }
 }

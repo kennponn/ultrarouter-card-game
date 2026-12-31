@@ -21,8 +21,6 @@ __pycache__/
 *.tgz
 
 
-
-# Private development notes
 /docs/
 
 update-local.cmd

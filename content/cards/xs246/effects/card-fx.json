@@ -94,5 +94,164 @@
         "y": 0.72
       }
     }
-  ]
+  ],
+  "batch14": {
+    "mode": "fxReview=14",
+    "script": "fx/batch14-action.js",
+    "art": {
+      "cells": [
+        [
+          6,
+          6,
+          372,
+          351
+        ],
+        [
+          390,
+          6,
+          264,
+          372
+        ],
+        [
+          774,
+          6,
+          372,
+          320
+        ],
+        [
+          6,
+          390,
+          372,
+          270
+        ],
+        [
+          390,
+          390,
+          372,
+          369
+        ],
+        [
+          774,
+          390,
+          372,
+          259
+        ],
+        [
+          6,
+          774,
+          372,
+          296
+        ]
+      ],
+      "poses": {
+        "windup": {
+          "file": "assets/fx/custom/xs14-windup.webp",
+          "width": 0.579051,
+          "height": 1,
+          "left": -0.348676,
+          "tip": [
+            0.165158,
+            -0.703557
+          ],
+          "grip": [
+            0.115158,
+            -0.683557
+          ]
+        },
+        "strike": {
+          "file": "assets/fx/custom/xs14-strike.webp",
+          "width": 0.786561,
+          "height": 1,
+          "left": -0.475929,
+          "tip": [
+            0.263202,
+            -0.347826
+          ],
+          "grip": [
+            0.213202,
+            -0.327826
+          ]
+        },
+        "follow": {
+          "file": "assets/fx/custom/xs14-follow.webp",
+          "width": 0.575099,
+          "height": 1,
+          "left": -0.333735,
+          "tip": [
+            0.160336,
+            -0.365613
+          ],
+          "grip": [
+            0.110336,
+            -0.345613
+          ]
+        }
+      },
+      "idle": "assets/fx/custom/xs14-idle.webp",
+      "tip": [
+        0.987903,
+        0.220798
+      ],
+      "materialFile": "assets/fx/custom/xs14-atlas.webp"
+    },
+    "actions": [
+      {
+        "key": "normal",
+        "skillName": "季独奏·普攻",
+        "route": "pluck",
+        "style": "xs246",
+        "direction": "食指离弦，白金拨片贴着弦声飞出。",
+        "releaseMs": 131,
+        "hitTimes": [
+          387
+        ],
+        "optionalFollow": false,
+        "baseDuration": 708,
+        "materialFile": "assets/fx/custom/xs14-atlas.webp",
+        "target": "enemy",
+        "statusOnly": false,
+        "support": false,
+        "rule": "常规单体",
+        "label": "常规单体"
+      },
+      {
+        "key": "skill",
+        "skillName": "独奏一曲",
+        "route": "chord",
+        "style": "xs246",
+        "direction": "双手一开，琴弦把一瓣花送到伤者胸前，花心和护沿同时亮起。",
+        "releaseMs": 271,
+        "hitTimes": [
+          722
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1236,
+        "materialFile": "assets/fx/custom/xs14-atlas.webp",
+        "target": "ally",
+        "statusOnly": false,
+        "support": true,
+        "rule": "②④⑥或对角友方1人",
+        "label": "②④⑥或对角友方1人"
+      },
+      {
+        "key": "xs246-skill-2",
+        "skillName": "换气间奏",
+        "route": "breath",
+        "style": "xs246",
+        "direction": "静了一息，竖琴从足下水光中升起。长弦由低到高颤动，莲花随六人的呼吸一齐张开，浮瓣顺气流上旋。",
+        "releaseMs": 430,
+        "hitTimes": [
+          1135
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1979,
+        "materialFile": "assets/fx/custom/xs14-atlas.webp",
+        "target": "team",
+        "statusOnly": false,
+        "support": true,
+        "rule": "友方全体",
+        "label": "友方全体"
+      }
+    ]
+  }
 }

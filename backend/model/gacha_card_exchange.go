@@ -142,11 +142,12 @@ func grantGachaExchangeCard(state *GachaGameState, girl *GachaGirl) (GachaPullRe
 		own.Level, own.Star = 1, gachaInitialStars(girl)
 		return pull, nil
 	}
-	if girl.DupGain < 1 || own.Shards > gachaMaxResource-girl.DupGain {
+	shards := gachaCatalog.Rarity[girl.Rarity].ShardToUnlock
+	if shards < 1 || own.Shards < 0 || own.Shards > gachaMaxResource-shards {
 		return pull, ErrGachaCapacity
 	}
-	own.Shards += girl.DupGain
-	pull.Dup, pull.Shards = true, girl.DupGain
+	own.Shards += shards
+	pull.Dup, pull.Shards = true, shards
 	return pull, nil
 }
 

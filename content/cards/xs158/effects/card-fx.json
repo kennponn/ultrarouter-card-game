@@ -4,49 +4,480 @@
   "entries": [
     {
       "name": "魏横笛",
+      "skillKey": "normal",
+      "skillName": "魏横笛·普攻",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "action",
+      "slug": "xs158-normal-xs05",
+      "palette": {
+        "primary": "#ffa02a",
+        "accent": "#79ffec",
+        "tone": "#392237",
+        "vignette": "#392237"
+      },
+      "baseDuration": 832,
+      "hitTimes": [
+        443
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "layer": "both",
+      "blend": "normal",
+      "sizeFactor": 0.65,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5700000000000001
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 171
+        },
+        {
+          "id": "hit-01",
+          "at": 443
+        },
+        {
+          "id": "recover-start",
+          "at": 533
+        },
+        {
+          "id": "recover-end",
+          "at": 832
+        }
+      ],
+      "reconstructionBatch": "xs-fx-batch05",
+      "sourceFrames": [
+        "assets/fx/custom/xs05-plate.png",
+        "assets/fx/custom/xs05-figures.png"
+      ],
+      "action": {
+        "cardId": "xs158",
+        "style": "basalt",
+        "route": "dart",
+        "normal": true,
+        "ultimate": false,
+        "releaseMs": 171,
+        "hitTimes": [
+          443
+        ],
+        "recoveryMs": 389,
+        "stride": 0.0247,
+        "lift": 0.053,
+        "force": 0.57,
+        "mode": "simultaneous",
+        "sky": false,
+        "sound": "thorn",
+        "approach": "cast",
+        "motion": {
+          "contact": 0.43,
+          "arc": 0.22,
+          "ink": "#392237",
+          "shake": false
+        },
+        "direction": "急收短音，石镞由笛端穿出。",
+        "materialFile": "assets/fx/custom/xs05-materials.webp",
+        "ink": "#392237",
+        "poses": {
+          "windup": {
+            "file": "assets/battle/windup.webp",
+            "height": 0.90806,
+            "width": 0.36309,
+            "left": -0.18783,
+            "tip": [
+              0.14812,
+              -0.35277
+            ],
+            "sole": [
+              -0.0046,
+              -0.00561
+            ],
+            "grip": [
+              0.10775,
+              -0.51425
+            ]
+          },
+          "strike": {
+            "file": "assets/battle/strike.webp",
+            "height": 0.96324,
+            "width": 0.42163,
+            "left": -0.19673,
+            "tip": [
+              0.18733,
+              -0.8779
+            ],
+            "sole": [
+              0.00971,
+              -0.00595
+            ],
+            "grip": [
+              0.15975,
+              -0.54621
+            ]
+          },
+          "follow": {
+            "file": "assets/battle/follow.webp",
+            "height": 0.90261,
+            "width": 0.37648,
+            "left": -0.18562,
+            "tip": [
+              0.16174,
+              -0.5344
+            ],
+            "sole": [
+              0.03794,
+              -0.00557
+            ],
+            "grip": [
+              0.11599,
+              -0.49537
+            ]
+          }
+        },
+        "cells": [
+          [
+            7,
+            7,
+            226,
+            370
+          ],
+          [
+            391,
+            7,
+            370,
+            187
+          ],
+          [
+            7,
+            391,
+            370,
+            243
+          ],
+          [
+            391,
+            391,
+            301,
+            370
+          ]
+        ],
+        "edges": [
+          [
+            0.4956,
+            0.9892,
+            0.9823,
+            0.3459
+          ],
+          [
+            0.2676,
+            0.9733,
+            0.9865,
+            0.492
+          ],
+          [
+            0.5541,
+            0.9835,
+            0.9892,
+            0.6996
+          ],
+          [
+            0.2458,
+            0.9865,
+            0.9834,
+            0.2243
+          ]
+        ],
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 171
+          },
+          {
+            "id": "hit-01",
+            "at": 443
+          },
+          {
+            "id": "recover-start",
+            "at": 533
+          },
+          {
+            "id": "recover-end",
+            "at": 832
+          }
+        ]
+      },
+      "flight": {
+        "motif": "basalt",
+        "colors": [
+          "#ffa02a",
+          "#79ffec"
+        ],
+        "hitMode": "simultaneous",
+        "releaseMs": 171,
+        "recoverMs": 533,
+        "targetMode": "single",
+        "row": null,
+        "diagonal": false,
+        "support": false,
+        "subtitle": "急收短音，石镞由笛端穿出。",
+        "tuning": {
+          "chargeMs": 171,
+          "travelMs": 362,
+          "recoveryMs": 299,
+          "scale": 1,
+          "shake": 0,
+          "flash": 0,
+          "cutin": false,
+          "particleScale": 0.78
+        }
+      }
+    },
+    {
+      "name": "魏横笛",
       "skillKey": "skill",
       "skillName": "圈落处",
       "variant": "default",
       "defaultVariant": true,
-      "mode": "sheet",
-      "slug": "xs158-skill-default",
-      "file": "assets/fx/sequence-v2/skill-batch11.png",
-      "columns": 6,
-      "rows": 4,
-      "frames": 24,
-      "mood": "fury",
-      "subPalette": "r5_earth_flute_meteor",
+      "mode": "action",
+      "slug": "xs158-skill-xs05",
       "palette": {
-        "primary": "#C98E4B",
-        "accent": "#FFE6A8",
-        "tone": "#261B12",
-        "vignette": "#573B22"
+        "primary": "#ffa02a",
+        "accent": "#79ffec",
+        "tone": "#392237",
+        "vignette": "#392237"
       },
-      "env": {
-        "theme": "chrono_sand",
-        "tone": "#261B12",
-        "vignette": "#573B22",
-        "rim": "#E6B377",
-        "accent": "#FFE6A8",
-        "intensity": 0.85,
-        "motes": 24,
-        "groundPool": true,
-        "shatterOnUlt": false,
-        "hitStopOnUlt": false
-      },
-      "baseDuration": 2460,
+      "baseDuration": 1180,
       "hitTimes": [
-        1240
+        633
       ],
       "playbackRate": 1,
       "scope": "targets",
-      "sizeFactor": 0.72,
       "layer": "both",
       "blend": "normal",
+      "sizeFactor": 0.91,
       "anchor": {
         "x": 0.5,
-        "y": 0.72
-      }
+        "y": 0.6599999999999999
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 241
+        },
+        {
+          "id": "hit-01",
+          "at": 633
+        },
+        {
+          "id": "recover-start",
+          "at": 723
+        },
+        {
+          "id": "recover-end",
+          "at": 1180
+        }
+      ],
+      "reconstructionBatch": "xs-fx-batch05",
+      "sourceFrames": [
+        "assets/fx/custom/xs05-plate.png",
+        "assets/fx/custom/xs05-figures.png"
+      ],
+      "action": {
+        "cardId": "xs158",
+        "style": "basalt",
+        "route": "lance",
+        "normal": false,
+        "ultimate": false,
+        "releaseMs": 241,
+        "hitTimes": [
+          633
+        ],
+        "recoveryMs": 547,
+        "stride": 0.038,
+        "lift": 0.053,
+        "force": 0.73,
+        "mode": "simultaneous",
+        "sky": false,
+        "sound": "peak",
+        "approach": "cast",
+        "motion": {
+          "contact": 0.34,
+          "arc": 0.49,
+          "ink": "#392237",
+          "shake": false
+        },
+        "direction": "抬笛分出石镞，前后两处碎岩翘起，亮纹留在地面。",
+        "materialFile": "assets/fx/custom/xs05-materials.webp",
+        "ink": "#392237",
+        "poses": {
+          "windup": {
+            "file": "assets/battle/windup.webp",
+            "height": 0.90806,
+            "width": 0.36309,
+            "left": -0.18783,
+            "tip": [
+              0.14812,
+              -0.35277
+            ],
+            "sole": [
+              -0.0046,
+              -0.00561
+            ],
+            "grip": [
+              0.10775,
+              -0.51425
+            ]
+          },
+          "strike": {
+            "file": "assets/battle/strike.webp",
+            "height": 0.96324,
+            "width": 0.42163,
+            "left": -0.19673,
+            "tip": [
+              0.18733,
+              -0.8779
+            ],
+            "sole": [
+              0.00971,
+              -0.00595
+            ],
+            "grip": [
+              0.15975,
+              -0.54621
+            ]
+          },
+          "follow": {
+            "file": "assets/battle/follow.webp",
+            "height": 0.90261,
+            "width": 0.37648,
+            "left": -0.18562,
+            "tip": [
+              0.16174,
+              -0.5344
+            ],
+            "sole": [
+              0.03794,
+              -0.00557
+            ],
+            "grip": [
+              0.11599,
+              -0.49537
+            ]
+          }
+        },
+        "cells": [
+          [
+            7,
+            7,
+            226,
+            370
+          ],
+          [
+            391,
+            7,
+            370,
+            187
+          ],
+          [
+            7,
+            391,
+            370,
+            243
+          ],
+          [
+            391,
+            391,
+            301,
+            370
+          ]
+        ],
+        "edges": [
+          [
+            0.4956,
+            0.9892,
+            0.9823,
+            0.3459
+          ],
+          [
+            0.2676,
+            0.9733,
+            0.9865,
+            0.492
+          ],
+          [
+            0.5541,
+            0.9835,
+            0.9892,
+            0.6996
+          ],
+          [
+            0.2458,
+            0.9865,
+            0.9834,
+            0.2243
+          ]
+        ],
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 241
+          },
+          {
+            "id": "hit-01",
+            "at": 633
+          },
+          {
+            "id": "recover-start",
+            "at": 723
+          },
+          {
+            "id": "recover-end",
+            "at": 1180
+          }
+        ]
+      },
+      "flight": {
+        "motif": "basalt",
+        "colors": [
+          "#ffa02a",
+          "#79ffec"
+        ],
+        "hitMode": "simultaneous",
+        "releaseMs": 241,
+        "recoverMs": 723,
+        "targetMode": "column",
+        "row": null,
+        "diagonal": false,
+        "support": false,
+        "subtitle": "抬笛分出石镞，前后两处碎岩翘起，亮纹留在地面。",
+        "tuning": {
+          "chargeMs": 241,
+          "travelMs": 482,
+          "recoveryMs": 457,
+          "scale": 1,
+          "shake": 0,
+          "flash": 0,
+          "cutin": false,
+          "particleScale": 0.78
+        }
+      },
+      "legacyFile": "assets/fx/sequence-v2/skill-batch11.png"
     },
     {
       "name": "魏横笛",
@@ -54,45 +485,283 @@
       "skillName": "养沉",
       "variant": "default",
       "defaultVariant": true,
-      "mode": "sheet",
-      "slug": "xs158-ult-default",
-      "file": "assets/fx/sequence-v2/xs158-skill-2-batch11.png",
-      "columns": 8,
-      "rows": 8,
-      "frames": 64,
-      "mood": "rage",
-      "subPalette": "r5_earth_flute_meteor",
+      "mode": "action",
+      "slug": "xs158-ultimate-xs05",
       "palette": {
-        "primary": "#C98E4B",
-        "accent": "#FFE6A8",
-        "tone": "#261B12",
-        "vignette": "#573B22"
+        "primary": "#ffa02a",
+        "accent": "#79ffec",
+        "tone": "#392237",
+        "vignette": "#392237"
       },
-      "env": {
-        "theme": "chrono_sand",
-        "tone": "#261B12",
-        "vignette": "#573B22",
-        "rim": "#E6B377",
-        "accent": "#FFE6A8",
-        "intensity": 1.12,
-        "motes": 38,
-        "groundPool": true,
-        "shatterOnUlt": true,
-        "hitStopOnUlt": true
-      },
-      "baseDuration": 3560,
+      "baseDuration": 1808,
       "hitTimes": [
-        1860
+        994
       ],
       "playbackRate": 1,
-      "scope": "shared",
-      "sizeFactor": 0.58,
+      "scope": "targets",
       "layer": "both",
       "blend": "normal",
+      "sizeFactor": 1.14,
       "anchor": {
         "x": 0.5,
-        "y": 0.72
-      }
+        "y": 0.71
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 415
+        },
+        {
+          "id": "hit-01",
+          "at": 994
+        },
+        {
+          "id": "recover-start",
+          "at": 1084
+        },
+        {
+          "id": "recover-end",
+          "at": 1808
+        }
+      ],
+      "reconstructionBatch": "xs-fx-batch05",
+      "sourceFrames": [
+        "assets/fx/custom/xs05-plate.png",
+        "assets/fx/custom/xs05-figures.png"
+      ],
+      "action": {
+        "cardId": "xs158",
+        "style": "basalt",
+        "route": "meteor",
+        "normal": false,
+        "ultimate": true,
+        "releaseMs": 415,
+        "hitTimes": [
+          994
+        ],
+        "recoveryMs": 814,
+        "stride": 0.038,
+        "lift": 0.053,
+        "force": 1.14,
+        "mode": "simultaneous",
+        "sky": true,
+        "sound": "peak",
+        "approach": "cast",
+        "motion": {
+          "contact": 0.29,
+          "arc": 0,
+          "ink": "#392237",
+          "shake": true
+        },
+        "direction": "落肘截音，陨石在屏外起落，各自砸入原目标脚下，地脊起伏，沉石滞留。",
+        "materialFile": "assets/fx/custom/xs05-materials.webp",
+        "ink": "#392237",
+        "poses": {
+          "windup": {
+            "file": "assets/battle/windup.webp",
+            "height": 0.90806,
+            "width": 0.36309,
+            "left": -0.18783,
+            "tip": [
+              0.14812,
+              -0.35277
+            ],
+            "sole": [
+              -0.0046,
+              -0.00561
+            ],
+            "grip": [
+              0.10775,
+              -0.51425
+            ]
+          },
+          "strike": {
+            "file": "assets/battle/strike.webp",
+            "height": 0.96324,
+            "width": 0.42163,
+            "left": -0.19673,
+            "tip": [
+              0.18733,
+              -0.8779
+            ],
+            "sole": [
+              0.00971,
+              -0.00595
+            ],
+            "grip": [
+              0.15975,
+              -0.54621
+            ]
+          },
+          "follow": {
+            "file": "assets/battle/follow.webp",
+            "height": 0.90261,
+            "width": 0.37648,
+            "left": -0.18562,
+            "tip": [
+              0.16174,
+              -0.5344
+            ],
+            "sole": [
+              0.03794,
+              -0.00557
+            ],
+            "grip": [
+              0.11599,
+              -0.49537
+            ]
+          }
+        },
+        "cells": [
+          [
+            7,
+            7,
+            226,
+            370
+          ],
+          [
+            391,
+            7,
+            370,
+            187
+          ],
+          [
+            7,
+            391,
+            370,
+            243
+          ],
+          [
+            391,
+            391,
+            301,
+            370
+          ]
+        ],
+        "edges": [
+          [
+            0.4956,
+            0.9892,
+            0.9823,
+            0.3459
+          ],
+          [
+            0.2676,
+            0.9733,
+            0.9865,
+            0.492
+          ],
+          [
+            0.5541,
+            0.9835,
+            0.9892,
+            0.6996
+          ],
+          [
+            0.2458,
+            0.9865,
+            0.9834,
+            0.2243
+          ]
+        ],
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 415
+          },
+          {
+            "id": "hit-01",
+            "at": 994
+          },
+          {
+            "id": "recover-start",
+            "at": 1084
+          },
+          {
+            "id": "recover-end",
+            "at": 1808
+          }
+        ]
+      },
+      "flight": {
+        "motif": "basalt",
+        "colors": [
+          "#ffa02a",
+          "#79ffec"
+        ],
+        "hitMode": "simultaneous",
+        "releaseMs": 415,
+        "recoverMs": 1084,
+        "targetMode": "allEnemies",
+        "row": null,
+        "diagonal": false,
+        "support": false,
+        "subtitle": "落肘截音，陨石在屏外起落，各自砸入原目标脚下，地脊起伏，沉石滞留。",
+        "tuning": {
+          "chargeMs": 415,
+          "travelMs": 669,
+          "recoveryMs": 724,
+          "scale": 1,
+          "shake": 0,
+          "flash": 0,
+          "cutin": false,
+          "particleScale": 0.78
+        }
+      },
+      "legacyFile": "assets/fx/sequence-v2/xs158-skill-2-batch11.png"
     }
-  ]
+  ],
+  "forge05": {
+    "palette": [
+      "#f5aa42",
+      "#a8fcff",
+      "#231d35"
+    ],
+    "pull": 0.058,
+    "tilt": -0.086,
+    "slot": 6,
+    "job": "悬城重力师",
+    "look": "黑色长辫金铜钱结，岩金青黑汉式长衣与白裙，悬挂小型陀螺仪的青铜秤杆法器",
+    "materials": [
+      "横置的黄铜重力陀螺连带带齿的小秤砣",
+      "一座尖端向下的厚重玄武岩浮山，几何金色矿脉，厚暗岩层",
+      "倒悬的青铜宫城连着断裂的山基，千尺白瀑向天逆流，暖金窗光",
+      "一组大小不一的重岩碎砾，金色矿粉"
+    ],
+    "normal": {
+      "route": "bob",
+      "sourceType": "hand",
+      "releaseMs": 209,
+      "hitMs": 436,
+      "recoveryMs": 328,
+      "count": 1,
+      "direction": "短秤一抖，重砣平掠"
+    },
+    "skill": {
+      "route": "plumb",
+      "sourceType": "sky",
+      "releaseMs": 309,
+      "hitMs": 743,
+      "recoveryMs": 431,
+      "count": 2,
+      "direction": "翻秤卸载，浮山朝一列坠下"
+    },
+    "ultimate": {
+      "route": "citadel",
+      "sourceType": "sky",
+      "releaseMs": 564,
+      "hitMs": 1186,
+      "recoveryMs": 706,
+      "count": 6,
+      "direction": "瀑布倒流，悬城翻面，山基各自加速压入实位"
+    }
+  }
 }

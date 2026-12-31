@@ -4,49 +4,480 @@
   "entries": [
     {
       "name": "颜晚汀",
+      "skillKey": "normal",
+      "skillName": "颜晚汀·普攻",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "action",
+      "slug": "xs126-normal-xs05",
+      "palette": {
+        "primary": "#29e6dc",
+        "accent": "#ff97ec",
+        "tone": "#27174a",
+        "vignette": "#27174a"
+      },
+      "baseDuration": 780,
+      "hitTimes": [
+        421
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "layer": "both",
+      "blend": "normal",
+      "sizeFactor": 0.65,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.51
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 157
+        },
+        {
+          "id": "hit-01",
+          "at": 421
+        },
+        {
+          "id": "recover-start",
+          "at": 511
+        },
+        {
+          "id": "recover-end",
+          "at": 780
+        }
+      ],
+      "reconstructionBatch": "xs-fx-batch05",
+      "sourceFrames": [
+        "assets/fx/custom/xs05-plate.png",
+        "assets/fx/custom/xs05-figures.png"
+      ],
+      "action": {
+        "cardId": "xs126",
+        "style": "enamel",
+        "route": "dart",
+        "normal": true,
+        "ultimate": false,
+        "releaseMs": 157,
+        "hitTimes": [
+          421
+        ],
+        "recoveryMs": 359,
+        "stride": 0.0279,
+        "lift": 0.051,
+        "force": 0.45,
+        "mode": "simultaneous",
+        "sky": false,
+        "sound": "thorn",
+        "approach": "cast",
+        "motion": {
+          "contact": 0.49,
+          "arc": 0.25,
+          "ink": "#27174a",
+          "shake": false
+        },
+        "direction": "弹出一片薄釉，釉脉随风扫过。",
+        "materialFile": "assets/fx/custom/xs05-materials.webp",
+        "ink": "#27174a",
+        "poses": {
+          "windup": {
+            "file": "assets/battle/windup.webp",
+            "height": 0.9635,
+            "width": 0.50695,
+            "left": -0.28056,
+            "tip": [
+              0.19397,
+              -0.44564
+            ],
+            "sole": [
+              0.07121,
+              -0.00595
+            ],
+            "grip": [
+              0.12657,
+              -0.51625
+            ]
+          },
+          "strike": {
+            "file": "assets/battle/strike.webp",
+            "height": 0.95294,
+            "width": 0.52608,
+            "left": -0.27881,
+            "tip": [
+              0.21732,
+              -0.59963
+            ],
+            "sole": [
+              0.06647,
+              -0.00588
+            ],
+            "grip": [
+              0.14751,
+              -0.51458
+            ]
+          },
+          "follow": {
+            "file": "assets/battle/follow.webp",
+            "height": 0.94969,
+            "width": 0.5469,
+            "left": -0.29508,
+            "tip": [
+              0.20183,
+              -0.62449
+            ],
+            "sole": [
+              0.06623,
+              -0.00586
+            ],
+            "grip": [
+              0.14807,
+              -0.51938
+            ]
+          }
+        },
+        "cells": [
+          [
+            7,
+            7,
+            370,
+            360
+          ],
+          [
+            391,
+            7,
+            370,
+            336
+          ],
+          [
+            7,
+            391,
+            342,
+            370
+          ],
+          [
+            391,
+            391,
+            370,
+            282
+          ]
+        ],
+        "edges": [
+          [
+            0.1676,
+            0.9889,
+            0.9892,
+            0.3417
+          ],
+          [
+            0.4432,
+            0.9851,
+            0.9865,
+            0.0298
+          ],
+          [
+            0.5263,
+            0.9892,
+            0.9883,
+            0.3216
+          ],
+          [
+            0.5716,
+            0.9787,
+            0.9865,
+            0.5177
+          ]
+        ],
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 157
+          },
+          {
+            "id": "hit-01",
+            "at": 421
+          },
+          {
+            "id": "recover-start",
+            "at": 511
+          },
+          {
+            "id": "recover-end",
+            "at": 780
+          }
+        ]
+      },
+      "flight": {
+        "motif": "enamel",
+        "colors": [
+          "#29e6dc",
+          "#ff97ec"
+        ],
+        "hitMode": "simultaneous",
+        "releaseMs": 157,
+        "recoverMs": 511,
+        "targetMode": "single",
+        "row": null,
+        "diagonal": false,
+        "support": false,
+        "subtitle": "弹出一片薄釉，釉脉随风扫过。",
+        "tuning": {
+          "chargeMs": 157,
+          "travelMs": 354,
+          "recoveryMs": 269,
+          "scale": 1,
+          "shake": 0,
+          "flash": 0,
+          "cutin": false,
+          "particleScale": 0.78
+        }
+      }
+    },
+    {
+      "name": "颜晚汀",
       "skillKey": "skill",
       "skillName": "揭活釉",
       "variant": "default",
       "defaultVariant": true,
-      "mode": "sheet",
-      "slug": "xs126-skill-default",
-      "file": "assets/fx/sequence-v2/skill-batch14.png",
-      "columns": 6,
-      "rows": 4,
-      "frames": 24,
-      "mood": "calm",
-      "subPalette": "r6_water_venom_butterfly",
+      "mode": "action",
+      "slug": "xs126-skill-xs05",
       "palette": {
-        "primary": "#4CC9B8",
-        "accent": "#B875FF",
-        "tone": "#142930",
-        "vignette": "#332854"
+        "primary": "#29e6dc",
+        "accent": "#ff97ec",
+        "tone": "#27174a",
+        "vignette": "#27174a"
       },
-      "env": {
-        "theme": "abyss",
-        "tone": "#142930",
-        "vignette": "#332854",
-        "rim": "#82EBDD",
-        "accent": "#B875FF",
-        "intensity": 0.85,
-        "motes": 24,
-        "groundPool": true,
-        "shatterOnUlt": false,
-        "hitStopOnUlt": false
-      },
-      "baseDuration": 2420,
+      "baseDuration": 1254,
       "hitTimes": [
-        1200
+        697
       ],
       "playbackRate": 1,
       "scope": "targets",
-      "sizeFactor": 0.72,
       "layer": "both",
       "blend": "normal",
+      "sizeFactor": 0.91,
       "anchor": {
         "x": 0.5,
-        "y": 0.72
-      }
+        "y": 0.5700000000000001
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 243
+        },
+        {
+          "id": "hit-01",
+          "at": 697
+        },
+        {
+          "id": "recover-start",
+          "at": 787
+        },
+        {
+          "id": "recover-end",
+          "at": 1254
+        }
+      ],
+      "reconstructionBatch": "xs-fx-batch05",
+      "sourceFrames": [
+        "assets/fx/custom/xs05-plate.png",
+        "assets/fx/custom/xs05-figures.png"
+      ],
+      "action": {
+        "cardId": "xs126",
+        "style": "enamel",
+        "route": "peel",
+        "normal": false,
+        "ultimate": false,
+        "releaseMs": 243,
+        "hitTimes": [
+          697
+        ],
+        "recoveryMs": 557,
+        "stride": 0.043,
+        "lift": 0.051,
+        "force": 0,
+        "mode": "simultaneous",
+        "sky": false,
+        "sound": "glaze",
+        "approach": "cast",
+        "motion": {
+          "contact": 0.43,
+          "arc": 0.62,
+          "ink": "#27174a",
+          "shake": false
+        },
+        "direction": "双掌剥开，釉翼从队友身侧升起，半透明釉皮向上揭离。",
+        "materialFile": "assets/fx/custom/xs05-materials.webp",
+        "ink": "#27174a",
+        "poses": {
+          "windup": {
+            "file": "assets/battle/windup.webp",
+            "height": 0.9635,
+            "width": 0.50695,
+            "left": -0.28056,
+            "tip": [
+              0.19397,
+              -0.44564
+            ],
+            "sole": [
+              0.07121,
+              -0.00595
+            ],
+            "grip": [
+              0.12657,
+              -0.51625
+            ]
+          },
+          "strike": {
+            "file": "assets/battle/strike.webp",
+            "height": 0.95294,
+            "width": 0.52608,
+            "left": -0.27881,
+            "tip": [
+              0.21732,
+              -0.59963
+            ],
+            "sole": [
+              0.06647,
+              -0.00588
+            ],
+            "grip": [
+              0.14751,
+              -0.51458
+            ]
+          },
+          "follow": {
+            "file": "assets/battle/follow.webp",
+            "height": 0.94969,
+            "width": 0.5469,
+            "left": -0.29508,
+            "tip": [
+              0.20183,
+              -0.62449
+            ],
+            "sole": [
+              0.06623,
+              -0.00586
+            ],
+            "grip": [
+              0.14807,
+              -0.51938
+            ]
+          }
+        },
+        "cells": [
+          [
+            7,
+            7,
+            370,
+            360
+          ],
+          [
+            391,
+            7,
+            370,
+            336
+          ],
+          [
+            7,
+            391,
+            342,
+            370
+          ],
+          [
+            391,
+            391,
+            370,
+            282
+          ]
+        ],
+        "edges": [
+          [
+            0.1676,
+            0.9889,
+            0.9892,
+            0.3417
+          ],
+          [
+            0.4432,
+            0.9851,
+            0.9865,
+            0.0298
+          ],
+          [
+            0.5263,
+            0.9892,
+            0.9883,
+            0.3216
+          ],
+          [
+            0.5716,
+            0.9787,
+            0.9865,
+            0.5177
+          ]
+        ],
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 243
+          },
+          {
+            "id": "hit-01",
+            "at": 697
+          },
+          {
+            "id": "recover-start",
+            "at": 787
+          },
+          {
+            "id": "recover-end",
+            "at": 1254
+          }
+        ]
+      },
+      "flight": {
+        "motif": "enamel",
+        "colors": [
+          "#29e6dc",
+          "#ff97ec"
+        ],
+        "hitMode": "simultaneous",
+        "releaseMs": 243,
+        "recoverMs": 787,
+        "targetMode": "team",
+        "row": null,
+        "diagonal": false,
+        "support": true,
+        "subtitle": "双掌剥开，釉翼从队友身侧升起，半透明釉皮向上揭离。",
+        "tuning": {
+          "chargeMs": 243,
+          "travelMs": 544,
+          "recoveryMs": 467,
+          "scale": 1,
+          "shake": 0,
+          "flash": 0,
+          "cutin": false,
+          "particleScale": 0.78
+        }
+      },
+      "legacyFile": "assets/fx/sequence-v2/skill-batch14.png"
     },
     {
       "name": "颜晚汀",
@@ -54,45 +485,283 @@
       "skillName": "返色蝶",
       "variant": "default",
       "defaultVariant": true,
-      "mode": "sheet",
-      "slug": "xs126-ult-default",
-      "file": "assets/fx/sequence-v2/xs126-skill-2-batch14.png",
-      "columns": 8,
-      "rows": 8,
-      "frames": 64,
-      "mood": "rage",
-      "subPalette": "r6_water_venom_butterfly",
+      "mode": "action",
+      "slug": "xs126-ultimate-xs05",
       "palette": {
-        "primary": "#4CC9B8",
-        "accent": "#B875FF",
-        "tone": "#142930",
-        "vignette": "#332854"
+        "primary": "#29e6dc",
+        "accent": "#ff97ec",
+        "tone": "#27174a",
+        "vignette": "#27174a"
       },
-      "env": {
-        "theme": "abyss",
-        "tone": "#142930",
-        "vignette": "#332854",
-        "rim": "#82EBDD",
-        "accent": "#B875FF",
-        "intensity": 1.12,
-        "motes": 38,
-        "groundPool": true,
-        "shatterOnUlt": true,
-        "hitStopOnUlt": true
-      },
-      "baseDuration": 3540,
+      "baseDuration": 1571,
       "hitTimes": [
-        1820
+        874
       ],
       "playbackRate": 1,
-      "scope": "shared",
-      "sizeFactor": 0.58,
+      "scope": "targets",
       "layer": "both",
       "blend": "normal",
+      "sizeFactor": 1.14,
       "anchor": {
         "x": 0.5,
-        "y": 0.72
-      }
+        "y": 0.51
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 328
+        },
+        {
+          "id": "hit-01",
+          "at": 874
+        },
+        {
+          "id": "recover-start",
+          "at": 964
+        },
+        {
+          "id": "recover-end",
+          "at": 1571
+        }
+      ],
+      "reconstructionBatch": "xs-fx-batch05",
+      "sourceFrames": [
+        "assets/fx/custom/xs05-plate.png",
+        "assets/fx/custom/xs05-figures.png"
+      ],
+      "action": {
+        "cardId": "xs126",
+        "style": "enamel",
+        "route": "wing",
+        "normal": false,
+        "ultimate": true,
+        "releaseMs": 328,
+        "hitTimes": [
+          874
+        ],
+        "recoveryMs": 697,
+        "stride": 0.043,
+        "lift": 0.051,
+        "force": 0.81,
+        "mode": "simultaneous",
+        "sky": false,
+        "sound": "glaze",
+        "approach": "cast",
+        "motion": {
+          "contact": 0.49,
+          "arc": 0.83,
+          "ink": "#27174a",
+          "shake": false
+        },
+        "direction": "松指放蝶，六路曲线按纵深错开振翅，薄翼切过后散作欧泊屑。",
+        "materialFile": "assets/fx/custom/xs05-materials.webp",
+        "ink": "#27174a",
+        "poses": {
+          "windup": {
+            "file": "assets/battle/windup.webp",
+            "height": 0.9635,
+            "width": 0.50695,
+            "left": -0.28056,
+            "tip": [
+              0.19397,
+              -0.44564
+            ],
+            "sole": [
+              0.07121,
+              -0.00595
+            ],
+            "grip": [
+              0.12657,
+              -0.51625
+            ]
+          },
+          "strike": {
+            "file": "assets/battle/strike.webp",
+            "height": 0.95294,
+            "width": 0.52608,
+            "left": -0.27881,
+            "tip": [
+              0.21732,
+              -0.59963
+            ],
+            "sole": [
+              0.06647,
+              -0.00588
+            ],
+            "grip": [
+              0.14751,
+              -0.51458
+            ]
+          },
+          "follow": {
+            "file": "assets/battle/follow.webp",
+            "height": 0.94969,
+            "width": 0.5469,
+            "left": -0.29508,
+            "tip": [
+              0.20183,
+              -0.62449
+            ],
+            "sole": [
+              0.06623,
+              -0.00586
+            ],
+            "grip": [
+              0.14807,
+              -0.51938
+            ]
+          }
+        },
+        "cells": [
+          [
+            7,
+            7,
+            370,
+            360
+          ],
+          [
+            391,
+            7,
+            370,
+            336
+          ],
+          [
+            7,
+            391,
+            342,
+            370
+          ],
+          [
+            391,
+            391,
+            370,
+            282
+          ]
+        ],
+        "edges": [
+          [
+            0.1676,
+            0.9889,
+            0.9892,
+            0.3417
+          ],
+          [
+            0.4432,
+            0.9851,
+            0.9865,
+            0.0298
+          ],
+          [
+            0.5263,
+            0.9892,
+            0.9883,
+            0.3216
+          ],
+          [
+            0.5716,
+            0.9787,
+            0.9865,
+            0.5177
+          ]
+        ],
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 328
+          },
+          {
+            "id": "hit-01",
+            "at": 874
+          },
+          {
+            "id": "recover-start",
+            "at": 964
+          },
+          {
+            "id": "recover-end",
+            "at": 1571
+          }
+        ]
+      },
+      "flight": {
+        "motif": "enamel",
+        "colors": [
+          "#29e6dc",
+          "#ff97ec"
+        ],
+        "hitMode": "simultaneous",
+        "releaseMs": 328,
+        "recoverMs": 964,
+        "targetMode": "allEnemies",
+        "row": null,
+        "diagonal": false,
+        "support": false,
+        "subtitle": "松指放蝶，六路曲线按纵深错开振翅，薄翼切过后散作欧泊屑。",
+        "tuning": {
+          "chargeMs": 328,
+          "travelMs": 636,
+          "recoveryMs": 607,
+          "scale": 1,
+          "shake": 0,
+          "flash": 0,
+          "cutin": false,
+          "particleScale": 0.78
+        }
+      },
+      "legacyFile": "assets/fx/sequence-v2/xs126-skill-2-batch14.png"
     }
-  ]
+  ],
+  "forge05": {
+    "palette": [
+      "#66e0ed",
+      "#ff936a",
+      "#0b2549"
+    ],
+    "pull": 0.063,
+    "tilt": -0.097,
+    "slot": 6,
+    "job": "瓷蝶窑术师",
+    "look": "雾银齐耳发、乳白蝴蝶小翅膀有青色眼斑，红珊瑚簪、青花陶瓷肩甲和靛蓝白色釉彩长裙，手托朱红高温窑钳和青瓷蝶",
+    "materials": [
+      "一只侧飞向右的青花瓷蝴蝶，翅缘有金色裂纹",
+      "高温青白色大曲面瓷壳突然破碎成厚片，裂缝透橘红光",
+      "巨大的蓝色青瓷蝶翼古窑，层层窑口冒出橙红色焰光，白色蒸汽",
+      "一簇飘飞的薄青瓷碎蝶翼，冰蓝和赤金釉面"
+    ],
+    "normal": {
+      "route": "flake",
+      "sourceType": "hand",
+      "releaseMs": 190,
+      "hitMs": 438,
+      "recoveryMs": 311,
+      "count": 1,
+      "direction": "侧翅借风滑翔"
+    },
+    "skill": {
+      "route": "glaze",
+      "sourceType": "hand",
+      "releaseMs": 340,
+      "hitMs": 699,
+      "recoveryMs": 451,
+      "count": 3,
+      "direction": "窑钳张开，热蝶掠向后排挂釉"
+    },
+    "ultimate": {
+      "route": "crazing",
+      "sourceType": "environment",
+      "releaseMs": 498,
+      "hitMs": 1048,
+      "recoveryMs": 667,
+      "count": 3,
+      "direction": "蝶窑开火，甲面青釉急冷，橙色裂隙向外解体"
+    }
+  }
 }

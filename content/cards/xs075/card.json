@@ -3,10 +3,10 @@
   "name": "熊归尺",
   "rarity": "SSR",
   "elem": "steel",
-  "role": "control",
+  "role": "sdps",
   "atkType": "magic",
   "fxColor": "#aebfd1",
-  "desc": "悬天台的引路人。最初她给醉客画回家路，也收商行的钱，把欠租的人挡在自家门外。少年时吊桥换位，她自己没能回家，靠房晚墨的琴声才记起旧路的坡度。成名后，她给老妇寄过五年钱，回回被退还一半。那时她仍不肯承认：自己替人指出的路，也能用来拦人。",
+  "desc": "刺客 · 飞索镰客　白带栗辫、腰盘与燕尾短镰。绳索从对角高处拉紧。在己方本列对角的敌方后格钉索，击其120%特攻。空格改击常规单体，不架索。若索主仍在原位，滑降斩同排相邻的最低生命比例者285%特攻。无邻人则斩索主235%。失索改为短摆，常规单体175%。撤索。",
   "base": {
     "hp": 2080,
     "atk": 321,
@@ -21,122 +21,68 @@
   },
   "skills": {
     "normal": {
+      "name": "挂檐",
+      "id": "xs075-basic",
       "atlasSkillId": "xs075-basic",
-      "name": "熊归尺·普攻",
-      "desc": "造成 100% 特攻 特殊伤害，获得 35 怒气。",
-      "targetDescription": "常规单体",
+      "type": "普攻",
+      "text": "常规单体100%特攻，回45怒。",
+      "desc": "常规单体100%特攻，回45怒。",
+      "visual": "常规单体100%特攻，回45怒。",
+      "target": "常规单体100%特攻，回45怒。",
+      "targetDescription": "常规单体100%特攻，回45怒。",
       "cooldown": 0,
       "rage": 0,
-      "upgrade": "",
+      "rageGain": 45,
       "tags": [
-        "体术"
+        "飞索镰客"
       ],
-      "rageGain": 35
+      "upgrade": ""
     },
     "skill": {
+      "name": "挂天索",
+      "id": "xs075-skill-1",
       "atlasSkillId": "xs075-skill-1",
-      "name": "趾书",
-      "desc": "240% 特攻，85% 概率捆绑 1 回合，附狙击标记 2 回合；捆绑成功时，目标与同列另一名敌人连丝线 2 回合。 【控锁重构】对角捆绑+牵命丝并直锁敌方最高攻扣怒破甲，身负双控即刻触发「断拍处决」真伤！",
-      "targetDescription": "固定对角",
-      "cooldown": 3,
+      "type": "小技能",
+      "text": "在己方本列对角的敌方后格钉索，击其120%特攻。空格改击常规单体，不架索。 回55怒，冷却2次行动。",
+      "desc": "在己方本列对角的敌方后格钉索，击其120%特攻。空格改击常规单体，不架索。 回55怒，冷却2次行动。",
+      "visual": "在己方本列对角的敌方后格钉索，击其120%特攻。空格改击常规单体，不架索。 回55怒，冷却2次行动。",
+      "target": "在己方本列对角的敌方后格钉索，击其120%特攻。空格改击常规单体，不架索。 回55怒，冷却2次行动。",
+      "targetDescription": "在己方本列对角的敌方后格钉索，击其120%特攻。空格改击常规单体，不架索。 回55怒，冷却2次行动。",
+      "cooldown": 2,
       "rage": 0,
-      "upgrade": "",
+      "rageGain": 55,
       "tags": [
-        "异能",
-        "线"
+        "飞索镰客"
       ],
-      "quantities": [
-        {
-          "value": 240,
-          "unit": "%"
-        },
-        {
-          "value": 85,
-          "unit": "%"
-        },
-        {
-          "value": 1,
-          "unit": "回合"
-        },
-        {
-          "value": 2,
-          "unit": "回合"
-        },
-        {
-          "value": 2,
-          "unit": "回合"
-        }
-      ],
-      "numericStatus": "specified"
+      "upgrade": ""
     },
     "ultimate": {
+      "name": "孤燕裁空",
+      "id": "xs075-skill-2",
       "atlasSkillId": "xs075-skill-2",
-      "name": "折返",
-      "desc": "340% 特攻，捆绑 1 回合；对狙击标记者 +60% 并移除标记；对角为空按统一补位。 【控锁重构】折返绝锁剥离敌方65%护盾并引爆「断拍处决」，同队在场直接截断敌方再动拉条！",
-      "targetDescription": "固定对角",
+      "type": "必杀",
+      "text": "若索主仍在原位，滑降斩同排相邻的最低生命比例者285%特攻。无邻人则斩索主235%。失索改为短摆，常规单体175%。撤索。 消耗100怒。",
+      "desc": "若索主仍在原位，滑降斩同排相邻的最低生命比例者285%特攻。无邻人则斩索主235%。失索改为短摆，常规单体175%。撤索。 消耗100怒。",
+      "visual": "若索主仍在原位，滑降斩同排相邻的最低生命比例者285%特攻。无邻人则斩索主235%。失索改为短摆，常规单体175%。撤索。 消耗100怒。",
+      "target": "若索主仍在原位，滑降斩同排相邻的最低生命比例者285%特攻。无邻人则斩索主235%。失索改为短摆，常规单体175%。撤索。 消耗100怒。",
+      "targetDescription": "若索主仍在原位，滑降斩同排相邻的最低生命比例者285%特攻。无邻人则斩索主235%。失索改为短摆，常规单体175%。撤索。 消耗100怒。",
       "cooldown": 0,
       "rage": 100,
-      "upgrade": "折尾定点：固定对角目标成功受到捆绑后，熊归尺恢复 5 怒。",
+      "rageGain": 0,
       "tags": [
-        "异能",
-        "线"
+        "飞索镰客"
       ],
-      "quantities": [
-        {
-          "value": 340,
-          "unit": "%"
-        },
-        {
-          "value": 1,
-          "unit": "回合"
-        },
-        {
-          "value": 60,
-          "unit": "%"
-        }
-      ],
-      "numericStatus": "specified"
+      "upgrade": ""
     },
-    "passives": [
-      {
-        "atlasSkillId": "xs075-skill-3",
-        "name": "绕腕",
-        "desc": "小技能被技能无效阻止后获得 1 次改道，下一次小技能改打同列前排。",
-        "targetDescription": "自身",
-        "cooldown": 0,
-        "rage": 0,
-        "upgrade": "",
-        "tags": [
-          "异能",
-          "线"
-        ],
-        "quantities": [],
-        "numericStatus": "specified"
-      },
-      {
-        "atlasSkillId": "xs075-skill-4",
-        "name": "起踵放行",
-        "desc": "熊归尺被硬控时，自己的捆绑解除，且不再造成伤害。",
-        "targetDescription": "被捆绑目标",
-        "cooldown": 0,
-        "rage": 0,
-        "upgrade": "",
-        "tags": [
-          "异能",
-          "线"
-        ],
-        "quantities": [],
-        "numericStatus": "specified"
-      }
-    ]
+    "passives": []
   },
-  "img": "content/cards/xs075/assets/portrait.webp",
-  "battleImg": "content/cards/xs075/assets/portrait-cut.webp",
+  "img": "content/cards/xs075/assets/fx/custom/surge-strike.webp",
+  "battleImg": "content/cards/xs075/assets/fx/custom/surge-idle.webp",
   "combatStatus": "configured",
   "art": {
     "status": "delivered",
     "standard": "starfrost-art-v1",
-    "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以无损 WebP 保存原尺寸和完整 RGBA，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
+    "note": "潮汐断层独立四姿",
     "appearanceVersion": 2,
     "importedAt": "2026-12-04",
     "deliverySource": "user-provided",
@@ -192,10 +138,10 @@
     "id": "xs075",
     "number": 75,
     "name": "熊归尺",
-    "title": "鞋尖底下的箭",
+    "title": "飞索镰客",
     "rarity": "SSR",
-    "role": "control",
-    "roleLabel": "控制",
+    "role": "sdps",
+    "roleLabel": "飞索镰客",
     "element": "steel",
     "elementLabel": "锋",
     "color": "#aebfd1",
@@ -204,151 +150,78 @@
     "origin": "天赋异能（趾书、绕腕）",
     "address": "驮址，悬天台悬篮，随吊桥换位",
     "biography": "悬天台的引路人。最初她给醉客画回家路，也收商行的钱，把欠租的人挡在自家门外。少年时吊桥换位，她自己没能回家，靠房晚墨的琴声才记起旧路的坡度。成名后，她给老妇寄过五年钱，回回被退还一半。那时她仍不肯承认：自己替人指出的路，也能用来拦人。",
-    "appearance": "引路的少女身形修长，栗红单辫一直垂到腰下，发尾系成两片细长白带，跑动时像掠过屋脊的一只燕。她的青灰眼瞳明亮，鼻梁散着几点浅雀斑，抬眉便透出爽快。鸦青短披风两侧长短不同，下面是白色立领衬衣、深色裙裤与整齐的白绑腿，轻便短靴的左鞋尖嵌一小块朱砂。腰后收着卷起的路线绳，腕边只有一只薄铜环。她先用脚跟稳住身体，靴尖划出一枚红色折箭，再侧脸朝身后轻笑；手势简短，留下的每一步却都让人踏得放心。",
+    "appearance": "白带栗辫、腰盘与燕尾短镰。绳索从对角高处拉紧。",
     "event": "房主要抄封欠租户，命她画箭把床全折回屋内，以免工人夹带财物。她不知道屋里还藏着一个会被债主扣下的孩子。搬床的伙计是序列九\"观众\"，一路看见她踝骨怕痒，拿羽掸一扫，令她失足腾空。孩子藏在床帐里被抬了出去。熊归尺没有追床。次日她赔还佣金，从此接引路活，先问清楚谁被留在门后。",
     "abilities": [
       {
-        "name": "趾书",
-        "description": "一脚撑住，她用另一只靴尖在硬地上写一个拐角。斜对面那辆已经滚动的车便依箭头改辙，乘客仍坐在原处，只看见窗外的店铺忽然换了一面。后边停着的空车没有原先那股动势，她把箭画到轮下也推不走。"
+        "name": "挂檐",
+        "description": "常规单体100%特攻，回45怒。"
       },
       {
-        "name": "绕腕",
-        "description": "朱砂箭头钻过一圈松绳，绳便随那道折线滑到她亲眼看见的一双脚边，可以绊住或留住人。房后只露出影子、脚已转过墙时，她能把绳送到墙根，不能命令它绕出去把那人捆来。"
+        "name": "挂天索",
+        "description": "在己方本列对角的敌方后格钉索，击其120%特攻。空格改击常规单体，不架索。 回55怒，冷却2次行动。"
       },
       {
-        "name": "折返",
-        "description": "箭正领一件东西前行，去路忽被封，她下一步能把箭尾折回近旁，让移动的人或物循新的折向返回。担架的布脚若已擦过门上一道湿漆，抬回来仍带着那条漆印。她改的是接下来的路，不是刚才的经过。"
-      },
-      {
-        "name": "起踵放行",
-        "description": "靴底只要还有一只压着地，红箭便能牵住路上的人。两脚同时离地，所有绳圈和折线便一齐一松。有人去扫她怕痒的踝骨，会让她意外腾空。她也能自己跳起放行，却不能点名只准床下那个小孩走。"
+        "name": "孤燕裁空",
+        "description": "若索主仍在原位，滑降斩同排相邻的最低生命比例者285%特攻。无邻人则斩索主235%。失索改为短摆，常规单体175%。撤索。 消耗100怒。"
       }
     ],
     "related": "房晚墨（用琴声帮她记起旧路）、搬床伙计（序列九\"观众\"）、欠租的孩子",
     "skills": [
       {
+        "name": "挂天索",
         "id": "xs075-skill-1",
-        "name": "趾书",
+        "atlasSkillId": "xs075-skill-1",
         "type": "小技能",
-        "target": "固定对角",
-        "text": "240% 特攻，85% 概率捆绑 1 回合，附狙击标记 2 回合；捆绑成功时，目标与同列另一名敌人连丝线 2 回合。 【控锁重构】对角捆绑+牵命丝并直锁敌方最高攻扣怒破甲，身负双控即刻触发「断拍处决」真伤！",
-        "cooldown": 3,
+        "text": "在己方本列对角的敌方后格钉索，击其120%特攻。空格改击常规单体，不架索。 回55怒，冷却2次行动。",
+        "desc": "在己方本列对角的敌方后格钉索，击其120%特攻。空格改击常规单体，不架索。 回55怒，冷却2次行动。",
+        "visual": "在己方本列对角的敌方后格钉索，击其120%特攻。空格改击常规单体，不架索。 回55怒，冷却2次行动。",
+        "target": "在己方本列对角的敌方后格钉索，击其120%特攻。空格改击常规单体，不架索。 回55怒，冷却2次行动。",
+        "targetDescription": "在己方本列对角的敌方后格钉索，击其120%特攻。空格改击常规单体，不架索。 回55怒，冷却2次行动。",
+        "cooldown": 2,
         "rage": 0,
-        "upgrade": "",
-        "visual": "一脚撑住，她用另一只靴尖在硬地上写一个拐角。斜对面那辆已经滚动的车便依箭头改辙，乘客仍坐在原处，只看见窗外的店铺忽然换了一面。起手的细光沿受力方向连成轨迹，命中处展开一瞬的星霜余辉。",
+        "rageGain": 55,
         "tags": [
-          "异能",
-          "线"
+          "飞索镰客"
         ],
-        "narrativeAbility": "趾书",
-        "quantities": [
-          {
-            "value": 240,
-            "unit": "%"
-          },
-          {
-            "value": 85,
-            "unit": "%"
-          },
-          {
-            "value": 1,
-            "unit": "回合"
-          },
-          {
-            "value": 2,
-            "unit": "回合"
-          },
-          {
-            "value": 2,
-            "unit": "回合"
-          }
-        ],
-        "numericStatus": "specified"
+        "upgrade": ""
       },
       {
+        "name": "孤燕裁空",
         "id": "xs075-skill-2",
-        "name": "折返",
+        "atlasSkillId": "xs075-skill-2",
         "type": "必杀",
-        "target": "固定对角",
-        "text": "340% 特攻，捆绑 1 回合；对狙击标记者 +60% 并移除标记；对角为空按统一补位。 【控锁重构】折返绝锁剥离敌方65%护盾并引爆「断拍处决」，同队在场直接截断敌方再动拉条！",
+        "text": "若索主仍在原位，滑降斩同排相邻的最低生命比例者285%特攻。无邻人则斩索主235%。失索改为短摆，常规单体175%。撤索。 消耗100怒。",
+        "desc": "若索主仍在原位，滑降斩同排相邻的最低生命比例者285%特攻。无邻人则斩索主235%。失索改为短摆，常规单体175%。撤索。 消耗100怒。",
+        "visual": "若索主仍在原位，滑降斩同排相邻的最低生命比例者285%特攻。无邻人则斩索主235%。失索改为短摆，常规单体175%。撤索。 消耗100怒。",
+        "target": "若索主仍在原位，滑降斩同排相邻的最低生命比例者285%特攻。无邻人则斩索主235%。失索改为短摆，常规单体175%。撤索。 消耗100怒。",
+        "targetDescription": "若索主仍在原位，滑降斩同排相邻的最低生命比例者285%特攻。无邻人则斩索主235%。失索改为短摆，常规单体175%。撤索。 消耗100怒。",
         "cooldown": 0,
         "rage": 100,
-        "upgrade": "折尾定点：固定对角目标成功受到捆绑后，熊归尺恢复 5 怒。",
-        "visual": "原本向前的箭尾折出一个清楚转角，朱红路线照着新方向折返；固定对角处亮起闭合细线，已经擦过的湿漆痕仍留在经过的物件上。",
+        "rageGain": 0,
         "tags": [
-          "异能",
-          "线"
+          "飞索镰客"
         ],
-        "narrativeAbility": "折返",
-        "enhancementStatus": "proposal",
-        "quantities": [
-          {
-            "value": 340,
-            "unit": "%"
-          },
-          {
-            "value": 1,
-            "unit": "回合"
-          },
-          {
-            "value": 60,
-            "unit": "%"
-          }
-        ],
-        "numericStatus": "specified"
-      },
-      {
-        "id": "xs075-skill-3",
-        "name": "绕腕",
-        "type": "被动",
-        "target": "自身",
-        "text": "小技能被技能无效阻止后获得 1 次改道，下一次小技能改打同列前排。",
-        "cooldown": 0,
-        "rage": 0,
-        "upgrade": "",
-        "visual": "朱砂箭头钻过一圈松绳，绳便随那道折线滑到她亲眼看见的一双脚边，可以绊住或留住人。房后只露出影子、脚已转过墙时，她能把绳送到墙根，不能命令它绕出去把那人捆来。触发时显出短促的能力印记，随后收束。",
-        "tags": [
-          "异能",
-          "线"
-        ],
-        "narrativeAbility": "绕腕",
-        "quantities": [],
-        "numericStatus": "specified"
-      },
-      {
-        "id": "xs075-skill-4",
-        "name": "起踵放行",
-        "type": "被动",
-        "target": "被捆绑目标",
-        "text": "熊归尺被硬控时，自己的捆绑解除，且不再造成伤害。",
-        "cooldown": 0,
-        "rage": 0,
-        "upgrade": "",
-        "visual": "靴底只要还有一只压着地，红箭便能牵住路上的人。两脚同时离地，所有绳圈和折线便一齐一松。触发时显出短促的能力印记，随后收束。",
-        "tags": [
-          "异能",
-          "线"
-        ],
-        "narrativeAbility": "起踵放行",
-        "quantities": [],
-        "numericStatus": "specified"
+        "upgrade": ""
       }
     ],
     "basic": {
+      "name": "挂檐",
       "id": "xs075-basic",
-      "name": "熊归尺·普攻",
+      "atlasSkillId": "xs075-basic",
       "type": "普攻",
-      "target": "常规单体",
-      "text": "造成 100% 特攻 特殊伤害，获得 35 怒气。",
+      "text": "常规单体100%特攻，回45怒。",
+      "desc": "常规单体100%特攻，回45怒。",
+      "visual": "常规单体100%特攻，回45怒。",
+      "target": "常规单体100%特攻，回45怒。",
+      "targetDescription": "常规单体100%特攻，回45怒。",
       "cooldown": 0,
       "rage": 0,
-      "upgrade": "",
-      "visual": "她以脚跟候在人流旁，右脚仍指向来路，第一支红色折箭已在左趾前拐了个弯。",
+      "rageGain": 45,
       "tags": [
-        "体术"
+        "飞索镰客"
       ],
-      "narrativeAbility": "趾书",
-      "rageGain": 35
+      "upgrade": ""
     },
     "stats": {
       "hp": 2080,
@@ -359,18 +232,7 @@
       "spDef": 128
     },
     "statNote": "1级、初始5星、未突破六维；按随机阵容对战后的SSR代际预算与控制定位校准。参照旧SSR基础值，生命×1.6、主攻击×1.8、双防均值×1.22，同组个体差异限±10%。不含收藏、羁绊、装备及培养；已是初始星级最终值，不再叠加星级成长。",
-    "highStars": [
-      {
-        "star": 8,
-        "name": "交错箭头",
-        "text": "改道可选同列前排或对角邻格；出手前公开锁定。"
-      },
-      {
-        "star": 11,
-        "name": "归途封线",
-        "text": "每场一次，消耗两次成功拘束的记忆，令下一次必杀结束后强制交换目标与其同列同伴；固定首领改为减 20 怒。"
-      }
-    ],
+    "highStars": [],
     "bonds": [
       {
         "targetId": "xs076",
@@ -594,29 +456,7 @@
     "gender": "女",
     "visualAge": "青年少女",
     "palette": "主色：鸦青与栗红；辅色：绷带白；点缀：朱砂。",
-    "combatRules": {
-      "revision": "skill-optimization-2026-11-29",
-      "implementation": "company-v6",
-      "general": [
-        "凡标注「追」的伤害或额外段，都不触发其他追加、反击和被动计数，不吃星霜二次加成。",
-        "普通同名标记不叠加，只刷新持续时间；回响、釉裂等明确标注层数的状态按各自上限累计。",
-        "星霜演化只强化原有的一次结算，不增加段数、不增加行动。",
-        "具体卡牌条目优先于稀有度预算与概括性原则；卡内明确保留的代价仍生效。"
-      ],
-      "statuses": [
-        {
-          "id": "thread",
-          "name": "丝线",
-          "tag": "线",
-          "maxGroups": 1,
-          "linkedEnemies": 2,
-          "duration": 2,
-          "durationUnit": "回合",
-          "sharedDamage": 0.25,
-          "text": "连接2名敌方本体，持续2回合，同时最多1组；其中一人受到直接伤害时，另一人受到该伤害25%的牵连伤害。牵连不递归。卡内明确的持续时间覆盖默认值。"
-        }
-      ]
-    },
+    "combatRules": null,
     "skillRevision": {
       "id": "skill-optimization-2026-11-29",
       "source": "技能优化.md",
@@ -711,27 +551,19 @@
           }
         ]
       }
+    },
+    "expansion": {
+      "recommendedSlots": [
+        1,
+        3
+      ]
     }
   },
   "statProfile": "atlas-initial",
   "initialStars": 5,
-  "battleEdition": {
-    "revision": 6,
-    "normal": "one m100",
-    "small": "diag m240 bind85 wire",
-    "ultimate": "diag m340 boundBonus"
-  },
-  "combatProfile": "company",
-  "round5Overhaul": {
-    "version": 1,
-    "batch": 9,
-    "archetype": "dominion_lock",
-    "archetypeName": "宿命控锁（控+控 · 窒息链与断再动）",
-    "synergyRole": "enabler",
-    "controlKind": "bound",
-    "antiStarWall": "高额剥盾与沉默封锁星墙开壁窗口，破甲连控拆解铁桶阵",
-    "antiHypercarry": "彻底封死时雨拉条再动与极限主C爆发节奏，令极限核动弹不得"
-  },
+  "combatProfile": "formation",
+  "roleName": "飞索镰客",
+  "job06": "飞索镰客",
   "cultivationRole": "support",
   "cultivationSkill": {
     "name": "宝藏地图",
@@ -745,6 +577,43 @@
   "sources": [
     "summon"
   ],
-  "matBonus": 0,
-  "dupGain": 25
+  "dupGain": 25,
+  "starRoute": [
+    {
+      "star": 6,
+      "stat": "ehr",
+      "percent": 5
+    },
+    {
+      "star": 7,
+      "stat": "spd",
+      "percent": 4
+    },
+    {
+      "star": 8,
+      "stat": "spAtk",
+      "percent": 5
+    },
+    {
+      "star": 9,
+      "stat": "hp",
+      "percent": 5
+    },
+    {
+      "star": 10,
+      "stat": "ehr",
+      "percent": 5
+    },
+    {
+      "star": 11,
+      "stat": "spDef",
+      "percent": 5
+    },
+    {
+      "star": 12,
+      "stat": "ehr",
+      "percent": 7
+    }
+  ],
+  "matBonus": 0
 }

@@ -94,5 +94,617 @@
         "y": 0.72
       }
     }
-  ]
+  ],
+  "batch17": {
+    "preset": "xs-fx-batch17",
+    "runtime": "fx/batch17-action.js",
+    "paint": "fx/batch17-draw.js",
+    "entries": [
+      {
+        "cardId": "xs175",
+        "skillKey": "normal",
+        "skillName": "宋秋汐·普攻",
+        "name": "宋秋汐",
+        "palette": {
+          "primary": "#c48a4d",
+          "accent": "#ffe4a3",
+          "tone": "#251b22",
+          "vignette": "#28575E"
+        },
+        "variant": "default",
+        "defaultVariant": true,
+        "mode": "action",
+        "slug": "xs175-key",
+        "hitTimes": [
+          391
+        ],
+        "baseDuration": 713,
+        "action": {
+          "cells": [
+            [
+              6,
+              6,
+              372,
+              138
+            ],
+            [
+              390,
+              6,
+              253,
+              372
+            ],
+            [
+              774,
+              6,
+              372,
+              189
+            ],
+            [
+              6,
+              390,
+              372,
+              352
+            ],
+            [
+              390,
+              390,
+              372,
+              346
+            ],
+            [
+              774,
+              390,
+              372,
+              277
+            ],
+            [
+              6,
+              774,
+              372,
+              335
+            ]
+          ],
+          "poses": {
+            "windup": {
+              "file": "assets/fx/custom/xs17-windup.webp",
+              "width": 0.657258,
+              "height": 0.969758,
+              "left": -0.475766,
+              "tip": [
+                0.075645,
+                -0.659274
+              ],
+              "grip": [
+                0.025645,
+                -0.639274
+              ]
+            },
+            "strike": {
+              "file": "assets/fx/custom/xs17-strike.webp",
+              "width": 0.927419,
+              "height": 0.975806,
+              "left": -0.603407,
+              "tip": [
+                0.249415,
+                -0.610887
+              ],
+              "grip": [
+                0.199415,
+                -0.590887
+              ]
+            },
+            "follow": {
+              "file": "assets/fx/custom/xs17-follow.webp",
+              "width": 0.913306,
+              "height": 0.977823,
+              "left": -0.517823,
+              "tip": [
+                0.335,
+                -0.413306
+              ],
+              "grip": [
+                0.285,
+                -0.393306
+              ]
+            }
+          },
+          "idle": "assets/fx/custom/xs17-idle.webp",
+          "tip": [
+            0.990591,
+            0.474638
+          ],
+          "materialFile": "assets/fx/custom/xs17-atlas.webp",
+          "style": "xs175",
+          "cardId": "xs175",
+          "normal": true,
+          "ultimate": false,
+          "route": "key",
+          "releaseMs": 144,
+          "hitTimes": [
+            391
+          ],
+          "recoveryMs": 322,
+          "mode": "simultaneous",
+          "sourceType": "hand",
+          "sourceAnchor": "出手姿态的器尖",
+          "hitAnchor": "胸腰",
+          "hitMs": 391,
+          "endMs": 713,
+          "sky": false,
+          "approach": "cast",
+          "stride": 0.086,
+          "pull": 0.085,
+          "tilt": -0.085,
+          "lift": 0.045,
+          "support": false,
+          "direction": "铜匙从握点划出一道短促的锁光。",
+          "sound": "xs175",
+          "line": "欠下的账，先记下！",
+          "statusOnly": false,
+          "keepReducedStances": true,
+          "force": 0.52,
+          "motion": {
+            "arc": 0.18,
+            "contact": 0.45,
+            "ink": "#251b22",
+            "shake": false
+          }
+        },
+        "scope": "targets",
+        "layer": "both",
+        "playbackRate": 1,
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 144
+          },
+          {
+            "id": "hit-01",
+            "at": 391
+          },
+          {
+            "id": "recover-start",
+            "at": 481
+          },
+          {
+            "id": "recover-end",
+            "at": 713
+          }
+        ],
+        "flight": {
+          "motif": "xs175",
+          "colors": [
+            "#c48a4d",
+            "#ffe4a3"
+          ],
+          "releaseMs": 144,
+          "recoverMs": 481,
+          "hitMode": "simultaneous",
+          "targetMode": "enemy",
+          "targetCount": 1,
+          "support": false,
+          "subtitle": "铜匙从握点划出一道短促的锁光。",
+          "tuning": {
+            "chargeMs": 144,
+            "travelMs": 337,
+            "recoveryMs": 232,
+            "shake": 0,
+            "flash": 0,
+            "scale": 1,
+            "cutin": false,
+            "particleScale": 0.8
+          }
+        }
+      },
+      {
+        "cardId": "xs175",
+        "skillKey": "skill",
+        "skillName": "立柜",
+        "name": "宋秋汐",
+        "palette": {
+          "primary": "#c48a4d",
+          "accent": "#ffe4a3",
+          "tone": "#251b22",
+          "vignette": "#28575E"
+        },
+        "variant": "default",
+        "defaultVariant": true,
+        "mode": "action",
+        "slug": "xs175-cabinet",
+        "hitTimes": [
+          672
+        ],
+        "baseDuration": 1182,
+        "action": {
+          "cells": [
+            [
+              6,
+              6,
+              372,
+              138
+            ],
+            [
+              390,
+              6,
+              253,
+              372
+            ],
+            [
+              774,
+              6,
+              372,
+              189
+            ],
+            [
+              6,
+              390,
+              372,
+              352
+            ],
+            [
+              390,
+              390,
+              372,
+              346
+            ],
+            [
+              774,
+              390,
+              372,
+              277
+            ],
+            [
+              6,
+              774,
+              372,
+              335
+            ]
+          ],
+          "poses": {
+            "windup": {
+              "file": "assets/fx/custom/xs17-windup.webp",
+              "width": 0.657258,
+              "height": 0.969758,
+              "left": -0.475766,
+              "tip": [
+                0.075645,
+                -0.659274
+              ],
+              "grip": [
+                0.025645,
+                -0.639274
+              ]
+            },
+            "strike": {
+              "file": "assets/fx/custom/xs17-strike.webp",
+              "width": 0.927419,
+              "height": 0.975806,
+              "left": -0.603407,
+              "tip": [
+                0.249415,
+                -0.610887
+              ],
+              "grip": [
+                0.199415,
+                -0.590887
+              ]
+            },
+            "follow": {
+              "file": "assets/fx/custom/xs17-follow.webp",
+              "width": 0.913306,
+              "height": 0.977823,
+              "left": -0.517823,
+              "tip": [
+                0.335,
+                -0.413306
+              ],
+              "grip": [
+                0.285,
+                -0.393306
+              ]
+            }
+          },
+          "idle": "assets/fx/custom/xs17-idle.webp",
+          "tip": [
+            0.990591,
+            0.474638
+          ],
+          "materialFile": "assets/fx/custom/xs17-atlas.webp",
+          "style": "xs175",
+          "cardId": "xs175",
+          "normal": false,
+          "ultimate": false,
+          "route": "cabinet",
+          "releaseMs": 253,
+          "hitTimes": [
+            672
+          ],
+          "recoveryMs": 510,
+          "mode": "simultaneous",
+          "sourceType": "ground",
+          "sourceAnchor": "登记格地面",
+          "hitAnchor": "脚下",
+          "hitMs": 672,
+          "endMs": 1182,
+          "sky": false,
+          "approach": "cast",
+          "stride": 0.044,
+          "pull": 0.085,
+          "tilt": -0.085,
+          "lift": 0.045,
+          "support": true,
+          "direction": "友方登记格的门槛先起，两扇柜门分开，底座沉入地面。",
+          "sound": "xs175",
+          "line": "欠下的账，先记下！",
+          "statusOnly": false,
+          "register": "formation17",
+          "keepReducedStances": true,
+          "force": 0,
+          "motion": {
+            "arc": 0.22,
+            "contact": 0.16,
+            "ink": "#251b22",
+            "shake": false
+          }
+        },
+        "legacyFile": "assets/fx/sequence-v2/skill-batch05.png",
+        "scope": "targets",
+        "layer": "both",
+        "playbackRate": 1,
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 253
+          },
+          {
+            "id": "hit-01",
+            "at": 672
+          },
+          {
+            "id": "recover-start",
+            "at": 762
+          },
+          {
+            "id": "recover-end",
+            "at": 1182
+          }
+        ],
+        "flight": {
+          "motif": "xs175",
+          "colors": [
+            "#c48a4d",
+            "#ffe4a3"
+          ],
+          "releaseMs": 253,
+          "recoverMs": 762,
+          "hitMode": "simultaneous",
+          "targetMode": "ally",
+          "targetCount": 1,
+          "support": true,
+          "subtitle": "友方登记格的门槛先起，两扇柜门分开，底座沉入地面。",
+          "tuning": {
+            "chargeMs": 253,
+            "travelMs": 509,
+            "recoveryMs": 420,
+            "shake": 0,
+            "flash": 0,
+            "scale": 1,
+            "cutin": false,
+            "particleScale": 0.8
+          }
+        }
+      },
+      {
+        "cardId": "xs175",
+        "skillKey": "xs175-skill-2",
+        "skillName": "迟一笔",
+        "name": "宋秋汐",
+        "palette": {
+          "primary": "#c48a4d",
+          "accent": "#ffe4a3",
+          "tone": "#251b22",
+          "vignette": "#28575E"
+        },
+        "variant": "default",
+        "defaultVariant": true,
+        "mode": "action",
+        "slug": "xs175-ledger",
+        "hitTimes": [
+          1212
+        ],
+        "baseDuration": 2063,
+        "action": {
+          "cells": [
+            [
+              6,
+              6,
+              372,
+              138
+            ],
+            [
+              390,
+              6,
+              253,
+              372
+            ],
+            [
+              774,
+              6,
+              372,
+              189
+            ],
+            [
+              6,
+              390,
+              372,
+              352
+            ],
+            [
+              390,
+              390,
+              372,
+              346
+            ],
+            [
+              774,
+              390,
+              372,
+              277
+            ],
+            [
+              6,
+              774,
+              372,
+              335
+            ]
+          ],
+          "poses": {
+            "windup": {
+              "file": "assets/fx/custom/xs17-windup.webp",
+              "width": 0.657258,
+              "height": 0.969758,
+              "left": -0.475766,
+              "tip": [
+                0.075645,
+                -0.659274
+              ],
+              "grip": [
+                0.025645,
+                -0.639274
+              ]
+            },
+            "strike": {
+              "file": "assets/fx/custom/xs17-strike.webp",
+              "width": 0.927419,
+              "height": 0.975806,
+              "left": -0.603407,
+              "tip": [
+                0.249415,
+                -0.610887
+              ],
+              "grip": [
+                0.199415,
+                -0.590887
+              ]
+            },
+            "follow": {
+              "file": "assets/fx/custom/xs17-follow.webp",
+              "width": 0.913306,
+              "height": 0.977823,
+              "left": -0.517823,
+              "tip": [
+                0.335,
+                -0.413306
+              ],
+              "grip": [
+                0.285,
+                -0.393306
+              ]
+            }
+          },
+          "idle": "assets/fx/custom/xs17-idle.webp",
+          "tip": [
+            0.990591,
+            0.474638
+          ],
+          "materialFile": "assets/fx/custom/xs17-atlas.webp",
+          "style": "xs175",
+          "cardId": "xs175",
+          "normal": false,
+          "ultimate": true,
+          "route": "ledger",
+          "releaseMs": 463,
+          "hitTimes": [
+            1212
+          ],
+          "recoveryMs": 851,
+          "mode": "simultaneous",
+          "sourceType": "ground",
+          "sourceAnchor": "柜所在格门槛",
+          "hitAnchor": "胸腰",
+          "hitMs": 1212,
+          "endMs": 2063,
+          "sky": false,
+          "approach": "cast",
+          "stride": 0.044,
+          "pull": 0.085,
+          "tilt": -0.085,
+          "lift": 0.045,
+          "support": true,
+          "direction": "原格铜锁弹出，双门咬合，砂粒倒流，留待下次实际受伤。",
+          "sound": "xs175",
+          "line": "欠下的账，先记下！",
+          "voiceFile": "content/cards/xs175/assets/audio/xs17-ultimate.mp3",
+          "statusOnly": false,
+          "register": "formation17",
+          "keepReducedStances": true,
+          "force": 0,
+          "motion": {
+            "arc": 0.28,
+            "contact": 0.38,
+            "ink": "#251b22",
+            "shake": true
+          }
+        },
+        "legacyFile": "assets/fx/sequence-v2/xs175-skill-2-batch05.png",
+        "scope": "targets",
+        "layer": "both",
+        "playbackRate": 1,
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 463
+          },
+          {
+            "id": "hit-01",
+            "at": 1212
+          },
+          {
+            "id": "recover-start",
+            "at": 1302
+          },
+          {
+            "id": "recover-end",
+            "at": 2063
+          }
+        ],
+        "flight": {
+          "motif": "xs175",
+          "colors": [
+            "#c48a4d",
+            "#ffe4a3"
+          ],
+          "releaseMs": 463,
+          "recoverMs": 1302,
+          "hitMode": "simultaneous",
+          "targetMode": "ally",
+          "targetCount": 1,
+          "support": true,
+          "subtitle": "原格铜锁弹出，双门咬合，砂粒倒流，留待下次实际受伤。",
+          "tuning": {
+            "chargeMs": 463,
+            "travelMs": 839,
+            "recoveryMs": 761,
+            "shake": 0,
+            "flash": 0,
+            "scale": 1,
+            "cutin": false,
+            "particleScale": 0.8
+          }
+        }
+      }
+    ]
+  }
 }

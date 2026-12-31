@@ -94,5 +94,167 @@
         "y": 0.72
       }
     }
-  ]
+  ],
+  "batch09": {
+    "mode": "fxReview=09",
+    "script": "fx/batch09-action.js",
+    "art": {
+      "cells": [
+        [
+          6,
+          6,
+          372,
+          212
+        ],
+        [
+          390,
+          6,
+          372,
+          258
+        ],
+        [
+          774,
+          6,
+          372,
+          220
+        ],
+        [
+          6,
+          390,
+          372,
+          343
+        ],
+        [
+          390,
+          390,
+          372,
+          227
+        ],
+        [
+          774,
+          390,
+          372,
+          237
+        ],
+        [
+          6,
+          774,
+          372,
+          351
+        ]
+      ],
+      "tip": [
+        0.990591,
+        0.367925
+      ],
+      "materialFile": "assets/fx/custom/xs09-atlas.webp",
+      "poses": {
+        "windup": {
+          "file": "assets/fx/custom/xs09-windup.webp",
+          "width": 0.447342,
+          "height": 1.032877,
+          "left": -0.20213,
+          "tip": [
+            0.199623,
+            -0.410301
+          ],
+          "grip": [
+            0.149623,
+            -0.390301
+          ]
+        },
+        "strike": {
+          "file": "assets/fx/custom/xs09-strike.webp",
+          "width": 0.659616,
+          "height": 1.04,
+          "left": -0.239285,
+          "tip": [
+            0.213756,
+            -0.443068
+          ],
+          "grip": [
+            0.163756,
+            -0.423068
+          ]
+        },
+        "follow": {
+          "file": "assets/fx/custom/xs09-follow.webp",
+          "width": 0.527123,
+          "height": 0.879014,
+          "left": -0.187143,
+          "tip": [
+            0.268747,
+            -0.386082
+          ],
+          "grip": [
+            0.218747,
+            -0.366082
+          ]
+        }
+      },
+      "idle": "assets/fx/custom/xs09-idle.webp"
+    },
+    "actions": [
+      {
+        "key": "normal",
+        "skillName": "奚逢雨·普攻",
+        "route": "nest",
+        "style": "xs159",
+        "direction": "一枚绳结弹出，叶片旋开。",
+        "releaseMs": 165,
+        "hitTimes": [
+          438
+        ],
+        "optionalFollow": false,
+        "baseDuration": 784,
+        "materialFile": "assets/fx/custom/xs09-atlas.webp",
+        "target": "enemy",
+        "diagonal": false,
+        "statusOnly": false,
+        "support": false,
+        "rule": "one m100",
+        "label": "常规单体"
+      },
+      {
+        "key": "skill",
+        "skillName": "描窝",
+        "route": "weaveNest",
+        "style": "xs159",
+        "direction": "吊索两端交织，单人窝底承重下坠，拉紧后轻轻回升。",
+        "releaseMs": 279,
+        "hitTimes": [
+          698
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1190,
+        "materialFile": "assets/fx/custom/xs09-atlas.webp",
+        "target": "ally",
+        "diagonal": false,
+        "statusOnly": false,
+        "support": true,
+        "rule": "patient heal180 shield130 cleanse",
+        "label": "一个己方固定格"
+      },
+      {
+        "key": "xs159-skill-2",
+        "skillName": "预紧",
+        "route": "canopy",
+        "style": "xs159",
+        "direction": "藤索构成高低错落的承重网，全队落入绳兜，叶脉沿张力逐一泛金。",
+        "releaseMs": 389,
+        "hitTimes": [
+          1042
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1756,
+        "materialFile": "assets/fx/custom/xs09-atlas.webp",
+        "target": "team",
+        "diagonal": false,
+        "statusOnly": false,
+        "support": true,
+        "rule": "team heal150 shield110 inspire",
+        "label": "已描好的旧窝"
+      }
+    ]
+  }
 }

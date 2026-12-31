@@ -94,5 +94,165 @@
         "y": 0.72
       }
     }
-  ]
+  ],
+  "batch13": {
+    "mode": "fxReview=13",
+    "script": "fx/batch13-action.js",
+    "art": {
+      "cells": [
+        [
+          6,
+          6,
+          372,
+          201
+        ],
+        [
+          390,
+          6,
+          198,
+          372
+        ],
+        [
+          774,
+          6,
+          372,
+          342
+        ],
+        [
+          6,
+          390,
+          315,
+          337
+        ],
+        [
+          390,
+          390,
+          372,
+          328
+        ],
+        [
+          774,
+          390,
+          372,
+          329
+        ],
+        [
+          6,
+          774,
+          372,
+          357
+        ]
+      ],
+      "poses": {
+        "windup": {
+          "file": "assets/fx/custom/xs13-windup.webp",
+          "width": 0.289431,
+          "height": 0.998374,
+          "left": -0.142049,
+          "tip": [
+            0.11974,
+            -0.64878
+          ],
+          "grip": [
+            0.06974,
+            -0.62878
+          ]
+        },
+        "strike": {
+          "file": "assets/fx/custom/xs13-strike.webp",
+          "width": 0.463415,
+          "height": 1.001626,
+          "left": -0.331041,
+          "tip": [
+            0.107984,
+            -0.507317
+          ],
+          "grip": [
+            0.057984,
+            -0.487317
+          ]
+        },
+        "follow": {
+          "file": "assets/fx/custom/xs13-follow.webp",
+          "width": 0.305691,
+          "height": 0.98374,
+          "left": -0.206179,
+          "tip": [
+            0.060488,
+            -0.733333
+          ],
+          "grip": [
+            0.010488,
+            -0.713333
+          ]
+        }
+      },
+      "idle": "assets/fx/custom/xs13-idle.webp",
+      "tip": [
+        0.985215,
+        0.649254
+      ],
+      "materialFile": "assets/fx/custom/xs13-atlas.webp"
+    },
+    "actions": [
+      {
+        "key": "normal",
+        "skillName": "商孤灯·普攻",
+        "route": "wick",
+        "style": "xs191",
+        "direction": "一缕灯芯火越过手背，带着细烟斜落。",
+        "releaseMs": 143,
+        "hitTimes": [
+          414
+        ],
+        "optionalFollow": false,
+        "baseDuration": 762,
+        "materialFile": "assets/fx/custom/xs13-atlas.webp",
+        "target": "enemy",
+        "statusOnly": false,
+        "support": false,
+        "rule": "one p100",
+        "label": "常规单体"
+      },
+      {
+        "key": "skill",
+        "skillName": "举应牌",
+        "route": "claim",
+        "style": "xs191",
+        "direction": "将宫灯举至眉前，风压弯了焰尖，灯身轻晃后定住。",
+        "releaseMs": 253,
+        "hitTimes": [
+          643
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1130,
+        "materialFile": "assets/fx/custom/xs13-atlas.webp",
+        "target": "self",
+        "statusOnly": true,
+        "support": true,
+        "rule": "self claim",
+        "label": "正在按最高攻击或最低生命选敌的对方"
+      },
+      {
+        "key": "xs191-skill-2",
+        "skillName": "迟灯",
+        "route": "vigil",
+        "style": "xs191",
+        "direction": "夜幕沿肩坠下，宫灯缓缓上浮。沙金的流速一寸寸慢下来，凝在灯芯，提梁下的流苏最后才停。",
+        "releaseMs": 397,
+        "hitTimes": [
+          1018
+        ],
+        "optionalFollow": false,
+        "voiceFile": "content/cards/xs191/assets/audio/xs13-ultimate.mp3",
+        "baseDuration": 1813,
+        "materialFile": "assets/fx/custom/xs13-atlas.webp",
+        "target": "self",
+        "statusOnly": true,
+        "support": true,
+        "rule": "self lamp",
+        "label": "自己举牌承接的一次直接损伤"
+      }
+    ]
+  }
 }

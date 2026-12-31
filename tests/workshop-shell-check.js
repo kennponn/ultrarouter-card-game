@@ -23,7 +23,7 @@ function fixture(t) {
     renderTopbar = () => {};
     window.shell = { Store, GIRLS, openWorkshop, currentWorkshop, paintWorkshop, selectWorkshopTab,
       selectWorkshopModule, workshopModuleKey, switchWorkshopHero, cycleWorkshopHero, openGrowthGirl,
-      confirmGrowthBranch, confirmGrowthAwakening, closeGrowthConfirmation, growthMutate, closeModal,
+      growthSkill, workshopTabKeys, cultivationOptions, growthGoal, GACHA_RUN_MODES, closeModal,
       setSave(value) { SAVE = value; } };
   `);
   const api = w.shell;
@@ -86,9 +86,9 @@ test('module keyboard navigation and character switching retain the active culti
   assert.equal(d.activeElement.dataset.workshopModule,'archive');
   api.workshopModuleKey({target:d.activeElement,key:'Home',preventDefault:()=>{}});
   assert.equal(api.currentWorkshop().tab,'overview');
-  api.openGrowthGirl('c04');
+  api.openGrowthGirl('c04','skills');
   assert.equal(api.currentWorkshop().id,'c04');
-  assert.equal(api.currentWorkshop().tab,'awakening');
+  assert.equal(api.currentWorkshop().tab,'skills');
   assert.equal(d.body.dataset.page,'page-stage');
 });
 
@@ -101,73 +101,30 @@ test('legacy night-watch and dispatch deep links route to the independent harbor
   assert.equal(d.querySelector('.hero-workshop'),null);
 });
 
-test('awakening confirmation can cancel or Escape without replacing the cultivation workspace', t => {
-  const {api,d,w,calls} = fixture(t);
+test('old branches retain their selected effects without exposing new training or personal trials', t => {
+  const {api,d,state,calls} = fixture(t);
+  Object.assign(state.girls.c01,{awakening:3,branch:'focus',use_secondary:true,secondary:{rank:2,branch:'sweep'}});
+  const before = JSON.stringify(state);
+  assert.ok(!api.workshopTabKeys().includes('awakening'));
+  assert.ok(api.workshopTabKeys().includes('talent'));
+  assert.ok(api.GACHA_RUN_MODES.dual_trial);
+  assert.ok(!api.GACHA_RUN_MODES.trial_c01_1);
   api.openWorkshop('c01','awakening');
-  const pane = d.querySelector('.hero-workshop'), opener = pane.querySelector('.growth-branches button');
-  opener.focus();
-  api.confirmGrowthBranch('c01','focus');
-  let dialog = d.querySelector('dialog[data-workshop-confirm]');
-  assert.ok(dialog?.open);
-  assert.equal(dialog.parentElement,pane);
-  assert.match(dialog.querySelector('.modal-btns button').getAttribute('onclick'),/closeGrowthConfirmation/);
-  api.closeGrowthConfirmation();
-  assert.equal(d.querySelector('.hero-workshop'),pane);
-  assert.equal(d.activeElement,opener);
-  assert.equal(d.querySelector('dialog[data-workshop-confirm]'),null);
-  api.confirmGrowthBranch('c01','focus');
-  dialog = d.querySelector('dialog[data-workshop-confirm]');
-  dialog.dispatchEvent(new w.Event('cancel',{cancelable:true}));
-  assert.equal(d.querySelector('dialog[data-workshop-confirm]'),null);
-  assert.equal(api.currentWorkshop().tab,'awakening');
-  assert.equal(d.querySelector('#modal-mask').classList.contains('hidden'),false);
+  assert.equal(api.currentWorkshop().tab,'skills');
+  assert.doesNotMatch(d.querySelector('.hero-workshop').textContent,/技能觉醒|副修|专属试炼/);
+  assert.match(api.growthSkill('c01').name,/扩散路线/);
+  assert.equal(api.growthGoal('c01').action,'cultivation');
+  assert.equal(JSON.stringify(state),before);
   assert.deepEqual(calls,[]);
 });
 
-test('awakening submits once and returns the confirmed server state to the same hero and module', async t => {
-  const {api,d,state,calls,pending} = fixture(t);
-  api.openWorkshop('c01','awakening');
-  api.confirmGrowthBranch('c01','focus');
-  const first = api.growthMutate('awakening',{girl_id:'c01',choice:'focus'});
-  await api.growthMutate('awakening',{girl_id:'c01',choice:'focus'});
-  assert.deepEqual(calls,[['awakening',{girl_id:'c01',choice:'focus'}]]);
-  assert.equal(state.girls.c01.awakening,undefined);
-  assert.equal(d.querySelectorAll('dialog[data-workshop-confirm] button:not(:disabled)').length,0);
-  Object.assign(state.girls.c01,{awakening:1,branch:'focus'});
-  state.progression.marks=320;
-  pending.shift()({drops:['觉醒已确认']});
-  await first;
-  assert.equal(d.querySelector('dialog[data-workshop-confirm]'),null);
-  assert.equal(d.querySelector('#modal-mask').classList.contains('hidden'),false);
-  assert.equal(api.currentWorkshop().id,'c01');
-  assert.equal(api.currentWorkshop().tab,'awakening');
-  assert.match(d.querySelector('#growth-awakening').textContent,/觉醒1\/3/);
-  api.confirmGrowthAwakening('c01');
-  const next=api.growthMutate('awakening',{girl_id:'c01'});
-  assert.deepEqual(calls.at(-1),['awakening',{girl_id:'c01'}]);
-  pending.shift()(null); await next;
-  assert.ok(d.querySelector('dialog[data-workshop-confirm]'));
-  assert.equal(d.querySelectorAll('dialog[data-workshop-confirm] button:disabled').length,0);
-});
-
-test('late awakening receipts cannot reopen closed workspaces or replace another hero, page, or account', async t => {
-  for (const boundary of ['closed','hero','page','account']) await t.test(boundary, async t => {
-    const {api,d,pending,notices} = fixture(t);
-    api.openWorkshop('c01','awakening');
-    api.confirmGrowthBranch('c01','focus');
-    const request = api.growthMutate('awakening',{girl_id:'c01',choice:'focus'});
-    if (boundary === 'closed') api.closeModal();
-    if (boundary === 'hero') api.switchWorkshopHero('c04');
-    if (boundary === 'page') d.body.dataset.page='page-home';
-    if (boundary === 'account') {api.Store.sessionEpoch++;api.Store.authUserId++;}
-    const before = d.querySelector('#modal-box').innerHTML;
-    pending.shift()({drops:['stale receipt']}); await request;
-    assert.deepEqual(notices,[]);
-    if (boundary === 'closed') assert.ok(d.querySelector('#modal-mask').classList.contains('hidden'));
-    if (boundary === 'hero') assert.equal(d.querySelector('.hero-workshop').dataset.cultivationCard,'c04');
-    if (boundary === 'page') assert.equal(d.body.dataset.page,'page-home');
-    // Buttons may be re-enabled in the detached/hidden confirmation, but its parent workspace is never rebuilt.
-    assert.equal(d.querySelector('.hero-workshop').dataset.cultivationCard,boundary === 'hero' ? 'c04' : 'c01');
-    if (boundary === 'hero') assert.equal(d.querySelector('#modal-box').innerHTML,before);
-  });
+test('weapon awakening remains available without any skill branch', t => {
+  const {api,state} = fixture(t);
+  state.girls.c01.weapon_level=10;
+  state.mats.weapon_core=320;
+  const quote=()=>api.cultivationOptions('c01').find(option=>option.action==='weapon_awaken');
+  assert.equal(quote().ready,true);
+  assert.doesNotMatch(quote().detail,/技能觉醒/);
+  state.girls.c01.weapon_awake=1;
+  assert.equal(quote().ready,true);
 });

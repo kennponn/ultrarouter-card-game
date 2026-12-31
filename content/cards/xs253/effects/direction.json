@@ -49,5 +49,80 @@
     "assets/fx/custom/skill-impact.png",
     "assets/fx/custom/ult-impact.png"
   ],
-  "status": "in_progress"
+  "status": "in_progress",
+  "batch14": {
+    "group": "重点演出",
+    "cardId": "xs253",
+    "name": "苏晴伞",
+    "element": "star",
+    "role": "support",
+    "rarity": "S",
+    "actions": [
+      {
+        "key": "normal",
+        "skillName": "苏晴伞·普攻",
+        "route": "ferrule",
+        "style": "xs253",
+        "direction": "一送伞尖，伞绸卷起细小雨珠。",
+        "releaseMs": 132,
+        "hitTimes": [
+          379
+        ],
+        "optionalFollow": false,
+        "baseDuration": 700,
+        "materialFile": "assets/fx/custom/xs14-atlas.webp",
+        "target": "enemy",
+        "statusOnly": false,
+        "support": false,
+        "rule": "常规单体",
+        "label": "常规单体"
+      },
+      {
+        "key": "skill",
+        "skillName": "一日晴",
+        "route": "clear",
+        "style": "xs253",
+        "direction": "挑开伞面，一束晴光从伞骨之间斜落，雨滴从下缘滑走。",
+        "releaseMs": 266,
+        "hitTimes": [
+          727
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1218,
+        "materialFile": "assets/fx/custom/xs14-atlas.webp",
+        "target": "ally",
+        "statusOnly": false,
+        "support": true,
+        "rule": "全场天候",
+        "label": "全场天候"
+      },
+      {
+        "key": "xs253-skill-2",
+        "skillName": "万里无云·破壁晴穹",
+        "route": "fulgur",
+        "style": "xs253",
+        "direction": "伞骨撑开，积雨云从中间裂出一道白昼。先导电弧由高处垂下，六道主雷同拍贯地，低处云墙随后翻起。",
+        "releaseMs": 434,
+        "hitTimes": [
+          1156
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1975,
+        "materialFile": "assets/fx/custom/xs14-atlas.webp",
+        "target": "allEnemies",
+        "statusOnly": false,
+        "support": false,
+        "rule": "敌方全体/己方全阵",
+        "label": "敌方全体/己方全阵"
+      }
+    ],
+    "spoken": "云开，见天！",
+    "material": "thunderhead",
+    "palette": {
+      "primary": "#76bdff",
+      "accent": "#fff5a1",
+      "tone": "#121842",
+      "vignette": "#215278"
+    }
+  }
 }

@@ -49,5 +49,83 @@
     "assets/fx/custom/skill-impact.png",
     "assets/fx/custom/ult-impact.png"
   ],
-  "status": "in_progress"
+  "status": "in_progress",
+  "batch13": {
+    "group": "机制代表",
+    "cardId": "xs146",
+    "name": "岑雀来",
+    "element": "earth",
+    "role": "support",
+    "rarity": "SR",
+    "actions": [
+      {
+        "key": "normal",
+        "skillName": "岑雀来·普攻",
+        "route": "inkstone",
+        "style": "xs146",
+        "direction": "指叩石角，玉槌走浅弧。",
+        "releaseMs": 147,
+        "hitTimes": [
+          414
+        ],
+        "optionalFollow": false,
+        "baseDuration": 746,
+        "materialFile": "assets/fx/custom/xs13-atlas.webp",
+        "target": "enemy",
+        "statusOnly": false,
+        "support": false,
+        "rule": "one p100",
+        "label": "常规单体"
+      },
+      {
+        "key": "skill",
+        "skillName": "送叩",
+        "route": "answer",
+        "style": "xs146",
+        "direction": "两岸相叩，青金色水纹沿足边升起，托住同伴。",
+        "releaseMs": 267,
+        "hitTimes": [
+          721
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1213,
+        "materialFile": "assets/fx/custom/xs13-atlas.webp",
+        "target": "team",
+        "statusOnly": false,
+        "support": true,
+        "rule": "team shield115 inspire",
+        "label": "己方稳脚钉的另一端"
+      },
+      {
+        "key": "xs146-skill-2",
+        "skillName": "等答",
+        "route": "echo",
+        "style": "xs146",
+        "direction": "墨峰向远处退开，谷底回声逆流而来。两道山影交错合拢，击中后水雾向外荡开。",
+        "releaseMs": 395,
+        "hitTimes": [
+          1061
+        ],
+        "optionalFollow": false,
+        "voiceFile": "content/cards/xs146/assets/audio/xs13-ultimate.mp3",
+        "baseDuration": 1801,
+        "materialFile": "assets/fx/custom/xs13-atlas.webp",
+        "target": "allEnemies",
+        "statusOnly": false,
+        "support": false,
+        "rule": "all m185 armor strip",
+        "label": "确实回叩的远端友方"
+      }
+    ],
+    "spoken": "隔山，有应！",
+    "recordedLine": "回声，惊雷！",
+    "voiceFile": "content/cards/xs146/assets/audio/xs13-ultimate.mp3",
+    "material": "inkstone",
+    "palette": {
+      "primary": "#42ddbd",
+      "accent": "#ffe88e",
+      "tone": "#10243a",
+      "vignette": "#594429"
+    }
+  }
 }

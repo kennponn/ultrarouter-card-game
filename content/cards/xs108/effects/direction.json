@@ -49,5 +49,80 @@
     "assets/fx/custom/skill-impact.png",
     "assets/fx/custom/ult-impact.png"
   ],
-  "status": "in_progress"
+  "status": "in_progress",
+  "batch11": {
+    "group": "机制代表",
+    "cardId": "xs108",
+    "name": "梁予渡",
+    "element": "star",
+    "role": "support",
+    "rarity": "S",
+    "actions": [
+      {
+        "key": "normal",
+        "skillName": "梁予渡·普攻",
+        "route": "bolt",
+        "style": "xs108",
+        "direction": "腕底弹闩，沉铜沿直道短促顿击。",
+        "releaseMs": 138,
+        "hitTimes": [
+          390
+        ],
+        "optionalFollow": false,
+        "baseDuration": 713,
+        "materialFile": "assets/fx/custom/xs11-atlas.webp",
+        "target": "enemy",
+        "statusOnly": false,
+        "support": false,
+        "rule": "one m100",
+        "label": "常规单体"
+      },
+      {
+        "key": "skill",
+        "skillName": "退位门",
+        "route": "threshold",
+        "style": "xs108",
+        "direction": "一扇水驿门自脚边翻开，门槛的清光拂去尘迹。",
+        "releaseMs": 270,
+        "hitTimes": [
+          697
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1177,
+        "materialFile": "assets/fx/custom/xs11-atlas.webp",
+        "target": "team",
+        "statusOnly": false,
+        "support": true,
+        "rule": "team heal135 cleanse",
+        "label": "最低生命比例友方"
+      },
+      {
+        "key": "xs108-skill-2",
+        "skillName": "同线双门",
+        "route": "sluice",
+        "style": "xs108",
+        "direction": "六处门扉绕外轴转合，门缝逐寸收细，铜栓就位才亮起一道暖边。",
+        "releaseMs": 392,
+        "hitTimes": [
+          1034
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1745,
+        "materialFile": "assets/fx/custom/xs11-atlas.webp",
+        "target": "team",
+        "statusOnly": false,
+        "support": true,
+        "rule": "team heal160 shield120 inspire",
+        "label": "己方一列"
+      }
+    ],
+    "spoken": "双门，护渡！",
+    "material": "gate",
+    "palette": {
+      "primary": "#56ecd8",
+      "accent": "#ffce80",
+      "tone": "#102938",
+      "vignette": "#2E3978"
+    }
+  }
 }

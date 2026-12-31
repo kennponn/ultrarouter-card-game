@@ -94,5 +94,164 @@
         "y": 0.72
       }
     }
-  ]
+  ],
+  "batch11": {
+    "mode": "fxReview=11",
+    "script": "fx/batch11-action.js",
+    "art": {
+      "cells": [
+        [
+          6,
+          6,
+          372,
+          334
+        ],
+        [
+          390,
+          6,
+          372,
+          311
+        ],
+        [
+          774,
+          6,
+          372,
+          298
+        ],
+        [
+          6,
+          390,
+          372,
+          291
+        ],
+        [
+          390,
+          390,
+          365,
+          372
+        ],
+        [
+          774,
+          390,
+          336,
+          372
+        ],
+        [
+          6,
+          774,
+          372,
+          335
+        ]
+      ],
+      "poses": {
+        "windup": {
+          "file": "assets/fx/custom/xs11-windup.webp",
+          "width": 0.623559,
+          "height": 1.022962,
+          "left": -0.27459,
+          "tip": [
+            0.287835,
+            -0.346421
+          ],
+          "grip": [
+            0.237835,
+            -0.326421
+          ]
+        },
+        "strike": {
+          "file": "assets/fx/custom/xs11-strike.webp",
+          "width": 0.641899,
+          "height": 1.018887,
+          "left": -0.35442,
+          "tip": [
+            0.220232,
+            -0.344384
+          ],
+          "grip": [
+            0.170232,
+            -0.324384
+          ]
+        },
+        "follow": {
+          "file": "assets/fx/custom/xs11-follow.webp",
+          "width": 0.627634,
+          "height": 1.022962,
+          "left": -0.279603,
+          "tip": [
+            0.293011,
+            -0.348459
+          ],
+          "grip": [
+            0.243011,
+            -0.328459
+          ]
+        }
+      },
+      "idle": "assets/fx/custom/xs11-idle.webp",
+      "tip": [
+        0.990591,
+        0.363772
+      ],
+      "materialFile": "assets/fx/custom/xs11-atlas.webp"
+    },
+    "actions": [
+      {
+        "key": "normal",
+        "skillName": "施凝脂·普攻",
+        "route": "waxPin",
+        "style": "xs044",
+        "direction": "拇指搓落一片冷蜡，从袖底擦向腰侧。",
+        "releaseMs": 145,
+        "hitTimes": [
+          404
+        ],
+        "optionalFollow": false,
+        "baseDuration": 732,
+        "materialFile": "assets/fx/custom/xs11-atlas.webp",
+        "target": "enemy",
+        "statusOnly": false,
+        "support": false,
+        "rule": "one m100",
+        "label": "常规单体"
+      },
+      {
+        "key": "skill",
+        "skillName": "自认成壳",
+        "route": "castFace",
+        "style": "xs044",
+        "direction": "五指内扣，熔蜡从左右包住一人，暗面凝成面具。",
+        "releaseMs": 265,
+        "hitTimes": [
+          682
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1147,
+        "materialFile": "assets/fx/custom/xs11-atlas.webp",
+        "target": "enemy",
+        "statusOnly": false,
+        "support": false,
+        "rule": "highAtk m240 stun75",
+        "label": "当前攻击最高敌人"
+      },
+      {
+        "key": "xs044-skill-2",
+        "skillName": "碎跟",
+        "route": "fault",
+        "style": "xs044",
+        "direction": "同列鞋跟下的蜡脊先被压白，裂缝沿足面反卷。重壳砸落，金蜡仍向上抽丝。",
+        "releaseMs": 372,
+        "hitTimes": [
+          998
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1702,
+        "materialFile": "assets/fx/custom/xs11-atlas.webp",
+        "target": "column",
+        "statusOnly": false,
+        "support": false,
+        "rule": "col p300 delay",
+        "label": "敌方一列"
+      }
+    ]
+  }
 }

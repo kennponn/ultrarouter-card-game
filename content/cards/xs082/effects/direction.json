@@ -23,9 +23,13 @@
       "mood": "calm",
       "branchTag": "skill-calm",
       "visualDirection": "琉璃灵碧圣域柔光展开，翠白光流自伤处剥离痛楚，凝为悬浮侧翼的半透明星璃光球并反哺柔和疗愈涟漪",
-      "durationMs": 2400,
-      "hitTimes": [],
-      "scope": "targets"
+      "durationMs": 1310,
+      "hitTimes": [
+        780
+      ],
+      "scope": "ally",
+      "baseDuration": 1310,
+      "storyboard": "机关手卸下痛晶"
     },
     "ultimate": {
       "skillKey": "xs082-skill-2",
@@ -40,9 +44,8 @@
     }
   },
   "assets": [
-    "assets/fx/custom/cast-seal.png",
-    "assets/fx/custom/skill-impact.png",
-    "assets/fx/custom/ult-impact.png"
+    "assets/fx/custom/strike28.webp",
+    "assets/fx/custom/strike28-parts.png"
   ],
-  "status": "in_progress"
+  "status": "review"
 }

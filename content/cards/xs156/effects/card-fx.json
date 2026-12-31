@@ -94,5 +94,164 @@
         "y": 0.72
       }
     }
-  ]
+  ],
+  "batch11": {
+    "mode": "fxReview=11",
+    "script": "fx/batch11-action.js",
+    "art": {
+      "cells": [
+        [
+          6,
+          6,
+          372,
+          280
+        ],
+        [
+          390,
+          6,
+          307,
+          372
+        ],
+        [
+          774,
+          6,
+          372,
+          268
+        ],
+        [
+          6,
+          390,
+          372,
+          276
+        ],
+        [
+          390,
+          390,
+          372,
+          307
+        ],
+        [
+          774,
+          390,
+          372,
+          325
+        ],
+        [
+          6,
+          774,
+          372,
+          320
+        ]
+      ],
+      "poses": {
+        "windup": {
+          "file": "assets/fx/custom/xs11-windup.webp",
+          "width": 0.538834,
+          "height": 1.018923,
+          "left": -0.282726,
+          "tip": [
+            0.213569,
+            -0.350445
+          ],
+          "grip": [
+            0.163569,
+            -0.330445
+          ]
+        },
+        "strike": {
+          "file": "assets/fx/custom/xs11-strike.webp",
+          "width": 0.623913,
+          "height": 1.004743,
+          "left": -0.323787,
+          "tip": [
+            0.253536,
+            -0.579348
+          ],
+          "grip": [
+            0.203536,
+            -0.559348
+          ]
+        },
+        "follow": {
+          "file": "assets/fx/custom/xs11-follow.webp",
+          "width": 0.538834,
+          "height": 1.025,
+          "left": -0.281247,
+          "tip": [
+            0.22315,
+            -0.356522
+          ],
+          "grip": [
+            0.17315,
+            -0.336522
+          ]
+        }
+      },
+      "idle": "assets/fx/custom/xs11-idle.webp",
+      "tip": [
+        0.990591,
+        0.439286
+      ],
+      "materialFile": "assets/fx/custom/xs11-atlas.webp"
+    },
+    "actions": [
+      {
+        "key": "normal",
+        "skillName": "石绵绵·普攻",
+        "route": "dust",
+        "style": "xs156",
+        "direction": "鳞粉贴着斜风起伏，沿衣角沾落。",
+        "releaseMs": 156,
+        "hitTimes": [
+          432
+        ],
+        "optionalFollow": false,
+        "baseDuration": 773,
+        "materialFile": "assets/fx/custom/xs11-atlas.webp",
+        "target": "enemy",
+        "statusOnly": false,
+        "support": false,
+        "rule": "one m100",
+        "label": "常规单体"
+      },
+      {
+        "key": "skill",
+        "skillName": "系梦脚",
+        "route": "silk",
+        "style": "xs156",
+        "direction": "夜蝶贴地绕到身后，双翅拧成细丝向内勒紧。",
+        "releaseMs": 280,
+        "hitTimes": [
+          704
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1199,
+        "materialFile": "assets/fx/custom/xs11-atlas.webp",
+        "target": "enemy",
+        "statusOnly": false,
+        "support": false,
+        "rule": "highAtk m195 drain25 weaken",
+        "label": "一名已入眠且仍有应声的敌方本体"
+      },
+      {
+        "key": "xs156-skill-2",
+        "skillName": "提早收",
+        "route": "eclipse",
+        "style": "xs156",
+        "direction": "巨翅遮住远光，蝶群从深处向六人折入。合翅时梦影向内收缩，金粉逆着夜雾上升。",
+        "releaseMs": 399,
+        "hitTimes": [
+          1081
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1847,
+        "materialFile": "assets/fx/custom/xs11-atlas.webp",
+        "target": "allEnemies",
+        "statusOnly": false,
+        "support": false,
+        "rule": "all m205 pierce30 drain25",
+        "label": "自己的守夜影及其梦主"
+      }
+    ]
+  }
 }

@@ -47,5 +47,83 @@
     "assets/fx/custom/skill-impact.png",
     "assets/fx/custom/ult-impact.png"
   ],
-  "status": "in_progress"
+  "status": "in_progress",
+  "batch08": {
+    "group": "重点演出",
+    "cardId": "xs134",
+    "name": "范筠关",
+    "element": "steel",
+    "role": "sniper",
+    "rarity": "SSR",
+    "actions": [
+      {
+        "key": "normal",
+        "skillName": "范筠关·普攻",
+        "route": "nib",
+        "style": "inkEcho",
+        "direction": "短拨弦，墨锋平射。",
+        "releaseMs": 155,
+        "hitTimes": [
+          417
+        ],
+        "optionalFollow": false,
+        "baseDuration": 769,
+        "materialFile": "assets/fx/custom/xs08-atlas.webp",
+        "target": "enemy",
+        "rule": "one p100",
+        "label": "常规单体"
+      },
+      {
+        "key": "skill",
+        "skillName": "墨线禁言",
+        "route": "scribe",
+        "style": "inkEcho",
+        "direction": "瞄准对角，银线入墨。",
+        "releaseMs": 283,
+        "hitTimes": [
+          657
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1104,
+        "materialFile": "assets/fx/custom/xs08-atlas.webp",
+        "target": "enemy",
+        "rule": "diag p270 drain20 ink",
+        "label": "固定对角"
+      },
+      {
+        "key": "xs134-skill-2",
+        "skillName": "迟一拍的回响",
+        "route": "palinode",
+        "style": "inkEcho",
+        "direction": "首箭贯过对角。只有墨印引爆时银锋才反向折回。",
+        "releaseMs": 390,
+        "hitTimes": [
+          828,
+          1095
+        ],
+        "optionalFollow": true,
+        "baseDuration": 1628,
+        "materialFile": "assets/fx/custom/xs08-atlas.webp",
+        "target": "enemy",
+        "rule": "diag p380 eraseInk",
+        "label": "固定对角"
+      }
+    ],
+    "spoken": "再等一息。",
+    "material": "wire",
+    "palette": {
+      "primary": "#7D99BA",
+      "accent": "#E8F2FF",
+      "tone": "#18212E",
+      "vignette": "#2E425C"
+    }
+  },
+  "zenith08": {
+    "mode": "fxReview=08",
+    "config": "zenith08.json",
+    "art": "zenith-art.json",
+    "script": "fx/zenith08.js",
+    "prompts": "prompts.md",
+    "qa": "qa.md"
+  }
 }

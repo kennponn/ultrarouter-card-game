@@ -94,5 +94,167 @@
         "y": 0.72
       }
     }
-  ]
+  ],
+  "batch09": {
+    "mode": "fxReview=09",
+    "script": "fx/batch09-action.js",
+    "art": {
+      "cells": [
+        [
+          6,
+          6,
+          372,
+          204
+        ],
+        [
+          390,
+          6,
+          372,
+          173
+        ],
+        [
+          774,
+          6,
+          372,
+          249
+        ],
+        [
+          6,
+          390,
+          195,
+          175
+        ],
+        [
+          390,
+          390,
+          372,
+          261
+        ],
+        [
+          774,
+          390,
+          372,
+          317
+        ],
+        [
+          6,
+          774,
+          372,
+          341
+        ]
+      ],
+      "tip": [
+        0.987903,
+        0.078431
+      ],
+      "materialFile": "assets/fx/custom/xs09-atlas.webp",
+      "poses": {
+        "windup": {
+          "file": "assets/fx/custom/xs09-windup.webp",
+          "width": 0.456341,
+          "height": 0.942724,
+          "left": -0.238728,
+          "tip": [
+            0.178989,
+            -0.31901
+          ],
+          "grip": [
+            0.128989,
+            -0.29901
+          ]
+        },
+        "strike": {
+          "file": "assets/fx/custom/xs09-strike.webp",
+          "width": 0.513563,
+          "height": 1.04,
+          "left": -0.17979,
+          "tip": [
+            0.282273,
+            -0.343329
+          ],
+          "grip": [
+            0.232273,
+            -0.323329
+          ]
+        },
+        "follow": {
+          "file": "assets/fx/custom/xs09-follow.webp",
+          "width": 0.546465,
+          "height": 0.783934,
+          "left": -0.193409,
+          "tip": [
+            0.250058,
+            -0.268941
+          ],
+          "grip": [
+            0.200058,
+            -0.248941
+          ]
+        }
+      },
+      "idle": "assets/fx/custom/xs09-idle.webp"
+    },
+    "actions": [
+      {
+        "key": "normal",
+        "skillName": "衡见素·普攻",
+        "route": "sever",
+        "style": "xs103",
+        "direction": "回身抽刀，薄尺贴甲轻划。",
+        "releaseMs": 136,
+        "hitTimes": [
+          396
+        ],
+        "optionalFollow": false,
+        "baseDuration": 738,
+        "materialFile": "assets/fx/custom/xs09-atlas.webp",
+        "target": "enemy",
+        "diagonal": false,
+        "statusOnly": false,
+        "support": false,
+        "rule": "one p100",
+        "label": "常规单体"
+      },
+      {
+        "key": "skill",
+        "skillName": "裁身刃",
+        "route": "split",
+        "style": "xs103",
+        "direction": "切入甲缝，腕部下压，断线横向弹回。",
+        "releaseMs": 252,
+        "hitTimes": [
+          658
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1136,
+        "materialFile": "assets/fx/custom/xs09-atlas.webp",
+        "target": "enemy",
+        "diagonal": false,
+        "statusOnly": false,
+        "support": false,
+        "rule": "one p190 armor",
+        "label": "常规单体"
+      },
+      {
+        "key": "xs103-skill-2",
+        "skillName": "碎线",
+        "route": "guillotine",
+        "style": "xs103",
+        "direction": "尺刃垂在同列上空，加速下铡，压实后回跳一次，铆钉晚落。",
+        "releaseMs": 369,
+        "hitTimes": [
+          1006
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1687,
+        "materialFile": "assets/fx/custom/xs09-atlas.webp",
+        "target": "column",
+        "diagonal": false,
+        "statusOnly": false,
+        "support": false,
+        "rule": "col p250 bleedBonus",
+        "label": "敌方一列"
+      }
+    ]
+  }
 }

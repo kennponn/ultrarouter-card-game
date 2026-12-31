@@ -36,8 +36,8 @@
     "skill": {
       "atlasSkillId": "xs047-skill-1",
       "name": "先灯一步",
-      "desc": "3 段各 100% 特攻；三段共同消耗一层技能无效；结束后获得 1 道光路。",
-      "targetDescription": "固定对角",
+      "desc": "对角三束光各115%特攻，共用一次技能无效判定。回55怒。",
+      "targetDescription": "对角三束光各115%特攻，共用一次技能无效判定。回55怒。",
       "cooldown": 3,
       "rage": 0,
       "upgrade": "",
@@ -50,13 +50,15 @@
           "unit": "%"
         }
       ],
-      "numericStatus": "specified"
+      "numericStatus": "specified",
+      "text": "对角三束光各115%特攻，共用一次技能无效判定。回55怒。",
+      "rageGain": 55
     },
     "ultimate": {
       "atlasSkillId": "xs047-skill-2",
       "name": "八束巡席",
-      "desc": "8 束各 65% 特攻，按 1→6 循环分配给存活本体，开局锁定；同一目标吃满 3 束或以上时，其 -10 怒。",
-      "targetDescription": "敌方全体",
+      "desc": "八束光各85%特攻，按存活敌人顺序循环分配。实际命中同一目标至少三束时，幸存者扣20怒。",
+      "targetDescription": "八束光各85%特攻，按存活敌人顺序循环分配。实际命中同一目标至少三束时，幸存者扣20怒。",
       "cooldown": 0,
       "rage": 100,
       "upgrade": "首束校光：第一束命中其锁定的存活目标时，倍率由 65% 提高至 75% 特攻。",
@@ -69,7 +71,8 @@
           "unit": "%"
         }
       ],
-      "numericStatus": "specified"
+      "numericStatus": "specified",
+      "text": "八束光各85%特攻，按存活敌人顺序循环分配。实际命中同一目标至少三束时，幸存者扣20怒。"
     },
     "passives": [
       {
@@ -134,7 +137,7 @@
           255,
           255
         ],
-        "transparentFraction": 0.0,
+        "transparentFraction": 0,
         "visibleBounds": [
           0,
           0,
@@ -156,7 +159,7 @@
           255,
           255
         ],
-        "transparentFraction": 0.0,
+        "transparentFraction": 0,
         "visibleBounds": [
           0,
           0,
@@ -214,7 +217,7 @@
         "name": "先灯一步",
         "type": "小技能",
         "target": "固定对角",
-        "text": "3 段各 100% 特攻；三段共同消耗一层技能无效；结束后获得 1 道光路。",
+        "text": "对角三束光各115%特攻，共用一次技能无效判定。回55怒。",
         "cooldown": 3,
         "rage": 0,
         "upgrade": "",
@@ -229,14 +232,15 @@
             "unit": "%"
           }
         ],
-        "numericStatus": "specified"
+        "numericStatus": "specified",
+        "desc": "对角三束光各115%特攻，共用一次技能无效判定。回55怒。"
       },
       {
         "id": "xs047-skill-2",
         "name": "八束巡席",
         "type": "必杀",
         "target": "敌方全体",
-        "text": "8 束各 65% 特攻，按 1→6 循环分配给存活本体，开局锁定；同一目标吃满 3 束或以上时，其 -10 怒。",
+        "text": "八束光各85%特攻，按存活敌人顺序循环分配。实际命中同一目标至少三束时，幸存者扣20怒。",
         "cooldown": 0,
         "rage": 100,
         "upgrade": "首束校光：第一束命中其锁定的存活目标时，倍率由 65% 提高至 75% 特攻。",
@@ -252,7 +256,8 @@
             "unit": "%"
           }
         ],
-        "numericStatus": "specified"
+        "numericStatus": "specified",
+        "desc": "八束光各85%特攻，按存活敌人顺序循环分配。实际命中同一目标至少三束时，幸存者扣20怒。"
       },
       {
         "id": "xs047-skill-3",
@@ -670,10 +675,12 @@
   "battleEdition": {
     "revision": 6,
     "normal": "one p100",
-    "small": "diag m100x3",
+    "small": "diag m115x3",
     "ultimate": "all scatter8"
   },
   "combatProfile": "company",
+  "resonance26": true,
+  "sentry26": true,
   "cultivationRole": "sdps",
   "cultivationSkill": {
     "name": "烈焰连击",
@@ -685,6 +692,6 @@
   "sources": [
     "summon"
   ],
-  "matBonus": 0,
-  "dupGain": 25
+  "dupGain": 25,
+  "matBonus": 0
 }

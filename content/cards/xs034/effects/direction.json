@@ -23,12 +23,70 @@
       "skillText": "150% 特攻，80% 概率捆绑 1 回合；目标有重压时再 -15 怒。 【毒瘴重构】壁手扣节高血捆绑+「蚀日毒瘴」腐盾55%转毒伤，锁死前排大盾！",
       "mood": "fury",
       "branchTag": "skill-fury",
-      "visualDirection": "壁手扣节锁死高血大盾并挂蚀日毒瘴腐盾55%反噬",
-      "durationMs": 2440,
+      "visualDirection": "外展两臂，铜掌在目标两侧扣合",
+      "durationMs": 1260,
       "hitTimes": [
-        1220
+        580
       ],
-      "scope": "targets"
+      "scope": "targets",
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 240
+        },
+        {
+          "id": "hit-01",
+          "at": 580
+        },
+        {
+          "id": "recover-end",
+          "at": 1260
+        }
+      ],
+      "baseDuration": 1260,
+      "mechanicResult": "150% 特攻，80% 概率捆绑 1 回合；目标有重压时再 -15 怒。 【毒瘴重构】壁手扣节高血捆绑+「蚀日毒瘴」腐盾55%转毒伤，锁死前排大盾！",
+      "visualMaterial": "palms",
+      "palette": {
+        "primary": "#6B5CA5",
+        "accent": "#E9D5FF",
+        "highlight": "#E9D5FF"
+      },
+      "forbidden": [
+        "character",
+        "enemy",
+        "battlefield",
+        "floor scene",
+        "text",
+        "numbers",
+        "logo",
+        "watermark",
+        "opaque background",
+        "border",
+        "grid lines"
+      ],
+      "sourceFrames": [
+        "assets/fx/custom/recon02-subject.png",
+        "assets/fx/custom/recon03-detail.png",
+        "assets/fx/custom/recon04-materials.webp",
+        "assets/fx/custom/recon04-ready.webp",
+        "assets/fx/custom/recon04-strike.webp"
+      ],
+      "choreography": {
+        "revision": 3,
+        "kind": "palms",
+        "design": "外展两臂，铜掌在目标两侧扣合",
+        "support": false,
+        "detailFile": "assets/fx/custom/recon03-detail.png",
+        "materialFile": "assets/fx/custom/recon04-materials.webp",
+        "poses": {
+          "ready": "assets/fx/custom/recon04-ready.webp",
+          "strike": "assets/fx/custom/recon04-strike.webp"
+        }
+      }
     },
     "ultimate": {
       "skillKey": "xs034-skill-2",
@@ -36,18 +94,195 @@
       "skillText": "250% 特攻；目标被捆绑时，额外造成最大生命 5% 的伤害（封顶 150% 特攻，首领封顶 1%），并消耗捆绑。 【毒瘴重构】百腕合掌毒雾绞杀腐盾75%+高攻捆绑，令极限流寸步难行！",
       "mood": "rage",
       "branchTag": "xs034-skill-2-rage",
-      "visualDirection": "百腕合掌剧毒影掌合击绞杀，腐盾75%+捆绑碾碎极限流",
-      "durationMs": 3540,
+      "visualDirection": "三层指节依次内收，掌面夹实后向外卸力",
+      "durationMs": 1690,
       "hitTimes": [
-        1820
+        900
       ],
-      "scope": "shared"
+      "scope": "shared",
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 280
+        },
+        {
+          "id": "hit-01",
+          "at": 900
+        },
+        {
+          "id": "recover-end",
+          "at": 1690
+        }
+      ],
+      "baseDuration": 1690,
+      "mechanicResult": "250% 特攻；目标被捆绑时，额外造成最大生命 5% 的伤害（封顶 150% 特攻，首领封顶 1%），并消耗捆绑。 【毒瘴重构】百腕合掌毒雾绞杀腐盾75%+高攻捆绑，令极限流寸步难行！",
+      "visualMaterial": "palms",
+      "palette": {
+        "primary": "#6B5CA5",
+        "accent": "#E9D5FF",
+        "highlight": "#E9D5FF"
+      },
+      "forbidden": [
+        "character",
+        "enemy",
+        "battlefield",
+        "floor scene",
+        "text",
+        "numbers",
+        "logo",
+        "watermark",
+        "opaque background",
+        "border",
+        "grid lines"
+      ],
+      "sourceFrames": [
+        "assets/fx/custom/recon02-subject.png",
+        "assets/fx/custom/recon02-ultimate.png",
+        "assets/fx/custom/recon03-detail.png",
+        "assets/fx/custom/recon04-materials.webp",
+        "assets/fx/custom/recon04-ready.webp",
+        "assets/fx/custom/recon04-strike.webp"
+      ],
+      "choreography": {
+        "revision": 3,
+        "kind": "palms",
+        "design": "三层指节依次内收，掌面夹实后向外卸力",
+        "support": false,
+        "detailFile": "assets/fx/custom/recon03-detail.png",
+        "materialFile": "assets/fx/custom/recon04-materials.webp",
+        "poses": {
+          "ready": "assets/fx/custom/recon04-ready.webp",
+          "strike": "assets/fx/custom/recon04-strike.webp"
+        }
+      }
     }
   },
   "assets": [
     "assets/fx/custom/cast-seal.png",
     "assets/fx/custom/skill-impact.png",
-    "assets/fx/custom/ult-impact.png"
+    "assets/fx/custom/skill-recon01-cast.png",
+    "assets/fx/custom/skill-recon01-impact.png",
+    "assets/fx/custom/skill-recon01.gif",
+    "assets/fx/custom/ult-impact.png",
+    "assets/fx/custom/ult-recon01-cast.png",
+    "assets/fx/custom/ult-recon01-impact.png",
+    "assets/fx/custom/xs034-skill-2-recon01.gif",
+    "assets/fx/sequence-v2/skill-recon01.png",
+    "assets/fx/sequence-v2/xs034-skill-2-recon01.png",
+    "assets/fx/custom/recon02-subject.png",
+    "assets/fx/custom/recon03-detail.png",
+    "assets/fx/custom/recon02-ultimate.png",
+    "assets/fx/custom/recon04-materials.webp",
+    "assets/fx/custom/recon04-ready.webp",
+    "assets/fx/custom/recon04-strike.webp"
   ],
-  "status": "in_progress"
+  "status": "review",
+  "reconstructionBatch": "xs-fx-batch01-recon02",
+  "selectionGroup": "机制代表",
+  "selectionReason": "复核双掌夹击与多层机关掌的收拢方向。",
+  "batchStatus": "review",
+  "prohibitedElements": [
+    "character",
+    "enemy",
+    "battlefield",
+    "floor scene",
+    "text",
+    "numbers",
+    "logo",
+    "watermark",
+    "opaque background",
+    "border",
+    "grid lines"
+  ],
+  "visualSpec": {
+    "material": "compressed shadow thread and iron restraint",
+    "primary": "#6B5CA5",
+    "accent": "#E9D5FF",
+    "highlight": "#E9D5FF",
+    "environmentTheme": "binding lattice",
+    "transparentMargin": "minimum 10% on all sides",
+    "centerClearance": "keep caster and combat UI readable"
+  },
+  "reuseNote": "沿用第二版主材质、兼容标识和初版回放。第三版增加独立透明部件，按实际目标分别绘制角色前后景。",
+  "mechanicBreakdown": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "壁手扣节",
+      "targetType": "当前生命最高敌人",
+      "result": "150% 特攻，80% 概率捆绑 1 回合；目标有重压时再 -15 怒。 【毒瘴重构】壁手扣节高血捆绑+「蚀日毒瘴」腐盾55%转毒伤，锁死前排大盾！",
+      "hitEvents": [
+        {
+          "id": "hit-01",
+          "at": 580,
+          "visualPeak": "外展两臂，铜掌在目标两侧扣合"
+        }
+      ],
+      "statusResult": "捆绑、减怒与破盾只显示实际结果。",
+      "hitMode": "perTarget"
+    },
+    "ultimate": {
+      "skillKey": "xs034-skill-2",
+      "skillName": "百腕合掌",
+      "targetType": "当前生命最高敌人",
+      "result": "250% 特攻；目标被捆绑时，额外造成最大生命 5% 的伤害（封顶 150% 特攻，首领封顶 1%），并消耗捆绑。 【毒瘴重构】百腕合掌毒雾绞杀腐盾75%+高攻捆绑，令极限流寸步难行！",
+      "hitEvents": [
+        {
+          "id": "hit-01",
+          "at": 900,
+          "visualPeak": "三层指节依次内收，掌面夹实后向外卸力"
+        }
+      ],
+      "statusResult": "捆绑消耗和追加伤害依赖目标状态，掌影只表现一次合击。",
+      "hitMode": "perTarget"
+    }
+  },
+  "runtimeLayer": "both",
+  "visualRevision": 3,
+  "visualDesign": "外展两臂，铜掌在目标两侧扣合。三层指节依次内收，掌面夹实后向外卸力。",
+  "forbiddenMainComposition": [
+    "统一圆环主体",
+    "圆环整体飞到目标",
+    "同一图案换色替代动作",
+    "修改战斗数值"
+  ],
+  "recon05": {
+    "motions": [
+      {
+        "skillKey": "normal",
+        "variant": "default",
+        "releaseMs": 185,
+        "hitTimes": [
+          560
+        ],
+        "baseDuration": 1090,
+        "direction": "单掌扣击"
+      },
+      {
+        "skillKey": "skill",
+        "variant": "default",
+        "releaseMs": 240,
+        "hitTimes": [
+          580
+        ],
+        "baseDuration": 1260,
+        "direction": "外展两臂，铜掌在目标两侧扣合"
+      },
+      {
+        "skillKey": "xs034-skill-2",
+        "variant": "default",
+        "releaseMs": 280,
+        "hitTimes": [
+          900
+        ],
+        "baseDuration": 1690,
+        "direction": "三层指节依次内收，掌面夹实后向外卸力"
+      }
+    ],
+    "resources": "复用本卡第二版主体、第三版细节与第四版材质及双姿态。",
+    "timing": "按实际 UID 和段次接触，拦截不画实击。收势并入回位，不改变战斗结算。"
+  }
 }

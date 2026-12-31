@@ -8,9 +8,10 @@ function fixture(t){
   const view={server_now:1000,next:{id:'2026-12-07',start_at:100000,end_at:604900000},can_edit:true,guild:{code:'A',name:'舰队',member_limit:55},me:{status:'open',version:1,squad:['c01','c02']},entries:[],history:[],board:[],matches:[],islands:[],my_guild_code:'A'};
   const calls=[],reads=[],plays=[],timers=[],delays=[],alerts=[],modals=[],store={sessionEpoch:1,serverNow:()=>1000,ready:()=>true,api:async url=>{reads.push(url);return view;},applyState:()=>{},mutate:async(a,f)=>{calls.push([a,JSON.parse(JSON.stringify(f))]);return null;}};
   dom.window.confirm=()=>true;dom.window.scrollTo=()=>{};
-  const ctx=vm.createContext({SAVE:save,Store:store,GIRLS:[{id:'c01',name:'一'},{id:'c02',name:'二'}],SITE:{ep:{guildwar:'/war',guildwarReport:'/war/report',guildwarReplay:'/war/replay'}},document:dom.window.document,window:dom.window,esc:s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;'),toast:message=>alerts.push(message),requireGame:()=>true,nav:()=>{},showActivityBattle:(...args)=>{plays.push(args);api.setGuildWarReplayContext(args[2]);dom.window.document.body.dataset.page="page-battle";},showModal:html=>modals.push(html),closeModal:()=>{},renderTopbar:()=>{},setTimeout:(fn,delay)=>{timers.push(fn);delays.push(delay);return timers.length;},clearTimeout:()=>{}});
+  const ctx=vm.createContext({SAVE:save,Store:store,GIRLS:[{id:'c01',name:'一'},{id:'c02',name:'二'}],SITE:{ep:{guildwar:'/war',guildwarReport:'/war/report',guildwarReplay:'/war/replay'}},document:dom.window.document,window:dom.window,esc:s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;'),toast:message=>alerts.push(message),requireGame:()=>true,nav:()=>{},showActivityBattle:(...args)=>plays.push(args),showModal:html=>modals.push(html),closeModal:()=>{},renderTopbar:()=>{},setTimeout:(fn,delay)=>{timers.push(fn);delays.push(delay);return timers.length;},clearTimeout:()=>{}});
   vm.runInContext(fs.readFileSync('frontend/js/features/harbor/fleet.js','utf8'),ctx);
-  const api=vm.runInContext(fs.readFileSync('frontend/js/features/activities/guildwar.js','utf8')+';({guildWarUI,guildWarClick,guildWarChange,guildWarLegal,resetGuildWarDraft,paintGuildWar,renderGuildWar,guildWarTick,guildWarEditable,playGuildWarReplay,startGuildWarSequence,cancelGuildWarReplay,setGuildWarReplayContext,finishGuildWarSequence,retryGuildWarSequence,guildWarReplayStatsMarkup,stopGuildWarUpdates})',ctx);
+  ctx.editFormationSlots=vm.runInNewContext(fs.readFileSync('frontend/js/shared/ui.js','utf8')+';editFormationSlots',{document:ctx.document,window:ctx.window});
+  const api=vm.runInContext(fs.readFileSync('frontend/js/features/activities/guildwar.js','utf8')+';({guildWarUI,guildWarClick,guildWarChange,guildWarLegal,resetGuildWarDraft,paintGuildWar,renderGuildWar,guildWarTick,guildWarEditable,playGuildWarReplay,cancelGuildWarReplay,guildWarReplayStatsMarkup,stopGuildWarUpdates})',ctx);
   api.guildWarUI.view=view;api.guildWarUI.epoch=1;api.resetGuildWarDraft(view);api.paintGuildWar();return {api,view,save,calls,reads,plays,timers,delays,alerts,modals,store,document:dom.window.document};
 }
 
@@ -74,55 +75,26 @@ test('war report opens in its reference dialog and replay releases the modal',as
   const report={match,bouts:[{...match,wave:1,pair:0,left_name:'甲',right_name:'乙'}]};
   f.store.api=async url=>url.includes('/replay')?{mode:'guildwar',report:{}}:report;
   await f.api.guildWarClick({target:f.document.querySelector('[data-gw-report]')});
+  assert.ok(f.document.querySelector('[data-gw-sequence]'));
   assert.equal(f.document.querySelector('#guildwar-report').open,true);assert.ok(f.document.querySelector('.war-wave .war-pair'));
   await f.api.guildWarClick({target:f.document.querySelector('[data-gw-replay]')});
   assert.equal(f.document.querySelector('#guildwar-report').open,false);assert.equal(f.plays.length,1);assert.equal(f.calls.length,0);
 });
-test('continuous replay starts at page one and carries only a server replay cursor',async t=>{
-  const f=fixture(t),match={edition:'2026-12-07',round:1,slot:0,status:'played'};
-  f.api.guildWarUI.report={match,bouts:[{wave:26,pair:0}]};
-  f.store.api=async url=>{f.reads.push(url);return url.includes('/report')?{bouts:[{wave:1,pair:0}]}:{mode:'guildwar',report:{},guildwar:{next:{wave:1,pair:1}}};};
-  await f.api.startGuildWarSequence();
-  assert.match(f.reads[0],/page=1$/);assert.match(f.reads[1],/wave=1&pair=0$/);
-  assert.equal(f.plays[0][2].automatic,true);assert.equal(f.calls.length,0);
-});
-
-test('automatic replay follows the saved cursor once, retries errors and stops at the final bout',async t=>{
+test('single guild replay passes the next cursor without automatically advancing',async t=>{
   const f=fixture(t),cursor={edition:'2026-12-07',round:1,slot:0,wave:1,pair:0};
-  const receipt={mode:'guildwar',report:{},guildwar:{next:{wave:2,pair:0}}};
-  f.store.api=async()=>receipt;await f.api.playGuildWarReplay(cursor,true);
-  const battle={activityBattle:receipt};assert.equal(f.api.finishGuildWarSequence(battle),true);
-  const count=f.timers.length;assert.equal(f.api.finishGuildWarSequence(battle),true);assert.equal(f.timers.length,count);
-  f.store.api=async url=>{f.reads.push(url);throw Error('offline');};await f.timers.at(-1)();
-  assert.match(f.modals.at(-1),/重试下一场/);assert.equal(f.plays.length,1);
-  f.store.api=async url=>{f.reads.push(url);return {mode:'guildwar',report:{},guildwar:{cards:[[],[]]}};};
-  await f.api.retryGuildWarSequence();assert.equal(f.plays.length,2);assert.match(f.reads.at(-1),/wave=2&pair=0$/);
-  assert.equal(f.api.finishGuildWarSequence({activityBattle:f.plays[1][0]}),false);assert.equal(f.calls.length,0);
-});
-
-test('stop during a queued continuation prevents all subsequent reads',async t=>{
-  const f=fixture(t);const receipt={mode:'guildwar',report:{},guildwar:{next:{wave:2,pair:0}}};
-  f.store.api=async url=>{f.reads.push(url);return receipt;};
-  await f.api.playGuildWarReplay({edition:'2026-12-07',round:1,slot:0,wave:1,pair:0},true);
-  f.api.finishGuildWarSequence({activityBattle:receipt});const resume=f.timers.at(-1);
-  f.api.cancelGuildWarReplay();await resume();assert.equal(f.reads.length,1);assert.equal(f.plays.length,1);
-});
-
-test('repeated continuation retries share one request and start the saved bout once',async t=>{
-  const f=fixture(t),receipt={mode:'guildwar',report:{},guildwar:{next:{wave:2,pair:0}}};
-  f.store.api=async()=>receipt;
-  await f.api.playGuildWarReplay({edition:'2026-12-07',round:1,slot:0,wave:1,pair:0},true);
-  f.api.finishGuildWarSequence({activityBattle:receipt});
-  let resolve,reads=0;f.store.api=()=>{reads++;return new Promise(r=>resolve=r);};
-  const retries=Array.from({length:10},()=>f.api.retryGuildWarSequence());
-  assert.equal(reads,1);resolve({mode:'guildwar',report:{},guildwar:{cards:[[],[]]}});await Promise.all(retries);
-  assert.equal(f.plays.length,2);assert.equal(f.calls.length,0);
+  const stats={cards:[[],[]]};
+  f.store.api=async url=>{f.reads.push(url);return {mode:'guildwar',report:{stats},guildwar:{next:{wave:2,pair:0}}};};
+  await f.api.playGuildWarReplay(cursor);
+  assert.equal(f.reads.length,1);
+  assert.equal(f.plays[0][0].report.stats,stats);
+  assert.equal(f.document.querySelector('[data-gw-sequence]'),null);
+  assert.equal(f.calls.length,0);
 });
 
 test('a replay error after leaving the battle cannot open an interruption dialog',async t=>{
   const f=fixture(t);f.document.body.dataset.page='page-battle';let reject;
   f.store.api=()=>new Promise((_,r)=>reject=r);
-  const pending=f.api.playGuildWarReplay({edition:'2026-12-07',round:1,slot:0,wave:1,pair:0},true);
+  const pending=f.api.playGuildWarReplay({edition:'2026-12-07',round:1,slot:0,wave:1,pair:0});
   f.document.body.dataset.page='page-home';reject(Error('offline'));await pending;
   assert.equal(f.modals.length,0);assert.equal(f.alerts.length,0);
 });
@@ -131,7 +103,7 @@ test('leaving, switching accounts or cancelling suppress delayed replay results'
   const f=fixture(t),cursor={edition:'2026-12-07',round:1,slot:0,wave:1,pair:0};
   for(const change of [()=>f.api.cancelGuildWarReplay(),()=>f.store.sessionEpoch++,()=>f.document.body.dataset.page='page-home']){
     f.document.body.dataset.page='page-guildwar';let resolve;f.store.api=()=>new Promise(r=>resolve=r);
-    const pending=f.api.playGuildWarReplay(cursor,false);change();resolve({mode:'guildwar',report:{}});await pending;
+    const pending=f.api.playGuildWarReplay(cursor);change();resolve({mode:'guildwar',report:{}});await pending;
   }
   assert.equal(f.plays.length,0);
 });
@@ -139,7 +111,7 @@ test('leaving, switching accounts or cancelling suppress delayed replay results'
 test('opening a different report invalidates an earlier replay request',async t=>{
   const f=fixture(t);f.view.edition={id:'2026-12-07'};let resolve;
   f.store.api=()=>new Promise(r=>resolve=r);
-  const pending=f.api.playGuildWarReplay({edition:'2026-12-07',round:1,slot:0,wave:1,pair:0},false);
+  const pending=f.api.playGuildWarReplay({edition:'2026-12-07',round:1,slot:0,wave:1,pair:0});
   f.store.api=async()=>({match:{edition:'2026-12-07',round:2,slot:0},bouts:[]});
   const b=f.document.createElement('button');b.dataset.gwReport='2,0';await f.api.guildWarClick({target:b});
   resolve({mode:'guildwar',report:{}});await pending;assert.equal(f.plays.length,0);
@@ -202,7 +174,7 @@ test('server-side guild filtering resets match page and edition changes reset li
 test('report statistics show actual surviving health and its own paginated bouts',async t=>{
   const f=fixture(t);f.view.edition={id:'2026-12-07'};const match={edition:'2026-12-07',round:1,slot:0,left_name:'A',right_name:'B'};
   f.api.guildWarUI.report={match,bouts:[{...match,wave:2,pair:0,left_name:'甲',right_name:'乙',left_out:'',right_out:'超时淘汰',end_health:[[{girl_id:'c01',hp:20,max_hp:100}],[{girl_id:'c02',hp:10,max_hp:100}]]}],page:{number:1,size:25,total:40,more:true},stats:[{members:2,active:1,fallen:0,eliminated:1,hp:30,max_hp:200,damage:500,roster:[{name:'<img src=x>',out:'超时淘汰',squad:['c01'],health:[{girl_id:'c01',hp:20,max_hp:100}]}]}]};f.api.paintGuildWar();
-  assert.match(f.document.body.textContent,/20\/100/);assert.match(f.document.body.textContent,/有效伤害 500/);assert.equal(f.document.querySelector('#guildwar-report img'),null);
+  assert.match(f.document.body.textContent,/20%/);assert.match(f.document.body.textContent,/有效伤害 500/);assert.equal(f.document.querySelector('#guildwar-report img'),null);
   f.store.api=async url=>{f.reads.push(url);return {...f.api.guildWarUI.report,page:{number:2,size:25,total:40,more:false}};};await f.api.guildWarClick({target:f.document.querySelector('[data-gw-page="report"][data-gw-number="2"]')});assert.equal(f.reads[0],'/war/report?edition=2026-12-07&round=1&slot=0&page=2');assert.equal(f.calls.length,0);
 });
 test('slow guild war reads coalesce refreshes and use only the latest queued filter',async t=>{

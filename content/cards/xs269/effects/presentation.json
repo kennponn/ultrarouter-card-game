@@ -1,0 +1,174 @@
+{
+  "type": "frost-card-effects",
+  "version": 1,
+  "cardId": "xs269",
+  "skills": {
+    "normal": {
+      "style": "impact",
+      "colors": [
+        "#b39bdc",
+        "#fff4db"
+      ],
+      "label": "曹借面·普攻",
+      "subtitle": "",
+      "layers": [
+        {
+          "phase": "hit",
+          "shape": "flare",
+          "anchor": "targets",
+          "color": "#b39bdc",
+          "radius": 0.6,
+          "life": 0.5,
+          "delay": 0,
+          "offsetX": 0,
+          "offsetY": 0,
+          "angle": 0,
+          "squash": 1,
+          "x": 0.5,
+          "y": 0.5,
+          "branches": 7
+        }
+      ],
+      "tuning": {
+        "chargeMs": 180,
+        "travelMs": 180,
+        "recoveryMs": 90,
+        "scale": 1,
+        "particleScale": 1,
+        "lunge": 1,
+        "shake": 0.35,
+        "flash": 0.85,
+        "cutin": false
+      }
+    },
+    "skill": {
+      "style": "impact",
+      "colors": [
+        "#A87AE0",
+        "#FFE8C2"
+      ],
+      "label": "借一个影",
+      "subtitle": "紫绸挑起空心镜框，在己方侧翼挂住一枚灯芯",
+      "layers": [
+        {
+          "phase": "charge",
+          "shape": "seal",
+          "anchor": "caster",
+          "color": "#b39bdc",
+          "radius": 0.6,
+          "life": 0.5,
+          "delay": 0,
+          "offsetX": 0,
+          "offsetY": 0,
+          "angle": 0,
+          "squash": 0.45,
+          "x": 0.5,
+          "y": 0.5,
+          "branches": 7
+        },
+        {
+          "phase": "hit",
+          "shape": "ring",
+          "anchor": "targets",
+          "color": "#b39bdc",
+          "radius": 0.6,
+          "life": 0.5,
+          "delay": 0,
+          "offsetX": 0,
+          "offsetY": 0,
+          "angle": 0,
+          "squash": 1,
+          "x": 0.5,
+          "y": 0.5,
+          "branches": 7
+        }
+      ],
+      "tuning": {
+        "chargeMs": 810,
+        "travelMs": 590,
+        "recoveryMs": 1220,
+        "scale": 1,
+        "particleScale": 0.7,
+        "lunge": 1,
+        "shake": 0.08,
+        "flash": 0.1,
+        "cutin": false
+      }
+    },
+    "xs269-skill-2": {
+      "style": "impact",
+      "colors": [
+        "#A87AE0",
+        "#FFE8C2"
+      ],
+      "label": "拆面撤灯",
+      "subtitle": "镜缘解体为暖色灯萤，烟幕向友方回收",
+      "layers": [
+        {
+          "phase": "charge",
+          "shape": "seal",
+          "anchor": "caster",
+          "color": "#b39bdc",
+          "radius": 0.6,
+          "life": 0.5,
+          "delay": 0,
+          "offsetX": 0,
+          "offsetY": 0,
+          "angle": 0,
+          "squash": 0.45,
+          "x": 0.5,
+          "y": 0.5,
+          "branches": 7
+        },
+        {
+          "phase": "hit",
+          "shape": "ring",
+          "anchor": "targets",
+          "color": "#b39bdc",
+          "radius": 0.6,
+          "life": 0.5,
+          "delay": 0,
+          "offsetX": 0,
+          "offsetY": 0,
+          "angle": 0,
+          "squash": 1,
+          "x": 0.5,
+          "y": 0.5,
+          "branches": 7
+        }
+      ],
+      "tuning": {
+        "chargeMs": 1220,
+        "travelMs": 1105,
+        "recoveryMs": 1800,
+        "scale": 1,
+        "particleScale": 0.95,
+        "lunge": 1,
+        "shake": 0.08,
+        "flash": 0.1,
+        "cutin": true
+      }
+    },
+    "xs269-skill-3": {
+      "style": "impact",
+      "colors": [
+        "#b39bdc",
+        "#fff4db"
+      ],
+      "label": "一面镜分两束光",
+      "subtitle": "",
+      "layers": [],
+      "tuning": {
+        "chargeMs": 450,
+        "travelMs": 270,
+        "recoveryMs": 180,
+        "scale": 1,
+        "particleScale": 1,
+        "lunge": 1,
+        "shake": 0.65,
+        "flash": 0.85,
+        "cutin": false
+      }
+    }
+  }
+}

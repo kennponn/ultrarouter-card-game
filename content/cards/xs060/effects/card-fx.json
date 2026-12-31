@@ -1,52 +1,582 @@
 {
   "cardId": "xs060",
   "batch": 7,
+  "reconstructionBatch": "xs-fx-batch04",
   "entries": [
+    {
+      "name": "唐止绯",
+      "skillKey": "normal",
+      "skillName": "唐止绯·普攻",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "action",
+      "slug": "xs060-normal-default-xs04",
+      "palette": {
+        "primary": "#ff5024",
+        "accent": "#ffdc86",
+        "tone": "#420e1e",
+        "vignette": "#420e1e"
+      },
+      "baseDuration": 735,
+      "hitTimes": [
+        390
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "layer": "both",
+      "blend": "normal",
+      "sizeFactor": 0.7,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.43
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 148
+        },
+        {
+          "id": "hit-01",
+          "at": 390
+        },
+        {
+          "id": "recover-start",
+          "at": 480
+        },
+        {
+          "id": "recover-end",
+          "at": 735
+        }
+      ],
+      "reconstructionBatch": "xs-fx-batch04",
+      "sourceFrames": [
+        "assets/fx/custom/xs04-plate.png",
+        "assets/fx/custom/xs04-figures-v2.png"
+      ],
+      "flight": {
+        "motif": "cinderShears",
+        "colors": [
+          "#ff5024",
+          "#ffdc86"
+        ],
+        "hitMode": "simultaneous",
+        "releaseMs": 148,
+        "recoverMs": 480,
+        "support": false,
+        "subtitle": "胸口收剪，逆腕切出窄焰，余丝从刃后回卷。",
+        "targetMode": "single",
+        "row": null,
+        "tuning": {
+          "chargeMs": 148,
+          "travelMs": 332,
+          "recoveryMs": 255,
+          "scale": 1,
+          "shake": 0,
+          "flash": 0,
+          "cutin": false,
+          "particleScale": 0.72
+        }
+      },
+      "action": {
+        "cardId": "xs060",
+        "style": "cinderShears",
+        "route": "snip",
+        "normal": true,
+        "ultimate": false,
+        "releaseMs": 148,
+        "hitTimes": [
+          390
+        ],
+        "recoveryMs": 345,
+        "mode": "simultaneous",
+        "uniqueTargets": false,
+        "sky": false,
+        "force": 0.65,
+        "stride": 0.09,
+        "lift": 0.022,
+        "approach": "cast",
+        "ink": "#420e1e",
+        "sound": "steel",
+        "impactShake": false,
+        "motion": {
+          "ink": "#420e1e",
+          "contact": 0.48
+        },
+        "direction": "胸口收剪，逆腕切出窄焰，余丝从刃后回卷。",
+        "materialFile": "assets/fx/custom/xs04-atlas.webp",
+        "anchors": [
+          [
+            0.30198,
+            0.98271
+          ],
+          [
+            0.98271,
+            0.67319
+          ],
+          [
+            0.49021,
+            0.56775
+          ],
+          [
+            0.30449,
+            0.55872
+          ],
+          [
+            0.9109,
+            0.36325
+          ],
+          [
+            0.5,
+            0.5
+          ]
+        ],
+        "cells": [
+          [
+            4,
+            4,
+            101,
+            376
+          ],
+          [
+            388,
+            4,
+            376,
+            332
+          ],
+          [
+            4,
+            388,
+            376,
+            249
+          ],
+          [
+            388,
+            388,
+            356,
+            376
+          ],
+          [
+            4,
+            772,
+            376,
+            117
+          ],
+          [
+            388,
+            772,
+            376,
+            113
+          ]
+        ],
+        "edges": [
+          [
+            0.30198,
+            0.98271,
+            0.94554,
+            0.22739
+          ],
+          [
+            0.26729,
+            0.98343,
+            0.98271,
+            0.67319
+          ],
+          [
+            0.84043,
+            0.96185,
+            0.97207,
+            0.90964
+          ],
+          [
+            0.48596,
+            0.98537,
+            0.98174,
+            0.69814
+          ],
+          [
+            0.71144,
+            0.83333,
+            0.9109,
+            0.36325
+          ],
+          [
+            0.38564,
+            0.82743,
+            0.9109,
+            0.38496
+          ]
+        ],
+        "poses": {
+          "windup": {
+            "width": 0.44898,
+            "height": 0.973498,
+            "left": -0.221445,
+            "sole": [
+              -0.187569,
+              -0.011793
+            ],
+            "grip": [
+              0.048724,
+              -0.776711
+            ],
+            "tip": [
+              0.114494,
+              -0.818129
+            ],
+            "file": "assets/fx/custom/xs04-windup.webp"
+          },
+          "strike": {
+            "width": 0.529842,
+            "height": 0.986602,
+            "left": -0.229141,
+            "sole": [
+              -0.187576,
+              -0.013094
+            ],
+            "grip": [
+              0.208283,
+              -0.899817
+            ],
+            "tip": [
+              0.287454,
+              -0.968027
+            ],
+            "file": "assets/fx/custom/xs04-strike.webp"
+          },
+          "follow": {
+            "width": 0.576658,
+            "height": 0.894108,
+            "left": -0.236791,
+            "sole": [
+              -0.187582,
+              -0.011908
+            ],
+            "grip": [
+              0.241173,
+              -0.484502
+            ],
+            "tip": [
+              0.305722,
+              -0.39803
+            ],
+            "file": "assets/fx/custom/xs04-follow.webp"
+          }
+        },
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 148
+          },
+          {
+            "id": "hit-01",
+            "at": 390
+          },
+          {
+            "id": "recover-start",
+            "at": 480
+          },
+          {
+            "id": "recover-end",
+            "at": 735
+          }
+        ]
+      }
+    },
     {
       "name": "唐止绯",
       "skillKey": "skill",
       "skillName": "平剪明焰",
       "variant": "default",
       "defaultVariant": true,
-      "mode": "sheet",
-      "slug": "xs060-skill-default",
-      "file": "assets/fx/sequence-v2/skill-batch07.png",
-      "columns": 6,
-      "rows": 4,
-      "frames": 24,
-      "mood": "fury",
-      "subPalette": "r5_fire_shears_flame",
+      "mode": "action",
+      "slug": "xs060-skill-default-xs04",
       "palette": {
-        "primary": "#FF5747",
-        "accent": "#FFE5AD",
-        "tone": "#2E1415",
-        "vignette": "#70211F"
+        "primary": "#ff5024",
+        "accent": "#ffdc86",
+        "tone": "#420e1e",
+        "vignette": "#420e1e"
       },
-      "env": {
-        "theme": "magnet_forge",
-        "tone": "#2E1415",
-        "vignette": "#70211F",
-        "rim": "#FF8A7D",
-        "accent": "#FFE5AD",
-        "intensity": 0.85,
-        "motes": 24,
-        "groundPool": true,
-        "shatterOnUlt": false,
-        "hitStopOnUlt": false
-      },
-      "baseDuration": 2400,
+      "baseDuration": 1203,
       "hitTimes": [
-        1200
+        672
       ],
       "playbackRate": 1,
       "scope": "targets",
-      "sizeFactor": 0.72,
       "layer": "both",
       "blend": "normal",
+      "sizeFactor": 0.7,
       "anchor": {
         "x": 0.5,
-        "y": 0.72
-      }
+        "y": 0.43
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 260
+        },
+        {
+          "id": "hit-01",
+          "at": 672
+        },
+        {
+          "id": "recover-start",
+          "at": 762
+        },
+        {
+          "id": "recover-end",
+          "at": 1203
+        }
+      ],
+      "reconstructionBatch": "xs-fx-batch04",
+      "sourceFrames": [
+        "assets/fx/custom/xs04-plate.png",
+        "assets/fx/custom/xs04-figures-v2.png"
+      ],
+      "flight": {
+        "motif": "cinderShears",
+        "colors": [
+          "#ff5024",
+          "#ffdc86"
+        ],
+        "hitMode": "simultaneous",
+        "releaseMs": 260,
+        "recoverMs": 762,
+        "support": false,
+        "subtitle": "前膝拧紧，上下两道焰弧沿同列横切，在两处剪口卷出熔丝。",
+        "targetMode": "column",
+        "row": null,
+        "tuning": {
+          "chargeMs": 260,
+          "travelMs": 502,
+          "recoveryMs": 441,
+          "scale": 1,
+          "shake": 0,
+          "flash": 0,
+          "cutin": false,
+          "particleScale": 0.72
+        }
+      },
+      "action": {
+        "cardId": "xs060",
+        "style": "cinderShears",
+        "route": "crosscut",
+        "normal": false,
+        "ultimate": false,
+        "releaseMs": 260,
+        "hitTimes": [
+          672
+        ],
+        "recoveryMs": 531,
+        "mode": "simultaneous",
+        "uniqueTargets": false,
+        "sky": false,
+        "force": 0.87,
+        "stride": 0.09,
+        "lift": 0.022,
+        "approach": "cast",
+        "ink": "#420e1e",
+        "sound": "steel",
+        "impactShake": false,
+        "motion": {
+          "ink": "#420e1e",
+          "contact": 0.43
+        },
+        "direction": "前膝拧紧，上下两道焰弧沿同列横切，在两处剪口卷出熔丝。",
+        "materialFile": "assets/fx/custom/xs04-atlas.webp",
+        "anchors": [
+          [
+            0.30198,
+            0.98271
+          ],
+          [
+            0.98271,
+            0.67319
+          ],
+          [
+            0.49021,
+            0.56775
+          ],
+          [
+            0.30449,
+            0.55872
+          ],
+          [
+            0.9109,
+            0.36325
+          ],
+          [
+            0.5,
+            0.5
+          ]
+        ],
+        "cells": [
+          [
+            4,
+            4,
+            101,
+            376
+          ],
+          [
+            388,
+            4,
+            376,
+            332
+          ],
+          [
+            4,
+            388,
+            376,
+            249
+          ],
+          [
+            388,
+            388,
+            356,
+            376
+          ],
+          [
+            4,
+            772,
+            376,
+            117
+          ],
+          [
+            388,
+            772,
+            376,
+            113
+          ]
+        ],
+        "edges": [
+          [
+            0.30198,
+            0.98271,
+            0.94554,
+            0.22739
+          ],
+          [
+            0.26729,
+            0.98343,
+            0.98271,
+            0.67319
+          ],
+          [
+            0.84043,
+            0.96185,
+            0.97207,
+            0.90964
+          ],
+          [
+            0.48596,
+            0.98537,
+            0.98174,
+            0.69814
+          ],
+          [
+            0.71144,
+            0.83333,
+            0.9109,
+            0.36325
+          ],
+          [
+            0.38564,
+            0.82743,
+            0.9109,
+            0.38496
+          ]
+        ],
+        "poses": {
+          "windup": {
+            "width": 0.44898,
+            "height": 0.973498,
+            "left": -0.221445,
+            "sole": [
+              -0.187569,
+              -0.011793
+            ],
+            "grip": [
+              0.048724,
+              -0.776711
+            ],
+            "tip": [
+              0.114494,
+              -0.818129
+            ],
+            "file": "assets/fx/custom/xs04-windup.webp"
+          },
+          "strike": {
+            "width": 0.529842,
+            "height": 0.986602,
+            "left": -0.229141,
+            "sole": [
+              -0.187576,
+              -0.013094
+            ],
+            "grip": [
+              0.208283,
+              -0.899817
+            ],
+            "tip": [
+              0.287454,
+              -0.968027
+            ],
+            "file": "assets/fx/custom/xs04-strike.webp"
+          },
+          "follow": {
+            "width": 0.576658,
+            "height": 0.894108,
+            "left": -0.236791,
+            "sole": [
+              -0.187582,
+              -0.011908
+            ],
+            "grip": [
+              0.241173,
+              -0.484502
+            ],
+            "tip": [
+              0.305722,
+              -0.39803
+            ],
+            "file": "assets/fx/custom/xs04-follow.webp"
+          }
+        },
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 260
+          },
+          {
+            "id": "hit-01",
+            "at": 672
+          },
+          {
+            "id": "recover-start",
+            "at": 762
+          },
+          {
+            "id": "recover-end",
+            "at": 1203
+          }
+        ]
+      },
+      "legacyFile": "assets/fx/sequence-v2/skill-batch07.png"
     },
     {
       "name": "唐止绯",
@@ -54,45 +584,287 @@
       "skillName": "烈处落剪",
       "variant": "default",
       "defaultVariant": true,
-      "mode": "sheet",
-      "slug": "xs060-ult-default",
-      "file": "assets/fx/sequence-v2/xs060-skill-2-batch07.png",
-      "columns": 8,
-      "rows": 8,
-      "frames": 64,
-      "mood": "rage",
-      "subPalette": "r5_fire_shears_flame",
+      "mode": "action",
+      "slug": "xs060-ultimate-default-xs04",
       "palette": {
-        "primary": "#FF5747",
-        "accent": "#FFE5AD",
-        "tone": "#2E1415",
-        "vignette": "#70211F"
+        "primary": "#ff5024",
+        "accent": "#ffdc86",
+        "tone": "#420e1e",
+        "vignette": "#420e1e"
       },
-      "env": {
-        "theme": "magnet_forge",
-        "tone": "#2E1415",
-        "vignette": "#70211F",
-        "rim": "#FF8A7D",
-        "accent": "#FFE5AD",
-        "intensity": 1.12,
-        "motes": 38,
-        "groundPool": true,
-        "shatterOnUlt": true,
-        "hitStopOnUlt": true
-      },
-      "baseDuration": 3480,
+      "baseDuration": 1665,
       "hitTimes": [
-        1760
+        942
       ],
       "playbackRate": 1,
-      "scope": "shared",
-      "sizeFactor": 0.58,
+      "scope": "targets",
       "layer": "both",
       "blend": "normal",
+      "sizeFactor": 0.7,
       "anchor": {
         "x": 0.5,
-        "y": 0.72
-      }
+        "y": 0.43
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 383
+        },
+        {
+          "id": "hit-01",
+          "at": 942
+        },
+        {
+          "id": "recover-start",
+          "at": 1032
+        },
+        {
+          "id": "recover-end",
+          "at": 1665
+        }
+      ],
+      "reconstructionBatch": "xs-fx-batch04",
+      "sourceFrames": [
+        "assets/fx/custom/xs04-plate.png",
+        "assets/fx/custom/xs04-figures-v2.png"
+      ],
+      "flight": {
+        "motif": "cinderShears",
+        "colors": [
+          "#ff5024",
+          "#ffdc86"
+        ],
+        "hitMode": "simultaneous",
+        "releaseMs": 383,
+        "recoverMs": 1032,
+        "support": false,
+        "subtitle": "扬剪开刃，两片赤钢从屏外分开落下，刃尖同拍夹合。残刃压入熔缝后金丝回弹。",
+        "targetMode": "column",
+        "row": null,
+        "tuning": {
+          "chargeMs": 383,
+          "travelMs": 649,
+          "recoveryMs": 633,
+          "scale": 1,
+          "shake": 0,
+          "flash": 0,
+          "cutin": false,
+          "particleScale": 0.72
+        }
+      },
+      "action": {
+        "cardId": "xs060",
+        "style": "cinderShears",
+        "route": "shears",
+        "normal": false,
+        "ultimate": true,
+        "releaseMs": 383,
+        "hitTimes": [
+          942
+        ],
+        "recoveryMs": 723,
+        "mode": "simultaneous",
+        "uniqueTargets": false,
+        "sky": true,
+        "force": 1.09,
+        "stride": 0.09,
+        "lift": 0.022,
+        "approach": "cast",
+        "ink": "#420e1e",
+        "sound": "steel",
+        "impactShake": true,
+        "motion": {
+          "ink": "#420e1e",
+          "contact": 0.43
+        },
+        "direction": "扬剪开刃，两片赤钢从屏外分开落下，刃尖同拍夹合。残刃压入熔缝后金丝回弹。",
+        "materialFile": "assets/fx/custom/xs04-atlas.webp",
+        "anchors": [
+          [
+            0.30198,
+            0.98271
+          ],
+          [
+            0.98271,
+            0.67319
+          ],
+          [
+            0.49021,
+            0.56775
+          ],
+          [
+            0.30449,
+            0.55872
+          ],
+          [
+            0.9109,
+            0.36325
+          ],
+          [
+            0.5,
+            0.5
+          ]
+        ],
+        "cells": [
+          [
+            4,
+            4,
+            101,
+            376
+          ],
+          [
+            388,
+            4,
+            376,
+            332
+          ],
+          [
+            4,
+            388,
+            376,
+            249
+          ],
+          [
+            388,
+            388,
+            356,
+            376
+          ],
+          [
+            4,
+            772,
+            376,
+            117
+          ],
+          [
+            388,
+            772,
+            376,
+            113
+          ]
+        ],
+        "edges": [
+          [
+            0.30198,
+            0.98271,
+            0.94554,
+            0.22739
+          ],
+          [
+            0.26729,
+            0.98343,
+            0.98271,
+            0.67319
+          ],
+          [
+            0.84043,
+            0.96185,
+            0.97207,
+            0.90964
+          ],
+          [
+            0.48596,
+            0.98537,
+            0.98174,
+            0.69814
+          ],
+          [
+            0.71144,
+            0.83333,
+            0.9109,
+            0.36325
+          ],
+          [
+            0.38564,
+            0.82743,
+            0.9109,
+            0.38496
+          ]
+        ],
+        "poses": {
+          "windup": {
+            "width": 0.44898,
+            "height": 0.973498,
+            "left": -0.221445,
+            "sole": [
+              -0.187569,
+              -0.011793
+            ],
+            "grip": [
+              0.048724,
+              -0.776711
+            ],
+            "tip": [
+              0.114494,
+              -0.818129
+            ],
+            "file": "assets/fx/custom/xs04-windup.webp"
+          },
+          "strike": {
+            "width": 0.529842,
+            "height": 0.986602,
+            "left": -0.229141,
+            "sole": [
+              -0.187576,
+              -0.013094
+            ],
+            "grip": [
+              0.208283,
+              -0.899817
+            ],
+            "tip": [
+              0.287454,
+              -0.968027
+            ],
+            "file": "assets/fx/custom/xs04-strike.webp"
+          },
+          "follow": {
+            "width": 0.576658,
+            "height": 0.894108,
+            "left": -0.236791,
+            "sole": [
+              -0.187582,
+              -0.011908
+            ],
+            "grip": [
+              0.241173,
+              -0.484502
+            ],
+            "tip": [
+              0.305722,
+              -0.39803
+            ],
+            "file": "assets/fx/custom/xs04-follow.webp"
+          }
+        },
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 383
+          },
+          {
+            "id": "hit-01",
+            "at": 942
+          },
+          {
+            "id": "recover-start",
+            "at": 1032
+          },
+          {
+            "id": "recover-end",
+            "at": 1665
+          }
+        ]
+      },
+      "legacyFile": "assets/fx/sequence-v2/xs060-skill-2-batch07.png"
     }
   ]
 }

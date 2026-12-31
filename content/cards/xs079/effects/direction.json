@@ -16,7 +16,32 @@
     "vignette": "#1F5C39",
     "envTheme": "astral_jade"
   },
-  "skills": {
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png",
+    "assets/fx/custom/xs03-materials.webp",
+    "assets/battle/windup.webp",
+    "assets/battle/strike.webp",
+    "assets/battle/follow.webp"
+  ],
+  "status": "review",
+  "reconstructionBatch": "xs-fx-batch03",
+  "gesture": "压胯引槊，前脚跨入，第二拍屈肘反钩，衣摆随撤步转向",
+  "materials": "木槊、根钩、棘蔓、铜叶",
+  "materialFile": "assets/fx/custom/xs03-materials.webp",
+  "atlas": "effects/xs03-atlas.json",
+  "environment": "#1b291b",
+  "exclusions": [
+    "圆球投掷、统一白闪、几何替图",
+    "描绘未发生的状态或伤害",
+    "遮挡名字、血条和跳字"
+  ],
+  "sourceFrames": [
+    "assets/fx/custom/xs03-plate.png",
+    "assets/fx/custom/xs03-figures.png"
+  ],
+  "previousSkills": {
     "skill": {
       "skillKey": "skill",
       "skillName": "交锋",
@@ -44,10 +69,507 @@
       "scope": "shared"
     }
   },
-  "assets": [
-    "assets/fx/custom/cast-seal.png",
-    "assets/fx/custom/skill-impact.png",
-    "assets/fx/custom/ult-impact.png"
-  ],
-  "status": "in_progress"
+  "skills": {
+    "normal": {
+      "skillKey": "normal",
+      "skillName": "萧镞枝·普攻",
+      "skillText": "造成 100% 物攻 物理伤害，获得 35 怒气。",
+      "declaredTarget": "常规单体",
+      "previewTarget": "enemy",
+      "events": "同 UID 同拍合并光效，保留每条结算。状态由公共池按快照维护",
+      "visualDirection": "进步短刺，槊锋擦过，飞叶反旋",
+      "actionTrack": {
+        "cardId": "xs079",
+        "style": "thorn",
+        "route": "stab",
+        "normal": true,
+        "ultimate": false,
+        "releaseMs": 172,
+        "hitTimes": [
+          412
+        ],
+        "recoveryMs": 387,
+        "stride": 0.052,
+        "lift": 0.04,
+        "force": 0.42,
+        "mode": "simultaneous",
+        "direction": "进步短刺，槊锋擦过，飞叶反旋",
+        "materialFile": "assets/fx/custom/xs03-materials.webp",
+        "ink": "#1b291b",
+        "poses": {
+          "windup": {
+            "file": "assets/battle/windup.webp",
+            "height": 0.95544,
+            "width": 0.69091,
+            "left": -0.37178,
+            "tip": [
+              0.26618,
+              -0.36072
+            ]
+          },
+          "strike": {
+            "file": "assets/battle/strike.webp",
+            "height": 0.95157,
+            "width": 1.19321,
+            "left": -0.41109,
+            "tip": [
+              0.7559,
+              -0.66973
+            ]
+          },
+          "follow": {
+            "file": "assets/battle/follow.webp",
+            "height": 0.96445,
+            "width": 0.62489,
+            "left": -0.32335,
+            "tip": [
+              0.27233,
+              -0.37095
+            ]
+          }
+        },
+        "cells": [
+          [
+            7,
+            7,
+            370,
+            157
+          ],
+          [
+            391,
+            7,
+            356,
+            370
+          ],
+          [
+            7,
+            391,
+            370,
+            168
+          ],
+          [
+            391,
+            391,
+            370,
+            309
+          ]
+        ],
+        "edges": [
+          [
+            0.1324,
+            0.9745,
+            0.9892,
+            0.4013
+          ],
+          [
+            0.6756,
+            0.9892,
+            0.9888,
+            0.3986
+          ],
+          [
+            0.5027,
+            0.9762,
+            0.9892,
+            0.244
+          ],
+          [
+            0.027,
+            0.9838,
+            0.9865,
+            0.0194
+          ]
+        ],
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 172
+          },
+          {
+            "id": "hit-01",
+            "at": 412
+          },
+          {
+            "id": "recover-start",
+            "at": 502
+          },
+          {
+            "id": "recover-end",
+            "at": 799
+          }
+        ]
+      },
+      "durationMs": 799,
+      "hitTimes": [
+        412
+      ],
+      "flight": {
+        "motif": "thorn",
+        "colors": [
+          "#ddaa3d",
+          "#d9ff97"
+        ],
+        "hitMode": "simultaneous",
+        "releaseMs": 172,
+        "recoverMs": 502,
+        "targetMode": "enemy",
+        "row": null,
+        "diagonal": false,
+        "support": false,
+        "subtitle": "进步短刺，槊锋擦过，飞叶反旋",
+        "tuning": {
+          "chargeMs": 172,
+          "travelMs": 330,
+          "recoveryMs": 297,
+          "scale": 1,
+          "shake": 0,
+          "flash": 0.12,
+          "cutin": false,
+          "particleScale": 0.78
+        }
+      }
+    },
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "交锋",
+      "skillText": "先驱散主目标 1 个可驱散的再生增益，再对本列各 2 段 130% 物攻；第一段破甲 2 回合。\n【破甲数值】物防与特防降低20%，持续2次目标行动；同名只刷新时间，不叠加比例。 【逆衡重构】无视星墙嘲讽！敌方单核越极限终伤越高（最高+75%），直接窃取敌盾45%并破嘲斩核！",
+      "declaredTarget": "敌方一列",
+      "previewTarget": "column",
+      "events": "按实中 UID 单独数段，拦截拍占位但不显示成功接触",
+      "visualDirection": "首拍金槊贯列，第二拍收肘牵出逆向倒钩，残叶沿槊路折回",
+      "actionTrack": {
+        "cardId": "xs079",
+        "style": "thorn",
+        "route": "riposte",
+        "normal": false,
+        "ultimate": false,
+        "releaseMs": 239,
+        "hitTimes": [
+          514,
+          738
+        ],
+        "recoveryMs": 457,
+        "stride": 0.098,
+        "lift": 0.072,
+        "force": 0.74,
+        "mode": "perTarget",
+        "direction": "首拍金槊贯列，第二拍收肘牵出逆向倒钩，残叶沿槊路折回",
+        "materialFile": "assets/fx/custom/xs03-materials.webp",
+        "ink": "#1b291b",
+        "poses": {
+          "windup": {
+            "file": "assets/battle/windup.webp",
+            "height": 0.95544,
+            "width": 0.69091,
+            "left": -0.37178,
+            "tip": [
+              0.26618,
+              -0.36072
+            ]
+          },
+          "strike": {
+            "file": "assets/battle/strike.webp",
+            "height": 0.95157,
+            "width": 1.19321,
+            "left": -0.41109,
+            "tip": [
+              0.7559,
+              -0.66973
+            ]
+          },
+          "follow": {
+            "file": "assets/battle/follow.webp",
+            "height": 0.96445,
+            "width": 0.62489,
+            "left": -0.32335,
+            "tip": [
+              0.27233,
+              -0.37095
+            ]
+          }
+        },
+        "cells": [
+          [
+            7,
+            7,
+            370,
+            157
+          ],
+          [
+            391,
+            7,
+            356,
+            370
+          ],
+          [
+            7,
+            391,
+            370,
+            168
+          ],
+          [
+            391,
+            391,
+            370,
+            309
+          ]
+        ],
+        "edges": [
+          [
+            0.1324,
+            0.9745,
+            0.9892,
+            0.4013
+          ],
+          [
+            0.6756,
+            0.9892,
+            0.9888,
+            0.3986
+          ],
+          [
+            0.5027,
+            0.9762,
+            0.9892,
+            0.244
+          ],
+          [
+            0.027,
+            0.9838,
+            0.9865,
+            0.0194
+          ]
+        ],
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 239
+          },
+          {
+            "id": "hit-01",
+            "at": 514
+          },
+          {
+            "id": "hit-02",
+            "at": 738
+          },
+          {
+            "id": "recover-start",
+            "at": 828
+          },
+          {
+            "id": "recover-end",
+            "at": 1195
+          }
+        ]
+      },
+      "durationMs": 1195,
+      "hitTimes": [
+        514,
+        738
+      ],
+      "flight": {
+        "motif": "thorn",
+        "colors": [
+          "#ddaa3d",
+          "#d9ff97"
+        ],
+        "hitMode": "perTarget",
+        "releaseMs": 239,
+        "recoverMs": 828,
+        "targetMode": "column",
+        "row": null,
+        "diagonal": false,
+        "support": false,
+        "subtitle": "首拍金槊贯列，第二拍收肘牵出逆向倒钩，残叶沿槊路折回",
+        "tuning": {
+          "chargeMs": 239,
+          "travelMs": 589,
+          "recoveryMs": 367,
+          "scale": 1,
+          "shake": 0,
+          "flash": 0.12,
+          "cutin": false,
+          "particleScale": 0.78
+        }
+      }
+    },
+    "ultimate": {
+      "skillKey": "xs079-skill-2",
+      "skillName": "追根",
+      "skillText": "各 2 段 160% 物攻；第一段击破护盾时，第二段 +60%。 【逆衡重构】追根溯源窃盾65%并发动「逆衡斩首」穿盾真伤直劈敌方最高攻，残血直接无视免死处决！",
+      "declaredTarget": "敌方一列",
+      "previewTarget": "column",
+      "events": "按实中 UID 单独数段，拦截拍占位但不显示成功接触",
+      "visualDirection": "棘蔓贴地追入，首拍贯穿，第二拍根钩从背面向上翻扣",
+      "actionTrack": {
+        "cardId": "xs079",
+        "style": "thorn",
+        "route": "root",
+        "normal": false,
+        "ultimate": true,
+        "releaseMs": 318,
+        "hitTimes": [
+          661,
+          944
+        ],
+        "recoveryMs": 589,
+        "stride": 0.14,
+        "lift": 0.095,
+        "force": 1.03,
+        "mode": "perTarget",
+        "direction": "棘蔓贴地追入，首拍贯穿，第二拍根钩从背面向上翻扣",
+        "materialFile": "assets/fx/custom/xs03-materials.webp",
+        "ink": "#1b291b",
+        "poses": {
+          "windup": {
+            "file": "assets/battle/windup.webp",
+            "height": 0.95544,
+            "width": 0.69091,
+            "left": -0.37178,
+            "tip": [
+              0.26618,
+              -0.36072
+            ]
+          },
+          "strike": {
+            "file": "assets/battle/strike.webp",
+            "height": 0.95157,
+            "width": 1.19321,
+            "left": -0.41109,
+            "tip": [
+              0.7559,
+              -0.66973
+            ]
+          },
+          "follow": {
+            "file": "assets/battle/follow.webp",
+            "height": 0.96445,
+            "width": 0.62489,
+            "left": -0.32335,
+            "tip": [
+              0.27233,
+              -0.37095
+            ]
+          }
+        },
+        "cells": [
+          [
+            7,
+            7,
+            370,
+            157
+          ],
+          [
+            391,
+            7,
+            356,
+            370
+          ],
+          [
+            7,
+            391,
+            370,
+            168
+          ],
+          [
+            391,
+            391,
+            370,
+            309
+          ]
+        ],
+        "edges": [
+          [
+            0.1324,
+            0.9745,
+            0.9892,
+            0.4013
+          ],
+          [
+            0.6756,
+            0.9892,
+            0.9888,
+            0.3986
+          ],
+          [
+            0.5027,
+            0.9762,
+            0.9892,
+            0.244
+          ],
+          [
+            0.027,
+            0.9838,
+            0.9865,
+            0.0194
+          ]
+        ],
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 318
+          },
+          {
+            "id": "hit-01",
+            "at": 661
+          },
+          {
+            "id": "hit-02",
+            "at": 944
+          },
+          {
+            "id": "recover-start",
+            "at": 1034
+          },
+          {
+            "id": "recover-end",
+            "at": 1533
+          }
+        ]
+      },
+      "durationMs": 1533,
+      "hitTimes": [
+        661,
+        944
+      ],
+      "flight": {
+        "motif": "thorn",
+        "colors": [
+          "#ddaa3d",
+          "#d9ff97"
+        ],
+        "hitMode": "perTarget",
+        "releaseMs": 318,
+        "recoverMs": 1034,
+        "targetMode": "column",
+        "row": null,
+        "diagonal": false,
+        "support": false,
+        "subtitle": "棘蔓贴地追入，首拍贯穿，第二拍根钩从背面向上翻扣",
+        "tuning": {
+          "chargeMs": 318,
+          "travelMs": 716,
+          "recoveryMs": 499,
+          "scale": 1,
+          "shake": 0,
+          "flash": 0.12,
+          "cutin": false,
+          "particleScale": 0.78
+        }
+      }
+    }
+  }
 }

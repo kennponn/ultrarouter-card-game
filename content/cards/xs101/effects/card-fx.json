@@ -94,5 +94,167 @@
         "y": 0.72
       }
     }
-  ]
+  ],
+  "batch10": {
+    "mode": "fxReview=10",
+    "script": "fx/batch10-action.js",
+    "art": {
+      "cells": [
+        [
+          6,
+          6,
+          366,
+          372
+        ],
+        [
+          390,
+          6,
+          372,
+          183
+        ],
+        [
+          774,
+          6,
+          360,
+          372
+        ],
+        [
+          6,
+          390,
+          299,
+          372
+        ],
+        [
+          390,
+          390,
+          372,
+          284
+        ],
+        [
+          774,
+          390,
+          372,
+          270
+        ],
+        [
+          6,
+          774,
+          372,
+          358
+        ]
+      ],
+      "tip": [
+        0.993169,
+        0.784946
+      ],
+      "materialFile": "assets/fx/custom/xs10-atlas.webp",
+      "poses": {
+        "windup": {
+          "file": "assets/fx/custom/xs10-windup.webp",
+          "width": 0.595892,
+          "height": 1.04,
+          "left": -0.33235,
+          "tip": [
+            0.21632,
+            -0.333924
+          ],
+          "grip": [
+            0.16632,
+            -0.313924
+          ]
+        },
+        "strike": {
+          "file": "assets/fx/custom/xs10-strike.webp",
+          "width": 0.647611,
+          "height": 1.028757,
+          "left": -0.340805,
+          "tip": [
+            0.173011,
+            -0.341795
+          ],
+          "grip": [
+            0.123011,
+            -0.321795
+          ]
+        },
+        "follow": {
+          "file": "assets/fx/custom/xs10-follow.webp",
+          "width": 0.535178,
+          "height": 1.031005,
+          "left": -0.297136,
+          "tip": [
+            0.177328,
+            -0.326054
+          ],
+          "grip": [
+            0.127328,
+            -0.306054
+          ]
+        }
+      },
+      "idle": "assets/fx/custom/xs10-idle.webp"
+    },
+    "actions": [
+      {
+        "key": "normal",
+        "skillName": "房绡生·普攻",
+        "route": "wick",
+        "style": "xs101",
+        "direction": "指尖挑出短芯，端头滴下熔金。",
+        "releaseMs": 156,
+        "hitTimes": [
+          418
+        ],
+        "optionalFollow": false,
+        "baseDuration": 739,
+        "materialFile": "assets/fx/custom/xs10-atlas.webp",
+        "target": "enemy",
+        "diagonal": false,
+        "statusOnly": false,
+        "support": false,
+        "rule": "one p100",
+        "label": "常规单体"
+      },
+      {
+        "key": "skill",
+        "skillName": "起蜡墙",
+        "route": "paraffin",
+        "style": "xs101",
+        "direction": "热蜡自脚边向上累积，涨至胸前才转成瓷白硬壳。",
+        "releaseMs": 283,
+        "hitTimes": [
+          724
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1253,
+        "materialFile": "assets/fx/custom/xs10-atlas.webp",
+        "target": "team",
+        "diagonal": false,
+        "statusOnly": false,
+        "support": true,
+        "rule": "team shield115",
+        "label": "同列两名友方"
+      },
+      {
+        "key": "xs101-skill-2",
+        "skillName": "夹烛笼",
+        "route": "lantern",
+        "style": "xs101",
+        "direction": "两扇弯肋先张至极限，再在烛心熄灭时对锁，余蜡沿合缝滑落。",
+        "releaseMs": 393,
+        "hitTimes": [
+          1058
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1789,
+        "materialFile": "assets/fx/custom/xs10-atlas.webp",
+        "target": "enemy",
+        "diagonal": false,
+        "statusOnly": false,
+        "support": false,
+        "rule": "highHp p205 bind75 strip",
+        "label": "生命最高敌人"
+      }
+    ]
+  }
 }

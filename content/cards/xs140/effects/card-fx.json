@@ -4,49 +4,480 @@
   "entries": [
     {
       "name": "荻望实",
+      "skillKey": "normal",
+      "skillName": "荻望实·普攻",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "action",
+      "slug": "xs140-normal-xs05",
+      "palette": {
+        "primary": "#25e3c4",
+        "accent": "#fff4dc",
+        "tone": "#063844",
+        "vignette": "#063844"
+      },
+      "baseDuration": 791,
+      "hitTimes": [
+        423
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "layer": "both",
+      "blend": "normal",
+      "sizeFactor": 0.65,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.56
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 167
+        },
+        {
+          "id": "hit-01",
+          "at": 423
+        },
+        {
+          "id": "recover-start",
+          "at": 513
+        },
+        {
+          "id": "recover-end",
+          "at": 791
+        }
+      ],
+      "reconstructionBatch": "xs-fx-batch05",
+      "sourceFrames": [
+        "assets/fx/custom/xs05-plate.png",
+        "assets/fx/custom/xs05-figures.png"
+      ],
+      "action": {
+        "cardId": "xs140",
+        "style": "brine",
+        "route": "press",
+        "normal": true,
+        "ultimate": false,
+        "releaseMs": 167,
+        "hitTimes": [
+          423
+        ],
+        "recoveryMs": 368,
+        "stride": 0.0273,
+        "lift": 0.084,
+        "force": 0.45,
+        "mode": "simultaneous",
+        "sky": false,
+        "sound": "thorn",
+        "approach": "cast",
+        "motion": {
+          "contact": 0.44,
+          "arc": 0.15,
+          "ink": "#063844",
+          "shake": false
+        },
+        "direction": "单手拂出一束潮丝，丝尾甩出水珠。",
+        "materialFile": "assets/fx/custom/xs05-materials.webp",
+        "ink": "#063844",
+        "poses": {
+          "windup": {
+            "file": "assets/battle/windup.webp",
+            "height": 0.87416,
+            "width": 0.31491,
+            "left": -0.16006,
+            "tip": [
+              0.12974,
+              -0.3615
+            ],
+            "sole": [
+              -0.02143,
+              -0.0054
+            ],
+            "grip": [
+              0.09329,
+              -0.44156
+            ]
+          },
+          "strike": {
+            "file": "assets/battle/strike.webp",
+            "height": 0.96369,
+            "width": 0.32737,
+            "left": -0.18721,
+            "tip": [
+              0.07864,
+              -0.82988
+            ],
+            "sole": [
+              -0.06296,
+              -0.00595
+            ],
+            "grip": [
+              0.06072,
+              -0.56012
+            ]
+          },
+          "follow": {
+            "file": "assets/battle/follow.webp",
+            "height": 0.88021,
+            "width": 0.39146,
+            "left": -0.20014,
+            "tip": [
+              0.15542,
+              -0.58679
+            ],
+            "sole": [
+              -0.05071,
+              -0.00543
+            ],
+            "grip": [
+              0.09806,
+              -0.46131
+            ]
+          }
+        },
+        "cells": [
+          [
+            7,
+            7,
+            309,
+            370
+          ],
+          [
+            391,
+            7,
+            370,
+            289
+          ],
+          [
+            7,
+            391,
+            370,
+            317
+          ],
+          [
+            391,
+            391,
+            244,
+            370
+          ]
+        ],
+        "edges": [
+          [
+            0.4822,
+            0.9892,
+            0.9871,
+            0.4514
+          ],
+          [
+            0.673,
+            0.9862,
+            0.9892,
+            0.0761
+          ],
+          [
+            0.4784,
+            0.9874,
+            0.9892,
+            0.7382
+          ],
+          [
+            0.5,
+            0.9811,
+            0.9713,
+            0.6514
+          ]
+        ],
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 167
+          },
+          {
+            "id": "hit-01",
+            "at": 423
+          },
+          {
+            "id": "recover-start",
+            "at": 513
+          },
+          {
+            "id": "recover-end",
+            "at": 791
+          }
+        ]
+      },
+      "flight": {
+        "motif": "brine",
+        "colors": [
+          "#25e3c4",
+          "#fff4dc"
+        ],
+        "hitMode": "simultaneous",
+        "releaseMs": 167,
+        "recoverMs": 513,
+        "targetMode": "single",
+        "row": null,
+        "diagonal": false,
+        "support": false,
+        "subtitle": "单手拂出一束潮丝，丝尾甩出水珠。",
+        "tuning": {
+          "chargeMs": 167,
+          "travelMs": 346,
+          "recoveryMs": 278,
+          "scale": 1,
+          "shake": 0,
+          "flash": 0,
+          "cutin": false,
+          "particleScale": 0.78
+        }
+      }
+    },
+    {
+      "name": "荻望实",
       "skillKey": "skill",
       "skillName": "两扣解结",
       "variant": "default",
       "defaultVariant": true,
-      "mode": "sheet",
-      "slug": "xs140-skill-default",
-      "file": "assets/fx/sequence-v2/skill-batch16.png",
-      "columns": 6,
-      "rows": 4,
-      "frames": 24,
-      "mood": "calm",
-      "subPalette": "r6_water_untie_giant",
+      "mode": "action",
+      "slug": "xs140-skill-xs05",
       "palette": {
-        "primary": "#45C9C0",
-        "accent": "#E8FFF9",
-        "tone": "#112E2E",
-        "vignette": "#1E5959"
+        "primary": "#25e3c4",
+        "accent": "#fff4dc",
+        "tone": "#063844",
+        "vignette": "#063844"
       },
-      "env": {
-        "theme": "tide_surge",
-        "tone": "#112E2E",
-        "vignette": "#1E5959",
-        "rim": "#7AE8E0",
-        "accent": "#E8FFF9",
-        "intensity": 0.85,
-        "motes": 24,
-        "groundPool": true,
-        "shatterOnUlt": false,
-        "hitStopOnUlt": false
-      },
-      "baseDuration": 2420,
+      "baseDuration": 1142,
       "hitTimes": [
-        1200
+        610
       ],
       "playbackRate": 1,
       "scope": "targets",
-      "sizeFactor": 0.72,
       "layer": "both",
       "blend": "normal",
+      "sizeFactor": 0.91,
       "anchor": {
         "x": 0.5,
-        "y": 0.72
-      }
+        "y": 0.54
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 226
+        },
+        {
+          "id": "hit-01",
+          "at": 610
+        },
+        {
+          "id": "recover-start",
+          "at": 700
+        },
+        {
+          "id": "recover-end",
+          "at": 1142
+        }
+      ],
+      "reconstructionBatch": "xs-fx-batch05",
+      "sourceFrames": [
+        "assets/fx/custom/xs05-plate.png",
+        "assets/fx/custom/xs05-figures.png"
+      ],
+      "action": {
+        "cardId": "xs140",
+        "style": "brine",
+        "route": "unlace",
+        "normal": false,
+        "ultimate": false,
+        "releaseMs": 226,
+        "hitTimes": [
+          610
+        ],
+        "recoveryMs": 532,
+        "stride": 0.042,
+        "lift": 0.084,
+        "force": 0,
+        "mode": "simultaneous",
+        "sky": false,
+        "sound": "water",
+        "approach": "cast",
+        "motion": {
+          "contact": 0.46,
+          "arc": 0.38,
+          "ink": "#063844",
+          "shake": false
+        },
+        "direction": "双腕向外解开两扣，水绸绕过伤者后停稳，点亮潮盾。",
+        "materialFile": "assets/fx/custom/xs05-materials.webp",
+        "ink": "#063844",
+        "poses": {
+          "windup": {
+            "file": "assets/battle/windup.webp",
+            "height": 0.87416,
+            "width": 0.31491,
+            "left": -0.16006,
+            "tip": [
+              0.12974,
+              -0.3615
+            ],
+            "sole": [
+              -0.02143,
+              -0.0054
+            ],
+            "grip": [
+              0.09329,
+              -0.44156
+            ]
+          },
+          "strike": {
+            "file": "assets/battle/strike.webp",
+            "height": 0.96369,
+            "width": 0.32737,
+            "left": -0.18721,
+            "tip": [
+              0.07864,
+              -0.82988
+            ],
+            "sole": [
+              -0.06296,
+              -0.00595
+            ],
+            "grip": [
+              0.06072,
+              -0.56012
+            ]
+          },
+          "follow": {
+            "file": "assets/battle/follow.webp",
+            "height": 0.88021,
+            "width": 0.39146,
+            "left": -0.20014,
+            "tip": [
+              0.15542,
+              -0.58679
+            ],
+            "sole": [
+              -0.05071,
+              -0.00543
+            ],
+            "grip": [
+              0.09806,
+              -0.46131
+            ]
+          }
+        },
+        "cells": [
+          [
+            7,
+            7,
+            309,
+            370
+          ],
+          [
+            391,
+            7,
+            370,
+            289
+          ],
+          [
+            7,
+            391,
+            370,
+            317
+          ],
+          [
+            391,
+            391,
+            244,
+            370
+          ]
+        ],
+        "edges": [
+          [
+            0.4822,
+            0.9892,
+            0.9871,
+            0.4514
+          ],
+          [
+            0.673,
+            0.9862,
+            0.9892,
+            0.0761
+          ],
+          [
+            0.4784,
+            0.9874,
+            0.9892,
+            0.7382
+          ],
+          [
+            0.5,
+            0.9811,
+            0.9713,
+            0.6514
+          ]
+        ],
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 226
+          },
+          {
+            "id": "hit-01",
+            "at": 610
+          },
+          {
+            "id": "recover-start",
+            "at": 700
+          },
+          {
+            "id": "recover-end",
+            "at": 1142
+          }
+        ]
+      },
+      "flight": {
+        "motif": "brine",
+        "colors": [
+          "#25e3c4",
+          "#fff4dc"
+        ],
+        "hitMode": "simultaneous",
+        "releaseMs": 226,
+        "recoverMs": 700,
+        "targetMode": "ally",
+        "row": null,
+        "diagonal": false,
+        "support": true,
+        "subtitle": "双腕向外解开两扣，水绸绕过伤者后停稳，点亮潮盾。",
+        "tuning": {
+          "chargeMs": 226,
+          "travelMs": 474,
+          "recoveryMs": 442,
+          "scale": 1,
+          "shake": 0,
+          "flash": 0,
+          "cutin": false,
+          "particleScale": 0.78
+        }
+      },
+      "legacyFile": "assets/fx/sequence-v2/skill-batch16.png"
     },
     {
       "name": "荻望实",
@@ -54,45 +485,283 @@
       "skillName": "两步巨身",
       "variant": "default",
       "defaultVariant": true,
-      "mode": "sheet",
-      "slug": "xs140-ult-default",
-      "file": "assets/fx/sequence-v2/xs140-skill-2-batch16.png",
-      "columns": 8,
-      "rows": 8,
-      "frames": 64,
-      "mood": "normal",
-      "subPalette": "r6_water_untie_giant",
+      "mode": "action",
+      "slug": "xs140-ultimate-xs05",
       "palette": {
-        "primary": "#45C9C0",
-        "accent": "#E8FFF9",
-        "tone": "#112E2E",
-        "vignette": "#1E5959"
+        "primary": "#25e3c4",
+        "accent": "#fff4dc",
+        "tone": "#063844",
+        "vignette": "#063844"
       },
-      "env": {
-        "theme": "tide_surge",
-        "tone": "#112E2E",
-        "vignette": "#1E5959",
-        "rim": "#7AE8E0",
-        "accent": "#E8FFF9",
-        "intensity": 1.12,
-        "motes": 38,
-        "groundPool": true,
-        "shatterOnUlt": false,
-        "hitStopOnUlt": false
-      },
-      "baseDuration": 3480,
+      "baseDuration": 1595,
       "hitTimes": [
-        1760
+        858
       ],
       "playbackRate": 1,
-      "scope": "shared",
-      "sizeFactor": 0.58,
+      "scope": "targets",
       "layer": "both",
       "blend": "normal",
+      "sizeFactor": 1.14,
       "anchor": {
         "x": 0.5,
-        "y": 0.72
-      }
+        "y": 0.48
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 367
+        },
+        {
+          "id": "hit-01",
+          "at": 858
+        },
+        {
+          "id": "recover-start",
+          "at": 948
+        },
+        {
+          "id": "recover-end",
+          "at": 1595
+        }
+      ],
+      "reconstructionBatch": "xs-fx-batch05",
+      "sourceFrames": [
+        "assets/fx/custom/xs05-plate.png",
+        "assets/fx/custom/xs05-figures.png"
+      ],
+      "action": {
+        "cardId": "xs140",
+        "style": "brine",
+        "route": "guardian",
+        "normal": false,
+        "ultimate": true,
+        "releaseMs": 367,
+        "hitTimes": [
+          858
+        ],
+        "recoveryMs": 737,
+        "stride": 0.042,
+        "lift": 0.084,
+        "force": 0,
+        "mode": "simultaneous",
+        "sky": false,
+        "sound": "water",
+        "approach": "cast",
+        "motion": {
+          "contact": 0.52,
+          "arc": 0.26,
+          "ink": "#063844",
+          "shake": false
+        },
+        "direction": "托腕引潮，水巨身从每位受援者身后抬升，浪冠分落，保留面部。",
+        "materialFile": "assets/fx/custom/xs05-materials.webp",
+        "ink": "#063844",
+        "poses": {
+          "windup": {
+            "file": "assets/battle/windup.webp",
+            "height": 0.87416,
+            "width": 0.31491,
+            "left": -0.16006,
+            "tip": [
+              0.12974,
+              -0.3615
+            ],
+            "sole": [
+              -0.02143,
+              -0.0054
+            ],
+            "grip": [
+              0.09329,
+              -0.44156
+            ]
+          },
+          "strike": {
+            "file": "assets/battle/strike.webp",
+            "height": 0.96369,
+            "width": 0.32737,
+            "left": -0.18721,
+            "tip": [
+              0.07864,
+              -0.82988
+            ],
+            "sole": [
+              -0.06296,
+              -0.00595
+            ],
+            "grip": [
+              0.06072,
+              -0.56012
+            ]
+          },
+          "follow": {
+            "file": "assets/battle/follow.webp",
+            "height": 0.88021,
+            "width": 0.39146,
+            "left": -0.20014,
+            "tip": [
+              0.15542,
+              -0.58679
+            ],
+            "sole": [
+              -0.05071,
+              -0.00543
+            ],
+            "grip": [
+              0.09806,
+              -0.46131
+            ]
+          }
+        },
+        "cells": [
+          [
+            7,
+            7,
+            309,
+            370
+          ],
+          [
+            391,
+            7,
+            370,
+            289
+          ],
+          [
+            7,
+            391,
+            370,
+            317
+          ],
+          [
+            391,
+            391,
+            244,
+            370
+          ]
+        ],
+        "edges": [
+          [
+            0.4822,
+            0.9892,
+            0.9871,
+            0.4514
+          ],
+          [
+            0.673,
+            0.9862,
+            0.9892,
+            0.0761
+          ],
+          [
+            0.4784,
+            0.9874,
+            0.9892,
+            0.7382
+          ],
+          [
+            0.5,
+            0.9811,
+            0.9713,
+            0.6514
+          ]
+        ],
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 367
+          },
+          {
+            "id": "hit-01",
+            "at": 858
+          },
+          {
+            "id": "recover-start",
+            "at": 948
+          },
+          {
+            "id": "recover-end",
+            "at": 1595
+          }
+        ]
+      },
+      "flight": {
+        "motif": "brine",
+        "colors": [
+          "#25e3c4",
+          "#fff4dc"
+        ],
+        "hitMode": "simultaneous",
+        "releaseMs": 367,
+        "recoverMs": 948,
+        "targetMode": "team",
+        "row": null,
+        "diagonal": false,
+        "support": true,
+        "subtitle": "托腕引潮，水巨身从每位受援者身后抬升，浪冠分落，保留面部。",
+        "tuning": {
+          "chargeMs": 367,
+          "travelMs": 581,
+          "recoveryMs": 647,
+          "scale": 1,
+          "shake": 0,
+          "flash": 0,
+          "cutin": false,
+          "particleScale": 0.78
+        }
+      },
+      "legacyFile": "assets/fx/sequence-v2/xs140-skill-2-batch16.png"
     }
-  ]
+  ],
+  "forge05": {
+    "palette": [
+      "#ff9146",
+      "#6af9ed",
+      "#122c43"
+    ],
+    "pull": 0.105,
+    "tilt": 0.075,
+    "slot": 1,
+    "job": "潜铠摔跤手",
+    "look": "蜜褐皮肤，深棕短发挑一缕白，橙红潜水头带，厚重古铜与深蓝潜水装甲，双臂套着硕大的深海液压机械拳爪，水青耐压窗",
+    "materials": [
+      "朝右张开的黄铜液压巨型机械手，手指弯曲钳抓",
+      "重物砸在水面，水床下陷两侧浪柱冲高",
+      "深海打捞母舰底舱的巨大起吊绞轮、双垂缆和铁钩，水下幽蓝背光",
+      "一组带白蒸汽的高压阀片与水珠"
+    ],
+    "normal": {
+      "route": "piston",
+      "sourceType": "melee",
+      "releaseMs": 174,
+      "hitMs": 408,
+      "recoveryMs": 330,
+      "count": 1,
+      "direction": "液压爪抬肘平推"
+    },
+    "skill": {
+      "route": "haul",
+      "sourceType": "melee",
+      "releaseMs": 316,
+      "hitMs": 632,
+      "recoveryMs": 440,
+      "count": 1,
+      "direction": "两爪合扣向胸前拽，减压阀排汽"
+    },
+    "ultimate": {
+      "route": "suplex",
+      "sourceType": "melee",
+      "releaseMs": 458,
+      "hitMs": 936,
+      "recoveryMs": 692,
+      "count": 1,
+      "direction": "绞轮收缆，沉身转胯，扳肩摔入凹陷水床"
+    }
+  }
 }

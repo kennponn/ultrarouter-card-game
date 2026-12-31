@@ -5,6 +5,9 @@ import (
 	"time"
 )
 
+// Expose the live index version to the external database tests only.
+const GachaPowerIndexVersionForTest = gachaPowerIndexVersion
+
 func TestPowerAtLevel80AndHighDefense(t *testing.T) {
 	for _, formation := range highSeasReviewFormations {
 		state := highSeasReviewPlayer(t, formation.team, 80, 80)

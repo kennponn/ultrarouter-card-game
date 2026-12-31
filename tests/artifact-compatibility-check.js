@@ -6,7 +6,7 @@ const basic=new Set(['atk','hp','def','defense','spd','cr','cd']);
 function fixture(){
  const calls=[],view={id:'c01',tab:'gems',slot:1,item:'',epoch:1};
  const save={girls:{c01:{star:6,level:60,sockets:9,gems:[],chips:[]}},mats:{gem_dust:99999,chip_dust:99999},gem_inventory:{},chip_inventory:{}};
- const ctx=vm.createContext({Store:{profile,sessionEpoch:1,ready:()=>true,mutate:async(...a)=>{calls.push(a);return null;}},save,esc:String,window:{confirm:()=>true},document:{querySelector:()=>null,querySelectorAll:()=>[]}});
+ const ctx=vm.createContext({Store:{profile,sessionEpoch:1,ready:()=>true,mutate:async(...a)=>{calls.push(a);return null;}},save,esc:String,window:{workshopConfirm:()=>true},document:{querySelector:()=>null,querySelectorAll:()=>[]}});
  const api=vm.runInContext(['data','atelier','workshop','gems','chips-v4','reform'].map(n=>fs.readFileSync(scriptPath(n),'utf8')).join('\n;')+'\n;SAVE=save;({gemTemplate,gemKey,gemIdentity,gemBonuses,gemSetLedger,gemAction,chipTemplate,chipKey,chipIdentity,chipFlat,chipAction,artifactPoolItems,workshopSlotInfo,workshopRefinementInfo,chipWorkshopPanel,artifactIdentity,setView(v){workshopView=v;}})',ctx);
  api.setView(view);return {api,calls,view,save};
 }

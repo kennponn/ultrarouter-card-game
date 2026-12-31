@@ -49,5 +49,81 @@
     "assets/fx/custom/skill-impact.png",
     "assets/fx/custom/ult-impact.png"
   ],
-  "status": "in_progress"
+  "status": "in_progress",
+  "batch11": {
+    "group": "回归覆盖",
+    "cardId": "xs167",
+    "name": "井阿缃",
+    "element": "earth",
+    "role": "caster",
+    "rarity": "SSR",
+    "actions": [
+      {
+        "key": "normal",
+        "skillName": "井阿缃·普攻",
+        "route": "flake",
+        "style": "xs167",
+        "direction": "一片青釉从两指间弹出，断面翻亮。",
+        "releaseMs": 146,
+        "hitTimes": [
+          393
+        ],
+        "optionalFollow": false,
+        "baseDuration": 738,
+        "materialFile": "assets/fx/custom/xs11-atlas.webp",
+        "target": "enemy",
+        "statusOnly": false,
+        "support": false,
+        "rule": "one m100",
+        "label": "常规单体"
+      },
+      {
+        "key": "skill",
+        "skillName": "试片",
+        "route": "kiln",
+        "style": "xs167",
+        "direction": "陶锋破土划过前排，胎土碎落后露出釉下的金线。",
+        "releaseMs": 244,
+        "hitTimes": [
+          658
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1129,
+        "materialFile": "assets/fx/custom/xs11-atlas.webp",
+        "target": "row",
+        "row": "front",
+        "statusOnly": false,
+        "support": false,
+        "rule": "front m170 armor strip",
+        "label": "一名敌方本体"
+      },
+      {
+        "key": "xs167-skill-2",
+        "skillName": "攒纹",
+        "route": "craze",
+        "style": "xs167",
+        "direction": "青釉从六双脚下拱起，内外层冷缩不一。整面同时开片，金色裂口在碎釉间渐次冷却。",
+        "releaseMs": 369,
+        "hitTimes": [
+          1003
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1710,
+        "materialFile": "assets/fx/custom/xs11-atlas.webp",
+        "target": "allEnemies",
+        "statusOnly": false,
+        "support": false,
+        "rule": "all m200 pierce30 armor",
+        "label": "一名仍有硬釉的敌方"
+      }
+    ],
+    "spoken": "开片，百纹生！",
+    "material": "glaze",
+    "palette": {
+      "primary": "#67ead6",
+      "accent": "#ffcc69",
+      "tone": "#163237",
+      "vignette": "#4D3D30"
+    }
+  }
 }

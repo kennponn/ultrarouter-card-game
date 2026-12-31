@@ -5,7 +5,6 @@ import (
 	crand "crypto/rand"
 	"encoding/hex"
 	"errors"
-	"fmt"
 	"maps"
 	mrand "math/rand"
 	"strconv"
@@ -256,8 +255,8 @@ func GetGachaProfileIfModifiedWithOptions(userID int, ifNoneMatch string, compac
 	var etag string
 	socialChanged := false
 	err = gachaTransaction(func(tx *gorm.DB) error {
-		if player != nil && player.FleetLeader == userID {
-			if guildRow, guildState, missing, gErr := lockGachaGuildForUpdate(tx, fmt.Sprintf("%08X", userID), userID, now); gErr != nil {
+		if player != nil && player.FleetLeader == userID && state != nil && state.Guild != nil {
+			if guildRow, guildState, missing, gErr := lockGachaGuildForUpdate(tx, state.Guild.Code, userID, now); gErr != nil {
 				return gErr
 			} else if !missing && guildRow != nil && guildState != nil {
 				beforeGuild, _ := common.Marshal(guildState)

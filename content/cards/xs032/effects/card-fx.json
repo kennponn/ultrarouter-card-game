@@ -8,8 +8,205 @@
       "skillName": "噬鞋草",
       "variant": "default",
       "defaultVariant": true,
+      "mode": "choreography",
+      "slug": "xs032-skill-recon02",
+      "file": "assets/fx/custom/recon02-subject.png",
+      "columns": 1,
+      "rows": 1,
+      "frames": 24,
+      "mood": "fury",
+      "subPalette": "r6_plant_whistle_vine",
+      "palette": {
+        "primary": "#52C482",
+        "accent": "#FFE894",
+        "tone": "#132B20",
+        "vignette": "#24543E"
+      },
+      "env": {
+        "theme": "astral_jade",
+        "tone": "#132B20",
+        "vignette": "#24543E",
+        "rim": "#82E6AC",
+        "accent": "#FFE894",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 1390,
+      "hitTimes": [
+        670
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      },
+      "reconstructionBatch": "xs-fx-batch01-recon02",
+      "sourceFrames": [
+        "assets/fx/custom/recon02-subject.png",
+        "assets/fx/custom/recon03-detail.png",
+        "assets/fx/custom/recon04-materials.webp",
+        "assets/fx/custom/recon04-ready.webp",
+        "assets/fx/custom/recon04-strike.webp"
+      ],
+      "legacyFile": "assets/fx/sequence-v2/skill-batch14.png",
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 220
+        },
+        {
+          "id": "hit-01",
+          "at": 670
+        },
+        {
+          "id": "recover-end",
+          "at": 1390
+        }
+      ],
+      "choreography": {
+        "revision": 3,
+        "kind": "vine",
+        "design": "俯身送藤，根须贴地钻向足下",
+        "support": false,
+        "detailFile": "assets/fx/custom/recon03-detail.png",
+        "materialFile": "assets/fx/custom/recon04-materials.webp",
+        "poses": {
+          "ready": "assets/fx/custom/recon04-ready.webp",
+          "strike": "assets/fx/custom/recon04-strike.webp"
+        }
+      },
+      "flight": {
+        "releaseMs": 220,
+        "recoverMs": 930,
+        "hitMode": "perTarget",
+        "targetMode": "enemy",
+        "support": false,
+        "colors": [
+          "#52C482",
+          "#FFE894"
+        ],
+        "selection": "far"
+      },
+      "castFile": "assets/fx/custom/recon02-subject.png"
+    },
+    {
+      "name": "岑枝哨",
+      "skillKey": "xs032-skill-2",
+      "skillName": "拔响忘式",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "choreography",
+      "slug": "xs032-xs032-skill-2-recon02",
+      "file": "assets/fx/custom/recon02-ultimate.png",
+      "columns": 1,
+      "rows": 1,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "r6_plant_whistle_vine",
+      "palette": {
+        "primary": "#52C482",
+        "accent": "#FFE894",
+        "tone": "#132B20",
+        "vignette": "#24543E"
+      },
+      "env": {
+        "theme": "astral_jade",
+        "tone": "#132B20",
+        "vignette": "#24543E",
+        "rim": "#82E6AC",
+        "accent": "#FFE894",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 1740,
+      "hitTimes": [
+        840
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.58,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      },
+      "reconstructionBatch": "xs-fx-batch01-recon02",
+      "sourceFrames": [
+        "assets/fx/custom/recon02-subject.png",
+        "assets/fx/custom/recon02-ultimate.png",
+        "assets/fx/custom/recon03-detail.png",
+        "assets/fx/custom/recon04-materials.webp",
+        "assets/fx/custom/recon04-ready.webp",
+        "assets/fx/custom/recon04-strike.webp"
+      ],
+      "legacyFile": "assets/fx/sequence-v2/xs032-skill-2-batch14.png",
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 260
+        },
+        {
+          "id": "hit-01",
+          "at": 840
+        },
+        {
+          "id": "recover-end",
+          "at": 1740
+        }
+      ],
+      "choreography": {
+        "revision": 3,
+        "kind": "vine",
+        "design": "提腕反扣，前后两层钩梢错时合拢，毒粉沿藤梢上浮",
+        "support": false,
+        "detailFile": "assets/fx/custom/recon03-detail.png",
+        "materialFile": "assets/fx/custom/recon04-materials.webp",
+        "poses": {
+          "ready": "assets/fx/custom/recon04-ready.webp",
+          "strike": "assets/fx/custom/recon04-strike.webp"
+        }
+      },
+      "flight": {
+        "releaseMs": 260,
+        "recoverMs": 1100,
+        "hitMode": "perTarget",
+        "targetMode": "enemy",
+        "support": false,
+        "colors": [
+          "#52C482",
+          "#FFE894"
+        ],
+        "selection": "far"
+      },
+      "castFile": "assets/fx/custom/recon02-subject.png"
+    },
+    {
+      "name": "岑枝哨",
+      "skillKey": "skill",
+      "skillName": "噬鞋草",
+      "variant": "legacy-default",
+      "defaultVariant": false,
       "mode": "sheet",
-      "slug": "xs032-skill-default",
+      "slug": "xs032-skill-default-legacy",
       "file": "assets/fx/sequence-v2/skill-batch14.png",
       "columns": 6,
       "rows": 4,
@@ -46,16 +243,17 @@
       "anchor": {
         "x": 0.5,
         "y": 0.72
-      }
+      },
+      "reconstructionBatch": "legacy"
     },
     {
       "name": "岑枝哨",
       "skillKey": "xs032-skill-2",
       "skillName": "拔响忘式",
-      "variant": "default",
-      "defaultVariant": true,
+      "variant": "legacy-default",
+      "defaultVariant": false,
       "mode": "sheet",
-      "slug": "xs032-ult-default",
+      "slug": "xs032-ult-default-legacy",
       "file": "assets/fx/sequence-v2/xs032-skill-2-batch14.png",
       "columns": 8,
       "rows": 8,
@@ -92,7 +290,154 @@
       "anchor": {
         "x": 0.5,
         "y": 0.72
-      }
+      },
+      "reconstructionBatch": "legacy"
+    },
+    {
+      "name": "岑枝哨",
+      "skillKey": "skill",
+      "skillName": "噬鞋草",
+      "variant": "recon01-replay",
+      "defaultVariant": false,
+      "mode": "sheet",
+      "slug": "xs032-skill-default-recon01-replay",
+      "file": "assets/fx/sequence-v2/skill-recon01.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "fury",
+      "subPalette": "r6_plant_whistle_vine",
+      "palette": {
+        "primary": "#52C482",
+        "accent": "#FFE894",
+        "tone": "#132B20",
+        "vignette": "#24543E"
+      },
+      "env": {
+        "theme": "astral_jade",
+        "tone": "#132B20",
+        "vignette": "#24543E",
+        "rim": "#82E6AC",
+        "accent": "#FFE894",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2380,
+      "hitTimes": [
+        1180
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "back",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      },
+      "reconstructionBatch": "xs-fx-batch01",
+      "sourceFrames": [
+        "assets/fx/custom/skill-recon01-cast.png",
+        "assets/fx/custom/skill-recon01-impact.png"
+      ],
+      "previewGif": "assets/fx/custom/skill-recon01.gif",
+      "legacyFile": "assets/fx/sequence-v2/skill-batch14.png",
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 730
+        },
+        {
+          "id": "hit-01",
+          "at": 1180
+        },
+        {
+          "id": "recover-end",
+          "at": 2400
+        }
+      ]
+    },
+    {
+      "name": "岑枝哨",
+      "skillKey": "xs032-skill-2",
+      "skillName": "拔响忘式",
+      "variant": "recon01-replay",
+      "defaultVariant": false,
+      "mode": "sheet",
+      "slug": "xs032-xs032-skill-2-default-recon01-replay",
+      "file": "assets/fx/sequence-v2/xs032-skill-2-recon01.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "r6_plant_whistle_vine",
+      "palette": {
+        "primary": "#52C482",
+        "accent": "#FFE894",
+        "tone": "#132B20",
+        "vignette": "#24543E"
+      },
+      "env": {
+        "theme": "astral_jade",
+        "tone": "#132B20",
+        "vignette": "#24543E",
+        "rim": "#82E6AC",
+        "accent": "#FFE894",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3550,
+      "hitTimes": [
+        1780
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.58,
+      "layer": "back",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      },
+      "reconstructionBatch": "xs-fx-batch01",
+      "sourceFrames": [
+        "assets/fx/custom/ult-recon01-cast.png",
+        "assets/fx/custom/ult-recon01-impact.png"
+      ],
+      "previewGif": "assets/fx/custom/xs032-skill-2-recon01.gif",
+      "legacyFile": "assets/fx/sequence-v2/xs032-skill-2-batch14.png",
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 1200
+        },
+        {
+          "id": "hit-01",
+          "at": 1780
+        },
+        {
+          "id": "recover-end",
+          "at": 4800
+        }
+      ]
     }
-  ]
+  ],
+  "reconstructionBatch": "xs-fx-batch01-recon02",
+  "selectedAt": "2026-12-23",
+  "status": "review",
+  "legacyEntries": 2
 }

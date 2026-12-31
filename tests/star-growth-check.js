@@ -7,6 +7,7 @@ function runtime(){
 }
 test('star previews use card-specific unlocks and do not multiply training or discount prices',()=>{
   const h={Store:{profile:{cultivation:config('cultivation'),training:config('training')}},GIRLS:[...config('catalog').GIRLS,{id:'test-sr',rarity:'SR',initialStars:3}],SAVE:{girls:{xs039:{star:12,level:150},c01:{star:1,level:30}},mats:{},gold:10000},reformUI:()=>true,reformBreakSteps:()=>0};
+  h.GIRLS_BY_ID = new Map(h.GIRLS.map(g=>[g.id,g]));
   vm.createContext(h);
   const data=read('frontend/js/data/data.js'),start=data.indexOf('function cultivationRules()'),end=data.indexOf('function individualBonuses(',start);
   vm.runInContext(data.slice(start,end)+read('frontend/js/features/progression/training.js')+read('frontend/js/features/progression/experience.js'),h);

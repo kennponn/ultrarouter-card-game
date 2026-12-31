@@ -49,5 +49,83 @@
     "assets/fx/custom/skill-impact.png",
     "assets/fx/custom/ult-impact.png"
   ],
-  "status": "in_progress"
+  "status": "in_progress",
+  "batch13": {
+    "group": "重点演出",
+    "cardId": "xs151",
+    "name": "罗茴",
+    "element": "steel",
+    "role": "support",
+    "rarity": "SSR",
+    "actions": [
+      {
+        "key": "normal",
+        "skillName": "罗茴·普攻",
+        "route": "barb",
+        "style": "xs151",
+        "direction": "探手将钩头抛过肩线，腕部向后一扣。",
+        "releaseMs": 144,
+        "hitTimes": [
+          387
+        ],
+        "optionalFollow": false,
+        "baseDuration": 736,
+        "materialFile": "assets/fx/custom/xs13-atlas.webp",
+        "target": "enemy",
+        "statusOnly": false,
+        "support": false,
+        "rule": "one p100",
+        "label": "常规单体"
+      },
+      {
+        "key": "skill",
+        "skillName": "摸尾牌",
+        "route": "loop",
+        "style": "xs151",
+        "direction": "长索从两名敌人身后下坠，内钩反向提起。",
+        "releaseMs": 263,
+        "hitTimes": [
+          705
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1203,
+        "materialFile": "assets/fx/custom/xs13-atlas.webp",
+        "target": "column",
+        "statusOnly": false,
+        "support": false,
+        "rule": "col p175 armor weaken",
+        "label": "一具己方侧位工作件"
+      },
+      {
+        "key": "xs151-skill-2",
+        "skillName": "收铁舌",
+        "route": "winch",
+        "style": "xs151",
+        "direction": "铁索先坠成深弧，肩胯一拧，余量骤尽。倒钩从阵后反咬，铁闸咬住，断链沿原速甩出。",
+        "releaseMs": 379,
+        "hitTimes": [
+          1036
+        ],
+        "optionalFollow": false,
+        "voiceFile": "content/cards/xs151/assets/audio/xs13-ultimate.mp3",
+        "baseDuration": 1774,
+        "materialFile": "assets/fx/custom/xs13-atlas.webp",
+        "target": "allEnemies",
+        "statusOnly": false,
+        "support": false,
+        "rule": "all p195 pierce30 strip",
+        "label": "挂钩的可撤工作件"
+      }
+    ],
+    "spoken": "收索，回澜！",
+    "recordedLine": "锁住，封喉！",
+    "voiceFile": "content/cards/xs151/assets/audio/xs13-ultimate.mp3",
+    "material": "chain",
+    "palette": {
+      "primary": "#5fcdf7",
+      "accent": "#ff812d",
+      "tone": "#0e2136",
+      "vignette": "#36445C"
+    }
+  }
 }

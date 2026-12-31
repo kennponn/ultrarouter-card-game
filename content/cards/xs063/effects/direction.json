@@ -49,5 +49,83 @@
     "assets/fx/custom/skill-impact.png",
     "assets/fx/custom/ult-impact.png"
   ],
-  "status": "in_progress"
+  "status": "in_progress",
+  "batch13": {
+    "group": "重点演出",
+    "cardId": "xs063",
+    "name": "芮扣",
+    "element": "steel",
+    "role": "assault",
+    "rarity": "B",
+    "actions": [
+      {
+        "key": "normal",
+        "skillName": "芮扣·普攻",
+        "route": "catch",
+        "style": "xs063",
+        "direction": "反手一勾，薄刃贴着腕骨翻出。",
+        "releaseMs": 129,
+        "hitTimes": [
+          366
+        ],
+        "optionalFollow": false,
+        "baseDuration": 675,
+        "materialFile": "assets/fx/custom/xs13-atlas.webp",
+        "target": "enemy",
+        "statusOnly": false,
+        "support": false,
+        "rule": "one p100",
+        "label": "常规单体"
+      },
+      {
+        "key": "skill",
+        "skillName": "双环破甲",
+        "route": "shear",
+        "style": "xs063",
+        "direction": "双钩一高一低错身咬入甲缝，再向两侧撬开。",
+        "releaseMs": 235,
+        "hitTimes": [
+          634
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1058,
+        "materialFile": "assets/fx/custom/xs13-atlas.webp",
+        "target": "enemy",
+        "statusOnly": false,
+        "support": false,
+        "rule": "highAtk p165 armor",
+        "label": "常规单体"
+      },
+      {
+        "key": "xs063-skill-2",
+        "skillName": "初缚解扣",
+        "route": "unlace",
+        "style": "xs063",
+        "direction": "锁刃由两翼兜住整阵。绯穗拉直，六处锁舌同时脱扣，碎甲沿切线翻起。",
+        "releaseMs": 370,
+        "hitTimes": [
+          1018
+        ],
+        "optionalFollow": false,
+        "voiceFile": "content/cards/xs063/assets/audio/xs13-ultimate.mp3",
+        "baseDuration": 1699,
+        "materialFile": "assets/fx/custom/xs13-atlas.webp",
+        "target": "allEnemies",
+        "statusOnly": false,
+        "support": false,
+        "rule": "all p200 armor strip",
+        "label": "商笃或同列友方"
+      }
+    ],
+    "spoken": "解扣，破甲！",
+    "recordedLine": "起架，破阵！",
+    "voiceFile": "content/cards/xs063/assets/audio/xs13-ultimate.mp3",
+    "material": "clasp",
+    "palette": {
+      "primary": "#90dcff",
+      "accent": "#ff9e66",
+      "tone": "#132239",
+      "vignette": "#35485C"
+    }
+  }
 }

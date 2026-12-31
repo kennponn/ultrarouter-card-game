@@ -6,100 +6,84 @@
   "role": "caster",
   "atkType": "magic",
   "fxColor": "#ddbf79",
-  "desc": "月琴卖过前排票，最恨末排人提前起身，长凳一响，前头的好戏就算白唱。后来她母亲腿不好，只肯坐离门近的那一排，她才听见戏园把最后一个字撞成了两个。她攒钱租下最差的位置，专替戏班收散掉的尾音。报酬一半要钱，一半要两张靠门的票。",
+  "desc": "法师 · 月琴引潮师　玉拨牵动六弦，弯月向琴心下坠，碎玉与潮汐相向升降。 主位5，备位4。打散系弦的一排，孤弦无法相互放大。",
   "base": {
-    "hp": 1464,
-    "atk": 281,
-    "def": 100,
+    "hp": 2116,
+    "atk": 190,
+    "def": 90,
     "spd": 117,
-    "spAtk": 374,
-    "spDef": 111,
+    "spAtk": 308,
+    "spDef": 123,
     "cr": 10,
-    "cd": 165,
+    "cd": 155,
     "ehr": 15,
     "res": 25
   },
   "skills": {
     "normal": {
+      "name": "挑玉",
+      "id": "xs148-basic",
       "atlasSkillId": "xs148-basic",
-      "name": "巴月琴·普攻",
-      "desc": "对一名敌人造成100%特攻伤害，获得35怒气。",
-      "targetDescription": "常规单体",
+      "type": "普攻",
+      "text": "常规单体100%特攻，回45怒。",
+      "desc": "常规单体100%特攻，回45怒。",
+      "visual": "常规单体100%特攻，回45怒。",
+      "target": "常规单体100%特攻，回45怒。",
+      "targetDescription": "常规单体100%特攻，回45怒。",
       "cooldown": 0,
       "rage": 0,
-      "rageGain": 35,
-      "upgrade": "",
+      "rageGain": 45,
       "tags": [
-        "异能"
-      ]
+        "月琴引潮师"
+      ],
+      "upgrade": ""
     },
     "skill": {
+      "name": "定弦",
+      "id": "xs148-skill-1",
       "atlasSkillId": "xs148-skill-1",
-      "name": "扶杯",
-      "desc": "登记已有1至2层回响的敌人。 【雷音重构】扶杯星音挂感电破甲并加速充能「雷音天爆」，压制敌方主C！",
-      "targetDescription": "一名留有回响的敌方",
+      "type": "小技能",
+      "text": "正面一排各85%特攻，命中幸存者系弦。 回55怒，冷却2次行动。",
+      "desc": "正面一排各85%特攻，命中幸存者系弦。 回55怒，冷却2次行动。",
+      "visual": "正面一排各85%特攻，命中幸存者系弦。 回55怒，冷却2次行动。",
+      "target": "正面一排各85%特攻，命中幸存者系弦。 回55怒，冷却2次行动。",
+      "targetDescription": "正面一排各85%特攻，命中幸存者系弦。 回55怒，冷却2次行动。",
       "cooldown": 2,
       "rage": 0,
-      "upgrade": "",
+      "rageGain": 55,
       "tags": [
-        "回响合鸣",
-        "回响",
-        "少层收尾"
-      ]
+        "月琴引潮师"
+      ],
+      "upgrade": ""
     },
     "ultimate": {
+      "name": "沧海坠琴心",
+      "id": "xs148-skill-2",
       "atlasSkillId": "xs148-skill-2",
-      "name": "收梢",
-      "desc": "消耗该人现有1至2层回响，造成一段（150＋25×实耗层数）%特攻伤害。 【雷音重构】收梢全屏星雷共鸣，三段穿盾天爆碎盾70%并抽干敌阵怒气！",
-      "targetDescription": "已扶杯的目标",
+      "type": "必杀",
+      "text": "全体各105%特攻。同排每有一名其他系弦者，伤害加40个百分点。 消耗100怒。",
+      "desc": "全体各105%特攻。同排每有一名其他系弦者，伤害加40个百分点。 消耗100怒。",
+      "visual": "全体各105%特攻。同排每有一名其他系弦者，伤害加40个百分点。 消耗100怒。",
+      "target": "全体各105%特攻。同排每有一名其他系弦者，伤害加40个百分点。 消耗100怒。",
+      "targetDescription": "全体各105%特攻。同排每有一名其他系弦者，伤害加40个百分点。 消耗100怒。",
       "cooldown": 0,
       "rage": 100,
-      "upgrade": "靠门的两张票：恰好用尽2层薄响时，收梢的基础段由150%提高到165%特攻；1层与每层追伤不变。",
+      "rageGain": 0,
       "tags": [
-        "回响合鸣",
-        "回响",
-        "少层收尾"
-      ]
+        "月琴引潮师"
+      ],
+      "upgrade": ""
     },
-    "passives": [
-      {
-        "atlasSkillId": "xs148-skill-3",
-        "name": "认薄响",
-        "desc": "以施放那一刻目标的实有层数计，不记曾经的峰值。1层和2层各按实值收；异处两声不得装作同杯。",
-        "targetDescription": "扶杯的原处",
-        "cooldown": 0,
-        "rage": 0,
-        "upgrade": "",
-        "tags": [
-          "回响合鸣",
-          "回响",
-          "少层收尾"
-        ]
-      },
-      {
-        "atlasSkillId": "xs148-skill-4",
-        "name": "让静",
-        "desc": "若决定不出尾音，可在自己行动开始时扣杯：所选旧响自然散去，不造成伤害、不返怒，每轮至多1次；扣掉的层不再结算。",
-        "targetDescription": "尚未收梢的杯",
-        "cooldown": 0,
-        "rage": 0,
-        "upgrade": "",
-        "tags": [
-          "回响合鸣",
-          "回响",
-          "少层收尾"
-        ]
-      }
-    ]
+    "passives": []
   },
-  "img": "content/cards/xs148/assets/portrait.webp",
-  "battleImg": "content/cards/xs148/assets/portrait-cut.webp",
+  "img": "content/cards/xs148/assets/fx/custom/eclipse-strike.webp",
+  "battleImg": "content/cards/xs148/assets/fx/custom/eclipse-idle.webp",
   "combatStatus": "configured",
   "art": {
     "status": "delivered",
     "standard": "starfrost-art-v1",
     "appearanceVersion": 2,
-    "note": "Original character portrait and transparent battle cutout imported losslessly; original canvas and RGBA preserved.",
+    "note": "冥河昼断独立四姿",
     "importedAt": "2026-12-03",
     "deliverySource": "user-provided",
     "assets": {
@@ -129,10 +113,10 @@
     "id": "xs148",
     "number": 148,
     "name": "巴月琴",
-    "title": "替末排收音的人",
+    "title": "月琴引潮师",
     "rarity": "SR",
     "role": "caster",
-    "roleLabel": "术师",
+    "roleLabel": "月琴引潮师",
     "element": "star",
     "elementLabel": "星",
     "color": "#ddbf79",
@@ -140,8 +124,8 @@
     "origin": "手艺＋器物（木耳杯）",
     "address": "钉址·炉京钟楼街，小戏园末排",
     "biography": "月琴卖过前排票，最恨末排人提前起身，长凳一响，前头的好戏就算白唱。后来她母亲腿不好，只肯坐离门近的那一排，她才听见戏园把最后一个字撞成了两个。她攒钱租下最差的位置，专替戏班收散掉的尾音。报酬一半要钱，一半要两张靠门的票。",
-    "appearance": "戏园末排的巴月琴瘦长，坐着也得屈起一条腿，好给前座留下过路的空。少女梳得贴头的黑短发露出双耳，一对黄铜坠子左长右短，转眼望向戏台时只晃动长的那只。葡萄紫坎肩罩着藕灰短衣，下摆的系绳垂到一只乌木色小杯的杯耳。她没把杯凑到嘴边，只用拇指扶正杯口，歪头等台上的尾音抵到手中。颈边鼓起一点小酒窝，垂在膝头的那只手仍然张开，好像也替旁边听戏的人留着一拍。",
-    "storyAppearance": "个子瘦高，短发梳得贴头，黄铜耳坠一长一短。紫布坎肩的下摆垂着一只木杯；杯口碰到声纹时，她颈边也会鼓出一个小酒窝。",
+    "appearance": "玉拨牵动六弦，弯月向琴心下坠，碎玉与潮汐相向升降。",
+    "storyAppearance": "玉拨牵动六弦，弯月向琴心下坠，碎玉与潮汐相向升降。",
     "palette": "葡萄皮紫为主，乌木褐为辅，旧黄铜与藕灰布边点缀",
     "visualAge": "青年少女",
     "gender": "女",
@@ -169,126 +153,86 @@
     ],
     "abilities": [
       {
-        "name": "扶杯",
-        "description": "杯口只能接住同一处已经留下的回声，听到台前唱词不等于杯里便有一层。"
+        "name": "挑玉",
+        "description": "常规单体100%特攻，回45怒。"
       },
       {
-        "name": "认薄响",
-        "description": "一声或两声，她能用拇指摸出厚薄；不必等第三声，却也得不到三声齐响的分量。"
+        "name": "定弦",
+        "description": "正面一排各85%特攻，命中幸存者系弦。 回55怒，冷却2次行动。"
       },
       {
-        "name": "收梢",
-        "description": "在歌者停口时把杯倾倒，旧响拢作一个短尾，方才攒住的回声一并用尽。"
-      },
-      {
-        "name": "让静",
-        "description": "若人还要说话，她可以捂杯让尾声散去；捂掉的字不能在散场后卖给别人再听。"
+        "name": "沧海坠琴心",
+        "description": "全体各105%特攻。同排每有一名其他系弦者，伤害加40个百分点。 消耗100怒。"
       }
     ],
     "skills": [
       {
+        "name": "定弦",
         "id": "xs148-skill-1",
-        "name": "扶杯",
+        "atlasSkillId": "xs148-skill-1",
         "type": "小技能",
-        "target": "一名留有回响的敌方",
-        "text": "登记已有1至2层回响的敌人。 【雷音重构】扶杯星音挂感电破甲并加速充能「雷音天爆」，压制敌方主C！",
+        "text": "正面一排各85%特攻，命中幸存者系弦。 回55怒，冷却2次行动。",
+        "desc": "正面一排各85%特攻，命中幸存者系弦。 回55怒，冷却2次行动。",
+        "visual": "正面一排各85%特攻，命中幸存者系弦。 回55怒，冷却2次行动。",
+        "target": "正面一排各85%特攻，命中幸存者系弦。 回55怒，冷却2次行动。",
+        "targetDescription": "正面一排各85%特攻，命中幸存者系弦。 回55怒，冷却2次行动。",
         "cooldown": 2,
         "rage": 0,
+        "rageGain": 55,
         "tags": [
-          "回响合鸣",
-          "回响",
-          "少层收尾"
+          "月琴引潮师"
         ],
-        "narrativeAbility": "扶杯",
-        "visual": "杯口只能接住同一处已经留下的回声，听到台前唱词不等于杯里便有一层。",
-        "upgrade": "",
-        "designText": "把杯对准目标1轮；其身上现有1或2层回响时才记为薄响。杯不搬走层数，也不阻止净化或别人的引爆；换目标前须放开旧杯。"
-      },
-      {
-        "id": "xs148-skill-2",
-        "name": "收梢",
-        "type": "必杀",
-        "target": "已扶杯的目标",
-        "text": "消耗该人现有1至2层回响，造成一段（150＋25×实耗层数）%特攻伤害。 【雷音重构】收梢全屏星雷共鸣，三段穿盾天爆碎盾70%并抽干敌阵怒气！",
-        "cooldown": 0,
-        "rage": 100,
-        "tags": [
-          "回响合鸣",
-          "回响",
-          "少层收尾"
-        ],
-        "narrativeAbility": "收梢",
-        "visual": "在歌者停口时把杯倾倒，旧响拢作一个短尾，方才攒住的回声一并用尽。",
-        "upgrade": "靠门的两张票：恰好用尽2层薄响时，收梢的基础段由150%提高到165%特攻；1层与每层追伤不变。",
-        "enhancementStatus": "proposal",
-        "designText": "目标一次行动结束且杯中仍见1或2层时，可一次清掉其所有回响，造成150%特攻伤害，每消耗1层追加25%特攻。合成1段，不再生响；0层或已成3层时不能施放。"
-      },
-      {
-        "id": "xs148-skill-3",
-        "name": "认薄响",
-        "type": "被动",
-        "target": "扶杯的原处",
-        "text": "以施放那一刻目标的实有层数计，不记曾经的峰值。1层和2层各按实值收；异处两声不得装作同杯。",
-        "cooldown": 0,
-        "rage": 0,
-        "tags": [
-          "回响合鸣",
-          "回响",
-          "少层收尾"
-        ],
-        "narrativeAbility": "认薄响",
-        "visual": "一声或两声，她能用拇指摸出厚薄；不必等第三声，却也得不到三声齐响的分量。",
         "upgrade": ""
       },
       {
-        "id": "xs148-skill-4",
-        "name": "让静",
-        "type": "被动",
-        "target": "尚未收梢的杯",
-        "text": "若决定不出尾音，可在自己行动开始时扣杯：所选旧响自然散去，不造成伤害、不返怒，每轮至多1次；扣掉的层不再结算。",
+        "name": "沧海坠琴心",
+        "id": "xs148-skill-2",
+        "atlasSkillId": "xs148-skill-2",
+        "type": "必杀",
+        "text": "全体各105%特攻。同排每有一名其他系弦者，伤害加40个百分点。 消耗100怒。",
+        "desc": "全体各105%特攻。同排每有一名其他系弦者，伤害加40个百分点。 消耗100怒。",
+        "visual": "全体各105%特攻。同排每有一名其他系弦者，伤害加40个百分点。 消耗100怒。",
+        "target": "全体各105%特攻。同排每有一名其他系弦者，伤害加40个百分点。 消耗100怒。",
+        "targetDescription": "全体各105%特攻。同排每有一名其他系弦者，伤害加40个百分点。 消耗100怒。",
         "cooldown": 0,
-        "rage": 0,
+        "rage": 100,
+        "rageGain": 0,
         "tags": [
-          "回响合鸣",
-          "回响",
-          "少层收尾"
+          "月琴引潮师"
         ],
-        "narrativeAbility": "让静",
-        "visual": "若人还要说话，她可以捂杯让尾声散去；捂掉的字不能在散场后卖给别人再听。",
         "upgrade": ""
       }
     ],
     "basic": {
+      "name": "挑玉",
       "id": "xs148-basic",
-      "name": "巴月琴·普攻",
+      "atlasSkillId": "xs148-basic",
       "type": "普攻",
-      "target": "常规单体",
-      "text": "对一名敌人造成100%特攻伤害，获得35怒气。",
+      "text": "常规单体100%特攻，回45怒。",
+      "desc": "常规单体100%特攻，回45怒。",
+      "visual": "常规单体100%特攻，回45怒。",
+      "target": "常规单体100%特攻，回45怒。",
+      "targetDescription": "常规单体100%特攻，回45怒。",
       "cooldown": 0,
       "rage": 0,
-      "rageGain": 35,
-      "upgrade": "",
+      "rageGain": 45,
       "tags": [
-        "异能"
-      ]
+        "月琴引潮师"
+      ],
+      "upgrade": ""
     },
     "stats": {
-      "hp": 1464,
+      "hp": 2116,
       "speed": 117,
-      "atk": 281,
-      "def": 100,
-      "spAtk": 374,
-      "spDef": 111
+      "atk": 190,
+      "def": 90,
+      "spAtk": 308,
+      "spDef": 123,
+      "cr": 10,
+      "cd": 155
     },
-    "statNote": "设计初值：1级、初始4星、未突破，不含羁绊或装备。参照旧SSR 月璃的均值，生命×1.15、主攻×1.15、双防均值×1.1。后排速度与特防上浮5%，生命与物防下调5%；副攻为主攻的75%。",
-    "highStars": [
-      {
-        "star": 6,
-        "name": "末排留座",
-        "ability": "扶杯",
-        "text": "开始扶杯时，若原目标恰好只有1层回响，瞄准期由1轮放宽到2轮。杯不锁层，也不延长回响本身；收梢仍须在目标行动结束时用掉实有的1或2层，换目标先放旧杯。"
-      }
-    ],
+    "statNote": "冥河昼断演练按六类职业匹配双方基础生命、攻防和暴击。速度、命中与抗性沿用原卡。",
+    "highStars": [],
     "bonds": [],
     "acquisition": [],
     "source": {
@@ -312,52 +256,46 @@
       }
     },
     "mechanic": {
-      "title": "回响合鸣 · 雷音共振（雷电+多段回响 · 天爆穿盾）",
-      "summary": "【雷音天爆】高频多段连击与回响共鸣充能（每2层触发）：无视嘲讽对敌方最高盾与最高攻轰出三段高频雷音穿盾震波，剥盾70%、破甲25%、实扣18怒气，并同步为己方伤员回血授盾！（克制星墙：高频多段+70%碎盾震波瞬间清空星墙护盾与怒气；克制极限流：A/B级高频多段卡化身雷音发动机，跨过星墙精准震碎极限主C）",
+      "title": "月琴引潮师",
+      "summary": "正面一排各85%特攻，命中幸存者系弦。全体各105%特攻。同排每有一名其他系弦者，伤害加40个百分点。",
       "highlights": [
-        "回响",
-        "少层收尾"
+        "定弦",
+        "沧海坠琴心"
       ]
     },
-    "counter": "清掉薄响，或把同一目标叠到3层使她无法收梢。",
-    "designNote": "已接入战斗演练与成长混战。",
+    "counter": "打散系弦的一排，孤弦无法相互放大。",
+    "designNote": "打散系弦的一排，孤弦无法相互放大。",
     "expansion": {
-      "revision": "expansion-design-1",
       "position": "后排",
       "attackChannel": "特攻",
       "archetypes": [
-        "回响合鸣"
+        "法师",
+        "月琴引潮师"
       ],
-      "hook": "母亲在台上停了口，末排的女儿还替她攒着两个「归」字。"
+      "recommendedSlots": [
+        5,
+        4
+      ]
     },
     "combatRules": {
-      "revision": "expansion-design-1",
-      "implementation": "company-v6",
       "general": [
-        "同一份痕、印或器件仅结算一次；额外段不递归触发追加或计数。",
-        "星霜演化只加强标出的那一次结算，不增加段数或行动。"
+        "同一指标并列时取小格号。正面一排优先前排，所选排为空时改取另一排。",
+        "印记与记录保留至施放后第三回合结束。重放小技能时覆盖原记录，必杀出手时消耗。"
       ],
       "statuses": []
-    }
+    },
+    "limitations": [
+      {
+        "name": "沧海坠琴心",
+        "text": "打散系弦的一排，孤弦无法相互放大。"
+      }
+    ]
   },
   "statProfile": "atlas-initial",
   "initialStars": 4,
-  "battleEdition": {
-    "revision": 6,
-    "normal": "one m100",
-    "small": "highAtk m175 armor",
-    "ultimate": "all m195 pierce25 strip"
-  },
-  "combatProfile": "company",
-  "round6Overhaul": {
-    "version": 1,
-    "batch": 15,
-    "archetype": "thunder_echo",
-    "archetypeName": "雷音共振（雷电+多段回响 · 天爆穿盾）",
-    "synergyRole": "detonator",
-    "antiStarWall": "高频多段+70%碎盾震波瞬间清空星墙护盾与怒气",
-    "antiHypercarry": "A/B级高频多段卡化身雷音发动机，跨过星墙精准震碎极限主C"
-  },
+  "combatProfile": "formation",
+  "roleName": "月琴引潮师",
+  "job12": "月琴引潮师",
   "cultivationRole": "adps",
   "cultivationSkill": {
     "name": "扶杯",
@@ -369,6 +307,6 @@
   "sources": [
     "voyage"
   ],
-  "matBonus": 0,
-  "dupGain": 15
+  "dupGain": 15,
+  "matBonus": 0
 }

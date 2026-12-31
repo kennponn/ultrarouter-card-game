@@ -49,5 +49,117 @@
     "assets/fx/custom/skill-impact.png",
     "assets/fx/custom/ult-impact.png"
   ],
-  "status": "in_progress"
+  "status": "in_progress",
+  "batch16": {
+    "title": "XS 第十六批 · 万象惊蛰",
+    "palette": {
+      "primary": "#a989ff",
+      "accent": "#ff687b",
+      "tone": "#17112c",
+      "vignette": "#3A235C"
+    },
+    "element": "dark",
+    "role": "control",
+    "rarity": "SR",
+    "source": "assets/fx/custom/xs16-poses.png",
+    "material": "assets/fx/custom/xs16-plate.png",
+    "prompt": "xs16-prompts.md",
+    "voice": "content/cards/xs200/assets/audio/xs16-ultimate.mp3",
+    "staging": "右向标准直立，脚底居中，敌方整组水平镜像。接触只随实际战报。禁止添加光球、整屏白闪和虚构伤害。",
+    "actions": [
+      {
+        "key": "normal",
+        "skillName": "许断声·普攻",
+        "route": "pick",
+        "direction": "两指错开，一片银簧贴弦而走，尾端留下衰减的颤音。",
+        "targetMode": "enemy",
+        "releaseMs": 148,
+        "hitTimes": [
+          397
+        ],
+        "baseDuration": 725,
+        "observed": [
+          {
+            "count": 6,
+            "targets": [
+              "e0"
+            ]
+          },
+          {
+            "count": 3,
+            "targets": [
+              "e0"
+            ]
+          },
+          {
+            "count": 1,
+            "targets": [
+              "e0"
+            ]
+          }
+        ],
+        "description": "对一名敌人造成100%特攻伤害，获得35怒气。"
+      },
+      {
+        "key": "skill",
+        "skillName": "猜下一拍",
+        "route": "mute",
+        "direction": "屈指勾紧朱弦，指腹截住未发的一拍。封声签追随战报，预判没有伤害。",
+        "targetMode": "self",
+        "releaseMs": 279,
+        "hitTimes": [
+          693
+        ],
+        "baseDuration": 1214,
+        "observed": [
+          {
+            "count": 6,
+            "targets": []
+          },
+          {
+            "count": 3,
+            "targets": []
+          },
+          {
+            "count": 1,
+            "targets": []
+          }
+        ],
+        "description": "站④⑥时选择1名敌人，预测其下次常规行动为小技能或必杀；预测在其行动选定、付费前检查。猜中使该次行动改为普攻，并缄默1次行动；猜错本人缄默1次行动。签持续1轮，每轮全队最多拦截1次，签可净化。 【控锁重构】封声签预判拦截敌方技能改普攻，同时沉默高攻并抽怒触发「断拍处决」。"
+      },
+      {
+        "key": "xs200-skill-2",
+        "skillName": "截尾",
+        "route": "silence",
+        "direction": "半张古琴从夜色中斜出，七弦被拉成细弓。翻腕切断的一瞬，断口同时扫过同列，弦头在空中反抽。",
+        "targetMode": "column",
+        "releaseMs": 493,
+        "hitTimes": [
+          1204
+        ],
+        "baseDuration": 2026,
+        "observed": [
+          {
+            "count": 6,
+            "targets": [
+              "e0",
+              "e3"
+            ]
+          },
+          {
+            "count": 3,
+            "targets": [
+              "e0"
+            ]
+          },
+          {
+            "count": 1,
+            "targets": [
+              "e0"
+            ]
+          }
+        ]
+      }
+    ]
+  }
 }

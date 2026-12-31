@@ -99,6 +99,23 @@ test('first tower fight submits current squad; retrying a locked round cannot se
   assert.ok(document.querySelector('.oath-locked-card'));
   assert.deepEqual(calls[1],['tower_fight',{choice:'2',count:11,item_id:'edge:blade'}]);
 });
+test('an obsolete tower lock or shop order is stopped locally and a corrected one can be submitted',async t=>{
+  const {api,save,view,document,calls,store}=fixture(t),body=document.getElementById('tower-body');
+  let reads=0;store.api=async()=>{reads++;return view;};
+  save.tower.failed=false;body.innerHTML=api.towerMarkup(view);
+  const click=selector=>api.towerClick({target:document.querySelector(selector)});
+  await click('[data-tower-action=tower_fight]');
+  save.squad.reverse();
+  await click('[data-tower-confirm=fight]');
+  assert.equal(calls.length,0);assert.equal(reads,0);
+  await click('[data-tower-action=tower_fight]');await click('[data-tower-confirm=fight]');
+  assert.deepEqual(calls[0][1].squad,save.squad);
+  api.towerUI.shopTab='materials';save.mats.trial_coin=1000;api.towerOpenPanel('shop');
+  await click('.shop-card:has([data-item=tower_gem]) [data-tower-max]');
+  save.mats.trial_coin=500;
+  await click('[data-item=tower_gem]');assert.equal(calls.length,1);
+  await click('[data-item=tower_gem]');assert.equal(calls.length,2);assert.equal(calls[1][1].count,1);
+});
 test('node choices reflect adjacency and lock committed routes',async t=>{
   const {api,save,document}=fixture(t),body=document.getElementById('tower-body');save.tower.failed=false;save.tower.cleared=5;save.tower.path=['blade'];
   body.innerHTML=api.towerMarkup(api.towerUI.view);await api.towerClick({target:body.querySelector('[data-tower-action="tower_fight"]')});
@@ -153,4 +170,53 @@ test('history claims preserve the dialog, use server amounts, prevent duplicate 
   assert.equal(document.querySelector('#tower-panel').open,true);
   assert.equal(document.querySelector('[data-tower-action="tower_claim"][data-count="100"]').disabled,true);
   assert.equal(save.tower.cleared,10,'history claim does not alter the round');
+});
+
+test('locked tower challenges keep zero-level heroes, ignore changes to main squad and show progress immediately', async t => {
+  const {api, save, store, document} = fixture(t);
+  save.tower.failed = false;
+  save.girls.c01.level = 0;
+  save.tower.locked = {squad: [...save.squad], girls: structuredClone(save.girls)};
+  save.squad = ['c03'];
+  document.querySelector('#tower-body').innerHTML = api.towerMarkup(api.towerUI.view);
+  assert.match(document.querySelector('.deck-hero-slot').textContent, /Lv\.0/);
+  let finish;
+  const writes = [];
+  store.mutate = (action, fields) => {
+    writes.push({action, fields});
+    return new Promise(resolve => {finish = resolve;});
+  };
+  const target = document.querySelector('[data-tower-action="tower_fight"]');
+  const pending = api.towerClick({target});
+  assert.match(target.textContent, /正在挑战/);
+  await api.towerClick({target});
+  assert.equal(writes.length, 1);
+  assert.equal(writes[0].action, 'tower_fight');
+  assert.ok(!('squad' in writes[0].fields));
+  finish(null);
+  await pending;
+  assert.equal(api.towerUI.busy, false);
+});
+
+test('tower shares pending reads, validates its view and never reinstalls a cached save on 304',async t=>{
+  const {api,store,view}=fixture(t);
+  let applied=0;
+  const headers=[];
+  view.save={}; view.revision=store.revision=4;
+  store.applyState=()=>{applied++;};
+  store.apiWithMeta=async (path,method,body,h)=>{
+    headers.push(h?.['If-None-Match'] || '');
+    return h ? {status:304} : {status:200,etag:'view4',data:view};
+  };
+  await Promise.all([api.renderTower(),api.renderTower()]);
+  assert.equal(headers.length,1);
+  await api.renderTower();
+  assert.equal(applied,1);
+  store.revision=5;
+  await api.renderTower();
+  assert.deepEqual(headers,['','view4','']);
+  assert.equal(applied,1);
+  store.sessionEpoch++;
+  await api.renderTower();
+  assert.equal(headers[3],'');
 });

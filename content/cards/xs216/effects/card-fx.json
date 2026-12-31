@@ -94,5 +94,165 @@
         "y": 0.72
       }
     }
-  ]
+  ],
+  "batch14": {
+    "mode": "fxReview=14",
+    "script": "fx/batch14-action.js",
+    "art": {
+      "cells": [
+        [
+          6,
+          6,
+          372,
+          186
+        ],
+        [
+          390,
+          6,
+          372,
+          292
+        ],
+        [
+          774,
+          6,
+          372,
+          308
+        ],
+        [
+          6,
+          390,
+          329,
+          353
+        ],
+        [
+          390,
+          390,
+          372,
+          289
+        ],
+        [
+          774,
+          390,
+          372,
+          295
+        ],
+        [
+          6,
+          774,
+          372,
+          351
+        ]
+      ],
+      "poses": {
+        "windup": {
+          "file": "assets/fx/custom/xs14-windup.webp",
+          "width": 0.54918,
+          "height": 0.987705,
+          "left": -0.328361,
+          "tip": [
+            0.181885,
+            -0.387295
+          ],
+          "grip": [
+            0.131885,
+            -0.367295
+          ]
+        },
+        "strike": {
+          "file": "assets/fx/custom/xs14-strike.webp",
+          "width": 0.893443,
+          "height": 0.989754,
+          "left": -0.461844,
+          "tip": [
+            0.148811,
+            -0.364754
+          ],
+          "grip": [
+            0.098811,
+            -0.344754
+          ]
+        },
+        "follow": {
+          "file": "assets/fx/custom/xs14-follow.webp",
+          "width": 0.530738,
+          "height": 1,
+          "left": -0.306537,
+          "tip": [
+            0.174268,
+            -0.527664
+          ],
+          "grip": [
+            0.124268,
+            -0.507664
+          ]
+        }
+      },
+      "idle": "assets/fx/custom/xs14-idle.webp",
+      "tip": [
+        0.990591,
+        0.475806
+      ],
+      "materialFile": "assets/fx/custom/xs14-atlas.webp"
+    },
+    "actions": [
+      {
+        "key": "normal",
+        "skillName": "蓝疫笺·普攻",
+        "route": "fold",
+        "style": "xs216",
+        "direction": "折角削风，纸片掠过后才露出银边。",
+        "releaseMs": 127,
+        "hitTimes": [
+          378
+        ],
+        "optionalFollow": false,
+        "baseDuration": 691,
+        "materialFile": "assets/fx/custom/xs14-atlas.webp",
+        "target": "enemy",
+        "statusOnly": false,
+        "support": false,
+        "rule": "常规单体",
+        "label": "常规单体"
+      },
+      {
+        "key": "skill",
+        "skillName": "写疫笺",
+        "route": "script",
+        "style": "xs216",
+        "direction": "指腹一压，笺纸曲成薄刃，近身翻面，留下紫色折痕。",
+        "releaseMs": 248,
+        "hitTimes": [
+          665
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1126,
+        "materialFile": "assets/fx/custom/xs14-atlas.webp",
+        "target": "enemy",
+        "statusOnly": false,
+        "support": false,
+        "rule": "敌方1人",
+        "label": "敌方1人"
+      },
+      {
+        "key": "xs216-skill-2",
+        "skillName": "截传染",
+        "route": "sever",
+        "style": "xs216",
+        "direction": "整幅药笺逆风展开，纸脊横贯前排。三处折痕同时裂开，紫火沿纤维倒走，纸屑缓缓下沉。",
+        "releaseMs": 385,
+        "hitTimes": [
+          1030
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1758,
+        "materialFile": "assets/fx/custom/xs14-atlas.webp",
+        "target": "row",
+        "row": "front",
+        "statusOnly": false,
+        "support": false,
+        "rule": "敌方1排",
+        "label": "敌方1排"
+      }
+    ]
+  }
 }

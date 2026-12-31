@@ -48,5 +48,162 @@
     "assets/fx/custom/skill-impact.png",
     "assets/fx/custom/ult-impact.png"
   ],
-  "status": "in_progress"
+  "status": "in_progress",
+  "batch17": {
+    "title": "XS 第十七批 · 悬丝断海",
+    "palette": {
+      "primary": "#66d8b3",
+      "accent": "#eaffbe",
+      "tone": "#132b2b",
+      "vignette": "#235943"
+    },
+    "element": "plant",
+    "role": "caster",
+    "rarity": "SSR",
+    "source": "assets/fx/custom/xs17-poses.png",
+    "material": "assets/fx/custom/xs17-plate.png",
+    "prompt": "xs17-prompts.md",
+    "voice": "content/cards/xs161/assets/audio/xs17-ultimate.mp3",
+    "staging": "右向标准直立，脚底居中，敌方整组水平镜像。接触只随实际战报。禁止添加光球、整屏白闪和虚构伤害。",
+    "actions": [
+      {
+        "key": "normal",
+        "skillName": "蓝翠微·普攻",
+        "route": "dart",
+        "sourceType": "hand",
+        "sourceAnchor": "出手姿态的器尖",
+        "hitAnchor": "胸腰",
+        "hitMs": 397,
+        "endMs": 725,
+        "direction": "梨叶从握点脱手，先贴近再刺入。",
+        "curve": "握点起飞，沿抛物弧加速",
+        "arc": 0.09,
+        "targetMode": "enemy",
+        "releaseMs": 148,
+        "hitTimes": [
+          397
+        ],
+        "baseDuration": 725,
+        "observed": [
+          {
+            "count": 6,
+            "actual": "normal",
+            "targets": [
+              "e0"
+            ],
+            "registrations": []
+          },
+          {
+            "count": 3,
+            "actual": "normal",
+            "targets": [
+              "e0"
+            ],
+            "registrations": []
+          },
+          {
+            "count": 1,
+            "actual": "normal",
+            "targets": [
+              "e0"
+            ],
+            "registrations": []
+          }
+        ],
+        "description": "对一名敌人造成100%特攻伤害，获得35怒气。"
+      },
+      {
+        "key": "skill",
+        "skillName": "点青",
+        "route": "sprig",
+        "sourceType": "ground",
+        "sourceAnchor": "梨斑下方",
+        "hitAnchor": "胸腰",
+        "hitMs": 693,
+        "endMs": 1214,
+        "direction": "指尖落下，旧斑下方探出梨枝，弯梢回弹，把新斑点进原位。",
+        "curve": "贴地起势，沿竖轴缓入缓出",
+        "arc": 0.21,
+        "targetMode": "enemy",
+        "releaseMs": 279,
+        "hitTimes": [
+          693
+        ],
+        "baseDuration": 1214,
+        "observed": [
+          {
+            "count": 6,
+            "actual": "skill",
+            "targets": [
+              "e0"
+            ],
+            "registrations": []
+          },
+          {
+            "count": 3,
+            "actual": "skill",
+            "targets": [
+              "e0"
+            ],
+            "registrations": []
+          },
+          {
+            "count": 1,
+            "actual": "skill",
+            "targets": [
+              "e0"
+            ],
+            "registrations": []
+          }
+        ],
+        "description": "施一层梨斑，每次目标行动末扣施术时20%特攻，共3跳，同来源至多3层。普攻实际损血也补一层，已有重斑时普攻不补种。"
+      },
+      {
+        "key": "xs161-skill-2",
+        "skillName": "合成重斑",
+        "route": "heavySprig",
+        "sourceType": "mark",
+        "sourceAnchor": "旧斑外围",
+        "hitAnchor": "胸腰",
+        "hitMs": 1204,
+        "endMs": 2026,
+        "direction": "旧斑外梨枝倒卷，花心收紧，花瓣逆着枝梢飘散。",
+        "curve": "绕旧记号弧形内收",
+        "arc": 0.05,
+        "targetMode": "enemy",
+        "releaseMs": 493,
+        "hitTimes": [
+          1204
+        ],
+        "baseDuration": 2026,
+        "observed": [
+          {
+            "count": 6,
+            "actual": "xs161-skill-2",
+            "targets": [
+              "e0"
+            ],
+            "registrations": []
+          },
+          {
+            "count": 3,
+            "actual": "xs161-skill-2",
+            "targets": [
+              "e0"
+            ],
+            "registrations": []
+          },
+          {
+            "count": 1,
+            "actual": "xs161-skill-2",
+            "targets": [
+              "e0"
+            ],
+            "registrations": []
+          }
+        ],
+        "description": "消耗本人留在原目标的2或3斑，停止旧跳数，对应减疗30%或45%，持续2次目标行动；重斑未退时不能再合。"
+      }
+    ]
+  }
 }

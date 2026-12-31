@@ -5,14 +5,13 @@
   "skills": {
     "normal": {
       "style": "slash",
-      "label": "燕勒青·普攻",
-      "subtitle": "错锋断面 · 一式起落",
       "colors": [
         "#b5c6d5",
         "#f0f0e7"
       ],
+      "label": "燕勒青·普攻",
+      "subtitle": "错锋断面 · 一式起落",
       "tuning": {
-        "cutin": false,
         "chargeMs": 390,
         "travelMs": 370,
         "recoveryMs": 550,
@@ -20,7 +19,8 @@
         "particleScale": 0.65,
         "lunge": 0.7,
         "shake": 0.28,
-        "flash": 0.28
+        "flash": 0.28,
+        "cutin": false
       },
       "layers": [
         {
@@ -187,22 +187,22 @@
     },
     "skill": {
       "style": "slash",
-      "label": "一拍六落",
-      "subtitle": "错锋断面 · 引势成形",
       "colors": [
-        "#b5c6d5",
-        "#f0f0e7"
+        "#66B5E6",
+        "#FFF08F"
       ],
+      "label": "一拍六落",
+      "subtitle": "六道短刃左右换向，拍尾留金属颤线",
       "tuning": {
-        "cutin": false,
-        "chargeMs": 880,
-        "travelMs": 730,
-        "recoveryMs": 1000,
+        "chargeMs": 650,
+        "travelMs": 500,
+        "recoveryMs": 920,
         "scale": 1,
-        "particleScale": 1,
+        "particleScale": 0.7,
         "lunge": 0.7,
-        "shake": 0.52,
-        "flash": 0.42
+        "shake": 0.43,
+        "flash": 0.22,
+        "cutin": false
       },
       "layers": [
         {
@@ -385,22 +385,22 @@
     },
     "xs094-skill-2": {
       "style": "slash",
-      "label": "三封门",
-      "subtitle": "错锋断面 · 蓄势展开",
       "colors": [
-        "#b5c6d5",
-        "#f0f0e7"
+        "#66B5E6",
+        "#FFF08F"
       ],
+      "label": "三封门",
+      "subtitle": "三重门刃逐对合拢，前后同列六拍齐落",
       "tuning": {
-        "cutin": true,
-        "chargeMs": 1240,
-        "travelMs": 1010,
-        "recoveryMs": 1300,
-        "scale": 1.22,
-        "particleScale": 1.35,
+        "chargeMs": 1220,
+        "travelMs": 1020,
+        "recoveryMs": 1780,
+        "scale": 1,
+        "particleScale": 0.95,
         "lunge": 0.7,
-        "shake": 0.85,
-        "flash": 0.62
+        "shake": 0.78,
+        "flash": 0.34,
+        "cutin": true
       },
       "layers": [
         {
@@ -615,14 +615,14 @@
     },
     "xs094-skill-3": {
       "style": "impact",
-      "label": "认缺",
-      "subtitle": "",
       "colors": [
         "#aebfd1",
         "#fff4db"
       ],
+      "label": "认缺",
+      "subtitle": "",
+      "layers": [],
       "tuning": {
-        "cutin": false,
         "chargeMs": 450,
         "travelMs": 270,
         "recoveryMs": 180,
@@ -630,9 +630,9 @@
         "particleScale": 1,
         "lunge": 1,
         "shake": 0.65,
-        "flash": 0.85
-      },
-      "layers": []
+        "flash": 0.85,
+        "cutin": false
+      }
     }
   }
 }

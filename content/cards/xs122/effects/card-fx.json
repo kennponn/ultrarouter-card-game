@@ -94,5 +94,167 @@
         "y": 0.72
       }
     }
-  ]
+  ],
+  "batch09": {
+    "mode": "fxReview=09",
+    "script": "fx/batch09-action.js",
+    "art": {
+      "cells": [
+        [
+          6,
+          6,
+          372,
+          221
+        ],
+        [
+          390,
+          6,
+          372,
+          98
+        ],
+        [
+          774,
+          6,
+          372,
+          290
+        ],
+        [
+          6,
+          390,
+          372,
+          311
+        ],
+        [
+          390,
+          390,
+          372,
+          255
+        ],
+        [
+          774,
+          390,
+          372,
+          282
+        ],
+        [
+          6,
+          774,
+          372,
+          368
+        ]
+      ],
+      "tip": [
+        0.990591,
+        0.472851
+      ],
+      "materialFile": "assets/fx/custom/xs09-atlas.webp",
+      "poses": {
+        "windup": {
+          "file": "assets/fx/custom/xs09-windup.webp",
+          "width": 0.589388,
+          "height": 1.04,
+          "left": -0.353763,
+          "tip": [
+            0.149094,
+            -0.453878
+          ],
+          "grip": [
+            0.099094,
+            -0.433878
+          ]
+        },
+        "strike": {
+          "file": "assets/fx/custom/xs09-strike.webp",
+          "width": 0.59102,
+          "height": 1.036735,
+          "left": -0.378971,
+          "tip": [
+            0.153273,
+            -0.445714
+          ],
+          "grip": [
+            0.103273,
+            -0.425714
+          ]
+        },
+        "follow": {
+          "file": "assets/fx/custom/xs09-follow.webp",
+          "width": 0.515918,
+          "height": 1.010612,
+          "left": -0.330841,
+          "tip": [
+            0.13584,
+            -0.509388
+          ],
+          "grip": [
+            0.08584,
+            -0.489388
+          ]
+        }
+      },
+      "idle": "assets/fx/custom/xs09-idle.webp"
+    },
+    "actions": [
+      {
+        "key": "normal",
+        "skillName": "桑阙音·普攻",
+        "route": "spiral",
+        "style": "xs122",
+        "direction": "刀尖以腕为轴拧出第一圈。",
+        "releaseMs": 143,
+        "hitTimes": [
+          409
+        ],
+        "optionalFollow": false,
+        "baseDuration": 757,
+        "materialFile": "assets/fx/custom/xs09-atlas.webp",
+        "target": "enemy",
+        "diagonal": false,
+        "statusOnly": false,
+        "support": false,
+        "rule": "one p100",
+        "label": "常规单体"
+      },
+      {
+        "key": "skill",
+        "skillName": "内旋刃",
+        "route": "coil",
+        "style": "xs122",
+        "direction": "两股钢丝拧成一束，螺刃沿芯线贯入。",
+        "releaseMs": 257,
+        "hitTimes": [
+          671
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1157,
+        "materialFile": "assets/fx/custom/xs09-atlas.webp",
+        "target": "enemy",
+        "diagonal": false,
+        "statusOnly": false,
+        "support": false,
+        "rule": "one pierce25 p210 bleed",
+        "label": "常规单体"
+      },
+      {
+        "key": "xs122-skill-2",
+        "skillName": "深切",
+        "route": "innerCut",
+        "style": "xs122",
+        "direction": "将珠光钻刃拧进一处，螺距愈收愈紧，卷屑反向剥离。",
+        "releaseMs": 374,
+        "hitTimes": [
+          1011
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1706,
+        "materialFile": "assets/fx/custom/xs09-atlas.webp",
+        "target": "enemy",
+        "diagonal": false,
+        "statusOnly": false,
+        "support": false,
+        "rule": "highHp pierce40 p300 cost8",
+        "label": "当前生命最高敌人"
+      }
+    ]
+  }
 }

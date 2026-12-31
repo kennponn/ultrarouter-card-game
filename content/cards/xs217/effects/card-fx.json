@@ -94,5 +94,164 @@
         "y": 0.72
       }
     }
-  ]
+  ],
+  "batch14": {
+    "mode": "fxReview=14",
+    "script": "fx/batch14-action.js",
+    "art": {
+      "cells": [
+        [
+          6,
+          6,
+          372,
+          132
+        ],
+        [
+          390,
+          6,
+          372,
+          109
+        ],
+        [
+          774,
+          6,
+          372,
+          270
+        ],
+        [
+          6,
+          390,
+          372,
+          211
+        ],
+        [
+          390,
+          390,
+          372,
+          218
+        ],
+        [
+          774,
+          390,
+          372,
+          260
+        ],
+        [
+          6,
+          774,
+          372,
+          352
+        ]
+      ],
+      "poses": {
+        "windup": {
+          "file": "assets/fx/custom/xs14-windup.webp",
+          "width": 0.700787,
+          "height": 0.931102,
+          "left": -0.548937,
+          "tip": [
+            0.065236,
+            -0.314961
+          ],
+          "grip": [
+            0.015236,
+            -0.294961
+          ]
+        },
+        "strike": {
+          "file": "assets/fx/custom/xs14-strike.webp",
+          "width": 1.019685,
+          "height": 0.889764,
+          "left": -0.735827,
+          "tip": [
+            0.193307,
+            -0.61811
+          ],
+          "grip": [
+            0.143307,
+            -0.59811
+          ]
+        },
+        "follow": {
+          "file": "assets/fx/custom/xs14-follow.webp",
+          "width": 0.700787,
+          "height": 0.952756,
+          "left": -0.129252,
+          "tip": [
+            0.488858,
+            -0.348425
+          ],
+          "grip": [
+            0.438858,
+            -0.328425
+          ]
+        }
+      },
+      "idle": "assets/fx/custom/xs14-idle.webp",
+      "tip": [
+        0.990591,
+        0.147727
+      ],
+      "materialFile": "assets/fx/custom/xs14-atlas.webp"
+    },
+    "actions": [
+      {
+        "key": "normal",
+        "skillName": "陆续锋·普攻",
+        "route": "draw",
+        "style": "xs217",
+        "direction": "腰带肩，腕随肘，刀尖贴着鞘口出一寸。",
+        "releaseMs": 119,
+        "hitTimes": [
+          344
+        ],
+        "optionalFollow": false,
+        "baseDuration": 664,
+        "materialFile": "assets/fx/custom/xs14-atlas.webp",
+        "target": "enemy",
+        "statusOnly": false,
+        "support": false,
+        "rule": "常规单体",
+        "label": "常规单体"
+      },
+      {
+        "key": "skill",
+        "skillName": "第一刀",
+        "route": "mark",
+        "style": "xs217",
+        "direction": "踏进近身距离，斜挑擦过肩甲，刀穗比刀背慢半拍。",
+        "releaseMs": 236,
+        "hitTimes": [
+          629
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1125,
+        "materialFile": "assets/fx/custom/xs14-atlas.webp",
+        "target": "enemy",
+        "statusOnly": false,
+        "support": false,
+        "rule": "敌方1人",
+        "label": "敌方1人"
+      },
+      {
+        "key": "xs217-skill-2",
+        "skillName": "接刀收束",
+        "route": "horizon",
+        "style": "xs217",
+        "direction": "拇指顶开刀镡，蓄力脚把地面踩实。人刀一线穿过，甲片在刀收回后才错开，刃缝余红渐暗。",
+        "releaseMs": 410,
+        "hitTimes": [
+          956
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1783,
+        "materialFile": "assets/fx/custom/xs14-atlas.webp",
+        "target": "enemy",
+        "statusOnly": false,
+        "support": false,
+        "rule": "敌方1人",
+        "label": "敌方1人"
+      }
+    ]
+  }
 }

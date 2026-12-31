@@ -51,7 +51,11 @@ func TestGachaRoleAwakeningKeepsFrozenTalentVersions(t *testing.T) {
 			require.Equal(t, gachaPrePrimaryVersion, defense.PowerVersion)
 		} else if version < gachaEquipmentGrowthVersion {
 			require.Equal(t, gachaPrimaryGrowthVersion, defense.PowerVersion)
+		} else if version < gachaPowerVersion {
+			require.True(t, frozen.previousRankGrowth)
+			require.Equal(t, gachaEquipmentGrowthVersion, defense.PowerVersion)
 		} else {
+			require.False(t, frozen.previousRankGrowth)
 			require.Equal(t, gachaPowerVersion, defense.PowerVersion)
 		}
 		posted, err := GachaSquadPower(defense.state())

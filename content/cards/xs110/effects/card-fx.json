@@ -94,5 +94,167 @@
         "y": 0.72
       }
     }
-  ]
+  ],
+  "batch09": {
+    "mode": "fxReview=09",
+    "script": "fx/batch09-action.js",
+    "art": {
+      "cells": [
+        [
+          6,
+          6,
+          372,
+          307
+        ],
+        [
+          390,
+          6,
+          372,
+          265
+        ],
+        [
+          774,
+          6,
+          372,
+          310
+        ],
+        [
+          6,
+          390,
+          336,
+          363
+        ],
+        [
+          390,
+          390,
+          372,
+          233
+        ],
+        [
+          774,
+          390,
+          372,
+          347
+        ],
+        [
+          6,
+          774,
+          372,
+          350
+        ]
+      ],
+      "tip": [
+        0.990591,
+        0.379479
+      ],
+      "materialFile": "assets/fx/custom/xs09-atlas.webp",
+      "poses": {
+        "windup": {
+          "file": "assets/fx/custom/xs09-windup.webp",
+          "width": 0.450192,
+          "height": 1.04,
+          "left": -0.2133,
+          "tip": [
+            0.198426,
+            -0.48011
+          ],
+          "grip": [
+            0.148426,
+            -0.46011
+          ]
+        },
+        "strike": {
+          "file": "assets/fx/custom/xs09-strike.webp",
+          "width": 0.616877,
+          "height": 1.028603,
+          "left": -0.274332,
+          "tip": [
+            0.268462,
+            -0.703781
+          ],
+          "grip": [
+            0.218462,
+            -0.683781
+          ]
+        },
+        "follow": {
+          "file": "assets/fx/custom/xs09-follow.webp",
+          "width": 0.441644,
+          "height": 1.032877,
+          "left": -0.233644,
+          "tip": [
+            0.160986,
+            -0.515726
+          ],
+          "grip": [
+            0.110986,
+            -0.495726
+          ]
+        }
+      },
+      "idle": "assets/fx/custom/xs09-idle.webp"
+    },
+    "actions": [
+      {
+        "key": "normal",
+        "skillName": "沈空袖·普攻",
+        "route": "whisper",
+        "style": "xs110",
+        "direction": "纸羽贴袖而出，轻触即折。",
+        "releaseMs": 158,
+        "hitTimes": [
+          421
+        ],
+        "optionalFollow": false,
+        "baseDuration": 776,
+        "materialFile": "assets/fx/custom/xs09-atlas.webp",
+        "target": "enemy",
+        "diagonal": false,
+        "statusOnly": false,
+        "support": false,
+        "rule": "one p100",
+        "label": "常规单体"
+      },
+      {
+        "key": "skill",
+        "skillName": "袖响",
+        "route": "fold",
+        "style": "xs110",
+        "direction": "拂袖放出影偶，纸翼两次折返后划过对角。",
+        "releaseMs": 274,
+        "hitTimes": [
+          681
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1188,
+        "materialFile": "assets/fx/custom/xs09-atlas.webp",
+        "target": "enemy",
+        "diagonal": true,
+        "statusOnly": false,
+        "support": false,
+        "rule": "diag p175 hide",
+        "label": "固定对角"
+      },
+      {
+        "key": "xs110-skill-2",
+        "skillName": "暗响再发",
+        "route": "silentCourt",
+        "style": "xs110",
+        "direction": "暗幕从对角身后揭开，纸鸟反向掠出，红绳一紧，幕布复合。",
+        "releaseMs": 395,
+        "hitTimes": [
+          1048
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1766,
+        "materialFile": "assets/fx/custom/xs09-atlas.webp",
+        "target": "enemy",
+        "diagonal": true,
+        "statusOnly": false,
+        "support": false,
+        "rule": "diag strip p240",
+        "label": "固定对角"
+      }
+    ]
+  }
 }

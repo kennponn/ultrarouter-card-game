@@ -7,8 +7,6 @@ import (
 	cryptorand "crypto/rand"
 	_ "embed"
 	"encoding/binary"
-	"errors"
-	"fmt"
 	"math"
 	"slices"
 	"strings"
@@ -91,64 +89,7 @@ func towerRouteChoice(t *GachaTowerState, item string) error {
 	return nil
 }
 
-func towerEquipment(own *GachaOwnedGirl) (map[string]any, error) {
-	row := map[string]any{}
-	for _, kind := range []string{"chips", "gems"} {
-		keys := own.Chips
-		if kind == "gems" {
-			keys = own.Gems
-		}
-		items := make([]any, len(keys))
-		for i, key := range keys {
-			if key == "" {
-				continue
-			}
-			item, ok := parseGachaArtifactKey(key)
-			if !ok {
-				return nil, ErrGachaRunState
-			}
-			x := map[string]any{"family": item.Family, "quality": item.Quality, "level": item.Level, "rank": item.Rank}
-			if own.previousEquipmentGrowth {
-				x["previousGrowth"] = true
-			}
-			if item.ChipV4 != nil {
-				x["program"] = item.ChipV4.Program
-				x["frequencies"] = item.ChipV4.Frequencies
-				x["modules"] = item.ChipV4.Modules
-			}
-			if item.Gem != nil {
-				x["tendency"] = item.Gem.Tendency
-				x["rolls"] = item.Gem.Rolls
-			}
-			// Native attributes already include legacy equipment. Only current
-			// identities carry the newer triggered effects into the shared engine.
-			if item.ChipV4 == nil && item.Gem == nil {
-				continue
-			}
-			items[i] = x
-		}
-		row[kind] = items
-	}
-	if own.Curio != "" {
-		i, ok := parseGachaCurio(own.Curio)
-		if !ok {
-			return nil, ErrGachaRunState
-		}
-		row["curio"] = map[string]any{"template": i.Template, "quality": i.Quality, "level": i.Level, "rank": i.Rank, "modules": i.Modules, "open": i.Open, "previousGrowth": own.previousEquipmentGrowth}
-	}
-	if own.ChipResonance != "" {
-		row["chipResonance"] = own.ChipResonance
-	}
-	if own.GemResonance != "" {
-		row["gemResonance"] = own.GemResonance
-	}
-	if len(own.ChipProtocols) > 0 {
-		row["chipProtocols"] = own.ChipProtocols
-	}
-	return row, nil
-}
-
-func simulateTowerRuntime(t *GachaTowerState) (*GachaBattleReport, error) {
+func towerBattleRequest(t *GachaTowerState, seed uint32) (map[string]any, error) {
 	if t.Locked == nil || len(t.Locked.Squad) != 6 {
 		return nil, ErrGachaTeam
 	}
@@ -156,26 +97,11 @@ func simulateTowerRuntime(t *GachaTowerState) (*GachaBattleReport, error) {
 	if err != nil {
 		return nil, err
 	}
-	rows := map[string]any{}
-	native := make([]any, 0, 6)
-	for _, u := range units {
-		row, err := towerEquipment(u.runtimeOwn)
-		if err != nil {
-			return nil, err
-		}
-		nativeRow, err := u.runtimeRow()
-		if err != nil {
-			return nil, err
-		}
-		row["starGrowth"] = nativeRow["starGrowth"]
-		rows[fmt.Sprint(u.Slot)] = row
-		native = append(native, nativeRow)
-	}
-	var seed [4]byte
-	if _, err := cryptorand.Read(seed[:]); err != nil {
+	native, rows, err := battleRosterRows(units)
+	if err != nil {
 		return nil, err
 	}
-	request := map[string]any{"team": t.Locked.Squad, "floor": t.Cleared + 1, "blessing": t.Blessing, "path": t.Path, "seed": binary.LittleEndian.Uint32(seed[:]), "equipment": map[string]any{"ally": rows}, "nativeUnits": native}
+	request := map[string]any{"team": t.Locked.Squad, "floor": t.Cleared + 1, "blessing": t.Blessing, "path": t.Path, "seed": seed, "equipment": map[string]any{"ally": rows}, "nativeUnits": native}
 	if t.Locked.StarGrowth {
 		rules := gachaCultivation.StarGrowth
 		if t.Locked.PowerVersion < gachaStarRoutesVersion {
@@ -183,13 +109,17 @@ func simulateTowerRuntime(t *GachaTowerState) (*GachaBattleReport, error) {
 		}
 		request["starGrowthRules"] = rules
 	}
-	data, err := runGachaBattleWorker("tower", request)
+	return request, nil
+}
+
+func simulateTowerRuntime(t *GachaTowerState) (*GachaBattleReport, error) {
+	var seed [4]byte
+	if _, err := cryptorand.Read(seed[:]); err != nil {
+		return nil, err
+	}
+	request, err := towerBattleRequest(t, binary.LittleEndian.Uint32(seed[:]))
 	if err != nil {
 		return nil, err
 	}
-	var report GachaBattleReport
-	if common.Unmarshal(data, &report) != nil || report.Version != 2 || report.Rounds < 1 || report.Rounds > 30 || len(report.Allies) != 6 || len(report.Waves) != 1 || len(report.Waves[0]) != 6 || len(report.Events) == 0 || report.Win && report.TimedOut {
-		return nil, errors.New("invalid tower combat report")
-	}
-	return &report, nil
+	return runEncounterReport("tower", request, len(t.Locked.Squad))
 }

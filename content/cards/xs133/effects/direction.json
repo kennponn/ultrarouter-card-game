@@ -49,5 +49,83 @@
     "assets/fx/custom/skill-impact.png",
     "assets/fx/custom/ult-impact.png"
   ],
-  "status": "in_progress"
+  "status": "in_progress",
+  "batch10": {
+    "group": "机制代表",
+    "cardId": "xs133",
+    "name": "阮冬眠",
+    "element": "star",
+    "role": "tank",
+    "rarity": "A",
+    "actions": [
+      {
+        "key": "normal",
+        "skillName": "阮冬眠·普攻",
+        "route": "quill",
+        "style": "xs133",
+        "direction": "肩头抖出一根硬羽，羽梗先点中，绒毛滞留半拍。",
+        "releaseMs": 142,
+        "hitTimes": [
+          413
+        ],
+        "optionalFollow": false,
+        "baseDuration": 782,
+        "materialFile": "assets/fx/custom/xs10-atlas.webp",
+        "target": "enemy",
+        "diagonal": false,
+        "statusOnly": false,
+        "support": false,
+        "rule": "one p100",
+        "label": "常规单体"
+      },
+      {
+        "key": "skill",
+        "skillName": "白肩掩步",
+        "route": "shoulder",
+        "style": "xs133",
+        "direction": "从受援者外侧跨入，以肩承住坠下的白羽。",
+        "releaseMs": 241,
+        "hitTimes": [
+          606
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1103,
+        "materialFile": "assets/fx/custom/xs10-atlas.webp",
+        "target": "ally",
+        "diagonal": false,
+        "statusOnly": false,
+        "support": true,
+        "rule": "patient heal170 shield140",
+        "label": "常规敌人及同列友方"
+      },
+      {
+        "key": "xs133-skill-2",
+        "skillName": "空位救援",
+        "route": "rescue",
+        "style": "xs133",
+        "direction": "雪羽从全阵背风面滑落，披肩托住坠势，绒边先低后高，银光在折痕处停稳。",
+        "releaseMs": 356,
+        "hitTimes": [
+          995
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1721,
+        "materialFile": "assets/fx/custom/xs10-atlas.webp",
+        "target": "team",
+        "diagonal": false,
+        "statusOnly": false,
+        "support": true,
+        "rule": "team heal155 shield130 cleanse",
+        "label": "解弦川或生命最低友方"
+      }
+    ],
+    "spoken": "别怕，我在！",
+    "material": "down",
+    "palette": {
+      "primary": "#88B8F0",
+      "accent": "#F0FAFF",
+      "tone": "#162438",
+      "vignette": "#2C4970"
+    }
+  }
 }

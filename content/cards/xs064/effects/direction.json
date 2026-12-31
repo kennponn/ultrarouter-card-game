@@ -21,33 +21,114 @@
       "skillKey": "skill",
       "skillName": "沿影缝底",
       "skillText": "造成 100% 特攻，80% 概率捆绑 1 回合。 【霜时重构】A卡锁步控！沿影缝底捆绑高攻+减速降攻，触发「绝对时滞」穿盾冰爆！",
-      "mood": "fury",
-      "branchTag": "skill-fury",
-      "visualDirection": "沿影缝底捆绑敌方最高攻+减速降攻，触发绝对时滞穿盾冰爆",
-      "durationMs": 2420,
+      "ruleTarget": "当前攻击最高敌人",
+      "visualDirection": "绷线掠低，由靴边穿出，影丝收口。",
+      "durationMs": 1147,
       "hitTimes": [
-        1200
+        614
       ],
-      "scope": "targets"
+      "scope": "targets",
+      "actionTrack": {
+        "route": "thread",
+        "mode": "simultaneous",
+        "targetMode": "single",
+        "releaseMs": 243,
+        "recoveryMs": 533,
+        "optionalFollow": false,
+        "contactHeight": 0.22,
+        "reference": "龙焰葬送",
+        "practiceSeed": 2,
+        "practiceTargets": [
+          {
+            "uid": "e0",
+            "damage": 131
+          }
+        ],
+        "events": "按真实 UID 和段号取首触，受阻不绘制。治疗、护盾及状态独立结算，空间同拍去重。"
+      }
     },
     "ultimate": {
       "skillKey": "xs064-skill-2",
       "skillName": "同线拖步",
       "skillText": "主目标受 150% 特攻 并捆绑 1 回合；同列伙伴仅受减速 30% 1 回合，避免一技双封全部行动。 【霜时重构】同线拖步整列减速抽怒+碎盾55%并冻结敌方核心！",
-      "mood": "rage",
-      "branchTag": "xs064-skill-2-rage",
-      "visualDirection": "同线拖步整列减速抽怒+碎盾55%并冻结核心，A卡锁死全场",
-      "durationMs": 3520,
+      "ruleTarget": "最高攻击敌人与其同列伙伴",
+      "visualDirection": "针尖离开画布上缘后逐一入画，钉入影缝。低处的弯钩沿拖线收紧。",
+      "durationMs": 1403,
       "hitTimes": [
-        1800
+        778
       ],
-      "scope": "shared"
+      "scope": "targets",
+      "actionTrack": {
+        "route": "pin",
+        "mode": "simultaneous",
+        "targetMode": "column",
+        "releaseMs": 326,
+        "recoveryMs": 625,
+        "optionalFollow": false,
+        "contactHeight": 0.23,
+        "reference": "第十三声钟",
+        "practiceSeed": 2,
+        "practiceTargets": [
+          {
+            "uid": "e0",
+            "damage": 196
+          },
+          {
+            "uid": "e3",
+            "damage": 491,
+            "crit": true
+          }
+        ],
+        "events": "按真实 UID 和段号取首触，受阻不绘制。治疗、护盾及状态独立结算，空间同拍去重。"
+      }
+    },
+    "normal": {
+      "skillKey": "normal",
+      "skillName": "庄钉月·普攻",
+      "skillText": "造成 100% 特攻 特殊伤害，获得 30 怒气。",
+      "ruleTarget": "常规单体",
+      "visualDirection": "反腕穿针，短线轻弹。",
+      "durationMs": 784,
+      "hitTimes": [
+        426
+      ],
+      "scope": "targets",
+      "actionTrack": {
+        "route": "thread",
+        "mode": "simultaneous",
+        "targetMode": "single",
+        "releaseMs": 166,
+        "recoveryMs": 358,
+        "optionalFollow": false,
+        "contactHeight": 0.48,
+        "reference": "龙焰葬送",
+        "practiceSeed": 2,
+        "practiceTargets": [
+          {
+            "uid": "e0",
+            "damage": 131
+          }
+        ],
+        "events": "按真实 UID 和段号取首触，受阻不绘制。治疗、护盾及状态独立结算，空间同拍去重。"
+      }
     }
   },
   "assets": [
     "assets/fx/custom/cast-seal.png",
     "assets/fx/custom/skill-impact.png",
-    "assets/fx/custom/ult-impact.png"
+    "assets/fx/custom/ult-impact.png",
+    "assets/fx/custom/xs05-plate.png",
+    "assets/fx/custom/xs05-figures.png",
+    "assets/fx/custom/xs05-materials.webp"
   ],
-  "status": "in_progress"
+  "status": "review",
+  "visualRevision": "xs05",
+  "palette": [
+    "#2a103c",
+    "#ad76ff",
+    "#ffdcfa"
+  ],
+  "concept": "银针与月紫线。肩头捻线，低手落针，手腕回勾时线头迟一步收紧。",
+  "anchors": "xs05-atlas.json 记录相对脚底的姿态、握点与尖端估计。落物取格零下缘，横向取格一右缘，破口贴地，碎屑以中心为轴。阵位左右镜像。",
+  "avoid": "无光球、几何占位、全屏闪白、假目标和伤害。人物及 UI 前保留负空间。"
 }

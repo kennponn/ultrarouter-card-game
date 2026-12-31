@@ -18,6 +18,18 @@ import (
 
 // Session-only handler coverage lives in model/gacha_game_test.go. These
 // database-free cases cover transport parsing not exercised by that matrix.
+func TestGachaActionFields(t *testing.T) {
+	gin.SetMode(gin.TestMode)
+	for _, payload := range []string{`{"action":"train","card_power":1}`, `{"action":"train","config":{"atk":1}}`, `{"action":"train","whale_order":{"rank":1}}`, `{"action":"train","materials":{"item":{"level":1}}}`} {
+		rec := httptest.NewRecorder()
+		c, _ := gin.CreateTestContext(rec)
+		c.Request = httptest.NewRequest(http.MethodPost, "/", strings.NewReader(payload))
+		_, ok := decodeGachaAction(c)
+		require.False(t, ok)
+		require.Equal(t, http.StatusBadRequest, rec.Code)
+	}
+}
+
 func TestGachaIntentDecoder(t *testing.T) {
 	gin.SetMode(gin.TestMode)
 	t.Run("finish_accepts_only_intent_values", func(t *testing.T) {
@@ -204,4 +216,97 @@ func TestGachaAuthorityStaticCatalog(t *testing.T) {
 		assert.False(t, ok)
 		assert.Equal(t, http.StatusBadRequest, rec.Code)
 	})
+}
+
+func TestGachaBountyViewRevision(t *testing.T) {
+	gin.SetMode(gin.TestMode)
+	view := &model.GachaBountyView{Revision: 9, Save: &model.GachaGameState{}}
+	read := func(base, tag string) *httptest.ResponseRecorder {
+		w := httptest.NewRecorder()
+		c, _ := gin.CreateTestContext(w)
+		c.Request = httptest.NewRequest(http.MethodGet, "/bounty", nil)
+		c.Request.Header.Set("X-Gacha-Base-Revision", base)
+		c.Request.Header.Set("If-None-Match", tag)
+		writeBountyView(c, view)
+		return w
+	}
+	slim := read("9", "")
+	require.Equal(t, http.StatusOK, slim.Code)
+	require.NotContains(t, slim.Body.String(), `"save":`)
+	require.Contains(t, slim.Body.String(), `"revision":9`)
+	require.NotNil(t, view.Save)
+	tag := slim.Header().Get("ETag")
+	require.NotEmpty(t, tag)
+	view.ServerNow++
+	require.Equal(t, http.StatusNotModified, read("9", tag).Code)
+	for _, base := range []string{"", "8", "10", "invalid", "-1"} {
+		full := read(base, tag)
+		require.Equal(t, http.StatusOK, full.Code)
+		require.Contains(t, full.Body.String(), `"save":`)
+	}
+	view.Revision++
+	require.Contains(t, read("9", tag).Body.String(), `"save":`)
+}
+
+func TestGachaBattleErrors(t *testing.T) {
+	gin.SetMode(gin.TestMode)
+	for _, tc := range []struct {
+		err         error
+		status      int
+		code, retry string
+	}{
+		{model.ErrGachaBattleInput, http.StatusConflict, "GACHA_BATTLE_INPUT", ""},
+		{model.ErrGachaBattleBusy, http.StatusServiceUnavailable, "GACHA_BATTLE_BUSY", "1"},
+		{model.ErrGachaBattleUnavailable, http.StatusServiceUnavailable, "GACHA_BATTLE_UNAVAILABLE", ""},
+	} {
+		t.Run(tc.code, func(t *testing.T) {
+			recorder := httptest.NewRecorder()
+			c, _ := gin.CreateTestContext(recorder)
+			writeGachaError(c, tc.err)
+			require.Equal(t, tc.status, recorder.Code)
+			require.Equal(t, tc.retry, recorder.Header().Get("Retry-After"))
+			var reply struct {
+				Success bool   `json:"success"`
+				Code    string `json:"code"`
+				Message string `json:"message"`
+			}
+			require.NoError(t, json.Unmarshal(recorder.Body.Bytes(), &reply))
+			require.False(t, reply.Success)
+			require.Equal(t, tc.code, reply.Code)
+			require.NotEmpty(t, reply.Message)
+			require.NotContains(t, reply.Message, tc.err.Error())
+		})
+	}
+}
+
+func TestGachaGuildSweepResponse(t *testing.T) {
+	gin.SetMode(gin.TestMode)
+	r := &model.GachaBattleReport{
+		Allies: []model.GachaBattleUnit{{GachaBattleSnapshot: model.GachaBattleSnapshot{UID: "a"}}},
+		Waves:  [][]model.GachaBattleUnit{{{GachaBattleSnapshot: model.GachaBattleSnapshot{UID: "b"}}}},
+		Events: []model.GachaBattleEvent{{Src: "a", Targets: []model.GachaBattleTarget{{UID: "b", Damage: 90}}}},
+	}
+	receipt := &model.GachaActionResult{GuildBattle: &model.GachaGuildBattleResult{Report: r, Damage: 72}}
+	render := func(header string) string {
+		w := httptest.NewRecorder()
+		c, _ := gin.CreateTestContext(w)
+		c.Request = httptest.NewRequest(http.MethodPost, "/action", nil)
+		c.Request.Header.Set("X-Gacha-Guild-Stats", header)
+		writeGachaActionResponse(c, receipt)
+		require.Equal(t, http.StatusOK, w.Code)
+		require.Equal(t, "no-store", w.Header().Get("Cache-Control"))
+		return w.Body.String()
+	}
+	summary := render("1")
+	require.Contains(t, summary, `"damage":72`)
+	require.Contains(t, summary, `"damage":90`)
+	require.Contains(t, summary, `"taken":90`)
+	for _, field := range []string{`"allies":`, `"waves":`, `"events":`} {
+		require.NotContains(t, summary, field)
+	}
+	live := render("")
+	require.Contains(t, live, `"events":`)
+	require.Equal(t, live, render("0"))
+	require.Less(t, len(summary), len(live))
+	require.Len(t, r.Events, 1)
 }

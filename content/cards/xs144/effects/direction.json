@@ -49,5 +49,82 @@
     "assets/fx/custom/skill-impact.png",
     "assets/fx/custom/ult-impact.png"
   ],
-  "status": "in_progress"
+  "status": "in_progress",
+  "batch12": {
+    "group": "机制代表",
+    "cardId": "xs144",
+    "name": "杜团",
+    "element": "earth",
+    "role": "support",
+    "rarity": "SSR",
+    "actions": [
+      {
+        "key": "normal",
+        "skillName": "杜团·普攻",
+        "route": "grain",
+        "style": "xs144",
+        "direction": "捻起一粒带芒的谷子，弹过碗沿。",
+        "releaseMs": 147,
+        "hitTimes": [
+          399
+        ],
+        "optionalFollow": false,
+        "baseDuration": 748,
+        "materialFile": "assets/fx/custom/xs12-atlas.webp",
+        "target": "enemy",
+        "statusOnly": false,
+        "support": false,
+        "rule": "one m100",
+        "label": "常规单体"
+      },
+      {
+        "key": "skill",
+        "skillName": "配袖",
+        "route": "sleeve",
+        "style": "xs144",
+        "direction": "双袖从腰侧展开，纱面随手腕抬升，向上拂去同伴身边的尘埃。",
+        "releaseMs": 284,
+        "hitTimes": [
+          704
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1216,
+        "materialFile": "assets/fx/custom/xs12-atlas.webp",
+        "target": "team",
+        "statusOnly": false,
+        "support": true,
+        "rule": "team shield120 cleanse",
+        "label": "队仓内两枚相容遗痕"
+      },
+      {
+        "key": "xs144-skill-2",
+        "skillName": "起衣",
+        "route": "harvest",
+        "style": "xs144",
+        "direction": "披帛从两翼铺到稻浪上，碗沿托住六处暖光，稻穗承重弯腰，再从脚边依次起伏。",
+        "releaseMs": 404,
+        "hitTimes": [
+          1061
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1834,
+        "materialFile": "assets/fx/custom/xs12-atlas.webp",
+        "target": "team",
+        "statusOnly": false,
+        "support": true,
+        "rule": "team heal165 shield130 inspire",
+        "label": "所选旧车道的空侧位"
+      }
+    ],
+    "spoken": "新衣，暖千家！",
+    "material": "grain",
+    "palette": {
+      "primary": "#ff9a45",
+      "accent": "#fff2aa",
+      "tone": "#42200e",
+      "vignette": "#543F29"
+    },
+    "voiceFile": "content/cards/xs144/assets/audio/xs12-ultimate.mp3",
+    "voiceSha256": "5dd052a12119fce32de1523ec6fd6bfecc54e651f7f1564ec77c683a090a6767"
+  }
 }

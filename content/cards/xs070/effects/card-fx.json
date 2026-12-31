@@ -8,45 +8,205 @@
       "skillName": "拆梦结",
       "variant": "default",
       "defaultVariant": true,
-      "mode": "sheet",
-      "slug": "xs070-skill-default",
-      "file": "assets/fx/sequence-v2/skill-batch14.png",
-      "columns": 6,
-      "rows": 4,
-      "frames": 24,
-      "mood": "calm",
-      "subPalette": "r6_dark_moon_string",
+      "mode": "action",
+      "slug": "xs070-skill-xs03",
       "palette": {
-        "primary": "#9C75E6",
-        "accent": "#A8FFDC",
-        "tone": "#1B1530",
-        "vignette": "#382963"
+        "primary": "#70e7c1",
+        "accent": "#f3daff",
+        "tone": "#171b3b",
+        "vignette": "#171b3b"
       },
-      "env": {
-        "theme": "starfield",
-        "tone": "#1B1530",
-        "vignette": "#382963",
-        "rim": "#C4A3FF",
-        "accent": "#A8FFDC",
-        "intensity": 0.85,
-        "motes": 24,
-        "groundPool": true,
-        "shatterOnUlt": false,
-        "hitStopOnUlt": false
-      },
-      "baseDuration": 2400,
+      "baseDuration": 1160,
       "hitTimes": [
-        1180
+        650
       ],
       "playbackRate": 1,
       "scope": "targets",
-      "sizeFactor": 0.72,
       "layer": "both",
       "blend": "normal",
+      "sizeFactor": 0.87,
       "anchor": {
         "x": 0.5,
-        "y": 0.72
-      }
+        "y": 0.5
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 251
+        },
+        {
+          "id": "hit-01",
+          "at": 650
+        },
+        {
+          "id": "recover-start",
+          "at": 740
+        },
+        {
+          "id": "recover-end",
+          "at": 1160
+        }
+      ],
+      "reconstructionBatch": "xs-fx-batch03",
+      "sourceFrames": [
+        "assets/fx/custom/xs03-plate.png",
+        "assets/fx/custom/xs03-figures.png"
+      ],
+      "action": {
+        "cardId": "xs070",
+        "style": "silk",
+        "route": "untie",
+        "normal": false,
+        "ultimate": false,
+        "releaseMs": 251,
+        "hitTimes": [
+          650
+        ],
+        "recoveryMs": 510,
+        "stride": 0.098,
+        "lift": 0.072,
+        "force": 0,
+        "mode": "simultaneous",
+        "direction": "掌边丝线分入己方后排，解结后月蛾贴肩升起，不施加击退",
+        "materialFile": "assets/fx/custom/xs03-materials.webp",
+        "ink": "#171b3b",
+        "poses": {
+          "windup": {
+            "file": "assets/battle/windup.webp",
+            "height": 0.96373,
+            "width": 0.35874,
+            "left": -0.19449,
+            "tip": [
+              0.1424,
+              -0.39745
+            ]
+          },
+          "strike": {
+            "file": "assets/battle/strike.webp",
+            "height": 0.96373,
+            "width": 0.3985,
+            "left": -0.19062,
+            "tip": [
+              0.14566,
+              -0.39072
+            ]
+          },
+          "follow": {
+            "file": "assets/battle/follow.webp",
+            "height": 0.96126,
+            "width": 0.41377,
+            "left": -0.20772,
+            "tip": [
+              0.16708,
+              -0.66292
+            ]
+          }
+        },
+        "cells": [
+          [
+            7,
+            7,
+            370,
+            215
+          ],
+          [
+            391,
+            7,
+            281,
+            370
+          ],
+          [
+            7,
+            391,
+            357,
+            370
+          ],
+          [
+            391,
+            391,
+            370,
+            331
+          ]
+        ],
+        "edges": [
+          [
+            0.3649,
+            0.9814,
+            0.9919,
+            0.4047
+          ],
+          [
+            0.2954,
+            0.9892,
+            0.9858,
+            0.6162
+          ],
+          [
+            0.2073,
+            0.9892,
+            0.9888,
+            0.4757
+          ],
+          [
+            0.5324,
+            0.9879,
+            0.9892,
+            0.0725
+          ]
+        ],
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 251
+          },
+          {
+            "id": "hit-01",
+            "at": 650
+          },
+          {
+            "id": "recover-start",
+            "at": 740
+          },
+          {
+            "id": "recover-end",
+            "at": 1160
+          }
+        ]
+      },
+      "flight": {
+        "motif": "silk",
+        "colors": [
+          "#70e7c1",
+          "#f3daff"
+        ],
+        "hitMode": "simultaneous",
+        "releaseMs": 251,
+        "recoverMs": 740,
+        "targetMode": "team",
+        "row": "back",
+        "diagonal": false,
+        "support": true,
+        "subtitle": "掌边丝线分入己方后排，解结后月蛾贴肩升起，不施加击退",
+        "tuning": {
+          "chargeMs": 251,
+          "travelMs": 489,
+          "recoveryMs": 420,
+          "scale": 1,
+          "shake": 0,
+          "flash": 0.12,
+          "cutin": false,
+          "particleScale": 0.78
+        }
+      },
+      "legacyFile": "assets/fx/sequence-v2/skill-batch14.png"
     },
     {
       "name": "霍幺娘",
@@ -54,44 +214,409 @@
       "skillName": "月下调弦",
       "variant": "default",
       "defaultVariant": true,
-      "mode": "sheet",
-      "slug": "xs070-ult-default",
-      "file": "assets/fx/sequence-v2/xs070-skill-2-batch14.png",
-      "columns": 8,
-      "rows": 8,
-      "frames": 64,
-      "mood": "normal",
-      "subPalette": "r6_dark_moon_string",
+      "mode": "action",
+      "slug": "xs070-ultimate-xs03",
       "palette": {
-        "primary": "#9C75E6",
-        "accent": "#A8FFDC",
-        "tone": "#1B1530",
-        "vignette": "#382963"
+        "primary": "#70e7c1",
+        "accent": "#f3daff",
+        "tone": "#171b3b",
+        "vignette": "#171b3b"
       },
-      "env": {
-        "theme": "starfield",
-        "tone": "#1B1530",
-        "vignette": "#382963",
-        "rim": "#C4A3FF",
-        "accent": "#A8FFDC",
-        "intensity": 1.12,
-        "motes": 38,
-        "groundPool": true,
-        "shatterOnUlt": false,
-        "hitStopOnUlt": false
-      },
-      "baseDuration": 3460,
+      "baseDuration": 1486,
       "hitTimes": [
-        1760
+        784
       ],
       "playbackRate": 1,
-      "scope": "shared",
-      "sizeFactor": 0.58,
+      "scope": "targets",
       "layer": "both",
       "blend": "normal",
+      "sizeFactor": 1,
       "anchor": {
         "x": 0.5,
-        "y": 0.72
+        "y": 0.5
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 324
+        },
+        {
+          "id": "hit-01",
+          "at": 784
+        },
+        {
+          "id": "recover-start",
+          "at": 874
+        },
+        {
+          "id": "recover-end",
+          "at": 1486
+        }
+      ],
+      "reconstructionBatch": "xs-fx-batch03",
+      "sourceFrames": [
+        "assets/fx/custom/xs03-plate.png",
+        "assets/fx/custom/xs03-figures.png"
+      ],
+      "action": {
+        "cardId": "xs070",
+        "style": "silk",
+        "route": "tune",
+        "normal": false,
+        "ultimate": true,
+        "releaseMs": 324,
+        "hitTimes": [
+          784
+        ],
+        "recoveryMs": 702,
+        "stride": 0.14,
+        "lift": 0.095,
+        "force": 0,
+        "mode": "simultaneous",
+        "direction": "从同一梦结依距离牵出丝线，同拍为己方调弦，月蛾回绕肩上",
+        "materialFile": "assets/fx/custom/xs03-materials.webp",
+        "ink": "#171b3b",
+        "poses": {
+          "windup": {
+            "file": "assets/battle/windup.webp",
+            "height": 0.96373,
+            "width": 0.35874,
+            "left": -0.19449,
+            "tip": [
+              0.1424,
+              -0.39745
+            ]
+          },
+          "strike": {
+            "file": "assets/battle/strike.webp",
+            "height": 0.96373,
+            "width": 0.3985,
+            "left": -0.19062,
+            "tip": [
+              0.14566,
+              -0.39072
+            ]
+          },
+          "follow": {
+            "file": "assets/battle/follow.webp",
+            "height": 0.96126,
+            "width": 0.41377,
+            "left": -0.20772,
+            "tip": [
+              0.16708,
+              -0.66292
+            ]
+          }
+        },
+        "cells": [
+          [
+            7,
+            7,
+            370,
+            215
+          ],
+          [
+            391,
+            7,
+            281,
+            370
+          ],
+          [
+            7,
+            391,
+            357,
+            370
+          ],
+          [
+            391,
+            391,
+            370,
+            331
+          ]
+        ],
+        "edges": [
+          [
+            0.3649,
+            0.9814,
+            0.9919,
+            0.4047
+          ],
+          [
+            0.2954,
+            0.9892,
+            0.9858,
+            0.6162
+          ],
+          [
+            0.2073,
+            0.9892,
+            0.9888,
+            0.4757
+          ],
+          [
+            0.5324,
+            0.9879,
+            0.9892,
+            0.0725
+          ]
+        ],
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 324
+          },
+          {
+            "id": "hit-01",
+            "at": 784
+          },
+          {
+            "id": "recover-start",
+            "at": 874
+          },
+          {
+            "id": "recover-end",
+            "at": 1486
+          }
+        ]
+      },
+      "flight": {
+        "motif": "silk",
+        "colors": [
+          "#70e7c1",
+          "#f3daff"
+        ],
+        "hitMode": "simultaneous",
+        "releaseMs": 324,
+        "recoverMs": 874,
+        "targetMode": "team",
+        "row": null,
+        "diagonal": false,
+        "support": true,
+        "subtitle": "从同一梦结依距离牵出丝线，同拍为己方调弦，月蛾回绕肩上",
+        "tuning": {
+          "chargeMs": 324,
+          "travelMs": 550,
+          "recoveryMs": 612,
+          "scale": 1,
+          "shake": 0,
+          "flash": 0.12,
+          "cutin": false,
+          "particleScale": 0.78
+        }
+      },
+      "legacyFile": "assets/fx/sequence-v2/xs070-skill-2-batch14.png"
+    },
+    {
+      "name": "霍幺娘",
+      "skillKey": "normal",
+      "skillName": "霍幺娘·普攻",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "action",
+      "slug": "xs070-normal-xs03",
+      "palette": {
+        "primary": "#70e7c1",
+        "accent": "#f3daff",
+        "tone": "#171b3b",
+        "vignette": "#171b3b"
+      },
+      "baseDuration": 767,
+      "hitTimes": [
+        391
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "layer": "both",
+      "blend": "normal",
+      "sizeFactor": 0.64,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 164
+        },
+        {
+          "id": "hit-01",
+          "at": 391
+        },
+        {
+          "id": "recover-start",
+          "at": 481
+        },
+        {
+          "id": "recover-end",
+          "at": 767
+        }
+      ],
+      "reconstructionBatch": "xs-fx-batch03",
+      "sourceFrames": [
+        "assets/fx/custom/xs03-plate.png",
+        "assets/fx/custom/xs03-figures.png"
+      ],
+      "action": {
+        "cardId": "xs070",
+        "style": "silk",
+        "route": "moth",
+        "normal": true,
+        "ultimate": false,
+        "releaseMs": 164,
+        "hitTimes": [
+          391
+        ],
+        "recoveryMs": 376,
+        "stride": 0.052,
+        "lift": 0.04,
+        "force": 0.42,
+        "mode": "simultaneous",
+        "direction": "月蛾贴袖飞出，绕下弧掠过单人，羽粉缓落",
+        "materialFile": "assets/fx/custom/xs03-materials.webp",
+        "ink": "#171b3b",
+        "poses": {
+          "windup": {
+            "file": "assets/battle/windup.webp",
+            "height": 0.96373,
+            "width": 0.35874,
+            "left": -0.19449,
+            "tip": [
+              0.1424,
+              -0.39745
+            ]
+          },
+          "strike": {
+            "file": "assets/battle/strike.webp",
+            "height": 0.96373,
+            "width": 0.3985,
+            "left": -0.19062,
+            "tip": [
+              0.14566,
+              -0.39072
+            ]
+          },
+          "follow": {
+            "file": "assets/battle/follow.webp",
+            "height": 0.96126,
+            "width": 0.41377,
+            "left": -0.20772,
+            "tip": [
+              0.16708,
+              -0.66292
+            ]
+          }
+        },
+        "cells": [
+          [
+            7,
+            7,
+            370,
+            215
+          ],
+          [
+            391,
+            7,
+            281,
+            370
+          ],
+          [
+            7,
+            391,
+            357,
+            370
+          ],
+          [
+            391,
+            391,
+            370,
+            331
+          ]
+        ],
+        "edges": [
+          [
+            0.3649,
+            0.9814,
+            0.9919,
+            0.4047
+          ],
+          [
+            0.2954,
+            0.9892,
+            0.9858,
+            0.6162
+          ],
+          [
+            0.2073,
+            0.9892,
+            0.9888,
+            0.4757
+          ],
+          [
+            0.5324,
+            0.9879,
+            0.9892,
+            0.0725
+          ]
+        ],
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 164
+          },
+          {
+            "id": "hit-01",
+            "at": 391
+          },
+          {
+            "id": "recover-start",
+            "at": 481
+          },
+          {
+            "id": "recover-end",
+            "at": 767
+          }
+        ]
+      },
+      "flight": {
+        "motif": "silk",
+        "colors": [
+          "#70e7c1",
+          "#f3daff"
+        ],
+        "hitMode": "simultaneous",
+        "releaseMs": 164,
+        "recoverMs": 481,
+        "targetMode": "enemy",
+        "row": null,
+        "diagonal": false,
+        "support": false,
+        "subtitle": "月蛾贴袖飞出，绕下弧掠过单人，羽粉缓落",
+        "tuning": {
+          "chargeMs": 164,
+          "travelMs": 317,
+          "recoveryMs": 286,
+          "scale": 1,
+          "shake": 0,
+          "flash": 0.12,
+          "cutin": false,
+          "particleScale": 0.78
+        }
       }
     }
   ]

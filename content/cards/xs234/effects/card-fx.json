@@ -94,5 +94,604 @@
         "y": 0.72
       }
     }
-  ]
+  ],
+  "batch16": {
+    "preset": "xs-fx-batch16",
+    "runtime": "fx/batch16-action.js",
+    "entries": [
+      {
+        "cardId": "xs234",
+        "skillKey": "normal",
+        "skillName": "鹿三桩·普攻",
+        "name": "鹿三桩",
+        "palette": {
+          "primary": "#45da95",
+          "accent": "#fffaa8",
+          "tone": "#103033",
+          "vignette": "#205938"
+        },
+        "variant": "default",
+        "defaultVariant": true,
+        "mode": "action",
+        "slug": "xs234-antler",
+        "hitTimes": [
+          411
+        ],
+        "baseDuration": 754,
+        "action": {
+          "cells": [
+            [
+              6,
+              6,
+              372,
+              195
+            ],
+            [
+              390,
+              6,
+              306,
+              372
+            ],
+            [
+              774,
+              6,
+              372,
+              362
+            ],
+            [
+              6,
+              390,
+              315,
+              372
+            ],
+            [
+              390,
+              390,
+              372,
+              335
+            ],
+            [
+              774,
+              390,
+              372,
+              276
+            ],
+            [
+              6,
+              774,
+              362,
+              372
+            ]
+          ],
+          "poses": {
+            "windup": {
+              "file": "assets/fx/custom/xs16-windup.webp",
+              "width": 0.600649,
+              "height": 0.982143,
+              "left": -0.400162,
+              "tip": [
+                0.122565,
+                -0.788961
+              ],
+              "grip": [
+                0.072565,
+                -0.768961
+              ]
+            },
+            "strike": {
+              "file": "assets/fx/custom/xs16-strike.webp",
+              "width": 0.680195,
+              "height": 0.974026,
+              "left": -0.511153,
+              "tip": [
+                0.013198,
+                -0.428571
+              ],
+              "grip": [
+                -0.036802,
+                -0.408571
+              ]
+            },
+            "follow": {
+              "file": "assets/fx/custom/xs16-follow.webp",
+              "width": 0.758117,
+              "height": 0.951299,
+              "left": -0.59138,
+              "tip": [
+                0.04336,
+                -0.753247
+              ],
+              "grip": [
+                -0.00664,
+                -0.733247
+              ]
+            }
+          },
+          "idle": "assets/fx/custom/xs16-idle.webp",
+          "tip": [
+            0.99328,
+            0.564103
+          ],
+          "materialFile": "assets/fx/custom/xs16-atlas.webp",
+          "style": "xs234",
+          "cardId": "xs234",
+          "normal": true,
+          "ultimate": false,
+          "route": "antler",
+          "releaseMs": 153,
+          "hitTimes": [
+            411
+          ],
+          "recoveryMs": 343,
+          "mode": "simultaneous",
+          "sky": false,
+          "approach": "cast",
+          "stride": 0.032,
+          "pull": 0.069,
+          "tilt": -0.087,
+          "lift": 0.095,
+          "support": false,
+          "direction": "翻掌弹出鹿角枝，细杈在尖端之后摆回。",
+          "sound": "xs234",
+          "line": "万木，听令！",
+          "optionalFollow": false,
+          "statusOnly": false,
+          "mixed": false,
+          "force": 0.52,
+          "motion": {
+            "arc": 0.28,
+            "contact": 0.46,
+            "ink": "#103033",
+            "shake": false
+          }
+        },
+        "legacyFile": "assets/fx/sequence-v2/skill-batch21.png",
+        "scope": "targets",
+        "layer": "both",
+        "playbackRate": 1,
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 153
+          },
+          {
+            "id": "hit-01",
+            "at": 411
+          },
+          {
+            "id": "recover-start",
+            "at": 501
+          },
+          {
+            "id": "recover-end",
+            "at": 754
+          }
+        ],
+        "flight": {
+          "motif": "xs234",
+          "colors": [
+            "#45da95",
+            "#fffaa8"
+          ],
+          "releaseMs": 153,
+          "recoverMs": 501,
+          "hitMode": "simultaneous",
+          "targetMode": "enemy",
+          "targetCount": 1,
+          "support": false,
+          "subtitle": "翻掌弹出鹿角枝，细杈在尖端之后摆回。",
+          "tuning": {
+            "chargeMs": 153,
+            "travelMs": 348,
+            "recoveryMs": 253,
+            "shake": 0,
+            "flash": 0,
+            "scale": 1,
+            "cutin": false,
+            "particleScale": 0.8
+          }
+        }
+      },
+      {
+        "cardId": "xs234",
+        "skillKey": "skill",
+        "skillName": "一列一桩",
+        "name": "鹿三桩",
+        "palette": {
+          "primary": "#45da95",
+          "accent": "#fffaa8",
+          "tone": "#103033",
+          "vignette": "#205938"
+        },
+        "variant": "default",
+        "defaultVariant": true,
+        "mode": "action",
+        "slug": "xs234-totem",
+        "hitTimes": [
+          808
+        ],
+        "baseDuration": 1398,
+        "action": {
+          "cells": [
+            [
+              6,
+              6,
+              372,
+              195
+            ],
+            [
+              390,
+              6,
+              306,
+              372
+            ],
+            [
+              774,
+              6,
+              372,
+              362
+            ],
+            [
+              6,
+              390,
+              315,
+              372
+            ],
+            [
+              390,
+              390,
+              372,
+              335
+            ],
+            [
+              774,
+              390,
+              372,
+              276
+            ],
+            [
+              6,
+              774,
+              362,
+              372
+            ]
+          ],
+          "poses": {
+            "windup": {
+              "file": "assets/fx/custom/xs16-windup.webp",
+              "width": 0.600649,
+              "height": 0.982143,
+              "left": -0.400162,
+              "tip": [
+                0.122565,
+                -0.788961
+              ],
+              "grip": [
+                0.072565,
+                -0.768961
+              ]
+            },
+            "strike": {
+              "file": "assets/fx/custom/xs16-strike.webp",
+              "width": 0.680195,
+              "height": 0.974026,
+              "left": -0.511153,
+              "tip": [
+                0.013198,
+                -0.428571
+              ],
+              "grip": [
+                -0.036802,
+                -0.408571
+              ]
+            },
+            "follow": {
+              "file": "assets/fx/custom/xs16-follow.webp",
+              "width": 0.758117,
+              "height": 0.951299,
+              "left": -0.59138,
+              "tip": [
+                0.04336,
+                -0.753247
+              ],
+              "grip": [
+                -0.00664,
+                -0.733247
+              ]
+            }
+          },
+          "idle": "assets/fx/custom/xs16-idle.webp",
+          "tip": [
+            0.99328,
+            0.564103
+          ],
+          "materialFile": "assets/fx/custom/xs16-atlas.webp",
+          "style": "xs234",
+          "cardId": "xs234",
+          "normal": false,
+          "ultimate": false,
+          "route": "totem",
+          "releaseMs": 310,
+          "hitTimes": [
+            808
+          ],
+          "recoveryMs": 590,
+          "mode": "simultaneous",
+          "sky": false,
+          "approach": "cast",
+          "stride": 0.032,
+          "pull": 0.069,
+          "tilt": -0.087,
+          "lift": 0.095,
+          "support": true,
+          "direction": "双手抱桩，木纹从土里旋出，鹿角分叉。图腾由阵法管理，光影先退。",
+          "sound": "xs234",
+          "line": "万木，听令！",
+          "optionalFollow": false,
+          "statusOnly": true,
+          "register": "formation16",
+          "mixed": false,
+          "force": 0,
+          "motion": {
+            "arc": -0.32,
+            "contact": 0.36,
+            "ink": "#103033",
+            "shake": false
+          }
+        },
+        "legacyFile": "assets/fx/sequence-v2/skill-batch21.png",
+        "scope": "targets",
+        "layer": "both",
+        "playbackRate": 1,
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 310
+          },
+          {
+            "id": "hit-01",
+            "at": 808
+          },
+          {
+            "id": "recover-start",
+            "at": 898
+          },
+          {
+            "id": "recover-end",
+            "at": 1398
+          }
+        ],
+        "flight": {
+          "motif": "xs234",
+          "colors": [
+            "#45da95",
+            "#fffaa8"
+          ],
+          "releaseMs": 310,
+          "recoverMs": 898,
+          "hitMode": "simultaneous",
+          "targetMode": "self",
+          "targetCount": 1,
+          "support": true,
+          "subtitle": "双手抱桩，木纹从土里旋出，鹿角分叉。图腾由阵法管理，光影先退。",
+          "tuning": {
+            "chargeMs": 310,
+            "travelMs": 588,
+            "recoveryMs": 500,
+            "shake": 0,
+            "flash": 0,
+            "scale": 1,
+            "cutin": false,
+            "particleScale": 0.8
+          }
+        }
+      },
+      {
+        "cardId": "xs234",
+        "skillKey": "xs234-skill-2",
+        "skillName": "万象图腾",
+        "name": "鹿三桩",
+        "palette": {
+          "primary": "#45da95",
+          "accent": "#fffaa8",
+          "tone": "#103033",
+          "vignette": "#205938"
+        },
+        "variant": "default",
+        "defaultVariant": true,
+        "mode": "action",
+        "slug": "xs234-grove",
+        "hitTimes": [
+          1270
+        ],
+        "baseDuration": 2206,
+        "action": {
+          "cells": [
+            [
+              6,
+              6,
+              372,
+              195
+            ],
+            [
+              390,
+              6,
+              306,
+              372
+            ],
+            [
+              774,
+              6,
+              372,
+              362
+            ],
+            [
+              6,
+              390,
+              315,
+              372
+            ],
+            [
+              390,
+              390,
+              372,
+              335
+            ],
+            [
+              774,
+              390,
+              372,
+              276
+            ],
+            [
+              6,
+              774,
+              362,
+              372
+            ]
+          ],
+          "poses": {
+            "windup": {
+              "file": "assets/fx/custom/xs16-windup.webp",
+              "width": 0.600649,
+              "height": 0.982143,
+              "left": -0.400162,
+              "tip": [
+                0.122565,
+                -0.788961
+              ],
+              "grip": [
+                0.072565,
+                -0.768961
+              ]
+            },
+            "strike": {
+              "file": "assets/fx/custom/xs16-strike.webp",
+              "width": 0.680195,
+              "height": 0.974026,
+              "left": -0.511153,
+              "tip": [
+                0.013198,
+                -0.428571
+              ],
+              "grip": [
+                -0.036802,
+                -0.408571
+              ]
+            },
+            "follow": {
+              "file": "assets/fx/custom/xs16-follow.webp",
+              "width": 0.758117,
+              "height": 0.951299,
+              "left": -0.59138,
+              "tip": [
+                0.04336,
+                -0.753247
+              ],
+              "grip": [
+                -0.00664,
+                -0.733247
+              ]
+            }
+          },
+          "idle": "assets/fx/custom/xs16-idle.webp",
+          "tip": [
+            0.99328,
+            0.564103
+          ],
+          "materialFile": "assets/fx/custom/xs16-atlas.webp",
+          "style": "xs234",
+          "cardId": "xs234",
+          "normal": false,
+          "ultimate": true,
+          "route": "grove",
+          "releaseMs": 483,
+          "hitTimes": [
+            1270
+          ],
+          "recoveryMs": 936,
+          "mode": "simultaneous",
+          "sky": false,
+          "approach": "cast",
+          "stride": 0.032,
+          "pull": 0.069,
+          "tilt": -0.087,
+          "lift": 0.095,
+          "support": true,
+          "direction": "从黑土深处传来木节拔长的声响，白鹿探出云冠。巨角挑起枝蔓，沿同伴脚下的根须同时开花。",
+          "sound": "xs234",
+          "line": "万木，听令！",
+          "optionalFollow": false,
+          "statusOnly": false,
+          "mixed": false,
+          "voiceFile": "content/cards/xs234/assets/audio/xs16-ultimate.mp3",
+          "force": 0,
+          "motion": {
+            "arc": 0.56,
+            "contact": 0.24,
+            "ink": "#103033",
+            "shake": false
+          }
+        },
+        "legacyFile": "assets/fx/sequence-v2/xs234-skill-2-batch21.png",
+        "scope": "targets",
+        "layer": "both",
+        "playbackRate": 1,
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 483
+          },
+          {
+            "id": "hit-01",
+            "at": 1270
+          },
+          {
+            "id": "recover-start",
+            "at": 1360
+          },
+          {
+            "id": "recover-end",
+            "at": 2206
+          }
+        ],
+        "flight": {
+          "motif": "xs234",
+          "colors": [
+            "#45da95",
+            "#fffaa8"
+          ],
+          "releaseMs": 483,
+          "recoverMs": 1360,
+          "hitMode": "simultaneous",
+          "targetMode": "team",
+          "targetCount": 6,
+          "support": true,
+          "subtitle": "从黑土深处传来木节拔长的声响，白鹿探出云冠。巨角挑起枝蔓，沿同伴脚下的根须同时开花。",
+          "tuning": {
+            "chargeMs": 483,
+            "travelMs": 877,
+            "recoveryMs": 846,
+            "shake": 0,
+            "flash": 0,
+            "scale": 1,
+            "cutin": false,
+            "particleScale": 0.8
+          }
+        }
+      }
+    ]
+  }
 }

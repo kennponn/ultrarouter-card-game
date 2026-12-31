@@ -8,8 +8,203 @@
       "skillName": "截次声",
       "variant": "default",
       "defaultVariant": true,
+      "mode": "choreography",
+      "slug": "xs038-skill-recon02",
+      "file": "assets/fx/custom/recon02-subject.png",
+      "columns": 1,
+      "rows": 1,
+      "frames": 24,
+      "mood": "fury",
+      "subPalette": "fire_echo_vermilion",
+      "palette": {
+        "primary": "#E8564A",
+        "accent": "#FFE4A3",
+        "tone": "#2B161B",
+        "vignette": "#632630"
+      },
+      "env": {
+        "theme": "cool_ember",
+        "tone": "#2B161B",
+        "vignette": "#632630",
+        "rim": "#FF8578",
+        "accent": "#FFE4A3",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 1350,
+      "hitTimes": [
+        692
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      },
+      "reconstructionBatch": "xs-fx-batch01-recon02",
+      "sourceFrames": [
+        "assets/fx/custom/recon02-subject.png",
+        "assets/fx/custom/recon03-detail.png",
+        "assets/fx/custom/recon04-materials.webp",
+        "assets/fx/custom/recon04-ready.webp",
+        "assets/fx/custom/recon04-strike.webp"
+      ],
+      "legacyFile": "assets/fx/sequence-v2/skill-batch05.png",
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 210
+        },
+        {
+          "id": "hit-01",
+          "at": 692
+        },
+        {
+          "id": "recover-end",
+          "at": 1350
+        }
+      ],
+      "choreography": {
+        "revision": 3,
+        "kind": "acoustic",
+        "design": "手腕叩磬，薄刃横截，短回声卸力",
+        "support": false,
+        "detailFile": "assets/fx/custom/recon03-detail.png",
+        "materialFile": "assets/fx/custom/recon04-materials.webp",
+        "poses": {
+          "ready": "assets/fx/custom/recon04-ready.webp",
+          "strike": "assets/fx/custom/recon04-strike.webp"
+        }
+      },
+      "flight": {
+        "releaseMs": 210,
+        "recoverMs": 952,
+        "hitMode": "perTarget",
+        "targetMode": "enemy",
+        "support": false,
+        "colors": [
+          "#E8564A",
+          "#FFE4A3"
+        ]
+      },
+      "castFile": "assets/fx/custom/recon02-subject.png"
+    },
+    {
+      "name": "蓝叩",
+      "skillKey": "xs038-skill-2",
+      "skillName": "远叩散势",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "choreography",
+      "slug": "xs038-xs038-skill-2-recon02",
+      "file": "assets/fx/custom/recon02-ultimate.png",
+      "columns": 1,
+      "rows": 1,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "fire_echo_vermilion",
+      "palette": {
+        "primary": "#E8564A",
+        "accent": "#FFE4A3",
+        "tone": "#2B161B",
+        "vignette": "#632630"
+      },
+      "env": {
+        "theme": "cool_ember",
+        "tone": "#2B161B",
+        "vignette": "#632630",
+        "rim": "#FF8578",
+        "accent": "#FFE4A3",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 1600,
+      "hitTimes": [
+        834
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.56,
+      "layer": "both",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      },
+      "reconstructionBatch": "xs-fx-batch01-recon02",
+      "sourceFrames": [
+        "assets/fx/custom/recon02-subject.png",
+        "assets/fx/custom/recon02-ultimate.png",
+        "assets/fx/custom/recon03-detail.png",
+        "assets/fx/custom/recon04-materials.webp",
+        "assets/fx/custom/recon04-ready.webp",
+        "assets/fx/custom/recon04-strike.webp"
+      ],
+      "legacyFile": "assets/fx/sequence-v2/xs038-skill-2-batch05.png",
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 250
+        },
+        {
+          "id": "hit-01",
+          "at": 834
+        },
+        {
+          "id": "recover-end",
+          "at": 1600
+        }
+      ],
+      "choreography": {
+        "revision": 3,
+        "kind": "acoustic",
+        "design": "三磬依次摆开，弦面切过受击点，余音跟随主拍",
+        "support": false,
+        "detailFile": "assets/fx/custom/recon03-detail.png",
+        "materialFile": "assets/fx/custom/recon04-materials.webp",
+        "poses": {
+          "ready": "assets/fx/custom/recon04-ready.webp",
+          "strike": "assets/fx/custom/recon04-strike.webp"
+        }
+      },
+      "flight": {
+        "releaseMs": 250,
+        "recoverMs": 1094,
+        "hitMode": "perTarget",
+        "targetMode": "allEnemies",
+        "support": false,
+        "colors": [
+          "#E8564A",
+          "#FFE4A3"
+        ]
+      },
+      "castFile": "assets/fx/custom/recon02-subject.png"
+    },
+    {
+      "name": "蓝叩",
+      "skillKey": "skill",
+      "skillName": "截次声",
+      "variant": "legacy-default",
+      "defaultVariant": false,
       "mode": "sheet",
-      "slug": "xs038-skill-default",
+      "slug": "xs038-skill-default-legacy",
       "file": "assets/fx/sequence-v2/skill-batch05.png",
       "columns": 6,
       "rows": 4,
@@ -46,16 +241,17 @@
       "anchor": {
         "x": 0.5,
         "y": 0.72
-      }
+      },
+      "reconstructionBatch": "legacy"
     },
     {
       "name": "蓝叩",
       "skillKey": "xs038-skill-2",
       "skillName": "远叩散势",
-      "variant": "default",
-      "defaultVariant": true,
+      "variant": "legacy-default",
+      "defaultVariant": false,
       "mode": "sheet",
-      "slug": "xs038-ult-default",
+      "slug": "xs038-ult-default-legacy",
       "file": "assets/fx/sequence-v2/xs038-skill-2-batch05.png",
       "columns": 8,
       "rows": 8,
@@ -92,7 +288,154 @@
       "anchor": {
         "x": 0.5,
         "y": 0.72
-      }
+      },
+      "reconstructionBatch": "legacy"
+    },
+    {
+      "name": "蓝叩",
+      "skillKey": "skill",
+      "skillName": "截次声",
+      "variant": "recon01-replay",
+      "defaultVariant": false,
+      "mode": "sheet",
+      "slug": "xs038-skill-default-recon01-replay",
+      "file": "assets/fx/sequence-v2/skill-recon01.png",
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "mood": "fury",
+      "subPalette": "fire_echo_vermilion",
+      "palette": {
+        "primary": "#E8564A",
+        "accent": "#FFE4A3",
+        "tone": "#2B161B",
+        "vignette": "#632630"
+      },
+      "env": {
+        "theme": "cool_ember",
+        "tone": "#2B161B",
+        "vignette": "#632630",
+        "rim": "#FF8578",
+        "accent": "#FFE4A3",
+        "intensity": 0.85,
+        "motes": 24,
+        "groundPool": true,
+        "shatterOnUlt": false,
+        "hitStopOnUlt": false
+      },
+      "baseDuration": 2410,
+      "hitTimes": [
+        1162
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "sizeFactor": 0.72,
+      "layer": "back",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      },
+      "reconstructionBatch": "xs-fx-batch01",
+      "sourceFrames": [
+        "assets/fx/custom/skill-recon01-cast.png",
+        "assets/fx/custom/skill-recon01-impact.png"
+      ],
+      "previewGif": "assets/fx/custom/skill-recon01.gif",
+      "legacyFile": "assets/fx/sequence-v2/skill-batch05.png",
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 680
+        },
+        {
+          "id": "hit-01",
+          "at": 1162
+        },
+        {
+          "id": "recover-end",
+          "at": 2410
+        }
+      ]
+    },
+    {
+      "name": "蓝叩",
+      "skillKey": "xs038-skill-2",
+      "skillName": "远叩散势",
+      "variant": "recon01-replay",
+      "defaultVariant": false,
+      "mode": "sheet",
+      "slug": "xs038-xs038-skill-2-default-recon01-replay",
+      "file": "assets/fx/sequence-v2/xs038-skill-2-recon01.png",
+      "columns": 8,
+      "rows": 8,
+      "frames": 64,
+      "mood": "rage",
+      "subPalette": "fire_echo_vermilion",
+      "palette": {
+        "primary": "#E8564A",
+        "accent": "#FFE4A3",
+        "tone": "#2B161B",
+        "vignette": "#632630"
+      },
+      "env": {
+        "theme": "cool_ember",
+        "tone": "#2B161B",
+        "vignette": "#632630",
+        "rim": "#FF8578",
+        "accent": "#FFE4A3",
+        "intensity": 1.12,
+        "motes": 38,
+        "groundPool": true,
+        "shatterOnUlt": true,
+        "hitStopOnUlt": true
+      },
+      "baseDuration": 3400,
+      "hitTimes": [
+        1784
+      ],
+      "playbackRate": 1,
+      "scope": "shared",
+      "sizeFactor": 0.56,
+      "layer": "back",
+      "blend": "normal",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.72
+      },
+      "reconstructionBatch": "xs-fx-batch01",
+      "sourceFrames": [
+        "assets/fx/custom/ult-recon01-cast.png",
+        "assets/fx/custom/ult-recon01-impact.png"
+      ],
+      "previewGif": "assets/fx/custom/xs038-skill-2-recon01.gif",
+      "legacyFile": "assets/fx/sequence-v2/xs038-skill-2-batch05.png",
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 1200
+        },
+        {
+          "id": "hit-01",
+          "at": 1784
+        },
+        {
+          "id": "recover-end",
+          "at": 4800
+        }
+      ]
     }
-  ]
+  ],
+  "reconstructionBatch": "xs-fx-batch01-recon02",
+  "selectedAt": "2026-12-23",
+  "status": "review",
+  "legacyEntries": 2
 }

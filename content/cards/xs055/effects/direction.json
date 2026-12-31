@@ -21,33 +21,109 @@
       "skillKey": "skill",
       "skillName": "沿锋生电",
       "skillText": "190% 物攻雷伤；目标潮湿时附感电 2 回合。 【雷音重构】沿锋生电挂感电破甲并积蓄雷音，双层即发「雷音天爆」剥盾70%抽怒！",
-      "mood": "fury",
-      "branchTag": "skill-fury",
-      "visualDirection": "沿锋生电疾斩挂感电破甲并充能雷音，快速点燃雷音天爆",
-      "durationMs": 2420,
+      "ruleTarget": "常规单体",
+      "visualDirection": "向前跨步，上挑电锋，从腰下切至胸前，雷丝沿刃折断。",
+      "durationMs": 978,
       "hitTimes": [
-        1200
+        529
       ],
-      "scope": "targets"
+      "scope": "targets",
+      "actionTrack": {
+        "route": "arc",
+        "mode": "simultaneous",
+        "targetMode": "single",
+        "releaseMs": 199,
+        "recoveryMs": 449,
+        "optionalFollow": false,
+        "contactHeight": 0.38,
+        "reference": "龙焰葬送",
+        "practiceSeed": 2,
+        "practiceTargets": [
+          {
+            "uid": "e2",
+            "damage": 717
+          }
+        ],
+        "events": "按真实 UID 和段号取首触，受阻不绘制。治疗、护盾及状态独立结算，空间同拍去重。"
+      }
     },
     "ultimate": {
       "skillKey": "xs055-skill-2",
       "skillName": "月下第四响",
       "skillText": "280% 物攻雷伤；第 4 回合后 +60%，施放后速度 -20%（1 回合）。 【雷音重构】月下第四响高频雷鸣引爆「雷音天爆」，跨过星墙直劈敌方最高攻！",
-      "mood": "rage",
-      "branchTag": "xs055-skill-2-rage",
-      "visualDirection": "月下第四响雷霆四连轰鸣，跨墙引爆三段雷音天爆碎盾70%",
-      "durationMs": 3540,
+      "ruleTarget": "当前攻击最高敌人",
+      "visualDirection": "沉肩向下引雷，电梢从天顶直贯，余电留在足下横走。",
+      "durationMs": 1256,
       "hitTimes": [
-        1820
+        692
       ],
-      "scope": "shared"
+      "scope": "targets",
+      "actionTrack": {
+        "route": "fourth",
+        "mode": "simultaneous",
+        "targetMode": "single",
+        "releaseMs": 294,
+        "recoveryMs": 564,
+        "optionalFollow": false,
+        "contactHeight": 0.45,
+        "reference": "第十三声钟",
+        "practiceSeed": 2,
+        "practiceTargets": [
+          {
+            "uid": "e0",
+            "damage": 1057
+          }
+        ],
+        "events": "按真实 UID 和段号取首触，受阻不绘制。治疗、护盾及状态独立结算，空间同拍去重。"
+      }
+    },
+    "normal": {
+      "skillKey": "normal",
+      "skillName": "麦昼更·普攻",
+      "skillText": "造成 100% 物攻 物理伤害，获得 35 怒气。",
+      "ruleTarget": "常规单体",
+      "visualDirection": "束腰拔刃，电弧贴身上扬。",
+      "durationMs": 676,
+      "hitTimes": [
+        358
+      ],
+      "scope": "targets",
+      "actionTrack": {
+        "route": "arc",
+        "mode": "simultaneous",
+        "targetMode": "single",
+        "releaseMs": 142,
+        "recoveryMs": 318,
+        "optionalFollow": false,
+        "contactHeight": 0.49,
+        "reference": "龙焰葬送",
+        "practiceSeed": 2,
+        "practiceTargets": [
+          {
+            "uid": "e2",
+            "damage": 377
+          }
+        ],
+        "events": "按真实 UID 和段号取首触，受阻不绘制。治疗、护盾及状态独立结算，空间同拍去重。"
+      }
     }
   },
   "assets": [
     "assets/fx/custom/cast-seal.png",
     "assets/fx/custom/skill-impact.png",
-    "assets/fx/custom/ult-impact.png"
+    "assets/fx/custom/ult-impact.png",
+    "assets/fx/custom/xs05-plate.png",
+    "assets/fx/custom/xs05-figures.png",
+    "assets/fx/custom/xs05-materials.webp"
   ],
-  "status": "in_progress"
+  "status": "review",
+  "visualRevision": "xs05",
+  "palette": [
+    "#191241",
+    "#628cff",
+    "#fff0c9"
+  ],
+  "concept": "靛青电浆和桃金锋。蹬步挑刃，侧肩下劈，落雷只取一人。",
+  "anchors": "xs05-atlas.json 记录相对脚底的姿态、握点与尖端估计。落物取格零下缘，横向取格一右缘，破口贴地，碎屑以中心为轴。阵位左右镜像。",
+  "avoid": "无光球、几何占位、全屏闪白、假目标和伤害。人物及 UI 前保留负空间。"
 }

@@ -97,5 +97,167 @@
         "y": 0.72
       }
     }
-  ]
+  ],
+  "batch09": {
+    "mode": "fxReview=09",
+    "script": "fx/batch09-action.js",
+    "art": {
+      "cells": [
+        [
+          6,
+          6,
+          372,
+          304
+        ],
+        [
+          390,
+          6,
+          372,
+          181
+        ],
+        [
+          774,
+          6,
+          372,
+          325
+        ],
+        [
+          6,
+          390,
+          309,
+          297
+        ],
+        [
+          390,
+          390,
+          372,
+          353
+        ],
+        [
+          774,
+          390,
+          372,
+          161
+        ],
+        [
+          6,
+          774,
+          372,
+          261
+        ]
+      ],
+      "tip": [
+        0.990591,
+        0.453947
+      ],
+      "materialFile": "assets/fx/custom/xs09-atlas.webp",
+      "poses": {
+        "windup": {
+          "file": "assets/fx/custom/xs09-windup.webp",
+          "width": 0.559363,
+          "height": 1.000637,
+          "left": -0.249849,
+          "tip": [
+            0.263936,
+            -0.37498
+          ],
+          "grip": [
+            0.213936,
+            -0.35498
+          ]
+        },
+        "strike": {
+          "file": "assets/fx/custom/xs09-strike.webp",
+          "width": 0.919841,
+          "height": 0.946773,
+          "left": -0.309265,
+          "tip": [
+            0.465555,
+            -0.430916
+          ],
+          "grip": [
+            0.415555,
+            -0.410916
+          ]
+        },
+        "follow": {
+          "file": "assets/fx/custom/xs09-follow.webp",
+          "width": 0.667092,
+          "height": 1.04,
+          "left": -0.398432,
+          "tip": [
+            0.18372,
+            -0.455777
+          ],
+          "grip": [
+            0.13372,
+            -0.435777
+          ]
+        }
+      },
+      "idle": "assets/fx/custom/xs09-idle.webp"
+    },
+    "actions": [
+      {
+        "key": "normal",
+        "skillName": "曲泊金·普攻",
+        "route": "bite",
+        "style": "xs076",
+        "direction": "压肩抢步，铜牙由下而上叼住刃口。",
+        "releaseMs": 132,
+        "hitTimes": [
+          382
+        ],
+        "optionalFollow": false,
+        "baseDuration": 713,
+        "materialFile": "assets/fx/custom/xs09-atlas.webp",
+        "target": "enemy",
+        "diagonal": false,
+        "statusOnly": false,
+        "support": false,
+        "rule": "one p100",
+        "label": "常规单体"
+      },
+      {
+        "key": "skill",
+        "skillName": "首嗅",
+        "route": "chain",
+        "style": "xs076",
+        "direction": "三道炉火贴地追迹，猎犬伏低后同时扑向前排。",
+        "releaseMs": 244,
+        "hitTimes": [
+          652
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1120,
+        "materialFile": "assets/fx/custom/xs09-atlas.webp",
+        "target": "row",
+        "diagonal": false,
+        "statusOnly": false,
+        "support": false,
+        "rule": "front p200 bleed",
+        "label": "敌方前排"
+      },
+      {
+        "key": "xs076-skill-2",
+        "skillName": "封足",
+        "route": "lock",
+        "style": "xs076",
+        "direction": "炽铁双颚绕足咬合，绷紧的一列火痕把步伐钉在地面。",
+        "releaseMs": 364,
+        "hitTimes": [
+          988
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1660,
+        "materialFile": "assets/fx/custom/xs09-atlas.webp",
+        "target": "column",
+        "diagonal": false,
+        "statusOnly": false,
+        "support": false,
+        "rule": "col p275",
+        "label": "攻击最高敌人与邻格"
+      }
+    ]
+  }
 }

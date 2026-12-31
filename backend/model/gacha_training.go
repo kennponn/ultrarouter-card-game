@@ -148,6 +148,42 @@ var gachaTraining = func() GachaTrainingRules {
 	return rules
 }()
 
+const gachaBreakthroughPack90 = "breakthrough_pack_90"
+
+func gachaBreakBaseCost(completed int) (ink, seals int) {
+	cost := gachaTraining.BreakCost
+	return cost.InkBase + cost.InkStep*completed + completed*(completed+1)/2, (completed + 1) / cost.SealInterval
+}
+
+// Walk the same ordered grade transitions as card_breakthrough. Starting white +0
+// is free. A pack covers the undiscounted materials, excluding gold and XP.
+func gachaBreakthroughMaterialsThrough(level int) map[string]int {
+	items := map[string]int{}
+	completed := 0
+	for index, grade := range gachaTraining.Grades {
+		for plus := 0; plus <= grade.MaxPlus; plus++ {
+			if index == 0 && plus == 0 {
+				continue
+			}
+			required := grade.Level
+			if plus > 0 {
+				required = grade.PlusLevels[plus-1]
+			}
+			if required > level {
+				return items
+			}
+			ink, seals := gachaBreakBaseCost(completed)
+			items["training_ink"] += ink
+			items["break_seal"] += seals
+			for id, amount := range gachaBreakMaterials(index, plus) {
+				items[id] += amount
+			}
+			completed++
+		}
+	}
+	return items
+}
+
 func gachaBreakMaterials(grade, plus int) map[string]int {
 	if grade < 6 || grade >= len(gachaTraining.Grades) || plus < 0 || plus > gachaTraining.Grades[grade].MaxPlus {
 		return nil
@@ -455,10 +491,9 @@ func applyGachaTrainingActionWithRandom(state *GachaGameState, intent GachaActio
 		}
 		cost := gachaTraining.BreakCost
 		gold = cost.GoldBase + cost.GoldStep*completed
-		ink = cost.InkBase + cost.InkStep*completed + completed*(completed+1)/2
+		ink, seals = gachaBreakBaseCost(completed)
 		gold = gachaStarBreakCost(gold, starFactors)
 		ink = gachaStarBreakCost(ink, starFactors)
-		seals = (completed + 1) / cost.SealInterval
 		var requiredLevel int
 		if trained.Plus < grade.MaxPlus {
 			requiredLevel = grade.PlusLevels[trained.Plus]

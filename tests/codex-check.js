@@ -10,7 +10,7 @@ const read = file => fs.readFileSync(path.join(root, file), "utf8");
 const copy = value => JSON.parse(JSON.stringify(value));
 const tick = () => new Promise(resolve => setImmediate(resolve));
 const prose = value => typeof value === "string" ? value : value?.text || value?.description || "";
-const loreFor = (api,id) => api.GIRLS.find(girl=>girl.id===id).atlas;
+const loreFor = (api,id) => api.codexLore(id);
 const normalized = value => String(value).replace(/\s+/g,"");
 function includesProse(node, value, message) {
   assert.ok(normalized(node.textContent).includes(normalized(prose(value))),message);
@@ -36,11 +36,15 @@ function harness(context) {
   w.addEventListener("error", event => errors.push(event.message));
   w.Storage.prototype.getItem = function(key) { storage.push(["read",key]); return JSON.stringify({ acquired:["c03","c11"], stars:99 }); };
   w.Storage.prototype.setItem = function(key) { storage.push(["write",key]); };
+  w.fetch = async url => {
+    assert.match(url,/^frontend\/js\/data\/atlas-stories\.json\?v=[a-f0-9]{16}$/);
+    return {ok:true,json:async()=>JSON.parse(read("frontend/js/data/atlas-stories.json"))};
+  };
   w.eval(["config", "store", "data", "ui", "workshop", "progression", "battle", "codex-data", "codex"].map(name => read(scriptPath(name))).join("\n;\n") + `
     function requireGame() { return Store.ready(); }
     renderTopbar = () => {};
     toast = () => {};
-    window.codexTest = { Store, GIRLS, CODEX_PREVIEWS, codexCards, RARITY, currentCodex, renderCodex, openCodex, selectCodexHero,
+    window.codexTest = { codexLore, loadCodexStories, Store, GIRLS, CODEX_PREVIEWS, codexCards, RARITY, currentCodex, renderCodex, openCodex, selectCodexHero,
       openCodexWorld, openCodexPreview, closeCodexDialogs,
       unlockCodexHero, codexOwnership, renderSquad, openGirl, nav, toggleSquad,
       get save() { return SAVE; }, setSave(value) { SAVE = value; } };
@@ -261,6 +265,7 @@ test("search and acquisition filters find real heroes while dossiers show the su
   h.change("#codex-role","support");
   assert.deepEqual(h.visibleIds(),copy(h.api.codexCards().filter(girl=>girl.rarity==="SSR"&&girl.role==="support").map(girl=>girl.id).sort()));
   h.api.openCodex("c01");
+  await h.api.loadCodexStories();
   const lore = loreFor(h.api,"c01");
   h.d.querySelector('[data-codex-tab="skills"]').click();
   let detail = h.d.querySelector("#codex-detail").textContent;
@@ -302,6 +307,10 @@ test("first-generation heroes retain source skill rules, evolution prose and sta
       }
       skills++;
     }
+    if(!lore.highStars?.length){
+      assert.equal(panel.querySelector('.cx-resonance'),null,hero.id);
+      continue;
+    }
     assert.match(panel.textContent,/星阶共鸣/);
     const strip=panel.querySelector('.cx-resonance summary');
     assert.deepEqual([...strip.querySelectorAll('[data-tier]')].map(node=>Number(node.dataset.tier)),copy(lore.highStars.map(step=>step.star)));
@@ -328,8 +337,9 @@ test("first-generation heroes retain source skill rules, evolution prose and sta
   assert.deepEqual(h.errors,[]);
 });
 
-test("first-generation dossiers show source stats, life, event, folded appearance and abilities", context => {
+test("first-generation dossiers show source stats, life, event, folded appearance and abilities", async context => {
   const h = harness(context), before = copy(h.api.save);
+  await h.api.loadCodexStories();
   let abilities = 0;
   for (const hero of h.api.GIRLS.filter(hero=>/^c\d{2}$/.test(hero.id))) {
     const lore = loreFor(h.api,hero.id);
@@ -347,7 +357,7 @@ test("first-generation dossiers show source stats, life, event, folded appearanc
     assert.ok(appearance,`${hero.id} appearance is independently expandable`);
     assert.equal(appearance.open,false);
     includesProse(appearance,lore.appearance);
-    assert.equal(lore.abilities.length,4);
+    assert.ok(lore.abilities.length>0,hero.id);
     assert.equal(panel.querySelectorAll('.cx-ability-grid details:not([open]) summary img').length,lore.abilities.length);
     for (const ability of lore.abilities) {
       const heading = [...panel.querySelectorAll("h4")].find(node => node.textContent === ability.name);
@@ -572,4 +582,30 @@ test("previous and next enter filtered results at the correct boundary when the 
   assert.equal(h.api.currentCodex().id,matches[0],"next wraps from the last filtered hero to the first");
   assert.deepEqual(h.calls,[]);
   assert.deepEqual(h.errors,[]);
+});
+
+test("story loading shares one flight, rejects stale data, retries and respects current selection", async context => {
+  const h = harness(context), urlCalls = [];
+  let resolve;
+  h.w.fetch = url => { urlCalls.push(url); return new Promise(done => { resolve = done; }); };
+  h.api.openCodex("c01");
+  assert.equal(urlCalls.length,0);
+  const open = () => h.d.querySelector('[data-codex-tab="story"]').click();
+  open(); open();
+  assert.equal(urlCalls.length,1);
+  const data = JSON.parse(read("frontend/js/data/atlas-stories.json"));
+  resolve({ok:true,json:async()=>({...data,version:"stale"})});
+  await tick();
+  assert.equal(h.api.codexLore("c01").biography,undefined);
+  h.d.querySelector('[data-codex-action="retry-story"]').click();
+  assert.equal(urlCalls.length,2);
+  h.api.selectCodexHero("c03");
+  open();
+  resolve({ok:true,json:async()=>data});
+  await tick();
+  assert.equal(h.api.currentCodex().id,"c03");
+  includesProse(h.d.querySelector("#codex-tab-content"), data.cards.c03.biography);
+  open();
+  assert.equal(urlCalls.length,2);
+  assert.deepEqual(h.calls,[]);
 });

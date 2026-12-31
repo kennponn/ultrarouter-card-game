@@ -23,12 +23,13 @@
       "skillText": "【选择伙伴】火窑：本列各受145%特攻火伤，添加1层灼烧；雷窑：本列各受135%特攻雷伤，添加感电2次行动。一次施放只能选择一种，同名元素状态不因窑灵名字不同超出上限。\n【接续节拍】若选择的元素与上次小技能不同，且本次成功造成至少一次生命伤害，返还10怒气，每大回合最多1次；初次施放不返还。默认有潮湿目标时用雷窑，否则无灼烧时用火窑、已有灼烧时用雷窑；相同局面不会同时施放两种。",
       "mood": "fury",
       "visualDirection": "赤焰火窑与紫电雷窑交相领唱，炽火灼烧与感电雷弧沿敌列轰然奔涌",
-      "durationMs": 3400,
+      "durationMs": 1270,
       "hitTimes": [
-        1600,
-        2200
+        740
       ],
-      "scope": "targets"
+      "scope": "column",
+      "baseDuration": 1270,
+      "storyboard": "按窑灵分火羽、雷羽"
     },
     "ultimate": {
       "skillKey": "xs042-skill-2",
@@ -46,9 +47,8 @@
     }
   },
   "assets": [
-    "assets/fx/custom/cast-seal.png",
-    "assets/fx/custom/skill-impact.png",
-    "assets/fx/custom/ult-impact.png"
+    "assets/fx/custom/strike28.webp",
+    "assets/fx/custom/strike28-parts.png"
   ],
-  "status": "in_progress"
+  "status": "review"
 }

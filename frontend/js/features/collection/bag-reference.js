@@ -12,7 +12,7 @@ const INVENTORIES={gems:'gem_inventory',chips:'chip_inventory',curios:'curio_inv
 const BAG_DATA={frames:ITEM_ICON_DATA.frames.filter(id=>Object.hasOwn(ITEM_QUALITY_NAMES,id)),
 organization: {
     supplies: {
-      packs: ['summon_sr_choice', 'stamina_pack_30', 'stamina_pack_60', 'stamina_pack_120', 'gold_pouch', 'gear_material_box'],
+      packs: ['summon_sr_choice', 'stamina_pack_30', 'stamina_pack_60', 'stamina_pack_120', 'gold_pouch', 'gear_material_box', 'breakthrough_pack_90'],
       tickets: ['arena_challenge_ticket', 'limited_ticket', 'gem_ticket', 'chip_ticket', 'curio_ticket'],
       currency: ['bounty_coin', 'constellation_badge', 'trial_coin', 'adventure_coin', 'arena_coin', 'dungeon_coin', 'expedition_coin'],
     },
@@ -170,6 +170,12 @@ function bagEntries() {
  return entries.filter(e=>window.HarborAccess?.materialOpen(e.id)!==false && [groups[e.group]||e.group,e.category==='evidence'?'cases':e.category==='shards'?'overview':''].every(key=>window.HarborAccess?.feature(key)!==false));
 }
 function bagPackLimit(id) {
+  if (id === 'breakthrough_pack_90') {
+    const contents = Object.entries(Store.profile?.items?.items?.[id]?.pack_contents || {});
+    if (!contents.length || contents.some(([,n]) => !Number.isSafeInteger(n) || n < 1)) return 0;
+    const capacity = contents.map(([key,n]) => Math.floor((GAME_RESOURCE_LIMIT - (SAVE.mats[key] || 0)) / n));
+    return Math.max(0, Math.min(100, SAVE.mats[id] || 0, ...capacity));
+  }
   if (id === 'gear_material_box') return Math.min(100, SAVE.mats[id] || 0);
   const goldValue = Store.profile?.items?.items?.[id]?.gold_value;
   const gain = goldValue || Store.profile?.market?.packs?.[id];
@@ -204,14 +210,16 @@ function bagIcon(id,options={}) {
 }
 function detailActions(entry) {
  const id=esc(entry.id),goldValue=Store.profile?.items?.items?.[entry.id]?.gold_value;
- const materialBox=entry.id==='gear_material_box';
+ const breakthrough=entry.id==='breakthrough_pack_90';
+ const materialBox=entry.id==='gear_material_box' || breakthrough;
  const pack=materialBox ? 1 : goldValue || Store.profile?.market?.packs?.[entry.id];
  const chest = typeof choiceChestSpec === 'function' && choiceChestSpec(entry.id);
  if(chest) return `<button type="button" class="gbtn gbtn-gold" data-choice-chest-open="${id}" ${isUsableEntry(entry) ? '' : 'disabled'}>${chest.kind==='shards'?'打开碎片箱':'打开自选宝箱'} ${uiIcon('arrow')}</button>`;
  if(entry.id==='summon_sr_choice') return `<button class="gbtn gbtn-primary" onclick="openSummonChoice()">选择伙伴 ${uiIcon('arrow')}</button><p class="action-note">每次消耗 1 个自选箱 · 领取前可以重新选择</p>`;
  if(pack) {
     const max = bagPackLimit(entry.id);
-    if (!max) return `<p class="action-note">${goldValue ? '金币' : '体力'}已达持有上限</p>`;
+    if (breakthrough && !Store.profile?.items?.items?.[entry.id]?.pack_contents) return '<p class="action-note">请同步礼包资料后再开启</p>';
+    if (!max) return `<p class="action-note">${materialBox ? '材料' : goldValue ? '金币' : '体力'}已达持有上限</p>`;
     return `<div class="pack-quantity">
       <div class="pack-qty-head">
         <span>使用数量</span>
@@ -228,8 +236,9 @@ function detailActions(entry) {
         <button type="button" data-pack-preset="${max}">最大${formatCount(max)}</button>
       </div>
     </div>
-    <button class="gbtn gbtn-primary" data-bag-use-pack="${id}" ${packPending?.epoch===Store.sessionEpoch?'disabled':''}><span>${materialBox?'开箱领取':goldValue?'开袋领取':'使用礼包'} · <b data-pack-gain>${formatCount(pack)}</b> ${materialBox?'份随机强化材料':goldValue?'金币':'体力'}</span></button>
-    ${materialBox ? '<p class="action-note">每箱独立随机获得星锻矿、星钢板或灵纹丝 1 份，概率各为 1/3。</p>' : `<p class="action-note">当前${goldValue?'金币':'体力'} ${formatCount(goldValue?SAVE.gold:SAVE.stamina)} → 使用后 <b data-pack-after>${formatCount((goldValue?SAVE.gold:SAVE.stamina)+pack)}</b>${goldValue?'':'（可超过恢复上限）'}</p>`}`;
+    <button class="gbtn gbtn-primary" data-bag-use-pack="${id}" ${packPending?.epoch===Store.sessionEpoch?'disabled':''}><span>${materialBox?'开箱领取':goldValue?'开袋领取':'使用礼包'} · <b data-pack-gain>${formatCount(pack)}</b> ${breakthrough?'套突破材料':materialBox?'份随机强化材料':goldValue?'金币':'体力'}</span></button>
+    ${breakthrough ? `<div class="detail-card"><h3>每个礼包包含</h3>${itemRewards(Store.profile.items.items[entry.id].pack_contents)}</div>` :
+      materialBox ? '<p class="action-note">每箱独立随机获得星锻矿、星钢板或灵纹丝 1 份，概率各为 1/3。</p>' : `<p class="action-note">当前${goldValue?'金币':'体力'} ${formatCount(goldValue?SAVE.gold:SAVE.stamina)} → 使用后 <b data-pack-after>${formatCount((goldValue?SAVE.gold:SAVE.stamina)+pack)}</b>${goldValue?'':'（可超过恢复上限）'}</p>`}`;
  }
  if(entry.group==='recycle') {
   const cost=cultivationRules()?.shards?.legacy_dust_per_ore,max=cost?Math.floor(entry.count/cost):0,busy=dustPending?.epoch===Store.sessionEpoch;
@@ -487,8 +496,10 @@ async function usePack(button) {
  const token={epoch:Store.sessionEpoch,id};packPending=token;button.disabled=true;
  let used=0;
  try {
-  if(goldPouch || id==='gear_material_box') {
-   if(await Store.mutate(goldPouch?'use_gold_pouch':'use_gear_material_box',{item_id:id,count:quantity})) used=quantity;
+  const bulkAction = goldPouch ? 'use_gold_pouch' : id==='gear_material_box' ? 'use_gear_material_box' :
+    id==='breakthrough_pack_90' ? 'use_breakthrough_pack' : null;
+  if(bulkAction) {
+   if(await Store.mutate(bulkAction,{item_id:id,count:quantity})) used=quantity;
   } else for(;used<quantity;used++) {
    if(token.epoch!==Store.sessionEpoch||!Store.ready()||document.body.dataset.page!=='page-bag')return;
    const result=await Store.mutate('use_stamina_pack',{item_id:id});

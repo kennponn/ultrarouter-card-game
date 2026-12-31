@@ -49,5 +49,83 @@
     "assets/fx/custom/skill-impact.png",
     "assets/fx/custom/ult-impact.png"
   ],
-  "status": "in_progress"
+  "status": "in_progress",
+  "batch09": {
+    "group": "重点演出",
+    "cardId": "xs076",
+    "name": "曲泊金",
+    "element": "fire",
+    "role": "assault",
+    "rarity": "SSR",
+    "actions": [
+      {
+        "key": "normal",
+        "skillName": "曲泊金·普攻",
+        "route": "bite",
+        "style": "xs076",
+        "direction": "压肩抢步，铜牙由下而上叼住刃口。",
+        "releaseMs": 132,
+        "hitTimes": [
+          382
+        ],
+        "optionalFollow": false,
+        "baseDuration": 713,
+        "materialFile": "assets/fx/custom/xs09-atlas.webp",
+        "target": "enemy",
+        "diagonal": false,
+        "statusOnly": false,
+        "support": false,
+        "rule": "one p100",
+        "label": "常规单体"
+      },
+      {
+        "key": "skill",
+        "skillName": "首嗅",
+        "route": "chain",
+        "style": "xs076",
+        "direction": "三道炉火贴地追迹，猎犬伏低后同时扑向前排。",
+        "releaseMs": 244,
+        "hitTimes": [
+          652
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1120,
+        "materialFile": "assets/fx/custom/xs09-atlas.webp",
+        "target": "row",
+        "diagonal": false,
+        "statusOnly": false,
+        "support": false,
+        "rule": "front p200 bleed",
+        "label": "敌方前排"
+      },
+      {
+        "key": "xs076-skill-2",
+        "skillName": "封足",
+        "route": "lock",
+        "style": "xs076",
+        "direction": "炽铁双颚绕足咬合，绷紧的一列火痕把步伐钉在地面。",
+        "releaseMs": 364,
+        "hitTimes": [
+          988
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1660,
+        "materialFile": "assets/fx/custom/xs09-atlas.webp",
+        "target": "column",
+        "diagonal": false,
+        "statusOnly": false,
+        "support": false,
+        "rule": "col p275",
+        "label": "攻击最高敌人与邻格"
+      }
+    ],
+    "spoken": "三嗅，封足！",
+    "material": "fang",
+    "palette": {
+      "primary": "#EB5244",
+      "accent": "#FFD6A8",
+      "tone": "#2B1516",
+      "vignette": "#632325"
+    }
+  }
 }

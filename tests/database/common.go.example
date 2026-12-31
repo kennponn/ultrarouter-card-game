@@ -36,7 +36,16 @@ func GetEnvOrDefaultBool(name string, fallback bool) bool {
 	}
 	return v
 }
-func SysError(message string) { panic(message) }
+func SysError(message string) {
+	// The controller intentionally logs these two sentinels before returning
+	// the public error code. Unexpected host errors still fail the test.
+	switch message {
+	case "gacha battle input: battle snapshot incompatible", "gacha battle worker: battle worker unavailable":
+		return
+	default:
+		panic(message)
+	}
+}
 func WalletQuotaFromDecimalStrict(value decimal.Decimal) (int, error) {
 	// Callers already express the amount in integral wallet quota units.
 	quota := value

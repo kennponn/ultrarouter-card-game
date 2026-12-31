@@ -23,9 +23,13 @@
       "mood": "calm",
       "branchTag": "skill-calm",
       "visualDirection": "独一无二的苍青凉焰如纱拂过伤者，驱散暗红重伤浊气，化作柔和暖玉余温光环轻覆周身",
-      "durationMs": 2300,
-      "hitTimes": [],
-      "scope": "targets"
+      "durationMs": 1330,
+      "hitTimes": [
+        800
+      ],
+      "scope": "ally",
+      "baseDuration": 1330,
+      "storyboard": "薄荷翎穿过伤处"
     },
     "ultimate": {
       "skillKey": "xs052-skill-2",
@@ -42,9 +46,8 @@
     }
   },
   "assets": [
-    "assets/fx/custom/cast-seal.png",
-    "assets/fx/custom/skill-impact.png",
-    "assets/fx/custom/ult-impact.png"
+    "assets/fx/custom/strike28.webp",
+    "assets/fx/custom/strike28-parts.png"
   ],
-  "status": "in_progress"
+  "status": "review"
 }

@@ -21,33 +21,123 @@
       "skillKey": "skill",
       "skillName": "弧风截梁",
       "skillText": "各造成 150% 物攻，50% 概率破甲 2 回合。\n【破甲数值】物防与特防降低20%，持续2次目标行动；同名只刷新时间，不叠加比例。 【逆衡重构】弧风破甲+窃取星墙45%护盾破除嘲讽，无视阻挡向敌方最高攻追加逆衡斩击！",
-      "mood": "fury",
-      "branchTag": "skill-fury",
-      "visualDirection": "弧风钢刃截梁破甲并窃取星墙护盾破除嘲讽，直追后排核心",
-      "durationMs": 2420,
+      "ruleTarget": "敌方前排",
+      "visualDirection": "转体横扫，三道风刃由同一握点依次脱离，按前排距离收束。",
+      "durationMs": 994,
       "hitTimes": [
-        1200
+        589
       ],
-      "scope": "targets"
+      "scope": "targets",
+      "actionTrack": {
+        "route": "crossbeam",
+        "mode": "simultaneous",
+        "targetMode": "row",
+        "releaseMs": 226,
+        "recoveryMs": 405,
+        "optionalFollow": false,
+        "contactHeight": 0.45,
+        "reference": "龙焰葬送",
+        "practiceSeed": 2,
+        "practiceTargets": [
+          {
+            "uid": "e0",
+            "damage": 331
+          },
+          {
+            "uid": "e1",
+            "damage": 828,
+            "crit": true
+          },
+          {
+            "uid": "e2",
+            "damage": 331
+          }
+        ],
+        "events": "按真实 UID 和段号取首触，受阻不绘制。治疗、护盾及状态独立结算，空间同拍去重。"
+      }
     },
     "ultimate": {
       "skillKey": "xs054-skill-2",
       "skillName": "定距·贯梁弧",
       "skillText": "对前排造成 260% 物攻，对同列后排造成 180% 物攻；后排无人时其伤害不转移。 【逆衡重构】定距贯梁强拆护盾65%并按敌方单核失衡度暴涨伤害，两刀洞穿极限流主C！",
-      "mood": "rage",
-      "branchTag": "xs054-skill-2-rage",
-      "visualDirection": "定距贯梁弧划破天际，高穿防重斩按敌方失衡度暴涨洞穿极限单核",
-      "durationMs": 3520,
+      "ruleTarget": "敌方一列",
+      "visualDirection": "两支翼刃压低再上挑，各自穿过同列目标，前刃饱满，后刃细长，齿片切向分离。",
+      "durationMs": 1215,
       "hitTimes": [
-        1800
+        741
       ],
-      "scope": "shared"
+      "scope": "targets",
+      "actionTrack": {
+        "route": "through",
+        "mode": "simultaneous",
+        "targetMode": "column",
+        "releaseMs": 301,
+        "recoveryMs": 474,
+        "optionalFollow": false,
+        "contactHeight": 0.47,
+        "reference": "龙焰葬送",
+        "practiceSeed": 2,
+        "practiceTargets": [
+          {
+            "uid": "e0",
+            "damage": 530
+          },
+          {
+            "uid": "e3",
+            "damage": 1324,
+            "crit": true
+          }
+        ],
+        "events": "按真实 UID 和段号取首触，受阻不绘制。治疗、护盾及状态独立结算，空间同拍去重。"
+      }
+    },
+    "normal": {
+      "skillKey": "normal",
+      "skillName": "卓井尺·普攻",
+      "skillText": "造成 100% 物攻 物理伤害，获得 30 怒气。",
+      "ruleTarget": "常规单体",
+      "visualDirection": "眯眼测距，手腕平送银尺。",
+      "durationMs": 718,
+      "hitTimes": [
+        422
+      ],
+      "scope": "targets",
+      "actionTrack": {
+        "route": "gauge",
+        "mode": "simultaneous",
+        "targetMode": "enemy",
+        "releaseMs": 154,
+        "recoveryMs": 296,
+        "optionalFollow": false,
+        "contactHeight": 0.51,
+        "reference": "龙焰葬送",
+        "practiceSeed": 2,
+        "practiceTargets": [
+          {
+            "uid": "e0",
+            "damage": 221
+          }
+        ],
+        "events": "按真实 UID 和段号取首触，受阻不绘制。治疗、护盾及状态独立结算，空间同拍去重。"
+      }
     }
   },
   "assets": [
     "assets/fx/custom/cast-seal.png",
     "assets/fx/custom/skill-impact.png",
-    "assets/fx/custom/ult-impact.png"
+    "assets/fx/custom/ult-impact.png",
+    "assets/fx/custom/xs06-plate.png",
+    "assets/fx/custom/xs06-figures.png",
+    "assets/fx/custom/xs06-materials.webp"
   ],
-  "status": "in_progress"
+  "status": "review",
+  "visualRevision": "xs06",
+  "palette": [
+    "#10263e",
+    "#68ccf3",
+    "#fff3bf"
+  ],
+  "concept": "测风尺在出手前定角，风刃越过人后维持入射切线。",
+  "anchors": "xs06-atlas.json 记录相对脚底的姿态、握点与尖端估计。落物取格零下缘，横向取格一右缘，破口贴地，碎屑以中心为轴。阵位左右镜像。",
+  "avoid": "无光球、几何占位、全屏闪白、假目标和伤害。人物及 UI 前保留负空间。"
 }

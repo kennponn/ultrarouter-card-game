@@ -4,7 +4,7 @@ root.FrostMonsterSequences = {
   "m001": {
     "id": "m001",
     "name": "缀岸螺",
-    "file": "content/monsters/m001/sequence/actions.webp",
+    "file": "content/monsters/m001/sequence/actions.png",
     "request": "docs/monster-sequences-20261206/requests/m001.json",
     "columns": 8,
     "rows": 4,
@@ -68,7 +68,7 @@ root.FrostMonsterSequences = {
   "m002": {
     "id": "m002",
     "name": "接班蜕",
-    "file": "content/monsters/m002/sequence/actions.webp",
+    "file": "content/monsters/m002/sequence/actions.png",
     "request": "docs/monster-sequences-20261206/requests/m002.json",
     "columns": 8,
     "rows": 5,
@@ -149,7 +149,7 @@ root.FrostMonsterSequences = {
   "m003": {
     "id": "m003",
     "name": "续句蚌",
-    "file": "content/monsters/m003/sequence/actions.webp",
+    "file": "content/monsters/m003/sequence/actions.png",
     "request": "docs/monster-sequences-20261206/requests/m003.json",
     "columns": 8,
     "rows": 5,
@@ -231,7 +231,7 @@ root.FrostMonsterSequences = {
   "m004": {
     "id": "m004",
     "name": "衔巢客",
-    "file": "content/monsters/m004/sequence/actions.webp",
+    "file": "content/monsters/m004/sequence/actions.png",
     "request": "docs/monster-sequences-20261206/requests/m004.json",
     "columns": 8,
     "rows": 4,
@@ -295,7 +295,7 @@ root.FrostMonsterSequences = {
   "m005": {
     "id": "m005",
     "name": "食墨蛾",
-    "file": "content/monsters/m005/sequence/actions.webp",
+    "file": "content/monsters/m005/sequence/actions.png",
     "request": "docs/monster-sequences-20261206/requests/m005.json",
     "columns": 8,
     "rows": 4,
@@ -359,7 +359,7 @@ root.FrostMonsterSequences = {
   "m006": {
     "id": "m006",
     "name": "含核獾",
-    "file": "content/monsters/m006/sequence/actions.webp",
+    "file": "content/monsters/m006/sequence/actions.png",
     "request": "docs/monster-sequences-20261206/requests/m006.json",
     "columns": 8,
     "rows": 4,
@@ -487,7 +487,7 @@ root.FrostMonsterSequences = {
   "m008": {
     "id": "m008",
     "name": "倒坡鲋",
-    "file": "content/monsters/m008/sequence/actions.webp",
+    "file": "content/monsters/m008/sequence/actions.png",
     "request": "docs/monster-sequences-20261206/requests/m008.json",
     "columns": 8,
     "rows": 4,
@@ -551,7 +551,7 @@ root.FrostMonsterSequences = {
   "m009": {
     "id": "m009",
     "name": "偏席伞",
-    "file": "content/monsters/m009/sequence/actions.webp",
+    "file": "content/monsters/m009/sequence/actions.png",
     "request": "docs/monster-sequences-20261206/requests/m009.json",
     "columns": 8,
     "rows": 3,
@@ -598,7 +598,7 @@ root.FrostMonsterSequences = {
   "m010": {
     "id": "m010",
     "name": "驼灯犊",
-    "file": "content/monsters/m010/sequence/actions.webp",
+    "file": "content/monsters/m010/sequence/actions.png",
     "request": "docs/monster-sequences-20261206/requests/m010.json",
     "columns": 8,
     "rows": 4,
@@ -662,7 +662,7 @@ root.FrostMonsterSequences = {
   "m011": {
     "id": "m011",
     "name": "云褥葵",
-    "file": "content/monsters/m011/sequence/actions.webp",
+    "file": "content/monsters/m011/sequence/actions.png",
     "request": "docs/monster-sequences-20261206/requests/m011.json",
     "columns": 8,
     "rows": 5,
@@ -743,7 +743,7 @@ root.FrostMonsterSequences = {
   "m012": {
     "id": "m012",
     "name": "开榫鹇",
-    "file": "content/monsters/m012/sequence/actions.webp",
+    "file": "content/monsters/m012/sequence/actions.png",
     "request": "docs/monster-sequences-20261206/requests/m012.json",
     "columns": 8,
     "rows": 4,
@@ -807,7 +807,7 @@ root.FrostMonsterSequences = {
   "m013": {
     "id": "m013",
     "name": "洗鳞虾",
-    "file": "content/monsters/m013/sequence/actions.webp",
+    "file": "content/monsters/m013/sequence/actions.png",
     "request": "docs/monster-sequences-20261206/requests/m013.json",
     "columns": 8,
     "rows": 5,
@@ -888,7 +888,7 @@ root.FrostMonsterSequences = {
   "m014": {
     "id": "m014",
     "name": "枕潮魟",
-    "file": "content/monsters/m014/sequence/actions.webp",
+    "file": "content/monsters/m014/sequence/actions.png",
     "request": "docs/monster-sequences-20261206/requests/m014.json",
     "columns": 8,
     "rows": 4,
@@ -952,7 +952,7 @@ root.FrostMonsterSequences = {
   "m015": {
     "id": "m015",
     "name": "贴荫鹿",
-    "file": "content/monsters/m015/sequence/actions.webp",
+    "file": "content/monsters/m015/sequence/actions.png",
     "request": "docs/monster-sequences-20261206/requests/m015.json",
     "columns": 8,
     "rows": 5,
@@ -1033,7 +1033,7 @@ root.FrostMonsterSequences = {
   "m016": {
     "id": "m016",
     "name": "敛声蛛",
-    "file": "content/monsters/m016/sequence/actions.webp",
+    "file": "content/monsters/m016/sequence/actions.png",
     "request": "docs/monster-sequences-20261206/requests/m016.json",
     "columns": 8,
     "rows": 4,
@@ -1097,7 +1097,7 @@ root.FrostMonsterSequences = {
   "m017": {
     "id": "m017",
     "name": "拾锈蚁",
-    "file": "content/monsters/m017/sequence/actions.webp",
+    "file": "content/monsters/m017/sequence/actions.png",
     "request": "docs/monster-sequences-20261206/requests/m017.json",
     "columns": 8,
     "rows": 4,
@@ -1161,7 +1161,7 @@ root.FrostMonsterSequences = {
   "m018": {
     "id": "m018",
     "name": "伏钟兽",
-    "file": "content/monsters/m018/sequence/actions.webp",
+    "file": "content/monsters/m018/sequence/actions.png",
     "request": "docs/monster-sequences-20261206/requests/m018.json",
     "columns": 8,
     "rows": 4,
@@ -1225,7 +1225,7 @@ root.FrostMonsterSequences = {
   "m019": {
     "id": "m019",
     "name": "篦风鳐",
-    "file": "content/monsters/m019/sequence/actions.webp",
+    "file": "content/monsters/m019/sequence/actions.png",
     "request": "docs/monster-sequences-20261206/requests/m019.json",
     "columns": 8,
     "rows": 4,
@@ -1290,7 +1290,7 @@ root.FrostMonsterSequences = {
   "m020": {
     "id": "m020",
     "name": "零点蛰",
-    "file": "content/monsters/m020/sequence/actions.webp",
+    "file": "content/monsters/m020/sequence/actions.png",
     "request": "docs/monster-sequences-20261206/requests/m020.json",
     "columns": 8,
     "rows": 5,
@@ -1371,7 +1371,7 @@ root.FrostMonsterSequences = {
   "m021": {
     "id": "m021",
     "name": "拢崖蟹",
-    "file": "content/monsters/m021/sequence/actions.webp",
+    "file": "content/monsters/m021/sequence/actions.png",
     "request": "docs/monster-sequences-20261206/requests/m021.json",
     "columns": 8,
     "rows": 5,
@@ -1452,7 +1452,7 @@ root.FrostMonsterSequences = {
   "m022": {
     "id": "m022",
     "name": "披谷鲸",
-    "file": "content/monsters/m022/sequence/actions.webp",
+    "file": "content/monsters/m022/sequence/actions.png",
     "request": "docs/monster-sequences-20261206/requests/m022.json",
     "columns": 8,
     "rows": 6,
@@ -1551,7 +1551,7 @@ root.FrostMonsterSequences = {
   "m023": {
     "id": "m023",
     "name": "绘春蚕",
-    "file": "content/monsters/m023/sequence/actions.webp",
+    "file": "content/monsters/m023/sequence/actions.png",
     "request": "docs/monster-sequences-20261206/requests/m023.json",
     "columns": 8,
     "rows": 3,
@@ -1598,7 +1598,7 @@ root.FrostMonsterSequences = {
   "m024": {
     "id": "m024",
     "name": "暖骸茸",
-    "file": "content/monsters/m024/sequence/actions.webp",
+    "file": "content/monsters/m024/sequence/actions.png",
     "request": "docs/monster-sequences-20261206/requests/m024.json",
     "columns": 8,
     "rows": 3,
@@ -1645,7 +1645,7 @@ root.FrostMonsterSequences = {
   "m025": {
     "id": "m025",
     "name": "旧渡苔",
-    "file": "content/monsters/m025/sequence/actions.webp",
+    "file": "content/monsters/m025/sequence/actions.png",
     "request": "docs/monster-sequences-20261206/requests/m025.json",
     "columns": 8,
     "rows": 4,
@@ -1709,7 +1709,7 @@ root.FrostMonsterSequences = {
   "m026": {
     "id": "m026",
     "name": "辨枝蜂",
-    "file": "content/monsters/m026/sequence/actions.webp",
+    "file": "content/monsters/m026/sequence/actions.png",
     "request": "docs/monster-sequences-20261206/requests/m026.json",
     "columns": 8,
     "rows": 5,
@@ -1791,7 +1791,7 @@ root.FrostMonsterSequences = {
   "m027": {
     "id": "m027",
     "name": "浮烬蝶",
-    "file": "content/monsters/m027/sequence/actions.webp",
+    "file": "content/monsters/m027/sequence/actions.png",
     "request": "docs/monster-sequences-20261206/requests/m027.json",
     "columns": 8,
     "rows": 4,
@@ -1856,7 +1856,7 @@ root.FrostMonsterSequences = {
   "m028": {
     "id": "m028",
     "name": "叩骨甲虫",
-    "file": "content/monsters/m028/sequence/actions.webp",
+    "file": "content/monsters/m028/sequence/actions.png",
     "request": "docs/monster-sequences-20261206/requests/m028.json",
     "columns": 8,
     "rows": 4,
@@ -1921,7 +1921,7 @@ root.FrostMonsterSequences = {
   "m029": {
     "id": "m029",
     "name": "守泊鲹",
-    "file": "content/monsters/m029/sequence/actions.webp",
+    "file": "content/monsters/m029/sequence/actions.png",
     "request": "docs/monster-sequences-20261206/requests/m029.json",
     "columns": 8,
     "rows": 4,
@@ -1985,7 +1985,7 @@ root.FrostMonsterSequences = {
   "m030": {
     "id": "m030",
     "name": "拂苔雀",
-    "file": "content/monsters/m030/sequence/actions.webp",
+    "file": "content/monsters/m030/sequence/actions.png",
     "request": "docs/monster-sequences-20261206/requests/m030.json",
     "columns": 8,
     "rows": 4,
@@ -2049,7 +2049,7 @@ root.FrostMonsterSequences = {
   "m031": {
     "id": "m031",
     "name": "吞符蟾",
-    "file": "content/monsters/m031/sequence/actions.webp",
+    "file": "content/monsters/m031/sequence/actions.png",
     "request": "docs/monster-sequences-20261206/requests/m031.json",
     "columns": 8,
     "rows": 5,
@@ -2130,7 +2130,7 @@ root.FrostMonsterSequences = {
   "m032": {
     "id": "m032",
     "name": "裂缝蛭",
-    "file": "content/monsters/m032/sequence/actions.webp",
+    "file": "content/monsters/m032/sequence/actions.png",
     "request": "docs/monster-sequences-20261206/requests/m032.json",
     "columns": 8,
     "rows": 4,
@@ -2194,7 +2194,7 @@ root.FrostMonsterSequences = {
   "m033": {
     "id": "m033",
     "name": "借刀獭",
-    "file": "content/monsters/m033/sequence/actions.webp",
+    "file": "content/monsters/m033/sequence/actions.png",
     "request": "docs/monster-sequences-20261206/requests/m033.json",
     "columns": 8,
     "rows": 4,
@@ -2258,7 +2258,7 @@ root.FrostMonsterSequences = {
   "m034": {
     "id": "m034",
     "name": "传话螟",
-    "file": "content/monsters/m034/sequence/actions.webp",
+    "file": "content/monsters/m034/sequence/actions.png",
     "request": "docs/monster-sequences-20261206/requests/m034.json",
     "columns": 8,
     "rows": 4,
@@ -2322,7 +2322,7 @@ root.FrostMonsterSequences = {
   "m035": {
     "id": "m035",
     "name": "漏刻虫",
-    "file": "content/monsters/m035/sequence/actions.webp",
+    "file": "content/monsters/m035/sequence/actions.png",
     "request": "docs/monster-sequences-20261206/requests/m035.json",
     "columns": 8,
     "rows": 5,
@@ -2403,7 +2403,7 @@ root.FrostMonsterSequences = {
   "m036": {
     "id": "m036",
     "name": "不应声鹬",
-    "file": "content/monsters/m036/sequence/actions.webp",
+    "file": "content/monsters/m036/sequence/actions.png",
     "request": "docs/monster-sequences-20261206/requests/m036.json",
     "columns": 8,
     "rows": 4,
@@ -2467,7 +2467,7 @@ root.FrostMonsterSequences = {
   "m037": {
     "id": "m037",
     "name": "错位鲽",
-    "file": "content/monsters/m037/sequence/actions.webp",
+    "file": "content/monsters/m037/sequence/actions.png",
     "request": "docs/monster-sequences-20261206/requests/m037.json",
     "columns": 8,
     "rows": 4,
@@ -2531,7 +2531,7 @@ root.FrostMonsterSequences = {
   "m038": {
     "id": "m038",
     "name": "映日莲",
-    "file": "content/monsters/m038/sequence/actions.webp",
+    "file": "content/monsters/m038/sequence/actions.png",
     "request": "docs/monster-sequences-20261206/requests/m038.json",
     "columns": 8,
     "rows": 5,
@@ -2612,7 +2612,7 @@ root.FrostMonsterSequences = {
   "m039": {
     "id": "m039",
     "name": "后响蛙",
-    "file": "content/monsters/m039/sequence/actions.webp",
+    "file": "content/monsters/m039/sequence/actions.png",
     "request": "docs/monster-sequences-20261206/requests/m039.json",
     "columns": 8,
     "rows": 4,
@@ -2676,7 +2676,7 @@ root.FrostMonsterSequences = {
   "m040": {
     "id": "m040",
     "name": "拓痕蕨",
-    "file": "content/monsters/m040/sequence/actions.webp",
+    "file": "content/monsters/m040/sequence/actions.png",
     "request": "docs/monster-sequences-20261206/requests/m040.json",
     "columns": 8,
     "rows": 5,
@@ -2757,7 +2757,7 @@ root.FrostMonsterSequences = {
   "m041": {
     "id": "m041",
     "name": "同甘藤",
-    "file": "content/monsters/m041/sequence/actions.webp",
+    "file": "content/monsters/m041/sequence/actions.png",
     "request": "docs/monster-sequences-20261206/requests/m041.json",
     "columns": 8,
     "rows": 4,
@@ -2821,7 +2821,7 @@ root.FrostMonsterSequences = {
   "m042": {
     "id": "m042",
     "name": "落籽荚",
-    "file": "content/monsters/m042/sequence/actions.webp",
+    "file": "content/monsters/m042/sequence/actions.png",
     "request": "docs/monster-sequences-20261206/requests/m042.json",
     "columns": 8,
     "rows": 4,
@@ -2885,7 +2885,7 @@ root.FrostMonsterSequences = {
   "m043": {
     "id": "m043",
     "name": "灯芯蠖",
-    "file": "content/monsters/m043/sequence/actions.webp",
+    "file": "content/monsters/m043/sequence/actions.png",
     "request": "docs/monster-sequences-20261206/requests/m043.json",
     "columns": 8,
     "rows": 5,
@@ -2967,7 +2967,7 @@ root.FrostMonsterSequences = {
   "m044": {
     "id": "m044",
     "name": "顺手鼬",
-    "file": "content/monsters/m044/sequence/actions.webp",
+    "file": "content/monsters/m044/sequence/actions.png",
     "request": "docs/monster-sequences-20261206/requests/m044.json",
     "columns": 8,
     "rows": 4,
@@ -3031,7 +3031,7 @@ root.FrostMonsterSequences = {
   "m045": {
     "id": "m045",
     "name": "迟更鸮",
-    "file": "content/monsters/m045/sequence/actions.webp",
+    "file": "content/monsters/m045/sequence/actions.png",
     "request": "docs/monster-sequences-20261206/requests/m045.json",
     "columns": 8,
     "rows": 5,
@@ -3112,7 +3112,7 @@ root.FrostMonsterSequences = {
   "m046": {
     "id": "m046",
     "name": "抱卵鸻",
-    "file": "content/monsters/m046/sequence/actions.webp",
+    "file": "content/monsters/m046/sequence/actions.png",
     "request": "docs/monster-sequences-20261206/requests/m046.json",
     "columns": 8,
     "rows": 4,
@@ -3177,7 +3177,7 @@ root.FrostMonsterSequences = {
   "m047": {
     "id": "m047",
     "name": "摇篮藤",
-    "file": "content/monsters/m047/sequence/actions.webp",
+    "file": "content/monsters/m047/sequence/actions.png",
     "request": "docs/monster-sequences-20261206/requests/m047.json",
     "columns": 8,
     "rows": 4,
@@ -3241,7 +3241,7 @@ root.FrostMonsterSequences = {
   "m048": {
     "id": "m048",
     "name": "连心藻",
-    "file": "content/monsters/m048/sequence/actions.webp",
+    "file": "content/monsters/m048/sequence/actions.png",
     "request": "docs/monster-sequences-20261206/requests/m048.json",
     "columns": 8,
     "rows": 4,
@@ -3305,7 +3305,7 @@ root.FrostMonsterSequences = {
   "m049": {
     "id": "m049",
     "name": "翻面龟",
-    "file": "content/monsters/m049/sequence/actions.webp",
+    "file": "content/monsters/m049/sequence/actions.png",
     "request": "docs/monster-sequences-20261206/requests/m049.json",
     "columns": 8,
     "rows": 4,
@@ -3369,7 +3369,7 @@ root.FrostMonsterSequences = {
   "m050": {
     "id": "m050",
     "name": "割尾蜥",
-    "file": "content/monsters/m050/sequence/actions.webp",
+    "file": "content/monsters/m050/sequence/actions.png",
     "request": "docs/monster-sequences-20261206/requests/m050.json",
     "columns": 8,
     "rows": 4,
@@ -3498,7 +3498,7 @@ root.FrostMonsterSequences = {
   "m052": {
     "id": "m052",
     "name": "借寿蜉",
-    "file": "content/monsters/m052/sequence/actions.webp",
+    "file": "content/monsters/m052/sequence/actions.png",
     "request": "docs/monster-sequences-20261206/requests/m052.json",
     "columns": 8,
     "rows": 4,
@@ -3563,7 +3563,7 @@ root.FrostMonsterSequences = {
   "m053": {
     "id": "m053",
     "name": "返潮蛎",
-    "file": "content/monsters/m053/sequence/actions.webp",
+    "file": "content/monsters/m053/sequence/actions.png",
     "request": "docs/monster-sequences-20261206/requests/m053.json",
     "columns": 8,
     "rows": 4,
@@ -3628,7 +3628,7 @@ root.FrostMonsterSequences = {
   "m054": {
     "id": "m054",
     "name": "后手蝎",
-    "file": "content/monsters/m054/sequence/actions.webp",
+    "file": "content/monsters/m054/sequence/actions.png",
     "request": "docs/monster-sequences-20261206/requests/m054.json",
     "columns": 8,
     "rows": 5,
@@ -3710,7 +3710,7 @@ root.FrostMonsterSequences = {
   "m055": {
     "id": "m055",
     "name": "一诺鹳",
-    "file": "content/monsters/m055/sequence/actions.webp",
+    "file": "content/monsters/m055/sequence/actions.png",
     "request": "docs/monster-sequences-20261206/requests/m055.json",
     "columns": 8,
     "rows": 4,
@@ -3775,7 +3775,7 @@ root.FrostMonsterSequences = {
   "m056": {
     "id": "m056",
     "name": "背云貘",
-    "file": "content/monsters/m056/sequence/actions.webp",
+    "file": "content/monsters/m056/sequence/actions.png",
     "request": "docs/monster-sequences-20261206/requests/m056.json",
     "columns": 8,
     "rows": 6,
@@ -3874,7 +3874,7 @@ root.FrostMonsterSequences = {
   "m057": {
     "id": "m057",
     "name": "串味菇",
-    "file": "content/monsters/m057/sequence/actions.webp",
+    "file": "content/monsters/m057/sequence/actions.png",
     "request": "docs/monster-sequences-20261206/requests/m057.json",
     "columns": 8,
     "rows": 4,
@@ -3939,7 +3939,7 @@ root.FrostMonsterSequences = {
   "m058": {
     "id": "m058",
     "name": "换帖狸",
-    "file": "content/monsters/m058/sequence/actions.webp",
+    "file": "content/monsters/m058/sequence/actions.png",
     "request": "docs/monster-sequences-20261206/requests/m058.json",
     "columns": 8,
     "rows": 4,
@@ -4004,7 +4004,7 @@ root.FrostMonsterSequences = {
   "m059": {
     "id": "m059",
     "name": "数更蟀",
-    "file": "content/monsters/m059/sequence/actions.webp",
+    "file": "content/monsters/m059/sequence/actions.png",
     "request": "docs/monster-sequences-20261206/requests/m059.json",
     "columns": 8,
     "rows": 4,
@@ -4069,7 +4069,7 @@ root.FrostMonsterSequences = {
   "m060": {
     "id": "m060",
     "name": "架桥蟒",
-    "file": "content/monsters/m060/sequence/actions.webp",
+    "file": "content/monsters/m060/sequence/actions.png",
     "request": "docs/monster-sequences-20261206/requests/m060.json",
     "columns": 8,
     "rows": 5,

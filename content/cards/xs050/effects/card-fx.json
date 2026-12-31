@@ -94,5 +94,165 @@
         "y": 0.72
       }
     }
-  ]
+  ],
+  "batch11": {
+    "mode": "fxReview=11",
+    "script": "fx/batch11-action.js",
+    "art": {
+      "cells": [
+        [
+          6,
+          6,
+          372,
+          194
+        ],
+        [
+          390,
+          6,
+          372,
+          301
+        ],
+        [
+          774,
+          6,
+          372,
+          275
+        ],
+        [
+          6,
+          390,
+          372,
+          251
+        ],
+        [
+          390,
+          390,
+          372,
+          226
+        ],
+        [
+          774,
+          390,
+          372,
+          287
+        ],
+        [
+          6,
+          774,
+          372,
+          341
+        ]
+      ],
+      "poses": {
+        "windup": {
+          "file": "assets/fx/custom/xs11-windup.webp",
+          "width": 0.5986,
+          "height": 0.82615,
+          "left": -0.288824,
+          "tip": [
+            0.213425,
+            -0.27675
+          ],
+          "grip": [
+            0.163426,
+            -0.25675
+          ]
+        },
+        "strike": {
+          "file": "assets/fx/custom/xs11-strike.webp",
+          "width": 0.8733,
+          "height": 0.9799,
+          "left": -0.478552,
+          "tip": [
+            0.316848,
+            -0.7011
+          ],
+          "grip": [
+            0.266848,
+            -0.6811
+          ]
+        },
+        "follow": {
+          "file": "assets/fx/custom/xs11-follow.webp",
+          "width": 0.53505,
+          "height": 1.02295,
+          "left": -0.35507,
+          "tip": [
+            0.12873,
+            -0.337225
+          ],
+          "grip": [
+            0.07873,
+            -0.317225
+          ]
+        }
+      },
+      "idle": "assets/fx/custom/xs11-idle.webp",
+      "tip": [
+        0.990591,
+        0.414948
+      ],
+      "materialFile": "assets/fx/custom/xs11-atlas.webp"
+    },
+    "actions": [
+      {
+        "key": "normal",
+        "skillName": "鄂细沙·普攻",
+        "route": "grit",
+        "style": "xs050",
+        "direction": "一片砂水斜掠，重砂先落，水珠在上缘滚开。",
+        "releaseMs": 152,
+        "hitTimes": [
+          415
+        ],
+        "optionalFollow": false,
+        "baseDuration": 751,
+        "materialFile": "assets/fx/custom/xs11-atlas.webp",
+        "target": "enemy",
+        "statusOnly": false,
+        "support": false,
+        "rule": "one m100",
+        "label": "常规单体"
+      },
+      {
+        "key": "skill",
+        "skillName": "干刃",
+        "route": "shoal",
+        "style": "xs050",
+        "direction": "腕锋贴水削过同列，水刃先行，干沙追至刃背。",
+        "releaseMs": 251,
+        "hitTimes": [
+          667
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1156,
+        "materialFile": "assets/fx/custom/xs11-atlas.webp",
+        "target": "column",
+        "statusOnly": false,
+        "support": false,
+        "rule": "col m170 wound",
+        "label": "敌方一列"
+      },
+      {
+        "key": "xs050-skill-2",
+        "skillName": "地吞水",
+        "route": "sink",
+        "style": "xs050",
+        "direction": "前排河面骤退，深蓝浪壁向外倾，沙床在脚下内塌，残水沿崖口倒灌。",
+        "releaseMs": 396,
+        "hitTimes": [
+          1050
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1785,
+        "materialFile": "assets/fx/custom/xs11-atlas.webp",
+        "target": "row",
+        "row": "front",
+        "statusOnly": false,
+        "support": false,
+        "rule": "front m190 wound",
+        "label": "敌方前排"
+      }
+    ]
+  }
 }

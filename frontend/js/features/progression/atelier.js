@@ -120,6 +120,7 @@ function selectAtelierGear(slot) {
   const view = currentWorkshop();
   if (!view || view.tab !== "weapon" || !atelierGearQuote(view.id, slot)) return;
   view.gear = slot;
+  view.gearMode = "upgrade";
   paintWorkshop(`[data-atelier-gear="${slot}"]`);
 }
 
@@ -229,6 +230,9 @@ function atelierGearPanel(view, girl, own) {
 
   const weaponExtra = slot.id === "weapon" && window.HarborAccess?.feature("weaponAwake")!==false ? `<div class="at-weapon-extra">${atelierBoundWeapon(girl.id, own)}${typeof reformUI === "function" && reformUI() && window.HarborAccess?.feature("rune")!==false ? (own.weapon_rune ? runeReformPanel(girl.id, own) : `<details class="ws-paper rune-reform-drawer"><summary>铭纹研修与刻制 · 尚未铭刻</summary>${runeReformPanel(girl.id, own)}</details>`) : ""}</div>` : "";
 
+  if (typeof galleryGear === "function" && document.querySelector("#page-cultivation.active")) {
+    return galleryGear(view, girl, own, quote, weaponExtra, forecastCards);
+  }
   return `<div class="at-equip-layout is-clean-equip">
     <section class="at-blueprint" data-no-item-tooltip><div class="at-blueprint-title"><small>星霜工坊</small><h4>五部位装配图</h4></div>${atelierRack(girl.id,slot.id)}<div class="at-plate-caption"><span>点击部位切换培养</span></div><button type="button" class="ws-command" data-gear-action="gear_auto_all" ${canAutoAll && atelierGearPending?.epoch !== view.epoch ? "" : "disabled"} onclick="actAtelierGear('gear_auto_all')"><b>一键强化全部装备</b><small>轮流强化当前伙伴的五个部位</small></button></section>
     <section class="at-gear-info" data-no-item-tooltip>
@@ -283,13 +287,13 @@ function atelierGrowthDossier(id, goal) {
   const girl = GIRLS_BY_ID.get(id), own = SAVE.girls[id], rules = Store.profile.equipment;
   const stats = finalStats(id), milestones = typeof starMilestones === 'function' ? starMilestones(id) : [];
   const next = milestones.find(tier => !tier.active), bonds = typeof collectionBonds === 'function' ? collectionBonds(id) : [];
-  const tabs = workshopTabKeys(), rank = Math.min(3,(own.awakening || 0)+1);
+  const tabs = workshopTabKeys();
   const power = SAVE.card_power?.[id]?.total ?? (typeof powerOf === 'function' ? powerOf(id) : null);
   const links = [['upgrade','升级','voyage/bolt'],['overview','升星','voyage/star'],['skills','技能','handbook/starlight'],['weapon','装备','handbook/def']];
   const short = links.filter(([key])=>tabs.includes(key));
-  const target = {talent:'角色觉醒',trial:'专属试炼',training:'经验训练',cultivation:'升星',contracts:'契约日历',wish:'定向许愿',dual:'双队试炼',card_source:'获取途径',awakening:'技能觉醒'}[goal.action] || '前往主线';
+  const target = {talent:'角色觉醒',training:'经验训练',cultivation:'升星',contracts:'契约日历',wish:'定向许愿',dual:'双队试炼',card_source:'获取途径'}[goal.action] || '前往主线';
   const action = goal.action === 'cultivation' ? `openWorkshop('${id}','overview')` : 'followGrowthGoal()';
-  const progress = goal.action==='training' ? [own.level,30+rank*10] : goal.action==='talent' ? [own.shards || 0,shardReserve(girl,own)] : goal.action==='contracts' ? [SAVE.progression.marks,Store.profile.progression.rules.awakening_costs[rank-1]] : goal.action==='trial' ? [SAVE.progression.trial_wins[id] || 0,rank] : [own.star,growthStarMax()];
+  const progress = goal.action==='talent' ? [own.shards || 0,shardReserve(girl,own)] : [own.star,growthStarMax()];
   return `<article class="book-profile" data-growth-dossier="${id}" id="growth-cultivation">
     <img class="book-hero" src="${esc(girl.battleImg || girl.img)}" alt="${esc(girl.name)}">
     <div class="book-identity at-profile-head" ${typeof trainingFrame==='function'?trainingFrame(own):''}><label><strong class="book-rarity">${esc(girl.rarity)}</strong>${esc(girl.name)} <span>▶</span><select aria-label="切换角色" id="growth-hero" onchange="selectGrowthGirl(this.value)">${growthHeroOptions(id,true)}</select></label>
@@ -304,5 +308,5 @@ function atelierGrowthDossier(id, goal) {
       <nav aria-label="快速培养">${short.map(([key,label,icon])=>`<button data-open-workshop="${key}" onclick="openWorkshop('${id}','${key}')"><img src="assets/ui/module-replica/${icon}.webp" alt="">${label}</button>`).join('')}</nav>
     </section>
     <details class="book-index"><summary>全部培养 ▴</summary><section class="sea-paper"><p>${next?`下一档 ${next.star} 星 · ${esc(next.name)}`:`${own.star}/${growthStarMax()} 星`}<span data-feature="bonds">　收藏羁绊 ${bonds.filter(b=>b.percent).length}/${bonds.length}</span></p>${tabs.map(key=>`<button data-open-workshop="${key}" onclick="openWorkshop('${id}','${key}')">${esc(workshopTabName(key))}</button>`).join('')}</section></details>
-    <footer data-feature="awakening">${typeof diagnosePersonalTrial==='function'?`<button class="sea-btn blue" onclick="diagnosePersonalTrial('${id}',${rank})"><img src="assets/ui/module-replica/port/book.webp" alt="">试炼诊断</button>`:''}<button class="sea-btn" onclick="selectGrowthSection('skills')"><i class="sea-icon si-bolt"></i>前往觉醒</button></footer></article>`;
+    </article>`;
 }

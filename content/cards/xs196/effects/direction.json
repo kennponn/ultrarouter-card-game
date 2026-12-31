@@ -1,52 +1,431 @@
 {
   "cardId": "xs196",
-  "atlasId": "xs196",
   "name": "荆九棘",
-  "element": "plant",
-  "role": "tank",
-  "batch": 6,
-  "mechanic": "阵位①/②扎墙自盾嘲讽 · 倒棘耗刺印反击",
-  "subPalette": {
-    "key": "plant_briar_emerald",
-    "label": "九棘翠墙",
-    "primary": "#48C97E",
-    "accent": "#D6FFE6",
-    "tone": "#122E1E",
-    "vignette": "#21593A",
-    "envTheme": "astral_jade"
+  "batch": "xs-fx-batch04",
+  "style": "thornRoot",
+  "palette": [
+    "#79ce55",
+    "#ffc1ab",
+    "#123925"
+  ],
+  "reviewNote": "小技能与必杀的训练目标依次为a1、e0 e1 e2。以实时战报为准，保留原引擎的状态与护盾时限。",
+  "poses": {
+    "windup": {
+      "size": [
+        524,
+        648
+      ],
+      "mirrorX": 254.05,
+      "sole": [
+        48.27,
+        638.86
+      ],
+      "grip": [
+        301.44,
+        507.89
+      ],
+      "tip": [
+        298.95,
+        565.27
+      ]
+    },
+    "strike": {
+      "size": [
+        418,
+        648
+      ],
+      "mirrorX": 206.26,
+      "sole": [
+        45.43,
+        639.25
+      ],
+      "grip": [
+        346.62,
+        33.62
+      ],
+      "tip": [
+        409.98,
+        38.5
+      ]
+    },
+    "follow": {
+      "size": [
+        413,
+        648
+      ],
+      "mirrorX": 220.49,
+      "sole": [
+        59.22,
+        638.38
+      ],
+      "grip": [
+        237.1,
+        143.49
+      ],
+      "tip": [
+        263.49,
+        149.36
+      ]
+    }
   },
+  "sourceBoxes": [
+    [
+      12,
+      392,
+      662,
+      821
+    ],
+    [
+      676,
+      193,
+      673,
+      1050
+    ],
+    [
+      1356,
+      199,
+      663,
+      1047
+    ]
+  ],
+  "sourceMaterial": {
+    "file": "assets/fx/custom/xs04-atlas.webp",
+    "cells": [
+      [
+        4,
+        4,
+        364,
+        376
+      ],
+      [
+        388,
+        4,
+        286,
+        376
+      ],
+      [
+        4,
+        388,
+        376,
+        272
+      ],
+      [
+        388,
+        388,
+        376,
+        344
+      ],
+      [
+        4,
+        772,
+        376,
+        91
+      ],
+      [
+        388,
+        772,
+        312,
+        120
+      ]
+    ],
+    "edges": [
+      [
+        0.41896,
+        0.98537,
+        0.98489,
+        0.37633
+      ],
+      [
+        0.73077,
+        0.98537,
+        0.98077,
+        0.65559
+      ],
+      [
+        0.40027,
+        0.97978,
+        0.98537,
+        0.61213
+      ],
+      [
+        0.02527,
+        0.98401,
+        0.97473,
+        0.02471
+      ],
+      [
+        0.32713,
+        0.81868,
+        0.91356,
+        0.4011
+      ],
+      [
+        0.36699,
+        0.7875,
+        0.90865,
+        0.42083
+      ]
+    ],
+    "anchors": [
+      [
+        0.96945,
+        0.46477
+      ],
+      [
+        0.5,
+        0.92085
+      ],
+      [
+        0.5,
+        0.76206
+      ],
+      [
+        0.97957,
+        0.0214
+      ],
+      [
+        0.91356,
+        0.4011
+      ],
+      [
+        0.5,
+        0.5
+      ]
+    ],
+    "sources": [
+      {
+        "file": "xs04-plate.png",
+        "box": [
+          96,
+          48,
+          932,
+          963
+        ],
+        "mirrored": false
+      },
+      {
+        "file": "xs04-plate.png",
+        "box": [
+          1146,
+          18,
+          778,
+          1030
+        ],
+        "mirrored": false
+      },
+      {
+        "file": "xs04-plate.png",
+        "box": [
+          21,
+          1201,
+          1016,
+          729
+        ],
+        "mirrored": false
+      },
+      {
+        "file": "xs04-plate.png",
+        "box": [
+          1127,
+          1133,
+          899,
+          820
+        ],
+        "mirrored": false
+      },
+      {
+        "file": "ult-impact.png",
+        "axis": [
+          57,
+          175,
+          340,
+          140
+        ],
+        "thickness": 64,
+        "basis": 340
+      },
+      {
+        "file": "skill-impact.png",
+        "axis": [
+          45,
+          248,
+          262,
+          262
+        ],
+        "thickness": 80,
+        "basis": 340
+      }
+    ]
+  },
+  "layers": [
+    "后层压暗和体积反照，宽面移到人物后方",
+    "前层仅保留运动刃口、接触亮面和精绘碎片"
+  ],
+  "avoid": [
+    "遮挡血条、状态与脸部",
+    "整人翻转放大",
+    "几何占位",
+    "全屏白闪",
+    "额外结算"
+  ],
   "skills": {
+    "normal": {
+      "skillKey": "normal",
+      "skillName": "荆九棘·普攻",
+      "skillText": "对一名敌人造成100%物攻伤害，获得35怒气。",
+      "variant": "default",
+      "target": "single",
+      "visualDirection": "指尖压地，短棘自脚下钩挑，锐端透出叶露。",
+      "hitTimes": [
+        403
+      ],
+      "durationMs": 763,
+      "scope": "targets",
+      "actionTrack": {
+        "route": "barb",
+        "sky": false,
+        "releaseMs": 174,
+        "hitMode": "simultaneous",
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 174
+          },
+          {
+            "id": "hit-01",
+            "at": 403
+          },
+          {
+            "id": "recover-start",
+            "at": 493
+          },
+          {
+            "id": "recover-end",
+            "at": 763
+          }
+        ],
+        "contactHeight": 0.48,
+        "actors": "支撑脚定位，局部腕角先行，随动姿态和衣摆延迟退净。",
+        "spatial": "每个有效 UID 独立定位，拦截不绘命中"
+      },
+      "trainingSample": [
+        {
+          "uid": "e1",
+          "damage": 245
+        }
+      ]
+    },
     "skill": {
       "skillKey": "skill",
       "skillName": "扎墙",
       "skillText": "获得自身最大生命15%的盾，持续2轮；站①②时嘲讽敌方前排，持续其1次行动。",
-      "mood": "calm",
-      "branchTag": "skill-calm",
-      "visualDirection": "苍翠发光荆棘破土交织，迅速筑起护体翠棘壁垒并激起嘲讽威压",
-      "durationMs": 2450,
+      "variant": "default",
+      "target": "self",
+      "visualDirection": "下蹲扎根，棘篱从身后向上交结，尖端内收让出胸前与状态条。",
       "hitTimes": [
-        1220
+        685
       ],
-      "scope": "targets"
+      "durationMs": 1259,
+      "scope": "targets",
+      "actionTrack": {
+        "route": "hedge",
+        "sky": false,
+        "releaseMs": 283,
+        "hitMode": "simultaneous",
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 283
+          },
+          {
+            "id": "hit-01",
+            "at": 685
+          },
+          {
+            "id": "recover-start",
+            "at": 775
+          },
+          {
+            "id": "recover-end",
+            "at": 1259
+          }
+        ],
+        "contactHeight": 0.44,
+        "actors": "支撑脚定位，局部腕角先行，随动姿态和衣摆延迟退净。",
+        "spatial": "每个有效 UID 独立定位，拦截不绘命中"
+      },
+      "trainingSample": [
+        {
+          "uid": "a1",
+          "shield": 529
+        }
+      ]
     },
     "ultimate": {
       "skillKey": "xs196-skill-2",
       "skillName": "倒棘",
       "skillText": "消耗全部刺印，对前排各造成120%物攻伤害，每层刺印使倍率增加15%；上限180%。消耗后本轮不再生成刺印。",
-      "mood": "rage",
-      "branchTag": "xs196-skill-2-rage",
-      "visualDirection": "周身刺印全数绽放，漫天碧玉倒棘狂潮翻卷横扫敌方前排震裂战线",
-      "durationMs": 3550,
+      "variant": "default",
+      "target": "row",
+      "visualDirection": "踏稳上挑，黑土沿前排裂开，倒棘自下而上钩起，枝梢回弹甩出碎叶。",
       "hitTimes": [
-        1850
+        901
       ],
-      "scope": "shared"
+      "durationMs": 1581,
+      "scope": "targets",
+      "actionTrack": {
+        "route": "uproot",
+        "sky": false,
+        "releaseMs": 360,
+        "hitMode": "simultaneous",
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 360
+          },
+          {
+            "id": "hit-01",
+            "at": 901
+          },
+          {
+            "id": "recover-start",
+            "at": 991
+          },
+          {
+            "id": "recover-end",
+            "at": 1581
+          }
+        ],
+        "contactHeight": 0.44,
+        "actors": "支撑脚定位，局部腕角先行，随动姿态和衣摆延迟退净。",
+        "spatial": "每个有效 UID 独立定位，拦截不绘命中"
+      },
+      "trainingSample": [
+        {
+          "uid": "e0",
+          "damage": 294
+        },
+        {
+          "uid": "e1",
+          "damage": 735
+        },
+        {
+          "uid": "e2",
+          "damage": 294
+        }
+      ]
     }
-  },
-  "assets": [
-    "assets/fx/custom/cast-seal.png",
-    "assets/fx/custom/skill-impact.png",
-    "assets/fx/custom/ult-impact.png"
-  ],
-  "status": "in_progress"
+  }
 }

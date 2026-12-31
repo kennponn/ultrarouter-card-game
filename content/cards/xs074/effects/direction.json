@@ -20,33 +20,120 @@
       "skillKey": "skill",
       "skillName": "踏仓霜",
       "skillText": "230% 物攻；+1 层寒意，目标已有寒意时改为感电 2 回合。",
-      "mood": "fury",
-      "branchTag": "skill-fury",
-      "visualDirection": "冰蓝虎步重踏震裂寒霜，霜气中骤然迸出金紫感电电弧锁住目标",
-      "durationMs": 2420,
+      "ruleTarget": "敌方一列",
+      "visualDirection": "提膝向前踏落。虎首分路逐一咬合，寒晶从脚底迸出。",
+      "durationMs": 1090,
       "hitTimes": [
-        1160
+        575
       ],
-      "scope": "targets"
+      "scope": "targets",
+      "actionTrack": {
+        "route": "tiger",
+        "mode": "simultaneous",
+        "targetMode": "column",
+        "releaseMs": 214,
+        "recoveryMs": 515,
+        "optionalFollow": false,
+        "contactHeight": 0.36,
+        "reference": "龙焰葬送",
+        "practiceSeed": 2,
+        "practiceTargets": [
+          {
+            "uid": "e0",
+            "damage": 676
+          },
+          {
+            "uid": "e3",
+            "damage": 1690,
+            "crit": true
+          }
+        ],
+        "events": "按真实 UID 和段号取首触，受阻不绘制。治疗、护盾及状态独立结算，空间同拍去重。"
+      }
     },
     "ultimate": {
       "skillKey": "xs074-skill-2",
       "skillName": "第二雷",
       "skillText": "320% 物攻；同时有寒意与感电者，消耗感电并追 100% 特攻。",
-      "mood": "rage",
-      "branchTag": "xs074-skill-2-rage",
-      "visualDirection": "寒冰风暴与九天金雷交织劈落，猛虎霜雷齐鸣引爆感电撕裂阵线",
-      "durationMs": 3450,
+      "ruleTarget": "敌方一列",
+      "visualDirection": "举膝压下，霜虎低扑，金雷从天顶压到冰根。只在真实追击时补第二次放电。",
+      "durationMs": 1691,
       "hitTimes": [
-        1780
+        814,
+        1008
       ],
-      "scope": "shared"
+      "scope": "targets",
+      "actionTrack": {
+        "route": "second",
+        "mode": "perTarget",
+        "targetMode": "column",
+        "releaseMs": 331,
+        "recoveryMs": 683,
+        "optionalFollow": true,
+        "contactHeight": 0.37,
+        "reference": "第十三声钟",
+        "practiceSeed": 2,
+        "practiceTargets": [
+          {
+            "uid": "e0",
+            "damage": 941
+          },
+          {
+            "uid": "e3",
+            "damage": 2352,
+            "crit": true
+          }
+        ],
+        "events": "按真实 UID 和段号取首触，受阻不绘制。治疗、护盾及状态独立结算，空间同拍去重。"
+      }
+    },
+    "normal": {
+      "skillKey": "normal",
+      "skillName": "郎旦虎·普攻",
+      "skillText": "造成 100% 物攻 物理伤害，获得 35 怒气。",
+      "ruleTarget": "常规单体",
+      "visualDirection": "屈膝扑出，虎吻咬入，颊边散出冰屑。",
+      "durationMs": 708,
+      "hitTimes": [
+        372
+      ],
+      "scope": "targets",
+      "actionTrack": {
+        "route": "tiger",
+        "mode": "simultaneous",
+        "targetMode": "single",
+        "releaseMs": 137,
+        "recoveryMs": 336,
+        "optionalFollow": false,
+        "contactHeight": 0.46,
+        "reference": "龙焰葬送",
+        "practiceSeed": 2,
+        "practiceTargets": [
+          {
+            "uid": "e0",
+            "damage": 294
+          }
+        ],
+        "events": "按真实 UID 和段号取首触，受阻不绘制。治疗、护盾及状态独立结算，空间同拍去重。"
+      }
     }
   },
   "assets": [
     "assets/fx/custom/cast-seal.png",
     "assets/fx/custom/skill-impact.png",
-    "assets/fx/custom/ult-impact.png"
+    "assets/fx/custom/ult-impact.png",
+    "assets/fx/custom/xs05-plate.png",
+    "assets/fx/custom/xs05-figures.png",
+    "assets/fx/custom/xs05-materials.webp"
   ],
-  "status": "in_progress"
+  "status": "review",
+  "visualRevision": "xs05",
+  "palette": [
+    "#102c64",
+    "#67ceff",
+    "#ffdd71"
+  ],
+  "concept": "深钴冰和黄玉雷。后跟吃力，提膝、腾身再下踏，虎吻与雷尖按高低两层相遇。",
+  "anchors": "xs05-atlas.json 记录相对脚底的姿态、握点与尖端估计。落物取格零下缘，横向取格一右缘，破口贴地，碎屑以中心为轴。阵位左右镜像。",
+  "avoid": "无光球、几何占位、全屏闪白、假目标和伤害。人物及 UI 前保留负空间。"
 }

@@ -9,15 +9,24 @@ import (
 
 // Start once per host process after migrations. The SQL gate also makes multiple
 // nodes safe. Pass the host's shutdown context; never start a goroutine per user.
-// Settlement uses the 21:00 Asia/Shanghai boundary, regardless of server timezone.
+// Ranked arena settles at 21:00 and guild succession checks at midnight.
+// Both use Asia/Shanghai regardless of the server timezone.
 func RunGachaLadderWorker(ctx context.Context) {
+	// A long replay purge or bounty catch-up must not hold up Monday's
+	// roster lock. Keep exactly one serial guild-war loop per worker.
+	warDone := make(chan struct{})
+	go func() {
+		defer close(warDone)
+		RunGachaGuildWarWorker(ctx)
+	}()
+	defer func() { <-warDone }()
 	ticker := time.NewTicker(5 * time.Second)
 	defer ticker.Stop()
 	var nextDailyCheck time.Time
 	var nextReplayPurge time.Time
-	for {
+	for ctx.Err() == nil {
 		if !time.Now().Before(nextReplayPurge) {
-			if _, err := PurgeExpiredGachaReplays(DB, GachaReplayRetention, GachaGuildWarReplayRetentionEditions, 500, time.Now()); err != nil && ctx.Err() == nil {
+			if _, err := PurgeExpiredGachaReplays(DB.WithContext(ctx), GachaReplayRetention, GachaGuildWarReplayRetentionEditions, 500, time.Now()); err != nil && ctx.Err() == nil {
 				common.SysError("gacha expired replay purge failed: " + err.Error())
 			}
 			nextReplayPurge = time.Now().Add(time.Hour)
@@ -37,6 +46,19 @@ func RunGachaLadderWorker(ctx context.Context) {
 		if err := SettleGachaCompetitions(ctx, time.Now()); err != nil && ctx.Err() == nil {
 			common.SysError("game competition settlement failed: " + err.Error())
 		}
+		select {
+		case <-ctx.Done():
+			return
+		case <-ticker.C:
+		}
+	}
+}
+
+// Hosts with their own scheduler can start this loop on its own instead.
+func RunGachaGuildWarWorker(ctx context.Context) {
+	ticker := time.NewTicker(5 * time.Second)
+	defer ticker.Stop()
+	for ctx.Err() == nil {
 		if err := SettleGachaGuildWars(ctx, time.Now()); err != nil && ctx.Err() == nil {
 			common.SysError("guild war settlement failed: " + err.Error())
 		}

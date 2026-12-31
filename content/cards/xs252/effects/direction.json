@@ -1,52 +1,443 @@
 {
   "cardId": "xs252",
-  "atlasId": "xs252",
   "name": "宋终幕",
-  "element": "dark",
-  "role": "caster",
-  "batch": 6,
-  "mechanic": "阵位⑥三幕演进增伤 · 三幕落合破减伤群攻",
-  "subPalette": {
-    "key": "dark_finale_curtain",
-    "label": "三幕终局",
-    "primary": "#B85A8B",
-    "accent": "#FFE099",
-    "tone": "#211424",
-    "vignette": "#4F2442",
-    "envTheme": "abyss"
+  "batch": "xs-fx-batch04",
+  "style": "velvet",
+  "palette": [
+    "#eb4069",
+    "#ffd19d",
+    "#37112e"
+  ],
+  "reviewNote": "小技能与必杀的训练目标依次为e2、e0 e1 e2 e3 e4 e5。以实时战报为准，保留原引擎的状态与护盾时限。",
+  "poses": {
+    "windup": {
+      "size": [
+        288,
+        648
+      ],
+      "mirrorX": 143.21,
+      "sole": [
+        184.64,
+        639.7
+      ],
+      "grip": [
+        186.04,
+        131.91
+      ],
+      "tip": [
+        177.62,
+        133.32
+      ]
+    },
+    "strike": {
+      "size": [
+        326,
+        648
+      ],
+      "mirrorX": 181.18,
+      "sole": [
+        222.13,
+        640.19
+      ],
+      "grip": [
+        302.65,
+        89.71
+      ],
+      "tip": [
+        290.85,
+        84.16
+      ]
+    },
+    "follow": {
+      "size": [
+        293,
+        648
+      ],
+      "mirrorX": 158.6,
+      "sole": [
+        200.9,
+        639.16
+      ],
+      "grip": [
+        262.56,
+        268.16
+      ],
+      "tip": [
+        253.24,
+        273.19
+      ]
+    }
   },
+  "sourceBoxes": [
+    [
+      14,
+      377,
+      638,
+      1460
+    ],
+    [
+      654,
+      383,
+      733,
+      1477
+    ],
+    [
+      1391,
+      427,
+      636,
+      1427
+    ]
+  ],
+  "sourceMaterial": {
+    "file": "assets/fx/custom/xs04-atlas.webp",
+    "cells": [
+      [
+        4,
+        4,
+        183,
+        376
+      ],
+      [
+        388,
+        4,
+        105,
+        376
+      ],
+      [
+        4,
+        388,
+        376,
+        333
+      ],
+      [
+        388,
+        388,
+        366,
+        376
+      ],
+      [
+        4,
+        772,
+        376,
+        118
+      ],
+      [
+        388,
+        772,
+        355,
+        120
+      ]
+    ],
+    "edges": [
+      [
+        0.2377,
+        0.98537,
+        0.96995,
+        0.15293
+      ],
+      [
+        0.50952,
+        0.97473,
+        0.94762,
+        0.36303
+      ],
+      [
+        0.51197,
+        0.98348,
+        0.98537,
+        0.1006
+      ],
+      [
+        0.9194,
+        0.98537,
+        0.98497,
+        0.91223
+      ],
+      [
+        0.57314,
+        0.82627,
+        0.9109,
+        0.47881
+      ],
+      [
+        0.84789,
+        0.7625,
+        0.91127,
+        0.4375
+      ]
+    ],
+    "anchors": [
+      [
+        0.2377,
+        0.98537
+      ],
+      [
+        0.50952,
+        0.97473
+      ],
+      [
+        0.94532,
+        0.12132
+      ],
+      [
+        0.5,
+        0.5
+      ],
+      [
+        0.9109,
+        0.47881
+      ],
+      [
+        0.5,
+        0.5
+      ]
+    ],
+    "sources": [
+      {
+        "file": "xs04-plate.png",
+        "box": [
+          230,
+          24,
+          551,
+          1159
+        ],
+        "mirrored": false
+      },
+      {
+        "file": "xs04-plate.png",
+        "box": [
+          1392,
+          26,
+          275,
+          1047
+        ],
+        "mirrored": false
+      },
+      {
+        "file": "xs04-plate.png",
+        "box": [
+          87,
+          1215,
+          854,
+          754
+        ],
+        "mirrored": false
+      },
+      {
+        "file": "xs04-plate.png",
+        "box": [
+          1160,
+          1205,
+          740,
+          760
+        ],
+        "mirrored": false
+      },
+      {
+        "file": "skill-impact.png",
+        "axis": [
+          47,
+          228,
+          317,
+          133
+        ],
+        "thickness": 86,
+        "basis": 340
+      },
+      {
+        "file": "ult-impact.png",
+        "axis": [
+          38,
+          238,
+          304,
+          239
+        ],
+        "thickness": 86,
+        "basis": 340
+      }
+    ]
+  },
+  "layers": [
+    "后层压暗和体积反照，宽面移到人物后方",
+    "前层仅保留运动刃口、接触亮面和精绘碎片"
+  ],
+  "avoid": [
+    "遮挡血条、状态与脸部",
+    "整人翻转放大",
+    "几何占位",
+    "全屏白闪",
+    "额外结算"
+  ],
   "skills": {
+    "normal": {
+      "skillKey": "normal",
+      "skillName": "宋终幕·普攻",
+      "skillText": "对一名敌人造成100%特攻伤害，获得35怒气。",
+      "variant": "default",
+      "target": "single",
+      "visualDirection": "捏线回袖，绸带斜擦，金边散丝。",
+      "hitTimes": [
+        415
+      ],
+      "durationMs": 777,
+      "scope": "targets",
+      "actionTrack": {
+        "route": "ribbon",
+        "sky": false,
+        "releaseMs": 156,
+        "hitMode": "simultaneous",
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 156
+          },
+          {
+            "id": "hit-01",
+            "at": 415
+          },
+          {
+            "id": "recover-start",
+            "at": 505
+          },
+          {
+            "id": "recover-end",
+            "at": 777
+          }
+        ],
+        "contactHeight": 0.48,
+        "actors": "支撑脚定位，局部腕角先行，随动姿态和衣摆延迟退净。",
+        "spatial": "每个有效 UID 独立定位，拦截不绘命中"
+      },
+      "trainingSample": [
+        {
+          "uid": "e2",
+          "damage": 442
+        }
+      ]
+    },
     "skill": {
       "skillKey": "skill",
       "skillName": "留终句",
       "skillText": "造成160%特攻伤害；本人⑥且进入第3幕时，伤害提高到220%。幕按轮次固定：1–2轮序幕、3–4轮中场、5轮起终幕。",
-      "mood": "fury",
-      "branchTag": "skill-fury",
-      "visualDirection": "绯紫剧幕微启，鎏金终句台词光痕化作凌厉星刃直刺目标",
-      "durationMs": 2480,
+      "variant": "default",
+      "target": "single",
+      "visualDirection": "提幕线，舞台短匕从上沿刺下，酒红绸带沿刃口翻飞。",
       "hitTimes": [
-        1240
+        715
       ],
-      "scope": "targets"
+      "durationMs": 1239,
+      "scope": "targets",
+      "actionTrack": {
+        "route": "cue",
+        "sky": true,
+        "releaseMs": 279,
+        "hitMode": "simultaneous",
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 279
+          },
+          {
+            "id": "hit-01",
+            "at": 715
+          },
+          {
+            "id": "recover-start",
+            "at": 805
+          },
+          {
+            "id": "recover-end",
+            "at": 1239
+          }
+        ],
+        "contactHeight": 0.45,
+        "actors": "支撑脚定位，局部腕角先行，随动姿态和衣摆延迟退净。",
+        "spatial": "每个有效 UID 独立定位，拦截不绘命中"
+      },
+      "trainingSample": [
+        {
+          "uid": "e2",
+          "damage": 708
+        }
+      ]
     },
     "ultimate": {
       "skillKey": "xs252-skill-2",
       "skillName": "三幕落合",
       "skillText": "造成全体180%特攻伤害；终幕时忽略目标20%伤害减免，不能忽略护壁无效或无敌。",
-      "mood": "rage",
-      "branchTag": "xs252-skill-2-rage",
-      "visualDirection": "全场化作华丽暗绯剧场，三重鎏金帷幕轰然合拢爆发终幕震天星焰冲击",
-      "durationMs": 3650,
+      "variant": "default",
+      "target": "allEnemies",
+      "visualDirection": "双手分线，帷幕从天顶分侧垂下，让出受击轮廓。六柄金匕同时落定，丝绒向两侧退场。",
       "hitTimes": [
-        1920
+        954
       ],
-      "scope": "shared"
+      "durationMs": 1657,
+      "scope": "targets",
+      "actionTrack": {
+        "route": "curtain",
+        "sky": true,
+        "releaseMs": 393,
+        "hitMode": "simultaneous",
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 393
+          },
+          {
+            "id": "hit-01",
+            "at": 954
+          },
+          {
+            "id": "recover-start",
+            "at": 1044
+          },
+          {
+            "id": "recover-end",
+            "at": 1657
+          }
+        ],
+        "contactHeight": 0.45,
+        "actors": "支撑脚定位，局部腕角先行，随动姿态和衣摆延迟退净。",
+        "spatial": "每个有效 UID 独立定位，拦截不绘命中"
+      },
+      "trainingSample": [
+        {
+          "uid": "e0",
+          "damage": 796
+        },
+        {
+          "uid": "e1",
+          "damage": 2110
+        },
+        {
+          "uid": "e2",
+          "damage": 796
+        },
+        {
+          "uid": "e3",
+          "damage": 796
+        },
+        {
+          "uid": "e4",
+          "damage": 796
+        },
+        {
+          "uid": "e5",
+          "damage": 796
+        }
+      ]
     }
-  },
-  "assets": [
-    "assets/fx/custom/cast-seal.png",
-    "assets/fx/custom/skill-impact.png",
-    "assets/fx/custom/ult-impact.png"
-  ],
-  "status": "in_progress"
+  }
 }

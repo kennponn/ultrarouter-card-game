@@ -18,7 +18,7 @@
     "skill": {
       "skillKey": "skill",
       "skillName": "樱花铁壁",
-      "skillText": "获得相当于220%攻击的护盾并嘲讽全体敌人1回合",
+      "skillText": "获得相当于220%物攻的护盾并嘲讽全体敌人1回合",
       "mood": "calm",
       "visualDirection": "漫天绯粉樱瓣旋绕成坚韧花壁护体，构筑樱花铁壁护盾并吸引全场火力",
       "durationMs": 2800,
@@ -32,5 +32,242 @@
     "assets/fx/custom/cast-seal.png",
     "assets/fx/custom/skill-impact.png"
   ],
-  "status": "delivered"
+  "status": "delivered",
+  "review22": {
+    "batch": "xs-fx-batch22",
+    "cardId": "c08",
+    "name": "小椛",
+    "standingPose": "assets/fx/custom/c22-idle.webp",
+    "palette": [
+      "#ff7891",
+      "#fff1d9",
+      "#3e1633"
+    ],
+    "base": {
+      "atk": 105,
+      "spAtk": 88
+    },
+    "actions": [
+      {
+        "skillKey": "normal",
+        "name": "盾击",
+        "text": "对单体造成90%物攻伤害",
+        "channel": "atk",
+        "target": "enemy",
+        "route": "ram",
+        "sourceType": "melee",
+        "releaseMs": 205,
+        "hitMs": 467,
+        "recoveryMs": 501,
+        "contact": 0.46,
+        "direction": "肩抵盾心，腿和盾缘同时向前。碰撞被前膝吃住，花瓣向敌阵一侧飞出。",
+        "baseDuration": 968,
+        "markers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 205
+          },
+          {
+            "id": "hit-01",
+            "at": 467
+          },
+          {
+            "id": "recover-start",
+            "at": 557
+          },
+          {
+            "id": "recover-end",
+            "at": 968
+          }
+        ],
+        "videoStartSeconds": 4.27
+      },
+      {
+        "skillKey": "skill",
+        "name": "樱花铁壁",
+        "text": "获得相当于220%物攻的护盾并嘲讽全体敌人1回合",
+        "channel": "atk",
+        "target": "self",
+        "route": "bastion",
+        "sourceType": "self",
+        "releaseMs": 860,
+        "hitMs": 2030,
+        "recoveryMs": 1500,
+        "contact": 0.36,
+        "direction": "盾底顿地，背后古樱枝条吃重弯下，五瓣甲从盾脚旋起扣在自己身上。枝头卸力，花雨迎敌扬开。",
+        "baseDuration": 3530,
+        "markers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 860
+          },
+          {
+            "id": "hit-01",
+            "at": 2030
+          },
+          {
+            "id": "recover-start",
+            "at": 2120
+          },
+          {
+            "id": "recover-end",
+            "at": 3530
+          }
+        ],
+        "videoStartSeconds": 5.33
+      }
+    ],
+    "material": "assets/fx/custom/c22-atlas.webp",
+    "poses": {
+      "windup": {
+        "file": "assets/fx/custom/c22-windup.webp",
+        "width": 0.782,
+        "height": 0.917,
+        "left": -0.19092,
+        "tip": [
+          0.56108,
+          -0.436
+        ],
+        "grip": [
+          0.50808,
+          -0.426
+        ]
+      },
+      "strike": {
+        "file": "assets/fx/custom/c22-strike.webp",
+        "width": 0.947,
+        "height": 0.902,
+        "left": -0.13607,
+        "tip": [
+          0.78893,
+          -0.422
+        ],
+        "grip": [
+          0.73593,
+          -0.412
+        ]
+      },
+      "follow": {
+        "file": "assets/fx/custom/c22-follow.webp",
+        "width": 0.824,
+        "height": 0.974,
+        "left": -0.20208,
+        "tip": [
+          0.53992,
+          -0.267
+        ],
+        "grip": [
+          0.48692,
+          -0.257
+        ]
+      }
+    },
+    "anchors": {
+      "idle": {
+        "crop": [
+          824,
+          1000
+        ],
+        "foot": [
+          412,
+          999
+        ]
+      },
+      "windup": {
+        "crop": [
+          782,
+          917
+        ],
+        "foot": [
+          147,
+          916
+        ],
+        "tip": [
+          752,
+          451
+        ],
+        "pivot": 191
+      },
+      "strike": {
+        "crop": [
+          947,
+          902
+        ],
+        "foot": [
+          62,
+          901
+        ],
+        "tip": [
+          925,
+          450
+        ],
+        "pivot": 136
+      },
+      "follow": {
+        "crop": [
+          824,
+          974
+        ],
+        "foot": [
+          156,
+          973
+        ],
+        "tip": [
+          742,
+          677
+        ],
+        "pivot": 202
+      }
+    },
+    "cells": [
+      [
+        8,
+        8,
+        452,
+        496
+      ],
+      [
+        520,
+        8,
+        487,
+        496
+      ],
+      [
+        8,
+        520,
+        496,
+        349
+      ],
+      [
+        520,
+        520,
+        496,
+        276
+      ]
+    ],
+    "depthLayers": [
+      "远景",
+      "主体",
+      "接触",
+      "余势"
+    ],
+    "audio": {
+      "bgm": false,
+      "voice": false,
+      "combatSfx": "shared"
+    },
+    "sources": [
+      "content/cards/c08/assets/fx/custom/c22-poses.png",
+      "content/cards/c08/assets/fx/custom/c22-plate.png"
+    ],
+    "status": "review"
+  }
 }

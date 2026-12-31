@@ -4,16 +4,16 @@
   "rarity": "SSR",
   "elem": "ice",
   "role": "tank",
-  "atkType": "melee",
+  "atkType": "heavy",
   "fxColor": "#94d5ed",
-  "desc": "白角关磨坊主郎旦虎的槌子，是向父亲争家产时分到的，异母兄弟贲泥城只分到半畦地。后来贲泥城要替断角夜的死者立石，他嫌石上随便刻一个名字，就可能叫两家人认错亲。两人把石碑留白，让家属自己在碑后种菜。六年来，他仍每年带槌去敲一次空谷仓。",
+  "desc": "断潮天工 · 推荐1号位。银发重卫将霜锚立在靴侧。她盯住锚沿结冰的速度，等冰壳发白才抡槌。",
   "base": {
-    "hp": 3360,
-    "atk": 324,
-    "def": 199,
+    "hp": 3400,
+    "atk": 330,
+    "def": 185,
     "spd": 95,
-    "spAtk": 271,
-    "spDef": 191,
+    "spAtk": 234,
+    "spDef": 174,
     "cr": 5,
     "cd": 150,
     "ehr": 0,
@@ -21,111 +21,61 @@
   },
   "skills": {
     "normal": {
-      "atlasSkillId": "xs074-basic",
-      "name": "郎旦虎·普攻",
-      "desc": "造成 100% 物攻 物理伤害，获得 35 怒气。",
-      "targetDescription": "常规单体",
+      "id": "xs074-basic",
+      "name": "锚磕",
+      "type": "普攻",
+      "text": "常规单体受100%物攻，回复45怒。",
       "cooldown": 0,
       "rage": 0,
-      "upgrade": "",
+      "rageGain": 45,
       "tags": [
-        "体术"
+        "霜锚重卫"
       ],
-      "rageGain": 35
+      "desc": "常规单体受100%物攻，回复45怒。",
+      "atlasSkillId": "xs074-basic",
+      "targetDescription": "常规单体受100%物攻，回复45怒。",
+      "upgrade": ""
     },
     "skill": {
-      "atlasSkillId": "xs074-skill-1",
-      "name": "踏仓霜",
-      "desc": "230% 物攻；+1 层寒意，目标已有寒意时改为感电 2 回合。",
-      "targetDescription": "敌方一列",
-      "cooldown": 3,
+      "id": "xs074-skill-1",
+      "name": "封港",
+      "type": "小技能",
+      "text": "常规单体受125%物攻。命中后，至下个轮末自身承受的直接攻击伤害降低20%。 回复55怒，冷却2次行动。",
+      "cooldown": 2,
       "rage": 0,
-      "upgrade": "",
+      "rageGain": 55,
       "tags": [
-        "异能"
+        "霜锚重卫"
       ],
-      "quantities": [
-        {
-          "value": 230,
-          "unit": "%"
-        },
-        {
-          "value": 1,
-          "unit": "层"
-        },
-        {
-          "value": 2,
-          "unit": "回合"
-        }
-      ],
-      "numericStatus": "specified"
+      "desc": "常规单体受125%物攻。命中后，至下个轮末自身承受的直接攻击伤害降低20%。 回复55怒，冷却2次行动。",
+      "atlasSkillId": "xs074-skill-1",
+      "targetDescription": "常规单体受125%物攻。命中后，至下个轮末自身承受的直接攻击伤害降低20%。 回复55怒，冷却2次行动。",
+      "upgrade": ""
     },
     "ultimate": {
-      "atlasSkillId": "xs074-skill-2",
-      "name": "第二雷",
-      "desc": "320% 物攻；同时有寒意与感电者，消耗感电并追 100% 特攻。",
-      "targetDescription": "敌方一列",
+      "id": "xs074-skill-2",
+      "name": "冰港沉星",
+      "type": "必杀",
+      "text": "砸向前排，前排空则压后排。各受140%物攻，选中排每少一人，各加55%物攻倍率。 消耗100怒。",
       "cooldown": 0,
       "rage": 100,
-      "upgrade": "霜心续雷：实际消耗感电时，追加由 100% 提高至 110% 特攻。",
+      "rageGain": 0,
       "tags": [
-        "异能"
+        "霜锚重卫"
       ],
-      "quantities": [
-        {
-          "value": 320,
-          "unit": "%"
-        },
-        {
-          "value": 100,
-          "unit": "%"
-        }
-      ],
-      "numericStatus": "specified"
-    },
-    "passives": [
-      {
-        "atlasSkillId": "xs074-skill-3",
-        "name": "候重槌",
-        "desc": "单次常规物理普攻伤害不超过自身最大生命 12%，超出部分延后到本人行动结束结算；延后伤害不能再延后。",
-        "targetDescription": "自身",
-        "cooldown": 0,
-        "rage": 0,
-        "upgrade": "",
-        "tags": [
-          "异能"
-        ],
-        "quantities": [
-          {
-            "value": 12,
-            "unit": "%"
-          }
-        ],
-        "numericStatus": "specified"
-      },
-      {
-        "atlasSkillId": "xs074-skill-4",
-        "name": "藏疼",
-        "desc": "每次必杀后，下一次小技能可按敌方状态选择缺少的一种；每名目标只施加一种。",
-        "targetDescription": "自身",
-        "cooldown": 0,
-        "rage": 0,
-        "upgrade": "",
-        "tags": [
-          "异能"
-        ],
-        "quantities": [],
-        "numericStatus": "specified"
-      }
-    ]
+      "desc": "砸向前排，前排空则压后排。各受140%物攻，选中排每少一人，各加55%物攻倍率。 消耗100怒。",
+      "atlasSkillId": "xs074-skill-2",
+      "targetDescription": "砸向前排，前排空则压后排。各受140%物攻，选中排每少一人，各加55%物攻倍率。 消耗100怒。",
+      "upgrade": ""
+    }
   },
-  "img": "content/cards/xs074/assets/portrait.webp",
-  "battleImg": "content/cards/xs074/assets/portrait-cut.webp",
+  "img": "content/cards/xs074/assets/fx/custom/forge-strike.webp",
+  "battleImg": "content/cards/xs074/assets/fx/custom/forge-idle.webp",
   "combatStatus": "configured",
   "art": {
     "status": "delivered",
     "standard": "starfrost-art-v1",
-    "note": "用户仅交付一张卡面，按用户要求复制为展示与战斗两图；战斗图保留原背景，未宣称透明切图。以无损 WebP 保存原尺寸和完整 RGBA，不裁切或重绘。实际尺寸及透明范围见 assets 记录。",
+    "note": "断潮天工限定四姿与材质图集。",
     "appearanceVersion": 2,
     "importedAt": "2026-12-04",
     "deliverySource": "user-provided",
@@ -140,7 +90,7 @@
           255,
           255
         ],
-        "transparentFraction": 0.0,
+        "transparentFraction": 0,
         "visibleBounds": [
           0,
           0,
@@ -162,7 +112,7 @@
           255,
           255
         ],
-        "transparentFraction": 0.0,
+        "transparentFraction": 0,
         "visibleBounds": [
           0,
           0,
@@ -181,10 +131,10 @@
     "id": "xs074",
     "number": 74,
     "name": "郎旦虎",
-    "title": "初霜第二雷",
+    "title": "霜锚重卫",
     "rarity": "SSR",
     "role": "tank",
-    "roleLabel": "守护",
+    "roleLabel": "霜锚重卫",
     "element": "ice",
     "elementLabel": "霜",
     "color": "#94d5ed",
@@ -192,163 +142,78 @@
     "faction": "钉址，白角关磨坊，山岩与死骨在此不动",
     "origin": "天赋异能（踏仓霜、第二雷）",
     "address": "钉址，白角关磨坊，山岩与死骨在此不动",
-    "biography": "白角关磨坊主郎旦虎的槌子，是向父亲争家产时分到的，异母兄弟贲泥城只分到半畦地。后来贲泥城要替断角夜的死者立石，他嫌石上随便刻一个名字，就可能叫两家人认错亲。两人把石碑留白，让家属自己在碑后种菜。六年来，他仍每年带槌去敲一次空谷仓。",
-    "appearance": "执霜槌的少女端丽沉着，银白长发用麦色细绳束在肩后，眉梢有一点倔强的上挑，冰蓝眼睛清亮得像刚解冻的湖面。毛毡灰短披肩柔软厚实，霜蓝长外套在腰部收紧，麦白裙边露在下摆，黑色护腿和短靴衔接得稳当。长槌的乌木柄上系两枚细小行军铃，她握住时铃身便藏进掌心。她一脚稍稍前移，薄霜像白色枝叶从靴边展开；抬槌前却先回头确认周围的人，发尾的麦绳轻颤，锋利的目光里留着不愿惊动谁的克制。",
+    "biography": "断潮天工 · 推荐1号位。银发重卫将霜锚立在靴侧。她盯住锚沿结冰的速度，等冰壳发白才抡槌。",
+    "appearance": "银发重卫将霜锚立在靴侧。她盯住锚沿结冰的速度，等冰壳发白才抡槌。",
     "event": "忌日回暖，冻在山腹里的骑兵行军铃露出半截，家属想去辨认，脚下冰面却在裂。堡吏要郎旦虎用雷震掉危冰，连铃一起埋回去。他只敲第一下，让滩面重新冻结，领家属走到能听清铃声的地方。贲泥城在冰化前逐人背回，最后背的是槌力耗尽的哥哥。两人没有找出七百个名字，那天只认回十来只自家缝过的铃套。",
     "abilities": [
       {
-        "name": "踏仓霜",
-        "description": "他在脚前落头一下黑槌，连着落点的土上立起细细白毛，原本会吞鞋的泥被冷意收紧，一时能让人踩过去。隔着一段断崖的另一岸仍会陷脚，山肚子里也仍在化水。他铺的是这段相连的路，不是一座冻山。"
+        "name": "锚磕",
+        "description": "常规单体受100%物攻，回复45怒。"
       },
       {
-        "name": "第二雷",
-        "description": "槌头再落到先前保着寒意的地方，青线才从霜心钻出，脚底先震，耳边后听到雷。家属若还在认露出冰面的铃，他可以不敲第二下。哪怕只隔几步，换到不带寒气的地面重新敲，也只有白霜。"
+        "name": "封港",
+        "description": "常规单体受125%物攻。命中后，至下个轮末自身承受的直接攻击伤害降低20%。 回复55怒，冷却2次行动。"
       },
       {
-        "name": "候重槌",
-        "description": "槌升到头顶，他等空谷把方才那一下的回响完整送回，才让槌身顺着回声落下，硬壳便比原来多裂一层。旁人从下面扶住槌，或半途断掉那层回声，他就只能沉沉砸出一记，不能假装等够了。"
-      },
-      {
-        "name": "藏疼",
-        "description": "一记重撞正面压来，他的身子能先咽下多出来的那股劲，肩仍扛得住槌，给还在冰上的人一点过路的工夫。等他把槌收回，两枚行军铃才随发颤的手乱响。先前看似站得好好的老人，此时可能连一步也迈不动。"
+        "name": "冰港沉星",
+        "description": "砸向前排，前排空则压后排。各受140%物攻，选中排每少一人，各加55%物攻倍率。 消耗100怒。"
       }
     ],
     "related": "贲泥城（异母弟）、断角夜（白角关311年）",
     "skills": [
       {
         "id": "xs074-skill-1",
-        "name": "踏仓霜",
+        "name": "封港",
         "type": "小技能",
-        "target": "敌方一列",
-        "text": "230% 物攻；+1 层寒意，目标已有寒意时改为感电 2 回合。",
-        "cooldown": 3,
+        "text": "常规单体受125%物攻。命中后，至下个轮末自身承受的直接攻击伤害降低20%。 回复55怒，冷却2次行动。",
+        "cooldown": 2,
         "rage": 0,
-        "upgrade": "",
-        "visual": "他在脚前落头一下黑槌，连着落点的土上立起细细白毛，原本会吞鞋的泥被冷意收紧，一时能让人踩过去。隔着一段断崖的另一岸仍会陷脚，山肚子里也仍在化水。起手的细光沿受力方向连成轨迹，命中处展开一瞬的星霜余辉。",
+        "rageGain": 55,
         "tags": [
-          "异能"
+          "霜锚重卫"
         ],
-        "narrativeAbility": "踏仓霜",
-        "quantities": [
-          {
-            "value": 230,
-            "unit": "%"
-          },
-          {
-            "value": 1,
-            "unit": "层"
-          },
-          {
-            "value": 2,
-            "unit": "回合"
-          }
-        ],
-        "numericStatus": "specified"
+        "visual": "常规单体受125%物攻。命中后，至下个轮末自身承受的直接攻击伤害降低20%。 回复55怒，冷却2次行动。",
+        "target": "常规单体受125%物攻。命中后，至下个轮末自身承受的直接攻击伤害降低20%。 回复55怒，冷却2次行动。"
       },
       {
         "id": "xs074-skill-2",
-        "name": "第二雷",
+        "name": "冰港沉星",
         "type": "必杀",
-        "target": "敌方一列",
-        "text": "320% 物攻；同时有寒意与感电者，消耗感电并追 100% 特攻。",
+        "text": "砸向前排，前排空则压后排。各受140%物攻，选中排每少一人，各加55%物攻倍率。 消耗100怒。",
         "cooldown": 0,
         "rage": 100,
-        "upgrade": "霜心续雷：实际消耗感电时，追加由 100% 提高至 110% 特攻。",
-        "visual": "槌头落在原先保寒的同一处，霜心里先钻出青线；脚底冲震走完一列以后，雷声才追上，冰与电确实同在的地方才翻起第二道亮纹。",
+        "rageGain": 0,
         "tags": [
-          "异能"
+          "霜锚重卫"
         ],
-        "narrativeAbility": "第二雷",
-        "enhancementStatus": "proposal",
-        "quantities": [
-          {
-            "value": 320,
-            "unit": "%"
-          },
-          {
-            "value": 100,
-            "unit": "%"
-          }
-        ],
-        "numericStatus": "specified"
-      },
-      {
-        "id": "xs074-skill-3",
-        "name": "候重槌",
-        "type": "被动",
-        "target": "自身",
-        "text": "单次常规物理普攻伤害不超过自身最大生命 12%，超出部分延后到本人行动结束结算；延后伤害不能再延后。",
-        "cooldown": 0,
-        "rage": 0,
-        "upgrade": "",
-        "visual": "槌升到头顶，他等空谷把方才那一下的回响完整送回，才让槌身顺着回声落下，硬壳便比原来多裂一层。旁人从下面扶住槌，或半途断掉那层回声，他就只能沉沉砸出一记，不能假装等够了。触发时显出短促的能力印记，随后收束。",
-        "tags": [
-          "异能"
-        ],
-        "narrativeAbility": "候重槌",
-        "quantities": [
-          {
-            "value": 12,
-            "unit": "%"
-          }
-        ],
-        "numericStatus": "specified"
-      },
-      {
-        "id": "xs074-skill-4",
-        "name": "藏疼",
-        "type": "被动",
-        "target": "自身",
-        "text": "每次必杀后，下一次小技能可按敌方状态选择缺少的一种；每名目标只施加一种。",
-        "cooldown": 0,
-        "rage": 0,
-        "upgrade": "",
-        "visual": "一记重撞正面压来，他的身子能先咽下多出来的那股劲，肩仍扛得住槌，给还在冰上的人一点过路的工夫。等他把槌收回，两枚行军铃才随发颤的手乱响。触发时显出短促的能力印记，随后收束。",
-        "tags": [
-          "异能"
-        ],
-        "narrativeAbility": "藏疼",
-        "quantities": [],
-        "numericStatus": "specified"
+        "visual": "砸向前排，前排空则压后排。各受140%物攻，选中排每少一人，各加55%物攻倍率。 消耗100怒。",
+        "target": "砸向前排，前排空则压后排。各受140%物攻，选中排每少一人，各加55%物攻倍率。 消耗100怒。"
       }
     ],
     "basic": {
       "id": "xs074-basic",
-      "name": "郎旦虎·普攻",
+      "name": "锚磕",
       "type": "普攻",
-      "target": "常规单体",
-      "text": "造成 100% 物攻 物理伤害，获得 35 怒气。",
+      "text": "常规单体受100%物攻，回复45怒。",
       "cooldown": 0,
       "rage": 0,
-      "upgrade": "",
-      "visual": "直到准备敲第二响，青色电线才贴着白霜爬近鞋边。",
+      "rageGain": 45,
       "tags": [
-        "体术"
+        "霜锚重卫"
       ],
-      "narrativeAbility": "踏仓霜",
-      "rageGain": 35
+      "visual": "常规单体受100%物攻，回复45怒。",
+      "target": "常规单体受100%物攻，回复45怒。"
     },
     "stats": {
-      "hp": 3360,
+      "hp": 3400,
       "speed": 95,
-      "atk": 324,
-      "def": 199,
-      "spAtk": 271,
-      "spDef": 191
+      "atk": 330,
+      "def": 185,
+      "spAtk": 234,
+      "spDef": 174
     },
-    "statNote": "1级、初始5星、未突破六维；按随机阵容对战后的SSR代际预算与守护定位校准。参照旧SSR基础值，生命×1.6、主攻击×1.8、双防均值×1.22，同组个体差异限±10%。不含收藏、羁绊、装备及培养；已是初始星级最终值，不再叠加星级成长。",
-    "highStars": [
-      {
-        "star": 8,
-        "name": "冰雷锤迹",
-        "text": "第二雷命中后在该列留 1 回合锤迹，下一次冰冻或感电触发时追 80% 物攻，每列一次。"
-      },
-      {
-        "star": 11,
-        "name": "巨人蓄势",
-        "text": "必杀前可消耗一次行动蓄势，使下一次第二雷 +120% 物攻；被硬控打断时返还 50 怒。"
-      }
-    ],
+    "statNote": "断潮天工限定一级属性。同职业共用生命、主副攻与双防基准，速度、初星与成长沿用原卡。",
+    "highStars": [],
     "bonds": [
       {
         "targetId": "xs086",
@@ -539,17 +404,7 @@
       }
     },
     "counter": "他铺的是这段相连的路，不是一座冻山。哪怕只隔几步，换到不带寒气的地面重新敲，也只有白霜。",
-    "mechanic": {
-      "title": "初霜第二雷",
-      "summary": "踏仓霜：230% 物攻；+1 层寒意，目标已有寒意时改为感电 2 回合。 第二雷：320% 物攻；同时有寒意与感电者，消耗感电并追 100% 特攻。",
-      "highlights": [
-        "踏仓霜",
-        "第二雷",
-        "候重槌",
-        "藏疼"
-      ],
-      "loop": []
-    },
+    "mechanic": "常规单体受125%物攻。命中后，至下个轮末自身承受的直接攻击伤害降低20%。砸向前排，前排空则压后排。各受140%物攻，选中排每少一人，各加55%物攻倍率。",
     "limitations": [
       {
         "name": "踏仓霜",
@@ -572,17 +427,7 @@
     "gender": "女",
     "visualAge": "青年少女",
     "palette": "主色：霜蓝与毛毡灰；辅色：麦白；点缀：青电。",
-    "combatRules": {
-      "revision": "skill-optimization-2026-11-29",
-      "implementation": "company-v6",
-      "general": [
-        "凡标注「追」的伤害或额外段，都不触发其他追加、反击和被动计数，不吃星霜二次加成。",
-        "普通同名标记不叠加，只刷新持续时间；回响、釉裂等明确标注层数的状态按各自上限累计。",
-        "星霜演化只强化原有的一次结算，不增加段数、不增加行动。",
-        "具体卡牌条目优先于稀有度预算与概括性原则；卡内明确保留的代价仍生效。"
-      ],
-      "statuses": []
-    },
+    "combatRules": null,
     "skillRevision": {
       "id": "skill-optimization-2026-11-29",
       "source": "技能优化.md",
@@ -673,17 +518,18 @@
           }
         ]
       }
+    },
+    "expansion": {
+      "recommendedSlots": [
+        1
+      ]
     }
   },
   "statProfile": "atlas-initial",
   "initialStars": 5,
-  "battleEdition": {
-    "revision": 6,
-    "normal": "one p100",
-    "small": "col p230 chill",
-    "ultimate": "col p320 spark"
-  },
-  "combatProfile": "company",
+  "combatProfile": "formation",
+  "job05": "霜锚重卫",
+  "roleName": "霜锚重卫",
   "cultivationRole": "tank",
   "cultivationSkill": {
     "name": "星座壁垒",
@@ -697,6 +543,6 @@
   "sources": [
     "summon"
   ],
-  "matBonus": 0,
-  "dupGain": 25
+  "dupGain": 25,
+  "matBonus": 0
 }

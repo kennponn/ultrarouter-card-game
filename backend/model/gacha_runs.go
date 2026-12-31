@@ -40,6 +40,7 @@ func gachaRunView(run *GachaRun, state *GachaGameState, revision int64) (*GachaR
 		return nil, err
 	}
 	view.Difficulty = snapshot.Difficulty
+	view.OwnSquadOnly = snapshot.Borrowed == nil
 	if snapshot.Mode != "" {
 		stage, err := specialGachaStageFromSnapshot(snapshot, run.Stage)
 		if err != nil {

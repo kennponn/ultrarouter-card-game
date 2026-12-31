@@ -94,5 +94,164 @@
         "y": 0.72
       }
     }
-  ]
+  ],
+  "batch14": {
+    "mode": "fxReview=14",
+    "script": "fx/batch14-action.js",
+    "art": {
+      "cells": [
+        [
+          6,
+          6,
+          372,
+          148
+        ],
+        [
+          390,
+          6,
+          372,
+          370
+        ],
+        [
+          774,
+          6,
+          372,
+          358
+        ],
+        [
+          6,
+          390,
+          372,
+          301
+        ],
+        [
+          390,
+          390,
+          372,
+          287
+        ],
+        [
+          774,
+          390,
+          372,
+          321
+        ],
+        [
+          6,
+          774,
+          372,
+          341
+        ]
+      ],
+      "poses": {
+        "windup": {
+          "file": "assets/fx/custom/xs14-windup.webp",
+          "width": 0.507968,
+          "height": 1,
+          "left": -0.220498,
+          "tip": [
+            0.233685,
+            -0.625498
+          ],
+          "grip": [
+            0.183685,
+            -0.605498
+          ]
+        },
+        "strike": {
+          "file": "assets/fx/custom/xs14-strike.webp",
+          "width": 0.50996,
+          "height": 1.011952,
+          "left": -0.209243,
+          "tip": [
+            0.159283,
+            -0.816733
+          ],
+          "grip": [
+            0.109283,
+            -0.796733
+          ]
+        },
+        "follow": {
+          "file": "assets/fx/custom/xs14-follow.webp",
+          "width": 0.356574,
+          "height": 1,
+          "left": -0.188904,
+          "tip": [
+            0.141773,
+            -0.550797
+          ],
+          "grip": [
+            0.091773,
+            -0.530797
+          ]
+        }
+      },
+      "idle": "assets/fx/custom/xs14-idle.webp",
+      "tip": [
+        0.977151,
+        0.513514
+      ],
+      "materialFile": "assets/fx/custom/xs14-atlas.webp"
+    },
+    "actions": [
+      {
+        "key": "normal",
+        "skillName": "岑汲泉·普攻",
+        "route": "drop",
+        "style": "xs232",
+        "direction": "水珠从掌心弹出，临落时拖成细梭。",
+        "releaseMs": 134,
+        "hitTimes": [
+          389
+        ],
+        "optionalFollow": false,
+        "baseDuration": 721,
+        "materialFile": "assets/fx/custom/xs14-atlas.webp",
+        "target": "enemy",
+        "statusOnly": false,
+        "support": false,
+        "rule": "常规单体",
+        "label": "常规单体"
+      },
+      {
+        "key": "skill",
+        "skillName": "汲一口",
+        "route": "drawWell",
+        "style": "xs232",
+        "direction": "掬掌下探，水线贴地滑出，抵住脚边才弯回掌心。",
+        "releaseMs": 266,
+        "hitTimes": [
+          706
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1220,
+        "materialFile": "assets/fx/custom/xs14-atlas.webp",
+        "target": "enemy",
+        "statusOnly": false,
+        "support": false,
+        "rule": "敌方同列1人",
+        "label": "敌方同列1人"
+      },
+      {
+        "key": "xs232-skill-2",
+        "skillName": "收余泉",
+        "route": "reverse",
+        "style": "xs232",
+        "direction": "地泉先向内塌陷，前后两口深井同时翻涌。瀑布失去重力似的倒卷进玉壶，飞沫却仍然落地。",
+        "releaseMs": 420,
+        "hitTimes": [
+          1113
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1922,
+        "materialFile": "assets/fx/custom/xs14-atlas.webp",
+        "target": "column",
+        "statusOnly": false,
+        "support": false,
+        "rule": "敌方同列",
+        "label": "敌方同列"
+      }
+    ]
+  }
 }

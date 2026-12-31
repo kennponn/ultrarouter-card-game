@@ -194,6 +194,12 @@ func ComputeGachaStatePatch(before, after *GachaGameState) (*GachaStatePatchResu
 	if before.Daily.Date != after.Daily.Date || before.FirstVoyage != after.FirstVoyage {
 		return &GachaStatePatchResult{FullSave: true}, nil
 	}
+	return computeGachaPatchDocuments(before, after, before.Mailbox, after.Mailbox)
+}
+
+// Compare exactly what the player sees. This also avoids encoding all locked
+// equipment twice for every mutation while an island route is active.
+func computeGachaPatchDocuments(before, after any, beforeMailbox, afterMailbox *GachaMailbox) (*GachaStatePatchResult, error) {
 	beforeBytes, err := common.Marshal(before)
 	if err != nil {
 		return nil, err
@@ -226,7 +232,7 @@ func ComputeGachaStatePatch(before, after *GachaGameState) (*GachaStatePatchResu
 			continue
 		}
 		if key == "mailbox" {
-			diffGachaMailbox(before.Mailbox, after.Mailbox, afterRaw, patch, deleted)
+			diffGachaMailbox(beforeMailbox, afterMailbox, afterRaw, patch, deleted)
 			continue
 		}
 		if gachaPatchMapDomains[key] && existed {
@@ -430,7 +436,10 @@ func applyGachaPatchEnvelope(
 	if !hasBefore || beforeState == nil || afterState == nil || afterRev != beforeRev+1 || (opts.HasBaseRev && opts.BaseRevision != beforeRev) {
 		return baseRev, etag, &trueVal, nil, nil, true
 	}
-	computed, err := ComputeGachaStatePatch(beforeState, afterState)
+	if beforeState.Daily.Date != afterState.Daily.Date || beforeState.FirstVoyage != afterState.FirstVoyage {
+		return baseRev, etag, &trueVal, nil, nil, true
+	}
+	computed, err := computeGachaPatchDocuments(displaySave(beforeState), displaySave(afterState), beforeState.Mailbox, afterState.Mailbox)
 	if err != nil || computed == nil || computed.FullSave {
 		return baseRev, etag, &trueVal, nil, nil, true
 	}

@@ -310,7 +310,7 @@ func chipItemBonus(item gachaArtifactKey) (gachaGemBonus, gachaGemBonus) {
 	return chipItemBonusFor(item, false)
 }
 
-func chipItemBonusFor(item gachaArtifactKey, previous bool) (gachaGemBonus, gachaGemBonus) {
+func chipItemBonusFor(item gachaArtifactKey, previous bool, previousRank ...bool) (gachaGemBonus, gachaGemBonus) {
 	flat, bonus := gachaGemBonus{}, gachaGemBonus{}
 	if item.ChipV4 == nil {
 		return flat, bonus
@@ -336,7 +336,7 @@ func chipItemBonusFor(item gachaArtifactKey, previous bool) (gachaGemBonus, gach
 	}
 	program := gachaChips.Programs[c.Program]
 	for k, v := range program.Shares {
-		bonus[k] += (q.Budget + float64(item.Rank-1)*q.RankBudget) * v / 100 * gachaChips.Conversion[k]
+		bonus[k] += (q.Budget + equipmentRankSteps(item.Rank, item.Quality == "origin", previous || len(previousRank) > 0 && previousRank[0])*q.RankBudget) * v / 100 * gachaChips.Conversion[k]
 	}
 	for k, v := range program.Effects {
 		scale := chipEffectScale(item)
@@ -403,7 +403,7 @@ func chipEquippedBonus(own *GachaOwnedGirl, growth ...float64) GachaChipLedger {
 			prior = nil
 			continue
 		}
-		f, v := chipItemBonusFor(item, own.previousEquipmentGrowth)
+		f, v := chipItemBonusFor(item, own.previousEquipmentGrowth, own.previousRankGrowth)
 		flat.add(f, factor)
 		b.add(gachaStarBonus(v, factor), 1)
 		families[item.Family] = append(families[item.Family], item)

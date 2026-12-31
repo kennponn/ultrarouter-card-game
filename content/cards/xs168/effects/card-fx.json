@@ -94,5 +94,167 @@
         "y": 0.72
       }
     }
-  ]
+  ],
+  "batch10": {
+    "mode": "fxReview=10",
+    "script": "fx/batch10-action.js",
+    "art": {
+      "cells": [
+        [
+          6,
+          6,
+          372,
+          202
+        ],
+        [
+          390,
+          6,
+          372,
+          189
+        ],
+        [
+          774,
+          6,
+          372,
+          273
+        ],
+        [
+          6,
+          390,
+          372,
+          236
+        ],
+        [
+          390,
+          390,
+          372,
+          253
+        ],
+        [
+          774,
+          390,
+          359,
+          372
+        ],
+        [
+          6,
+          774,
+          367,
+          372
+        ]
+      ],
+      "tip": [
+        0.99328,
+        0.591584
+      ],
+      "materialFile": "assets/fx/custom/xs10-atlas.webp",
+      "poses": {
+        "windup": {
+          "file": "assets/fx/custom/xs10-windup.webp",
+          "width": 0.769349,
+          "height": 0.951036,
+          "left": -0.406327,
+          "tip": [
+            0.171312,
+            -0.309494
+          ],
+          "grip": [
+            0.121312,
+            -0.289494
+          ]
+        },
+        "strike": {
+          "file": "assets/fx/custom/xs10-strike.webp",
+          "width": 0.814458,
+          "height": 1.012434,
+          "left": -0.452788,
+          "tip": [
+            0.16244,
+            -0.322024
+          ],
+          "grip": [
+            0.11244,
+            -0.302024
+          ]
+        },
+        "follow": {
+          "file": "assets/fx/custom/xs10-follow.webp",
+          "width": 0.815711,
+          "height": 1.04,
+          "left": -0.510477,
+          "tip": [
+            0.171161,
+            -0.335807
+          ],
+          "grip": [
+            0.121161,
+            -0.315807
+          ]
+        }
+      },
+      "idle": "assets/fx/custom/xs10-idle.webp"
+    },
+    "actions": [
+      {
+        "key": "normal",
+        "skillName": "秦楝·普攻",
+        "route": "pit",
+        "style": "xs168",
+        "direction": "种仁翻滚下坠，尖端入土。",
+        "releaseMs": 132,
+        "hitTimes": [
+          385
+        ],
+        "optionalFollow": false,
+        "baseDuration": 696,
+        "materialFile": "assets/fx/custom/xs10-atlas.webp",
+        "target": "enemy",
+        "diagonal": false,
+        "statusOnly": false,
+        "support": false,
+        "rule": "one m100",
+        "label": "常规单体"
+      },
+      {
+        "key": "skill",
+        "skillName": "投斑",
+        "route": "sow",
+        "style": "xs168",
+        "direction": "抬腕散荚，三条花粉尾迹被风推偏，从不同角度斜钉前排。",
+        "releaseMs": 244,
+        "hitTimes": [
+          687
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1146,
+        "materialFile": "assets/fx/custom/xs10-atlas.webp",
+        "target": "row",
+        "diagonal": false,
+        "statusOnly": false,
+        "support": false,
+        "rule": "front m150 poison2 wound",
+        "label": "同时有本人楝斑和硬釉的敌方"
+      },
+      {
+        "key": "xs168-skill-2",
+        "skillName": "抢开",
+        "route": "dehisce",
+        "style": "xs168",
+        "direction": "根脉先拱起表土，六处毒荚同拍自下咬穿。重壳外翻，花粉顺上升气流漫散。",
+        "releaseMs": 368,
+        "hitTimes": [
+          1016
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1744,
+        "materialFile": "assets/fx/custom/xs10-atlas.webp",
+        "target": "allEnemies",
+        "diagonal": false,
+        "statusOnly": false,
+        "support": false,
+        "rule": "all m195 poison2 wound armor",
+        "label": "带本人旧斑且仅有1或2道釉纹的敌方"
+      }
+    ]
+  }
 }

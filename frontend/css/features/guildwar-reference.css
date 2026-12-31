@@ -425,3 +425,222 @@
 @media  (prefers-reduced-motion:reduce) {#page-guildwar .war-hp i{ transition:none; }}
 
 #page-guildwar .war-chart { object-fit:cover; object-position:center right; mask-image:linear-gradient(90deg,transparent,#000 32%); }
+
+/* 公会战 • 战备编队和报名快照沿用港口 HUD 的缩放基准。 */
+#pages #page-guildwar #guildwar-body {
+  --gw-ink:#153f73;
+  --gw-paper:linear-gradient(125deg,#fffefa 20%,#f1fbff 68%,#fff9e9);
+  --gw-edge:1px solid #e6c483;
+  --gw-frame:inset 0 0 0 3px #fff, inset 0 0 0 4px #efd29988,0 5px 14px #15467826;
+  --gw-sails:url('../../../assets/guild-day/war-fleet.webp');
+  color:var(--gw-ink);
+  & :is(.gw-action,.gw-signed summary,.regatta-foot button) {
+    border-radius:2em; background:linear-gradient(#fcffff,#d7f4ff 48%,#a6defa); border:1px solid #72b8e3;
+    box-shadow:inset 0 0 0 2px #ffffffb3,0 .12em .22em #165b8733;
+    color:#134e84; padding:.45em 1.1em; white-space:nowrap; text-shadow:0 1px #fff; font-weight:800; filter:none;
+  }
+  & :is(.gw-finish,.regatta-foot .sun,[data-gw-sequence]) {
+    border-color:#e59b29; color:#7f3b0a; background:linear-gradient(#fff9ae,#ffdb46 51%,#ff9f24);
+    box-shadow:inset 0 0 0 2px #fff8bf,0 .15em .4em #e585273d;
+  }
+  & .regatta-deck {
+    inset:0 0 12%; padding:.7em 2em 1em; gap:.7em 1.6em;
+    grid-template-columns:minmax(0,1.32fr) minmax(0,1fr);
+    grid-template-rows:auto minmax(0,1fr) auto;
+    background:var(--gw-sails) center top/100% 100% no-repeat,#ebf9fd;
+    box-shadow:var(--gw-frame); border:var(--gw-edge); color:var(--gw-ink);
+  }
+  & .gw-deck-tools {
+    grid-column:1/-1; display:flex; align-items:center; gap:1.5em; padding:.2em 0 .3em;
+    background:linear-gradient(90deg,transparent,#ffffffed 12% 85%,transparent); border-bottom:1px solid #acd8e4;
+    font-size:1.25em; color:#346194; text-shadow:0 1px 1px #fff;
+  }
+  & .gw-deck-tools h3 {font-size:1.5em;color:#114578}
+  & .gw-deck-tools button {margin-left:auto}
+  & .regatta-power {position:static;grid-column:1;grid-row:3;align-items:center;flex-direction:row;justify-content:center;font-size:1.32em}
+  & .regatta-power span {background:#fffefaed;color:#24558a;text-shadow:none;border:1px solid #aed3eb}
+  & .regatta-power b {color:#c96013}
+  & .regatta-deck .war-six-grid {
+    grid-row:2;grid-column:1;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));
+    gap:1em 1.4em;padding:.3em 3.2em;
+  }
+  & .regatta-card {
+    border-radius:1em;border:.17em solid #70bddc;background:linear-gradient(#e9faff,#fffdf5);
+    box-shadow:0 .2em .55em #26558036,inset 0 0 0 2px white;min-width:0;
+  }
+  & .regatta-card[data-grade=SSR] {border-color:#e9b246}
+  & .regatta-card[data-grade=SR] {border-color:#b599eb}
+  & .regatta-card[aria-pressed=true] {border-color:#1ad8ee;box-shadow:0 0 .55em .18em #37ccff;outline:.15em solid white}
+  & .war-six-grid [aria-pressed=true]::after {
+    content:'✓'; position:absolute; inset:auto auto 4% 3%; font:900 1.45em/1.35 Arial; width:1.35em;
+    color:white; background:#00c1dd; border-radius:50%; border:2px solid white;
+  }
+  & .regatta-face img {transform:none;object-position:50% 18%}
+  & .regatta-row {top:0;left:0;border-radius:0 0 .8em 0;font-size:1.22em;background:#fdfbf2e8;color:#193e6e;border-color:#e1c690}
+  & .regatta-card strong {font-size:1.32em;padding:.12em 0}
+  & .regatta-card .slot-stars {font-size:.94em}
+  & .regatta-bench {
+    min-width:0;min-height:0;grid-column:2;grid-row:2/4;grid-template-rows:auto minmax(0,1fr);gap:.6em;
+    margin:0;padding:.95em 1.3em;background:#ffffffcf;border:1px solid #acd8e4;
+  }
+  & .regatta-bench h3 {color:#154573;font-size:1.52em}
+  & .regatta-bench header {gap:.32em}
+  & .regatta-bench header :is(button,input) {margin:0;font-size:1.15em;padding:.45em .58em;width:auto}
+  & .regatta-bench header input {flex:1;min-width:0;width:0}
+  & .war-bench-grid {grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:31%;gap:3%;padding:.4em .65em}
+  & .gw-signed {position:absolute;left:14%;bottom:1.2%;font-size:1.38em;z-index:3}
+  & .gw-signed summary {padding:.68em 1em}
+  & .regatta-side {
+    inset:auto auto calc(100% + .7em) 0;width:30em;height:min(30em,65dvh);background:var(--gw-paper);
+    padding:1em;grid-template:minmax(0,1fr) auto auto/1fr;gap:.4em;font-size:.85em;box-shadow:var(--gw-frame);
+  }
+  & .regatta-members {grid-area:auto}
+  & .regatta-side h3 {color:#134e84}
+  & .regatta-prize {margin:0}
+  & .regatta-foot {gap:.45em;justify-content:flex-start}
+  & .regatta-foot b {width:12.5%;margin-right:19%;font-size:1.48em}
+  & .regatta-foot button {font-size:1.5em;min-height:0;width:auto;padding:.4em .85em}
+  & .regatta-foot button.sun {width:22%;font-size:1.8em}
+  & .regatta-foot span:empty {display:none}
+  & .regatta-foot :is(span:not(:empty),time) {font-size:1.16em}
+  & #gw-panel-entry button:disabled {opacity:.65;filter:saturate(.35)}
+  & .guild-dialog {
+    position:fixed;margin:auto;inset:0;padding:0;width:min(97vw,1340px);max-width:97vw;max-height:96dvh;
+    color:var(--gw-ink);background:var(--gw-paper);box-shadow:var(--gw-frame);border:var(--gw-edge);border-radius:1.6em;
+    overflow:auto;overscroll-behavior:contain;font:700 clamp(13px,1.46vw,21px)/1.45 var(--sea-serif);
+  }
+  & .guild-dialog::backdrop {background:#123a5d8f;backdrop-filter:none}
+  & .gw-dismiss {
+    position:absolute;right:.65em;top:.55em;z-index:2;border-radius:50%;background:#fffefa;border:var(--gw-edge);
+    color:#275880;box-shadow:0 .08em .3em #1e4f7844;width:1.65em;font:700 1.45em/1.6 Arial;
+  }
+  & .gw-finish {display:block;margin:1.25em auto;min-width:9em;font-size:1.24em}
+  & .war-team-dialog:has(.gw-roster-title) {background:#ebf9fd var(--gw-sails) center top/100% auto no-repeat}
+  & .gw-roster-title {margin:4% 15% 3% 19%;overflow-wrap:anywhere}
+  & .gw-roster-title h2 {font-size:1.85em;color:var(--gw-ink);margin:0}
+  & .gw-roster-title strong {display:inline-block;font-size:1.3em;color:#995514;padding:.22em 1.2em;background:#fff9e7cf;border-radius:2em;border:var(--gw-edge)}
+  & .war-six-grid.is-readonly {height:min(28vw,51dvh);margin:0 11%;gap:.85em}
+  & .war-six-grid.is-readonly .regatta-card {cursor:default}
+  @media (max-aspect-ratio:6/5) {
+    & .regatta-deck {height:86em;grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr) auto minmax(0,1fr);padding:.75em;margin:0;inset:auto}
+    & .gw-deck-tools {flex-wrap:wrap;gap:.3em 1em;justify-content:center}
+    & .gw-deck-tools h3 {font-size:1.3em}
+    & .regatta-deck .war-six-grid {padding:.3em}
+    & .regatta-bench {grid-row:4;grid-column:1;padding:.75em}
+    & .gw-signed {position:relative;left:auto;bottom:auto;order:2;margin-top:.65em}
+    & .gw-signed summary {text-align:center}
+    & .regatta-side {width:100%;height:28em;margin:.4em auto}
+    & .regatta-foot {flex-wrap:wrap}
+    & .regatta-foot b {width:auto;margin:0;font-size:1.25em}
+    & .regatta-foot button,& .regatta-foot button.sun {font-size:1.32em;min-width:0;width:auto;flex:auto}
+    & .war-six-grid.is-readonly {height:78vw;margin:0 5%;font-size:2.3vw}
+  }
+}
+
+/* 波次战报 */
+#pages #page-guildwar #guildwar-body #guildwar-report {
+  width:min(97vw,1180px);padding:0 min(4vw,50px) 1%;line-height:1.45;
+  & .gw-duel-banner {
+    margin:0 -4.8%;padding:1.05em 3.2em;min-height:15em;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    background:url('../../../assets/guild-day/war-flags.webp') center top/100% 100% no-repeat;text-align:center;
+  }
+  & .gw-duel-banner h2 {
+    display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);width:85%;gap:1em;align-items:center;
+    color:#174d89;font-size:1.7em;text-shadow:0 1px 3px #fff,0 0 7px #fff;margin:0;overflow-wrap:anywhere;
+  }
+  & .gw-duel-banner span:last-child {color:#b54643}
+  & .gw-duel-banner i {color:#c98220;font-family:Georgia,serif}
+  & .gw-duel-banner strong {font:900 4em/1.15 Georgia,serif;color:#104f8d}
+  & .gw-duel-banner b {font-size:1.45em;color:#975410;text-shadow:0 0 5px #fff}
+  & .gw-round {display:flex;align-items:center;justify-content:space-between;font-size:.85em;gap:.8em}
+  & .war-wave {background:#fff;border:1px solid #c4dfea;border-radius:1em;margin:1em 0;padding:0;color:var(--gw-ink)}
+  & :is(.gw-section-label,.war-wave>summary) {
+    text-align:center;background:linear-gradient(90deg,#f2fcff,#ceefff,#f2fcff);font-size:1.42em;padding:.3em;color:#135790;
+  }
+  & .war-pair {
+    margin:0;padding:.72em 1em;display:grid;align-items:center;grid-template-columns:minmax(0,1fr) 27% minmax(0,1fr);
+    border:0;border-bottom:1px solid #bedae8;border-radius:0;color:#164e87;background:linear-gradient(98deg,#edfaff,white 45% 55%,#fff0eb);
+  }
+  & .gw-duelist {display:flex;gap:.65em;align-items:center;min-width:0}
+  & .gw-duelist:last-child {flex-direction:row-reverse;color:#ac3b42;text-align:right}
+  & .gw-duelist>div {flex:1;min-width:0;overflow-wrap:anywhere}
+  & .gw-duelist img {width:4.5em;aspect-ratio:1;object-fit:cover;object-position:center 18%;border:2px solid #e1b867;border-radius:50%}
+  & .gw-duelist strong {color:inherit;font:800 1.23em/1.35 var(--sea-serif)}
+  & .gw-duelist small {font-size:.78em;margin:0}
+  & .gw-duelist details {font-size:.82em}
+  & .gw-duelist summary {display:flex;align-items:center;gap:.3em}
+  & .gw-hp {display:block;flex:1;height:.55em;overflow:hidden;background:#c7d9de;border-radius:1em}
+  & .gw-hp i {display:block;height:100%;border-radius:inherit;background:linear-gradient(#78eaaa,#08ad81)}
+  & .gw-duelist:last-child .gw-hp i {background:linear-gradient(#ffa79b,#eb585d)}
+  & .gw-duel-actions {display:flex;flex-direction:column;align-items:center;gap:.22em;text-align:center;font-size:.83em}
+  & .gw-duel-actions b {color:#a86312}
+  & .gw-duel-actions [data-gw-compare] {background:none;box-shadow:none;border:none;padding:.18em .5em}
+  & .gw-rosters {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1em}
+  & .gw-rosters h4 {text-align:center;color:#185393;font-size:1.4em;padding:.4em;overflow-wrap:anywhere}
+  & .gw-rosters>section:last-child h4 {color:#ae4641}
+  & .gw-rosters p {font-size:.8em;margin:.2em 0;overflow-wrap:anywhere}
+  & .gw-sailor {content-visibility:auto;contain-intrinsic-size:auto 155px;margin-top:.75em;border-radius:.84em;padding:.75em;background:#fff;border:1px solid #cbe6f4}
+  & .gw-sailor>div {display:flex;align-items:center;justify-content:space-between;gap:.45em}
+  & .gw-sailor b {font-size:.82em;color:#037e68}
+  & .gw-sailor .gw-eliminated {color:#b24645}
+  & .gw-sailor summary {font-size:.85em;color:#3772a0}
+  & .gw-squad {margin:.42em 0}
+  & .gw-squad>span {flex:0 1 16%;min-width:0;overflow-wrap:anywhere;font-size:.8em}
+  & .gw-squad img {width:100%;aspect-ratio:1;object-fit:cover;object-position:center 18%;border-radius:.6em}
+  & .is-fallen img {opacity:.55;filter:grayscale(1)}
+  & .gw-combat-list {list-style:none;padding:0;font-size:.78em}
+  & .gw-combat-list li {padding:.5em 0;margin:0}
+  @media (max-width:760px) {
+    & .gw-rosters {grid-template-columns:1fr}
+    & .gw-duel-banner {min-height:11em;padding:.7em 1.6em}
+    & .gw-duel-banner h2 {font-size:1.28em;gap:.3em;width:95%}
+    & .gw-duel-banner strong {font-size:2.4em}
+    & .war-pair {padding:.6em .3em;grid-template-columns:minmax(0,1fr) 32% minmax(0,1fr)}
+    & .gw-duelist,& .gw-duelist:last-child {flex-direction:column;align-items:stretch;text-align:center}
+    & .gw-duelist img {width:3em;align-self:center}
+    & .gw-duel-actions button {padding:.5em .55em}
+  }
+}
+
+/* 只在公会战回放中使用的结算统计。 */
+body.in-battle #modal-mask:has(.gw-settlement) {background:#2456878c;backdrop-filter:none;padding:1dvh}
+body.in-battle #modal-mask #modal-box:has(.gw-settlement) {
+  width:min(98vw,1150px);max-width:98vw;max-height:96dvh;padding:0;background:#fffaf0;border:1px solid #e4c174;color:#183e6d;animation:none;
+  & .mb-scroll {margin:0;max-height:96dvh;padding:0}
+  & .battle-result-scroll {
+    background:#fffaf0 url('../../../assets/guild-day/war-duel.webp') center top/100% auto no-repeat;
+    padding:4% 5% 2%;font:700 clamp(12px,1.22vw,17px)/1.45 var(--sea-serif);
+  }
+  & :is(.result-seal,.res-party) {display:none}
+  & .result-kicker {font-size:1.12em;color:#224873;margin:0 auto;max-width:57%;letter-spacing:0;text-shadow:0 0 6px white}
+  & h2 {font:900 3em/1.3 var(--sea-serif);color:#a35910;background:none;letter-spacing:.04em;margin:.3em 0;text-shadow:0 2px #fff,0 0 10px #ffde74}
+  & .res-cond {margin:.6em auto 4%;justify-content:center;gap:1em}
+  & .res-cond span {color:#174772;font-size:1.05em;background:#fffc;border-radius:1em}
+  & .gw-settlement {text-align:center;font-size:1em;color:#164c80}
+  & .gw-settlement .gw-stat-title {font-size:1.42em;margin:.3em auto}
+  & .gw-settlement section {background:#f5fcffeb;border:1px solid #86cbed;border-radius:1em;margin-top:1em;padding:.6em}
+  & .gw-settlement section+section {color:#9f454a;background:#fff5ef;border-color:#f5b8a9}
+  & .gw-settlement h4 {margin:0;font-size:1.34em;color:inherit}
+  & .gw-settlement p {color:#385d7d;margin:.65em auto;font-size:.88em}
+  & .gw-scorecards {margin:0;padding:.3em 0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.64em;list-style:none}
+  & .gw-scorecards li {position:relative;min-width:0;padding:.25em;overflow-wrap:anywhere}
+  & .gw-scorecards img {width:4.5em;aspect-ratio:1;object-fit:cover;object-position:center 18%;border:2px solid #e1b867;border-radius:50%}
+  & .gw-scorecards strong {display:block;font-size:1.08em}
+  & .gw-scorecards em {position:absolute;top:0;right:0;background:linear-gradient(#fff4a1,#ffb52e);border-radius:1em;padding:.2em .65em;color:#703307;font:bold italic .9em Georgia,serif}
+  & .gw-scorecards span {
+    position:relative;display:flex;gap:.25em;align-items:center;justify-content:space-between;flex-wrap:wrap;
+    padding:.3em 0 .4em;font-size:.9em;font-variant-numeric:tabular-nums;--bar:#f39928;
+  }
+  & .gw-scorecards span:nth-of-type(2) {--bar:#21ba8b}
+  & .gw-scorecards span:nth-of-type(3) {--bar:#2bb7e1}
+  & .gw-scorecards span:nth-of-type(4) {--bar:#ef8472}
+  & .gw-scorecards span:nth-of-type(5) {--bar:#769be9}
+  & .gw-scorecards span::after {content:'';position:absolute;inset:auto 0 0;height:.28em;border-radius:.3em;background:linear-gradient(to right,var(--bar) var(--amount),#d9e5f2 var(--amount))}
+  & .drop-list li {color:#275882}
+  & .modal-btns button {font-size:1.22em;font-weight:bold;border-radius:2em;padding:.6em 1em;color:#154578;background:linear-gradient(#fff,#b6e2ff);border:1px solid #79b7df}
+  & .modal-btns button:last-child {color:#80410f;background:linear-gradient(#fff692,#ffa729);border-color:#db9318}
+  @media (max-width:760px) {
+    & .gw-scorecards {grid-template-columns:repeat(3,minmax(0,1fr))}
+    & h2 {font-size:2em}
+  }
+}

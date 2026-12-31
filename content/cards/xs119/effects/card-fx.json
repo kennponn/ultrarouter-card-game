@@ -1,52 +1,582 @@
 {
   "cardId": "xs119",
   "batch": 19,
+  "reconstructionBatch": "xs-fx-batch04",
   "entries": [
+    {
+      "name": "邰九禾",
+      "skillKey": "normal",
+      "skillName": "邰九禾·普攻",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "action",
+      "slug": "xs119-normal-default-xs04",
+      "palette": {
+        "primary": "#a575ff",
+        "accent": "#ffe497",
+        "tone": "#27164b",
+        "vignette": "#27164b"
+      },
+      "baseDuration": 801,
+      "hitTimes": [
+        433
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "layer": "both",
+      "blend": "normal",
+      "sizeFactor": 0.7,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.47
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 186
+        },
+        {
+          "id": "hit-01",
+          "at": 433
+        },
+        {
+          "id": "recover-start",
+          "at": 523
+        },
+        {
+          "id": "recover-end",
+          "at": 801
+        }
+      ],
+      "reconstructionBatch": "xs-fx-batch04",
+      "sourceFrames": [
+        "assets/fx/custom/xs04-plate.png",
+        "assets/fx/custom/xs04-figures.png"
+      ],
+      "flight": {
+        "motif": "grainOracle",
+        "colors": [
+          "#a575ff",
+          "#ffe497"
+        ],
+        "hitMode": "simultaneous",
+        "releaseMs": 186,
+        "recoverMs": 523,
+        "support": false,
+        "subtitle": "抬腕弹签，紫金碎晶由掌沿飞出，折光扫过刃面。",
+        "targetMode": "single",
+        "row": null,
+        "tuning": {
+          "chargeMs": 186,
+          "travelMs": 337,
+          "recoveryMs": 278,
+          "scale": 1,
+          "shake": 0,
+          "flash": 0,
+          "cutin": false,
+          "particleScale": 0.72
+        }
+      },
+      "action": {
+        "cardId": "xs119",
+        "style": "grainOracle",
+        "route": "grain",
+        "normal": true,
+        "ultimate": false,
+        "releaseMs": 186,
+        "hitTimes": [
+          433
+        ],
+        "recoveryMs": 368,
+        "mode": "simultaneous",
+        "uniqueTargets": false,
+        "sky": false,
+        "force": 0.65,
+        "stride": 0.09,
+        "lift": 0.022,
+        "approach": "cast",
+        "ink": "#27164b",
+        "sound": "gallows",
+        "impactShake": false,
+        "motion": {
+          "ink": "#27164b",
+          "contact": 0.48
+        },
+        "direction": "抬腕弹签，紫金碎晶由掌沿飞出，折光扫过刃面。",
+        "materialFile": "assets/fx/custom/xs04-atlas.webp",
+        "anchors": [
+          [
+            0.49621,
+            0.98271
+          ],
+          [
+            0.5,
+            0.98537
+          ],
+          [
+            0.5,
+            0.59657
+          ],
+          [
+            0.93719,
+            0.02043
+          ],
+          [
+            0.76729,
+            0.52151
+          ],
+          [
+            0.5,
+            0.5
+          ]
+        ],
+        "cells": [
+          [
+            4,
+            4,
+            132,
+            376
+          ],
+          [
+            388,
+            4,
+            263,
+            376
+          ],
+          [
+            4,
+            388,
+            376,
+            233
+          ],
+          [
+            388,
+            388,
+            281,
+            376
+          ],
+          [
+            4,
+            772,
+            376,
+            93
+          ],
+          [
+            388,
+            772,
+            376,
+            104
+          ]
+        ],
+        "edges": [
+          [
+            0.49621,
+            0.98271,
+            0.93561,
+            0.4867
+          ],
+          [
+            0.5,
+            0.98537,
+            0.97909,
+            0.67154
+          ],
+          [
+            0.50266,
+            0.97639,
+            0.98271,
+            0.67597
+          ],
+          [
+            0.07295,
+            0.98271,
+            0.98043,
+            0.32314
+          ],
+          [
+            0.4508,
+            0.82258,
+            0.76729,
+            0.52151
+          ],
+          [
+            0.54654,
+            0.82212,
+            0.9109,
+            0.58173
+          ]
+        ],
+        "poses": {
+          "windup": {
+            "width": 0.467917,
+            "height": 0.931294,
+            "left": -0.242502,
+            "sole": [
+              0.14162,
+              -0.012374
+            ],
+            "grip": [
+              0.030784,
+              -0.718031
+            ],
+            "tip": [
+              0.050491,
+              -0.790695
+            ],
+            "file": "assets/fx/custom/xs04-windup.webp"
+          },
+          "strike": {
+            "width": 0.501058,
+            "height": 0.995978,
+            "left": -0.253377,
+            "sole": [
+              0.141629,
+              -0.012158
+            ],
+            "grip": [
+              0.18843,
+              -0.912396
+            ],
+            "tip": [
+              0.231527,
+              -0.975213
+            ],
+            "file": "assets/fx/custom/xs04-strike.webp"
+          },
+          "follow": {
+            "width": 0.506892,
+            "height": 0.907914,
+            "left": -0.270071,
+            "sole": [
+              0.141631,
+              -0.014838
+            ],
+            "grip": [
+              0.171176,
+              -0.524699
+            ],
+            "tip": [
+              0.222902,
+              -0.471737
+            ],
+            "file": "assets/fx/custom/xs04-follow.webp"
+          }
+        },
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 186
+          },
+          {
+            "id": "hit-01",
+            "at": 433
+          },
+          {
+            "id": "recover-start",
+            "at": 523
+          },
+          {
+            "id": "recover-end",
+            "at": 801
+          }
+        ]
+      }
+    },
     {
       "name": "邰九禾",
       "skillKey": "skill",
       "skillName": "双禾挡灾",
       "variant": "default",
       "defaultVariant": true,
-      "mode": "sheet",
-      "slug": "xs119-skill-default",
-      "file": "assets/fx/sequence-v2/skill-batch19.png",
-      "columns": 6,
-      "rows": 4,
-      "frames": 24,
-      "mood": "calm",
-      "subPalette": "r7_star_sword_pagoda",
+      "mode": "action",
+      "slug": "xs119-skill-default-xs04",
       "palette": {
-        "primary": "#B092EB",
-        "accent": "#FFF2B8",
-        "tone": "#1D1838",
-        "vignette": "#3E3173"
+        "primary": "#a575ff",
+        "accent": "#ffe497",
+        "tone": "#27164b",
+        "vignette": "#27164b"
       },
-      "env": {
-        "theme": "starfield",
-        "tone": "#1D1838",
-        "vignette": "#3E3173",
-        "rim": "#D4BDFF",
-        "accent": "#FFF2B8",
-        "intensity": 0.88,
-        "motes": 24,
-        "groundPool": true,
-        "shatterOnUlt": false,
-        "hitStopOnUlt": false
-      },
-      "baseDuration": 2440,
+      "baseDuration": 1246,
       "hitTimes": [
-        1220
+        696
       ],
       "playbackRate": 1,
       "scope": "targets",
-      "sizeFactor": 0.72,
       "layer": "both",
       "blend": "normal",
+      "sizeFactor": 0.7,
       "anchor": {
         "x": 0.5,
-        "y": 0.72
-      }
+        "y": 0.47
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 280
+        },
+        {
+          "id": "hit-01",
+          "at": 696
+        },
+        {
+          "id": "recover-start",
+          "at": 786
+        },
+        {
+          "id": "recover-end",
+          "at": 1246
+        }
+      ],
+      "reconstructionBatch": "xs-fx-batch04",
+      "sourceFrames": [
+        "assets/fx/custom/xs04-plate.png",
+        "assets/fx/custom/xs04-figures.png"
+      ],
+      "flight": {
+        "motif": "grainOracle",
+        "colors": [
+          "#a575ff",
+          "#ffe497"
+        ],
+        "hitMode": "simultaneous",
+        "releaseMs": 280,
+        "recoverMs": 786,
+        "support": false,
+        "subtitle": "双掌相抵，禾晶成对沿前排斜向合拢，断面短亮。",
+        "targetMode": "row",
+        "row": "front",
+        "tuning": {
+          "chargeMs": 280,
+          "travelMs": 506,
+          "recoveryMs": 460,
+          "scale": 1,
+          "shake": 0,
+          "flash": 0,
+          "cutin": false,
+          "particleScale": 0.72
+        }
+      },
+      "action": {
+        "cardId": "xs119",
+        "style": "grainOracle",
+        "route": "twin",
+        "normal": false,
+        "ultimate": false,
+        "releaseMs": 280,
+        "hitTimes": [
+          696
+        ],
+        "recoveryMs": 550,
+        "mode": "simultaneous",
+        "uniqueTargets": false,
+        "sky": false,
+        "force": 0.87,
+        "stride": 0.09,
+        "lift": 0.022,
+        "approach": "cast",
+        "ink": "#27164b",
+        "sound": "gallows",
+        "impactShake": false,
+        "motion": {
+          "ink": "#27164b",
+          "contact": 0.47
+        },
+        "direction": "双掌相抵，禾晶成对沿前排斜向合拢，断面短亮。",
+        "materialFile": "assets/fx/custom/xs04-atlas.webp",
+        "anchors": [
+          [
+            0.49621,
+            0.98271
+          ],
+          [
+            0.5,
+            0.98537
+          ],
+          [
+            0.5,
+            0.59657
+          ],
+          [
+            0.93719,
+            0.02043
+          ],
+          [
+            0.76729,
+            0.52151
+          ],
+          [
+            0.5,
+            0.5
+          ]
+        ],
+        "cells": [
+          [
+            4,
+            4,
+            132,
+            376
+          ],
+          [
+            388,
+            4,
+            263,
+            376
+          ],
+          [
+            4,
+            388,
+            376,
+            233
+          ],
+          [
+            388,
+            388,
+            281,
+            376
+          ],
+          [
+            4,
+            772,
+            376,
+            93
+          ],
+          [
+            388,
+            772,
+            376,
+            104
+          ]
+        ],
+        "edges": [
+          [
+            0.49621,
+            0.98271,
+            0.93561,
+            0.4867
+          ],
+          [
+            0.5,
+            0.98537,
+            0.97909,
+            0.67154
+          ],
+          [
+            0.50266,
+            0.97639,
+            0.98271,
+            0.67597
+          ],
+          [
+            0.07295,
+            0.98271,
+            0.98043,
+            0.32314
+          ],
+          [
+            0.4508,
+            0.82258,
+            0.76729,
+            0.52151
+          ],
+          [
+            0.54654,
+            0.82212,
+            0.9109,
+            0.58173
+          ]
+        ],
+        "poses": {
+          "windup": {
+            "width": 0.467917,
+            "height": 0.931294,
+            "left": -0.242502,
+            "sole": [
+              0.14162,
+              -0.012374
+            ],
+            "grip": [
+              0.030784,
+              -0.718031
+            ],
+            "tip": [
+              0.050491,
+              -0.790695
+            ],
+            "file": "assets/fx/custom/xs04-windup.webp"
+          },
+          "strike": {
+            "width": 0.501058,
+            "height": 0.995978,
+            "left": -0.253377,
+            "sole": [
+              0.141629,
+              -0.012158
+            ],
+            "grip": [
+              0.18843,
+              -0.912396
+            ],
+            "tip": [
+              0.231527,
+              -0.975213
+            ],
+            "file": "assets/fx/custom/xs04-strike.webp"
+          },
+          "follow": {
+            "width": 0.506892,
+            "height": 0.907914,
+            "left": -0.270071,
+            "sole": [
+              0.141631,
+              -0.014838
+            ],
+            "grip": [
+              0.171176,
+              -0.524699
+            ],
+            "tip": [
+              0.222902,
+              -0.471737
+            ],
+            "file": "assets/fx/custom/xs04-follow.webp"
+          }
+        },
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 280
+          },
+          {
+            "id": "hit-01",
+            "at": 696
+          },
+          {
+            "id": "recover-start",
+            "at": 786
+          },
+          {
+            "id": "recover-end",
+            "at": 1246
+          }
+        ]
+      },
+      "legacyFile": "assets/fx/sequence-v2/skill-batch19.png"
     },
     {
       "name": "邰九禾",
@@ -54,45 +584,287 @@
       "skillName": "剑塔星",
       "variant": "default",
       "defaultVariant": true,
-      "mode": "sheet",
-      "slug": "xs119-ult-default",
-      "file": "assets/fx/sequence-v2/xs119-skill-2-batch19.png",
-      "columns": 8,
-      "rows": 8,
-      "frames": 64,
-      "mood": "rage",
-      "subPalette": "r7_star_sword_pagoda",
+      "mode": "action",
+      "slug": "xs119-ultimate-default-xs04",
       "palette": {
-        "primary": "#B092EB",
-        "accent": "#FFF2B8",
-        "tone": "#1D1838",
-        "vignette": "#3E3173"
+        "primary": "#a575ff",
+        "accent": "#ffe497",
+        "tone": "#27164b",
+        "vignette": "#27164b"
       },
-      "env": {
-        "theme": "starfield",
-        "tone": "#1D1838",
-        "vignette": "#3E3173",
-        "rim": "#D4BDFF",
-        "accent": "#FFF2B8",
-        "intensity": 1.15,
-        "motes": 42,
-        "groundPool": true,
-        "shatterOnUlt": true,
-        "hitStopOnUlt": true
-      },
-      "baseDuration": 3560,
+      "baseDuration": 1725,
       "hitTimes": [
-        1840
+        1007
       ],
       "playbackRate": 1,
-      "scope": "shared",
-      "sizeFactor": 0.58,
+      "scope": "targets",
       "layer": "both",
       "blend": "normal",
+      "sizeFactor": 0.7,
       "anchor": {
         "x": 0.5,
-        "y": 0.72
-      }
+        "y": 0.47
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 427
+        },
+        {
+          "id": "hit-01",
+          "at": 1007
+        },
+        {
+          "id": "recover-start",
+          "at": 1097
+        },
+        {
+          "id": "recover-end",
+          "at": 1725
+        }
+      ],
+      "reconstructionBatch": "xs-fx-batch04",
+      "sourceFrames": [
+        "assets/fx/custom/xs04-plate.png",
+        "assets/fx/custom/xs04-figures.png"
+      ],
+      "flight": {
+        "motif": "grainOracle",
+        "colors": [
+          "#a575ff",
+          "#ffe497"
+        ],
+        "hitMode": "simultaneous",
+        "releaseMs": 427,
+        "recoverMs": 1097,
+        "support": false,
+        "subtitle": "弓步扬签，星塔映亮上空。各目标上方独立落下紫釉金脊重剑，刃尖接触后继续下沉，星砂反向扬起。",
+        "targetMode": "allEnemies",
+        "row": null,
+        "tuning": {
+          "chargeMs": 427,
+          "travelMs": 670,
+          "recoveryMs": 628,
+          "scale": 1,
+          "shake": 0,
+          "flash": 0,
+          "cutin": false,
+          "particleScale": 0.72
+        }
+      },
+      "action": {
+        "cardId": "xs119",
+        "style": "grainOracle",
+        "route": "sword",
+        "normal": false,
+        "ultimate": true,
+        "releaseMs": 427,
+        "hitTimes": [
+          1007
+        ],
+        "recoveryMs": 718,
+        "mode": "simultaneous",
+        "uniqueTargets": false,
+        "sky": true,
+        "force": 1.09,
+        "stride": 0.09,
+        "lift": 0.022,
+        "approach": "cast",
+        "ink": "#27164b",
+        "sound": "gallows",
+        "impactShake": false,
+        "motion": {
+          "ink": "#27164b",
+          "contact": 0.47
+        },
+        "direction": "弓步扬签，星塔映亮上空。各目标上方独立落下紫釉金脊重剑，刃尖接触后继续下沉，星砂反向扬起。",
+        "materialFile": "assets/fx/custom/xs04-atlas.webp",
+        "anchors": [
+          [
+            0.49621,
+            0.98271
+          ],
+          [
+            0.5,
+            0.98537
+          ],
+          [
+            0.5,
+            0.59657
+          ],
+          [
+            0.93719,
+            0.02043
+          ],
+          [
+            0.76729,
+            0.52151
+          ],
+          [
+            0.5,
+            0.5
+          ]
+        ],
+        "cells": [
+          [
+            4,
+            4,
+            132,
+            376
+          ],
+          [
+            388,
+            4,
+            263,
+            376
+          ],
+          [
+            4,
+            388,
+            376,
+            233
+          ],
+          [
+            388,
+            388,
+            281,
+            376
+          ],
+          [
+            4,
+            772,
+            376,
+            93
+          ],
+          [
+            388,
+            772,
+            376,
+            104
+          ]
+        ],
+        "edges": [
+          [
+            0.49621,
+            0.98271,
+            0.93561,
+            0.4867
+          ],
+          [
+            0.5,
+            0.98537,
+            0.97909,
+            0.67154
+          ],
+          [
+            0.50266,
+            0.97639,
+            0.98271,
+            0.67597
+          ],
+          [
+            0.07295,
+            0.98271,
+            0.98043,
+            0.32314
+          ],
+          [
+            0.4508,
+            0.82258,
+            0.76729,
+            0.52151
+          ],
+          [
+            0.54654,
+            0.82212,
+            0.9109,
+            0.58173
+          ]
+        ],
+        "poses": {
+          "windup": {
+            "width": 0.467917,
+            "height": 0.931294,
+            "left": -0.242502,
+            "sole": [
+              0.14162,
+              -0.012374
+            ],
+            "grip": [
+              0.030784,
+              -0.718031
+            ],
+            "tip": [
+              0.050491,
+              -0.790695
+            ],
+            "file": "assets/fx/custom/xs04-windup.webp"
+          },
+          "strike": {
+            "width": 0.501058,
+            "height": 0.995978,
+            "left": -0.253377,
+            "sole": [
+              0.141629,
+              -0.012158
+            ],
+            "grip": [
+              0.18843,
+              -0.912396
+            ],
+            "tip": [
+              0.231527,
+              -0.975213
+            ],
+            "file": "assets/fx/custom/xs04-strike.webp"
+          },
+          "follow": {
+            "width": 0.506892,
+            "height": 0.907914,
+            "left": -0.270071,
+            "sole": [
+              0.141631,
+              -0.014838
+            ],
+            "grip": [
+              0.171176,
+              -0.524699
+            ],
+            "tip": [
+              0.222902,
+              -0.471737
+            ],
+            "file": "assets/fx/custom/xs04-follow.webp"
+          }
+        },
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 427
+          },
+          {
+            "id": "hit-01",
+            "at": 1007
+          },
+          {
+            "id": "recover-start",
+            "at": 1097
+          },
+          {
+            "id": "recover-end",
+            "at": 1725
+          }
+        ]
+      },
+      "legacyFile": "assets/fx/sequence-v2/xs119-skill-2-batch19.png"
     },
     {
       "name": "邰九禾",
@@ -100,45 +872,287 @@
       "skillName": "剑塔星",
       "variant": "sword",
       "defaultVariant": false,
-      "mode": "sheet",
-      "slug": "xs119-ult-sword",
-      "file": "assets/fx/sequence-v2/xs119-skill-2-batch19.png",
-      "columns": 8,
-      "rows": 8,
-      "frames": 64,
-      "mood": "rage",
-      "subPalette": "r7_star_sword_pagoda",
+      "mode": "action",
+      "slug": "xs119-ultimate-sword-xs04",
       "palette": {
-        "primary": "#B092EB",
-        "accent": "#FFF2B8",
-        "tone": "#1D1838",
-        "vignette": "#3E3173"
+        "primary": "#a575ff",
+        "accent": "#ffe497",
+        "tone": "#27164b",
+        "vignette": "#27164b"
       },
-      "env": {
-        "theme": "starfield",
-        "tone": "#1D1838",
-        "vignette": "#3E3173",
-        "rim": "#D4BDFF",
-        "accent": "#FFF2B8",
-        "intensity": 1.15,
-        "motes": 42,
-        "groundPool": true,
-        "shatterOnUlt": true,
-        "hitStopOnUlt": true
-      },
-      "baseDuration": 3560,
+      "baseDuration": 1725,
       "hitTimes": [
-        1840
+        1007
       ],
       "playbackRate": 1,
-      "scope": "shared",
-      "sizeFactor": 0.58,
+      "scope": "targets",
       "layer": "both",
       "blend": "normal",
+      "sizeFactor": 0.7,
       "anchor": {
         "x": 0.5,
-        "y": 0.72
-      }
+        "y": 0.47
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 427
+        },
+        {
+          "id": "hit-01",
+          "at": 1007
+        },
+        {
+          "id": "recover-start",
+          "at": 1097
+        },
+        {
+          "id": "recover-end",
+          "at": 1725
+        }
+      ],
+      "reconstructionBatch": "xs-fx-batch04",
+      "sourceFrames": [
+        "assets/fx/custom/xs04-plate.png",
+        "assets/fx/custom/xs04-figures.png"
+      ],
+      "flight": {
+        "motif": "grainOracle",
+        "colors": [
+          "#a575ff",
+          "#ffe497"
+        ],
+        "hitMode": "simultaneous",
+        "releaseMs": 427,
+        "recoverMs": 1097,
+        "support": false,
+        "subtitle": "剑签以金脊悬剑为主，星塔只作背光。",
+        "targetMode": "allEnemies",
+        "row": null,
+        "tuning": {
+          "chargeMs": 427,
+          "travelMs": 670,
+          "recoveryMs": 628,
+          "scale": 1,
+          "shake": 0,
+          "flash": 0,
+          "cutin": false,
+          "particleScale": 0.72
+        }
+      },
+      "action": {
+        "cardId": "xs119",
+        "style": "grainOracle",
+        "route": "sword",
+        "normal": false,
+        "ultimate": true,
+        "releaseMs": 427,
+        "hitTimes": [
+          1007
+        ],
+        "recoveryMs": 718,
+        "mode": "simultaneous",
+        "uniqueTargets": false,
+        "sky": true,
+        "force": 1.09,
+        "stride": 0.09,
+        "lift": 0.022,
+        "approach": "cast",
+        "ink": "#27164b",
+        "sound": "gallows",
+        "impactShake": false,
+        "motion": {
+          "ink": "#27164b",
+          "contact": 0.47
+        },
+        "direction": "剑签以金脊悬剑为主，星塔只作背光。",
+        "materialFile": "assets/fx/custom/xs04-atlas.webp",
+        "anchors": [
+          [
+            0.49621,
+            0.98271
+          ],
+          [
+            0.5,
+            0.98537
+          ],
+          [
+            0.5,
+            0.59657
+          ],
+          [
+            0.93719,
+            0.02043
+          ],
+          [
+            0.76729,
+            0.52151
+          ],
+          [
+            0.5,
+            0.5
+          ]
+        ],
+        "cells": [
+          [
+            4,
+            4,
+            132,
+            376
+          ],
+          [
+            388,
+            4,
+            263,
+            376
+          ],
+          [
+            4,
+            388,
+            376,
+            233
+          ],
+          [
+            388,
+            388,
+            281,
+            376
+          ],
+          [
+            4,
+            772,
+            376,
+            93
+          ],
+          [
+            388,
+            772,
+            376,
+            104
+          ]
+        ],
+        "edges": [
+          [
+            0.49621,
+            0.98271,
+            0.93561,
+            0.4867
+          ],
+          [
+            0.5,
+            0.98537,
+            0.97909,
+            0.67154
+          ],
+          [
+            0.50266,
+            0.97639,
+            0.98271,
+            0.67597
+          ],
+          [
+            0.07295,
+            0.98271,
+            0.98043,
+            0.32314
+          ],
+          [
+            0.4508,
+            0.82258,
+            0.76729,
+            0.52151
+          ],
+          [
+            0.54654,
+            0.82212,
+            0.9109,
+            0.58173
+          ]
+        ],
+        "poses": {
+          "windup": {
+            "width": 0.467917,
+            "height": 0.931294,
+            "left": -0.242502,
+            "sole": [
+              0.14162,
+              -0.012374
+            ],
+            "grip": [
+              0.030784,
+              -0.718031
+            ],
+            "tip": [
+              0.050491,
+              -0.790695
+            ],
+            "file": "assets/fx/custom/xs04-windup.webp"
+          },
+          "strike": {
+            "width": 0.501058,
+            "height": 0.995978,
+            "left": -0.253377,
+            "sole": [
+              0.141629,
+              -0.012158
+            ],
+            "grip": [
+              0.18843,
+              -0.912396
+            ],
+            "tip": [
+              0.231527,
+              -0.975213
+            ],
+            "file": "assets/fx/custom/xs04-strike.webp"
+          },
+          "follow": {
+            "width": 0.506892,
+            "height": 0.907914,
+            "left": -0.270071,
+            "sole": [
+              0.141631,
+              -0.014838
+            ],
+            "grip": [
+              0.171176,
+              -0.524699
+            ],
+            "tip": [
+              0.222902,
+              -0.471737
+            ],
+            "file": "assets/fx/custom/xs04-follow.webp"
+          }
+        },
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 427
+          },
+          {
+            "id": "hit-01",
+            "at": 1007
+          },
+          {
+            "id": "recover-start",
+            "at": 1097
+          },
+          {
+            "id": "recover-end",
+            "at": 1725
+          }
+        ]
+      },
+      "legacyFile": "assets/fx/sequence-v2/xs119-skill-2-batch19.png"
     },
     {
       "name": "邰九禾",
@@ -146,45 +1160,287 @@
       "skillName": "剑塔星",
       "variant": "tower",
       "defaultVariant": false,
-      "mode": "sheet",
-      "slug": "xs119-ult-tower",
-      "file": "assets/fx/sequence-v2/xs119-skill-2-batch19.png",
-      "columns": 8,
-      "rows": 8,
-      "frames": 64,
-      "mood": "rage",
-      "subPalette": "r7_star_sword_pagoda",
+      "mode": "action",
+      "slug": "xs119-ultimate-tower-xs04",
       "palette": {
-        "primary": "#B092EB",
-        "accent": "#FFF2B8",
-        "tone": "#1D1838",
-        "vignette": "#3E3173"
+        "primary": "#a575ff",
+        "accent": "#ffe497",
+        "tone": "#27164b",
+        "vignette": "#27164b"
       },
-      "env": {
-        "theme": "starfield",
-        "tone": "#1D1838",
-        "vignette": "#3E3173",
-        "rim": "#D4BDFF",
-        "accent": "#FFF2B8",
-        "intensity": 1.15,
-        "motes": 42,
-        "groundPool": true,
-        "shatterOnUlt": true,
-        "hitStopOnUlt": true
-      },
-      "baseDuration": 3560,
+      "baseDuration": 1725,
       "hitTimes": [
-        1840
+        1007
       ],
       "playbackRate": 1,
-      "scope": "shared",
-      "sizeFactor": 0.58,
+      "scope": "targets",
       "layer": "both",
       "blend": "normal",
+      "sizeFactor": 0.7,
       "anchor": {
         "x": 0.5,
-        "y": 0.72
-      }
+        "y": 0.47
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 427
+        },
+        {
+          "id": "hit-01",
+          "at": 1007
+        },
+        {
+          "id": "recover-start",
+          "at": 1097
+        },
+        {
+          "id": "recover-end",
+          "at": 1725
+        }
+      ],
+      "reconstructionBatch": "xs-fx-batch04",
+      "sourceFrames": [
+        "assets/fx/custom/xs04-plate.png",
+        "assets/fx/custom/xs04-figures.png"
+      ],
+      "flight": {
+        "motif": "grainOracle",
+        "colors": [
+          "#a575ff",
+          "#ffe497"
+        ],
+        "hitMode": "simultaneous",
+        "releaseMs": 427,
+        "recoverMs": 1097,
+        "support": false,
+        "subtitle": "塔签以星塔底座压落，塔檐金光回跳。",
+        "targetMode": "allEnemies",
+        "row": null,
+        "tuning": {
+          "chargeMs": 427,
+          "travelMs": 670,
+          "recoveryMs": 628,
+          "scale": 1,
+          "shake": 0,
+          "flash": 0,
+          "cutin": false,
+          "particleScale": 0.72
+        }
+      },
+      "action": {
+        "cardId": "xs119",
+        "style": "grainOracle",
+        "route": "tower",
+        "normal": false,
+        "ultimate": true,
+        "releaseMs": 427,
+        "hitTimes": [
+          1007
+        ],
+        "recoveryMs": 718,
+        "mode": "simultaneous",
+        "uniqueTargets": false,
+        "sky": true,
+        "force": 1.09,
+        "stride": 0.09,
+        "lift": 0.022,
+        "approach": "cast",
+        "ink": "#27164b",
+        "sound": "gallows",
+        "impactShake": false,
+        "motion": {
+          "ink": "#27164b",
+          "contact": 0.47
+        },
+        "direction": "塔签以星塔底座压落，塔檐金光回跳。",
+        "materialFile": "assets/fx/custom/xs04-atlas.webp",
+        "anchors": [
+          [
+            0.49621,
+            0.98271
+          ],
+          [
+            0.5,
+            0.98537
+          ],
+          [
+            0.5,
+            0.59657
+          ],
+          [
+            0.93719,
+            0.02043
+          ],
+          [
+            0.76729,
+            0.52151
+          ],
+          [
+            0.5,
+            0.5
+          ]
+        ],
+        "cells": [
+          [
+            4,
+            4,
+            132,
+            376
+          ],
+          [
+            388,
+            4,
+            263,
+            376
+          ],
+          [
+            4,
+            388,
+            376,
+            233
+          ],
+          [
+            388,
+            388,
+            281,
+            376
+          ],
+          [
+            4,
+            772,
+            376,
+            93
+          ],
+          [
+            388,
+            772,
+            376,
+            104
+          ]
+        ],
+        "edges": [
+          [
+            0.49621,
+            0.98271,
+            0.93561,
+            0.4867
+          ],
+          [
+            0.5,
+            0.98537,
+            0.97909,
+            0.67154
+          ],
+          [
+            0.50266,
+            0.97639,
+            0.98271,
+            0.67597
+          ],
+          [
+            0.07295,
+            0.98271,
+            0.98043,
+            0.32314
+          ],
+          [
+            0.4508,
+            0.82258,
+            0.76729,
+            0.52151
+          ],
+          [
+            0.54654,
+            0.82212,
+            0.9109,
+            0.58173
+          ]
+        ],
+        "poses": {
+          "windup": {
+            "width": 0.467917,
+            "height": 0.931294,
+            "left": -0.242502,
+            "sole": [
+              0.14162,
+              -0.012374
+            ],
+            "grip": [
+              0.030784,
+              -0.718031
+            ],
+            "tip": [
+              0.050491,
+              -0.790695
+            ],
+            "file": "assets/fx/custom/xs04-windup.webp"
+          },
+          "strike": {
+            "width": 0.501058,
+            "height": 0.995978,
+            "left": -0.253377,
+            "sole": [
+              0.141629,
+              -0.012158
+            ],
+            "grip": [
+              0.18843,
+              -0.912396
+            ],
+            "tip": [
+              0.231527,
+              -0.975213
+            ],
+            "file": "assets/fx/custom/xs04-strike.webp"
+          },
+          "follow": {
+            "width": 0.506892,
+            "height": 0.907914,
+            "left": -0.270071,
+            "sole": [
+              0.141631,
+              -0.014838
+            ],
+            "grip": [
+              0.171176,
+              -0.524699
+            ],
+            "tip": [
+              0.222902,
+              -0.471737
+            ],
+            "file": "assets/fx/custom/xs04-follow.webp"
+          }
+        },
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 427
+          },
+          {
+            "id": "hit-01",
+            "at": 1007
+          },
+          {
+            "id": "recover-start",
+            "at": 1097
+          },
+          {
+            "id": "recover-end",
+            "at": 1725
+          }
+        ]
+      },
+      "legacyFile": "assets/fx/sequence-v2/xs119-skill-2-batch19.png"
     },
     {
       "name": "邰九禾",
@@ -192,45 +1448,287 @@
       "skillName": "剑塔星",
       "variant": "star",
       "defaultVariant": false,
-      "mode": "sheet",
-      "slug": "xs119-ult-star",
-      "file": "assets/fx/sequence-v2/xs119-skill-2-batch19.png",
-      "columns": 8,
-      "rows": 8,
-      "frames": 64,
-      "mood": "rage",
-      "subPalette": "r7_star_sword_pagoda",
+      "mode": "action",
+      "slug": "xs119-ultimate-star-xs04",
       "palette": {
-        "primary": "#B092EB",
-        "accent": "#FFF2B8",
-        "tone": "#1D1838",
-        "vignette": "#3E3173"
+        "primary": "#a575ff",
+        "accent": "#ffe497",
+        "tone": "#27164b",
+        "vignette": "#27164b"
       },
-      "env": {
-        "theme": "starfield",
-        "tone": "#1D1838",
-        "vignette": "#3E3173",
-        "rim": "#D4BDFF",
-        "accent": "#FFF2B8",
-        "intensity": 1.15,
-        "motes": 42,
-        "groundPool": true,
-        "shatterOnUlt": true,
-        "hitStopOnUlt": true
-      },
-      "baseDuration": 3560,
+      "baseDuration": 1725,
       "hitTimes": [
-        1840
+        1007
       ],
       "playbackRate": 1,
-      "scope": "shared",
-      "sizeFactor": 0.58,
+      "scope": "targets",
       "layer": "both",
       "blend": "normal",
+      "sizeFactor": 0.7,
       "anchor": {
         "x": 0.5,
-        "y": 0.72
-      }
+        "y": 0.47
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 427
+        },
+        {
+          "id": "hit-01",
+          "at": 1007
+        },
+        {
+          "id": "recover-start",
+          "at": 1097
+        },
+        {
+          "id": "recover-end",
+          "at": 1725
+        }
+      ],
+      "reconstructionBatch": "xs-fx-batch04",
+      "sourceFrames": [
+        "assets/fx/custom/xs04-plate.png",
+        "assets/fx/custom/xs04-figures.png"
+      ],
+      "flight": {
+        "motif": "grainOracle",
+        "colors": [
+          "#a575ff",
+          "#ffe497"
+        ],
+        "hitMode": "simultaneous",
+        "releaseMs": 427,
+        "recoverMs": 1097,
+        "support": false,
+        "subtitle": "星签以散射星玻璃切入，棱线反光后碎晶回升。",
+        "targetMode": "allEnemies",
+        "row": null,
+        "tuning": {
+          "chargeMs": 427,
+          "travelMs": 670,
+          "recoveryMs": 628,
+          "scale": 1,
+          "shake": 0,
+          "flash": 0,
+          "cutin": false,
+          "particleScale": 0.72
+        }
+      },
+      "action": {
+        "cardId": "xs119",
+        "style": "grainOracle",
+        "route": "star",
+        "normal": false,
+        "ultimate": true,
+        "releaseMs": 427,
+        "hitTimes": [
+          1007
+        ],
+        "recoveryMs": 718,
+        "mode": "simultaneous",
+        "uniqueTargets": false,
+        "sky": true,
+        "force": 1.09,
+        "stride": 0.09,
+        "lift": 0.022,
+        "approach": "cast",
+        "ink": "#27164b",
+        "sound": "gallows",
+        "impactShake": false,
+        "motion": {
+          "ink": "#27164b",
+          "contact": 0.47
+        },
+        "direction": "星签以散射星玻璃切入，棱线反光后碎晶回升。",
+        "materialFile": "assets/fx/custom/xs04-atlas.webp",
+        "anchors": [
+          [
+            0.49621,
+            0.98271
+          ],
+          [
+            0.5,
+            0.98537
+          ],
+          [
+            0.5,
+            0.59657
+          ],
+          [
+            0.93719,
+            0.02043
+          ],
+          [
+            0.76729,
+            0.52151
+          ],
+          [
+            0.5,
+            0.5
+          ]
+        ],
+        "cells": [
+          [
+            4,
+            4,
+            132,
+            376
+          ],
+          [
+            388,
+            4,
+            263,
+            376
+          ],
+          [
+            4,
+            388,
+            376,
+            233
+          ],
+          [
+            388,
+            388,
+            281,
+            376
+          ],
+          [
+            4,
+            772,
+            376,
+            93
+          ],
+          [
+            388,
+            772,
+            376,
+            104
+          ]
+        ],
+        "edges": [
+          [
+            0.49621,
+            0.98271,
+            0.93561,
+            0.4867
+          ],
+          [
+            0.5,
+            0.98537,
+            0.97909,
+            0.67154
+          ],
+          [
+            0.50266,
+            0.97639,
+            0.98271,
+            0.67597
+          ],
+          [
+            0.07295,
+            0.98271,
+            0.98043,
+            0.32314
+          ],
+          [
+            0.4508,
+            0.82258,
+            0.76729,
+            0.52151
+          ],
+          [
+            0.54654,
+            0.82212,
+            0.9109,
+            0.58173
+          ]
+        ],
+        "poses": {
+          "windup": {
+            "width": 0.467917,
+            "height": 0.931294,
+            "left": -0.242502,
+            "sole": [
+              0.14162,
+              -0.012374
+            ],
+            "grip": [
+              0.030784,
+              -0.718031
+            ],
+            "tip": [
+              0.050491,
+              -0.790695
+            ],
+            "file": "assets/fx/custom/xs04-windup.webp"
+          },
+          "strike": {
+            "width": 0.501058,
+            "height": 0.995978,
+            "left": -0.253377,
+            "sole": [
+              0.141629,
+              -0.012158
+            ],
+            "grip": [
+              0.18843,
+              -0.912396
+            ],
+            "tip": [
+              0.231527,
+              -0.975213
+            ],
+            "file": "assets/fx/custom/xs04-strike.webp"
+          },
+          "follow": {
+            "width": 0.506892,
+            "height": 0.907914,
+            "left": -0.270071,
+            "sole": [
+              0.141631,
+              -0.014838
+            ],
+            "grip": [
+              0.171176,
+              -0.524699
+            ],
+            "tip": [
+              0.222902,
+              -0.471737
+            ],
+            "file": "assets/fx/custom/xs04-follow.webp"
+          }
+        },
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 427
+          },
+          {
+            "id": "hit-01",
+            "at": 1007
+          },
+          {
+            "id": "recover-start",
+            "at": 1097
+          },
+          {
+            "id": "recover-end",
+            "at": 1725
+          }
+        ]
+      },
+      "legacyFile": "assets/fx/sequence-v2/xs119-skill-2-batch19.png"
     }
   ]
 }

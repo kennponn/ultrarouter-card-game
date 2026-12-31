@@ -49,5 +49,83 @@
     "assets/fx/custom/skill-impact.png",
     "assets/fx/custom/ult-impact.png"
   ],
-  "status": "in_progress"
+  "status": "in_progress",
+  "batch12": {
+    "group": "重点演出",
+    "cardId": "xs138",
+    "name": "晏向隅",
+    "element": "star",
+    "role": "tank",
+    "rarity": "SR",
+    "actions": [
+      {
+        "key": "normal",
+        "skillName": "晏向隅·普攻",
+        "route": "knuckle",
+        "style": "xs138",
+        "direction": "进步短桥，拳顶一寸，袖下星砂向外震开。",
+        "releaseMs": 161,
+        "hitTimes": [
+          415
+        ],
+        "optionalFollow": false,
+        "baseDuration": 760,
+        "materialFile": "assets/fx/custom/xs12-atlas.webp",
+        "target": "enemy",
+        "statusOnly": false,
+        "support": false,
+        "rule": "one p100",
+        "label": "常规单体"
+      },
+      {
+        "key": "skill",
+        "skillName": "双座窄障",
+        "route": "shoulder",
+        "style": "xs138",
+        "direction": "以肩撞开前排，半座石台横推。碎岩沿肩后脱落，护盾按战报显形。",
+        "releaseMs": 285,
+        "hitTimes": [
+          734
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1269,
+        "materialFile": "assets/fx/custom/xs12-atlas.webp",
+        "target": "row",
+        "row": "front",
+        "statusOnly": false,
+        "support": false,
+        "rule": "front p175 shield130 brace",
+        "label": "自身与开场固定对角友方格"
+      },
+      {
+        "key": "xs138-skill-2",
+        "skillName": "拆席一拳",
+        "route": "skybreak",
+        "style": "xs138",
+        "direction": "沉胯、蹬地、转肩。天阙倒悬，巨拳把山腹打成两爿。六处拳压同时抵身，岩脊迟半拍向两边错滑。",
+        "releaseMs": 438,
+        "hitTimes": [
+          1116
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1910,
+        "materialFile": "assets/fx/custom/xs12-atlas.webp",
+        "target": "allEnemies",
+        "statusOnly": false,
+        "support": false,
+        "rule": "all p215 strip stun60",
+        "label": "常规单体"
+      }
+    ],
+    "spoken": "一拳，开山！",
+    "material": "quarry",
+    "palette": {
+      "primary": "#817eff",
+      "accent": "#ffcb63",
+      "tone": "#141539",
+      "vignette": "#4F3663"
+    },
+    "voiceFile": "content/cards/xs138/assets/audio/xs12-ultimate.mp3",
+    "voiceSha256": "9036ee7589322f7a92bb0c813451a5afefe7dd760baee8ed93a09a59d1a82f71"
+  }
 }

@@ -5,7 +5,7 @@
   "element": "dark",
   "role": "sniper",
   "batch": 5,
-  "mechanic": "先灯一步三段破壁 · 八束巡席八道光雨",
+  "mechanic": "对角单体，三次各 100% 特攻 / 按存活席位分配八束各 65% 特攻，以引擎返回顺序落灯",
   "subPalette": {
     "key": "dark_lantern_gold",
     "label": "八束夜灯",
@@ -22,14 +22,126 @@
       "skillText": "3 段各 100% 特攻；三段共同消耗一层技能无效；结束后获得 1 道光路。",
       "mood": "fury",
       "branchTag": "skill-fury",
-      "visualDirection": "三道凌厉玄金夜灯光束依次贯落，连环点射穿透敌方防御并留光路",
-      "durationMs": 2350,
+      "visualDirection": "悬灯收束，三束斜光先后穿过同一落点",
+      "durationMs": 2400,
       "hitTimes": [
+        1100,
+        1300,
+        1500
+      ],
+      "scope": "targets",
+      "visualMaterial": "black lacquer ribs, beaten champagne gold and smoky indigo silk",
+      "mechanicResult": "对角单体，三次各 100% 特攻",
+      "motif": "lantern",
+      "hitMode": "ordered",
+      "baseDuration": 2400,
+      "releaseMs": 650,
+      "recoverMs": 1680,
+      "sourcePrefix": "skill-xs02",
+      "oldDuration": 2350,
+      "oldHits": [
         780,
         1110,
         1440
       ],
-      "scope": "targets"
+      "oldManifestDuration": 2330,
+      "sampleTargets": [
+        "e5",
+        "e5",
+        "e5"
+      ],
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 650
+        },
+        {
+          "id": "hit-01",
+          "at": 1100
+        },
+        {
+          "id": "hit-02",
+          "at": 1300
+        },
+        {
+          "id": "hit-03",
+          "at": 1500
+        },
+        {
+          "id": "recover-start",
+          "at": 1680
+        },
+        {
+          "id": "recover-end",
+          "at": 2400
+        }
+      ],
+      "storyboard": [
+        "a compressed gold prism in an open black lacquer lantern cage",
+        "悬灯收束，三束斜光先后穿过同一落点",
+        "three narrow golden needles converging downward, sharp ink penumbra",
+        "主体碎解，余迹按材质离场，最后一帧退至透明"
+      ],
+      "sourceFrames": [
+        "assets/fx/custom/skill-xs02-cast.png",
+        "assets/fx/custom/skill-xs02-impact.png",
+        "assets/fx/custom/skill-xs02-hit-1.png",
+        "assets/fx/custom/skill-xs02-hit-2.png",
+        "assets/fx/custom/skill-xs02-hit-3.png",
+        "assets/fx/custom/skill-xs02-recover.png",
+        "assets/fx/custom/skill-xs02-travel.png"
+      ],
+      "peakFrames": [
+        11,
+        13,
+        15
+      ],
+      "actionTrack": {
+        "source": "card-fx.json#skill/action",
+        "direction": "侧身让步，黄铜灯杖偏转，三道折光依次落在同一席",
+        "releaseMs": 197,
+        "hitTimes": [
+          577,
+          763,
+          997
+        ],
+        "durationMs": 1527,
+        "materialFile": "assets/fx/custom/xs02-materials.webp",
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 197
+          },
+          {
+            "id": "hit-01",
+            "at": 577
+          },
+          {
+            "id": "hit-02",
+            "at": 763
+          },
+          {
+            "id": "hit-03",
+            "at": 997
+          },
+          {
+            "id": "recover-start",
+            "at": 1087
+          },
+          {
+            "id": "recover-end",
+            "at": 1527
+          }
+        ]
+      }
     },
     "ultimate": {
       "skillKey": "xs047-skill-2",
@@ -37,21 +149,275 @@
       "skillText": "8 束各 65% 特攻，按 1→6 循环分配给存活本体，开局锁定；同一目标吃满 3 束或以上时，其 -10 怒。",
       "mood": "rage",
       "branchTag": "xs047-skill-2-rage",
-      "visualDirection": "夜幕骤垂，八束璀璨金白夜灯探照光柱自穹顶巡扫全场倾泻连环光雨",
-      "durationMs": 3350,
+      "visualDirection": "八盏灯瓣依次点亮，按战报逐束落向锁定席位",
+      "durationMs": 5120,
       "hitTimes": [
+        2080,
+        2240,
+        2400,
+        2560,
+        2720,
+        2880,
+        3040,
+        3200
+      ],
+      "scope": "shared",
+      "visualMaterial": "black lacquer ribs, beaten champagne gold and smoky indigo silk",
+      "mechanicResult": "按存活席位分配八束各 65% 特攻，以引擎返回顺序落灯",
+      "motif": "lantern",
+      "hitMode": "ordered",
+      "baseDuration": 5120,
+      "releaseMs": 1120,
+      "recoverMs": 3500,
+      "sourcePrefix": "ult-xs02",
+      "oldDuration": 3350,
+      "oldHits": [
         1100,
         1420,
         1740,
         2060
       ],
-      "scope": "shared"
+      "oldManifestDuration": 3250,
+      "sampleTargets": [
+        "e0",
+        "e0",
+        "e1",
+        "e1",
+        "e2",
+        "e3",
+        "e4",
+        "e5"
+      ],
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 1120
+        },
+        {
+          "id": "hit-01",
+          "at": 2080
+        },
+        {
+          "id": "hit-02",
+          "at": 2240
+        },
+        {
+          "id": "hit-03",
+          "at": 2400
+        },
+        {
+          "id": "hit-04",
+          "at": 2560
+        },
+        {
+          "id": "hit-05",
+          "at": 2720
+        },
+        {
+          "id": "hit-06",
+          "at": 2880
+        },
+        {
+          "id": "hit-07",
+          "at": 3040
+        },
+        {
+          "id": "hit-08",
+          "at": 3200
+        },
+        {
+          "id": "recover-start",
+          "at": 3500
+        },
+        {
+          "id": "recover-end",
+          "at": 5120
+        }
+      ],
+      "storyboard": [
+        "an eight-lobed cut-paper lantern iris with one hanging gold drop",
+        "八盏灯瓣依次点亮，按战报逐束落向锁定席位",
+        "a fan of eight dazzling gold searchlight blades breaking through indigo ink, a burst of paper-thin gilded moth scales",
+        "主体碎解，余迹按材质离场，最后一帧退至透明"
+      ],
+      "sourceFrames": [
+        "assets/fx/custom/ult-xs02-cast.png",
+        "assets/fx/custom/ult-xs02-impact.png",
+        "assets/fx/custom/ult-xs02-hit-1.png",
+        "assets/fx/custom/ult-xs02-hit-2.png",
+        "assets/fx/custom/ult-xs02-hit-3.png",
+        "assets/fx/custom/ult-xs02-hit-4.png",
+        "assets/fx/custom/ult-xs02-hit-5.png",
+        "assets/fx/custom/ult-xs02-hit-6.png",
+        "assets/fx/custom/ult-xs02-hit-7.png",
+        "assets/fx/custom/ult-xs02-hit-8.png",
+        "assets/fx/custom/ult-xs02-recover.png",
+        "assets/fx/custom/ult-xs02-travel.png"
+      ],
+      "peakFrames": [
+        26,
+        28,
+        30,
+        32,
+        34,
+        36,
+        38,
+        40
+      ],
+      "actionTrack": {
+        "source": "card-fx.json#xs047-skill-2/action",
+        "direction": "杖尖挑开八瓣灯罩，逐束折向战报指定席位",
+        "releaseMs": 247,
+        "hitTimes": [
+          682,
+          842,
+          1002,
+          1162,
+          1342,
+          1522,
+          1702,
+          1932
+        ],
+        "durationMs": 2537,
+        "materialFile": "assets/fx/custom/xs02-materials.webp",
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 247
+          },
+          {
+            "id": "hit-01",
+            "at": 682
+          },
+          {
+            "id": "hit-02",
+            "at": 842
+          },
+          {
+            "id": "hit-03",
+            "at": 1002
+          },
+          {
+            "id": "hit-04",
+            "at": 1162
+          },
+          {
+            "id": "hit-05",
+            "at": 1342
+          },
+          {
+            "id": "hit-06",
+            "at": 1522
+          },
+          {
+            "id": "hit-07",
+            "at": 1702
+          },
+          {
+            "id": "hit-08",
+            "at": 1932
+          },
+          {
+            "id": "recover-start",
+            "at": 2022
+          },
+          {
+            "id": "recover-end",
+            "at": 2537
+          }
+        ]
+      }
+    },
+    "normal": {
+      "skillKey": "normal",
+      "skillName": "乐斜明·普攻",
+      "visualDirection": "侧腕弹出一根金灯针，斜穿后碎成鳞粉",
+      "hitTimes": [
+        430
+      ],
+      "releaseMs": 160,
+      "baseDuration": 782,
+      "actionTrack": {
+        "source": "card-fx.json#normal/action",
+        "direction": "侧腕弹出一根金灯针，斜穿后碎成鳞粉",
+        "releaseMs": 160,
+        "hitTimes": [
+          430
+        ],
+        "durationMs": 782,
+        "materialFile": "assets/fx/custom/xs02-materials.webp",
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 160
+          },
+          {
+            "id": "hit-01",
+            "at": 430
+          },
+          {
+            "id": "recover-start",
+            "at": 520
+          },
+          {
+            "id": "recover-end",
+            "at": 782
+          }
+        ]
+      }
     }
   },
   "assets": [
-    "assets/fx/custom/cast-seal.png",
-    "assets/fx/custom/skill-impact.png",
-    "assets/fx/custom/ult-impact.png"
+    "assets/fx/custom/skill-xs02-cast.png",
+    "assets/fx/custom/skill-xs02-impact.png",
+    "assets/fx/custom/skill-xs02-hit-1.png",
+    "assets/fx/custom/skill-xs02-hit-2.png",
+    "assets/fx/custom/skill-xs02-hit-3.png",
+    "assets/fx/custom/skill-xs02-recover.png",
+    "assets/fx/custom/skill-xs02-travel.png",
+    "assets/fx/custom/ult-xs02-cast.png",
+    "assets/fx/custom/ult-xs02-impact.png",
+    "assets/fx/custom/ult-xs02-hit-1.png",
+    "assets/fx/custom/ult-xs02-hit-2.png",
+    "assets/fx/custom/ult-xs02-hit-3.png",
+    "assets/fx/custom/ult-xs02-hit-4.png",
+    "assets/fx/custom/ult-xs02-hit-5.png",
+    "assets/fx/custom/ult-xs02-hit-6.png",
+    "assets/fx/custom/ult-xs02-hit-7.png",
+    "assets/fx/custom/ult-xs02-hit-8.png",
+    "assets/fx/custom/ult-xs02-recover.png",
+    "assets/fx/custom/ult-xs02-travel.png",
+    "assets/fx/custom/xs02-plate.png",
+    "assets/fx/custom/xs02-materials.webp",
+    "assets/battle/windup.webp",
+    "assets/battle/strike.webp",
+    "assets/battle/follow.webp"
   ],
-  "status": "in_progress"
+  "status": "review",
+  "reconstructionBatch": "xs-fx-batch02",
+  "forbidden": [
+    "人物及身体",
+    "敌人",
+    "战场",
+    "黑白底",
+    "文字和水印",
+    "边框和网格",
+    "遮挡信息条",
+    "伪造命中或永久状态"
+  ],
+  "sampleFps": 60,
+  "activePresentation": "action",
+  "fallbackPresentation": "sheet (skill / ultimate only)"
 }

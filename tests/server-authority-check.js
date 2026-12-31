@@ -298,12 +298,57 @@ test("an empty receipt after an internal error retries the same intent once", as
   assert.ok(h.d.querySelector('[onclick="retryGameAction()"]'));
 });
 
-test("a confirmed battle rollback leaves the next operation available", async t => {
-  const h=harness(t); await until(()=>h.game.Store.ready());
-  h.respond(()=>fail(503,"GACHA_BATTLE_BUSY"));
-  assert.equal(await h.game.Store.mutate("tower_fight",{}),null);
-  assert.equal(h.game.Store.pendingAction,null); assert.equal(h.count(ep.receipt),0);
-  h.respond(null); assert.ok(await h.game.Store.mutate("multi",{enabled:true}));
+for (const [status, code] of [[409, "GACHA_BATTLE_INPUT"], [503, "GACHA_BATTLE_BUSY"], [503, "GACHA_BATTLE_UNAVAILABLE"]]) {
+  test(`confirmed rollback ${code} releases the pending action without replaying the battle`, async t => {
+    const h = harness(t); await until(() => h.game.Store.ready());
+    const revision = h.game.Store.revision;
+    h.respond((call, normal) => call.path === ep.action ? fail(status, code) : normal(call));
+    assert.equal(await h.game.Store.mutate("tower_fight", {count:1, choice:"1", item_id:"edge:blade"}), null);
+    assert.equal(h.game.Store.pendingAction, null);
+    assert.equal(h.count(ep.receipt), 0);
+    assert.equal(h.count(ep.action), 1);
+    assert.equal(h.game.Store.revision, revision);
+    h.respond(null);
+    assert.ok(await h.game.Store.mutate("multi", {enabled:true}));
+  });
+}
+
+test("an interrupted tower response recovers the original receipt, without another challenge", async t => {
+  const h = harness(t); await until(() => h.game.Store.ready());
+  let posted;
+  h.respond((call, normal, db) => {
+    if (call.path === ep.action) {
+      posted = call.body;
+      db.state.tower = {cleared:1, failed:false, last_battle_id:posted.request_id};
+      db.revision++;
+      throw new TypeError("RESPONSE_LOST_AFTER_COMMIT");
+    }
+    if (call.path === ep.receipt) {
+      assert.deepEqual(call.body, posted);
+      return ok({save:copy(db.state), revision:db.revision, activity_battle:{report:{win:true}}});
+    }
+    return normal(call);
+  });
+  const result = await h.game.Store.mutate("tower_fight", {count:1, choice:"1", item_id:"edge:blade"});
+  assert.equal(result.activity_battle.report.win, true);
+  assert.equal(h.game.save.tower.last_battle_id, posted.request_id);
+  assert.equal(h.count(ep.action), 1);
+  assert.equal(h.count(ep.receipt), 1);
+  assert.equal(h.game.Store.pendingAction, null);
+});
+
+test("an unknown 503 and empty receipt keep the original tower intent pending", async t => {
+  const h = harness(t); await until(() => h.game.Store.ready());
+  h.respond((call, normal) => call.path === ep.action ? fail(503, "UPSTREAM_UNAVAILABLE") : normal(call));
+  assert.equal(await h.game.Store.mutate("tower_fight", {count:1, choice:"1", item_id:"edge:blade"}), null);
+  const posted = h.calls.find(call => call.path === ep.action).body;
+  assert.deepEqual(h.calls.find(call => call.path === ep.receipt).body, posted);
+  assert.equal(await h.game.Store.mutate("multi", {enabled:true}), null);
+  assert.equal(h.count(ep.action), 1);
+  h.respond(null);
+  assert.ok(await h.game.Store.retryPendingAction());
+  assert.deepEqual(h.calls.filter(call => call.path === ep.action).at(-1).body, posted);
+  assert.equal(h.game.Store.pendingAction, null);
 });
 
 test("explicit retry of an uncertain toggle preserves the original value and UUID", async t => {
@@ -366,6 +411,9 @@ test("opening stage formation never requests a battle or spends stamina before c
 test("start and finish do not upload local squad, stars or combat results", async t => {
   const h = harness(t); await until(() => h.game.Store.ready());
   h.game.save.squad = ["c04"]; h.game.save.stars.s1 = 999;
+  assert.equal(await h.game.Store.startRun("s1"), null, "unowned member blocked locally");
+  assert.equal(h.count(ep.start), 0);
+  h.game.save.squad = ["c01"]; // Valid local change must still never be uploaded.
   const run = await h.game.Store.startRun("s1");
   assert.ok(run);
   assertIntentOnly(h.calls.find(call => call.path === ep.start), ["stage", "request_id"]);
@@ -531,7 +579,7 @@ test("a naturally played report waits visibly for the server minimum and settles
     h.game.setSleep(async ms => {
       const text = h.d.getElementById("bh-status")?.textContent || "";
       status.push({ text, control: h.d.getElementById("btn-flee").textContent });
-      if ((offset > 0 || cached) && text.includes("战报已结束") && !recovered) {
+      if ((offset > 0 || cached) && text.includes("战斗已结束") && !recovered) {
         recovered = true;
         const original = h.game.battle;
         if (cached) {
@@ -575,7 +623,7 @@ test("a naturally played report waits visibly for the server minimum and settles
     assert.equal(h.count(ep.finish), 1);
     assert.equal(h.game.battle.settled, true);
     assert.equal(h.game.running, false);
-    assert.ok(status.some(({ text, control }) => text.includes("战报已结束") && text.includes("秒") && control === "重新同步"), "The minimum-duration wait has an explicit live countdown and recovery control");
+    assert.ok(status.some(({ text, control }) => text.includes("战斗已结束") && text.includes("秒") && control === "重新同步"), "The minimum-duration wait has an explicit live countdown and recovery control");
     assert.equal(h.d.getElementById("bh-status").textContent, "已结算");
     assert.equal(h.d.getElementById("btn-flee").textContent, "返回副本");
     assert.ok(h.d.getElementById("modal-box").textContent.includes("战斗胜利"));
@@ -594,7 +642,7 @@ test("an exact-duration report settles after its last event without an artificia
   const clock = { server: base, wall: base, mono: 100 };
   const h = harness(t, { clock }); await until(() => h.game.Store.ready());
   const log = h.d.getElementById("battle-log");
-  h.d.getElementById("battle-scene").append(log);
+  assert.equal(log, null);
   const statuses = [];
   let readyAt = 0, settledAt = 0;
   h.game.setSleep(async ms => {
@@ -626,11 +674,10 @@ test("an exact-duration report settles after its last event without an artificia
   assert.equal(h.game.battle.settled, true);
   assert.equal(settledAt - base, 1050, "Subsecond HTTP Date precision must not add a hidden delay");
   assert.equal(h.count(ep.finish), 1);
-  assert.equal(statuses.some(text => text.includes("战报已结束")), false);
-  assert.equal(log.parentElement.id, "page-battle", "A cached in-scene report moves to the independent report panel");
-  assert.equal(log.previousElementSibling.id, "battle-scene");
-  assert.ok(log.querySelectorAll(".bl-lines p").length >= 3, "The report retains separate battle history lines");
-  assert.equal(log.querySelector(".bl-lines").getAttribute("tabindex"), "0");
+  assert.equal(statuses.some(text => text.includes("战斗已结束")), false);
+  assert.equal(h.d.getElementById("battle-log-toggle"),null);
+  assert.ok(h.d.querySelector('[onclick*="replaySettledBattle"]'));
+
   await h.game.battleEnd(h.game.battle);
   assert.equal(h.count(ep.finish), 1, "A completed report must not settle twice");
   assert.deepEqual(h.errors, []);
@@ -659,7 +706,7 @@ test("a playback exception exposes recovery controls instead of trapping the bat
     assert.ok(!h.d.getElementById("modal-mask").classList.contains("hidden"));
     assert.ok(h.d.querySelector('[onclick*="battleEnd(BAT)"]'));
     assert.ok(h.d.querySelector('[onclick*="recoverBattle()"]'));
-    assert.equal(h.d.getElementById("btn-flee").textContent, "同步战报");
+    assert.equal(h.d.getElementById("btn-flee").textContent, "同步战斗");
   });
 });
 
@@ -940,4 +987,84 @@ test("a confirmed token exchange updates wallet and tokens only from the accepte
   assert.equal(h.game.save.token,before+1);
   assert.equal(h.game.account.quota,wallet-500000);assert.equal(h.game.Store.profile.quota,wallet-500000);
   assertPrivateStorage(h);
+});
+
+test("blocked equipment actions never reach transport or leave a pending action", async t => {
+  const h=harness(t); await until(()=>h.game.Store.ready());
+  const {Store,save}=h.game, id="c01";
+  for(const key of ["cultivation","artifact_grades","equipment"]) {
+    Store.profile[key]=JSON.parse(fs.readFileSync(path.join(root,"backend/model/catalogs/gacha_"+key+".json"),"utf8"));
+  }
+  Store.profile.feature_levels={weaponAwake:60,rune:70};
+  save.captain={level:59};
+  Object.assign(save.girls[id],{weapon_level:30,weapon_rune:"ward"});
+  Object.assign(save.mats,{weapon_core:1000,awakening_alloy:200,awakening_prism:200,forge_ore:200,rune_matrix:10,rune_ink:1});
+  const use=(action,fields={})=>Store.mutate(action,{girl_id:id,...fields});
+  await use("weapon_awaken");
+  save.captain.level=69;
+  await use("weapon_engrave",{choice:"edge"});
+  await use("rune_feed",{count:1});
+  save.captain.level=70;
+  await use("weapon_engrave",{choice:"ward"});
+  await use("rune_craft",{choice:"edge"});
+  await use("rune_rank");
+  save.girls[id].rune_level=150;
+  await use("rune_feed",{count:1});
+  save.mats.weapon_core=0;
+  await use("weapon_awaken");
+  assert.equal(h.count(ep.action),0);
+  assert.equal(Store.pendingAction,null);
+  save.mats.weapon_core=1000;
+  save.captain.level=60;
+  await use("weapon_awaken");
+  assert.equal(h.count(ep.action),1);
+  h.game.save.captain={level:70};
+  Object.assign(h.game.save.girls[id],{weapon_level:30});
+  Object.assign(h.game.save.mats,{forge_ore:200,rune_matrix:10});
+  await use("weapon_engrave",{choice:"edge"});
+  assert.equal(h.count(ep.action),2);
+});
+
+test("invalid stage, stale attempts, rest, stamina and invalid teams cannot post or block a later valid run",async t=>{
+  const h=harness(t); await until(()=>h.game.Store.ready());
+  const {Store,save}=h.game;
+  const blocked=async id=>{
+    assert.equal(await Store.startRun(id),null);
+    assert.equal(h.count(ep.start),0,id);
+    assert.equal(Store.pendingStart,null);
+  };
+  await blocked("unknown-stage");
+  save.stamina=0; await blocked("s1"); save.stamina=120;
+  save.activity={rest_until:Store.serverNow()+60000};await blocked("s1");delete save.activity;
+  Store.profile.voyage={stages:{s1:{id:"s1",cost:6,daily_limit:1}}};
+  save.daily.voyage_attempts={s1:1}; await blocked("s1"); save.daily.voyage_attempts.s1=0;
+  for(const ids of [[],["c01","c01"],["c01","missing"]]) {
+    save.mode_squads={voyage:ids}; await blocked("s1");
+  }
+  save.mode_squads={voyage:["c01"]};
+  save.girls.c01.level=0;
+  await blocked("s1");
+  save.girls.c01.training={grade:1};save.girls.c01.peak_level=10;
+  Store.profile.training={grades:[{level:1},{level:10}]};
+  const [run,duplicate]=await Promise.all([Store.startRun("s1"),Store.startRun("s1")]);
+  assert.ok(run,Store.lastError);assert.equal(duplicate,null);
+  assert.equal(h.count(ep.start),1);
+  assert.equal(await Store.startRun("s1"),null);
+  assert.equal(h.count(ep.start),1);
+});
+
+test("tower rejects stale or invalid lineups before POST but honors an issued six-card snapshot",async t=>{
+  const h=harness(t);await until(()=>h.game.Store.ready());
+  const {Store,save}=h.game, fight=fields=>Store.mutate('tower_fight',{choice:'1',count:1,item_id:'edge:blade',...fields});
+  save.tower={round:1,cleared:0};
+  const ids=['c01','c02','c03','c04','c05','c06'];
+  await fight({squad:ids});
+  await fight({squad:save.squad});
+  await fight({squad:Array(6).fill('c01')});
+  save.tower.locked={squad:ids};
+  await fight({count:2});await fight({choice:'2'});
+  assert.equal(h.count(ep.action),0);
+  assert.equal(Store.pendingAction,null);
+  await fight({});
+  assert.equal(h.count(ep.action),1);
 });

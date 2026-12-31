@@ -759,7 +759,7 @@ func GetGachaGuildWarReplayIfModified(userID int, edition string, round, slot, w
 		if next != nil {
 			nextWave, nextPair = next.Wave, next.Pair
 		}
-		etag = fmt.Sprintf(`"gw-replay-%s-%d-%d-%d-%d-%s-%d-%d"`, edition, round, slot, wave, pair, matchStatus, nextWave, nextPair)
+		etag = fmt.Sprintf(`"gw-replay-v4-%s-%d-%d-%d-%d-%s-%d-%d"`, edition, round, slot, wave, pair, matchStatus, nextWave, nextPair)
 		if ifNoneMatch != "" && gachaETagMatches(ifNoneMatch, etag) {
 			var exists struct{ Wave int }
 			if err := tx.Model(&GachaGuildWarBout{}).Select("wave").Where("edition = ? AND round = ? AND slot = ? AND wave = ? AND pair = ?", edition, round, slot, wave, pair).Take(&exists).Error; err != nil {

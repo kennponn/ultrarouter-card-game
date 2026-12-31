@@ -95,5 +95,166 @@
         "y": 0.72
       }
     }
-  ]
+  ],
+  "batch08": {
+    "mode": "fxReview=08&legacy08=1",
+    "script": "fx/batch08-action.js",
+    "art": {
+      "cells": [
+        [
+          6,
+          6,
+          372,
+          162
+        ],
+        [
+          390,
+          6,
+          372,
+          261
+        ],
+        [
+          774,
+          6,
+          372,
+          340
+        ],
+        [
+          6,
+          390,
+          372,
+          332
+        ],
+        [
+          390,
+          390,
+          372,
+          358
+        ],
+        [
+          774,
+          390,
+          372,
+          284
+        ],
+        [
+          6,
+          774,
+          372,
+          263
+        ]
+      ],
+      "tip": [
+        0.987903,
+        0.57716
+      ],
+      "materialFile": "assets/fx/custom/xs08-atlas.webp",
+      "poses": {
+        "windup": {
+          "file": "assets/fx/custom/xs08-windup.webp",
+          "width": 0.611,
+          "height": 1.04,
+          "left": -0.253686,
+          "tip": [
+            0.310886,
+            -0.393714
+          ],
+          "grip": [
+            0.260886,
+            -0.373714
+          ]
+        },
+        "strike": {
+          "file": "assets/fx/custom/xs08-strike.webp",
+          "width": 0.690857,
+          "height": 1.025143,
+          "left": -0.279909,
+          "tip": [
+            0.305091,
+            -0.345429
+          ],
+          "grip": [
+            0.255091,
+            -0.325429
+          ]
+        },
+        "follow": {
+          "file": "assets/fx/custom/xs08-follow.webp",
+          "width": 0.625857,
+          "height": 1.038143,
+          "left": -0.369423,
+          "tip": [
+            0.193291,
+            -0.341714
+          ],
+          "grip": [
+            0.143291,
+            -0.321714
+          ]
+        }
+      }
+    },
+    "actions": [
+      {
+        "key": "normal",
+        "skillName": "范筠关·普攻",
+        "route": "nib",
+        "style": "inkEcho",
+        "direction": "短拨弦，墨锋平射。",
+        "releaseMs": 155,
+        "hitTimes": [
+          417
+        ],
+        "optionalFollow": false,
+        "baseDuration": 769,
+        "materialFile": "assets/fx/custom/xs08-atlas.webp",
+        "target": "enemy",
+        "rule": "one p100",
+        "label": "常规单体"
+      },
+      {
+        "key": "skill",
+        "skillName": "墨线禁言",
+        "route": "scribe",
+        "style": "inkEcho",
+        "direction": "瞄准对角，银线入墨。",
+        "releaseMs": 283,
+        "hitTimes": [
+          657
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1104,
+        "materialFile": "assets/fx/custom/xs08-atlas.webp",
+        "target": "enemy",
+        "rule": "diag p270 drain20 ink",
+        "label": "固定对角"
+      },
+      {
+        "key": "xs134-skill-2",
+        "skillName": "迟一拍的回响",
+        "route": "palinode",
+        "style": "inkEcho",
+        "direction": "首箭贯过对角。只有墨印引爆时银锋才反向折回。",
+        "releaseMs": 390,
+        "hitTimes": [
+          828,
+          1095
+        ],
+        "optionalFollow": true,
+        "baseDuration": 1628,
+        "materialFile": "assets/fx/custom/xs08-atlas.webp",
+        "target": "enemy",
+        "rule": "diag p380 eraseInk",
+        "label": "固定对角"
+      }
+    ]
+  },
+  "zenith08": {
+    "mode": "fxReview=08",
+    "config": "zenith08.json",
+    "art": "zenith-art.json",
+    "script": "fx/zenith08.js",
+    "prompts": "prompts.md",
+    "qa": "qa.md"
+  }
 }

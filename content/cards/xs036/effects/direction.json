@@ -23,12 +23,70 @@
       "skillText": "各造成 140% 物攻 并添加 1 层寒意；对已有寒意者 60% 概率沉默 1 回合。 【沧雷重构】寒弓冰矢整列叠寒挂潮湿，快速触发冻结并为雷系队友打开「沧雷超导」窗口。",
       "mood": "fury",
       "branchTag": "skill-fury",
-      "visualDirection": "寒弓连发晶蓝冰矢贯穿敌列，叠加寒意潮湿冻结前排",
-      "durationMs": 2440,
+      "visualDirection": "松弦后三矢分束，箭尖沿切线穿出",
+      "durationMs": 1410,
       "hitTimes": [
-        1220
+        600
       ],
-      "scope": "targets"
+      "scope": "targets",
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 260
+        },
+        {
+          "id": "hit-01",
+          "at": 600
+        },
+        {
+          "id": "recover-end",
+          "at": 1410
+        }
+      ],
+      "baseDuration": 1410,
+      "mechanicResult": "各造成 140% 物攻 并添加 1 层寒意；对已有寒意者 60% 概率沉默 1 回合。 【沧雷重构】寒弓冰矢整列叠寒挂潮湿，快速触发冻结并为雷系队友打开「沧雷超导」窗口。",
+      "visualMaterial": "arrows",
+      "palette": {
+        "primary": "#7FD8FF",
+        "accent": "#F0FBFF",
+        "highlight": "#F0FBFF"
+      },
+      "forbidden": [
+        "character",
+        "enemy",
+        "battlefield",
+        "floor scene",
+        "text",
+        "numbers",
+        "logo",
+        "watermark",
+        "opaque background",
+        "border",
+        "grid lines"
+      ],
+      "sourceFrames": [
+        "assets/fx/custom/recon02-subject.png",
+        "assets/fx/custom/recon03-detail.png",
+        "assets/fx/custom/recon04-materials.webp",
+        "assets/fx/custom/recon04-ready.webp",
+        "assets/fx/custom/recon04-strike.webp"
+      ],
+      "choreography": {
+        "revision": 3,
+        "kind": "arrows",
+        "design": "松弦后三矢分束，箭尖沿切线穿出",
+        "support": false,
+        "detailFile": "assets/fx/custom/recon03-detail.png",
+        "materialFile": "assets/fx/custom/recon04-materials.webp",
+        "poses": {
+          "ready": "assets/fx/custom/recon04-ready.webp",
+          "strike": "assets/fx/custom/recon04-strike.webp"
+        }
+      }
     },
     "ultimate": {
       "skillKey": "xs036-skill-2",
@@ -36,18 +94,195 @@
       "skillText": "造成 140% 特攻 并各加 1 层寒意；最低怒气目标额外沉默 1 回合。 【沧雷重构】玻璃霜息笼罩全体高频冻结，与感电共振引发「沧雷超导」碎盾抽怒。",
       "mood": "rage",
       "branchTag": "xs036-skill-2-rage",
-      "visualDirection": "琉璃霜息席卷敌方全体高频冻结，与感电共振爆开超导冰雷碎镜",
-      "durationMs": 3520,
+      "visualDirection": "脚下起晶脊，齐射按原切线减速穿胸，飞霜碎晶分层剥落",
+      "durationMs": 1860,
       "hitTimes": [
-        1800
+        900
       ],
-      "scope": "shared"
+      "scope": "shared",
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 300
+        },
+        {
+          "id": "hit-01",
+          "at": 900
+        },
+        {
+          "id": "recover-end",
+          "at": 1860
+        }
+      ],
+      "baseDuration": 1860,
+      "mechanicResult": "造成 140% 特攻 并各加 1 层寒意；最低怒气目标额外沉默 1 回合。 【沧雷重构】玻璃霜息笼罩全体高频冻结，与感电共振引发「沧雷超导」碎盾抽怒。",
+      "visualMaterial": "arrows",
+      "palette": {
+        "primary": "#7FD8FF",
+        "accent": "#F0FBFF",
+        "highlight": "#F0FBFF"
+      },
+      "forbidden": [
+        "character",
+        "enemy",
+        "battlefield",
+        "floor scene",
+        "text",
+        "numbers",
+        "logo",
+        "watermark",
+        "opaque background",
+        "border",
+        "grid lines"
+      ],
+      "sourceFrames": [
+        "assets/fx/custom/recon02-subject.png",
+        "assets/fx/custom/recon02-ultimate.png",
+        "assets/fx/custom/recon03-detail.png",
+        "assets/fx/custom/recon04-materials.webp",
+        "assets/fx/custom/recon04-ready.webp",
+        "assets/fx/custom/recon04-strike.webp"
+      ],
+      "choreography": {
+        "revision": 3,
+        "kind": "arrows",
+        "design": "脚下起晶脊，齐射按原切线减速穿胸，飞霜碎晶分层剥落",
+        "support": false,
+        "detailFile": "assets/fx/custom/recon03-detail.png",
+        "materialFile": "assets/fx/custom/recon04-materials.webp",
+        "poses": {
+          "ready": "assets/fx/custom/recon04-ready.webp",
+          "strike": "assets/fx/custom/recon04-strike.webp"
+        }
+      }
     }
   },
   "assets": [
     "assets/fx/custom/cast-seal.png",
     "assets/fx/custom/skill-impact.png",
-    "assets/fx/custom/ult-impact.png"
+    "assets/fx/custom/skill-recon01-cast.png",
+    "assets/fx/custom/skill-recon01-impact.png",
+    "assets/fx/custom/skill-recon01.gif",
+    "assets/fx/custom/ult-impact.png",
+    "assets/fx/custom/ult-recon01-cast.png",
+    "assets/fx/custom/ult-recon01-impact.png",
+    "assets/fx/custom/xs036-skill-2-recon01.gif",
+    "assets/fx/sequence-v2/skill-recon01.png",
+    "assets/fx/sequence-v2/xs036-skill-2-recon01.png",
+    "assets/fx/custom/recon02-subject.png",
+    "assets/fx/custom/recon03-detail.png",
+    "assets/fx/custom/recon02-ultimate.png",
+    "assets/fx/custom/recon04-materials.webp",
+    "assets/fx/custom/recon04-ready.webp",
+    "assets/fx/custom/recon04-strike.webp"
   ],
-  "status": "in_progress"
+  "status": "review",
+  "reconstructionBatch": "xs-fx-batch01-recon02",
+  "selectionGroup": "重点演出",
+  "selectionReason": "复核冰矢分束与六人阵冰棱的遮挡和亮度。",
+  "batchStatus": "review",
+  "prohibitedElements": [
+    "character",
+    "enemy",
+    "battlefield",
+    "floor scene",
+    "text",
+    "numbers",
+    "logo",
+    "watermark",
+    "opaque background",
+    "border",
+    "grid lines"
+  ],
+  "visualSpec": {
+    "material": "translucent faceted ice and frost bloom",
+    "primary": "#7FD8FF",
+    "accent": "#F0FBFF",
+    "highlight": "#F0FBFF",
+    "environmentTheme": "frost mirror field",
+    "transparentMargin": "minimum 10% on all sides",
+    "centerClearance": "keep caster and combat UI readable"
+  },
+  "reuseNote": "沿用第二版主材质、兼容标识和初版回放。第三版增加独立透明部件，按实际目标分别绘制角色前后景。",
+  "mechanicBreakdown": {
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "寒弓刃",
+      "targetType": "敌方一列",
+      "result": "各造成 140% 物攻 并添加 1 层寒意；对已有寒意者 60% 概率沉默 1 回合。 【沧雷重构】寒弓冰矢整列叠寒挂潮湿，快速触发冻结并为雷系队友打开「沧雷超导」窗口。",
+      "hitEvents": [
+        {
+          "id": "hit-01",
+          "at": 600,
+          "visualPeak": "松弦后三矢分束，箭尖沿切线穿出"
+        }
+      ],
+      "statusResult": "寒意及沉默不由箭的数量决定。",
+      "hitMode": "perTarget"
+    },
+    "ultimate": {
+      "skillKey": "xs036-skill-2",
+      "skillName": "玻璃走息",
+      "targetType": "敌方全体",
+      "result": "造成 140% 特攻 并各加 1 层寒意；最低怒气目标额外沉默 1 回合。 【沧雷重构】玻璃霜息笼罩全体高频冻结，与感电共振引发「沧雷超导」碎盾抽怒。",
+      "hitEvents": [
+        {
+          "id": "hit-01",
+          "at": 900,
+          "visualPeak": "脚下起晶脊，齐射按原切线减速穿胸，飞霜碎晶分层剥落"
+        }
+      ],
+      "statusResult": "各目标独立受击，寒意与沉默读取战报。",
+      "hitMode": "perTarget"
+    }
+  },
+  "runtimeLayer": "both",
+  "visualRevision": 3,
+  "visualDesign": "松弦后三矢分束，箭尖沿切线穿出。脚下起晶脊，齐射按原切线减速穿胸，飞霜碎晶分层剥落。",
+  "forbiddenMainComposition": [
+    "统一圆环主体",
+    "圆环整体飞到目标",
+    "同一图案换色替代动作",
+    "修改战斗数值"
+  ],
+  "recon05": {
+    "motions": [
+      {
+        "skillKey": "normal",
+        "variant": "default",
+        "releaseMs": 240,
+        "hitTimes": [
+          560
+        ],
+        "baseDuration": 1080,
+        "direction": "松弦，单支冰箭穿过目标"
+      },
+      {
+        "skillKey": "skill",
+        "variant": "default",
+        "releaseMs": 260,
+        "hitTimes": [
+          600
+        ],
+        "baseDuration": 1410,
+        "direction": "松弦后三矢分束，箭尖沿切线穿出"
+      },
+      {
+        "skillKey": "xs036-skill-2",
+        "variant": "default",
+        "releaseMs": 300,
+        "hitTimes": [
+          900
+        ],
+        "baseDuration": 1860,
+        "direction": "脚下起晶脊，齐射按原切线减速穿胸，飞霜碎晶分层剥落"
+      }
+    ],
+    "resources": "复用本卡第二版主体、第三版细节与第四版材质及双姿态。",
+    "timing": "按实际 UID 和段次接触，拦截不画实击。收势并入回位，不改变战斗结算。"
+  }
 }

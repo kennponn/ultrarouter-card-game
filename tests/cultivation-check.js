@@ -99,7 +99,7 @@ test('slot management keeps inventory operations outside cultivation and preserv
 test('carry fusion excludes trained stock and sends exact material counts without optimistic grants', async context => {
   const {state,view,document}=workshop(context),w=document.defaultView,calls=[];
   state.gold=1600;state.carry_inventory={keepsake_lens:3};state.carry_stored_xp={keepsake_lens:{40:1}};
-  w.confirm=()=>true;view.Store.mutate=async(action,fields)=>{calls.push([action,plain(fields)]);return null;};
+  w.workshopConfirm=()=>true;view.Store.mutate=async(action,fields)=>{calls.push([action,plain(fields)]);return null;};
   view.openWorkshop('c01','carry');
   const input=document.querySelector('[data-carry-fusion="keepsake_lens"]');
   input.value='3';w.updateCarryFusionQuote();await w.fuseCarryObjects();assert.equal(calls.length,0);
@@ -654,7 +654,8 @@ test("role awakening previews stay locked below 12 stars and legacy talents gran
   const tab = () => document.querySelector('[data-workshop-tab="talent"]');
   assert.equal(tab().textContent, "角色觉醒");
   assert.equal(tab().classList.contains("has-dot"), false);
-  assert.match(document.querySelector(".ra-origin").textContent, /火焰乱舞/);
+  const origin = JSON.parse(read("content/cards/c01/card.json")).skills.skill.name;
+  assert.ok(document.querySelector(".ra-origin").textContent.includes(`源自「${origin}」`));
   assert.match(document.querySelector(".ra-layer").textContent, /12\s*星/);
   assert.equal(document.querySelectorAll("[data-role-node]:disabled").length, 3);
   view.previewRoleAwakening("c01", "ember", 4);

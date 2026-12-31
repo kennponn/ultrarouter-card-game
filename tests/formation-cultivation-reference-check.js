@@ -100,7 +100,7 @@ test('squad filters keep the selected slot and synchronize the roster, popup and
   assert.deepEqual(calls,[]);
 });
 
-test('reference squad filters combine; automatic lineup excludes other presets and waits for the server', async t=>{
+test('reference squad filters combine; automatic lineup can reuse members of other presets and waits for the server', async t=>{
   const {a,d,calls,pending,ids}=fixture(t),before=plain(a.save);
   a.renderSquad();
   a.setSquadFilter('query',a.GIRLS[0].name);
@@ -112,8 +112,8 @@ test('reference squad filters combine; automatic lineup excludes other presets a
   assert.equal(calls.length,1);assert.equal(calls[0][0],'squad');
   const selected=calls[0][1].squad;
   assert.equal(selected.length,6);assert.equal(new Set(selected).size,6);
-  assert.ok(!selected.includes(ids[9]));
-  assert.deepEqual(selected,[ids[0],ids[1],ids[8],ids[7],ids[6],ids[5]]);
+  assert.ok(selected.includes(ids[9]));
+  assert.deepEqual(selected,[ids[0],ids[1],ids[9],ids[8],ids[7],ids[6]]);
   assert.deepEqual(plain(a.save),before);
   assert.equal(d.querySelector('.team-quick-btns button').disabled,true);
   pending.shift()(null);await promise;
@@ -150,7 +150,7 @@ test('the cultivation page keeps the selected panel while switching, refreshing 
   d.querySelector(`#owned-list [data-id="${ids[2]}"]`).click();
   assert.deepEqual(calls[0],['squad',{squad:[ids[0],ids[1],ids[2]]}]);
   pending.shift()(null);await new Promise(resolve=>setImmediate(resolve));
-  assert.equal(d.querySelector('.in-other-team .quick-toggle').disabled,true);
+  assert.equal(d.querySelector(`#owned-list [data-id="${ids[9]}"] .quick-toggle`).disabled,false);
   w.nav('page-cultivation');
   assert.ok(d.querySelector('#page-cultivation.active .hero-workshop'));
   const portraits=[...d.querySelectorAll('[data-workshop-hero]')];
@@ -176,14 +176,17 @@ test('the cultivation page keeps the selected panel while switching, refreshing 
   assert.equal(d.querySelector('#page-cultivation .hero-workshop'),null);
 });
 
-test('cultivation keeps the six confirmed stats across all 17 tabs and refreshes changed heroes and balances', t=>{
+test('cultivation keeps the six confirmed stats across all 16 tabs and refreshes changed heroes and balances', t=>{
   const {a,d,w,calls,ids}=fixture(t);
   const stats={hp:35612,atk:2038,def:1525,spAtk:1398,spDef:1768,spd:217};
   Object.assign(a.save.card_power[ids[1]].stats,stats);
   const before=plain(a.save);
   w.nav('page-cultivation');
   const stage=d.querySelector('.cp-stage'), tabs=[...d.querySelectorAll('.ws-rail [data-workshop-tab]')].map(b=>b.dataset.workshopTab);
-  assert.equal(new Set(tabs).size,17);
+  assert.deepEqual([...new Set(tabs)].sort(),[
+    'archive','bonds','carry','chips','curios','effort','gems','individual','overview','potential',
+    'sigil','skills','talent','training','upgrade','weapon'
+  ]);
   assert.equal(d.querySelectorAll('.cp-groups button').length,4);
   for (const tab of tabs) {
     w.selectWorkshopTab(tab);
@@ -364,4 +367,71 @@ test('ranked teams keep the original portraits; guild pages continue beyond 50',
   assert.ok(d.querySelector('[data-rank-action="more"]'));
   await a.fleetRankMore();assert.equal(d.querySelectorAll('[data-rank-row]').length,52);
   assert.match(reads[1],/after=50/);assert.equal(d.querySelector('[data-rank-action="more"]'),null);
+});
+
+test('gallery preserves physical gem choices and confirms salvage before spending inventory',async t=>{
+  const {a,d,w,ids,calls,pending}=fixture(t);
+  const id=ids[0], own=a.save.girls[id];
+  const equipped=a.gemKey(a.gemTemplate('amber','purple'));
+  const spare=a.gemKey(a.gemTemplate('jade','green'));
+  own.sockets=3;
+  own.gems=[equipped];
+  a.save.gem_inventory={[spare]:5};
+  Object.assign(a.save.mats,{gem_xp_1:20,gem_xp_2:8,gem_xp_3:5});
+  w.nav('page-cultivation');
+  a.openWorkshop(id,'gems');
+  w.openGemTraining('feed');
+  const before=plain(a.save);
+  assert.equal(d.querySelectorAll('.jewel-slots button:not(.gallery-button)').length,9);
+  assert.equal(d.querySelector('[data-stone=gem_xp_1]').dataset.number,'20');
+  assert.equal(d.querySelector('[data-stone=gem_xp_2]').dataset.number,'8');
+  assert.equal(d.querySelector('[data-stone=gem_xp_3]').dataset.number,'0');
+  assert.equal(d.querySelector('.stone-list [data-stone]:last-child').dataset.number,'0');
+  d.querySelector('[data-stone=gem_xp_2] [data-step="-1"]').click();
+  const feed=w.gemAction('feed');
+  assert.deepEqual(calls.at(-1),['gem2_feed',{girl_id:id,item_id:equipped,count:1,materials:{gem_xp_1:20,gem_xp_2:7}}]);
+  pending.shift()(null);await feed;
+  w.switchArtifactSubmodalMode('manage');
+  a.selectWorkshopItem(spare);
+  w.gallerySalvage(-2);
+  const cancel=w.gemAction('salvage');
+  assert.match(d.querySelector('.gallery-confirm p').textContent,/×3/);
+  d.querySelector('.gallery-confirm').close();
+  await cancel;
+  assert.equal(calls.length,1);
+  const submit=w.gemAction('salvage');
+  const dialog=d.querySelector('.gallery-confirm');
+  dialog.returnValue='apply';dialog.close();
+  await Promise.resolve();
+  assert.deepEqual(calls.at(-1),['gem2_salvage',{item_id:spare,count:3}]);
+  pending.shift()(null);await submit;
+  assert.deepEqual(plain(a.save),before);
+});
+
+test('book filter and protected roll are reversible and stale confirmations never submit',async t=>{
+  const {a,d,w,ids,calls}=fixture(t);
+  const id=ids[0], own=a.save.girls[id];
+  own.level=1;
+  const books=a.Store.profile.training.experience.materials;
+  for(const mat of books)a.save.mats[mat.id]=4;
+  w.nav('page-cultivation');
+  a.openWorkshop(id,'upgrade');
+  w.openUpgradePicker();
+  d.querySelector('[data-feed-all]').click();
+  d.querySelector('[data-book-grade]').click();
+  d.querySelectorAll('.gallery-options button')[1].click();
+  d.querySelector('[data-book-pick]').click();
+  assert.deepEqual([...d.querySelectorAll('[data-feed-material]')].map(input=>input.value),['4','4','0','0']);
+  d.querySelector('[data-feed-close]').click();
+  own.iv_values=[a.Store.profile.cultivation.individual.max_value,1,1,1,1,1];
+  a.openWorkshop(id,'individual');
+  w.workshopIVConfirm(a.currentWorkshop(),[a.Store.profile.cultivation.individual.stats[0]]);
+  assert.ok(d.querySelector('#iv-max-confirm.gallery-dialog [data-iv-protect]'));
+  d.querySelector('[data-iv-cancel]').click();
+  const stale=w.workshopConfirm('确认消耗？');
+  const dialog=d.querySelector('.gallery-confirm');
+  a.openWorkshop(id,'weapon');
+  dialog.returnValue='apply';dialog.close();
+  assert.equal(await stale,false);
+  assert.deepEqual(calls,[]);
 });

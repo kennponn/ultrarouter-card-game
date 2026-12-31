@@ -1009,6 +1009,46 @@ type gachaGuildMembership struct {
 // Read-only batch lookup. No row locks, including when called by ranked arena.
 // A membership pointer alone never proves membership: the owner's roster does.
 func gachaGuildMemberships(tx *gorm.DB, ids []int, now time.Time) (map[int]gachaGuildMembership, error) {
+	return loadGachaGuildMemberships(tx, ids, now, false)
+}
+
+// Ladder display may inspect fifty saves at once. Skip decoding unrelated
+// inventories and rosters, but always verify the guild owner and membership.
+// Combat still uses strict decoding of the complete save.
+func decodeGuildMembership(data GachaDocument, day string, displayOnly bool) (gachaGuildMembership, bool) {
+	var state struct {
+		Guild *struct {
+			Code     string `json:"code"`
+			LeaderID int    `json:"leader_id"`
+		} `json:"guild"`
+		Daily struct {
+			Date         string `json:"date"`
+			GuildWatered bool   `json:"guild_watered"`
+			GuildTreeBP  int    `json:"guild_tree_bp"`
+		} `json:"daily"`
+	}
+	if !displayOnly {
+		var full GachaGameState
+		if common.Unmarshal([]byte(data), &full) != nil || full.Guild == nil {
+			return gachaGuildMembership{}, false
+		}
+		member := gachaGuildMembership{Code: full.Guild.Code, LeaderID: full.Guild.LeaderID}
+		if full.Daily.Date == day && full.Daily.GuildWatered {
+			member.TreeBP = full.Daily.GuildTreeBP
+		}
+		return member, true
+	}
+	if common.Unmarshal([]byte(data), &state) != nil || state.Guild == nil {
+		return gachaGuildMembership{}, false
+	}
+	member := gachaGuildMembership{Code: state.Guild.Code, LeaderID: state.Guild.LeaderID}
+	if state.Daily.Date == day && state.Daily.GuildWatered {
+		member.TreeBP = state.Daily.GuildTreeBP
+	}
+	return member, true
+}
+
+func loadGachaGuildMemberships(tx *gorm.DB, ids []int, now time.Time, displayOnly bool) (map[int]gachaGuildMembership, error) {
 	verified := map[int]gachaGuildMembership{}
 	if len(ids) == 0 {
 		return verified, nil
@@ -1019,16 +1059,12 @@ func gachaGuildMemberships(tx *gorm.DB, ids []int, now time.Time) (map[int]gacha
 	}
 	members := map[int]gachaGuildMembership{}
 	leaders := []int{}
+	day := gachaDay(now)
 	for _, player := range players {
-		var state GachaGameState
-		if common.Unmarshal([]byte(player.State), &state) == nil && state.Guild != nil {
-			member := gachaGuildMembership{Code: state.Guild.Code, LeaderID: state.Guild.LeaderID}
-			if state.Daily.Date == gachaDay(now) && state.Daily.GuildWatered {
-				member.TreeBP = state.Daily.GuildTreeBP
-			}
+		if member, ok := decodeGuildMembership(player.State, day, displayOnly); ok {
 			members[player.UserID] = member
-			if !slices.Contains(leaders, state.Guild.LeaderID) {
-				leaders = append(leaders, state.Guild.LeaderID)
+			if !slices.Contains(leaders, member.LeaderID) {
+				leaders = append(leaders, member.LeaderID)
 			}
 		}
 	}
@@ -1036,13 +1072,13 @@ func gachaGuildMemberships(tx *gorm.DB, ids []int, now time.Time) (map[int]gacha
 		return verified, nil
 	}
 	var guilds []GachaGuild
-	if err := tx.Select("leader_user_id", "state").Where("leader_user_id IN ?", leaders).Find(&guilds).Error; err != nil {
+	if err := tx.Select("guild_code", "leader_user_id", "state").Where("leader_user_id IN ?", leaders).Find(&guilds).Error; err != nil {
 		return nil, err
 	}
 	resolvedLeaders := map[int]bool{}
 	for _, row := range guilds {
 		var owner GachaGuildState
-		if common.Unmarshal([]byte(row.State), &owner) != nil || !validGachaGuildOwner(&owner, row.LeaderUserID, fmt.Sprintf("%08X", row.LeaderUserID)) {
+		if common.Unmarshal([]byte(row.State), &owner) != nil || !validGachaGuildOwner(&owner, row.LeaderUserID, row.Code) {
 			continue
 		}
 		resolvedLeaders[row.LeaderUserID] = true

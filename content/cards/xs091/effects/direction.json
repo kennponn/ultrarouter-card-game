@@ -16,7 +16,32 @@
     "vignette": "#2A5728",
     "envTheme": "abyss"
   },
-  "skills": {
+  "assets": [
+    "assets/fx/custom/cast-seal.png",
+    "assets/fx/custom/skill-impact.png",
+    "assets/fx/custom/ult-impact.png",
+    "assets/fx/custom/xs03-materials.webp",
+    "assets/battle/windup.webp",
+    "assets/battle/strike.webp",
+    "assets/battle/follow.webp"
+  ],
+  "status": "review",
+  "reconstructionBatch": "xs-fx-batch03",
+  "gesture": "先低伏并收前肩，腰带长袖横掀，翻掌压低余雾",
+  "materials": "毒牙、兰苞、孢雾、刺种",
+  "materialFile": "assets/fx/custom/xs03-materials.webp",
+  "atlas": "effects/xs03-atlas.json",
+  "environment": "#092729",
+  "exclusions": [
+    "圆球投掷、统一白闪、几何替图",
+    "描绘未发生的状态或伤害",
+    "遮挡名字、血条和跳字"
+  ],
+  "sourceFrames": [
+    "assets/fx/custom/xs03-plate.png",
+    "assets/fx/custom/xs03-figures.png"
+  ],
+  "previousSkills": {
     "skill": {
       "skillKey": "skill",
       "skillName": "半帘雾",
@@ -44,10 +69,495 @@
       "scope": "shared"
     }
   },
-  "assets": [
-    "assets/fx/custom/cast-seal.png",
-    "assets/fx/custom/skill-impact.png",
-    "assets/fx/custom/ult-impact.png"
-  ],
-  "status": "in_progress"
+  "skills": {
+    "normal": {
+      "skillKey": "normal",
+      "skillName": "田雾牙·普攻",
+      "skillText": "造成 100% 物攻 物理伤害，获得 30 怒气。",
+      "declaredTarget": "常规单体",
+      "previewTarget": "enemy",
+      "events": "同 UID 同拍合并光效，保留每条结算。状态由公共池按快照维护",
+      "visualDirection": "压身近刺，毒牙向上挑起，窄缝甩出一粒刺种",
+      "actionTrack": {
+        "cardId": "xs091",
+        "style": "orchid",
+        "route": "bite",
+        "normal": true,
+        "ultimate": false,
+        "releaseMs": 170,
+        "hitTimes": [
+          403
+        ],
+        "recoveryMs": 384,
+        "stride": 0.052,
+        "lift": 0.04,
+        "force": 0.42,
+        "mode": "simultaneous",
+        "direction": "压身近刺，毒牙向上挑起，窄缝甩出一粒刺种",
+        "materialFile": "assets/fx/custom/xs03-materials.webp",
+        "ink": "#092729",
+        "poses": {
+          "windup": {
+            "file": "assets/battle/windup.webp",
+            "height": 0.87498,
+            "width": 0.68339,
+            "left": -0.30918,
+            "tip": [
+              0.26603,
+              -0.3397
+            ]
+          },
+          "strike": {
+            "file": "assets/battle/strike.webp",
+            "height": 0.9639,
+            "width": 0.67151,
+            "left": -0.31555,
+            "tip": [
+              0.3061,
+              -0.6935
+            ]
+          },
+          "follow": {
+            "file": "assets/battle/follow.webp",
+            "height": 0.92752,
+            "width": 0.67505,
+            "left": -0.31416,
+            "tip": [
+              0.2893,
+              -0.57902
+            ]
+          }
+        },
+        "cells": [
+          [
+            7,
+            7,
+            370,
+            239
+          ],
+          [
+            391,
+            7,
+            346,
+            370
+          ],
+          [
+            7,
+            391,
+            370,
+            260
+          ],
+          [
+            391,
+            391,
+            370,
+            350
+          ]
+        ],
+        "edges": [
+          [
+            0.2865,
+            0.9833,
+            0.9892,
+            0.5063
+          ],
+          [
+            0.9798,
+            0.9892,
+            0.9884,
+            0.9054
+          ],
+          [
+            0.3027,
+            0.9846,
+            0.9838,
+            0.6154
+          ],
+          [
+            0.0162,
+            0.9857,
+            0.9892,
+            0.08
+          ]
+        ],
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 170
+          },
+          {
+            "id": "hit-01",
+            "at": 403
+          },
+          {
+            "id": "recover-start",
+            "at": 493
+          },
+          {
+            "id": "recover-end",
+            "at": 787
+          }
+        ]
+      },
+      "durationMs": 787,
+      "hitTimes": [
+        403
+      ],
+      "flight": {
+        "motif": "orchid",
+        "colors": [
+          "#a4e63f",
+          "#ff88ab"
+        ],
+        "hitMode": "simultaneous",
+        "releaseMs": 170,
+        "recoverMs": 493,
+        "targetMode": "enemy",
+        "row": null,
+        "diagonal": false,
+        "support": false,
+        "subtitle": "压身近刺，毒牙向上挑起，窄缝甩出一粒刺种",
+        "tuning": {
+          "chargeMs": 170,
+          "travelMs": 323,
+          "recoveryMs": 294,
+          "scale": 1,
+          "shake": 0,
+          "flash": 0.12,
+          "cutin": false,
+          "particleScale": 0.78
+        }
+      }
+    },
+    "skill": {
+      "skillKey": "skill",
+      "skillName": "半帘雾",
+      "skillText": "各造成 100% 物攻，60% 概率添加 1 层中毒；自身获得 10% 施放者最大生命 护盾。\n【中毒数值】每层在目标行动开始造成施加者20%特攻的特殊周期伤害，持续3次目标行动；同一来源最多3层，逐层计时。使用施加时攻击快照，正常计算特防、减伤和护盾，不暴击、不回怒、不触发追加；净化移除同来源全部层。 【毒瘴重构】A卡毒坦神卡！半帘雾全体铺毒+腐盾55%+雾牙毒壁盾守护前排！",
+      "declaredTarget": "敌方前排",
+      "previewTarget": "row",
+      "events": "同 UID 同拍合并光效，保留每条结算。状态由公共池按快照维护",
+      "visualDirection": "袖底铺开低雾，前排各自破出一枚毒牙，孢子下坠",
+      "actionTrack": {
+        "cardId": "xs091",
+        "style": "orchid",
+        "route": "veil",
+        "normal": false,
+        "ultimate": false,
+        "releaseMs": 237,
+        "hitTimes": [
+          563
+        ],
+        "recoveryMs": 540,
+        "stride": 0.098,
+        "lift": 0.072,
+        "force": 0.74,
+        "mode": "simultaneous",
+        "direction": "袖底铺开低雾，前排各自破出一枚毒牙，孢子下坠",
+        "materialFile": "assets/fx/custom/xs03-materials.webp",
+        "ink": "#092729",
+        "poses": {
+          "windup": {
+            "file": "assets/battle/windup.webp",
+            "height": 0.87498,
+            "width": 0.68339,
+            "left": -0.30918,
+            "tip": [
+              0.26603,
+              -0.3397
+            ]
+          },
+          "strike": {
+            "file": "assets/battle/strike.webp",
+            "height": 0.9639,
+            "width": 0.67151,
+            "left": -0.31555,
+            "tip": [
+              0.3061,
+              -0.6935
+            ]
+          },
+          "follow": {
+            "file": "assets/battle/follow.webp",
+            "height": 0.92752,
+            "width": 0.67505,
+            "left": -0.31416,
+            "tip": [
+              0.2893,
+              -0.57902
+            ]
+          }
+        },
+        "cells": [
+          [
+            7,
+            7,
+            370,
+            239
+          ],
+          [
+            391,
+            7,
+            346,
+            370
+          ],
+          [
+            7,
+            391,
+            370,
+            260
+          ],
+          [
+            391,
+            391,
+            370,
+            350
+          ]
+        ],
+        "edges": [
+          [
+            0.2865,
+            0.9833,
+            0.9892,
+            0.5063
+          ],
+          [
+            0.9798,
+            0.9892,
+            0.9884,
+            0.9054
+          ],
+          [
+            0.3027,
+            0.9846,
+            0.9838,
+            0.6154
+          ],
+          [
+            0.0162,
+            0.9857,
+            0.9892,
+            0.08
+          ]
+        ],
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 237
+          },
+          {
+            "id": "hit-01",
+            "at": 563
+          },
+          {
+            "id": "recover-start",
+            "at": 653
+          },
+          {
+            "id": "recover-end",
+            "at": 1103
+          }
+        ]
+      },
+      "durationMs": 1103,
+      "hitTimes": [
+        563
+      ],
+      "flight": {
+        "motif": "orchid",
+        "colors": [
+          "#a4e63f",
+          "#ff88ab"
+        ],
+        "hitMode": "simultaneous",
+        "releaseMs": 237,
+        "recoverMs": 653,
+        "targetMode": "row",
+        "row": "front",
+        "diagonal": false,
+        "support": false,
+        "subtitle": "袖底铺开低雾，前排各自破出一枚毒牙，孢子下坠",
+        "tuning": {
+          "chargeMs": 237,
+          "travelMs": 416,
+          "recoveryMs": 450,
+          "scale": 1,
+          "shake": 0,
+          "flash": 0.12,
+          "cutin": false,
+          "particleScale": 0.78
+        }
+      }
+    },
+    "ultimate": {
+      "skillKey": "xs091-skill-2",
+      "skillName": "掀背开场",
+      "skillText": "各造成 100% 特攻，70% 概率中毒 2 层；自己暴露 1 回合，受直接伤害 +20%。\n【中毒数值】每层在目标行动开始造成施加者20%特攻的特殊周期伤害，持续3次目标行动；同一来源最多3层，逐层计时。使用施加时攻击快照，正常计算特防、减伤和护盾，不暴击、不回怒、不触发追加；净化移除同来源全部层。 【毒瘴重构】掀背开场双层剧毒席卷全场，腐盾75%化作致命毒伤反噬星墙！",
+      "declaredTarget": "敌方全体",
+      "previewTarget": "allEnemies",
+      "events": "同 UID 同拍合并光效，保留每条结算。状态由公共池按快照维护",
+      "visualDirection": "兰苞背光打开，刺种高低抛出，目标脚下雾幕向两侧揭开",
+      "actionTrack": {
+        "cardId": "xs091",
+        "style": "orchid",
+        "route": "bloom",
+        "normal": false,
+        "ultimate": true,
+        "releaseMs": 361,
+        "hitTimes": [
+          805
+        ],
+        "recoveryMs": 685,
+        "stride": 0.14,
+        "lift": 0.095,
+        "force": 1.03,
+        "mode": "simultaneous",
+        "direction": "兰苞背光打开，刺种高低抛出，目标脚下雾幕向两侧揭开",
+        "materialFile": "assets/fx/custom/xs03-materials.webp",
+        "ink": "#092729",
+        "poses": {
+          "windup": {
+            "file": "assets/battle/windup.webp",
+            "height": 0.87498,
+            "width": 0.68339,
+            "left": -0.30918,
+            "tip": [
+              0.26603,
+              -0.3397
+            ]
+          },
+          "strike": {
+            "file": "assets/battle/strike.webp",
+            "height": 0.9639,
+            "width": 0.67151,
+            "left": -0.31555,
+            "tip": [
+              0.3061,
+              -0.6935
+            ]
+          },
+          "follow": {
+            "file": "assets/battle/follow.webp",
+            "height": 0.92752,
+            "width": 0.67505,
+            "left": -0.31416,
+            "tip": [
+              0.2893,
+              -0.57902
+            ]
+          }
+        },
+        "cells": [
+          [
+            7,
+            7,
+            370,
+            239
+          ],
+          [
+            391,
+            7,
+            346,
+            370
+          ],
+          [
+            7,
+            391,
+            370,
+            260
+          ],
+          [
+            391,
+            391,
+            370,
+            350
+          ]
+        ],
+        "edges": [
+          [
+            0.2865,
+            0.9833,
+            0.9892,
+            0.5063
+          ],
+          [
+            0.9798,
+            0.9892,
+            0.9884,
+            0.9054
+          ],
+          [
+            0.3027,
+            0.9846,
+            0.9838,
+            0.6154
+          ],
+          [
+            0.0162,
+            0.9857,
+            0.9892,
+            0.08
+          ]
+        ],
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 361
+          },
+          {
+            "id": "hit-01",
+            "at": 805
+          },
+          {
+            "id": "recover-start",
+            "at": 895
+          },
+          {
+            "id": "recover-end",
+            "at": 1490
+          }
+        ]
+      },
+      "durationMs": 1490,
+      "hitTimes": [
+        805
+      ],
+      "flight": {
+        "motif": "orchid",
+        "colors": [
+          "#a4e63f",
+          "#ff88ab"
+        ],
+        "hitMode": "simultaneous",
+        "releaseMs": 361,
+        "recoverMs": 895,
+        "targetMode": "allEnemies",
+        "row": null,
+        "diagonal": false,
+        "support": false,
+        "subtitle": "兰苞背光打开，刺种高低抛出，目标脚下雾幕向两侧揭开",
+        "tuning": {
+          "chargeMs": 361,
+          "travelMs": 534,
+          "recoveryMs": 595,
+          "scale": 1,
+          "shake": 0,
+          "flash": 0.12,
+          "cutin": false,
+          "particleScale": 0.78
+        }
+      }
+    }
+  }
 }

@@ -94,5 +94,618 @@
         "y": 0.72
       }
     }
-  ]
+  ],
+  "batch17": {
+    "preset": "xs-fx-batch17",
+    "runtime": "fx/batch17-action.js",
+    "paint": "fx/batch17-draw.js",
+    "entries": [
+      {
+        "cardId": "xs263",
+        "skillKey": "normal",
+        "skillName": "段跳鸢·普攻",
+        "name": "段跳鸢",
+        "palette": {
+          "primary": "#1bc8ed",
+          "accent": "#ffce69",
+          "tone": "#181527",
+          "vignette": "#244A75"
+        },
+        "variant": "default",
+        "defaultVariant": true,
+        "mode": "action",
+        "slug": "xs263-kite",
+        "hitTimes": [
+          390
+        ],
+        "baseDuration": 721,
+        "action": {
+          "cells": [
+            [
+              6,
+              6,
+              372,
+              306
+            ],
+            [
+              390,
+              6,
+              372,
+              210
+            ],
+            [
+              774,
+              6,
+              372,
+              231
+            ],
+            [
+              6,
+              390,
+              372,
+              302
+            ],
+            [
+              390,
+              390,
+              372,
+              205
+            ],
+            [
+              774,
+              390,
+              372,
+              259
+            ],
+            [
+              6,
+              774,
+              372,
+              276
+            ]
+          ],
+          "poses": {
+            "windup": {
+              "file": "assets/fx/custom/xs17-windup.webp",
+              "width": 0.654281,
+              "height": 0.893376,
+              "left": -0.480145,
+              "tip": [
+                0.099822,
+                -0.345719
+              ],
+              "grip": [
+                0.049822,
+                -0.325719
+              ]
+            },
+            "strike": {
+              "file": "assets/fx/custom/xs17-strike.webp",
+              "width": 0.849758,
+              "height": 0.959612,
+              "left": -0.11622,
+              "tip": [
+                0.665687,
+                -0.747981
+              ],
+              "grip": [
+                0.615687,
+                -0.727981
+              ]
+            },
+            "follow": {
+              "file": "assets/fx/custom/xs17-follow.webp",
+              "width": 0.793215,
+              "height": 0.79483,
+              "left": -0.149548,
+              "tip": [
+                0.453037,
+                -0.268174
+              ],
+              "grip": [
+                0.403037,
+                -0.248174
+              ]
+            }
+          },
+          "idle": "assets/fx/custom/xs17-idle.webp",
+          "tip": [
+            0.990591,
+            0.514706
+          ],
+          "materialFile": "assets/fx/custom/xs17-atlas.webp",
+          "style": "xs263",
+          "cardId": "xs263",
+          "normal": true,
+          "ultimate": false,
+          "route": "kite",
+          "releaseMs": 149,
+          "hitTimes": [
+            390
+          ],
+          "recoveryMs": 331,
+          "mode": "simultaneous",
+          "sourceType": "hand",
+          "sourceAnchor": "出手姿态的器尖",
+          "hitAnchor": "胸腰",
+          "hitMs": 390,
+          "endMs": 721,
+          "sky": false,
+          "approach": "cast",
+          "stride": 0.086,
+          "pull": 0.123,
+          "tilt": 0.13,
+          "lift": 0.032,
+          "support": false,
+          "direction": "冰鸢从握点掠出，翅尖朝目标脚边。",
+          "sound": "xs263",
+          "line": "踏碎冰河，飞！",
+          "statusOnly": false,
+          "keepReducedStances": true,
+          "force": 0.52,
+          "motion": {
+            "arc": -0.25,
+            "contact": 0.45,
+            "ink": "#181527",
+            "shake": false
+          }
+        },
+        "scope": "targets",
+        "layer": "both",
+        "playbackRate": 1,
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 149
+          },
+          {
+            "id": "hit-01",
+            "at": 390
+          },
+          {
+            "id": "recover-start",
+            "at": 480
+          },
+          {
+            "id": "recover-end",
+            "at": 721
+          }
+        ],
+        "flight": {
+          "motif": "xs263",
+          "colors": [
+            "#1bc8ed",
+            "#ffce69"
+          ],
+          "releaseMs": 149,
+          "recoverMs": 480,
+          "hitMode": "simultaneous",
+          "targetMode": "enemy",
+          "targetCount": 1,
+          "support": false,
+          "subtitle": "冰鸢从握点掠出，翅尖朝目标脚边。",
+          "tuning": {
+            "chargeMs": 149,
+            "travelMs": 331,
+            "recoveryMs": 241,
+            "shake": 0,
+            "flash": 0,
+            "scale": 1,
+            "cutin": false,
+            "particleScale": 0.8
+          }
+        }
+      },
+      {
+        "cardId": "xs263",
+        "skillKey": "skill",
+        "skillName": "搭冰桥",
+        "name": "段跳鸢",
+        "palette": {
+          "primary": "#1bc8ed",
+          "accent": "#ffce69",
+          "tone": "#181527",
+          "vignette": "#244A75"
+        },
+        "variant": "default",
+        "defaultVariant": true,
+        "mode": "action",
+        "slug": "xs263-bridge",
+        "hitTimes": [
+          781
+        ],
+        "baseDuration": 1310,
+        "action": {
+          "cells": [
+            [
+              6,
+              6,
+              372,
+              306
+            ],
+            [
+              390,
+              6,
+              372,
+              210
+            ],
+            [
+              774,
+              6,
+              372,
+              231
+            ],
+            [
+              6,
+              390,
+              372,
+              302
+            ],
+            [
+              390,
+              390,
+              372,
+              205
+            ],
+            [
+              774,
+              390,
+              372,
+              259
+            ],
+            [
+              6,
+              774,
+              372,
+              276
+            ]
+          ],
+          "poses": {
+            "windup": {
+              "file": "assets/fx/custom/xs17-windup.webp",
+              "width": 0.654281,
+              "height": 0.893376,
+              "left": -0.480145,
+              "tip": [
+                0.099822,
+                -0.345719
+              ],
+              "grip": [
+                0.049822,
+                -0.325719
+              ]
+            },
+            "strike": {
+              "file": "assets/fx/custom/xs17-strike.webp",
+              "width": 0.849758,
+              "height": 0.959612,
+              "left": -0.11622,
+              "tip": [
+                0.665687,
+                -0.747981
+              ],
+              "grip": [
+                0.615687,
+                -0.727981
+              ]
+            },
+            "follow": {
+              "file": "assets/fx/custom/xs17-follow.webp",
+              "width": 0.793215,
+              "height": 0.79483,
+              "left": -0.149548,
+              "tip": [
+                0.453037,
+                -0.268174
+              ],
+              "grip": [
+                0.403037,
+                -0.248174
+              ]
+            }
+          },
+          "idle": "assets/fx/custom/xs17-idle.webp",
+          "tip": [
+            0.990591,
+            0.514706
+          ],
+          "materialFile": "assets/fx/custom/xs17-atlas.webp",
+          "style": "xs263",
+          "cardId": "xs263",
+          "normal": false,
+          "ultimate": false,
+          "route": "bridge",
+          "releaseMs": 305,
+          "hitTimes": [
+            781
+          ],
+          "recoveryMs": 529,
+          "mode": "simultaneous",
+          "sourceType": "bank",
+          "sourceAnchor": "近岸落索点",
+          "hitAnchor": "脚下",
+          "hitMs": 781,
+          "endMs": 1310,
+          "sky": false,
+          "approach": "cast",
+          "stride": 0.044,
+          "pull": 0.123,
+          "tilt": 0.13,
+          "lift": 0.032,
+          "support": false,
+          "direction": "近岸先落索，冰拱沿地面架向实际目标。",
+          "sound": "xs263",
+          "line": "踏碎冰河，飞！",
+          "statusOnly": false,
+          "register": "formation17",
+          "keepReducedStances": true,
+          "force": 0.79,
+          "motion": {
+            "arc": -0.4,
+            "contact": 0.18,
+            "ink": "#181527",
+            "shake": false
+          }
+        },
+        "legacyFile": "assets/fx/sequence-v2/skill-batch08.png",
+        "scope": "targets",
+        "layer": "both",
+        "playbackRate": 1,
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 305
+          },
+          {
+            "id": "hit-01",
+            "at": 781
+          },
+          {
+            "id": "recover-start",
+            "at": 871
+          },
+          {
+            "id": "recover-end",
+            "at": 1310
+          }
+        ],
+        "flight": {
+          "motif": "xs263",
+          "colors": [
+            "#1bc8ed",
+            "#ffce69"
+          ],
+          "releaseMs": 305,
+          "recoverMs": 871,
+          "hitMode": "simultaneous",
+          "targetMode": "enemy",
+          "targetCount": 1,
+          "support": false,
+          "subtitle": "近岸先落索，冰拱沿地面架向实际目标。",
+          "tuning": {
+            "chargeMs": 305,
+            "travelMs": 566,
+            "recoveryMs": 439,
+            "shake": 0,
+            "flash": 0,
+            "scale": 1,
+            "cutin": false,
+            "particleScale": 0.8
+          }
+        }
+      },
+      {
+        "cardId": "xs263",
+        "skillKey": "xs263-skill-2",
+        "skillName": "跨两岸",
+        "name": "段跳鸢",
+        "palette": {
+          "primary": "#1bc8ed",
+          "accent": "#ffce69",
+          "tone": "#181527",
+          "vignette": "#244A75"
+        },
+        "variant": "default",
+        "defaultVariant": true,
+        "mode": "action",
+        "slug": "xs263-crossfront",
+        "hitTimes": [
+          1335
+        ],
+        "baseDuration": 2261,
+        "action": {
+          "cells": [
+            [
+              6,
+              6,
+              372,
+              306
+            ],
+            [
+              390,
+              6,
+              372,
+              210
+            ],
+            [
+              774,
+              6,
+              372,
+              231
+            ],
+            [
+              6,
+              390,
+              372,
+              302
+            ],
+            [
+              390,
+              390,
+              372,
+              205
+            ],
+            [
+              774,
+              390,
+              372,
+              259
+            ],
+            [
+              6,
+              774,
+              372,
+              276
+            ]
+          ],
+          "poses": {
+            "windup": {
+              "file": "assets/fx/custom/xs17-windup.webp",
+              "width": 0.654281,
+              "height": 0.893376,
+              "left": -0.480145,
+              "tip": [
+                0.099822,
+                -0.345719
+              ],
+              "grip": [
+                0.049822,
+                -0.325719
+              ]
+            },
+            "strike": {
+              "file": "assets/fx/custom/xs17-strike.webp",
+              "width": 0.849758,
+              "height": 0.959612,
+              "left": -0.11622,
+              "tip": [
+                0.665687,
+                -0.747981
+              ],
+              "grip": [
+                0.615687,
+                -0.727981
+              ]
+            },
+            "follow": {
+              "file": "assets/fx/custom/xs17-follow.webp",
+              "width": 0.793215,
+              "height": 0.79483,
+              "left": -0.149548,
+              "tip": [
+                0.453037,
+                -0.268174
+              ],
+              "grip": [
+                0.403037,
+                -0.248174
+              ]
+            }
+          },
+          "idle": "assets/fx/custom/xs17-idle.webp",
+          "tip": [
+            0.990591,
+            0.514706
+          ],
+          "materialFile": "assets/fx/custom/xs17-atlas.webp",
+          "style": "xs263",
+          "cardId": "xs263",
+          "normal": false,
+          "ultimate": true,
+          "route": "crossfront",
+          "releaseMs": 521,
+          "hitTimes": [
+            1335
+          ],
+          "recoveryMs": 926,
+          "mode": "simultaneous",
+          "sourceType": "bank",
+          "sourceAnchor": "前排两侧冰岸",
+          "hitAnchor": "下沿",
+          "hitMs": 1335,
+          "endMs": 2261,
+          "sky": false,
+          "approach": "cast",
+          "stride": 0.044,
+          "pull": 0.123,
+          "tilt": 0.13,
+          "lift": 0.032,
+          "support": false,
+          "direction": "双岸冰拱会合，裂电沿冰面分叉，抵达前排实际受击者。",
+          "sound": "xs263",
+          "line": "踏碎冰河，飞！",
+          "voiceFile": "content/cards/xs263/assets/audio/xs17-ultimate.mp3",
+          "statusOnly": false,
+          "register": "formation17",
+          "keepReducedStances": true,
+          "force": 1.02,
+          "motion": {
+            "arc": -0.21,
+            "contact": 0.32,
+            "ink": "#181527",
+            "shake": true
+          }
+        },
+        "legacyFile": "assets/fx/sequence-v2/xs263-skill-2-batch08.png",
+        "scope": "targets",
+        "layer": "both",
+        "playbackRate": 1,
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 521
+          },
+          {
+            "id": "hit-01",
+            "at": 1335
+          },
+          {
+            "id": "recover-start",
+            "at": 1425
+          },
+          {
+            "id": "recover-end",
+            "at": 2261
+          }
+        ],
+        "flight": {
+          "motif": "xs263",
+          "colors": [
+            "#1bc8ed",
+            "#ffce69"
+          ],
+          "releaseMs": 521,
+          "recoverMs": 1425,
+          "hitMode": "simultaneous",
+          "targetMode": "row",
+          "targetCount": 3,
+          "row": "front",
+          "support": false,
+          "subtitle": "双岸冰拱会合，裂电沿冰面分叉，抵达前排实际受击者。",
+          "tuning": {
+            "chargeMs": 521,
+            "travelMs": 904,
+            "recoveryMs": 836,
+            "shake": 0,
+            "flash": 0,
+            "scale": 1,
+            "cutin": false,
+            "particleScale": 0.8
+          }
+        }
+      }
+    ]
+  }
 }

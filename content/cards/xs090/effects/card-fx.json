@@ -4,49 +4,480 @@
   "entries": [
     {
       "name": "卞剪夜",
+      "skillKey": "normal",
+      "skillName": "卞剪夜·普攻",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "action",
+      "slug": "xs090-normal-xs05",
+      "palette": {
+        "primary": "#ff385f",
+        "accent": "#bdefff",
+        "tone": "#360f21",
+        "vignette": "#360f21"
+      },
+      "baseDuration": 690,
+      "hitTimes": [
+        361
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "layer": "both",
+      "blend": "normal",
+      "sizeFactor": 0.65,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.49
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 149
+        },
+        {
+          "id": "hit-01",
+          "at": 361
+        },
+        {
+          "id": "recover-start",
+          "at": 451
+        },
+        {
+          "id": "recover-end",
+          "at": 690
+        }
+      ],
+      "reconstructionBatch": "xs-fx-batch05",
+      "sourceFrames": [
+        "assets/fx/custom/xs05-plate.png",
+        "assets/fx/custom/xs05-figures.png"
+      ],
+      "action": {
+        "cardId": "xs090",
+        "style": "shears",
+        "route": "snip",
+        "normal": true,
+        "ultimate": false,
+        "releaseMs": 149,
+        "hitTimes": [
+          361
+        ],
+        "recoveryMs": 329,
+        "stride": 0.0878,
+        "lift": 0.036,
+        "force": 0.52,
+        "mode": "simultaneous",
+        "sky": false,
+        "sound": "thorn",
+        "approach": "cast",
+        "motion": {
+          "contact": 0.51,
+          "arc": 0.11,
+          "ink": "#360f21",
+          "shake": false
+        },
+        "direction": "短剪向前点切，刃口抛出镜屑。",
+        "materialFile": "assets/fx/custom/xs05-materials.webp",
+        "ink": "#360f21",
+        "poses": {
+          "windup": {
+            "file": "assets/battle/windup.webp",
+            "height": 0.95949,
+            "width": 0.47898,
+            "left": -0.24798,
+            "tip": [
+              0.19126,
+              -0.72
+            ],
+            "sole": [
+              -0.09264,
+              -0.00592
+            ],
+            "grip": [
+              0.11891,
+              -0.488
+            ]
+          },
+          "strike": {
+            "file": "assets/battle/strike.webp",
+            "height": 0.95073,
+            "width": 0.52842,
+            "left": -0.27667,
+            "tip": [
+              0.18061,
+              -0.39122
+            ],
+            "sole": [
+              -0.09307,
+              -0.00587
+            ],
+            "grip": [
+              0.11926,
+              -0.46986
+            ]
+          },
+          "follow": {
+            "file": "assets/battle/follow.webp",
+            "height": 0.96347,
+            "width": 0.54352,
+            "left": -0.28174,
+            "tip": [
+              0.2228,
+              -0.67205
+            ],
+            "sole": [
+              -0.02493,
+              -0.00595
+            ],
+            "grip": [
+              0.12685,
+              -0.46601
+            ]
+          }
+        },
+        "cells": [
+          [
+            7,
+            7,
+            94,
+            370
+          ],
+          [
+            391,
+            7,
+            370,
+            78
+          ],
+          [
+            7,
+            391,
+            370,
+            304
+          ],
+          [
+            391,
+            391,
+            266,
+            370
+          ]
+        ],
+        "edges": [
+          [
+            0.5957,
+            0.9838,
+            0.9574,
+            0.3081
+          ],
+          [
+            0.0851,
+            0.9487,
+            0.9892,
+            0.7372
+          ],
+          [
+            0.9378,
+            0.9868,
+            0.9892,
+            0.773
+          ],
+          [
+            0.0282,
+            0.9838,
+            0.9812,
+            0.0324
+          ]
+        ],
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 149
+          },
+          {
+            "id": "hit-01",
+            "at": 361
+          },
+          {
+            "id": "recover-start",
+            "at": 451
+          },
+          {
+            "id": "recover-end",
+            "at": 690
+          }
+        ]
+      },
+      "flight": {
+        "motif": "shears",
+        "colors": [
+          "#ff385f",
+          "#bdefff"
+        ],
+        "hitMode": "simultaneous",
+        "releaseMs": 149,
+        "recoverMs": 451,
+        "targetMode": "single",
+        "row": null,
+        "diagonal": false,
+        "support": false,
+        "subtitle": "短剪向前点切，刃口抛出镜屑。",
+        "tuning": {
+          "chargeMs": 149,
+          "travelMs": 302,
+          "recoveryMs": 239,
+          "scale": 1,
+          "shake": 0,
+          "flash": 0,
+          "cutin": false,
+          "particleScale": 0.78
+        }
+      }
+    },
+    {
+      "name": "卞剪夜",
       "skillKey": "skill",
       "skillName": "斜剪",
       "variant": "default",
       "defaultVariant": true,
-      "mode": "sheet",
-      "slug": "xs090-skill-default",
-      "file": "assets/fx/sequence-v2/skill-batch13.png",
-      "columns": 6,
-      "rows": 4,
-      "frames": 24,
-      "mood": "fury",
-      "subPalette": "r6_steel_night_shears",
+      "mode": "action",
+      "slug": "xs090-skill-xs05",
       "palette": {
-        "primary": "#8BA6C4",
-        "accent": "#FF5E7A",
-        "tone": "#1A212E",
-        "vignette": "#422036"
+        "primary": "#ff385f",
+        "accent": "#bdefff",
+        "tone": "#360f21",
+        "vignette": "#360f21"
       },
-      "env": {
-        "theme": "magnet_forge",
-        "tone": "#1A212E",
-        "vignette": "#422036",
-        "rim": "#B5CFE8",
-        "accent": "#FF5E7A",
-        "intensity": 0.85,
-        "motes": 24,
-        "groundPool": true,
-        "shatterOnUlt": false,
-        "hitStopOnUlt": false
-      },
-      "baseDuration": 2400,
+      "baseDuration": 985,
       "hitTimes": [
-        1180
+        532
       ],
       "playbackRate": 1,
       "scope": "targets",
-      "sizeFactor": 0.72,
       "layer": "both",
       "blend": "normal",
+      "sizeFactor": 0.91,
       "anchor": {
         "x": 0.5,
-        "y": 0.72
-      }
+        "y": 0.56
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 198
+        },
+        {
+          "id": "hit-01",
+          "at": 532
+        },
+        {
+          "id": "recover-start",
+          "at": 622
+        },
+        {
+          "id": "recover-end",
+          "at": 985
+        }
+      ],
+      "reconstructionBatch": "xs-fx-batch05",
+      "sourceFrames": [
+        "assets/fx/custom/xs05-plate.png",
+        "assets/fx/custom/xs05-figures.png"
+      ],
+      "action": {
+        "cardId": "xs090",
+        "style": "shears",
+        "route": "scissor",
+        "normal": false,
+        "ultimate": false,
+        "releaseMs": 198,
+        "hitTimes": [
+          532
+        ],
+        "recoveryMs": 453,
+        "stride": 0.135,
+        "lift": 0.036,
+        "force": 0.85,
+        "mode": "simultaneous",
+        "sky": false,
+        "sound": "steel",
+        "approach": "cast",
+        "motion": {
+          "contact": 0.44,
+          "arc": 0.51,
+          "ink": "#360f21",
+          "shake": false
+        },
+        "direction": "腕部上下错开，双剪沿对角合刃，切口朝外翻。",
+        "materialFile": "assets/fx/custom/xs05-materials.webp",
+        "ink": "#360f21",
+        "poses": {
+          "windup": {
+            "file": "assets/battle/windup.webp",
+            "height": 0.95949,
+            "width": 0.47898,
+            "left": -0.24798,
+            "tip": [
+              0.19126,
+              -0.72
+            ],
+            "sole": [
+              -0.09264,
+              -0.00592
+            ],
+            "grip": [
+              0.11891,
+              -0.488
+            ]
+          },
+          "strike": {
+            "file": "assets/battle/strike.webp",
+            "height": 0.95073,
+            "width": 0.52842,
+            "left": -0.27667,
+            "tip": [
+              0.18061,
+              -0.39122
+            ],
+            "sole": [
+              -0.09307,
+              -0.00587
+            ],
+            "grip": [
+              0.11926,
+              -0.46986
+            ]
+          },
+          "follow": {
+            "file": "assets/battle/follow.webp",
+            "height": 0.96347,
+            "width": 0.54352,
+            "left": -0.28174,
+            "tip": [
+              0.2228,
+              -0.67205
+            ],
+            "sole": [
+              -0.02493,
+              -0.00595
+            ],
+            "grip": [
+              0.12685,
+              -0.46601
+            ]
+          }
+        },
+        "cells": [
+          [
+            7,
+            7,
+            94,
+            370
+          ],
+          [
+            391,
+            7,
+            370,
+            78
+          ],
+          [
+            7,
+            391,
+            370,
+            304
+          ],
+          [
+            391,
+            391,
+            266,
+            370
+          ]
+        ],
+        "edges": [
+          [
+            0.5957,
+            0.9838,
+            0.9574,
+            0.3081
+          ],
+          [
+            0.0851,
+            0.9487,
+            0.9892,
+            0.7372
+          ],
+          [
+            0.9378,
+            0.9868,
+            0.9892,
+            0.773
+          ],
+          [
+            0.0282,
+            0.9838,
+            0.9812,
+            0.0324
+          ]
+        ],
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 198
+          },
+          {
+            "id": "hit-01",
+            "at": 532
+          },
+          {
+            "id": "recover-start",
+            "at": 622
+          },
+          {
+            "id": "recover-end",
+            "at": 985
+          }
+        ]
+      },
+      "flight": {
+        "motif": "shears",
+        "colors": [
+          "#ff385f",
+          "#bdefff"
+        ],
+        "hitMode": "simultaneous",
+        "releaseMs": 198,
+        "recoverMs": 622,
+        "targetMode": "single",
+        "row": null,
+        "diagonal": true,
+        "support": false,
+        "subtitle": "腕部上下错开，双剪沿对角合刃，切口朝外翻。",
+        "tuning": {
+          "chargeMs": 198,
+          "travelMs": 424,
+          "recoveryMs": 363,
+          "scale": 1,
+          "shake": 0,
+          "flash": 0,
+          "cutin": false,
+          "particleScale": 0.78
+        }
+      },
+      "legacyFile": "assets/fx/sequence-v2/skill-batch13.png"
     },
     {
       "name": "卞剪夜",
@@ -54,45 +485,283 @@
       "skillName": "散爪",
       "variant": "default",
       "defaultVariant": true,
-      "mode": "sheet",
-      "slug": "xs090-ult-default",
-      "file": "assets/fx/sequence-v2/xs090-skill-2-batch13.png",
-      "columns": 8,
-      "rows": 8,
-      "frames": 64,
-      "mood": "rage",
-      "subPalette": "r6_steel_night_shears",
+      "mode": "action",
+      "slug": "xs090-ultimate-xs05",
       "palette": {
-        "primary": "#8BA6C4",
-        "accent": "#FF5E7A",
-        "tone": "#1A212E",
-        "vignette": "#422036"
+        "primary": "#ff385f",
+        "accent": "#bdefff",
+        "tone": "#360f21",
+        "vignette": "#360f21"
       },
-      "env": {
-        "theme": "magnet_forge",
-        "tone": "#1A212E",
-        "vignette": "#422036",
-        "rim": "#B5CFE8",
-        "accent": "#FF5E7A",
-        "intensity": 1.12,
-        "motes": 38,
-        "groundPool": true,
-        "shatterOnUlt": true,
-        "hitStopOnUlt": true
-      },
-      "baseDuration": 3500,
+      "baseDuration": 1328,
       "hitTimes": [
-        1780
+        732
       ],
       "playbackRate": 1,
-      "scope": "shared",
-      "sizeFactor": 0.58,
+      "scope": "targets",
       "layer": "both",
       "blend": "normal",
+      "sizeFactor": 1.14,
       "anchor": {
         "x": 0.5,
-        "y": 0.72
-      }
+        "y": 0.52
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 288
+        },
+        {
+          "id": "hit-01",
+          "at": 732
+        },
+        {
+          "id": "recover-start",
+          "at": 822
+        },
+        {
+          "id": "recover-end",
+          "at": 1328
+        }
+      ],
+      "reconstructionBatch": "xs-fx-batch05",
+      "sourceFrames": [
+        "assets/fx/custom/xs05-plate.png",
+        "assets/fx/custom/xs05-figures.png"
+      ],
+      "action": {
+        "cardId": "xs090",
+        "style": "shears",
+        "route": "clasp",
+        "normal": false,
+        "ultimate": true,
+        "releaseMs": 288,
+        "hitTimes": [
+          732
+        ],
+        "recoveryMs": 596,
+        "stride": 0.135,
+        "lift": 0.036,
+        "force": 0.84,
+        "mode": "simultaneous",
+        "sky": false,
+        "sound": "steel",
+        "approach": "cast",
+        "motion": {
+          "contact": 0.48,
+          "arc": 0.29,
+          "ink": "#360f21",
+          "shake": false
+        },
+        "direction": "两臂张开，跨过阵列逐人对合。刃尖相交后剪口重新张开。",
+        "materialFile": "assets/fx/custom/xs05-materials.webp",
+        "ink": "#360f21",
+        "poses": {
+          "windup": {
+            "file": "assets/battle/windup.webp",
+            "height": 0.95949,
+            "width": 0.47898,
+            "left": -0.24798,
+            "tip": [
+              0.19126,
+              -0.72
+            ],
+            "sole": [
+              -0.09264,
+              -0.00592
+            ],
+            "grip": [
+              0.11891,
+              -0.488
+            ]
+          },
+          "strike": {
+            "file": "assets/battle/strike.webp",
+            "height": 0.95073,
+            "width": 0.52842,
+            "left": -0.27667,
+            "tip": [
+              0.18061,
+              -0.39122
+            ],
+            "sole": [
+              -0.09307,
+              -0.00587
+            ],
+            "grip": [
+              0.11926,
+              -0.46986
+            ]
+          },
+          "follow": {
+            "file": "assets/battle/follow.webp",
+            "height": 0.96347,
+            "width": 0.54352,
+            "left": -0.28174,
+            "tip": [
+              0.2228,
+              -0.67205
+            ],
+            "sole": [
+              -0.02493,
+              -0.00595
+            ],
+            "grip": [
+              0.12685,
+              -0.46601
+            ]
+          }
+        },
+        "cells": [
+          [
+            7,
+            7,
+            94,
+            370
+          ],
+          [
+            391,
+            7,
+            370,
+            78
+          ],
+          [
+            7,
+            391,
+            370,
+            304
+          ],
+          [
+            391,
+            391,
+            266,
+            370
+          ]
+        ],
+        "edges": [
+          [
+            0.5957,
+            0.9838,
+            0.9574,
+            0.3081
+          ],
+          [
+            0.0851,
+            0.9487,
+            0.9892,
+            0.7372
+          ],
+          [
+            0.9378,
+            0.9868,
+            0.9892,
+            0.773
+          ],
+          [
+            0.0282,
+            0.9838,
+            0.9812,
+            0.0324
+          ]
+        ],
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 288
+          },
+          {
+            "id": "hit-01",
+            "at": 732
+          },
+          {
+            "id": "recover-start",
+            "at": 822
+          },
+          {
+            "id": "recover-end",
+            "at": 1328
+          }
+        ]
+      },
+      "flight": {
+        "motif": "shears",
+        "colors": [
+          "#ff385f",
+          "#bdefff"
+        ],
+        "hitMode": "simultaneous",
+        "releaseMs": 288,
+        "recoverMs": 822,
+        "targetMode": "allEnemies",
+        "row": null,
+        "diagonal": false,
+        "support": false,
+        "subtitle": "两臂张开，跨过阵列逐人对合。刃尖相交后剪口重新张开。",
+        "tuning": {
+          "chargeMs": 288,
+          "travelMs": 534,
+          "recoveryMs": 506,
+          "scale": 1,
+          "shake": 0,
+          "flash": 0,
+          "cutin": false,
+          "particleScale": 0.78
+        }
+      },
+      "legacyFile": "assets/fx/sequence-v2/xs090-skill-2-batch13.png"
     }
-  ]
+  ],
+  "forge05": {
+    "palette": [
+      "#f34460",
+      "#fff6d0",
+      "#320d23"
+    ],
+    "pull": 0.042,
+    "tilt": -0.038,
+    "slot": 5,
+    "job": "磁轨剪炮手",
+    "look": "齐颌黑短发、灰紫眼、黑红非对称轻型机甲外套、酒红束带，一台银黑双轨电磁步枪，两条炮轨像巨剪刀刃，猩红线圈",
+    "materials": [
+      "向右的长菱形银黑穿甲梭弹，赤红磁轨发光带",
+      "红白急热金属被交叉剪断的X形裂口",
+      "一台透视强烈的双层巨大黑钛磁悬浮轨道剪炮阵列，电容红热，炮口朝右",
+      "一组黄铜弹壳带赤色余烬"
+    ],
+    "normal": {
+      "route": "slug",
+      "sourceType": "hand",
+      "releaseMs": 211,
+      "hitMs": 388,
+      "recoveryMs": 307,
+      "count": 1,
+      "direction": "枪托抵肩，单轨点放"
+    },
+    "skill": {
+      "route": "capacitor",
+      "sourceType": "hand",
+      "releaseMs": 368,
+      "hitMs": 624,
+      "recoveryMs": 429,
+      "count": 1,
+      "direction": "双轨开膛，红热钨梭过甲后退壳"
+    },
+    "ultimate": {
+      "route": "shear",
+      "sourceType": "hand",
+      "releaseMs": 519,
+      "hitMs": 847,
+      "recoveryMs": 571,
+      "count": 2,
+      "direction": "先合尾闩再展轨，双束在两排错位剪切"
+    }
+  }
 }

@@ -94,5 +94,167 @@
         "y": 0.72
       }
     }
-  ]
+  ],
+  "batch10": {
+    "mode": "fxReview=10",
+    "script": "fx/batch10-action.js",
+    "art": {
+      "cells": [
+        [
+          6,
+          6,
+          372,
+          235
+        ],
+        [
+          390,
+          6,
+          372,
+          160
+        ],
+        [
+          774,
+          6,
+          372,
+          340
+        ],
+        [
+          6,
+          390,
+          372,
+          280
+        ],
+        [
+          390,
+          390,
+          372,
+          250
+        ],
+        [
+          774,
+          390,
+          372,
+          250
+        ],
+        [
+          6,
+          774,
+          372,
+          309
+        ]
+      ],
+      "tip": [
+        0.99328,
+        0.487234
+      ],
+      "materialFile": "assets/fx/custom/xs10-atlas.webp",
+      "poses": {
+        "windup": {
+          "file": "assets/fx/custom/xs10-windup.webp",
+          "width": 0.886396,
+          "height": 0.908943,
+          "left": -0.519042,
+          "tip": [
+            0.278573,
+            -0.50168
+          ],
+          "grip": [
+            0.228573,
+            -0.48168
+          ]
+        },
+        "strike": {
+          "file": "assets/fx/custom/xs10-strike.webp",
+          "width": 0.948401,
+          "height": 0.976585,
+          "left": -0.322259,
+          "tip": [
+            0.52186,
+            -0.600325
+          ],
+          "grip": [
+            0.47186,
+            -0.580325
+          ]
+        },
+        "follow": {
+          "file": "assets/fx/custom/xs10-follow.webp",
+          "width": 1.032954,
+          "height": 1.04,
+          "left": -0.513179,
+          "tip": [
+            0.440441,
+            -0.724336
+          ],
+          "grip": [
+            0.390441,
+            -0.704336
+          ]
+        }
+      },
+      "idle": "assets/fx/custom/xs10-idle.webp"
+    },
+    "actions": [
+      {
+        "key": "normal",
+        "skillName": "江报风·普攻",
+        "route": "gust",
+        "style": "xs213",
+        "direction": "压肩跨出，帆缘在腰际横切。",
+        "releaseMs": 117,
+        "hitTimes": [
+          336
+        ],
+        "optionalFollow": false,
+        "baseDuration": 644,
+        "materialFile": "assets/fx/custom/xs10-atlas.webp",
+        "target": "enemy",
+        "diagonal": false,
+        "statusOnly": false,
+        "support": false,
+        "rule": "常规单体",
+        "label": "常规单体"
+      },
+      {
+        "key": "skill",
+        "skillName": "抢港",
+        "route": "tack",
+        "style": "xs213",
+        "direction": "贴浪换舷，前脚止住时，帆刃借惯性从下方兜起。",
+        "releaseMs": 219,
+        "hitTimes": [
+          562
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1060,
+        "materialFile": "assets/fx/custom/xs10-atlas.webp",
+        "target": "enemy",
+        "diagonal": false,
+        "statusOnly": false,
+        "support": false,
+        "rule": "敌方前排1人",
+        "label": "敌方前排1人"
+      },
+      {
+        "key": "xs213-skill-2",
+        "skillName": "飓风抢港",
+        "route": "typhoon",
+        "style": "xs213",
+        "direction": "海面倒吸露出深槽，借风跃过浪顶，折帆俯切过人，水墙在身后合拢。",
+        "releaseMs": 351,
+        "hitTimes": [
+          916
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1658,
+        "materialFile": "assets/fx/custom/xs10-atlas.webp",
+        "target": "enemy",
+        "diagonal": false,
+        "statusOnly": false,
+        "support": false,
+        "rule": "敌方全体/己方全阵",
+        "label": "敌方全体/己方全阵"
+      }
+    ]
+  }
 }

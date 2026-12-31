@@ -5,6 +5,57 @@ const go=fs.readFileSync('backend/model/gacha_tower_runtime.go','utf8');
 const worker=fs.readFileSync('backend/model/gacha_battle_runtime.go','utf8');
 const bootstrap=worker.match(/const battleNodeBootstrap\s*=\s*`([^`]+)`/)[1];
 const team=['c24','c11','c05','c14','xs078','c26'];
+function loadRuntime() {
+  const vm = require('node:vm');
+  const host = {addEventListener() {}};
+  host.window = host.globalThis = host;
+  const context = vm.createContext(host);
+  for (const script of bundle.scripts) vm.runInContext(script, context, {timeout:5000});
+  return host;
+}
+
+test('pending curio slots keep their unlock levels, weights and strict key checks', () => {
+  assert.equal(bundle.battleContractVersion, 2);
+  const rules = loadRuntime().FrostEquipmentRules;
+  const make = (modules, level = 150, quality = 'galaxy') =>
+    rules.item('curios', {template:'02', quality, level, rank:1, modules});
+  const bonus = (modules, level) => rules.curioItem(make(modules, level)).bonus;
+  assert.deepEqual([...make([null, 'hp']).modules], [null, 'hp']);
+  assert.deepEqual(bonus([null, null]), bonus([]));
+  assert.equal(bonus([null, 'hp'], 149).hp, undefined);
+  assert.equal(bonus(['hp', null], 99).hp, undefined);
+  assert.equal(bonus(['hp', null], 100).hp, 2 * bonus([null, 'hp'], 150).hp);
+  for (const bad of [['_'], ['unknown'], [false], ['hp','hp'], ['def'], [null,null,null], 'hp']) {
+    assert.throws(() => make(bad), /奇物模块/);
+  }
+  assert.throws(() => make([null,null], 1, 'red'), /奇物模块/);
+});
+
+test('tower preserves reborn levels and pending slots across floor boundaries and rejects invalid snapshots', () => {
+  const server = loadRuntime().FrostTowerServer;
+  const input = structuredClone(request);
+  const equipment = {curio:{template:'02', quality:'red', level:100, rank:1, modules:[null]}};
+  input.nativeUnits[0].equipment = equipment;
+  input.equipment = {ally:{0:equipment}};
+  input.nativeUnits[0].unit.level = 0;
+  input.nativeUnits[1].unit.level = 150;
+  for (const floor of [1, 5, 6, 50, 51, 150, 151, 500]) {
+    const path = Array(Math.floor((floor-1)%50/5)+1).fill('blade');
+    const report = server.simulate({...input, floor, path});
+    assert.equal(report.version, 2);
+    assert.equal(report.allies[0].level, 0);
+    assert.equal(report.allies[1].level, 150);
+    assert.ok(report.events.length);
+  }
+  for (const bad of [{level:-1}, {level:151}, {level:1.5}, {level:'0'}, {slot:1}, {girlId:team[1]}]) {
+    const invalid = structuredClone(input);
+    Object.assign(invalid.nativeUnits[0].unit, bad);
+    assert.throws(() => server.simulate(invalid), /服务器阵位属性不匹配/);
+  }
+  const shuffled = structuredClone(input);
+  shuffled.nativeUnits.reverse();
+  assert.throws(() => server.simulate(shuffled), /服务器阵位属性不匹配/);
+});
 const request={team,floor:150,seed:196613,blessing:'edge',path:Array(10).fill('blade'),equipment:{},nativeUnits:team.map((girlId,slot)=>({star:12,unit:{girlId,slot,level:80,hp:50000,maxHp:50000,atk:12000,spAtk:8000,def:3000,spDef:2500,spd:1000,cr:40,cd:100,ehr:0,res:60,rage:20,shield:5000,img:'assets/test.webp'}}))};
 test('the exact server subprocess bootstrap executes the embedded calibrated engine and produces replay-safe types',()=>{
   const r=spawnSync(process.execPath,['--max-old-space-size=256','-e',bootstrap,'tower'],{input:JSON.stringify({scripts:bundle.scripts,request}),encoding:'utf8',timeout:25000,maxBuffer:32*1024*1024});
@@ -41,7 +92,7 @@ test('tower snapshots apply per-card star routes and retain legacy enemy growth 
 });
 test('embedded tower retains all 500 generated floors, exact 80/90 boundary and no client-executable scripts',()=>{
   assert.equal(design.version,'tower-2');assert.equal(design.floors.length,500);assert.equal(design.floors[149].targetLevel,80);assert.equal(design.floors[150].targetLevel,90);
-  assert(go.includes('gachaSquadUnits(t.Locked.state()'));assert(go.includes('cryptorand.Read(seed[:]'));assert(go.includes('runGachaBattleWorker("tower", request)'));assert(!go.includes('in.Config'));
+  assert(go.includes('gachaSquadUnits(t.Locked.state()'));assert(go.includes('cryptorand.Read(seed[:]'));assert(go.includes('runEncounterReport("tower", request, len(t.Locked.Squad))'));assert(!go.includes('in.Config'));
 });
 test('tower encounters apply 80 percent to enemy stats after the floor modifiers',()=>{
   const previousScripts=bundle.scripts.map(script=>script.replace('const strength=.8;','const strength=1;'));

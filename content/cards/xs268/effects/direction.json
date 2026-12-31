@@ -49,5 +49,175 @@
     "assets/fx/custom/skill-impact.png",
     "assets/fx/custom/ult-impact.png"
   ],
-  "status": "in_progress"
+  "status": "in_progress",
+  "batch17": {
+    "title": "XS 第十七批 · 悬丝断海",
+    "palette": {
+      "primary": "#ff5035",
+      "accent": "#fff1bc",
+      "tone": "#291828",
+      "vignette": "#3B233B"
+    },
+    "element": "steel",
+    "role": "support",
+    "rarity": "S",
+    "source": "assets/fx/custom/xs17-poses.png",
+    "material": "assets/fx/custom/xs17-plate.png",
+    "prompt": "xs17-prompts.md",
+    "voice": "content/cards/xs268/assets/audio/xs17-ultimate.mp3",
+    "staging": "右向标准直立，脚底居中，敌方整组水平镜像。接触只随实际战报。禁止添加光球、整屏白闪和虚构伤害。",
+    "actions": [
+      {
+        "key": "normal",
+        "skillName": "陆定极·普攻",
+        "route": "nail",
+        "sourceType": "hand",
+        "sourceAnchor": "出手姿态的器尖",
+        "hitAnchor": "胸腰",
+        "hitMs": 341,
+        "endMs": 672,
+        "direction": "磁钉从握点直刺，红刃朝向目标。",
+        "curve": "握点起飞，沿抛物弧加速",
+        "arc": 0.01,
+        "targetMode": "enemy",
+        "releaseMs": 119,
+        "hitTimes": [
+          341
+        ],
+        "baseDuration": 672,
+        "observed": [
+          {
+            "count": 6,
+            "actual": "normal",
+            "targets": [
+              "e2"
+            ],
+            "registrations": []
+          },
+          {
+            "count": 3,
+            "actual": "normal",
+            "targets": [
+              "e2"
+            ],
+            "registrations": []
+          },
+          {
+            "count": 1,
+            "actual": "normal",
+            "targets": [
+              "e0"
+            ],
+            "registrations": []
+          }
+        ],
+        "description": "对一名敌人造成100%特攻伤害，获得30怒气。"
+      },
+      {
+        "key": "skill",
+        "skillName": "锤与钉",
+        "route": "magnet",
+        "sourceType": "link",
+        "sourceAnchor": "锤手与磁钉两端",
+        "hitAnchor": "胸腰",
+        "hitMs": 615,
+        "endMs": 1108,
+        "direction": "锤手与敌列磁钉两端亮起，铁砂被牵成弧形。",
+        "curve": "从登记端沿垂弧收紧",
+        "arc": -0.11,
+        "targetMode": "enemy",
+        "releaseMs": 253,
+        "hitTimes": [
+          615
+        ],
+        "baseDuration": 1108,
+        "observed": [
+          {
+            "count": 6,
+            "actual": "skill",
+            "targets": [],
+            "registrations": [
+              {
+                "kind": "pole",
+                "uid": "a2"
+              },
+              {
+                "kind": "pole",
+                "uid": "e2"
+              }
+            ]
+          },
+          {
+            "count": 3,
+            "actual": "skill",
+            "targets": [],
+            "registrations": [
+              {
+                "kind": "pole",
+                "uid": "a2"
+              },
+              {
+                "kind": "pole",
+                "uid": "e2"
+              }
+            ]
+          },
+          {
+            "count": 1,
+            "actual": "skill",
+            "targets": [],
+            "registrations": []
+          }
+        ],
+        "description": "本人⑥、③为郑衡锤时，把他与敌方右列1名合法目标连为磁极2轮。该敌受到另一名友方的常规直接攻击后，锤手得1层蓄势，每轮1次、每次连极最多补2层。磁势兑现时锤手消耗的蓄势至多2层，剩余层保留；本效果不提高普通蓄势3层上限。任一端离列或本人退场则解极。 【磁狱重构】锤与钉强行钉入南北磁极：打星墙75%伤害直接化为磁暴真伤劈死后排主C！"
+      },
+      {
+        "key": "xs268-skill-2",
+        "skillName": "磁暴坍缩",
+        "route": "collapse",
+        "sourceType": "sky",
+        "sourceAnchor": "实际受击列上方",
+        "hitAnchor": "下沿",
+        "hitMs": 1042,
+        "endMs": 1811,
+        "direction": "半环先吸起铁砂，磁锤从受击列上空落下，碎屑内卷。",
+        "curve": "从高处加速下落",
+        "arc": 0.02,
+        "targetMode": "column",
+        "releaseMs": 448,
+        "hitTimes": [
+          1042
+        ],
+        "baseDuration": 1811,
+        "observed": [
+          {
+            "count": 6,
+            "actual": "xs268-skill-2",
+            "targets": [
+              "e2",
+              "e5"
+            ],
+            "registrations": []
+          },
+          {
+            "count": 3,
+            "actual": "xs268-skill-2",
+            "targets": [
+              "e2"
+            ],
+            "registrations": []
+          },
+          {
+            "count": 1,
+            "actual": "xs268-skill-2",
+            "targets": [
+              "e0"
+            ],
+            "registrations": []
+          }
+        ],
+        "description": "【磁狱重构】【觉醒必杀】磁暴坍缩！磁极剧烈坍缩震晕敌列、碎盾65%并触发75%磁极传导斩杀主核！"
+      }
+    ]
+  }
 }

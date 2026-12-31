@@ -49,5 +49,167 @@
     "assets/fx/custom/skill-impact.png",
     "assets/fx/custom/ult-impact.png"
   ],
-  "status": "in_progress"
+  "status": "in_progress",
+  "batch17": {
+    "title": "XS 第十七批 · 悬丝断海",
+    "palette": {
+      "primary": "#e94470",
+      "accent": "#5ee6ec",
+      "tone": "#24122f",
+      "vignette": "#205759"
+    },
+    "element": "time",
+    "role": "control",
+    "rarity": "S",
+    "source": "assets/fx/custom/xs17-poses.png",
+    "material": "assets/fx/custom/xs17-plate.png",
+    "prompt": "xs17-prompts.md",
+    "voice": "content/cards/xs240/assets/audio/xs17-ultimate.mp3",
+    "staging": "右向标准直立，脚底居中，敌方整组水平镜像。接触只随实际战报。禁止添加光球、整屏白闪和虚构伤害。",
+    "actions": [
+      {
+        "key": "normal",
+        "skillName": "丁延更·普攻",
+        "route": "baton",
+        "sourceType": "hand",
+        "sourceAnchor": "出手姿态的器尖",
+        "hitAnchor": "胸腰",
+        "hitMs": 347,
+        "endMs": 654,
+        "direction": "更梆从握点横扫，第一拍落在目标身前。",
+        "curve": "握点起飞，沿抛物弧加速",
+        "arc": 0.08,
+        "targetMode": "enemy",
+        "releaseMs": 118,
+        "hitTimes": [
+          347
+        ],
+        "baseDuration": 654,
+        "observed": [
+          {
+            "count": 6,
+            "actual": "normal",
+            "targets": [
+              "e2"
+            ],
+            "registrations": []
+          },
+          {
+            "count": 3,
+            "actual": "normal",
+            "targets": [
+              "e2"
+            ],
+            "registrations": []
+          },
+          {
+            "count": 1,
+            "actual": "normal",
+            "targets": [
+              "e0"
+            ],
+            "registrations": []
+          }
+        ],
+        "description": "对一名敌人造成100%特攻伤害，获得30怒气。"
+      },
+      {
+        "key": "skill",
+        "skillName": "再等一更",
+        "route": "hourglass",
+        "sourceType": "mark",
+        "sourceAnchor": "迟滞对象的更筹",
+        "hitAnchor": "胸腰",
+        "hitMs": 619,
+        "endMs": 1085,
+        "direction": "被迟滞者身侧的更筹骤停，漏刻余水悬而未落。",
+        "curve": "绕旧记号弧形内收",
+        "arc": 0.49,
+        "targetMode": "enemy",
+        "releaseMs": 217,
+        "hitTimes": [
+          619
+        ],
+        "baseDuration": 1085,
+        "observed": [
+          {
+            "count": 6,
+            "actual": "skill",
+            "targets": [],
+            "registrations": [
+              {
+                "kind": "delay",
+                "uid": "e2"
+              }
+            ]
+          },
+          {
+            "count": 3,
+            "actual": "skill",
+            "targets": [],
+            "registrations": [
+              {
+                "kind": "delay",
+                "uid": "e2"
+              }
+            ]
+          },
+          {
+            "count": 1,
+            "actual": "skill",
+            "targets": [],
+            "registrations": []
+          }
+        ],
+        "description": "本人⑥时给敌方右列1人迟滞至下轮末；其下次登记兑现或所属机关下次工作延后1轮，只延后1件，记为待办。机关待办挤掉下轮同一时点原定的1次正常工作，不延长造物寿命；机关先到期则待办作废。同一来源每2轮最多迟滞1次。无登记或机关时改为速度-15%持续1轮。 实战修订：优先给敌方右列1人迟滞；右列没有可延后的登记或机关来源时，可选择其他列1名实际来源。迟滞保留2轮；待办兑现或取消都占掉原定的那次工作，不重置冷却或次数。 【时劫重构】再等一更强制迟滞敌方关键技能并刻录「时债账簿」，累计两层直接抢夺额外回合！"
+      },
+      {
+        "key": "xs240-skill-2",
+        "skillName": "五更停摆",
+        "route": "clock",
+        "sourceType": "sky",
+        "sourceAnchor": "敌列上方漏刻",
+        "hitAnchor": "下沿",
+        "hitMs": 1114,
+        "endMs": 1927,
+        "direction": "更楼悬在受击列上方，瀑布凝住，解冻时余水下落。",
+        "curve": "从高处加速下落",
+        "arc": 0.43,
+        "targetMode": "column",
+        "releaseMs": 397,
+        "hitTimes": [
+          1114
+        ],
+        "baseDuration": 1927,
+        "observed": [
+          {
+            "count": 6,
+            "actual": "xs240-skill-2",
+            "targets": [
+              "e2",
+              "e5"
+            ],
+            "registrations": []
+          },
+          {
+            "count": 3,
+            "actual": "xs240-skill-2",
+            "targets": [
+              "e2"
+            ],
+            "registrations": []
+          },
+          {
+            "count": 1,
+            "actual": "xs240-skill-2",
+            "targets": [
+              "e0"
+            ],
+            "registrations": []
+          }
+        ],
+        "description": "【时劫重构】【觉醒必杀】五更停摆！时间骤停穿防震晕敌列、碎盾70%抽怒，并抢夺一次时空额外回合！"
+      }
+    ]
+  }
 }

@@ -110,14 +110,20 @@ class ReleasePrivacyTests(unittest.TestCase):
     def test_optimized_runtime_art_matches_its_current_delivery_record(self):
         provenance = json.loads((PROJECT/'assets/PROVENANCE.json').read_text(encoding='utf-8'))
         retired = {row['path']: row for row in provenance.get('unused_image_cleanup_20261210', {}).get('files', [])}
-        for row in provenance['runtime_webp_compression_20261209']['files']:
+        optimized = provenance['runtime_webp_compression_20261209']['files']
+        refreshed = provenance.get('monster_art_refresh_20261230', {}).get('files', {})
+        self.assertLessEqual(refreshed.keys(), {row['path'] for row in optimized})
+        for row in optimized:
             with self.subTest(asset=row['path']):
-                self.assert_artwork_digest(provenance, row['path'], row['sha256'])
+                delivery = refreshed.get(row['path'], row)
+                if row['path'] in refreshed:
+                    self.assertEqual(delivery['previous_sha256'], row['sha256'])
+                self.assert_artwork_digest(provenance, row['path'], delivery['sha256'])
                 if row['path'] in retired:
-                    self.assertEqual(retired[row['path']]['bytes'], row['bytes'])
+                    self.assertEqual(retired[row['path']]['bytes'], delivery['bytes'])
                 else:
                     data = (PROJECT/row['path']).read_bytes()
-                    self.assertEqual(len(data), row['bytes'])
+                    self.assertEqual(len(data), delivery['bytes'])
                     self.assertEqual(data[:4], b'RIFF')
                     self.assertEqual(data[8:12], b'WEBP')
                 self.assertTrue(row['dimensions_preserved'])

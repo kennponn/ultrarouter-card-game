@@ -1,53 +1,463 @@
 {
   "cardId": "xs067",
-  "atlasId": "xs067",
   "name": "危昙",
-  "element": "thunder",
-  "role": "caster",
-  "batch": 8,
-  "archetype": "沧雷超导（湿+电+冰 · 感电破墙链）",
-  "mechanic": "沧雷超导（湿+电+冰 · 感电破墙链） · 抱云渡雷",
-  "subPalette": {
-    "key": "r5_thunder_cloud_embrace",
-    "label": "抱云渡雷",
-    "primary": "#8A66F5",
-    "accent": "#E0FAFF",
-    "tone": "#1A163D",
-    "vignette": "#372B7A",
-    "envTheme": "thunder_storm"
+  "batch": "xs-fx-batch04",
+  "style": "stormVein",
+  "palette": [
+    "#7c82ff",
+    "#c0fbff",
+    "#1c194f"
+  ],
+  "reviewNote": "小技能与必杀的训练目标依次为e0 e1 e2 e3 e4 e5、e0 e1 e2 e3 e4 e5。以实时战报为准，保留原引擎的状态与护盾时限。",
+  "poses": {
+    "windup": {
+      "size": [
+        333,
+        648
+      ],
+      "mirrorX": 167.56,
+      "sole": [
+        200.63,
+        639.28
+      ],
+      "grip": [
+        202.17,
+        168.86
+      ],
+      "tip": [
+        220.63,
+        143.45
+      ]
+    },
+    "strike": {
+      "size": [
+        317,
+        648
+      ],
+      "mirrorX": 152.9,
+      "sole": [
+        183.01,
+        639.97
+      ],
+      "grip": [
+        264.94,
+        33.0
+      ],
+      "tip": [
+        280.35,
+        9.17
+      ]
+    },
+    "follow": {
+      "size": [
+        385,
+        648
+      ],
+      "mirrorX": 278.34,
+      "sole": [
+        312.56,
+        637.14
+      ],
+      "grip": [
+        350.76,
+        248.07
+      ],
+      "tip": [
+        372.25,
+        262.39
+      ]
+    }
   },
+  "sourceBoxes": [
+    [
+      7,
+      451,
+      676,
+      1330
+    ],
+    [
+      647,
+      321,
+      706,
+      1461
+    ],
+    [
+      1290,
+      490,
+      758,
+      1287
+    ]
+  ],
+  "sourceMaterial": {
+    "file": "assets/fx/custom/xs04-atlas.webp",
+    "cells": [
+      [
+        4,
+        4,
+        209,
+        376
+      ],
+      [
+        388,
+        4,
+        376,
+        218
+      ],
+      [
+        4,
+        388,
+        376,
+        180
+      ],
+      [
+        388,
+        388,
+        376,
+        151
+      ],
+      [
+        4,
+        772,
+        321,
+        120
+      ],
+      [
+        388,
+        772,
+        312,
+        120
+      ]
+    ],
+    "edges": [
+      [
+        0.55742,
+        0.97473,
+        0.94498,
+        0.23005
+      ],
+      [
+        0.58378,
+        0.94266,
+        0.97207,
+        0.4289
+      ],
+      [
+        0.34574,
+        0.94167,
+        0.97473,
+        0.41944
+      ],
+      [
+        0.31516,
+        0.92384,
+        0.95612,
+        0.6457
+      ],
+      [
+        0.67601,
+        0.82917,
+        0.91121,
+        0.49583
+      ],
+      [
+        0.58494,
+        0.82917,
+        0.90865,
+        0.5125
+      ]
+    ],
+    "anchors": [
+      [
+        0.55742,
+        0.97473
+      ],
+      [
+        0.49021,
+        0.5
+      ],
+      [
+        0.52936,
+        0.72933
+      ],
+      [
+        0.95612,
+        0.6457
+      ],
+      [
+        0.91121,
+        0.49583
+      ],
+      [
+        0.5,
+        0.5
+      ]
+    ],
+    "sources": [
+      {
+        "file": "xs04-plate.png",
+        "box": [
+          212,
+          0,
+          559,
+          1022
+        ],
+        "mirrored": false
+      },
+      {
+        "file": "xs04-plate.png",
+        "box": [
+          1024,
+          274,
+          1024,
+          584
+        ],
+        "mirrored": false
+      },
+      {
+        "file": "xs04-plate.png",
+        "box": [
+          16,
+          1281,
+          990,
+          462
+        ],
+        "mirrored": false
+      },
+      {
+        "file": "xs04-plate.png",
+        "box": [
+          1055,
+          1367,
+          963,
+          374
+        ],
+        "mirrored": false
+      },
+      {
+        "file": "skill-impact.png",
+        "axis": [
+          44,
+          174,
+          171,
+          275
+        ],
+        "thickness": 58,
+        "basis": 340
+      },
+      {
+        "file": "skill-impact.png",
+        "axis": [
+          39,
+          264,
+          294,
+          267
+        ],
+        "thickness": 94,
+        "basis": 340
+      }
+    ]
+  },
+  "layers": [
+    "后层压暗和体积反照，宽面移到人物后方",
+    "前层仅保留运动刃口、接触亮面和精绘碎片"
+  ],
+  "avoid": [
+    "遮挡血条、状态与脸部",
+    "整人翻转放大",
+    "几何占位",
+    "全屏白闪",
+    "额外结算"
+  ],
   "skills": {
+    "normal": {
+      "skillKey": "normal",
+      "skillName": "危昙·普攻",
+      "skillText": "造成 100% 特攻 特殊伤害，获得 35 怒气。",
+      "variant": "default",
+      "target": "single",
+      "visualDirection": "拢电到指节，短电蛇斜掠，枝端反亮。",
+      "hitTimes": [
+        387
+      ],
+      "durationMs": 723,
+      "scope": "targets",
+      "actionTrack": {
+        "route": "spark",
+        "sky": false,
+        "releaseMs": 174,
+        "hitMode": "simultaneous",
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 174
+          },
+          {
+            "id": "hit-01",
+            "at": 387
+          },
+          {
+            "id": "recover-start",
+            "at": 477
+          },
+          {
+            "id": "recover-end",
+            "at": 723
+          }
+        ],
+        "contactHeight": 0.48,
+        "actors": "支撑脚定位，局部腕角先行，随动姿态和衣摆延迟退净。",
+        "spatial": "每个有效 UID 独立定位，拦截不绘命中"
+      },
+      "trainingSample": [
+        {
+          "uid": "e0",
+          "damage": 299
+        }
+      ]
+    },
     "skill": {
       "skillKey": "skill",
       "skillName": "递雷",
       "skillText": "各 125% 特攻雷伤；对潮湿目标添加感电 2 回合。 【沧雷重构】递雷覆盖敌阵全员挂感电并强化对盾伤害，令星墙沦为导电引雷针。",
-      "mood": "fury",
-      "branchTag": "skill-fury",
-      "visualDirection": "雷云渡电笼罩敌方全员挂上感电，将星墙化作导电引雷针",
-      "durationMs": 2460,
+      "variant": "default",
+      "target": "allEnemies",
+      "visualDirection": "托云分层，六股支雷从天幕外向下先导，触地后贴地分叉。",
       "hitTimes": [
-        1240
+        688
       ],
-      "scope": "targets"
+      "durationMs": 1191,
+      "scope": "targets",
+      "actionTrack": {
+        "route": "relay",
+        "sky": true,
+        "releaseMs": 295,
+        "hitMode": "simultaneous",
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 295
+          },
+          {
+            "id": "hit-01",
+            "at": 688
+          },
+          {
+            "id": "recover-start",
+            "at": 778
+          },
+          {
+            "id": "recover-end",
+            "at": 1191
+          }
+        ],
+        "contactHeight": 0.51,
+        "actors": "支撑脚定位，局部腕角先行，随动姿态和衣摆延迟退净。",
+        "spatial": "每个有效 UID 独立定位，拦截不绘命中"
+      },
+      "trainingSample": [
+        {
+          "uid": "e0",
+          "damage": 374
+        },
+        {
+          "uid": "e1",
+          "damage": 991
+        },
+        {
+          "uid": "e2",
+          "damage": 374
+        },
+        {
+          "uid": "e3",
+          "damage": 374
+        },
+        {
+          "uid": "e4",
+          "damage": 374
+        },
+        {
+          "uid": "e5",
+          "damage": 374
+        }
+      ]
     },
     "ultimate": {
       "skillKey": "xs067-skill-2",
       "skillName": "抱云",
       "skillText": "蓄力一次行动，下次可行动时各 260% 特攻并清空感电；被硬控打断返还 40 怒。蓄力期间受到的伤害 -20%。 【沧雷重构】抱云天劫引爆所有感电与「沧雷超导链电」，高压穿盾雷暴直斩敌方最高攻并高概率麻痹！",
-      "mood": "rage",
-      "branchTag": "xs067-skill-2-rage",
-      "visualDirection": "苍穹雷云抱合炸裂，全屏紫白天劫引爆沧雷超导链电碎盾斩核",
-      "durationMs": 3600,
+      "variant": "default",
+      "target": "allEnemies",
+      "visualDirection": "双臂托天，云腹冷光向内翻动，主雷由天顶向各目标急坠，落点电瓷碎开后返照云底。",
       "hitTimes": [
-        1880
+        902
       ],
-      "scope": "shared"
+      "durationMs": 1597,
+      "scope": "targets",
+      "actionTrack": {
+        "route": "thunder",
+        "sky": true,
+        "releaseMs": 433,
+        "hitMode": "simultaneous",
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 433
+          },
+          {
+            "id": "hit-01",
+            "at": 902
+          },
+          {
+            "id": "recover-start",
+            "at": 992
+          },
+          {
+            "id": "recover-end",
+            "at": 1597
+          }
+        ],
+        "contactHeight": 0.51,
+        "actors": "支撑脚定位，局部腕角先行，随动姿态和衣摆延迟退净。",
+        "spatial": "每个有效 UID 独立定位，拦截不绘命中"
+      },
+      "trainingSample": [
+        {
+          "uid": "e0",
+          "damage": 778
+        },
+        {
+          "uid": "e1",
+          "damage": 2062
+        },
+        {
+          "uid": "e2",
+          "damage": 778
+        },
+        {
+          "uid": "e3",
+          "damage": 778
+        },
+        {
+          "uid": "e4",
+          "damage": 778
+        },
+        {
+          "uid": "e5",
+          "damage": 778
+        }
+      ]
     }
-  },
-  "assets": [
-    "assets/fx/custom/cast-seal.png",
-    "assets/fx/custom/skill-impact.png",
-    "assets/fx/custom/ult-impact.png"
-  ],
-  "status": "in_progress"
+  }
 }

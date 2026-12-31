@@ -229,7 +229,7 @@ func curioBonuses(i gachaCurio) (gachaGemBonus, gachaGemBonus) {
 	return curioBonusesFor(i, false)
 }
 
-func curioBonusesFor(i gachaCurio, previous bool) (gachaGemBonus, gachaGemBonus) {
+func curioBonusesFor(i gachaCurio, previous bool, previousRank ...bool) (gachaGemBonus, gachaGemBonus) {
 	flat, bonus := gachaGemBonus{}, gachaGemBonus{}
 	q, t := gachaCurios.Qualities[curioQuality(i.Quality)], gachaCurios.Templates[i.Template]
 	if previous && q.Previous != nil {
@@ -247,7 +247,7 @@ func curioBonusesFor(i gachaCurio, previous bool) (gachaGemBonus, gachaGemBonus)
 	if q.Lines > 0 {
 		shares := [][]float64{nil, {1}, {.6, .4}, {.5, .3, .2}, {.4, .3, .2, .1}}[q.Lines]
 		keys := append(slices.Clone(t.Directed), i.Modules...)
-		budget := (q.Budget + float64(i.Rank-1)*q.Step) * curioMilestone(i.Rank)
+		budget := (q.Budget + equipmentRankSteps(i.Rank, i.Quality == "apocalypse", previous || len(previousRank) > 0 && previousRank[0])*q.Step) * curioMilestone(i.Rank)
 		for n := 0; n < q.Lines; n++ {
 			if keys[n] != "_" && i.Level >= []int{1, 50, 100, 150}[n] {
 				bonus[keys[n]] += budget * shares[n] * gachaCurios.Conversion[keys[n]]

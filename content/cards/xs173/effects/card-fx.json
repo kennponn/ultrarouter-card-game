@@ -94,5 +94,164 @@
         "y": 0.72
       }
     }
-  ]
+  ],
+  "batch11": {
+    "mode": "fxReview=11",
+    "script": "fx/batch11-action.js",
+    "art": {
+      "cells": [
+        [
+          6,
+          6,
+          372,
+          220
+        ],
+        [
+          390,
+          6,
+          372,
+          263
+        ],
+        [
+          774,
+          6,
+          356,
+          372
+        ],
+        [
+          6,
+          390,
+          312,
+          237
+        ],
+        [
+          390,
+          390,
+          372,
+          269
+        ],
+        [
+          774,
+          390,
+          372,
+          294
+        ],
+        [
+          6,
+          774,
+          372,
+          339
+        ]
+      ],
+      "poses": {
+        "windup": {
+          "file": "assets/fx/custom/xs11-windup.webp",
+          "width": 0.414448,
+          "height": 1.010848,
+          "left": -0.262568,
+          "tip": [
+            0.101338,
+            -0.339645
+          ],
+          "grip": [
+            0.051338,
+            -0.319645
+          ]
+        },
+        "strike": {
+          "file": "assets/fx/custom/xs11-strike.webp",
+          "width": 0.600444,
+          "height": 1.010848,
+          "left": -0.405744,
+          "tip": [
+            0.1482,
+            -0.727811
+          ],
+          "grip": [
+            0.0982,
+            -0.707811
+          ]
+        },
+        "follow": {
+          "file": "assets/fx/custom/xs11-follow.webp",
+          "width": 0.66716,
+          "height": 1.025,
+          "left": -0.401468,
+          "tip": [
+            0.225257,
+            -0.557988
+          ],
+          "grip": [
+            0.175257,
+            -0.537988
+          ]
+        }
+      },
+      "idle": "assets/fx/custom/xs11-idle.webp",
+      "tip": [
+        0.987903,
+        0.261364
+      ],
+      "materialFile": "assets/fx/custom/xs11-atlas.webp"
+    },
+    "actions": [
+      {
+        "key": "normal",
+        "skillName": "沈借青·普攻",
+        "route": "bud",
+        "style": "xs173",
+        "direction": "腕间抖出嫩梢，受阻时枝头反卷。",
+        "releaseMs": 158,
+        "hitTimes": [
+          428
+        ],
+        "optionalFollow": false,
+        "baseDuration": 773,
+        "materialFile": "assets/fx/custom/xs11-atlas.webp",
+        "target": "enemy",
+        "statusOnly": false,
+        "support": false,
+        "rule": "one m100",
+        "label": "常规单体"
+      },
+      {
+        "key": "skill",
+        "skillName": "截中段",
+        "route": "graft",
+        "style": "xs173",
+        "direction": "藤梢向两侧分出，先弯后直，把同伴松散的线重新搭上。",
+        "releaseMs": 268,
+        "hitTimes": [
+          698
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1204,
+        "materialFile": "assets/fx/custom/xs11-atlas.webp",
+        "target": "team",
+        "statusOnly": false,
+        "support": true,
+        "rule": "team heal120 shield100 cleanse",
+        "label": "一组已辨明两端的活线"
+      },
+      {
+        "key": "xs173-skill-2",
+        "skillName": "换搭子",
+        "route": "arbor",
+        "style": "xs173",
+        "direction": "两条绞藤从两端相向攀援。绷紧时花簇承重下沉，叶柄弹回，花瓣才顺风漂走。",
+        "releaseMs": 401,
+        "hitTimes": [
+          1057
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1791,
+        "materialFile": "assets/fx/custom/xs11-atlas.webp",
+        "target": "team",
+        "statusOnly": false,
+        "support": true,
+        "rule": "team heal165 shield125 inspire",
+        "label": "本人经手的旧线与两名愿接线的友方"
+      }
+    ]
+  }
 }

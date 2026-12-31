@@ -94,5 +94,617 @@
         "y": 0.72
       }
     }
-  ]
+  ],
+  "batch17": {
+    "preset": "xs-fx-batch17",
+    "runtime": "fx/batch17-action.js",
+    "paint": "fx/batch17-draw.js",
+    "entries": [
+      {
+        "cardId": "xs161",
+        "skillKey": "normal",
+        "skillName": "蓝翠微·普攻",
+        "name": "蓝翠微",
+        "palette": {
+          "primary": "#66d8b3",
+          "accent": "#eaffbe",
+          "tone": "#132b2b",
+          "vignette": "#235943"
+        },
+        "variant": "default",
+        "defaultVariant": true,
+        "mode": "action",
+        "slug": "xs161-dart",
+        "hitTimes": [
+          397
+        ],
+        "baseDuration": 725,
+        "action": {
+          "cells": [
+            [
+              6,
+              6,
+              372,
+              180
+            ],
+            [
+              390,
+              6,
+              372,
+              357
+            ],
+            [
+              774,
+              6,
+              372,
+              314
+            ],
+            [
+              6,
+              390,
+              372,
+              264
+            ],
+            [
+              390,
+              390,
+              372,
+              337
+            ],
+            [
+              774,
+              390,
+              372,
+              316
+            ],
+            [
+              6,
+              774,
+              372,
+              346
+            ]
+          ],
+          "poses": {
+            "windup": {
+              "file": "assets/fx/custom/xs17-windup.webp",
+              "width": 0.498012,
+              "height": 0.997018,
+              "left": -0.22496,
+              "tip": [
+                0.224344,
+                -0.393638
+              ],
+              "grip": [
+                0.174344,
+                -0.373638
+              ]
+            },
+            "strike": {
+              "file": "assets/fx/custom/xs17-strike.webp",
+              "width": 0.593439,
+              "height": 1.000994,
+              "left": -0.248221,
+              "tip": [
+                0.310427,
+                -0.444334
+              ],
+              "grip": [
+                0.260427,
+                -0.424334
+              ]
+            },
+            "follow": {
+              "file": "assets/fx/custom/xs17-follow.webp",
+              "width": 0.534791,
+              "height": 0.999006,
+              "left": -0.255169,
+              "tip": [
+                0.239861,
+                -0.428429
+              ],
+              "grip": [
+                0.189861,
+                -0.408429
+              ]
+            }
+          },
+          "idle": "assets/fx/custom/xs17-idle.webp",
+          "tip": [
+            0.990591,
+            0.141667
+          ],
+          "materialFile": "assets/fx/custom/xs17-atlas.webp",
+          "style": "xs161",
+          "cardId": "xs161",
+          "normal": true,
+          "ultimate": false,
+          "route": "dart",
+          "releaseMs": 148,
+          "hitTimes": [
+            397
+          ],
+          "recoveryMs": 328,
+          "mode": "simultaneous",
+          "sourceType": "hand",
+          "sourceAnchor": "出手姿态的器尖",
+          "hitAnchor": "胸腰",
+          "hitMs": 397,
+          "endMs": 725,
+          "sky": false,
+          "approach": "cast",
+          "stride": 0.086,
+          "pull": 0.061,
+          "tilt": -0.074,
+          "lift": 0.028,
+          "support": false,
+          "direction": "梨叶从握点脱手，先贴近再刺入。",
+          "sound": "xs161",
+          "line": "梨花落尽，封脉！",
+          "statusOnly": false,
+          "keepReducedStances": true,
+          "force": 0.52,
+          "motion": {
+            "arc": 0.09,
+            "contact": 0.45,
+            "ink": "#132b2b",
+            "shake": false
+          }
+        },
+        "scope": "targets",
+        "layer": "both",
+        "playbackRate": 1,
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 148
+          },
+          {
+            "id": "hit-01",
+            "at": 397
+          },
+          {
+            "id": "recover-start",
+            "at": 487
+          },
+          {
+            "id": "recover-end",
+            "at": 725
+          }
+        ],
+        "flight": {
+          "motif": "xs161",
+          "colors": [
+            "#66d8b3",
+            "#eaffbe"
+          ],
+          "releaseMs": 148,
+          "recoverMs": 487,
+          "hitMode": "simultaneous",
+          "targetMode": "enemy",
+          "targetCount": 1,
+          "support": false,
+          "subtitle": "梨叶从握点脱手，先贴近再刺入。",
+          "tuning": {
+            "chargeMs": 148,
+            "travelMs": 339,
+            "recoveryMs": 238,
+            "shake": 0,
+            "flash": 0,
+            "scale": 1,
+            "cutin": false,
+            "particleScale": 0.8
+          }
+        }
+      },
+      {
+        "cardId": "xs161",
+        "skillKey": "skill",
+        "skillName": "点青",
+        "name": "蓝翠微",
+        "palette": {
+          "primary": "#66d8b3",
+          "accent": "#eaffbe",
+          "tone": "#132b2b",
+          "vignette": "#235943"
+        },
+        "variant": "default",
+        "defaultVariant": true,
+        "mode": "action",
+        "slug": "xs161-sprig",
+        "hitTimes": [
+          693
+        ],
+        "baseDuration": 1214,
+        "action": {
+          "cells": [
+            [
+              6,
+              6,
+              372,
+              180
+            ],
+            [
+              390,
+              6,
+              372,
+              357
+            ],
+            [
+              774,
+              6,
+              372,
+              314
+            ],
+            [
+              6,
+              390,
+              372,
+              264
+            ],
+            [
+              390,
+              390,
+              372,
+              337
+            ],
+            [
+              774,
+              390,
+              372,
+              316
+            ],
+            [
+              6,
+              774,
+              372,
+              346
+            ]
+          ],
+          "poses": {
+            "windup": {
+              "file": "assets/fx/custom/xs17-windup.webp",
+              "width": 0.498012,
+              "height": 0.997018,
+              "left": -0.22496,
+              "tip": [
+                0.224344,
+                -0.393638
+              ],
+              "grip": [
+                0.174344,
+                -0.373638
+              ]
+            },
+            "strike": {
+              "file": "assets/fx/custom/xs17-strike.webp",
+              "width": 0.593439,
+              "height": 1.000994,
+              "left": -0.248221,
+              "tip": [
+                0.310427,
+                -0.444334
+              ],
+              "grip": [
+                0.260427,
+                -0.424334
+              ]
+            },
+            "follow": {
+              "file": "assets/fx/custom/xs17-follow.webp",
+              "width": 0.534791,
+              "height": 0.999006,
+              "left": -0.255169,
+              "tip": [
+                0.239861,
+                -0.428429
+              ],
+              "grip": [
+                0.189861,
+                -0.408429
+              ]
+            }
+          },
+          "idle": "assets/fx/custom/xs17-idle.webp",
+          "tip": [
+            0.990591,
+            0.141667
+          ],
+          "materialFile": "assets/fx/custom/xs17-atlas.webp",
+          "style": "xs161",
+          "cardId": "xs161",
+          "normal": false,
+          "ultimate": false,
+          "route": "sprig",
+          "releaseMs": 279,
+          "hitTimes": [
+            693
+          ],
+          "recoveryMs": 521,
+          "mode": "simultaneous",
+          "sourceType": "ground",
+          "sourceAnchor": "梨斑下方",
+          "hitAnchor": "胸腰",
+          "hitMs": 693,
+          "endMs": 1214,
+          "sky": false,
+          "approach": "cast",
+          "stride": 0.044,
+          "pull": 0.061,
+          "tilt": -0.074,
+          "lift": 0.028,
+          "support": false,
+          "direction": "指尖落下，旧斑下方探出梨枝，弯梢回弹，把新斑点进原位。",
+          "sound": "xs161",
+          "line": "梨花落尽，封脉！",
+          "statusOnly": true,
+          "register": "formation17",
+          "keepReducedStances": true,
+          "force": 0,
+          "motion": {
+            "arc": 0.21,
+            "contact": 0.39,
+            "ink": "#132b2b",
+            "shake": false
+          }
+        },
+        "legacyFile": "assets/fx/sequence-v2/skill-batch05.png",
+        "scope": "targets",
+        "layer": "both",
+        "playbackRate": 1,
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 279
+          },
+          {
+            "id": "hit-01",
+            "at": 693
+          },
+          {
+            "id": "recover-start",
+            "at": 783
+          },
+          {
+            "id": "recover-end",
+            "at": 1214
+          }
+        ],
+        "flight": {
+          "motif": "xs161",
+          "colors": [
+            "#66d8b3",
+            "#eaffbe"
+          ],
+          "releaseMs": 279,
+          "recoverMs": 783,
+          "hitMode": "simultaneous",
+          "targetMode": "enemy",
+          "targetCount": 1,
+          "support": false,
+          "subtitle": "指尖落下，旧斑下方探出梨枝，弯梢回弹，把新斑点进原位。",
+          "tuning": {
+            "chargeMs": 279,
+            "travelMs": 504,
+            "recoveryMs": 431,
+            "shake": 0,
+            "flash": 0,
+            "scale": 1,
+            "cutin": false,
+            "particleScale": 0.8
+          }
+        }
+      },
+      {
+        "cardId": "xs161",
+        "skillKey": "xs161-skill-2",
+        "skillName": "合成重斑",
+        "name": "蓝翠微",
+        "palette": {
+          "primary": "#66d8b3",
+          "accent": "#eaffbe",
+          "tone": "#132b2b",
+          "vignette": "#235943"
+        },
+        "variant": "default",
+        "defaultVariant": true,
+        "mode": "action",
+        "slug": "xs161-heavySprig",
+        "hitTimes": [
+          1204
+        ],
+        "baseDuration": 2026,
+        "action": {
+          "cells": [
+            [
+              6,
+              6,
+              372,
+              180
+            ],
+            [
+              390,
+              6,
+              372,
+              357
+            ],
+            [
+              774,
+              6,
+              372,
+              314
+            ],
+            [
+              6,
+              390,
+              372,
+              264
+            ],
+            [
+              390,
+              390,
+              372,
+              337
+            ],
+            [
+              774,
+              390,
+              372,
+              316
+            ],
+            [
+              6,
+              774,
+              372,
+              346
+            ]
+          ],
+          "poses": {
+            "windup": {
+              "file": "assets/fx/custom/xs17-windup.webp",
+              "width": 0.498012,
+              "height": 0.997018,
+              "left": -0.22496,
+              "tip": [
+                0.224344,
+                -0.393638
+              ],
+              "grip": [
+                0.174344,
+                -0.373638
+              ]
+            },
+            "strike": {
+              "file": "assets/fx/custom/xs17-strike.webp",
+              "width": 0.593439,
+              "height": 1.000994,
+              "left": -0.248221,
+              "tip": [
+                0.310427,
+                -0.444334
+              ],
+              "grip": [
+                0.260427,
+                -0.424334
+              ]
+            },
+            "follow": {
+              "file": "assets/fx/custom/xs17-follow.webp",
+              "width": 0.534791,
+              "height": 0.999006,
+              "left": -0.255169,
+              "tip": [
+                0.239861,
+                -0.428429
+              ],
+              "grip": [
+                0.189861,
+                -0.408429
+              ]
+            }
+          },
+          "idle": "assets/fx/custom/xs17-idle.webp",
+          "tip": [
+            0.990591,
+            0.141667
+          ],
+          "materialFile": "assets/fx/custom/xs17-atlas.webp",
+          "style": "xs161",
+          "cardId": "xs161",
+          "normal": false,
+          "ultimate": true,
+          "route": "heavySprig",
+          "releaseMs": 493,
+          "hitTimes": [
+            1204
+          ],
+          "recoveryMs": 822,
+          "mode": "simultaneous",
+          "sourceType": "mark",
+          "sourceAnchor": "旧斑外围",
+          "hitAnchor": "胸腰",
+          "hitMs": 1204,
+          "endMs": 2026,
+          "sky": false,
+          "approach": "cast",
+          "stride": 0.044,
+          "pull": 0.061,
+          "tilt": -0.074,
+          "lift": 0.028,
+          "support": false,
+          "direction": "旧斑外梨枝倒卷，花心收紧，花瓣逆着枝梢飘散。",
+          "sound": "xs161",
+          "line": "梨花落尽，封脉！",
+          "voiceFile": "content/cards/xs161/assets/audio/xs17-ultimate.mp3",
+          "statusOnly": true,
+          "register": "formation17",
+          "keepReducedStances": true,
+          "force": 0,
+          "motion": {
+            "arc": 0.05,
+            "contact": 0.44,
+            "ink": "#132b2b",
+            "shake": false
+          }
+        },
+        "legacyFile": "assets/fx/sequence-v2/xs161-skill-2-batch05.png",
+        "scope": "targets",
+        "layer": "both",
+        "playbackRate": 1,
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 493
+          },
+          {
+            "id": "hit-01",
+            "at": 1204
+          },
+          {
+            "id": "recover-start",
+            "at": 1294
+          },
+          {
+            "id": "recover-end",
+            "at": 2026
+          }
+        ],
+        "flight": {
+          "motif": "xs161",
+          "colors": [
+            "#66d8b3",
+            "#eaffbe"
+          ],
+          "releaseMs": 493,
+          "recoverMs": 1294,
+          "hitMode": "simultaneous",
+          "targetMode": "enemy",
+          "targetCount": 1,
+          "support": false,
+          "subtitle": "旧斑外梨枝倒卷，花心收紧，花瓣逆着枝梢飘散。",
+          "tuning": {
+            "chargeMs": 493,
+            "travelMs": 801,
+            "recoveryMs": 732,
+            "shake": 0,
+            "flash": 0,
+            "scale": 1,
+            "cutin": false,
+            "particleScale": 0.8
+          }
+        }
+      }
+    ]
+  }
 }

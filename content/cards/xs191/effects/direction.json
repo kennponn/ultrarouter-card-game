@@ -49,5 +49,83 @@
     "assets/fx/custom/skill-impact.png",
     "assets/fx/custom/ult-impact.png"
   ],
-  "status": "in_progress"
+  "status": "in_progress",
+  "batch13": {
+    "group": "机制代表",
+    "cardId": "xs191",
+    "name": "商孤灯",
+    "element": "time",
+    "role": "tank",
+    "rarity": "SSR",
+    "actions": [
+      {
+        "key": "normal",
+        "skillName": "商孤灯·普攻",
+        "route": "wick",
+        "style": "xs191",
+        "direction": "一缕灯芯火越过手背，带着细烟斜落。",
+        "releaseMs": 143,
+        "hitTimes": [
+          414
+        ],
+        "optionalFollow": false,
+        "baseDuration": 762,
+        "materialFile": "assets/fx/custom/xs13-atlas.webp",
+        "target": "enemy",
+        "statusOnly": false,
+        "support": false,
+        "rule": "one p100",
+        "label": "常规单体"
+      },
+      {
+        "key": "skill",
+        "skillName": "举应牌",
+        "route": "claim",
+        "style": "xs191",
+        "direction": "将宫灯举至眉前，风压弯了焰尖，灯身轻晃后定住。",
+        "releaseMs": 253,
+        "hitTimes": [
+          643
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1130,
+        "materialFile": "assets/fx/custom/xs13-atlas.webp",
+        "target": "self",
+        "statusOnly": true,
+        "support": true,
+        "rule": "self claim",
+        "label": "正在按最高攻击或最低生命选敌的对方"
+      },
+      {
+        "key": "xs191-skill-2",
+        "skillName": "迟灯",
+        "route": "vigil",
+        "style": "xs191",
+        "direction": "夜幕沿肩坠下，宫灯缓缓上浮。沙金的流速一寸寸慢下来，凝在灯芯，提梁下的流苏最后才停。",
+        "releaseMs": 397,
+        "hitTimes": [
+          1018
+        ],
+        "optionalFollow": false,
+        "voiceFile": "content/cards/xs191/assets/audio/xs13-ultimate.mp3",
+        "baseDuration": 1813,
+        "materialFile": "assets/fx/custom/xs13-atlas.webp",
+        "target": "self",
+        "statusOnly": true,
+        "support": true,
+        "rule": "self lamp",
+        "label": "自己举牌承接的一次直接损伤"
+      }
+    ],
+    "spoken": "留灯，候你！",
+    "recordedLine": "循灯，归心！",
+    "voiceFile": "content/cards/xs191/assets/audio/xs13-ultimate.mp3",
+    "material": "lanternSilk",
+    "palette": {
+      "primary": "#6eafff",
+      "accent": "#ffbd51",
+      "tone": "#10193c",
+      "vignette": "#215459"
+    }
+  }
 }

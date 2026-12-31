@@ -336,7 +336,7 @@ func decodeGachaRoster(document GachaDocument, defaultVersion int) (*GachaGameSt
 		roster.previousReform = true
 	case 10:
 		roster.previousStarGrowth = true
-	case 11, gachaStarRoutesVersion, gachaRoleAwakeningVersion, gachaEquipmentRestoreVersion, gachaPrePrimaryVersion, gachaPrimaryGrowthVersion, gachaPowerVersion:
+	case 11, gachaStarRoutesVersion, gachaRoleAwakeningVersion, gachaEquipmentRestoreVersion, gachaPrePrimaryVersion, gachaPrimaryGrowthVersion, gachaEquipmentGrowthVersion, gachaPowerVersion:
 	default:
 		return nil, ErrGachaRunState
 	}
@@ -345,10 +345,12 @@ func decodeGachaRoster(document GachaDocument, defaultVersion int) (*GachaGameSt
 	roster.previousTalent = roster.PowerVersion < gachaRoleAwakeningVersion
 	restoreRosterEquipment(roster.GachaGameState)
 	roster.previousEquipmentGrowth = roster.PowerVersion < gachaEquipmentGrowthVersion
-	if roster.previousEquipmentGrowth {
+	roster.previousRankGrowth = roster.PowerVersion < gachaPowerVersion
+	if roster.previousRankGrowth {
 		for _, card := range roster.Girls {
 			if card != nil {
-				card.previousEquipmentGrowth = true
+				card.previousEquipmentGrowth = roster.previousEquipmentGrowth
+				card.previousRankGrowth = true
 			}
 		}
 	}

@@ -61,7 +61,7 @@ test('gold-only ten uses no permits, has a separate rate table and shares the dr
  const pull=a.doGacha(10,'gold');await a.doGacha(10);assert.equal(button.disabled,true);
  assert.deepEqual(calls,[['gacha',{count:10,choice:'gold'}]]);
  const girl=a.GIRLS.find(g=>g.rarity==='B');
- pending.shift()({results:Array.from({length:10},()=>({girl_id:girl.id,dup:true,shards:girl.dupGain}))});await pull;
+ pending.shift()({results:Array.from({length:10},()=>({girl_id:girl.id,dup:true,shards:20}))});await pull;
  assert.equal(d.querySelectorAll('#gacha-result .r-B').length,10);assert.equal(button.disabled,false);
 });
 
@@ -84,8 +84,103 @@ test('standard summons render every preserved rarity and safely ignore an unknow
  const cards=['B','A','R','S','SR','SSR'].map(r=>a.GIRLS.find(g=>g.rarity===r));
  assert.ok(cards.every(Boolean));const before=JSON.stringify(a.save);
  const draw=a.doGacha(10);await a.doGacha(10);assert.deepEqual(calls,[['gacha',{count:10}]]);
- pending.shift()({results:[...cards.map(g=>({girl_id:g.id,is_new:false,dup:true,shards:g.dupGain})),{girl_id:'unknown-card'}]});await draw;
+ pending.shift()({results:[...cards.map((g,i)=>({girl_id:g.id,is_new:false,dup:true,shards:[20,20,20,20,50,80][i]})),{girl_id:'unknown-card'}]});
+ await new Promise(resolve=>setImmediate(resolve));
+ assert.match(d.querySelector('.ssr-spotlight').textContent,/专属碎片 \+80/);
+ assert.equal(d.querySelectorAll('#gacha-result .card').length,0);
+ d.querySelector('.ssr-continue').click();await draw;
  assert.equal(d.querySelectorAll('#gacha-result .card').length,6);
  assert.doesNotMatch(d.querySelector('#gacha-result').textContent,/undefined|NaN/);
  assert.equal(JSON.stringify(a.save),before);assert.equal(d.getElementById('btn-gacha-10').disabled,false);
+});
+
+test('each SSR waits for explicit confirmation, including duplicates and reduced motion',async t=>{
+ const {a,w,d,pending,calls}=fixture(t);
+ const [first,second]=a.GIRLS.filter(g=>g.rarity==='SSR'), other=a.GIRLS.find(g=>g.rarity==='SR');
+ const draw=a.doGacha(10);
+ pending.shift()({results:[{girl_id:first.id,is_new:true},{girl_id:other.id,dup:true,shards:50},{girl_id:second.id,dup:true,shards:80}]});
+ await new Promise(resolve=>setImmediate(resolve));
+ assert.equal(d.querySelector('#ssr-name').textContent,first.name);
+ assert.match(d.querySelector('.ssr-award').textContent,/新伙伴/);
+ const cancel=new w.Event('cancel',{cancelable:true});
+ d.querySelector('.ssr-spotlight').dispatchEvent(cancel);assert.equal(cancel.defaultPrevented,true);
+ await a.doGacha(1);assert.equal(calls.length,1);
+ d.querySelector('.ssr-continue').click();
+ assert.equal(d.querySelector('#ssr-name').textContent,second.name);
+ assert.match(d.querySelector('.ssr-award').textContent,/\+80/);
+ assert.equal(d.querySelectorAll('#gacha-result .card').length,0);
+ d.querySelector('.ssr-continue').click();await draw;
+ assert.equal(d.querySelector('.ssr-spotlight'),null);
+ assert.equal(d.querySelectorAll('#gacha-result .card').length,3);
+ assert.match(d.querySelector('#gacha-result .r-SR').textContent,/碎片 \+50/);
+});
+
+const afterRevealTimer=()=>new Promise(resolve=>setTimeout(resolve,20));
+
+test('the accepted reward dialog waits behind the SSR, including on a retried summon',async t=>{
+ const {a,d,calls}=fixture(t);
+ const ssr=a.GIRLS.find(g=>g.rarity==='SSR');
+ const body={action:'gacha',count:1,request_id:'original-draw'};
+ a.Store.pendingAction={body};
+ a.Store.submitPendingAction=async pending=>{
+  assert.equal(pending.body,body);
+  return {results:[{girl_id:ssr.id,dup:true,shards:80}]};
+ };
+ a.Store.applyState=()=>true;
+ const draw=a.retryGameAction();await afterRevealTimer();
+ assert.equal(calls.length,0);
+ assert.equal(d.querySelector('#ssr-name').textContent,ssr.name);
+ assert.equal(d.querySelector('#reward-reveal'),null);
+ assert.equal(d.querySelectorAll('#gacha-result .card').length,0);
+ d.querySelector('.ssr-continue').click();await draw;await afterRevealTimer();
+ assert.equal(d.querySelectorAll('#gacha-result .card').length,1);
+ assert.equal(d.querySelectorAll('#reward-reveal .reward-reveal-item').length,1);
+});
+
+test('world draws and confirmed retries spotlight only whole SSR cards before the receipt',async t=>{
+ const {a,w,d,calls,pending}=fixture(t);
+ const [hero,ssr]=a.GIRLS.filter(g=>g.rarity==='SSR');
+ const week='2026-12-07',now=a.Store.serverNow();
+ a.save.mats.limited_ticket=10;
+ a.Store.api=async()=>({week,hero:hero.id,open:true,closes_at:now+86400000,next_open:now+604800000,
+  me:{points:0},board:[],chests:[{points:3,shards:4,tickets:0}],tiers:[],shard_percent:18});
+ a.selectDrawPool('world');await w.refreshWorldPool();
+ const click=()=>d.querySelector('#sw-pull-1').click();
+ click();pending.shift()({drops:[hero.name+'碎片 ×1']});await afterRevealTimer();
+ assert.equal(d.querySelector('.ssr-spotlight'),null);
+ assert.match(d.querySelector('.sw-receipt').textContent,/碎片 ×1/);
+ click();pending.shift()({results:[{girl_id:ssr.id,is_new:true}],drops:[ssr.name+'整卡 ×1（新伙伴）']});
+ await afterRevealTimer();
+ assert.equal(d.querySelector('#ssr-name').textContent,ssr.name);
+ assert.equal(d.querySelector('#sw-pull-1').disabled,true);
+ d.querySelector('.ssr-continue').click();await afterRevealTimer();
+ assert.match(d.querySelector('.sw-receipt').textContent,/新伙伴/);
+ const drop=ssr.name+'专属碎片 ×80（重复整卡 ×1 转化）';
+ a.Store.pendingAction={body:{action:'world_pull',count:1,item_id:week,request_id:'world-retry'}};
+ a.Store.submitPendingAction=async()=>({results:[{girl_id:ssr.id,dup:true,shards:80}],drops:[drop]});
+ a.Store.applyState=()=>true;
+ const draw=a.retryGameAction();await afterRevealTimer();
+ assert.equal(calls.length,2);
+ assert.equal(d.querySelector('#ssr-name').textContent,ssr.name);
+ assert.match(d.querySelector('.ssr-award').textContent,/\+80/);
+ assert.equal(d.querySelector('#reward-reveal'),null);
+ assert.doesNotMatch(d.querySelector('.sw-receipt').textContent,/80/);
+ d.querySelector('.ssr-continue').click();await draw;await afterRevealTimer();
+ assert.equal(d.querySelector('.sw-receipt').textContent,drop);
+ assert.equal(d.querySelectorAll('#reward-reveal .reward-reveal-item').length,1);
+});
+
+test('backgrounding keeps the SSR open and ending the session removes private results',async t=>{
+ const {a,w,d,pending}=fixture(t);
+ const ssr=a.GIRLS.find(g=>g.rarity==='SSR');
+ const draw=a.doGacha(1);
+ pending.shift()({results:[{girl_id:ssr.id,is_new:true}]});await afterRevealTimer();
+ Object.defineProperty(d,'hidden',{value:true,configurable:true});
+ d.dispatchEvent(new w.Event('visibilitychange'));
+ assert.equal(d.querySelector('#ssr-name').textContent,ssr.name);
+ a.Store.sessionEpoch++;a.Store.authUserId++;
+ w.cancelUISequences();await draw;a.renderGacha();
+ assert.equal(d.querySelector('.ssr-spotlight'),null);
+ assert.equal(d.querySelectorAll('#gacha-result .card').length,0);
+ assert.equal(d.querySelector('#btn-gacha-1').disabled,false);
 });

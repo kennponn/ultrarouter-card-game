@@ -4,49 +4,482 @@
   "entries": [
     {
       "name": "焦檐祖",
+      "skillKey": "normal",
+      "skillName": "焦檐祖·普攻",
+      "variant": "default",
+      "defaultVariant": true,
+      "mode": "action",
+      "slug": "xs118-normal-xs06",
+      "palette": {
+        "primary": "#967aff",
+        "accent": "#ffcf77",
+        "tone": "#1e1742",
+        "vignette": "#1e1742"
+      },
+      "baseDuration": 713,
+      "hitTimes": [
+        401
+      ],
+      "playbackRate": 1,
+      "scope": "targets",
+      "layer": "both",
+      "blend": "normal",
+      "sizeFactor": 0.65,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.52
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 143
+        },
+        {
+          "id": "hit-01",
+          "at": 401
+        },
+        {
+          "id": "recover-start",
+          "at": 491
+        },
+        {
+          "id": "recover-end",
+          "at": 713
+        }
+      ],
+      "reconstructionBatch": "xs-fx-batch06",
+      "sourceFrames": [
+        "assets/fx/custom/xs06-plate.png",
+        "assets/fx/custom/xs06-figures.png"
+      ],
+      "action": {
+        "cardId": "xs118",
+        "style": "rampart",
+        "route": "peg",
+        "normal": true,
+        "ultimate": false,
+        "releaseMs": 143,
+        "hitTimes": [
+          401
+        ],
+        "recoveryMs": 312,
+        "stride": 0.0488,
+        "lift": 0.015,
+        "force": 0.68,
+        "mode": "simultaneous",
+        "sky": false,
+        "sound": "thorn",
+        "approach": "cast",
+        "motion": {
+          "contact": 0.48,
+          "arc": 0.12,
+          "ink": "#1e1742",
+          "shake": false
+        },
+        "direction": "开一线窗，机簧送出窄弩。",
+        "materialFile": "assets/fx/custom/xs06-materials.webp",
+        "ink": "#1e1742",
+        "poses": {
+          "windup": {
+            "file": "assets/battle/windup.webp",
+            "height": 0.96333,
+            "width": 0.47573,
+            "left": -0.25661,
+            "tip": [
+              0.19589,
+              -0.37471
+            ],
+            "sole": [
+              -0.14767,
+              -0.00595
+            ],
+            "grip": [
+              0.1217,
+              -0.47987
+            ]
+          },
+          "strike": {
+            "file": "assets/battle/strike.webp",
+            "height": 0.95239,
+            "width": 0.52457,
+            "left": -0.25507,
+            "tip": [
+              0.22185,
+              -0.71172
+            ],
+            "sole": [
+              0.15631,
+              -0.00588
+            ],
+            "grip": [
+              0.15487,
+              -0.45243
+            ]
+          },
+          "follow": {
+            "file": "assets/battle/follow.webp",
+            "height": 0.9626,
+            "width": 0.45771,
+            "left": -0.24416,
+            "tip": [
+              0.18745,
+              -0.38983
+            ],
+            "sole": [
+              -0.13162,
+              -0.00594
+            ],
+            "grip": [
+              0.12911,
+              -0.48634
+            ]
+          }
+        },
+        "cells": [
+          [
+            1,
+            1,
+            233,
+            382
+          ],
+          [
+            385,
+            1,
+            382,
+            197
+          ],
+          [
+            1,
+            385,
+            382,
+            270
+          ],
+          [
+            385,
+            385,
+            382,
+            277
+          ]
+        ],
+        "edges": [
+          [
+            0.5021,
+            0.9738,
+            0.9571,
+            0.4895
+          ],
+          [
+            0.1806,
+            0.9492,
+            0.9738,
+            0.4924
+          ],
+          [
+            0.4516,
+            0.963,
+            0.9738,
+            0.6222
+          ],
+          [
+            0.5288,
+            0.9603,
+            0.9712,
+            0.0866
+          ]
+        ],
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 143
+          },
+          {
+            "id": "hit-01",
+            "at": 401
+          },
+          {
+            "id": "recover-start",
+            "at": 491
+          },
+          {
+            "id": "recover-end",
+            "at": 713
+          }
+        ]
+      },
+      "flight": {
+        "motif": "rampart",
+        "colors": [
+          "#967aff",
+          "#ffcf77"
+        ],
+        "hitMode": "simultaneous",
+        "releaseMs": 143,
+        "recoverMs": 491,
+        "targetMode": "enemy",
+        "row": null,
+        "diagonal": false,
+        "targetCount": 1,
+        "support": false,
+        "subtitle": "开一线窗，机簧送出窄弩。",
+        "tuning": {
+          "chargeMs": 143,
+          "travelMs": 348,
+          "recoveryMs": 222,
+          "scale": 1,
+          "shake": 0,
+          "flash": 0,
+          "cutin": false,
+          "particleScale": 0.78
+        }
+      }
+    },
+    {
+      "name": "焦檐祖",
       "skillKey": "skill",
       "skillName": "入堡避难",
       "variant": "default",
       "defaultVariant": true,
-      "mode": "sheet",
-      "slug": "xs118-skill-default",
-      "file": "assets/fx/sequence-v2/skill-batch18.png",
-      "columns": 6,
-      "rows": 4,
-      "frames": 24,
-      "mood": "calm",
-      "subPalette": "r6_star_eave_citadel",
+      "mode": "action",
+      "slug": "xs118-skill-xs06",
       "palette": {
-        "primary": "#9C85E0",
-        "accent": "#FFE4A3",
-        "tone": "#1B1736",
-        "vignette": "#382F6E"
+        "primary": "#967aff",
+        "accent": "#ffcf77",
+        "tone": "#1e1742",
+        "vignette": "#1e1742"
       },
-      "env": {
-        "theme": "starfield",
-        "tone": "#1B1736",
-        "vignette": "#382F6E",
-        "rim": "#C4B3FA",
-        "accent": "#FFE4A3",
-        "intensity": 0.85,
-        "motes": 24,
-        "groundPool": true,
-        "shatterOnUlt": false,
-        "hitStopOnUlt": false
-      },
-      "baseDuration": 2440,
+      "baseDuration": 1127,
       "hitTimes": [
-        1220
+        630
       ],
       "playbackRate": 1,
       "scope": "targets",
-      "sizeFactor": 0.72,
       "layer": "both",
       "blend": "normal",
+      "sizeFactor": 0.91,
       "anchor": {
         "x": 0.5,
-        "y": 0.72
-      }
+        "y": 0.81
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 233
+        },
+        {
+          "id": "hit-01",
+          "at": 630
+        },
+        {
+          "id": "recover-start",
+          "at": 720
+        },
+        {
+          "id": "recover-end",
+          "at": 1127
+        }
+      ],
+      "reconstructionBatch": "xs-fx-batch06",
+      "sourceFrames": [
+        "assets/fx/custom/xs06-plate.png",
+        "assets/fx/custom/xs06-figures.png"
+      ],
+      "action": {
+        "cardId": "xs118",
+        "style": "rampart",
+        "route": "refuge",
+        "normal": false,
+        "ultimate": false,
+        "releaseMs": 233,
+        "hitTimes": [
+          630
+        ],
+        "recoveryMs": 497,
+        "stride": 0.075,
+        "lift": 0.015,
+        "force": 0,
+        "mode": "simultaneous",
+        "sky": false,
+        "sound": "forge",
+        "approach": "cast",
+        "motion": {
+          "contact": 0.19,
+          "arc": 0.19,
+          "ink": "#1e1742",
+          "shake": false
+        },
+        "direction": "双臂闭合，六扇檐窗自脚下错开升起，边角反光后退入常规盾层。",
+        "materialFile": "assets/fx/custom/xs06-materials.webp",
+        "ink": "#1e1742",
+        "poses": {
+          "windup": {
+            "file": "assets/battle/windup.webp",
+            "height": 0.96333,
+            "width": 0.47573,
+            "left": -0.25661,
+            "tip": [
+              0.19589,
+              -0.37471
+            ],
+            "sole": [
+              -0.14767,
+              -0.00595
+            ],
+            "grip": [
+              0.1217,
+              -0.47987
+            ]
+          },
+          "strike": {
+            "file": "assets/battle/strike.webp",
+            "height": 0.95239,
+            "width": 0.52457,
+            "left": -0.25507,
+            "tip": [
+              0.22185,
+              -0.71172
+            ],
+            "sole": [
+              0.15631,
+              -0.00588
+            ],
+            "grip": [
+              0.15487,
+              -0.45243
+            ]
+          },
+          "follow": {
+            "file": "assets/battle/follow.webp",
+            "height": 0.9626,
+            "width": 0.45771,
+            "left": -0.24416,
+            "tip": [
+              0.18745,
+              -0.38983
+            ],
+            "sole": [
+              -0.13162,
+              -0.00594
+            ],
+            "grip": [
+              0.12911,
+              -0.48634
+            ]
+          }
+        },
+        "cells": [
+          [
+            1,
+            1,
+            233,
+            382
+          ],
+          [
+            385,
+            1,
+            382,
+            197
+          ],
+          [
+            1,
+            385,
+            382,
+            270
+          ],
+          [
+            385,
+            385,
+            382,
+            277
+          ]
+        ],
+        "edges": [
+          [
+            0.5021,
+            0.9738,
+            0.9571,
+            0.4895
+          ],
+          [
+            0.1806,
+            0.9492,
+            0.9738,
+            0.4924
+          ],
+          [
+            0.4516,
+            0.963,
+            0.9738,
+            0.6222
+          ],
+          [
+            0.5288,
+            0.9603,
+            0.9712,
+            0.0866
+          ]
+        ],
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 233
+          },
+          {
+            "id": "hit-01",
+            "at": 630
+          },
+          {
+            "id": "recover-start",
+            "at": 720
+          },
+          {
+            "id": "recover-end",
+            "at": 1127
+          }
+        ]
+      },
+      "flight": {
+        "motif": "rampart",
+        "colors": [
+          "#967aff",
+          "#ffcf77"
+        ],
+        "hitMode": "simultaneous",
+        "releaseMs": 233,
+        "recoverMs": 720,
+        "targetMode": "team",
+        "row": null,
+        "diagonal": false,
+        "targetCount": 6,
+        "support": true,
+        "subtitle": "双臂闭合，六扇檐窗自脚下错开升起，边角反光后退入常规盾层。",
+        "tuning": {
+          "chargeMs": 233,
+          "travelMs": 487,
+          "recoveryMs": 407,
+          "scale": 1,
+          "shake": 0,
+          "flash": 0,
+          "cutin": false,
+          "particleScale": 0.78
+        }
+      },
+      "legacyFile": "assets/fx/sequence-v2/skill-batch18.png"
     },
     {
       "name": "焦檐祖",
@@ -54,45 +487,261 @@
       "skillName": "窗偶还手",
       "variant": "default",
       "defaultVariant": true,
-      "mode": "sheet",
-      "slug": "xs118-ult-default",
-      "file": "assets/fx/sequence-v2/xs118-skill-2-batch18.png",
-      "columns": 8,
-      "rows": 8,
-      "frames": 64,
-      "mood": "fury",
-      "subPalette": "r6_star_eave_citadel",
+      "mode": "action",
+      "slug": "xs118-ultimate-xs06",
       "palette": {
-        "primary": "#9C85E0",
-        "accent": "#FFE4A3",
-        "tone": "#1B1736",
-        "vignette": "#382F6E"
+        "primary": "#967aff",
+        "accent": "#ffcf77",
+        "tone": "#1e1742",
+        "vignette": "#1e1742"
       },
-      "env": {
-        "theme": "starfield",
-        "tone": "#1B1736",
-        "vignette": "#382F6E",
-        "rim": "#C4B3FA",
-        "accent": "#FFE4A3",
-        "intensity": 1.12,
-        "motes": 38,
-        "groundPool": true,
-        "shatterOnUlt": true,
-        "hitStopOnUlt": true
-      },
-      "baseDuration": 3500,
+      "baseDuration": 1673,
       "hitTimes": [
-        1780
+        770,
+        943,
+        1125
       ],
       "playbackRate": 1,
-      "scope": "shared",
-      "sizeFactor": 0.58,
+      "scope": "targets",
       "layer": "both",
       "blend": "normal",
+      "sizeFactor": 1.14,
       "anchor": {
         "x": 0.5,
-        "y": 0.72
-      }
+        "y": 0.56
+      },
+      "timelineMarkers": [
+        {
+          "id": "cast-start",
+          "at": 0
+        },
+        {
+          "id": "release",
+          "at": 298
+        },
+        {
+          "id": "hit-01",
+          "at": 770
+        },
+        {
+          "id": "hit-02",
+          "at": 943
+        },
+        {
+          "id": "hit-03",
+          "at": 1125
+        },
+        {
+          "id": "recover-start",
+          "at": 1215
+        },
+        {
+          "id": "recover-end",
+          "at": 1673
+        }
+      ],
+      "reconstructionBatch": "xs-fx-batch06",
+      "sourceFrames": [
+        "assets/fx/custom/xs06-plate.png",
+        "assets/fx/custom/xs06-figures.png"
+      ],
+      "action": {
+        "cardId": "xs118",
+        "style": "rampart",
+        "route": "salvo",
+        "normal": false,
+        "ultimate": true,
+        "releaseMs": 298,
+        "hitTimes": [
+          770,
+          943,
+          1125
+        ],
+        "recoveryMs": 548,
+        "stride": 0.075,
+        "lift": 0.015,
+        "force": 1,
+        "mode": "perTarget",
+        "sky": false,
+        "sound": "forge",
+        "approach": "cast",
+        "motion": {
+          "contact": 0.44,
+          "arc": 0.38,
+          "ink": "#1e1742",
+          "shake": false
+        },
+        "direction": "檐窗从肩后展开，按远近分路射出飞檐弩，压肩卸力。追加射击只随实际战报。",
+        "materialFile": "assets/fx/custom/xs06-materials.webp",
+        "ink": "#1e1742",
+        "poses": {
+          "windup": {
+            "file": "assets/battle/windup.webp",
+            "height": 0.96333,
+            "width": 0.47573,
+            "left": -0.25661,
+            "tip": [
+              0.19589,
+              -0.37471
+            ],
+            "sole": [
+              -0.14767,
+              -0.00595
+            ],
+            "grip": [
+              0.1217,
+              -0.47987
+            ]
+          },
+          "strike": {
+            "file": "assets/battle/strike.webp",
+            "height": 0.95239,
+            "width": 0.52457,
+            "left": -0.25507,
+            "tip": [
+              0.22185,
+              -0.71172
+            ],
+            "sole": [
+              0.15631,
+              -0.00588
+            ],
+            "grip": [
+              0.15487,
+              -0.45243
+            ]
+          },
+          "follow": {
+            "file": "assets/battle/follow.webp",
+            "height": 0.9626,
+            "width": 0.45771,
+            "left": -0.24416,
+            "tip": [
+              0.18745,
+              -0.38983
+            ],
+            "sole": [
+              -0.13162,
+              -0.00594
+            ],
+            "grip": [
+              0.12911,
+              -0.48634
+            ]
+          }
+        },
+        "cells": [
+          [
+            1,
+            1,
+            233,
+            382
+          ],
+          [
+            385,
+            1,
+            382,
+            197
+          ],
+          [
+            1,
+            385,
+            382,
+            270
+          ],
+          [
+            385,
+            385,
+            382,
+            277
+          ]
+        ],
+        "edges": [
+          [
+            0.5021,
+            0.9738,
+            0.9571,
+            0.4895
+          ],
+          [
+            0.1806,
+            0.9492,
+            0.9738,
+            0.4924
+          ],
+          [
+            0.4516,
+            0.963,
+            0.9738,
+            0.6222
+          ],
+          [
+            0.5288,
+            0.9603,
+            0.9712,
+            0.0866
+          ]
+        ],
+        "timelineMarkers": [
+          {
+            "id": "cast-start",
+            "at": 0
+          },
+          {
+            "id": "release",
+            "at": 298
+          },
+          {
+            "id": "hit-01",
+            "at": 770
+          },
+          {
+            "id": "hit-02",
+            "at": 943
+          },
+          {
+            "id": "hit-03",
+            "at": 1125
+          },
+          {
+            "id": "recover-start",
+            "at": 1215
+          },
+          {
+            "id": "recover-end",
+            "at": 1673
+          }
+        ],
+        "optionalFollow": true,
+        "primaryFollow": true
+      },
+      "flight": {
+        "motif": "rampart",
+        "colors": [
+          "#967aff",
+          "#ffcf77"
+        ],
+        "hitMode": "perTarget",
+        "releaseMs": 298,
+        "recoverMs": 1215,
+        "targetMode": "allEnemies",
+        "row": null,
+        "diagonal": false,
+        "targetCount": 1,
+        "support": false,
+        "subtitle": "檐窗从肩后展开，按远近分路射出飞檐弩，压肩卸力。追加射击只随实际战报。",
+        "tuning": {
+          "chargeMs": 298,
+          "travelMs": 917,
+          "recoveryMs": 458,
+          "scale": 1,
+          "shake": 0,
+          "flash": 0,
+          "cutin": false,
+          "particleScale": 0.78
+        }
+      },
+      "legacyFile": "assets/fx/sequence-v2/xs118-skill-2-batch18.png"
     }
   ]
 }

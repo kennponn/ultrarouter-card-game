@@ -5,18 +5,19 @@ import (
 	"strings"
 )
 
-// Shared with the client through the profile. Only the saved captain level
-// participates in authorization. No client-supplied level or guide receipt.
+// The static profile publishes the presentation schedule. Cultivation visibility
+// is client-side only. Materials, prerequisites and rewards remain authoritative.
 var gachaFeatureLevels = map[string]int{
-	"upgrade": 2, "archive": 2, "bag": 2, "seven-day": 2, "gacha": 3, "codex": 3, "shop": 4, "resources": 4,
-	"skills": 5, "multi": 6, "growth": 7, "weapon": 8, "hard": 8, "friends": 9, "ranking": 9,
-	"training": 10, "tower": 11, "overview": 12, "adventure": 13, "recovery": 14, "nightmare": 15,
-	"arena": 16, "festival": 17, "gold": 18, "fleet": 20, "bonds": 21, "modes": 22,
-	"cases": 23, "guildwar": 24, "almanac": 25, "bounty": 26, "effort": 28, "worldboss": 30,
-	"vigil": 32, "carry": 34, "dispatch": 36, "gems": 38, "awakening": 40,
-	"world": 42, "dual": 44, "talent": 46, "sigil": 48, "chips": 50, "secondary": 55,
-	"rune": 58, "curios": 62, "individual": 66, "potential": 72, "whale": 90,
-	"gearStar": 19, "weaponAwake": 41, "sigilRefine": 52, "chipProtocol": 56, "curioReforge": 68,
+	"upgrade": 2, "skills": 7, "weapon": 12, "training": 17, "overview": 22, "gearStar": 27,
+	"bonds": 32, "effort": 37, "carry": 42, "weaponAwake": 60, "talent": 52, "sigil": 57,
+	"sigilRefine": 62, "rune": 70, "curios": 75, "curioReforge": 80, "chips": 85,
+	"chipProtocol": 90, "gems": 95, "individual": 100, "potential": 105,
+
+	"archive": 2, "bag": 2, "seven-day": 2, "gacha": 3, "codex": 3, "shop": 4, "resources": 4,
+	"multi": 6, "growth": 7, "hard": 8, "friends": 9, "ranking": 9, "tower": 11,
+	"adventure": 13, "recovery": 14, "nightmare": 15, "arena": 16, "festival": 17, "gold": 18,
+	"fleet": 20, "modes": 22, "cases": 23, "guildwar": 24, "almanac": 25, "bounty": 26,
+	"worldboss": 30, "vigil": 32, "dispatch": 36, "world": 42, "dual": 44, "whale": 90,
 }
 
 func captainCanUse(s *GachaGameState, feature string) bool {
@@ -28,8 +29,6 @@ func voyageFeature(stage string) string {
 		switch p.Kind {
 		case "resources", "hard", "nightmare":
 			return p.Kind
-		case "rift":
-			return "sigil"
 		}
 	}
 	switch stage {
@@ -39,9 +38,6 @@ func voyageFeature(stage string) string {
 		return "growth"
 	case "dual_trial":
 		return "dual"
-	}
-	if strings.HasPrefix(stage, "trial_") {
-		return "awakening"
 	}
 	return ""
 }
@@ -53,20 +49,8 @@ func allowVoyageStart(s *GachaGameState, id string) bool {
 	if firstVoyagePending(s) {
 		return id == gachaVoyage.Chapters[0].Routes["story"][0]
 	}
-	return captainCanUse(s, voyageFeature(id))
-}
-
-// Seven-day objectives retain their calendar and progress. Check each theme
-// independently because, for example, skills open before equipment.
-var sevenDayFeatures = [...]string{"", "upgrade", "weapon", "skills", "gems", "chips", "curios", "carry"}
-
-var sevenDaySupplyFeatures = map[string]string{
-	"d1_sup2": "training", "d2_sup2": "gearStar", "d3_sup1": "effort",
-	"d3_sup2": "potential", "d7_sup1": "sigil", "d7_sup2": "rune",
-}
-
-func sevenDayThemeOpen(s *GachaGameState, day int) bool {
-	return day > 0 && day < len(sevenDayFeatures) && captainCanUse(s, sevenDayFeatures[day])
+	// Retire new personal trials without invalidating issued runs or dual trials.
+	return !strings.HasPrefix(id, "trial_") && captainCanUse(s, voyageFeature(id))
 }
 
 func gachaActionFeature(in GachaActionIntent) string {
@@ -78,26 +62,8 @@ func gachaActionFeature(in GachaActionIntent) string {
 		return "dispatch"
 	}
 	switch action {
-	case "level", "card_feed", "use_manual":
-		return "upgrade"
-	case "star":
-		return "overview"
-	case "card_breakthrough":
-		return "training"
 	case "shard_decompose", "salvage_dust", "card_rebirth", "card_dismantle", "card_recycle_copy":
 		return "recovery"
-	case "weapon_awaken":
-		return "weaponAwake"
-	case "gear_star":
-		return "gearStar"
-	case "sigil_refine":
-		return "sigilRefine"
-	case "chip4_protocol":
-		return "chipProtocol"
-	case "curio_reforge", "curio_choose":
-		return "curioReforge"
-	case "weapon_engrave":
-		return "rune"
 	case "shop", "shop_refresh":
 		if in.ItemID != nil {
 			name := *in.ItemID
@@ -120,39 +86,14 @@ func gachaActionFeature(in GachaActionIntent) string {
 		return "shop"
 	case "gacha", "summon_chest", "summon_choice", "shard_unlock":
 		return "gacha"
-	case "draw_gems":
-		return "gems"
-	case "draw_chips":
-		return "chips"
-	case "use_gear_material_box":
-		return "weapon"
-	case "choice_chest_open", "use_stamina_pack", "use_gold_pouch":
+	case "choice_chest_open", "use_stamina_pack", "use_gold_pouch", "use_breakthrough_pack":
 		return "bag"
 	case "teams_save":
 		return "dual"
-	case "artifact_rebirth":
-		if in.ItemID != nil {
-			if _, ok := parseGachaCurio(*in.ItemID); ok {
-				return "curios"
-			}
-			if entry, ok := parseGachaArtifactKey(*in.ItemID); ok && entry.ChipV4 != nil {
-				return "chips"
-			}
-		}
-		return "gems"
-	case "convert_tickets":
-		if in.ItemID != nil && strings.Contains(*in.ItemID, "chip") {
-			return "chips"
-		}
-		return "gems"
-	case "voyage_chest":
-		return "upgrade"
-	case "multi", "talent":
+	case "multi":
 		return action
 	case "gold_draw":
 		return "gold"
-	case "awakening", "awakening_branch", "awakening_preview", "trial_diagnosis":
-		return "awakening"
 	case "expedition_route":
 		return "modes"
 	case "contract_claim", "daily_contract_claim", "contract_shop", "contract_style", "wish", "weekly_claim", "mainline_claim", "starter_select", "seven_claim", "daily_permits":
@@ -160,6 +101,8 @@ func gachaActionFeature(in GachaActionIntent) string {
 	case "mode_squad":
 		if in.Choice != nil {
 			switch *in.Choice {
+			case "arena", "tower":
+				return *in.Choice
 			case "world_boss":
 				return "worldboss"
 			case "adventure":
@@ -178,7 +121,7 @@ func gachaActionFeature(in GachaActionIntent) string {
 	}
 	prefix, _, _ := strings.Cut(action, "_")
 	switch prefix {
-	case "almanac", "whale", "festival", "ladder", "room", "arena", "guildwar", "tower", "adventure", "bounty", "vigil", "carry", "sigil", "rune", "potential", "effort", "secondary", "world":
+	case "almanac", "whale", "festival", "ladder", "room", "arena", "guildwar", "tower", "adventure", "bounty", "vigil", "world":
 		if prefix == "ladder" || prefix == "room" {
 			return "arena"
 		}
@@ -191,18 +134,6 @@ func gachaActionFeature(in GachaActionIntent) string {
 		return "friends"
 	case "dual":
 		return "dual"
-	case "skill":
-		return "skills"
-	case "gear", "weapon":
-		return "weapon"
-	case "iv":
-		return "individual"
-	case "gem", "gem2":
-		return "gems"
-	case "chip", "chip4":
-		return "chips"
-	case "curio":
-		return "curios"
 	case "case":
 		return "cases"
 	case "cipher":
@@ -212,8 +143,11 @@ func gachaActionFeature(in GachaActionIntent) string {
 }
 
 func checkGachaAccess(s *GachaGameState, in GachaActionIntent) error {
-	// Existing matches and escrow must always remain recoverable.
 	switch in.Action {
+	// Old receipts replay before this check. Keep trained branches in saves and combat.
+	case "awakening", "awakening_branch", "awakening_preview", "trial_diagnosis", "secondary_train", "secondary_branch", "secondary_select":
+		return ErrGachaCultivationLocked
+	// Existing matches and escrow must always remain recoverable.
 	case "room_leave", "arena_cancel", "guild_leave", "whale_abandon":
 		return nil
 	}

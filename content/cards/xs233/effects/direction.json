@@ -49,5 +49,186 @@
     "assets/fx/custom/skill-impact.png",
     "assets/fx/custom/ult-impact.png"
   ],
-  "status": "in_progress"
+  "status": "in_progress",
+  "batch17": {
+    "title": "XS 第十七批 · 悬丝断海",
+    "palette": {
+      "primary": "#ef8f3f",
+      "accent": "#f6da85",
+      "tone": "#201e30",
+      "vignette": "#2B465E"
+    },
+    "element": "steel",
+    "role": "support",
+    "rarity": "SR",
+    "source": "assets/fx/custom/xs17-poses.png",
+    "material": "assets/fx/custom/xs17-plate.png",
+    "prompt": "xs17-prompts.md",
+    "voice": "content/cards/xs233/assets/audio/xs17-ultimate.mp3",
+    "staging": "右向标准直立，脚底居中，敌方整组水平镜像。接触只随实际战报。禁止添加光球、整屏白闪和虚构伤害。",
+    "actions": [
+      {
+        "key": "normal",
+        "skillName": "周牵偶·普攻",
+        "route": "pin",
+        "sourceType": "hand",
+        "sourceAnchor": "出手姿态的器尖",
+        "hitAnchor": "胸腰",
+        "hitMs": 396,
+        "endMs": 755,
+        "direction": "提线板从握点翻出，铜铆钉先碰到目标。",
+        "curve": "握点起飞，沿抛物弧加速",
+        "arc": 0.07,
+        "targetMode": "enemy",
+        "releaseMs": 157,
+        "hitTimes": [
+          396
+        ],
+        "baseDuration": 755,
+        "observed": [
+          {
+            "count": 6,
+            "actual": "normal",
+            "targets": [
+              "e1"
+            ],
+            "registrations": []
+          },
+          {
+            "count": 3,
+            "actual": "normal",
+            "targets": [
+              "e1"
+            ],
+            "registrations": []
+          },
+          {
+            "count": 1,
+            "actual": "normal",
+            "targets": [
+              "e0"
+            ],
+            "registrations": []
+          }
+        ],
+        "description": "对一名敌人造成100%特攻伤害，获得35怒气。"
+      },
+      {
+        "key": "skill",
+        "skillName": "立守列偶",
+        "route": "puppet",
+        "sourceType": "rig",
+        "sourceAnchor": "空列上方的提线板",
+        "hitAnchor": "脚下",
+        "hitMs": 754,
+        "endMs": 1340,
+        "direction": "提线板抬升，空列守偶被丝线逐节吊起，足底落定。",
+        "curve": "沿提线方向提起再落定",
+        "arc": 0.15,
+        "targetMode": "team",
+        "releaseMs": 293,
+        "hitTimes": [
+          754
+        ],
+        "baseDuration": 1340,
+        "observed": [
+          {
+            "count": 6,
+            "actual": "skill",
+            "targets": [],
+            "registrations": [
+              {
+                "kind": "puppet",
+                "column": 0,
+                "uid": "a4"
+              }
+            ]
+          },
+          {
+            "count": 3,
+            "actual": "skill",
+            "targets": [],
+            "registrations": [
+              {
+                "kind": "puppet",
+                "column": 0,
+                "uid": "a4"
+              }
+            ]
+          },
+          {
+            "count": 1,
+            "actual": "skill",
+            "targets": [],
+            "registrations": [
+              {
+                "kind": "puppet",
+                "column": 0,
+                "uid": "a4"
+              }
+            ]
+          }
+        ],
+        "description": "本人⑤时在1列前方立傀儡2轮，生命为本人最大生命25%，同队最多2只且占侧翼位；该列前排为守护时，敌方下次试图单体选其后排改为命中傀儡。范围伤害同时打傀儡，护偶不是永久不可选。 【磁狱重构】立守列偶召唤钢偶分担伤害并触发九宫雷桩，令星墙开盾反成自爆！"
+      },
+      {
+        "key": "xs233-skill-2",
+        "skillName": "收线修偶",
+        "route": "repair",
+        "sourceType": "rig",
+        "sourceAnchor": "在场木偶的悬丝",
+        "hitAnchor": "下沿",
+        "hitMs": 1254,
+        "endMs": 2125,
+        "direction": "榫片由下向上归位，在场守偶收线复位。",
+        "curve": "沿提线方向提起再落定",
+        "arc": -0.15,
+        "targetMode": "team",
+        "releaseMs": 508,
+        "hitTimes": [
+          1254
+        ],
+        "baseDuration": 2125,
+        "observed": [
+          {
+            "count": 6,
+            "actual": "xs233-skill-2",
+            "targets": [],
+            "registrations": [
+              {
+                "kind": "puppet",
+                "column": 0,
+                "uid": "a4"
+              }
+            ]
+          },
+          {
+            "count": 3,
+            "actual": "xs233-skill-2",
+            "targets": [],
+            "registrations": [
+              {
+                "kind": "puppet",
+                "column": 0,
+                "uid": "a4"
+              }
+            ]
+          },
+          {
+            "count": 1,
+            "actual": "xs233-skill-2",
+            "targets": [],
+            "registrations": [
+              {
+                "kind": "puppet",
+                "column": 0,
+                "uid": "a4"
+              }
+            ]
+          }
+        ],
+        "description": "恢复全部傀儡各自最大生命40%，并延长1轮，但每只只能延长1次。不复活已毁傀儡，不重置拦截或复述次数。 【磁狱重构】收线修偶修复全阵续航并协同磁极75%传伤与毒棘齐射收割！"
+      }
+    ]
+  }
 }

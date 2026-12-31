@@ -49,5 +49,81 @@
     "assets/fx/custom/skill-impact.png",
     "assets/fx/custom/ult-impact.png"
   ],
-  "status": "in_progress"
+  "status": "in_progress",
+  "batch11": {
+    "group": "重点演出",
+    "cardId": "xs142",
+    "name": "叶刻湾",
+    "element": "steel",
+    "role": "tank",
+    "rarity": "SR",
+    "actions": [
+      {
+        "key": "normal",
+        "skillName": "叶刻湾·普攻",
+        "route": "rivet",
+        "style": "xs142",
+        "direction": "前臂崩出铆钉，压低重心抵住后坐。",
+        "releaseMs": 152,
+        "hitTimes": [
+          399
+        ],
+        "optionalFollow": false,
+        "baseDuration": 759,
+        "materialFile": "assets/fx/custom/xs11-atlas.webp",
+        "target": "enemy",
+        "statusOnly": false,
+        "support": false,
+        "rule": "one p100",
+        "label": "常规单体"
+      },
+      {
+        "key": "skill",
+        "skillName": "钝角顶舱",
+        "route": "ram",
+        "style": "xs142",
+        "direction": "肩胛顶住厚甲，从钝角切入前排，船舷卷起低浪。",
+        "releaseMs": 259,
+        "hitTimes": [
+          691
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1189,
+        "materialFile": "assets/fx/custom/xs11-atlas.webp",
+        "target": "row",
+        "row": "front",
+        "statusOnly": false,
+        "support": false,
+        "rule": "front p175 armor brace",
+        "label": "自身及常规敌人"
+      },
+      {
+        "key": "xs142-skill-2",
+        "skillName": "卸重前冲",
+        "route": "keel",
+        "style": "xs142",
+        "direction": "两块配重向后脱落，轻下来的撞角突然提速。重心压入同列，舰艏滑过半身才刹住。",
+        "releaseMs": 382,
+        "hitTimes": [
+          1010
+        ],
+        "optionalFollow": false,
+        "baseDuration": 1758,
+        "materialFile": "assets/fx/custom/xs11-atlas.webp",
+        "target": "column",
+        "statusOnly": false,
+        "support": false,
+        "rule": "col p220 pierce30 strip",
+        "label": "敌方前排"
+      }
+    ],
+    "spoken": "卸甲，破浪！",
+    "material": "prow",
+    "palette": {
+      "primary": "#69b6ef",
+      "accent": "#ff914f",
+      "tone": "#0b2033",
+      "vignette": "#2B445C"
+    }
+  }
 }

@@ -687,6 +687,6 @@
   "sources": [
     "voyage"
   ],
-  "matBonus": 0,
-  "dupGain": 10
+  "dupGain": 10,
+  "matBonus": 0
 }

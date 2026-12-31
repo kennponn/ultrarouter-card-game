@@ -70,6 +70,8 @@
 
   const WB = {
     view: null,
+    etag: "",
+    viewEpoch: null,
     loading: false,
     busy: false,
     modalTab: "ranks",
@@ -182,6 +184,9 @@
 
   function wbViewDigest(view) {
     if (!view) return "";
+    const viewSquad = Array.isArray(view.me?.squad) && view.me.squad.length
+      ? view.me.squad.slice(0, 6)
+      : wbCurrentSquad();
     const ranks = (view.leaderboard || view.top_ranks || view.ranks || view.rankings || []).map(row => [
       row.rank,
       row.user_id,
@@ -189,8 +194,11 @@
       row.total_damage,
       row.best_damage,
       row.share_pct,
+      row.squad,
     ]);
     return JSON.stringify([
+      Store.revision,
+      view.day,
       view.level,
       view.phase,
       view.current_hp,
@@ -209,7 +217,7 @@
       view.me?.can_claim_celebration,
       view.me?.can_quick_chase,
       view.me?.claimed_milestones,
-      wbCurrentSquad(),
+      viewSquad,
       ranks,
     ]);
   }
@@ -226,13 +234,33 @@
     WB.error = '';
     let shouldRender = true;
     try {
-      const data = await Store.api(SITE.ep.worldBoss, 'GET');
+      const path = SITE.ep.worldBoss + '?omit_save=1';
+      const cached = WB.view, revision = Store.revision;
+      const tag = cached && WB.viewEpoch === epoch && cached.revision === revision && !Store.isDayChanged?.() ? WB.etag : '';
+      const response = typeof Store.apiWithMeta === 'function'
+        ? await Store.apiWithMeta(path, 'GET', null, tag ? {'If-None-Match':tag} : null)
+        : {status:200, data:await Store.api(path, 'GET')};
       if (request !== WB.loading || epoch !== Store.sessionEpoch) return;
+      if (response.status === 304) {
+        if (!tag) throw new Error('世界首领数据不完整');
+        if (cached !== WB.view || revision !== Store.revision || Store.isDayChanged?.()) {
+          WB.etag = '';
+          WB.loading = false;
+          return refreshWorldBoss(silent);
+        }
+        WB.lastFetchedAt = Date.now();
+        shouldRender = !document.querySelector('#worldboss-body .wb-life');
+        return;
+      }
+      const data = response.data;
       if (!data?.me || !data.config) throw new Error('世界首领数据不完整');
+      if (Number.isSafeInteger(data.revision) && data.revision < Store.revision) return;
       const nextDigest = wbViewDigest(data);
       const hasLobby = Boolean(document.querySelector('#worldboss-body .wb-lobby'));
       shouldRender = !silent || !hasLobby || nextDigest !== WB.renderedDigest;
       WB.view = data;
+      WB.etag = response.etag || '';
+      WB.viewEpoch = epoch;
       WB.lastFetchedAt = Date.now();
     } catch (err) {
       if (request !== WB.loading || epoch !== Store.sessionEpoch) return;
@@ -282,11 +310,11 @@
 
   const wbArt = name => `assets/ui/world-boss/${name}.webp`;
   function wbRank(row, full = false) {
-    const ids = (row.squad || []).slice(0, full ? 3 : 1);
+    const ids = (row.squad || []).slice(0, full ? 6 : 1);
     const art = ids.length ? ids.map(id => wbGirlImg(id)) : [WB_ASSETS.crest];
     return `<div class="wb-row rank-${row.rank}" title="最高 ${wbFmtNum(row.best_damage)} · ${Number(row.share_pct || 0).toFixed(1)}%">
       <strong>${row.rank}</strong><div class="wb-mini-squad">${art.map(src => `<img src="${wbEsc(src)}" alt="">`).join('')}</div>
-      <b>${wbEsc(row.name)}</b><span>${wbFmtNum(row.total_damage)}</span>${full ? '' : `<small>${Number(row.share_pct || 0).toFixed(1)}%</small>`}</div>`;
+      <b>${wbEsc(row.name)}</b><span>${wbFmtNum(row.total_damage)}${full ? `<small>单场 ${wbFmtCompact(row.best_damage)}</small>` : ""}</span>${full ? '' : `<small>${Number(row.share_pct || 0).toFixed(1)}%</small>`}</div>`;
   }
 
   function renderWorldBoss() {
@@ -561,7 +589,7 @@
       <header>✧　葬星讨伐 · 战功榜与赏格　✧</header>
       <nav>${[['ranks','伤害排行'],['milestones','奖励一览'],['monument','弑皇碑']].map(([id,title])=>`<button aria-pressed="${tab===id}" onclick="openWorldBossRankingModal('${id}')">${title}</button>`).join('')}</nav>
       <div class="wb-table-box wb-frame">
-        <div class="wb-table-hdr"><span>排名</span><span>作战小队</span><span>累计伤害</span></div>
+        <div class="wb-table-hdr"><span>排名</span><span>单场最高阵容</span><span>累计伤害</span></div>
         <div class="wb-table-scroll">${board.map(row=>wbRank(row,true)).join('') || '今日暂无战绩'}</div>
         <div class="wb-rank-me-foot">✧ 我的排名 <b>${myRank || '未上榜'}</b> 累计伤害 ${wbFmtNum(me.total_damage)}</div>
       </div>
@@ -606,6 +634,7 @@
           <button type="button" class="wb-grand-close" onclick="closeModal()">×</button>
         </div>
         <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <button type="button" class="wb-mini-btn" onclick="applyWorldBossHomeSquad()">主页编队</button>
           ${draftHtml}
           <div style="margin-left:auto;font-size:12px;color:#ffe39e;">已选 ${WB.squadDraft.length}/6 · 战力 ${wbFmtNum(wbSquadPower(WB.squadDraft))}</div>
         </div>
@@ -618,6 +647,14 @@
     `);
   }
 
+  window.applyWorldBossHomeSquad = () => {
+    const modal = document.querySelector("[data-wb-squad-modal]");
+    if (!WB.busy) chooseHomeSquad(ids => {
+      if (WB.busy || !modal?.isConnected) return;
+      WB.squadDraft = ids;
+      paintWorldBossSquadModal();
+    });
+  };
   function toggleWorldBossDraft(id) {
     const idx = WB.squadDraft.indexOf(id);
     if (idx >= 0) {
@@ -644,11 +681,20 @@
   async function runWorldBossAction(payload) {
     if (WB.busy) return null;
     if (typeof requireGame === "function" && !requireGame()) return null;
+    if (payload.action === "world_boss_challenge" || payload.action === "world_boss_quick_chase") {
+      const view = WB.view, me = view?.me;
+      if (!view?.is_open_window || Store.serverNow() >= view.close_at || !me || me.attempts >= me.max_attempts ||
+          !wbCurrentSquad().length || (payload.action === "world_boss_quick_chase" && !me.can_quick_chase)) {
+        if (typeof toast === "function") toast("当前无法挑战，请查看开放时间、出战阵容和剩余次数");
+        return null;
+      }
+    }
     WB.busy = true;
     try {
       const {action, ...fields} = payload;
       const epoch = Store.sessionEpoch;
       WB.loading = false;
+      WB.etag = '';
       const res = await Store.mutate(action, fields);
       if (epoch !== Store.sessionEpoch || !res || res.revision < Store.revision) return null;
       if (res?.world_boss?.view) WB.view = res.world_boss.view;
@@ -742,7 +788,13 @@
       { id: "left_wing_eclipse_ring", name: "左翼 · 蚀日星环", max_hp: 100000, hp: 100000 },
       { id: "right_wing_abyss_bellbone", name: "右翼 · 归墟钟骨", max_hp: 100000, hp: 100000 },
     ];
-    const allies = (replay.allies || []).map(a => ({ ...a, hp: a.max_hp, rage: 50, erosion: 0, gazed: false }));
+    const allies = (replay.allies || []).map(a => ({ ...a, hp: a.max_hp, rage: a.rage ?? 50, erosion: 0, gazed: false }));
+    const openingOrder = replay.order?.length ? replay.order : [...allies.map(a => a.uid), "boss"];
+    const orderIcons = openingOrder.map(uid => {
+      if (uid === "boss") return `<img src="${wbArt("emperor")}" data-actor="boss" alt="烬穹">`;
+      const ally = allies.find(a => a.uid === uid);
+      return ally ? `<img data-actor="${wbEsc(uid)}" alt="${wbEsc(ally.name)}" src="${wbEsc(wbGirlImg(ally.girl_id))}">` : "";
+    }).join("");
     const startPct = boss.server_max_hp > 0 ? Math.max(0, Math.min(100, (boss.server_start_hp / boss.server_max_hp) * 100)) : 100;
     const initLayers = boss.server_start_hp <= 0 ? 0 : Math.max(1, Math.ceil(startPct));
 
@@ -750,7 +802,7 @@
       <div class="wb-arena-scene" id="wb-arena-scene">
         <header class="wb-b-top">
           <div class="wb-round"><button id="wb-ctrl-pause" onclick="toggleWorldBossBattlePause()" aria-label="暂停">Ⅱ</button>第 <span id="wb-b-round-txt">1</span> / ${replay.max_rounds || 20} 回合</div>
-          <div class="wb-order">${[...allies].sort((a,b)=>b.spd-a.spd).map(a=>`<img data-actor="${wbEsc(a.uid)}" alt="${wbEsc(a.name)}" src="${wbEsc(wbGirlImg(a.girl_id))}">`).join('')}<img src="${wbArt('emperor')}" data-actor="boss" alt="烬穹"></div>
+          <div class="wb-order">${orderIcons}</div>
           <div class="wb-b-bossbar"><img src="${wbArt('emperor')}" alt="">
             <div>${wbEsc(boss.name)} <span id="wb-b-layers">×${initLayers}</span></div>
             <div class="wb-hp-track"><i id="wb-b-hp-fill" style="width:${startPct}%"></i></div>
@@ -772,7 +824,7 @@
           const slot = index;
           return `<div class="wb-b-ally ${slot<3?'is-front':'is-back'}" style="--seat:${slot%3};--aura:${['#7ceaff','#df96ff','#ffbd61','#ff636a','#7fd4ff','#ffdd83'][slot]}" data-wb-ally="${wbEsc(ally.uid)}" title="${wbEsc(ally.name)} · Lv.${ally.level}">
               <img class="wb-b-ally-avatar" src="${wbEsc(src)}" alt="${wbEsc(ally.name)}">
-              <div class="wb-b-ally-info"><div class="wb-mini-bar hp"><i data-wb-hp></i></div><div class="wb-mini-bar rage"><i data-wb-rage style="width:50%"></i></div></div></div>`;
+              <div class="wb-b-ally-info"><div class="wb-mini-bar hp"><i data-wb-hp></i></div><div class="wb-mini-bar rage"><i data-wb-rage style="width:${Math.max(0,Math.min(100,ally.rage))}%"></i></div></div></div>`;
         }).join('')}</div>
         <div id="wb-b-boss-img"></div>
         ${['left','right'].map((side,i)=>`<div class="wb-b-wing is-${side}" id="wb-b-wing-${side}" data-wb-wing="${wbEsc(wings[i].id)}">
@@ -1008,7 +1060,8 @@
           src.classList.add("is-ulting");
           setTimeout(() => src.classList.remove("is-ulting"), 320);
         }
-        wbSpawnFloatDmg(src, ev.heal ? `+${wbFmtNum(ev.heal)}` : `护盾 +${wbFmtNum(ev.shield)}`, "is-heal", 25, 45);
+        const target = ev.targets?.length === 1 ? allyEl(ev.targets[0]) : src;
+        wbSpawnFloatDmg(target, ev.heal ? `+${wbFmtNum(ev.heal)}` : `护盾 +${wbFmtNum(ev.shield)}`, "is-heal", 25, 45);
         if (ticker) ticker.textContent = ev.note || `${ev.actor_name} 支援全队`;
         delayMs = 360;
         break;
@@ -1135,6 +1188,7 @@
 
     const replay = battle.replay;
     const meta = battle.meta || {};
+    const stats = typeof battleStatsMarkup === "function" ? battleStatsMarkup(replay, false, ["讨伐小队"]) : "";
     const sorted = [...(replay.allies || [])].sort((a, b) => (b.damage || 0) - (a.damage || 0));
     const topDmg = Math.max(1, sorted[0]?.damage || 1);
     const dpsRows = sorted.map((ally, idx) => `
@@ -1161,13 +1215,19 @@
           <div class="wb-settle-stat"><small>双翼粉碎</small><b>${replay.wing_breaks || 0} 次</b></div>
           <div class="wb-settle-stat"><small>坚持回合</small><b>${replay.rounds_played || 0}/${replay.max_rounds || 20}</b></div>
         </div>
-        <div class="wb-dps-list">${dpsRows}</div>
+        ${stats || `<div class="wb-dps-list">${dpsRows}</div>`}
         ${meta.rewards ? `<div class="wb-reward-chips" style="justify-content:center;margin-bottom:14px;">${wbRewardTokens(meta.rewards, 1, false)}${(meta.keepsakes || []).map(k => typeof itemToken === "function" ? itemToken(k, 1) : "").join("")}</div>` : ""}
+        ${replay.events?.length ? '<button type="button" class="wb-mini-btn" data-wb-replay>战斗回放</button>' : ""}
         <button type="button" class="wb-btn-battle" onclick="closeWorldBossBattle()" style="height:48px;min-width:190px;">
           <strong>返回讨伐大厅</strong>
         </button>
       </div>
     `;
+    settle.querySelector("[data-wb-replay]")?.addEventListener("click", () => {
+      if (WB.battle !== battle || !battle.finished) return;
+      clearTimeout(battle.bannerTimer);
+      launchWorldBossBattle(replay, meta);
+    });
     scene.appendChild(settle);
     settle.querySelector("button").focus();
   }
@@ -1215,8 +1275,11 @@
 
   window.resetWorldBoss = () => {
     WB.view = null;
+    WB.etag = "";
+    WB.viewEpoch = null;
     WB.loading = false;
     WB.renderedDigest = "";
+    WB.renderedStructure = "";
     WB.lastFetchedAt = 0;
     if (WB.battle) closeWorldBossBattle();
     stopWorldBossUpdates();

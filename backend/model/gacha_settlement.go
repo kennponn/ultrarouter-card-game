@@ -142,6 +142,12 @@ func FinishGachaRun(userID int, runID string, abandon bool, now time.Time) (*Gac
 			}
 			recordGachaProgressionActivity(state, kind, now)
 		}
+		// Publish the updated welcome attachment in the same receipt as the first clear.
+		if result.Win && snapshot.Mode == "" && run.Stage == gachaVoyage.Chapters[0].Routes["story"][0] {
+			if err := syncGachaMailbox(state); err != nil {
+				return err
+			}
+		}
 		if result.Win && snapshot.Mode == "" && point != nil && point.WinQuota > 0 {
 			result.Quota = point.WinQuota
 			if _, err := creditGachaVoyageQuota(tx, userID, daily, result.Quota); err != nil {

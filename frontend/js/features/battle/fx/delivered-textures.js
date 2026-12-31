@@ -2,13 +2,28 @@
   'use strict';
   const clamp=(v,lo,hi)=>Math.min(hi,Math.max(lo,v));
   const easeOut=t=>1-Math.pow(1-t,3);
+  // Only retain idle, fully decoded materials. A player checks them out for
+  // exclusive use, so closing an evicted bitmap cannot affect another canvas.
+  const idleMaterials=new Map();
+  function releaseMaterial(e) {
+    const key=e.image.src;
+    if(e.item.mode==='choreography' && e.state==='loaded' && !idleMaterials.has(key)) {
+      idleMaterials.set(key,e);
+      if(idleMaterials.size<=12)return;
+      const oldest=idleMaterials.keys().next().value;
+      e=idleMaterials.get(oldest);
+      idleMaterials.delete(oldest);
+    }
+    e[256]?.close?.();e[512]?.close?.();
+  }
   function catalog(cardId){return (root.FrostElevenAssetPlans?.[cardId]?.images||[]).filter(i=>i.status==='delivered');}
   function create(cardId,skillKey,variant = "",onChange){
     const sequence=root.FrostSequenceEffects?.get(cardId,skillKey,variant);
     if(cardId==='xs078'&&!sequence)return root.FrostDreamTextures.create(cardId,skillKey,variant,onChange);
     const entries=new Map(),drawn=new Set();let destroyed=false,sequenceFrame=null;
-    const fallback=cardId==='xs078'?root.FrostDreamTextures.create(cardId,skillKey,variant,onChange):null;
-    const assets=skillKey==='normal'||fallback?[]:catalog(cardId); // Old materials remain available on load failure.
+    const specialist=sequence?.choreography?.kind==='strike28';
+    const fallback=!specialist&&cardId==='xs078'?root.FrostDreamTextures.create(cardId,skillKey,variant,onChange):null;
+    const assets=specialist||skillKey==='normal'||fallback?[]:catalog(cardId); // Old materials remain available on load failure.
     const seqMode=sequence?.mode||'sheet';
     const keyframeSlugs=[];
     if(sequence){
@@ -20,12 +35,32 @@
         });
       }else{
         assets.push(sequence);
+        if(seqMode==='choreography') {
+          if(sequence.castFile && sequence.castFile!==sequence.file) assets.push({...sequence,slug:sequence.slug+'-cast',file:sequence.castFile});
+          if(sequence.choreography?.detailFile) assets.push({...sequence,slug:sequence.slug+'-detail',file:sequence.choreography.detailFile});
+          if(sequence.choreography?.materialFile) assets.push({...sequence,slug:sequence.slug+'-materials',file:sequence.choreography.materialFile});
+        }
       }
     }
-    for(const item of assets)entries.set(item.slug,{item,image:new root.Image(),state:'pending',timer:null});
+    for(const item of assets){
+      const url='content/cards/'+cardId+'/'+item.file;
+      const key=item.mode==='choreography' && root.document?.baseURI && new URL(url,root.document.baseURI).href;
+      const cached=key && idleMaterials.get(key);
+      if(cached) {
+        idleMaterials.delete(key);
+        cached.item=item;
+        entries.set(item.slug,cached);
+      } else entries.set(item.slug,{item,image:new root.Image(),state:'pending',timer:null});
+    }
     for(const entry of entries.values()){
+      if(entry.state==='loaded')continue;
       const settle=state=>{if(destroyed||entry.state!=='pending')return;entry.state=state;root.clearTimeout(entry.timer);entry.image.onload=entry.image.onerror=null;onChange?.();};
-      entry.image.onload=()=>settle(entry.image.naturalWidth?'loaded':'failed');entry.image.onerror=()=>settle('failed');
+      entry.image.onload=()=>{
+        if(!entry.image.naturalWidth)return settle('failed');
+        if(entry.item.mode!=='choreography')return settle('loaded');
+        prepareMaterial(entry).then(()=>settle('loaded'),()=>settle('failed'));
+      };
+      entry.image.onerror=()=>settle('failed');
       entry.timer=root.setTimeout(()=>settle('failed'),12000);entry.image.src=`content/cards/${cardId}/${entry.item.file}`;
     }
     function draw(ctx,slug,x,y,width,height,options={}){
@@ -49,7 +84,10 @@
       // Successful playback owns both passes, including its empty endpoints.
       if(elapsed<=0||elapsed>=duration)return true;
       const cols=Math.max(1,sequence.columns||1),rows=Math.max(1,sequence.rows||1),total=Math.max(1,sequence.frames||1);
-      const frame=Math.min(total-1,Math.floor(Math.max(0,elapsed)/duration*total));
+      // Keep sub-frame hit markers aligned even when the sheet has only 24 cells.
+      const frame=sequence.frameTimes?.length===total
+        ? Math.max(0,sequence.frameTimes.findLastIndex(at=>at<=elapsed*sequence.baseDuration/duration+.001))
+        : Math.min(total-1,Math.floor(Math.max(0,elapsed)/duration*total));
       const sw=entry.image.naturalWidth/cols,sh=entry.image.naturalHeight/rows;
       const ax=sequence.anchor?.x??.5,ay=sequence.anchor?.y??.72;
       const top=y-size*ay,left=x-size*ax;
@@ -127,13 +165,67 @@
       });
       return true;
     }
+    function noteChoreographyFrame(frame){if(destroyed)return;sequenceFrame=frame;if(sequence)drawn.add(sequence.slug);}
+    // Decode and downsample before starting the shared clock. Creating these on
+    // demand puts the most expensive filter on the first frame of a group hit.
+    async function prepareMaterial(entry) {
+      const im=entry.image, edge=Math.max(im.naturalWidth,im.naturalHeight);
+      if(im.decode)await im.decode();
+      if(entry.item.file===entry.item.choreography?.materialFile)return; // Sample individual atlas cells at native resolution.
+      if(!root.document || destroyed || entry.state!=='pending')return;
+      for(const bucket of [512,256]) {
+        if(bucket>=edge)continue;
+        const width=Math.max(1,Math.round(im.naturalWidth*bucket/edge));
+        const height=Math.max(1,Math.round(im.naturalHeight*bucket/edge));
+        let surface=null;
+        if(root.createImageBitmap) {
+          try {surface=await root.createImageBitmap(im,{resizeWidth:width,resizeHeight:height,resizeQuality:'high'});}
+          catch { /* Older browsers can reject bitmap resizing for local files. */ }
+        }
+        if(destroyed || entry.state!=='pending') {surface?.close();return;}
+        if(!surface) {
+          surface=root.document.createElement('canvas');
+          surface.width=width;surface.height=height;
+          const c=surface.getContext('2d');
+          if(!c)continue;
+          c.imageSmoothingQuality='high';
+          c.drawImage(im,0,0,width,height);
+        }
+        entry[bucket]=surface;
+      }
+    }
+    function materialSurface(entry,size,ctx) {
+      if(!ctx.getTransform)return entry.image;
+      const m=ctx.getTransform(), px=size*Math.hypot(m.a,m.b);
+      return (px<=220 ? entry[256] : px<=440 ? entry[512] : null)||entry.image;
+    }
+    function drawChoreographyArt(ctx,x,y,size,options={}){
+      const suffix=options.material==='materials'?'-materials':options.material==='detail'?'-detail':options.material==='cast'&&sequence.castFile!==sequence.file?'-cast':'';
+      const entry=sequence&&entries.get(sequence.slug+suffix);
+      if(destroyed||entry?.state!=='loaded'||(options.alpha??1)<=0)return false;
+      const im=options.crop?entry.image:materialSurface(entry,size,ctx),crop=options.crop||[0,0,1,1];
+      const iw=im.naturalWidth||im.width,ih=im.naturalHeight||im.height,sw=iw*crop[2],sh=ih*crop[3];
+      const w=size*sw/Math.max(1,sw,sh)*(options.scaleX??1),h=size*sh/Math.max(1,sw,sh)*(options.scaleY??1);
+      ctx.save();ctx.translate(x,y);ctx.globalAlpha*=Math.min(1,Math.max(0,options.alpha??1));
+      if(options.rotation)ctx.rotate(options.rotation);if(options.flipX)ctx.scale(-1,1);
+      const dx=-w*(options.anchorX??.5),dy=-h*(options.anchorY??.5);
+      // Reveal only the emerged part, keeping the authored anchor fixed in world space.
+      const fraction=clamp(options.reveal??1,0,1), offset=options.fromBase?1-fraction:0;
+      if(fraction>0)ctx.drawImage(im,iw*crop[0],ih*crop[1]+sh*offset,sw,sh*fraction,dx,dy+h*offset,w,h*fraction);
+      ctx.restore();drawn.add(entry.item.slug);return true;
+    }
     function sequenceReady(){
       if(!sequence)return false;
       if(seqMode==='keyframes')return keyframeSlugs.length>0&&keyframeSlugs.every(s=>entries.get(s)?.state==='loaded');
+      if(seqMode==='choreography')return sequenceStatus()==='loaded';
       return entries.get(sequence.slug)?.state==='loaded';
     }
     function sequenceStatus(){
       if(!sequence)return 'absent';
+      if(seqMode==='choreography') {
+        const states=['','-cast','-detail','-materials'].map(s=>entries.get(sequence.slug+s)?.state).filter(Boolean);
+        return states.includes('failed')?'failed':states.includes('pending')?'pending':'loaded';
+      }
       if(seqMode==='keyframes'){
         if(!keyframeSlugs.length)return 'absent';
         if(keyframeSlugs.some(s=>entries.get(s)?.state==='failed'))return 'failed';
@@ -143,7 +235,16 @@
       return entries.get(sequence.slug)?.state||'absent';
     }
     function stats(){const list=[...entries.values()],extra=fallback?.stats();return {texturesRequested:list.length+(extra?.texturesRequested||0),texturesLoaded:list.filter(e=>e.state==='loaded').length+(extra?.texturesLoaded||0),texturesFailed:list.filter(e=>e.state==='failed').length+(extra?.texturesFailed||0),texturesReady:list.every(e=>e.state!=='pending')&&(extra?.texturesReady??true),drawnTextures:[...drawn,...(extra?.drawnTextures||[])],sequenceFrame,sequenceStatus:sequenceStatus(),sequenceReady:sequenceReady()};}
-    return {draw,drawSequence,drawKeyframes,stats,has:slug=>entries.get(slug)?.state==='loaded'||fallback?.has(slug)||false,beginFrame:()=>{drawn.clear();sequenceFrame=null;fallback?.beginFrame();},destroy(){destroyed=true;drawn.clear();fallback?.destroy();for(const e of entries.values()){root.clearTimeout(e.timer);e.image.onload=e.image.onerror=null;}}};
+    function destroy() {
+      if(destroyed)return;
+      destroyed=true;drawn.clear();fallback?.destroy();
+      for(const e of entries.values()) {
+        root.clearTimeout(e.timer);e.image.onload=e.image.onerror=null;
+        releaseMaterial(e);
+      }
+      entries.clear();
+    }
+    return {draw,drawSequence,drawKeyframes,drawChoreographyArt,noteChoreographyFrame,stats,has:slug=>entries.get(slug)?.state==='loaded'||fallback?.has(slug)||false,beginFrame:()=>{drawn.clear();sequenceFrame=null;fallback?.beginFrame();},destroy};
   }
   root.FrostDeliveredTextures=Object.freeze({create,catalog});
 })(typeof window==='undefined'?globalThis:window);
